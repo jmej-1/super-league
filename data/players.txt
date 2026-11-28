@@ -1378,7 +1378,7 @@
 10975|Daniel Scott|DB|IND||3|
 10976|Kyu Blu Kelly|CB|LAC||3|
 10977|Jordan McFadden|OL|CHI|Out|3|
-10978|Darrell Luter Jr.|CB|LV|Questionable|3|
+10978|Darrell Luter Jr.|CB|LV|Out|3|
 10979|Olu Oluwatimi|C|SEA||3|
 10980|SirVocea Dennis|LB|TB|Questionable|3|
 10981|Colby Sorsdal|OL|NO||3|
@@ -1630,7 +1630,7 @@
 11688|Kris Jenkins Jr.|DL|CIN||2|
 11689|Ennis Rakestraw Jr.|DB|DET|Out|2|
 11690|Zach Frazier|OL|PIT||2|
-11691|T'Vondre Sweat|DL|NYJ|Questionable|2|
+11691|T'Vondre Sweat|DL|NYJ||2|
 11692|Mike Hall Jr.|DT|CLE||2|
 11693|Max Melton|DB|ARI||2|
 11695|Ruke Orhorhoro|DT|JAX||2|
