@@ -377,7 +377,7 @@
 5020|B.J. Hill|DT|CIN||8|
 5022|Dallas Goedert|TE|PHI|Out|8|
 5023|Chukwuma Okorafor|OL|NYJ||8|OL,OT
-5025|Ronnie Harrison Jr.|DB|MIA|IR|8|
+5025|Ronnie Harrison Jr.|DB|MIA|Questionable|8|
 5027|Geron Christian Sr.|OL|JAX||8|OL,OT
 5030|Harold Landry III|LB|NE|PUP|8|DL,LB
 5031|Oren Burks|LB|CIN|IR|8|
@@ -468,7 +468,7 @@
 5854|Drew Lock|QB|SEA||7|
 5855|Garrett Bradbury|C|CHI||7|
 5857|Noah Fant|TE|NO|Questionable|7|
-5859|A.J. Brown|WR|NE|Out|7|
+5859|A.J. Brown|WR|NE|IR|7|
 5861|L.J. Collier|DE|ARI||7|
 5862|Brian Burns|DE|NYG|IR|7|DL,LB
 5864|Byron Murphy Jr.|CB|MIN||7|
@@ -744,7 +744,7 @@
 7342|Michael Hoecht|DT|BUF||6|DL,LB
 7344|Jonah Williams|DE|NO||6|
 7346|Christian Rozeboom|LB|TB|IR|6|
-7369|Bill Murray|DT|LAR|Out|6|
+7369|Bill Murray|DT|LAR|IR|6|
 7402|Julian Good-Jones|G|WAS||6|
 7409|Isaac Alarcon|OT|SF||6|OL,OT
 7419|James Pierre|CB|MIN||6|
@@ -753,7 +753,7 @@
 7448|Nick Leverett|G|DAL||6|
 7451|Cam Gill|LB|||6|
 7467|Blake Gillikin|P|ARI||6|
-7469|Austen Pleasants|OL|SF|IR|6|
+7469|Austen Pleasants|OL|SF||6|
 7496|Nick Westbrook-Ikhine|WR|IND||6|
 7498|Rex Sunahara|LS|CLE||6|
 7521|Chris Blair|WR|ATL||5|
@@ -803,7 +803,7 @@
 7633|Kwity Paye|DE|LV||5|
 7635|Jaelan Phillips|LB|CAR||5|DL,LB
 7637|Zaven Collins|LB|ARI||5|DL,LB
-7638|Alijah Vera-Tucker|OL|NE|IR|5|OG,OL
+7638|Alijah Vera-Tucker|OL|NE|Questionable|5|OG,OL
 7639|Rashawn Slater|T|LAC|IR|5|OL,OT
 7640|Micah Parsons|LB|GB||5|DL,LB
 7641|Pat Surtain II|CB|DEN||5|
@@ -873,7 +873,7 @@
 7757|Ben Skowronek|WR|PIT|IR|5|
 7758|Will Fries|G|MIN||5|OG,OL
 7765|Jonathon Cooper|DL|DEN||5|DL,LB
-7770|Patrick Johnson|LB|LV|IR|5|
+7770|Patrick Johnson|LB|LV|Questionable|5|
 7774|Jimmy Morrissey|OL|NYJ||5|
 7777|Trey Smith|OL|KC|Questionable|5|OG,OL
 7782|Isaiah McDuffie|LB|GB||5|
@@ -1258,7 +1258,7 @@
 10210|Cameron Latu|TE|NE||3|
 10212|Josh Whyle|TE|GB|IR|3|
 10213|Tre Tucker|WR|LV||3|
-10214|Davis Allen|TE|LAR|Out|3|
+10214|Davis Allen|TE|LAR|IR|3|
 10215|Jake Haener|QB|NYG||3|
 10218|Xavier Hutchinson|WR|HOU||3|
 10219|Chris Rodriguez Jr.|RB|JAX||3|
@@ -1268,7 +1268,7 @@
 10223|Eric Gray|RB|IND||3|
 10224|Brayden Willis|TE|SF||3|
 10225|Jonathan Mingo|WR|DAL|Out|3|
-10226|Andrei Iosivas|WR|CIN|IR|3|
+10226|Andrei Iosivas|WR|CIN|Questionable|3|
 10227|Payne Durham|TE|TB||3|
 10228|Charlie Jones|WR|NYG||3|
 10229|Rashee Rice|WR|KC||3|
@@ -1622,7 +1622,7 @@
 11680|Patrick Paul|OL|MIA||2|
 11681|Kingsley Suamataia|OL|KC||2|
 11682|Cole Bishop|DB|BUF||2|
-11683|Jackson Powers-Johnson|OL|LV|Out|2|
+11683|Jackson Powers-Johnson|OL|LV|IR|2|
 11684|Blake Fisher|OL|HOU||2|
 11685|Kamari Lassiter|DB|HOU||2|
 11686|Javon Bullard|DB|GB||2|
@@ -1964,7 +1964,7 @@
 12573|Mason Graham|DL|CLE||1|
 12574|Abdul Carter|DL|NYG||1|DL,LB
 12575|Seth McLaughlin|OL|DET||1|
-12576|Benjamin Morrison|DB|TB|Out|1|
+12576|Benjamin Morrison|DB|TB|IR|1|
 12577|Anthony Belton|OT|GB||1|
 12578|Carson Schwesinger|LB|CLE||1|
 12579|Jordan Burch|DL|ARI|IR|1|
@@ -2552,7 +2552,7 @@
 13555|Harold Perkins Jr.|LB|ATL||0|
 13556|TJ Hall Jr.|CB|NO||0|
 13557|Athan Kaliakmanis|QB|WAS||0|
-13558|Tim Keenan III|DT|LV|Out|0|
+13558|Tim Keenan III|DT|LV|IR|0|
 13559|Gavin Gerhardt|OL|||0|
 13560|Uar Bernard|DT|PHI|Out|0|
 13561|Cole Wisniewski|DB|PHI||0|
