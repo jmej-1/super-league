@@ -441,7 +441,7 @@
 5519|Tavierre Thomas|DB|NYG||8|
 5520|Jonathan Owens|DB|IND||8|
 5532|Daniel Ekuale|DT|WAS||8|
-5534|Elijah Campbell|DB|NYG||8|
+5534|Elijah Campbell|DB|NYG|Out|8|
 5580|Frankie Luvu|LB|WAS||8|
 5610|Evan Brown|C|HOU||8|
 5615|Matt Dickerson|DE|JAX||8|
@@ -553,7 +553,7 @@
 6213|Trey Pipkins III|T|LAC||7|OL,OT
 6214|Quincy Williams|LB|CLE||7|
 6216|Ugo Amadi|DB|||7|
-6217|Blake Cashman|LB|MIN||7|
+6217|Blake Cashman|LB|MIN|Questionable|7|
 6218|E.J. Speed|LB|HOU|PUP|7|
 6220|Cole Holcomb|LB|PIT|Out|7|
 6221|Justin Skule|OT|TB||7|OL,OT
@@ -1638,7 +1638,7 @@
 11697|Renardo Green|DB|SF||2|
 11698|Maason Smith|DT|ATL||2|
 11699|Jer'Zhan Newton|DL|WAS||2|
-11700|Dru Phillips|DB|NYG||2|
+11700|Dru Phillips|DB|NYG|Questionable|2|
 11701|Junior Colson|LB|LAC||2|
 11702|Brandon Coleman|OL|WAS||2|
 11703|Jalyx Hunt|DL|PHI||2|DL,LB
@@ -1874,7 +1874,7 @@
 12467|Jordan James|RB|SF||1|
 12469|Dylan Sampson|RB|CLE||1|
 12471|DJ Giddens|RB|IND||1|
-12472|Raheim Sanders|RB|CLE|IR|1|
+12472|Raheim Sanders|RB|CLE||1|
 12473|Mitchell Evans|TE|CAR||1|
 12474|Woody Marks|RB|HOU||1|
 12475|Ricky White III|WR|SEA||1|
