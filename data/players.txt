@@ -209,7 +209,7 @@
 3161|Carson Wentz|QB|MIN|Out|10|
 3162|Ronnie Stanley|T|BAL||10|OL,OT
 3163|Jared Goff|QB|DET||10|
-3172|DeForest Buckner|DT|SF||10|
+3172|DeForest Buckner|DT|SF|Questionable|10|
 3186|Kenny Clark|DE|DAL||10|
 3188|Sheldon Rankins|DT|HOU||10|
 3197|Emmanuel Ogbah|DE|KC||10|DL,LB
@@ -948,7 +948,7 @@
 8117|Jalen Tolbert|WR|MIA||4|
 8119|Jahan Dotson|WR|ATL|Out|4|
 8121|Romeo Doubs|WR|NE|IR|4|
-8122|Zonovan Knight|RB|ARI||4|
+8122|Zonovan Knight|RB|ARI|Questionable|4|
 8123|Hassan Haskins|RB|CLE||4|
 8125|Calvin Austin III|WR|NYG|IR|4|
 8126|Wan'Dale Robinson|WR|TEN|IR|4|
