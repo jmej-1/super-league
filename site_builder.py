@@ -3880,8 +3880,9 @@ class Site:
             chips = "".join(f'<span class="sbw s{sd}">{s_.logo(a if sd == 0 else b, pre, "lgs", w)}{nfl_(s_.team_at(w, i))}'
                             f'<span class="sbwn">{E(s_.s.nm(i))}</span><b class="{"up" if m1 > m0 else "dn"}">{m0:.1f} to {m1:.1f}</b></span>'
                             for i, sd, m0, m1 in sorted(who, key=lambda z: -abs(z[3] - z[2]))[:6])
+            if not tl and not chips: return play(None, "Latest update")
             return (f'<span class="sbpl"><span class="sbg"><b>Projection change</b></span>'
-                    f'<span class="sbt">{tl or "No projection change"}</span><span class="sbws">{chips}</span></span>')
+                    f'<span class="sbt">{tl}</span><span class="sbws">{chips}</span></span>')
         def play(ev, nev=None):
             """The play behind this point: the NFL game's score and clock, what happened, and every matchup player it scored for."""
             if not ev: return f'<span class="sbpl none"><span class="sbt">{E(nev or "")}</span></span>'
@@ -3902,6 +3903,10 @@ class Site:
             isrow = lambda x: x[0] == "·" and len(x) > 5                     # a play-by-play row (a play, or just the clock running)
             shw = [not (PBP_ and isrow(x) and not x[5] and k != len(pts) - 1) for k, x in enumerate(pts)]   # points the drag stops on
             PM_ = [k for k, x in enumerate(pts) if PBP_ and x[0] == "·" and len(x) == 5 and x[2] is not None]   # odds moves with no play: projections
+            PM_ = {k: s_.proj_moves(w, a, b, next((pts[j][2] for j in range(k - 1, -1, -1) if pts[j][2] is not None and not isrow(pts[j])), None), pts[k][2])
+                   for k in PM_}
+            for k, pm_ in PM_.items():                                        # an update where no lineup's projected total moved isn't a stop
+                if k != len(pts) - 1 and not any(abs(t1 - t0) >= 0.05 for t0, t1 in ((pm_ or (None, {}))[1] or {}).values()): shw[k] = False
             sh_, last_ = [], None
             for k in range(len(pts)): sh_.append(last_); last_ = k if shw[k] else last_
             MX_ = []                                                         # for each stop: (clock, projections, the play itself) since the last stop
@@ -3914,8 +3919,6 @@ class Site:
                     if isrow(pts[j - 1]): ck += d
                     else: pj += d                                            # first play-by-play row after a logged update: today's projections take over
                 MX_.append((ck, pj, pts[k][1] - pts[k - 1][1]))
-            PM_ = {k: s_.proj_moves(w, a, b, next((pts[j][2] for j in range(k - 1, -1, -1) if pts[j][2] is not None and not isrow(pts[j])), None), pts[k][2])
-                   for k in PM_}
         if not pts or len(pts) < 2: return ""
         fut = getattr(s_, "_fut", {}).get((w, a, b), [])
         Wd, Hd, L, R, T_, B_ = 680, 268, 118, 44, 18, 58
