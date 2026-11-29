@@ -1577,14 +1577,16 @@ class Site:
             if p and nfl is None: nfl = s_.team_at(w if w else None, p)
             E_[k].append(dict(v=v, tb=tb, e=[t, r, p, o, w, yr, u, x, round(v, 9), nfl or "", list(dict.fromkeys(rs))], rs=set(rs), y=yr, only=only))
         # ---- team: single game
-        for w in s.weeks:
-            g = s.G[w]; sc = g["scores"]
+        DL_ = s_.decided_live()          # this week's matchups that are already decided count now
+        for w, g in [(w, s.G[w]) for w in s.weeks] + ([(s.nxt, dict(pairs=list(DL_), scores={r: v for sc0 in DL_.values() for r, v in sc0.items()}))] if DL_ else []):
+            sc = g["scores"]
             for a, b in g["pairs"]:
                 wi, lo = (a, b) if sc[a] > sc[b] else (b, a); m = sc[wi] - sc[lo]; u = G_(w, a, b); res = f"{fp(sc[wi])} to {fp(sc[lo])}"
                 for r, o in ((a, b), (b, a)):
                     wl_ = f"{'won' if sc[r] > sc[o] else 'lost' if sc[r] < sc[o] else 'tied'} {fp(sc[r])} to {fp(sc[o])}"
                     add("g_high", sc[r], fp(sc[r]), r, [r], o=o, w=w, u=u, x=wl_)
                     add("g_low", -sc[r], fp(sc[r]), r, [r], o=o, w=w, u=u, x=wl_)
+                    if w not in s.weeks: continue                      # a decided game this week: bench players may still be playing
                     d = s.W[w][r]; opt, _ = s.best([(i, s.pos(i), p) for i, p in d["S"] + d["B"] if i != "0"])
                     add("g_bench", opt - sc[r], fp(opt - sc[r]), r, [r], o=o, w=w, u=u, x=f"{fp(sc[r])} of {fp(opt)} possible")
                 add("g_blow", m, fp(m), wi, [wi, lo], o=lo, w=w, u=u, x=res)
@@ -1592,21 +1594,21 @@ class Site:
                 add("g_comb", sc[a] + sc[b], fp(sc[a] + sc[b]), wi, [a, b], o=lo, w=w, u=u, x=res)
                 add("g_hiloss", sc[lo], fp(sc[lo]), lo, [lo], o=wi, w=w, u=u, x=f"lost {fp(sc[lo])} to {fp(sc[wi])}")
                 add("g_lowin", -sc[wi], fp(sc[wi]), wi, [wi], o=lo, w=w, u=u, x=f"won {res}")
-                PA_, PB_ = s_.pregame(w, a), s_.pregame(w, b)
+                PA_, PB_ = (s_.pregame(w, a), s_.pregame(w, b)) if w in s.weeks else (None, None)
                 if PA_ and PB_:
                     pa = s_.win_p(PA_, PB_); pw = pa if wi == a else 1 - pa
                     if pw < 0.5: add("g_upset", -pw, pct(pw), wi, [wi, lo], o=lo, w=w, u=u, x=f"won {res}")
-        for w in s.weeks:
-            for a, b in s.G[w]["pairs"]:
+        for w, a, b, sc_ in s_.rec_games():
+            if True:
                 ev = s_.excitement(w, a, b)
                 if ev is None: continue
-                sc_ = s.G[w]["scores"]; wi = a if sc_[a] > sc_[b] else b; lo = b if wi == a else a
+                wi = a if sc_[a] > sc_[b] else b; lo = b if wi == a else a
                 add("g_excite", ev, f"{ev:.1f}", wi, [wi, lo], o=lo, w=w, u=G_(w, wi, lo), x=f'{fp(sc_[wi])} to {fp(sc_[lo])}')
                 add("g_dull", -ev, f"{ev:.1f}", wi, [wi, lo], o=lo, w=w, u=G_(w, wi, lo), x=f'{fp(sc_[wi])} to {fp(sc_[lo])}')
                 fl_ = (getattr(s_, "_excp", {}).get((w, min(a, b), max(a, b))) or {}).get("leads", 0)
                 if fl_: add("g_flips", fl_, str(fl_), wi, [wi, lo], o=lo, w=w, u=G_(w, wi, lo), x=f'{fp(sc_[wi])} to {fp(sc_[lo])}')
         for x in s_.improbable():
-            sc_ = s.G[x["w"]]["scores"]
+            sc_ = x["sc"]
             add("g_improb", -x["low"], pctf(x["low"]), x["wi"], [x["wi"]], o=x["lo"], w=x["w"], u=G_(x["w"], x["wi"], x["lo"]), x=(("at " + x["at"][1:].replace("Live, ", "") + ", ") if x["at"].startswith("@") else "") + f'won {fp(sc_[x["wi"]])} to {fp(sc_[x["lo"]])}')
             if x["down"] > 0.05: add("g_down", x["down"], fp(x["down"]), x["wi"], [x["wi"]], o=x["lo"], w=x["w"], u=G_(x["w"], x["wi"], x["lo"]), x=f'won {fp(sc_[x["wi"]])} to {fp(sc_[x["lo"]])}')
             add("g_choke", 1 - x["low"], pctf(1 - x["low"]), x["lo"], [x["lo"]], o=x["wi"], w=x["w"], u=G_(x["w"], x["wi"], x["lo"]), x=f'lost {fp(sc_[x["lo"]])} to {fp(sc_[x["wi"]])}')   # the same games from the other side
@@ -3432,8 +3434,9 @@ class Site:
         w = s.nxt
         if not s_.wk_live(w) or w > s.L.get("regular_season_weeks", 14): return out
         e_txt = lambda ev: max(ev, key=lambda e: max(abs(q[2]) for q in e["who"]))["txt"] or ""
+        dl_ = {(min(k), max(k)) for k in s_.decided_live()}         # decided games are in play_impacts already
         for w_, a, b, _ in s_.games:
-            if w_ != w: continue
+            if w_ != w or (min(a, b), max(a, b)) in dl_: continue
             try: pts = s_.wp_series(w, a, b)
             except Exception: continue
             for x in pts or []:
@@ -3462,7 +3465,7 @@ class Site:
         reg = s.L.get("regular_season_weeks", 14)
         e_txt = lambda ev: max(ev, key=lambda e: max(abs(q[2]) for q in e["who"]))["txt"] or ""
         for w, a, b, _ in s_.games:
-            if w > s.last or w > reg: continue                     # finished weeks only
+            if (w > s.last and (w != s.nxt or (min(a, b), max(a, b)) not in {(min(k), max(k)) for k in s_.decided_live()})) or w > reg: continue   # finished games only
             pts = s_.wp_series(w, a, b)
             if not pts or (w, a, b) not in getattr(s_, "_wpos", {}): continue
             prow = None                                              # the last play-by-play row: rows share one projection basis,
@@ -3587,19 +3590,43 @@ class Site:
     def exc_bar(s_, v):
         """Bar width for an excitement score: the most exciting game so far fills it."""
         top = max(list(getattr(s_, "_exc", {}).values()) or [100]); return max(0, min(100, round(100 * v / (top or 1))))
+    def rec_games(s_):
+        """(w, a, b, scores) for every finished game plus this week's already-decided ones."""
+        s = s_.s
+        return [(w, a, b, s.G[w]["scores"]) for w in s.weeks for a, b in s.G[w]["pairs"]] + [(s.nxt, a, b, sc) for (a, b), sc in s_.decided_live().items()]
+
+    def decided_live(s_):
+        """Matchups in the week being played that are already decided: every starter on both sides has a final (or no game).
+        {(a, b): {a: score, b: score}}. Their single-game and play records count now; season numbers and luck wait for the week."""
+        if getattr(s_, "_dlive", None) is not None: return s_._dlive
+        s = s_.s; out = {}; s_._dlive = out; w = s.nxt; LV = getattr(s, "LIVE", None) or {}
+        if not s_.wk_live(w) or LV.get("week") != w or w > s.L.get("regular_season_weeks", 14): return out
+        done = set(LV.get("done", ())); bye = set(s.byes.get(w, []))
+        for a, b in (s.fut.get(w) or []):
+            sc = {}
+            for r in (a, b):
+                lv = s_.live_of(w, r)
+                if not lv: break
+                st = [i for i in lv["starters"] if i and i != "0"]
+                if lv.get("inprog") or any(i not in lv["played"] and s_.team_at(w, i) and s_.team_at(w, i) not in done | bye for i in st): break
+                sc[r] = round(sum(lv["played"].get(i, 0.0) for i in st), 2)
+            else:
+                if sc[a] != sc[b]: out[(a, b)] = sc
+        return out
+
     def improbable(s_):
         """Every finished game: the winner's lowest win probability at any point, play by play."""
         if hasattr(s_, "_impr"): return s_._impr
         s = s_.s; out = []
-        for w in s.weeks:
-            for a, b in s.G[w]["pairs"]:
+        for w, a, b, sc0 in s_.rec_games():
+            if True:
                 pts = s_.wp_series(w, a, b)
                 if not pts: continue
-                wi = a if s.G[w]["scores"][a] > s.G[w]["scores"][b] else b; lo = b if wi == a else a
+                wi = a if sc0[a] > sc0[b] else b; lo = b if wi == a else a
                 xs = [(p if wi == a else 1 - p, lab if lab != "·" else "@" + when_) for lab, p, _g, _x, when_, *_e in pts[:-1]]
                 low, lab = min(xs)
                 df = max(((xb_ - xa_) if wi == a else (xa_ - xb_)) for _, _, _, (xa_, xb_), *_e in pts)     # most points the winner trailed by at any point
-                out.append(dict(w=w, wi=wi, lo=lo, low=low, at=lab, down=max(df, 0.0)))
+                out.append(dict(w=w, wi=wi, lo=lo, low=low, at=lab, down=max(df, 0.0), sc=sc0))
         s_._impr = out; return out
     def slot_end(s_, w, a, b, g):
         """When a time slot's games ended (or should end): the last play of its games, or kickoff + 3:15 for ones not over."""
