@@ -958,7 +958,7 @@
 8131|Isaiah Likely|TE|NYG||4|
 8132|Tyler Allgeier|RB|ARI||4|
 8134|Khalil Shakir|WR|BUF||4|
-8135|Treylon Burks|WR|WAS||4|
+8135|Treylon Burks|WR|WAS|Questionable|4|
 8136|Rachaad White|RB|WAS||4|
 8137|George Pickens|WR|DAL||4|
 8138|James Cook III|RB|BUF||4|
@@ -1247,7 +1247,7 @@
 9509|Bijan Robinson|RB|ATL||3|
 9510|Lew Nichols|RB|PIT||3|
 9511|Keaton Mitchell|RB|LAC|Out|3|
-9753|Zach Charbonnet|RB|SEA||3|
+9753|Zach Charbonnet|RB|SEA|Questionable|3|
 9754|Quentin Johnston|WR|LAC||3|
 9756|Jordan Addison|WR|MIN|Out|3|
 9757|Kendre Miller|RB|DAL||3|
@@ -1591,7 +1591,7 @@
 11647|Kimani Vidal|RB|LAC||2|
 11648|Kedon Slovis|QB|ARI||2|
 11649|Kendall Milton|RB|CIN||2|
-11650|Luke McCaffrey|WR|WAS||2|
+11650|Luke McCaffrey|WR|WAS|Questionable|2|
 11651|Isaac Guerendo|RB|SF|PUP|2|
 11653|Charlie Smyth|K|NO||2|
 11655|Tyrone Tracy Jr.|RB|NYG|IR|2|
@@ -2035,7 +2035,7 @@
 12646|Barrett Carter|LB|CIN||1|
 12647|Billy Bowman Jr.|DB|ATL|Out|1|
 12648|Cody Simon|LB|ARI||1|
-12649|C.J. West|DT|SF||1|
+12649|C.J. West|DT|SF|Questionable|1|
 12650|Danny Stutsman|LB|NO||1|
 12651|Ty Robinson|DT|PHI||1|
 12652|Deone Walker|DT|BUF||1|
@@ -2492,7 +2492,7 @@
 13492|Dani Dennis-Sutton|DE|GB||0|
 13493|Wesley Williams|DE|JAX||0|
 13494|Jimmy Rolder|LB|DET|IR|0|
-13495|Travis Burke|OT|LAC||0|
+13495|Travis Burke|OT|LAC|Questionable|0|
 13496|Devin Moore|CB|DAL|IR|0|
 13497|Jalen Farmer|G|IND||0|
 13498|Drew Shelton|OT|DAL||0|
