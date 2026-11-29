@@ -1059,7 +1059,7 @@
 8344|Jonathan Ford|DL|GB|IR|4|
 8347|Eyioma Uwazurike|DL|DEN|IR|4|
 8348|Kerby Joseph|DB|DET||4|
-8349|Jake Hansen|LB|HOU||4|
+8349|Jake Hansen|LB|HOU|Questionable|4|
 8351|Drake Jackson|DL|||4|
 8355|Kayvon Thibodeaux|DL|NYG||4|DL,LB
 8359|Marcus Jones|DB|NE||4|
@@ -1111,7 +1111,7 @@
 8449|Tyler Smith|OL|DAL||4|
 8450|Tyler Linderbaum|OL|LV||4|
 8451|Ikem Ekwonu|T|CAR|PUP|4|
-8452|Ed Ingram|G|HOU||4|
+8452|Ed Ingram|G|HOU|Questionable|4|
 8453|Cam Jurgens|OL|BAL||4|
 8454|Luke Goedeke|OL|TB||4|
 8455|Joshua Ezeudu|OL|KC||4|
@@ -1303,7 +1303,7 @@
 10889|Tyree Wilson|LB|NO||3|DL,LB
 10890|Paris Johnson Jr.|OL|ARI|IR|3|
 10891|Devon Witherspoon|DB|SEA||3|
-10892|Will Anderson Jr.|DL|HOU||3|DL,LB
+10892|Will Anderson Jr.|DL|HOU|Questionable|3|DL,LB
 10893|Juice Scruggs|OL|DET||3|
 10894|DJ Turner II|DB|CIN||3|
 10895|O'Cyrus Torrence|OL|BUF||3|
@@ -1504,7 +1504,7 @@
 11421|Ryan Miller|WR|NE||3|
 11426|Evan Deckers|LS|TB||3|
 11427|Christian Izien|DB|DET||3|
-11429|Kaevon Merriweather|DB|JAX||3|
+11429|Kaevon Merriweather|DB|JAX|Questionable|3|
 11433|Nate Adkins|TE|DEN||3|
 11435|Emanuel Wilson|RB|SEA||3|
 11436|PJ Mustipher|NT|NYG||3|
@@ -1565,7 +1565,7 @@
 11603|AJ Barner|TE|SEA||2|
 11604|Brock Bowers|TE|LV|Questionable|2|
 11608|Isaiah Williams|WR|NYJ||2|
-11610|Malik Washington|WR|MIA||2|
+11610|Malik Washington|WR|MIA|Questionable|2|
 11616|Jacob Cowing|WR|SF||2|
 11617|Malachi Corley|WR|CLE||2|
 11618|Jalen McMillan|WR|TB|IR|2|
@@ -2024,7 +2024,7 @@
 12634|Jordan Watkins|WR|SF|Out|1|
 12635|Tonka Hemingway|DT|LV|Out|1|
 12636|Que Robinson|LB|DEN||1|DL,LB
-12638|Quincy Riley|CB|NO||1|
+12638|Quincy Riley|CB|NO|Questionable|1|
 12639|Malachi Moore|DB|NYJ||1|
 12640|Teddye Buchanan|LB|BAL||1|
 12641|Jaylin Lane|WR|WAS|IR|1|
@@ -2266,7 +2266,7 @@
 13122|Carter Runyon|TE|LV||1|
 13124|Jeremiah Webb|WR||Questionable|1|
 13130|Jackson Woodard|LB|MIA||1|
-13131|Isas Waxter|DB|LAC||1|
+13131|Isas Waxter|DB|LAC|Out|1|
 13132|JJ Roberts|DB|TB||1|
 13137|Trace Ford|DL|NYG||1|
 13144|Laki Tasi|DL|TEN||1|
