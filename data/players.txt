@@ -1022,7 +1022,7 @@
 8276|Jalyn Armour-Davis|DB|LAC||4|
 8278|Christian Harris|LB|||4|
 8280|Nik Bonitto|LB|DEN||4|DL,LB
-8282|Delarrin Turner-Yell|DB|ATL||4|
+8282|Delarrin Turner-Yell|DB|ATL|Questionable|4|
 8283|Brian Asamoah II|LB|ATL||4|
 8285|Josh Ross|LB|||4|
 8286|Dax Hill|DB|CIN||4|
@@ -2487,7 +2487,7 @@
 13487|Carver Willis|OL|SF||0|
 13488|Kaleb Elarms-Orr|LB|BUF||0|
 13489|Malik Muhammad II|CB|CHI||0|
-13490|Wade Woodaz|LB|HOU||0|
+13490|Wade Woodaz|LB|HOU|Questionable|0|
 13491|Kaden Wetjen|WR|PIT|Out|0|
 13492|Dani Dennis-Sutton|DE|GB||0|
 13493|Wesley Williams|DE|JAX||0|
