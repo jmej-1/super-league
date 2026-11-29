@@ -1897,7 +1897,8 @@ class Site:
         for r in s.R:
             if LR_[r]: PA0[r] += LR_[r][2]
         PFd = {r: PF[r] + (LR_[r][1] if LR_[r] else 0.0) for r in s.R}
-        order_ = sorted(s.R, key=lambda r: (-(W0[r] + (LR_[r][0] if LR_[r] else 0)), -PFd[r]))
+        ng_ = len(s.weeks)       # mid-week some teams have played one more game: rank by win share, then points for
+        order_ = sorted(s.R, key=lambda r: (-(W0[r] + (LR_[r][0] if LR_[r] else 0)) / (ng_ + (1 if LR_[r] else 0) or 1), -PFd[r]))
         for k, r in enumerate(order_, 1):
             o = out[r]; luck = W0[r] - s_.xw[r]
             P_, B_ = s.L["playoff_teams"], s.L["playoff_byes"]
