@@ -153,7 +153,9 @@ tr.tstart td{border-top:2px solid var(--rule)}
 .wpcard .sbL{display:block;min-width:0}.wpcard .sbpl{display:block;border-left:1px solid rgba(238,242,248,.14);padding-left:20px;height:96px;overflow:hidden;min-width:0}.wpcard .sbpl.none{display:flex;align-items:center;justify-content:center}.wpcard .sbpl.none .sbt{color:#8FA0BC;font-style:italic;padding:0 4px;overflow:visible}
 .wpcard .sbg{display:flex;align-items:center;gap:5px;font-size:12px;color:#C7D2E4;white-space:nowrap}.wpcard .sbg .nfl{width:16px;height:16px;margin:0}.wpcard .sbg b{font-weight:700;color:#EEF2F8;margin-right:2px}.wpcard .sbgx{opacity:.6;margin:0 2px}.wpcard .sbq{margin-left:auto;font-weight:700;color:#C9A21A}
 .wpcard .sbt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.35;color:#DCE3F0;margin:4px 0 5px}
-.wpcard .sbws{display:flex;gap:6px;overflow:hidden;white-space:nowrap}.wpcard .sbw{display:inline-flex;align-items:center;gap:4px;background:rgba(238,242,248,.08);border-radius:999px;padding:2px 8px 2px 2px;font-size:12px;flex:none}.wpcard .sbw.s0{box-shadow:inset 2px 0 0 #DCE3F0}.wpcard .sbw.s1{box-shadow:inset 2px 0 0 #C9A21A}
+.wpcard .sbws{display:flex;gap:6px;overflow:hidden;white-space:nowrap}
+.wpcard .sbpl.pj{height:auto!important;min-height:96px;overflow:visible}
+.wpcard .sbpl.pj .sbws{flex-wrap:wrap;overflow:visible;gap:4px 6px;padding-bottom:2px}.wpcard .sbw{display:inline-flex;align-items:center;gap:4px;background:rgba(238,242,248,.08);border-radius:999px;padding:2px 8px 2px 2px;font-size:12px;flex:none}.wpcard .sbw.s0{box-shadow:inset 2px 0 0 #DCE3F0}.wpcard .sbw.s1{box-shadow:inset 2px 0 0 #C9A21A}
 .wpcard .sbw .im{width:18px;height:18px}.wpcard .sbw .nfl{width:15px;height:15px;margin:0}.wpcard .sbwn{font-weight:600}.wpcard .sbw b.up{color:#8FD6A4}.wpcard .sbw b.dn{color:#F08F8F}
 .wpcard .sbh{display:block;font-size:12px;font-weight:600;color:#AFC0DA;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wpcard .sbd{font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;text-align:left;color:transparent}.wpcard .sbd.z{color:#8FA0BC}.wpcard .sbw b.z{color:#8FA0BC}.pbtab .pbw b.z{color:var(--mute)}.wpcard .sbd.up{color:#8FD6A4}.wpcard .sbd.dn{color:#F08F8F}
@@ -3879,12 +3881,12 @@ class Site:
                          for sd, r in enumerate((a, b)) if r in tot for t0, t1 in [tot[r]] if abs(t1 - t0) >= 0.05)
             chips = "".join(f'<span class="sbw s{sd}">{s_.logo(a if sd == 0 else b, pre, "lgs", w)}{nfl_(s_.team_at(w, i))}'
                             f'<span class="sbwn">{E(s_.s.nm(i))}</span><b class="{"up" if m1 > m0 else "dn"}">{m0:.1f} to {m1:.1f}</b></span>'
-                            for i, sd, m0, m1 in sorted(who, key=lambda z: -abs(z[3] - z[2]))[:6])
+                            for i, sd, m0, m1 in sorted(who, key=lambda z: -abs(z[3] - z[2])))
             if not tl and not chips:
                 if (getattr(s_.s, "phist", None) or {}).get(w): return play(None, "Latest update")
                 return (f'<span class="sbpl"><span class="sbg"><b>Projection change</b></span>'
                         f'<span class="sbt">Projections moved after kickoff. Player-by-player detail is saved from Week 12 on.</span></span>')
-            return (f'<span class="sbpl"><span class="sbg"><b>Projection change</b></span>'
+            return (f'<span class="sbpl pj"><span class="sbg"><b>Projection change</b></span>'
                     f'<span class="sbt">{tl}</span><span class="sbws">{chips}</span></span>')
         def play(ev, nev=None):
             """The play behind this point: the NFL game's score and clock, what happened, and every matchup player it scored for."""
