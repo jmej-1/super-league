@@ -58,7 +58,9 @@ def load(D):
 def frac_of(period, clock):
     return max(0.0, min(1.0, ((period - 1) * 900 + (900 - clock)) / 3600)) if period <= 4 else 1.0
 
-def parse_game(g, cands):
+AMBIG = set()          # (game, short name, players) the build couldn't tell apart, for the check log
+
+def parse_game(g, cands, rank=None):
     """cands: {team: [(pid, key)]}. Returns (times, fracs, cum) with cum[pid] = running fantasy points after each play."""
     away, home = g["away"], g["home"]
     keys = {}                                    # key -> [(pid, team)]
@@ -100,7 +102,16 @@ def parse_game(g, cands):
             if pat:
                 for m in pat.finditer(txt):
                     opts = keys[m.group(1)]
-                    pick = next((x for x in opts if x[1] == off), None) if len(opts) > 1 else opts[0]
+                    if len(opts) > 1:
+                        # two players ESPN writes the same way ('B.Robinson': Bijan and Brian, both ATL). Same team as the
+                        # offense first; then the one actually playing: points this week, then not on IR/out.
+                        same = [x for x in opts if x[1] == off] or [x for x in opts if x[1] in (away, home)] or opts
+                        rk = lambda x: (rank or {}).get(x[0], 0)
+                        same = sorted(same, key=lambda x: -rk(x))
+                        if len(same) > 1 and rk(same[0]) == rk(same[1]):
+                            AMBIG.add((f"W{g['w']} {away}@{home}", m.group(1), tuple(sorted(x[0] for x in same))))
+                        pick = same[0]
+                    else: pick = opts[0]
                     hits.append((m.start(), (pick or opts[0])[0], (pick or opts[0])[1]))
         yd_m = YDS.search(txt); yd = int(yd_m.group(1)) if (yd_m and yd_m.group(1)) else 0
         td = "TOUCHDOWN" in txt and "NULLIFIED" not in txt
@@ -227,7 +238,7 @@ def fumbler(txt, hits):
             return s0[0][1] if s0 else None
     return next((h[1] for h in hits if abs(h[0] - pos) <= 1), None)
 
-def game_paths(G, w, actual, team_of, name_of, pos_of, extra=()):
+def game_paths(G, w, actual, team_of, name_of, pos_of, extra=(), rank=None):
     """For every NFL game in week w: {team: (times, fracs, {pid: [cum...]})} anchored to actual finals.
     actual: {pid: final pts} (players who played that week). team_of(pid) -> NFL team."""
     cands = defaultdict(list)
@@ -238,7 +249,7 @@ def game_paths(G, w, actual, team_of, name_of, pos_of, extra=()):
     out = {}
     for g in G.values():
         if g["w"] != w: continue
-        times, fracs, cum, pas = parse_game(g, cands)
+        times, fracs, cum, pas = parse_game(g, cands, rank)
         if not times: continue
         ids = {pid for t in (g["away"], g["home"]) for pid, _ in cands.get(t, [])} | {g["away"], g["home"]}
         paths = {}

@@ -2592,7 +2592,11 @@ class Site:
                     if lv: act.update({i: p for i, p in lv["played"].items() if i not in lv.get("inprog", ())})
             tm = lambda i: s_.team_at(w, i)
             ex_ = [i for i, v in s.PL.items() if v.get("team")] if w == s.nxt else ()
-            s_._pbpP[w] = _pb.game_paths(s_._pbpG, w, act, tm, s.nm, s.pos, ex_)
+            # who to credit when two players share ESPN's short name: scored this week > has live points > healthy > hurt
+            LV_ = getattr(s, "LIVE", None) or {}; lnp = (LV_.get("np") or {}) if LV_.get("week") == w else {}
+            OUT_ = {"IR", "Out", "PUP", "Sus", "NA", "COV", "DNR"}
+            rank = {i: (4 if act.get(i) else 0) + (2 if lnp.get(i) else 0) + (0 if (v.get("inj") or "") in OUT_ else 1) for i, v in s.PL.items()}
+            s_._pbpP[w] = _pb.game_paths(s_._pbpG, w, act, tm, s.nm, s.pos, ex_, rank)
             s_._pbp_end[w] = {t: v[0][-1] for t, v in s_._pbpP[w].items() if v[3] and v[0]}
         P = s_._pbpP[w]
         if not P: return None
@@ -3539,9 +3543,13 @@ class Site:
                 for w, r, i, p in miss: f.write(f"{w}|{r}|{i}|{s.nm(i)}|{p}\n")
                 for w, i, d, t in bad: f.write(f"credit not in play text|{w}|{i}|{s.nm(i)}|{d}|{t}\n")
                 for w, i, ps, p in add_up: f.write(f"plays don't add up|{w}|{i}|{s.nm(i)}|plays {ps}|final {p}\n")
+                import pbp as _pb2
+                for gm, k_, ids in sorted(_pb2.AMBIG): f.write(f"same short name, no way to tell|{gm}|{k_}|{', '.join(s.nm(i) for i in ids)}\n")
         except Exception: pass
         if miss: print(f"PBP CHECK: {len(miss)} start(s) with points but no plays:", ", ".join(f"W{w} {s.nm(i)} {p}" for w, r, i, p in miss[:12]))
         if add_up: print(f"PBP CHECK: {len(add_up)} start(s) where the plays don't add up to the final:", ", ".join(f"W{w} {s.nm(i)} {ps} vs {p}" for w, i, ps, p in add_up[:15]))
+        import pbp as _pb3
+        if _pb3.AMBIG: print(f"PBP CHECK: {len(_pb3.AMBIG)} short name(s) shared by two players with nothing to tell them apart:", "; ".join(f"{g_} {k_}" for g_, k_, _ in sorted(_pb3.AMBIG)[:8]))
         if bad: print(f"PBP CHECK: {len(bad)} play(s) credit a player the text doesn't name:", "; ".join(f"W{w} {s.nm(i)} {d:+} on '{t[:50]}'" for w, i, d, t in bad[:8]))
         s_._pimp = out; s_._pcred = cred
         return out
