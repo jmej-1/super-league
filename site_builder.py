@@ -2904,15 +2904,23 @@ class Site:
                 merged.append(x); merged += [y for a_, t_, y in sorted((z for z in ins if z[0] == k), key=lambda z: z[1])]
             pts = merged
             if decobj is not None: dec = pts.index(decobj)
-        if done and pb_ and len(pts) > 2:
+        DLs = (s_.decided_live().get((a, b)) or s_.decided_live().get((b, a))) if (not done and w == s.nxt and dec is not None) else None
+        fin_ = done or bool(DLs)                             # a live-week game where every starter is final is over too
+        if fin_ and pb_ and len(pts) > 2:
             decobj_ = pts[dec] if dec is not None else None
             pts = s_.wp_anchor(w, a, b, pts, kick, pts[0][1], pts[-1][1], True)
             if decobj_ is not None:
                 dec = next((k for k, x in enumerate(pts) if x[0] == decobj_[0] and x[2] == decobj_[2] and x[0] != "·"), dec)
-        if done:
+        if fin_:
             dec = dec if dec is not None else len(pts) - 1
-            fin_p = 1.0 if s.G[w]["scores"][a] > s.G[w]["scores"][b] else 0.0
-            pts = pts[:dec] + [(x[0], fin_p, x[2], x[3], x[4] + (", final" if k == 0 else ", already decided")) + tuple(x[5:]) for k, x in enumerate(pts[dec:])]
+            SC_ = s.G[w]["scores"] if done else DLs
+            fin_p = 1.0 if SC_[a] > SC_[b] else 0.0
+            # decided here: this point is the final, and the slots after it are gone (nothing left that could matter)
+            x = pts[dec]; pts = pts[:dec] + [(x[0], fin_p, x[2], x[3], x[4] + ", final") + tuple(x[5:])]
+            s_.__dict__.setdefault("_wend", {})[(w, a, b)] = x[2]          # the axis stops at the slot that decided it
+            P_ = getattr(s_, "_wpos", {}).get((w, a, b))
+            if P_ and len(P_) > len(pts): s_._wpos[(w, a, b)] = P_[:len(pts)]
+            fut = []
         else:
             o0, oN = pts[0][1], pts[-1][1]
             PL_ = getattr(s, "projlog", {}).get(w)          # the projection logged before the week started
@@ -3824,6 +3832,9 @@ class Site:
         GE = {tm: datetime.datetime.strptime(v, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC).astimezone(ET) for tm, v in (getattr(s_, "_pbp_end", {}).get(w) or {}).items()}
         H3 = datetime.timedelta(hours=3, minutes=15); GAP = 2400.0
         slots = sorted(set(K.values()))
+        g_end = getattr(s_, "_wend", {}).get((w, a, b))
+        if g_end is not None:                                  # decided: the slots after that are gone
+            slots = [g for g in slots if g <= g_end]; K = {t: k for t, k in K.items() if k <= g_end}
         def end_of(g):
             ends = [GE[tm] for tm, k in K.items() if k == g and tm in GE]
             return max(ends) if ends and len(ends) == sum(1 for k in K.values() if k == g) else max(ends + [g + H3])
@@ -4027,7 +4038,7 @@ class Site:
                       f'<circle class="wpd" cx="{x:.1f}" cy="{y:.1f}" r="22" fill="transparent" data-x="{x / Wd * 100:.2f}" data-y="{y / Hd * 100:.2f}" data-card="{E(card)}" tabindex="0" role="button"/>')
         g += f'<path d="{path}" fill="none" stroke="url(#{gid})" stroke-width="3.5" stroke-linecap="round"/>'
         dk = s_._dec.get((w, a, b))
-        if dk is not None and w in s_.s.G:     # the moment it was over: ring it; the line then rides 100% to the end of the week
+        if dk is not None and (w in s_.s.G or (w, a, b) in getattr(s_, "_wend", {})):     # the moment it was over: ring it; the line then rides 100% to the end of the week
             col = "var(--turf)" if pts[dk][1] == 1 else "#C9A21A"; yy = Y[dk]
             g += (f'<circle cx="{X[dk]:.1f}" cy="{yy:.1f}" r="11" fill="none" stroke="{col}" stroke-width="2.5"/>'
                   ''
@@ -4130,7 +4141,7 @@ class Site:
                    f'<th class="r">{E(s_.M[a])}</th><th class="r">{E(s_.M[b])}</th><th class="r">{E(s_.M[a])} win %</th><th class="r">{E(s_.M[b])} win %</th><th class="r">Swing</th></tr></thead>'
                    f'<tbody>{"".join(tb_rows)}</tbody></table></div><p class="note" style="margin:6px 0 0">Bold: the score that changed on that play, and the win chance that went up.</p></details>') if tb_rows else ""
         _lp = pts[-1]; _lev = next((x[5] for x in reversed(pts) if len(x) > 5 and x[5]), None)
-        sbdef = sb(("Now, " if (w not in s_.s.G and s_.wk_live(w)) else "") + str(_lp[4]), _lp[3][0], _lp[3][1], _lp[1], ev=_lev, nev="Latest", prv=(_lp[3][0], _lp[3][1], _lp[1]) if _lev else None)   # the latest score and odds, with the most recent play
+        sbdef = sb(("Now, " if (w not in s_.s.G and s_.wk_live(w) and (w, a, b) not in getattr(s_, "_wend", {})) else "") + str(_lp[4]), _lp[3][0], _lp[3][1], _lp[1], ev=_lev, nev="Latest", prv=(_lp[3][0], _lp[3][1], _lp[1]) if _lev else None)   # the latest score and odds, with the most recent play
         return (f'<section><h2>Win probability and game flow</h2><div class="panel wpc"><div class="rtog chips gft" role="group" aria-label="Chart">'
                 f'<button type="button" data-g="wp" aria-pressed="true">Win probability</button><button type="button" data-g="gf" aria-pressed="false">Game flow</button>'
                 f'<span class="wpstep"><button type="button" class="wps" data-d="-1" aria-label="Previous play or update">&#8249; Prev</button><button type="button" class="wps" data-d="1" aria-label="Next play or update">Next &#8250;</button></span></div>'
