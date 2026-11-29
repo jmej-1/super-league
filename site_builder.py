@@ -2596,6 +2596,7 @@ class Site:
             LV_ = getattr(s, "LIVE", None) or {}; lnp = (LV_.get("np") or {}) if LV_.get("week") == w else {}
             OUT_ = {"IR", "Out", "PUP", "Sus", "NA", "COV", "DNR"}
             rank = {i: (4 if act.get(i) else 0) + (2 if lnp.get(i) else 0) + (0 if (v.get("inj") or "") in OUT_ else 1) for i, v in s.PL.items()}
+            rank["_pos"] = {i: s.pos(i) for i in s.PL}            # and a passer is a QB, a kicker a K: the sentence says which one
             s_._pbpP[w] = _pb.game_paths(s_._pbpG, w, act, tm, s.nm, s.pos, ex_, rank)
             s_._pbp_end[w] = {t: v[0][-1] for t, v in s_._pbpP[w].items() if v[3] and v[0]}
         P = s_._pbpP[w]

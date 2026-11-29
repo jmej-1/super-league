@@ -106,7 +106,12 @@ def parse_game(g, cands, rank=None):
                         # two players ESPN writes the same way ('B.Robinson': Bijan and Brian, both ATL). Same team as the
                         # offense first; then the one actually playing: points this week, then not on IR/out.
                         same = [x for x in opts if x[1] == off] or [x for x in opts if x[1] in (away, home)] or opts
-                        rk = lambda x: (rank or {}).get(x[0], 0)
+                        # what the name is doing in the sentence says what position it should be
+                        aft = txt[m.end():m.end() + 14]
+                        want = ("QB",) if re.match(r"\s*(pass|sacked|scrambles|spiked|kneels)", aft) else ("K",) if re.match(r"\s*(extra point|\d+ yard field goal|kicks)", aft) \
+                            else ("P",) if re.match(r"\s*punts", aft) else ("RB", "WR", "TE", "QB")
+                        POS_ = (rank or {}).get("_pos") or {}
+                        rk = lambda x: (rank or {}).get(x[0], 0) + (8 if POS_.get(x[0]) in want else 0)
                         same = sorted(same, key=lambda x: -rk(x))
                         if len(same) > 1 and rk(same[0]) == rk(same[1]):
                             AMBIG.add((f"W{g['w']} {away}@{home}", m.group(1), tuple(sorted(x[0] for x in same))))
