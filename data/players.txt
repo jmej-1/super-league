@@ -154,7 +154,7 @@
 1506|Tress Way|P|WAS||13|
 1516|Sam Martin|P|CAR||13|
 1553|John Jenkins|DT|BAL||13|
-1686|Tony Jefferson|DB|LAC||13|
+1686|Tony Jefferson|DB|LAC|Questionable|13|
 1721|Andrew DePaola|LS|MIN||14|
 1737|Case Keenum|QB|CHI|Out|14|
 1785|James Winchester|LS|KC||13|
@@ -596,7 +596,7 @@
 6711|Jalen Thompson|DB|DAL||7|
 6740|Brett Toth|OL||Questionable|7|OL,OT
 6768|Tua Tagovailoa|QB|||6|
-6770|Joe Burrow|QB|CIN||6|
+6770|Joe Burrow|QB|CIN|Questionable|6|
 6781|Isaiah Simmons|DB|CAR|IR|6|DB,LB
 6782|Chase Young|DE|NO||6|
 6783|Jerry Jeudy|WR|CLE||6|
@@ -697,7 +697,7 @@
 7016|Jeremy Chinn|DB|LV||6|DB,LB
 7018|Malcolm Roach|DT|DEN||6|
 7021|Rico Dowdle|RB|PIT||6|
-7023|Willie Gay Jr.|LB|MIA||6|
+7023|Willie Gay Jr.|LB|MIA|Questionable|6|
 7036|Terrell Burgess|DB|TEN|Out|6|
 7039|Cody White|WR|||6|
 7041|Robert Hunt|OL|CAR||6|
@@ -2371,7 +2371,7 @@
 13360|Emmanuel McNeil-Warren|DB|CLE||0|
 13361|Romello Height|LB|SF||0|DL,LB
 13362|Lee Hunter|DL|CAR||0|
-13363|David Bailey|LB|NYJ||0|DL,LB
+13363|David Bailey|LB|NYJ|Questionable|0|DL,LB
 13364|Cashius Howell|DL|CIN|IR|0|
 13365|Anthony Hill Jr.|LB|TEN||0|
 13366|Joshua Josephs|DL|WAS||0|
