@@ -2658,7 +2658,7 @@
 13739|Erick Hunter|LB|NE||0|
 13740|Aamaris Brown|DB|DET||0|
 13743|Joseph Manjack IV|WR|NYJ||0|
-13744|Cameron Ross|WR|||0|
+13744|Cameron Ross|WR|KC||0|
 13745|Zion Washington|DB|CLE||0|
 13747|Khordae Sydnor|DL|CLE||0|
 13748|Wes Pahl|P|CLE||0|
