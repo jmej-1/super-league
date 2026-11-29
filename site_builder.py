@@ -1125,10 +1125,24 @@ class Site:
 
     def tn(s_, r, pre): return f'<a class="tn" href="{s_.turl(r, pre)}">{E(s_.TN(r))}</a>'
     def who(s_, r): return f"{s_.M[r]} ({s_.TN(r)}, {s_.yr})"     # records: manager first, team + year at the time
+    def live_res(s_, r):
+        """This week's result for team r if its matchup is already decided: (won 1/0/0.5, points for, points against), else None."""
+        for (a, b), sc in s_.decided_live().items():
+            if r in (a, b):
+                o = b if r == a else a
+                return (1.0 if sc[r] > sc[o] else 0.0 if sc[r] < sc[o] else 0.5, sc[r], sc[o])
+        return None
     def rec_str(s_, r, upto=None):
-        """Record now, or going into a game (upto = the week before it)."""
+        """Record now (counting this week's game once it's decided), or going into a game (upto = the week before it)."""
         if upto is not None and upto < 1: return "0-0"
-        return s_.s.rec(r, upto)
+        base = s_.s.rec(r, upto)
+        lr = s_.live_res(r) if upto is None else None
+        if not lr: return base
+        p_ = [int(x) for x in base.split("-")] + [0]; w_, l_, t_ = p_[0], p_[1], p_[2]
+        if lr[0] == 1: w_ += 1
+        elif lr[0] == 0: l_ += 1
+        else: t_ += 1
+        return f"{w_}-{l_}-{t_}" if t_ else f"{w_}-{l_}"
     def sigm(s_):
         """Spread of a game's margin this season: how far one player's PAA can move a win."""
         if not hasattr(s_, "_sigm"):
@@ -1879,12 +1893,17 @@ class Site:
         PA0 = Counter()
         for w_ in s.weeks:
             for x_, y_ in s.G[w_]["pairs"]: PA0[x_] += s.G[w_]["scores"][y_]; PA0[y_] += s.G[w_]["scores"][x_]
-        for k, r in enumerate(s_.stand, 1):
+        LR_ = {r: s_.live_res(r) for r in s.R}                 # this week's decided games count in the record, points for and against
+        for r in s.R:
+            if LR_[r]: PA0[r] += LR_[r][2]
+        PFd = {r: PF[r] + (LR_[r][1] if LR_[r] else 0.0) for r in s.R}
+        order_ = sorted(s.R, key=lambda r: (-(W0[r] + (LR_[r][0] if LR_[r] else 0)), -PFd[r]))
+        for k, r in enumerate(order_, 1):
             o = out[r]; luck = W0[r] - s_.xw[r]
             P_, B_ = s.L["playoff_teams"], s.L["playoff_byes"]
             cls = ("zb " if k <= B_ else "zp " if k <= P_ else "out ") + ("byecut" if k == B_ else "cut" if k == P_ else "")
             rows.append(f'<tr class="{cls}"><td class="rk">{k}<span class="mv">{mvr(r, k)}</span></td><td>{s_.tl(r, pre)}</td><td class="c big">{s_.rec_str(r)}</td>'
-                        f'<td class="r cp">{PF[r]:.1f}</td><td class="r cp">{PA0[r]:.1f}</td><td class="r cp">{s_.xw[r]:.1f}</td><td class="r cp {"pos" if luck > 0.25 else "neg" if luck < -0.25 else ""}">{luck:+.1f}</td>'
+                        f'<td class="r cp">{PFd[r]:.1f}</td><td class="r cp">{PA0[r]:.1f}</td><td class="r cp">{s_.xw[r]:.1f}</td><td class="r cp {"pos" if luck > 0.25 else "neg" if luck < -0.25 else ""}">{luck:+.1f}</td>'
                         f'<td class="b co">{bmv(r, "po")}</td><td class="b co">{bmv(r, "bye", "b2")}</td><td class="b co">{bmv(r, "ti", "b3")}</td></tr>')
         F["standings"] = (f'<div class="zkey"><span class="zk zb">Bye</span><span class="zk zp">Playoffs</span></div><div class="rtog chips stog" role="group" aria-label="Standings view"><button type="button" data-v="odds" aria-pressed="true">Odds</button><button type="button" data-v="points" aria-pressed="false">Points</button></div>'
                           f'<div class="scroll"><table class="stand" data-v="odds"><thead><tr><th></th><th>Team</th><th class="c">Record</th><th class="r cp">PF</th><th class="r cp">PA</th><th class="r cp">xWins</th>'
