@@ -154,8 +154,11 @@ tr.tstart td{border-top:2px solid var(--rule)}
 .wpcard .sbg{display:flex;align-items:center;gap:5px;font-size:12px;color:#C7D2E4;white-space:nowrap}.wpcard .sbg .nfl{width:16px;height:16px;margin:0}.wpcard .sbg b{font-weight:700;color:#EEF2F8;margin-right:2px}.wpcard .sbgx{opacity:.6;margin:0 2px}.wpcard .sbq{margin-left:auto;font-weight:700;color:#C9A21A}
 .wpcard .sbt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.35;color:#DCE3F0;margin:4px 0 5px}
 .wpcard .sbws{display:flex;gap:6px;overflow:hidden;white-space:nowrap}
-.wpcard .sbpl.pj{height:auto!important;min-height:96px;overflow:visible}
-.wpcard .sbpl.pj .sbws{flex-wrap:wrap;overflow:visible;gap:4px 6px;padding-bottom:2px}.wpcard .sbw{display:inline-flex;align-items:center;gap:4px;background:rgba(238,242,248,.08);border-radius:999px;padding:2px 8px 2px 2px;font-size:12px;flex:none}.wpcard .sbw.s0{box-shadow:inset 2px 0 0 #DCE3F0}.wpcard .sbw.s1{box-shadow:inset 2px 0 0 #C9A21A}
+.wpcard .sbpl.pj .sbt{margin:3px 0 4px}
+.wpcard .sbpl.pj .sbws{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:max-content;gap:4px 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.wpcard .sbpl.pj .sbws::-webkit-scrollbar{display:none}
+.wpcard .sbpl.pj .sbws.end{-webkit-mask-image:none;mask-image:none}.wpcard .sbw{display:inline-flex;align-items:center;gap:4px;background:rgba(238,242,248,.08);border-radius:999px;padding:2px 8px 2px 2px;font-size:12px;flex:none}.wpcard .sbw.s0{box-shadow:inset 2px 0 0 #DCE3F0}.wpcard .sbw.s1{box-shadow:inset 2px 0 0 #C9A21A}
 .wpcard .sbw .im{width:18px;height:18px}.wpcard .sbw .nfl{width:15px;height:15px;margin:0}.wpcard .sbwn{font-weight:600}.wpcard .sbw b.up{color:#8FD6A4}.wpcard .sbw b.dn{color:#F08F8F}
 .wpcard .sbh{display:block;font-size:12px;font-weight:600;color:#AFC0DA;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wpcard .sbd{font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;text-align:left;color:transparent}.wpcard .sbd.z{color:#8FA0BC}.wpcard .sbw b.z{color:#8FA0BC}.pbtab .pbw b.z{color:var(--mute)}.wpcard .sbd.up{color:#8FD6A4}.wpcard .sbd.dn{color:#F08F8F}
@@ -4743,6 +4746,16 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   function fixLinks(root){ [].forEach.call((root||document).querySelectorAll('a[href^="#/"]'),function(a){ a.setAttribute('href',short(a.getAttribute('href').slice(1))); }); }
   fixLinks();
   var pgs=[].slice.call(document.querySelectorAll('.pg'));
+  // projection-change chips: one fixed-size card, the strip slides sideways (swipe, trackpad, wheel or drag)
+  (function(){ var drag=null;
+    function endmark(el){ el.classList.toggle('end', el.scrollLeft+el.clientWidth>=el.scrollWidth-2); }
+    document.addEventListener('wheel',function(e){ var el=e.target.closest&&e.target.closest('.sbpl.pj .sbws'); if(!el||el.scrollWidth<=el.clientWidth) return;
+      if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ el.scrollLeft+=e.deltaY; e.preventDefault(); } endmark(el); },{passive:false});
+    document.addEventListener('scroll',function(e){ var el=e.target; if(el&&el.classList&&el.classList.contains('sbws')) endmark(el); },true);
+    document.addEventListener('mousedown',function(e){ var el=e.target.closest&&e.target.closest('.sbpl.pj .sbws'); if(!el) return; drag={el:el,x:e.clientX,l:el.scrollLeft}; e.preventDefault(); });
+    document.addEventListener('mousemove',function(e){ if(!drag) return; drag.el.scrollLeft=drag.l-(e.clientX-drag.x); endmark(drag.el); });
+    document.addEventListener('mouseup',function(){ drag=null; });
+  })();
   function gpLoad(pg,cb){ var src=pg.getAttribute('data-src'); if(!src){ if(cb) cb(); return; }
     if(pg._ld){ if(cb) pg._ld.push(cb); return; } pg._ld=cb?[cb]:[];
     fetch(src).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); }).then(function(t){
