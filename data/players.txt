@@ -1274,7 +1274,7 @@
 10229|Rashee Rice|WR|KC||3|
 10231|Elijah Higgins|TE|ARI||3|
 10232|Michael Wilson|WR|ARI|IR|3|
-10234|Derius Davis|WR|LAC||3|
+10234|Derius Davis|WR|LAC|Questionable|3|
 10235|Roschon Johnson|RB|CHI|Out|3|
 10236|Dalton Kincaid|TE|BUF||3|
 10444|Cedric Tillman|WR|NO||3|
@@ -1361,7 +1361,7 @@
 10956|Dawand Jones|OL|CLE||3|
 10957|Adetomiwa Adebawore|DL|IND||3|
 10958|Dylan Horton|DL|HOU|IR|3|
-10959|Anthony Bradford|OL|SEA||3|
+10959|Anthony Bradford|OL|SEA|Questionable|3|
 10960|Jake Andrews|OL|HOU||3|
 10961|Blake Freeland|OL|NYJ||3|
 10962|Kelee Ringo|DB|PHI||3|
@@ -2034,7 +2034,7 @@
 12645|David Walker|LB|TB||1|DL,LB
 12646|Barrett Carter|LB|CIN||1|
 12647|Billy Bowman Jr.|DB|ATL|Out|1|
-12648|Cody Simon|LB|ARI||1|
+12648|Cody Simon|LB|ARI|Questionable|1|
 12649|C.J. West|DT|SF|Questionable|1|
 12650|Danny Stutsman|LB|NO||1|
 12651|Ty Robinson|DT|PHI||1|
@@ -2530,7 +2530,7 @@
 13532|Bobby Jamison-Travis|DL|NYG||0|
 13533|Barion Brown|WR|NO||0|
 13534|Alex Harkey|OT|LAC||0|
-13535|Logan Taylor|G|LAC||0|
+13535|Logan Taylor|G|LAC|Questionable|0|
 13536|Matt Gulbin|OL|WAS||0|
 13537|Micah Morris|G|PHI||0|
 13538|DJ Campbell|G|MIA||0|
