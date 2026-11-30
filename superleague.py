@@ -700,7 +700,8 @@ def season_pm(s, pool=None, key="pm"):
     for x in starts_pm(s):
         if pool is not None and x["i"] not in pool: continue
         if x.get("w", 0) > s.L.get("regular_season_weeks", 14): continue      # MVP / ROTY / Best Undrafted are regular season only
-        v = (x["war"] / s.wpp if key == "par" else x.get(key, x["pm"])); tot[x["i"]] += v      # par: points above replacement (WAR in points); gs[x["i"]] += 1; pts[x["i"]] += x["p"]; teams[x["i"]].add(s.M[x["r"]]); best[x["i"]] = max(best[x["i"]], v)
+        v = (x["war"] / s.wpp if key == "par" else x.get(key, x["pm"]))       # par: points above replacement (WAR in points)
+        tot[x["i"]] += v; gs[x["i"]] += 1; pts[x["i"]] += x["p"]; teams[x["i"]].add(s.M[x["r"]]); best[x["i"]] = max(best[x["i"]], v)
     return tot, gs, pts, teams, best
 
 def doc_season_mvp(s):
