@@ -2281,7 +2281,7 @@
 13172|Keyon Martin|CB|BAL||1|
 13173|Jimmy Holiday|WR|KC|IR|1|
 13174|Cooper McDonald|LB|KC||1|
-13176|Ale Kaho|LB|WAS||1|
+13176|Ale Kaho|LB|WAS|Questionable|1|
 13179|Ja'seem Reed|WR|CAR||1|
 13181|Payton Page|DT|NYJ||1|
 13195|Jahfari Harvey|DE|||1|
