@@ -212,8 +212,8 @@ Both teams are still alive on the fringe, Thomas at 16.9% to make the playoffs a
 {p:9509} gave {t:2} **25.3** on Sunday, but this one was effectively over after Thanksgiving. The 59.18-point margin is the third-biggest blowout of the season. {t:6} is 6-6 and up to 74.6% to make the playoffs. Jesse is 7-5, and his bye odds sit at 43.9%.
 =====
 slug: w12-monday-trade
-title: Zack Sells the Bears for Jefferson. Nick Buys Them, Then Needs McMillan Tonight.
-dek: Four days after Williams and Odunze made the biggest play in league history for Zack, both are Nick's. Monday night decides whether Nick's week ends in a win.
+title: Two Bears for a Viking
+dek: Four days after the biggest play in league history, Zack ships both men who made it to Nick for Justin Jefferson. Nick's week still comes down to McMillan tonight.
 week: 12
 kind: feature
 teams: 3,4,1
