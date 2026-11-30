@@ -923,6 +923,25 @@ def apply_live(s, T, TEAM, proj):
     LM = live_margins(os.path.join(globals().get("DATA_DIR", "data"), "pbp"))
     ir = set().union(*[set(v) for v in getattr(s, "reserve", {}).values()]) if getattr(s, "reserve", None) else set()
     tm_of = lambda i: (s.PL.get(i, {}).get("team") if i.isdigit() else i) or ""
+    # who a player belongs to THIS week: a player moved after his NFL game kicked off stays with the team that had him at kickoff
+    # (Saquon, traded Friday after playing Thursday for Ben: Ben's this week, not on Jason's bench). Moved before kickoff: the new team's.
+    KO = {}
+    for x in rows(os.path.join(globals().get("DATA_DIR", "data"), "schedule.txt")):
+        if x and x[0] == str(w):
+            for t_ in (x[2], x[3]): KO[t_] = x[1]
+    for x in sorted([x for x in s.tx if x["w"] == w and x["status"] == "complete" and x["when"]], key=lambda x: x["when"]):
+        frm = {i: r for i, r in x["drops"]}
+        for i, to in x["adds"]:
+            ko = KO.get(tm_of(i))
+            if not ko or ko >= x["when"] or i not in frm: continue          # moved before his game: the new team's this week
+            src = frm[i]
+            if (w, to) in TEAM and i in TEAM[(w, to)]["all"]: TEAM[(w, to)]["all"] = [j for j in TEAM[(w, to)]["all"] if j != i]
+            if (w, src) in TEAM and i not in TEAM[(w, src)]["all"]: TEAM[(w, src)]["all"] = TEAM[(w, src)]["all"] + [i]
+        added = {i for i, _ in x["adds"]}
+        for i, src in x["drops"]:                                       # dropped after his game: still on that bench for this week
+            ko = KO.get(tm_of(i))
+            if i in added or not ko or ko >= x["when"]: continue
+            if (w, src) in TEAM and i not in TEAM[(w, src)]["all"]: TEAM[(w, src)]["all"] = TEAM[(w, src)]["all"] + [i]
     for r, lu in LV["lu"].items():
         if (w, r) not in TEAM: continue
         t = TEAM[(w, r)]
