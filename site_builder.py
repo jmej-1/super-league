@@ -1698,11 +1698,11 @@ class Site:
                     ps = s.pos(i); pm = p - med[w][ps]; wv = (p - R.at(w, ps)) * wpp
                     for P in PX_(i):
                         add(f"p_start_{P}", p, fp(p), r, [r], p=i, o=o, w=w, u=G_(w, a, b))
-                        add(f"p_pm_{P}", pm, f"{pm:+.1f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b), x=f"{fp(p)} pts")
-                        add(f"p_war1_{P}", wv, f"{wv:+.2f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b), x=f"{fp(p)} pts")
+                        add(f"p_pm_{P}", round(pm, 1), f"{pm:+.1f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b), x=f"{fp(p)} pts")
+                        add(f"p_war1_{P}", round(wv, 2), f"{wv:+.2f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b), x=f"{fp(p)} pts")
                         add(f"p_startlo_{P}", -p, fp(p), r, [r], p=i, o=o, w=w, u=G_(w, a, b))
-                        add(f"p_pmlo_{P}", -pm, f"{pm:+.1f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b), x=f"{fp(p)} pts")
-                        add(f"p_war1lo_{P}", -wv, f"{wv:+.2f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b), x=f"{fp(p)} pts")
+                        add(f"p_pmlo_{P}", -round(pm, 1), f"{pm:+.1f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b), x=f"{fp(p)} pts")
+                        add(f"p_war1lo_{P}", -round(wv, 2), f"{wv:+.2f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b), x=f"{fp(p)} pts")
                     cr_ = PC_.get((w, r, i)) if yr == s_.yr else None; cl_ = CL_.get((w, r, i)) if yr == s_.yr else None
                     for X in (agg_t[(i, r)], agg_p[i]):
                         if cr_: X["wpa"] = X.get("wpa", 0.0) + cr_[0]; X["cpa"] = X.get("cpa", 0.0) + cr_[1]
@@ -1734,11 +1734,11 @@ class Site:
                     p = lv["played"][i]; ps = s.pos(i); wv = (p - R.at(LW, ps)) * wpp; pm = p - PMv.get(ps, 0)
                     for P in PX_(i):
                         add(f"p_start_{P}", p, fp(p), r, [r], p=i, o=o, w=LW, u=u)
-                        add(f"p_pm_{P}", pm, f"{pm:+.1f}", r, [r], p=i, o=o, w=LW, u=u, x=f"{fp(p)} pts")
-                        add(f"p_pmlo_{P}", -pm, f"{pm:+.1f}", r, [r], p=i, o=o, w=LW, u=u, x=f"{fp(p)} pts")
-                        add(f"p_war1_{P}", wv, f"{wv:+.2f}", r, [r], p=i, o=o, w=LW, u=u, x=f"{fp(p)} pts")
+                        add(f"p_pm_{P}", round(pm, 1), f"{pm:+.1f}", r, [r], p=i, o=o, w=LW, u=u, x=f"{fp(p)} pts")
+                        add(f"p_pmlo_{P}", -round(pm, 1), f"{pm:+.1f}", r, [r], p=i, o=o, w=LW, u=u, x=f"{fp(p)} pts")
+                        add(f"p_war1_{P}", round(wv, 2), f"{wv:+.2f}", r, [r], p=i, o=o, w=LW, u=u, x=f"{fp(p)} pts")
                         add(f"p_startlo_{P}", -p, fp(p), r, [r], p=i, o=o, w=LW, u=u)
-                        add(f"p_war1lo_{P}", -wv, f"{wv:+.2f}", r, [r], p=i, o=o, w=LW, u=u, x=f"{fp(p)} pts")
+                        add(f"p_war1lo_{P}", -round(wv, 2), f"{wv:+.2f}", r, [r], p=i, o=o, w=LW, u=u, x=f"{fp(p)} pts")
                     for X in (agg_t[(i, r)], agg_p[i]):
                         ns_ = getattr(s, "NS", {}).get(LW, {}).get(i, {}); X["ptd"] = X.get("ptd", 0) + int(ns_.get("pass_td", 0)); X["std"] = X.get("std", 0) + int(ns_.get("rush_td", 0)) + int(ns_.get("rec_td", 0))
                         X["pts"] += p; X["war"] += wv; X["pm"] += pm; X["g"] += 1; X["gl"] = X.get("gl", 0) + 1; X["by"][r] += 1
@@ -1763,7 +1763,7 @@ class Site:
                     A = lambda k, v, t, x, tb=0.0, sq="seq": add(f"{pre_}_{k}_{P}", v, t, r, rs_bn if sq == "bseq" else rs_st, p=i, u=u, x=x, only=only, nfl=s_.nfl_seq(X, i, sq), tb=tb)
                     if g_:
                         gp = g_ * 1e-6          # ties on totals go to fewer games played; ties on rates go to more games played
-                        A("pts", pts_ - gp, fp(pts_), f"{g_} starts"); A("pm", X["pm"] - gp, f"{X['pm']:+.1f}", f"{g_} starts"); A("war", X["war"] - gp, f"{X['war']:+.2f}", f"{g_} starts")
+                        A("pts", pts_ - gp, fp(pts_), f"{g_} starts"); A("pm", round(X["pm"], 1), f"{X['pm']:+.1f}", f"{g_} starts"); A("war", round(X["war"], 2), f"{X['war']:+.2f}", f"{g_} starts")   # equal as shown = a tie
                         wl_ = f"{X['wins']}-{gw_ - X['wins']}"; wp_ = X["wins"] / gw_ if gw_ else 0.0; ls_ = gw_ - X["wins"]
                         A("wins", X["wins"] + wp_ * 1e-4, str(X["wins"]), wl_)                 # ties on wins: the better win % holds it
                         A("loss", ls_ + (1 - wp_) * 1e-4, str(ls_), wl_)                       # ties on losses: the worse win % holds it
@@ -1774,18 +1774,18 @@ class Site:
                         if g_ >= TH_[pre_]:
                             A("ppg", pts_ / g_ + gp * 1e-2, fp(pts_ / g_), f"{g_} starts"); A("ppglo", -pts_ / g_ + gp * 1e-2, fp(pts_ / g_), f"{g_} starts")
                             A("ptslo", -pts_ + gp, fp(pts_), f"{g_} starts")      # fewest points: fewer starts is automatically fewer points, so it needs the bar
-                        A("pmlo", -X["pm"] + gp, f"{X['pm']:+.1f}", f"{g_} starts"); A("warlo", -X["war"] + gp, f"{X['war']:+.2f}", f"{g_} starts")   # PAA and WAR lows are totals that pile up: no minimum
+                        A("pmlo", -round(X["pm"], 1), f"{X['pm']:+.1f}", f"{g_} starts"); A("warlo", -round(X["war"], 2), f"{X['war']:+.2f}", f"{g_} starts")   # PAA and WAR lows are totals that pile up: no minimum
                         if gw_ and gw_ >= TH_[pre_]:    # same 40% bar; ties go to more starts
                             A("wpct", X["wins"] / gw_ + gw_ * 1e-6, pct(X["wins"] / gw_), f"{X['wins']}-{gw_ - X['wins']}")
                             A("wpctlo", -X["wins"] / gw_ + gw_ * 1e-6, pct(X["wins"] / gw_), f"{X['wins']}-{gw_ - X['wins']}")
-                        if gw_ and X["wins"] == gw_: A("unbeat", gw_ + pts_ * 1e-6, f"{gw_}-0", f"{g_} starts")            # perfect: no minimum, the longest one holds it
-                        if gw_ and X["wins"] == 0: A("winless", gw_ - pts_ * 1e-6, f"0-{gw_}", f"{g_} starts")
+                        if gw_ and X["wins"] == gw_: A("unbeat", gw_, f"{gw_}-0", f"{g_} starts")            # perfect: no minimum, the longest one holds it
+                        if gw_ and X["wins"] == 0: A("winless", gw_, f"0-{gw_}", f"{g_} starts")
                         if gw_:                         # supporting cast is a total: no minimum
                             lk_ = X["wins"] - X["xw"]; lx_ = f"{wl_} in his starts, {X['xw']:.1f} from his own play"
                             A("luck", lk_ - gp, f"{lk_:+.1f}", lx_); A("unluck", -lk_ - gp, f"{lk_:+.1f}", lx_)
                         wi_ = X["xw"] - 0.5 * gw_ if gw_ else 0.0
                         if gw_: A("wi", wi_ - gp, f"{wi_:+.2f}", f"{gw_} starts"); A("wilo", -wi_ - gp, f"{wi_:+.2f}", f"{gw_} starts")
-                        if n1: A("top", n1 - g_ * 1e-4, str(n1), f"of {g_} starts")          # ties: fewer starts wins (a higher rate)
+                        if n1: A("top", n1, str(n1), f"of {g_} starts")          # ties stay ties
                         if X.get("hasp", 0) >= 4 and pre_ == "py":    # clutch: the wins his plays added beyond what his points alone are worth
                             A("wpa", X["cw"] - gp, f"{X['cw']:+.2f}", f"{g_} starts"); A("wpalo", -X["cw"] - gp, f"{X['cw']:+.2f}", f"{g_} starts")
                             A("cpa", X.get("cpa", 0.0) - gp, f"{X.get('cpa', 0.0) * 100:+.2f}%", f"{g_} starts")
