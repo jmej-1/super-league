@@ -4772,7 +4772,17 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         body = re.sub(r'id="(wk\d+)"', lambda m: f'id="{me.replace("/", "-")}-{m.group(1)}"', body)
         if me.startswith("game/") and "\n" in body.lstrip("\n"):      # game pages load when opened: the chrome stays here, the rest is its own file
             b0 = body.lstrip("\n"); cut = b0.index("\n"); chrome_, rest = b0[:cut + 1], b0[cut + 1:]
-            nm_ = me.split("/", 1)[1]; GP_FILES[f"gp/{nm_}.html"] = rest
+            nm_ = me.split("/", 1)[1]
+            # each chart card appears once in a JSON list at the end; the element keeps data-card="#n" (half the page was repeats)
+            import html as _h, json as _j
+            cl_, ix_ = [], {}
+            def _ref(m):
+                v = _h.unescape(m.group(1))
+                if v not in ix_: ix_[v] = len(cl_); cl_.append(v)
+                return f'data-card="#{ix_[v]}"'
+            rest = re.sub(r'data-card="([^"]*)"', _ref, rest)
+            if cl_: rest += '<script type="application/json" class="gpcards">' + _j.dumps(cl_, separators=(",", ":")).replace("</", "<\\/") + "</script>"
+            GP_FILES[f"gp/{nm_}.html"] = rest
             import hashlib; v_ = hashlib.md5(rest.encode()).hexdigest()[:8]
             pages.append(f'<div class="pg" data-p="{me}" data-t="{title}" data-src="/gp/{nm_}.html?v={v_}" hidden>{chrome_}<div class="gpb"><main class="wrap"><p class="muted gpl">Loading the game...</p></main></div></div>')
             continue
@@ -4814,11 +4824,13 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     document.addEventListener('mousemove',function(e){ if(!drag) return; drag.el.scrollLeft=drag.l-(e.clientX-drag.x); endmark(drag.el); });
     document.addEventListener('mouseup',function(){ drag=null; });
   })();
+  // a card's HTML: inline, or '#n' into the list a lazily loaded game page carries
+  function cardOf(el){ var v=el.getAttribute('data-card')||''; if(v.charAt(0)!=='#') return v; var b=el.closest('.gpb'); return (b&&b._cards&&b._cards[+v.slice(1)])||''; }
   function gpLoad(pg,cb){ var src=pg.getAttribute('data-src'); if(!src){ if(cb) cb(); return; }
     if(pg._ld){ if(cb) pg._ld.push(cb); return; } pg._ld=cb?[cb]:[];
     fetch(src).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); }).then(function(t){
       if(/^\\s*<!DOCTYPE/i.test(t)) throw new Error('not a game page');          // the site fallback, not the file: don't nest the whole site
-      if(!pg.hasAttribute('data-src')) return; var box=pg.querySelector('.gpb'); box.innerHTML=t; pg.removeAttribute('data-src'); fixLinks(box);
+      if(!pg.hasAttribute('data-src')) return; var box=pg.querySelector('.gpb'); box.innerHTML=t; var cj=box.querySelector('script.gpcards'); if(cj){ try{ box._cards=JSON.parse(cj.textContent); }catch(e){ box._cards=[]; } cj.remove(); } pg.removeAttribute('data-src'); fixLinks(box);
       var q=pg._ld; pg._ld=null; q.forEach(function(f){ f(); }); })
     .catch(function(){ pg._ld=null; var l=pg.querySelector('.gpl'); if(l) l.innerHTML='Couldn\\'t load this game. <a href="">Try again</a>'; }); }
   // warm a game page as soon as a link to it is pointed at or touched, so it's usually there by the click
@@ -4903,7 +4915,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   });
   function showCard(hz){
     var box=hz.closest('.lchart'), c=box.querySelector('.lcard'), svg=hz.ownerSVGElement, g=svg.querySelector('.guide');
-    var x=parseFloat(hz.getAttribute('data-x')); c.innerHTML=hz.getAttribute('data-card')+'<button type="button" class="cx" aria-label="Close">&times;</button>'; c.hidden=false;
+    var x=parseFloat(hz.getAttribute('data-x')); c.innerHTML=cardOf(hz)+'<button type="button" class="cx" aria-label="Close">&times;</button>'; c.hidden=false;
     c.style.left=Math.min(Math.max(x,18),82)+'%';
     var vx=svg.viewBox.baseVal.width*x/100; g.setAttribute('x1',vx); g.setAttribute('x2',vx); g.setAttribute('opacity','.5');
   }
@@ -4925,7 +4937,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   function showWp(d){
     var box=d.closest('.wpc'), c=box.querySelector('.wpcard');
     [].forEach.call(box.querySelectorAll('.wpd.on'),function(x){x.classList.remove('on');});
-    d.classList.add('on'); c.innerHTML=d.getAttribute('data-card');
+    d.classList.add('on'); c.innerHTML=cardOf(d);
     var svg=d.ownerSVGElement, gl=svg&&svg.querySelector('.wpg');
     [].forEach.call(box.querySelectorAll('.wpg'),function(l){ if(l!==gl) l.setAttribute('opacity','0'); });
     if(gl){ var vb=svg.viewBox.baseVal, gx=vb.width*parseFloat(d.getAttribute('data-x'))/100; gl.setAttribute('x1',gx); gl.setAttribute('x2',gx); gl.setAttribute('opacity','1'); }
@@ -4969,7 +4981,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   document.addEventListener('pointercancel',function(){ scr=null; });
   document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('wpd')){e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));} });
   var pc=document.createElement('div'); pc.className='pcard'; pc.hidden=true; pc.innerHTML='<div class="in" role="dialog" aria-modal="true"></div>'; document.body.appendChild(pc);
-  function openCard(el){ pc.firstChild.innerHTML=el.getAttribute('data-card')+'<button type="button" class="x">Close</button>'; pc.hidden=false; pc.querySelector('.x').focus(); }
+  function openCard(el){ pc.firstChild.innerHTML=cardOf(el)+'<button type="button" class="x">Close</button>'; pc.hidden=false; pc.querySelector('.x').focus(); }
   document.addEventListener('click',function(e){
     if(!pc.hidden && (e.target===pc || (e.target.closest&&e.target.closest('.pcard .x')))){pc.hidden=true;return;}
     var t=e.target.closest&&e.target.closest('[data-card].tap'); if(t&&!e.target.closest('a')){openCard(t);}
