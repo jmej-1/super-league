@@ -1663,7 +1663,7 @@
 11722|Adisa Isaac|DE|BAL|Questionable|2|
 11723|Dominick Puni|OL|SF|Questionable|2|
 11724|Trevin Wallace|LB|NYJ|Out|2|
-11725|Jarrian Jones|DB|JAX|Questionable|2|
+11725|Jarrian Jones|DB|JAX|Out|2|
 11726|Kamren Kinchens|DB|LAR||2|
 11727|Payton Wilson|LB|PIT||2|
 11728|Jaden Hicks|DB|KC||2|
