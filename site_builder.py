@@ -1795,7 +1795,7 @@ class Site:
                             return bst
                         for k_, want_, nm_ in (("wstreak", 1, "won"), ("lstreak", 0, "lost")):
                             n_, a_, b_ = streak_(want_)
-                            if n_ >= 2: A(k_, n_, str(n_), f"Weeks {a_}-{b_}, {nm_} all {n_} starts")
+                            if n_ >= 2: A(k_, n_, str(n_), f"Weeks {a_}-{b_}")
                         if gw_:                         # supporting cast is a total: no minimum
                             lk_ = X["wins"] - X["xw"]; lx_ = f"{wl_} in his starts, {X['xw']:.1f} from his own play"
                             A("luck", lk_ - gp, f"{lk_:+.1f}", lx_); A("unluck", -lk_ - gp, f"{lk_:+.1f}", lx_)
