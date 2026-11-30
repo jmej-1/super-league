@@ -1659,7 +1659,7 @@ class Site:
         med = {w: s.pos_median(w) for w in s.weeks}
         # season and career totals: league-wide = the player's whole season (every team he started for);
         # one manager's view = only what he did for that team
-        top = defaultdict(Counter)                     # weeks as the #1 starter at his position
+        top = defaultdict(Counter); toprk = defaultdict(Counter)        # weeks as the #1 starter at his position / the #1 rookie
         for w in s.weeks:
             best = {}
             for r, d in s.W[w].items():
@@ -1668,6 +1668,11 @@ class Site:
                     elif i != "0" and p == best.get(s.pos(i), (-1e9, []))[0]: best[s.pos(i)][1].append((i, r))
             for _, (p, who_) in best.items():
                 for i, r in who_: top[i][r] += 1
+            rb_ = max([p for d in s.W[w].values() for i, p in d["S"] if i in ROOK_] or [None], key=lambda v: -1e9 if v is None else v)
+            if rb_ is not None:                        # the week's top-scoring rookie starter (for the Rookies book)
+                for r, d in s.W[w].items():
+                    for i, p in d["S"]:
+                        if i in ROOK_ and p == rb_: toprk[i][r] += 1
         if yr == s_.yr:                                   # single plays: what each play did to the win chance (WPA) and the title odds (CPA)
             for w, r, o, _u, when, clk, txt, who, wpa, cpa, *_x in list(s_.play_impacts()) + list(s_.live_plays()):   # points marks count this week's plays as they happen
                 a_, b_ = s_.game_of[(w, r)]; pid = who[0][0]
@@ -1785,7 +1790,8 @@ class Site:
                             A("luck", lk_ - gp, f"{lk_:+.1f}", lx_); A("unluck", -lk_ - gp, f"{lk_:+.1f}", lx_)
                         wi_ = X["xw"] - 0.5 * gw_ if gw_ else 0.0
                         if gw_: A("wi", wi_ - gp, f"{wi_:+.2f}", f"{gw_} starts"); A("wilo", -wi_ - gp, f"{wi_:+.2f}", f"{gw_} starts")
-                        if n1: A("top", n1, str(n1), f"of {g_} starts")          # ties stay ties
+                        n1_ = (sum(toprk[i].values()) if only == "L" else toprk[i][r]) if P == "ROOK" else n1
+                        if n1_: A("top", n1_, str(n1_), f"of {g_} starts")          # ties stay ties
                         if X.get("hasp", 0) >= 4 and pre_ == "py":    # clutch: the wins his plays added beyond what his points alone are worth
                             A("wpa", X["cw"] - gp, f"{X['cw']:+.2f}", f"{g_} starts"); A("wpalo", -X["cw"] - gp, f"{X['cw']:+.2f}", f"{g_} starts")
                             A("cpa", X.get("cpa", 0.0) - gp, f"{X.get('cpa', 0.0) * 100:+.2f}%", f"{g_} starts")
