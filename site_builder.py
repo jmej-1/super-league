@@ -449,7 +449,7 @@ b.ldr{font-weight:800;color:var(--ink);box-shadow:inset 0 -3px 0 var(--flag)} i.
 .hrstrip{display:flex;gap:28px;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid rgba(226,174,42,.35)}.hrstrip div{display:flex;align-items:baseline;gap:8px}.hrstrip b{font:900 26px/1 var(--disp);color:var(--chalk)}.hrstrip span{font-size:13px;color:#B8C2D6}
 .hrgh{font:700 12px var(--body);color:var(--flag);margin:6px 0 6px;letter-spacing:.02em}.hrl{display:flex;flex-direction:column;margin-bottom:12px}
 a.hrr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid rgba(255,255,255,.08);text-decoration:none;color:var(--chalk)}a.hrr:hover .hrn b{text-decoration:underline;text-decoration-color:var(--flag)}
-.hrsec .hrr.hrw{display:block;padding:11px 0;border-top:1px solid rgba(255,255,255,.08)}.hrw .hrm:hover .hrn b{text-decoration:underline;text-decoration-color:var(--flag)}.hrw .hrm{display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;color:var(--chalk)}.hrals{display:block;font-size:12px;color:rgba(255,255,255,.6);margin-top:3px}.hrals .hrx{margin-left:6px;font-weight:700;color:var(--flag)}
+.hrsec .hrr.hrw{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:16px;padding:11px 0;border-top:1px solid rgba(255,255,255,.08)}.hrw .hrv{align-self:center;text-decoration:none}.hrw .hrm:hover .hrn b{text-decoration:underline;text-decoration-color:var(--flag)}.hrw .hrm{text-decoration:none;color:var(--chalk)}.hrsub{display:flex;align-items:center;gap:6px;margin-top:2px}.hrsub small{margin:0!important}.hrw .hrn b{display:block}.hrsub .hrx{font:700 10.5px/1 var(--body);letter-spacing:.02em;color:var(--flag);border:1px solid rgba(226,174,42,.55);border-radius:3px;padding:3px 6px;text-decoration:none}.hrsub .hrx:hover{background:var(--flag);color:var(--ink)}
 .hrn{display:flex;flex-direction:column;min-width:0}.hrn b{font:600 15px var(--body);color:var(--chalk)}.hrn small{font-size:12px;color:#9FAAC0;margin-top:2px;display:flex;align-items:center;gap:8px}.hrtie{font-style:normal;font-weight:700;font-size:11px;color:var(--turf);background:#B8C2D6;border-radius:3px;padding:0 5px}
 .hrv{font:800 26px/1 var(--disp);color:var(--flag);white-space:nowrap}
 @media(max-width:560px){.hrstrip{gap:16px;flex-wrap:wrap}.hrstrip b{font-size:22px}.hrv{font-size:22px}.hrn b{font-size:14px}}
@@ -5239,6 +5239,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var D=recData(pg).L, X=D.all==='='?D[Object.keys(D).filter(function(k){return k!=='all';})[0]]:D.all;
     var one=D.all==='=', rows=[], PO={'Single game':0,'Single play':1,'Season':2,'Career':3}, n=0;
     var SC=[['ALL','League'],[d.p,d.p]].concat(d.rk?[['ROOK','Rookie']]:[]);
+    var GL={'Single game':'single game','Single play':'single play','Season':'season','Career':'career'}, seen={};      // names used in more than one group get the group in parentheses
+    BOOK.player.forEach(function(g){ g[1].forEach(function(c){ seen[c[1]]=(seen[c[1]]||0)+1; }); });
     BOOK.player.forEach(function(g){ if((one||yr)&&g[0]==='Career') return; g[1].forEach(function(c){ n++;
       var got=[];
       SC.forEach(function(pp){ var L=X[c[0]+'_'+pp[0]]; if(!L||!L.length) return;
@@ -5248,10 +5250,10 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var top=got[0], m=top.e, sc_=top.k;
       var when=(g[0]==='Single game'||g[0]==='Single play')?'Week '+m[4]+', '+m[5]:(g[0]==='Season'?m[5]+' season':'Career');
       var nm=function(k){ return k==='ALL'?c[1]:c[1].replace('the #1 at his position','the #1 '+(k==='ROOK'?'rookie':d.p)); };
-      var also=got.slice(1).map(function(x){ return '<a class="hrx" href="#/records/player/'+c[0]+'_'+x.k+'">'+esc(x.lab)+'</a>'; }).join('');
+      var also=got.slice(1).map(function(x){ return '<a class="hrx" href="#/records/player/'+c[0]+'_'+x.k+'" title="Also the '+esc(x.lab)+' record">'+esc(x.lab)+'</a>'; }).join('');
       rows.push({k:sc_, ks:got.map(function(x){return x.k;}), po:PO[g[0]]!=null?PO[g[0]]:9, n:n,
-        h:'<div class="hrr hrw"><a class="hrm" href="#/records/player/'+c[0]+'_'+sc_+'"><span class="hrn"><b>'+esc((g[0]==='Single play'?'Single play: ':'')+nm(sc_))+'</b><small>'+when+(top.tie?'<i class="hrtie">Shared</i>':'')+'</small></span><span class="hrv">'+esc(m[0])+'</span></a>'
-          +(also?'<span class="hrals">Also the '+(got.length>2?'records':'record')+' for '+also+'</span>':'')+'</div>'}); }); });
+        h:'<div class="hrr hrw"><span class="hrn"><a class="hrm" href="#/records/player/'+c[0]+'_'+sc_+'"><b>'+esc(nm(sc_)+(seen[c[1]]>1&&GL[g[0]]?' ('+GL[g[0]]+')':''))+'</b></a><span class="hrsub"><small>'+when+(top.tie?'<i class="hrtie">Shared</i>':'')+'</small>'+also+'</span></span>'
+          +'<a class="hrv" href="#/records/player/'+c[0]+'_'+sc_+'">'+esc(m[0])+'</a></div>'}); }); });
     if(!rows.length) return '';
     rows.sort(function(a,b){ return (a.po-b.po)||(a.n-b.n); });
     var cnt=function(k){ return rows.filter(function(r){return r.ks.indexOf(k)>=0;}).length; };
