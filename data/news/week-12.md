@@ -231,27 +231,27 @@ Williams averaged 21.16 points across his four starts for Zack. The catch is tha
 ## What Zack got
 Jefferson has been a steady starter for Nick: **10 starts, 113.2 points, 11.32 a start**, with one big week (27.2 in Week 1) and nothing above 15.8 since. He projects for 14.07 in Week 13, against 9.87 for Odunze.
 
-Zack is consolidating two pieces into one receiver, at **95.7%** to make the playoffs.
+Zack is consolidating two pieces into one receiver, at **95.2%** to make the playoffs.
 
 ## What Nick got
 Nick is at **0.8%** to make the playoffs. {p:4881} is on his IR, and he picked up {p:4017} on Thanksgiving, dropping Goff to do it. Williams gives him a quarterback who averaged 21 points a start this season, and Odunze comes with him as his top target.
 
 ## Who it moves
-We ran the rest of the season both ways, with the trade and without it, same 200,000 simulated seasons each time. Jefferson adds about **4 points a week** to Zack's best lineup in a full playoff week, and Nick loses about 3.
+We ran the rest of the season both ways, with the trade and without it, 200,000 simulated seasons each. In a full week with nobody on bye, Jefferson makes Zack's best lineup about **4.8 points** better, and Nick's gets about 4.3 worse.
 
 | Team | Playoffs | Bye | Title |
 |---|---|---|---|
-| {t:3} | 92.7% → **95.2%** | 0.2% → 0.4% | 11.8% → **16.6%** |
-| {t:4} | 1.4% → **0.8%** | 0% | 0.1% → 0.0% |
-| {t:1} | 100% | 75.2% → 73.2% | 37.3% → **35.3%** |
-| {t:2} | 100% | 41.7% → 42.1% | 19.7% → 18.6% |
-| {t:7} | 100% | 66.5% → 67.0% | 12.5% → 11.8% |
-| {t:6} | 73.6% → 72.6% | 0% | 13.7% → 13.1% |
-| {t:10} | 17.5% → 16.6% | 0% | 2.1% → 1.9% |
-| {t:5} | 100% | 16.5% → 17.2% | 1.8% → 1.7% |
-| {t:9} | 14.8% → 14.7% | 0% | 1.0% |
+| {t:3} | 92.7% → **95.2%** | 0.2% → 0.4% | 8.5% → **12.9%** |
+| {t:4} | 1.4% → 0.8% | 0% | 0.1% → 0% |
+| {t:1} | 100% | 75.2% → **73.2%** | 37.8% → **35.9%** |
+| {t:2} | 100% | 41.7% → 42.1% | 19.4% → 18.5% |
+| {t:7} | 100% | 66.5% → 67% | 17.7% → 16.8% |
+| {t:6} | 73.6% → 72.6% | 0% | 11.9% → 11.4% |
+| {t:10} | 17.5% → 16.6% | 0% | 1.1% → 1% |
+| {t:5} | 100% | 16.5% → 17.2% | 2.8% → 2.6% |
+| {t:9} | 14.8% → 14.7% | 0% | 0.8% |
 
-Zack is the big winner: almost five points of title odds, from about 1 in 8 to 1 in 6. Nobody pays more for it than Sammy, who loses two points of title odds and two points of bye odds. A better Zack is a tougher out in December, and Sammy is the favorite he'd have to go through. Jason and Thomas are chasing Zack for the last spots, so a stronger Zack costs them about a point of playoff odds each.
+Zack is the big winner. His title odds go from about 1 in 12 to about 1 in 8, and his playoff odds climb 2.5 points. Nobody outside the trade pays more than Sammy, who drops about two points of title odds and two of bye odds. A better Zack is a tougher out in December, and Sammy is the favorite he'd have to go through. Jason and Thomas are chasing Zack for the last two spots, so a stronger Zack costs each of them about a point of playoff odds.
 
 For Nick, it doesn't move much. His playoff odds were already near zero, and the trade cuts them almost in half.
 
