@@ -1323,7 +1323,7 @@ class Site:
                 for i, _ in d["S"] + d["B"]:
                     if i == "0": continue
                     sR.setdefault(i, Counter())[r] += 1
-                    if s_.team_at(w, i) not in s.byes.get(w, []) and i not in s_.ir_set(r, w, [i]): sA[i] += 1   # weeks he could start: not bye, not IR
+                    if s_.team_at(w, i) not in s.byes.get(w, []): sA[i] += 1   # weeks he could start: everything but byes
         six = sorted(((i, v) for i, v in sE.items() if sN[i] and sN[i] * 2 <= sA[i] and v > 0), key=lambda kv: -kv[1])[:10]
         b6 = block("Sixth Man of the Year race", "Most PAA from a player who started half his rostered weeks or fewer.",
                    six, lambda v: f"{v:+.1f}", "PAA", lambda i: (s_.logo(sR[i].most_common(1)[0][0], pre, "lg"), E(nm(i)), f"Started {sN[i]} of {sA[i]}, " + (f"{len(sR[i])} teams" if len(sR[i]) > 2 else E(" / ".join(s_.TN(r) for r, _ in sR[i].most_common())))),
@@ -2509,8 +2509,7 @@ class Site:
         PO_ = ("QB", "RB", "WR", "TE", "K", "DEF"); MC_ = s_.mvp_counts()
         def avail_(i):              # weeks he could have started: on the roster, not on bye, not on IR
             by_ = [w for w in on[i] if s_.team_at(w, i) in s.byes.get(w, [])]
-            ir_ = [w for w in on[i] if w not in by_ and i in s_.ir_set(r, w, [i])]
-            return len(on[i]) - len(by_) - len(ir_), len(by_), len(ir_)
+            return len(on[i]) - len(by_), len(by_), 0             # IR counts like the bench: the manager could have activated him
         def gsw_(i, g_):
             if not on[i]: return "-"
             av, by_, ir_ = avail_(i)
@@ -2530,7 +2529,7 @@ class Site:
                             f'<td class="r xd {"pos" if edg[i] > 0.05 else "neg" if edg[i] < -0.05 else "muted"}">{f"{edg[i]:+.1f}" if g_ else "-"}</td><td class="r xd">{f"<i>{fp(hi_[i])}</i>" if i in hi_ else "-"}</td><td class="r xd">{fp(bpts[i]) if bpts[i] else "-"}</td><td class="r xd{" neg" if lob[i] > 0.05 else ""}">{f"{lob[i]:.1f}" if lob[i] > 0.05 else "-"}</td><td class="r xd">{MC_[1][(i, r)] or "-"}</td><td class="r xd">{MC_[3][(i, r)] or "-"}</td></tr>')
         th_ = lambda k, lab, c="r": f'<th class="{c} srt" data-k="{k}" tabindex="0" role="button">{lab}</th>'
         roster_all = (f'<div class="rtog chips" role="group" aria-label="Roster view"><button type="button" data-m="pos" aria-pressed="true">By position</button><button type="button" data-m="all" aria-pressed="false">All</button></div>'
-                      f'<div class="scroll"><table class="rost" data-m="pos" data-k="war" data-d="-1" style="min-width:0"><thead><tr><th class="pcol srt" data-k="pos" tabindex="0" role="button">Pos</th>{th_("n", "Player", "")}{th_("stint", "Stint", "")}{th_("gs", '<span class="tip" tabindex="0" data-tip="Weeks he started, of the weeks he could have: on this roster, not on bye or IR.">Started</span>')}'
+                      f'<div class="scroll"><table class="rost" data-m="pos" data-k="war" data-d="-1" style="min-width:0"><thead><tr><th class="pcol srt" data-k="pos" tabindex="0" role="button">Pos</th>{th_("n", "Player", "")}{th_("stint", "Stint", "")}{th_("gs", '<span class="tip" tabindex="0" data-tip="Weeks he started, of the weeks he could have: on this roster, not on bye.">Started</span>')}'
                       f'{th_("war", "WAR")}{th_("pts", "Pts")}{th_("avg", "Avg")}{th_("edge", "PAA", "r xd")}{th_("best", "High", "r xd")}{th_("bench", "Bench pts", "r xd")}{th_("lob", "Left on bench", "r xd")}{th_("wmvp", "Wk MVP", "r xd")}{th_("gmvp", "Gm MVP", "r xd")}</tr></thead><tbody>{"".join(ros_rows)}</tbody></table></div>'
                       f'<p class="note">Everyone on the team for at least one week\'s games in {yr} (started or on the bench). Players added and dropped between games are in Moves. Bold = on the roster now. Pts and Avg are from starts. High = his best single start. Left on bench = points the team missed by benching him in weeks he should have started. Wk MVP = Week MVP awards, Gm MVP = top player on the winning side of a game, both for this team. Started = weeks started of the weeks he was available (on the roster, not on bye or IR). Tap a column to sort.</p>')
         tabs = [("overview", "Overview"), ("schedule", "Schedule"), ("roster", "Roster"), ("moves", "Moves"), ("lineups", "Lineups")]
@@ -5018,8 +5017,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     M.forEach(function(m){ h+='<tr><td>'+(m[3]?glink(m[1],m[2],m[3],'Week '+m[1]+', '+m[0]):'Week '+m[1]+', '+m[0])+'</td><td>'+tlink(m[2])+'</td><td class="r big">'+fpt(m[4])+'</td></tr>'; });
     return h+'</tbody></table></div></section>';
   }
-  // a week he could have been started: on the roster, not on bye, not on IR. 'Started X of Y' counts these everywhere.
-  function canStart(S,x){ return x[1]&&!x[7]&&(S.irw||[]).indexOf(x[0])<0; }
+  // a week he could have been started: on the roster and not on bye (IR counts like the bench). 'Started X of Y' counts these everywhere.
+  function canStart(S,x){ return x[1]&&!x[7]; }
   function stintsHTML(d, ys, id, car){
     // reference-site style: one row per Super League team each season; a season with 2+ teams gets a total row on top
     var body='', any=false, FL={};
@@ -5054,7 +5053,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       else { var u=runs[0]; body+='<tr class="sttot"><td>'+yl+'</td><td>'+tnl(u.r)+'</td><td class="c">'+lg(u.nts)+'</td>'+cells(agg(u.ws),1)+'</tr>'; }
     });
     var key=(FL.b||FL.i?'<div class="zkey" style="margin-top:8px">'+(FL.b?'<span><b class="ldr">Bold</b> led the league</span>':'')+(FL.i?'<span><i class="ldp">Italic</i> led all '+esc(d.p)+'s</span>':'')+'</div>':'');
-    return any?'<section><h2>'+(car?'By season':'Season')+'</h2><div class="scroll"><table class="stint" style="min-width:0"><thead><tr><th>Year</th><th>Team</th><th class="c">NFL</th><th class="c"><span class="tip" tabindex="0" data-tip="Weeks he started, of the weeks he could have: on that roster, not on bye or IR.">Started</span></th><th class="c">Record</th><th class="r">Pts</th><th class="r">PPG</th><th class="r">WAR</th><th class="r">PAA</th><th class="r">Win Impact</th></tr></thead><tbody>'+body+'</tbody></table></div>'+key+'</section>':'';
+    return any?'<section><h2>'+(car?'By season':'Season')+'</h2><div class="scroll"><table class="stint" style="min-width:0"><thead><tr><th>Year</th><th>Team</th><th class="c">NFL</th><th class="c"><span class="tip" tabindex="0" data-tip="Weeks he started, of the weeks he could have: on that roster, not on bye.">Started</span></th><th class="c">Record</th><th class="r">Pts</th><th class="r">PPG</th><th class="r">WAR</th><th class="r">PAA</th><th class="r">Win Impact</th></tr></thead><tbody>'+body+'</tbody></table></div>'+key+'</section>':'';
   }
   document.addEventListener('click',function(e){ var r=e.target.closest&&e.target.closest('tr.sty'); if(!r) return; var b=r.parentNode; b.classList.toggle('open'); r.setAttribute('aria-expanded',b.classList.contains('open')); }, true);
   document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('sty')){ e.preventDefault(); e.target.click(); } });
@@ -5099,7 +5098,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var h='<section class="field"><div class="wrap"><a class="back" href="#/players">All players</a><h1>NFL teams</h1><p class="lede">All 32 teams by what their players have done on Super League rosters. Tap a column to sort.</p></div></section>';
     h+='<div class="tchips wrap"><div class="chips"><a class="'+(yr==='all'?'nx':'')+'" href="#/nfl/all">All-time</a>'+yrs.map(function(y){ return '<a class="'+(yr===y?'nx':'')+'" href="#/nfl/'+y+'">'+y+'</a>'; }).join('')+'</div></div><main class="wrap">';
     h+='<section><div class="scroll"><table class="srtab nflt" style="min-width:0"><thead><tr>'+th('Team','',0)+th('WAR','r',1,1)+th('PAA','r',2)+th('Pts started','r',3)
-      +'<th class="r srt" data-c="4" data-s="n" tabindex="0" role="button"><span class="tip" tabindex="0" data-tip="Starts, of the weeks their players could have started: on a Super League roster, not on bye or IR.">Started</span></th>'+th('Players','r',5)+th('On rosters now','r',6)+'<th>Best player</th></tr></thead><tbody>';
+      +'<th class="r srt" data-c="4" data-s="n" tabindex="0" role="button"><span class="tip" tabindex="0" data-tip="Starts, of the weeks their players could have started: on a Super League roster, not on bye.">Started</span></th>'+th('Players','r',5)+th('On rosters now','r',6)+'<th>Best player</th></tr></thead><tbody>';
     ks.forEach(function(t){ var a=T[t], tp=a.top;
       h+='<tr class="'+(a.pl?'':'bn')+'"><td data-v="'+esc(NFLN[t].toLowerCase())+'"><a class="pn" href="#/nfl/'+t+'"><i class="nfl nflm N'+t+'"></i> <b>'+esc(NFLN[t])+'</b></a></td>'
         +'<td class="r '+cv(a.war)+'" data-v="'+a.war+'">'+(a.gs?sgn(+a.war.toFixed(2)):'-')+'</td><td class="r '+cv(a.edge)+'" data-v="'+a.edge+'">'+(a.gs?(a.edge>=0?'+':'')+a.edge.toFixed(1):'-')+'</td>'
@@ -5134,7 +5133,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var cv=function(v){ return v>0.005?'pos':(v<-0.005?'neg':'muted'); }, th=function(lab,c,k,def){ return '<th class="'+c+' srt" data-c="'+k+'" tabindex="0" role="button"'+(def?' aria-sort="descending"':'')+'>'+lab+'</th>'; };
     if(tab==='players'){
       ids.sort(function(a,b){ return agg[b].war-agg[a].war; });
-      h+='<section><div class="scroll"><table class="srtab nflt" style="min-width:0"><thead><tr>'+th('Player','',0)+th('Pos','c',1)+th('Team','',2)+th('WAR','r',3,1)+th('Pts','r',4)+th('Avg','r',5)+th('PAA','r nx',6)+'<th class="r srt" data-c="7" tabindex="0" role="button"><span class="tip" tabindex="0" data-tip="Weeks he started, of the weeks he could have: on a Super League roster, not on bye or IR.">Started</span></th></tr></thead><tbody>';
+      h+='<section><div class="scroll"><table class="srtab nflt" style="min-width:0"><thead><tr>'+th('Player','',0)+th('Pos','c',1)+th('Team','',2)+th('WAR','r',3,1)+th('Pts','r',4)+th('Avg','r',5)+th('PAA','r nx',6)+'<th class="r srt" data-c="7" tabindex="0" role="button"><span class="tip" tabindex="0" data-tip="Weeks he started, of the weeks he could have: on a Super League roster, not on bye.">Started</span></th></tr></thead><tbody>';
       ids.forEach(function(i){ var d=PD[i], a=agg[i], avg=a.gs?a.pts/a.gs:null, cur=d.o&&d.t===ab;
         h+='<tr class="'+(cur?'':'bn')+'"><td data-v="'+esc(d.n.toLowerCase())+'"><a class="pn" href="#/player/'+i+'">'+(cur?'<b>'+esc(d.n)+'</b>':esc(d.n))+'</a>'+ij(d.j)+'</td><td class="c" data-v="'+['QB','RB','WR','TE','K','DEF'].indexOf(d.p)+'">'+esc(d.p)+'</td>'
           +'<td data-v="'+(d.o?esc(TM[d.o][0].toLowerCase()):'zzz')+'">'+tlink(d.o)+'</td><td class="r '+cv(a.war)+'" data-v="'+a.war+'">'+(a.gs?sgn(+a.war.toFixed(2)):'-')+'</td><td class="r big" data-v="'+a.pts+'">'+(a.gs?fpt(a.pts):'-')+'</td>'
