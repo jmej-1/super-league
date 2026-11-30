@@ -258,7 +258,7 @@
 3888|Lucas Patrick|G|WAS||10|OG,OL
 3973|Myles Garrett|DE|LAR||9|
 3976|Mitchell Trubisky|QB|TEN||9|
-4017|Deshaun Watson|QB|CLE|Questionable|9|
+4017|Deshaun Watson|QB|CLE|Out|9|
 4018|Joe Mixon|RB||Questionable|9|
 4032|Jonathan Allen|DT|CIN||9|
 4033|David Njoku|TE|LAC||9|
@@ -475,7 +475,7 @@
 5865|Dre'Mont Jones|DE|NE||7|
 5867|Dalton Risner|G|CIN|Out|7|
 5869|Michael Jordan|G|BAL||7|OG,OL
-5870|Daniel Jones|QB|||7|
+5870|Daniel Jones|QB|ATL||7|
 5871|Zach Allen|DE|DEN||7|
 5872|Deebo Samuel Sr.|WR|SF|Questionable|7|
 5875|Erik McCoy|OL|NO||7|
@@ -699,12 +699,12 @@
 7021|Rico Dowdle|RB|PIT||6|
 7023|Willie Gay Jr.|LB|MIA|Questionable|6|
 7036|Terrell Burgess|DB|TEN|Out|6|
-7039|Cody White|WR|||6|
+7039|Cody White|WR|MIN||6|
 7041|Robert Hunt|OL|CAR||6|
 7042|Tyler Bass|K|BUF||6|
 7044|Julian Blackmon|DB|NO||6|
 7049|Jauan Jennings|WR|MIN||6|
-7050|Josiah Deguara|TE|||6|
+7050|Josiah Deguara|TE|SF||6|
 7053|Daniel Thomas|DB|CLE||6|
 7058|Jaylinn Hawkins|SS|BAL|Out|6|
 7060|Ben Bartch|OL|DET|IR|6|
@@ -743,7 +743,7 @@
 7329|Cole Christiansen|LB|KC||6|
 7342|Michael Hoecht|DT|BUF||6|DL,LB
 7344|Jonah Williams|DE|NO||6|
-7346|Christian Rozeboom|LB|TB|IR|6|
+7346|Christian Rozeboom|LB|TB|Questionable|6|
 7369|Bill Murray|DT|LAR|IR|6|
 7402|Julian Good-Jones|G|WAS||6|
 7409|Isaac Alarcon|OT|SF||6|OL,OT
@@ -953,7 +953,7 @@
 8125|Calvin Austin III|WR|NYG|IR|4|
 8126|Wan'Dale Robinson|WR|TEN|IR|4|
 8127|Charlie Kolar|TE|LAC||4|
-8129|Dameon Pierce|RB||Questionable|4|
+8129|Dameon Pierce|RB|CHI||4|
 8130|Trey McBride|TE|ARI||4|
 8131|Isaiah Likely|TE|NYG||4|
 8132|Tyler Allgeier|RB|ARI||4|
@@ -1022,7 +1022,7 @@
 8276|Jalyn Armour-Davis|DB|LAC||4|
 8278|Christian Harris|LB|||4|
 8280|Nik Bonitto|LB|DEN||4|DL,LB
-8282|Delarrin Turner-Yell|DB|ATL|Questionable|4|
+8282|Delarrin Turner-Yell|DB|ATL|IR|4|
 8283|Brian Asamoah II|LB|ATL||4|
 8285|Josh Ross|LB|||4|
 8286|Dax Hill|DB|CIN||4|
@@ -1114,7 +1114,7 @@
 8452|Ed Ingram|G|HOU|Questionable|4|
 8453|Cam Jurgens|OL|BAL||4|
 8454|Luke Goedeke|OL|TB||4|
-8455|Joshua Ezeudu|OL|KC||4|
+8455|Joshua Ezeudu|OL|KC|Questionable|4|
 8457|Abraham Lucas|OL|SEA|Out|4|
 8458|Dylan Parham|OL|NYJ||4|
 8459|Bernhard Raimann|OL|IND||4|
@@ -1463,7 +1463,7 @@
 11242|Chukwuebuka Godrick|OL|MIA||3|
 11243|David Agoha|DL|DEN||3|
 11248|Chris Stoll|LS|SEA|Questionable|3|
-11251|Shaka Heyward|LB|||3|
+11251|Shaka Heyward|LB|NE||3|
 11256|Tyson Bagent|QB|CHI||3|
 11257|Shedrick Jackson|WR|ARI||3|
 11261|Andre Szmyt|K|CLE||4|
@@ -1510,7 +1510,7 @@
 11436|PJ Mustipher|NT|NYG||3|
 11439|Jaleel McLaughlin|RB|||3|
 11440|Art Green|CB|ARI||3|
-11441|Thomas Incoom|LB|CAR|IR|3|
+11441|Thomas Incoom|LB|CAR|Questionable|3|
 11443|Alex Palczewski|T|DEN||3|
 11444|Demontrey Jacobs|T|ARI||3|
 11446|Henry Byrd|G|MIN||3|
@@ -1525,7 +1525,7 @@
 11510|Hunter Luepke|RB|DAL||3|
 11512|Tyrus Wheat|DE|DET|Out|3|
 11514|Isaiah Land|LB|DAL||3|
-11516|T.J. Bass|OL|DAL||3|
+11516|T.J. Bass|OL|DAL|Questionable|3|
 11520|Lucky Jackson|WR|DET||3|
 11533|Brandon Aubrey|K|DAL||3|
 11535|Josh Butler|CB|CHI||3|
@@ -2034,7 +2034,7 @@
 12645|David Walker|LB|TB||1|DL,LB
 12646|Barrett Carter|LB|CIN||1|
 12647|Billy Bowman Jr.|DB|ATL|Out|1|
-12648|Cody Simon|LB|ARI|Questionable|1|
+12648|Cody Simon|LB|ARI|Out|1|
 12649|C.J. West|DT|SF|Questionable|1|
 12650|Danny Stutsman|LB|NO||1|
 12651|Ty Robinson|DT|PHI||1|
@@ -2144,7 +2144,7 @@
 12789|Ben Scott|OL|TB||1|
 12792|Garrett Greene|QB|TB||1|
 12794|Benjamin Chukwuma|OL|TB||1|
-12795|Jake Majors|OL|||1|
+12795|Jake Majors|OL|PHI||1|
 12797|Ahmani Marshall|RB|CAR||1|
 12798|Josh Fryar|OL|ARI||1|
 12801|TeRah Edwards|DL|CAR||1|
@@ -2194,7 +2194,7 @@
 12916|Jabbar Muhammad|CB|JAX||1|
 12917|Branson Combs|LB|JAX||1|
 12918|Valentin Senn|OL|ARI||1|
-12919|Elijah Simmons|DL|TB|Questionable|1|
+12919|Elijah Simmons|DL|TB||1|
 12920|Dean Clark|DB|||1|
 12922|Ja'Markis Weston|DE|CAR||1|
 12923|Jordan Clark|DB|NYJ||1|
@@ -2236,7 +2236,7 @@
 13025|Easton Kilty|OL|NO||1|
 13028|Elliott Davison|DB|NE||1|
 13030|Torricelli Simpkins III|OL|CAR||1|
-13035|Amari Kight|OT|||1|
+13035|Amari Kight|OT|LV||1|
 13037|Connor O'Toole|DE|SEA||1|
 13039|Reid Holskey|OL|IND||1|
 13042|Xavier Guillory|WR|CLE||1|
@@ -2366,7 +2366,7 @@
 13353|Chris Brazzell II|WR|CAR|IR|0|
 13355|DJ Rogers|TE|||0|
 13356|Trebor Peña|WR|JAX||0|
-13358|Anthony Lucas|DL|DET||0|
+13358|Anthony Lucas|DL|DET|Out|0|
 13359|Malachi Lawrence|DL|DAL|IR|0|
 13360|Emmanuel McNeil-Warren|DB|CLE||0|
 13361|Romello Height|LB|SF||0|DL,LB
