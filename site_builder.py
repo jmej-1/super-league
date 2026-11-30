@@ -1787,15 +1787,22 @@ class Site:
                             A("wpctlo", -X["wins"] / gw_ + gw_ * 1e-6, pct(X["wins"] / gw_), f"{X['wins']}-{gw_ - X['wins']}")
                         if gw_ and X["wins"] == gw_: A("unbeat", gw_, f"{gw_}-0", f"{g_} starts")            # perfect: no minimum, the longest one holds it
                         if gw_ and X["wins"] == 0: A("winless", gw_, f"0-{gw_}", f"{g_} starts")
-                        def streak_(want):          # longest run of straight starts with this result (benched weeks don't break it): (length, first week, last week)
-                            bst = (0, 0, 0); run = 0; a0 = 0
+                        def streak_(want):          # longest run of straight starts with this result (benched weeks don't break it): its weeks
+                            bst = []; cur = []
                             for w_, rr_ in sorted(X.get("res", [])):
-                                if rr_ == want: run += 1; a0 = a0 if run > 1 else w_; bst = max(bst, (run, a0, w_), key=lambda t: t[0])
-                                else: run = 0
+                                if rr_ == want: cur = cur + [w_]; bst = cur if len(cur) > len(bst) else bst
+                                else: cur = []
                             return bst
-                        for k_, want_, nm_ in (("wstreak", 1, "won"), ("lstreak", 0, "lost")):
-                            n_, a_, b_ = streak_(want_)
-                            if n_ >= 2: A(k_, n_, str(n_), f"Weeks {a_}-{b_}")
+                        def wk_span(ws):            # 5, 6, 8, 9, 10, 11 -> "Weeks 5-6, 8-11": the weeks he actually started
+                            out_, a_ = [], ws[0]
+                            for j_ in range(1, len(ws) + 1):
+                                if j_ == len(ws) or ws[j_] != ws[j_ - 1] + 1:
+                                    out_.append(str(a_) if a_ == ws[j_ - 1] else f"{a_}-{ws[j_ - 1]}")
+                                    if j_ < len(ws): a_ = ws[j_]
+                            return ("Week " if len(ws) == 1 else "Weeks ") + ", ".join(out_)
+                        for k_, want_ in (("wstreak", 1), ("lstreak", 0)):
+                            ws_ = streak_(want_)
+                            if len(ws_) >= 2: A(k_, len(ws_), str(len(ws_)), wk_span(ws_))
                         if gw_:                         # supporting cast is a total: no minimum
                             lk_ = X["wins"] - X["xw"]; lx_ = f"{wl_} in his starts, {X['xw']:.1f} from his own play"
                             A("luck", lk_ - gp, f"{lk_:+.1f}", lx_); A("unluck", -lk_ - gp, f"{lk_:+.1f}", lx_)
