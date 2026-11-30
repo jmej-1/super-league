@@ -5248,11 +5248,11 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         if(mine) got.push({k:pp[0],lab:pp[1],e:mine,tie:lead.length>1}); });
       if(!got.length) return;
       var top=got[0], m=top.e, sc_=top.k;
-      var when=(g[0]==='Single game'||g[0]==='Single play')?'Week '+m[4]+', '+m[5]:(g[0]==='Season'?m[5]+' season':'Career');
+      var when=g[0]==='Single game'?'Single game, Week '+m[4]+', '+m[5]:g[0]==='Single play'?'Single play, Week '+m[4]+', '+m[5]:g[0]==='Season'?m[5]+' season':'Career';      // the type is said once, here
       var nm=function(k){ return k==='ALL'?c[1]:c[1].replace('the #1 at his position','the #1 '+(k==='ROOK'?'rookie':d.p)); };
       var also=got.slice(1).map(function(x){ return '<a class="hrx" href="#/records/player/'+c[0]+'_'+x.k+'" title="Also the '+esc(x.lab)+' record">'+esc(x.lab)+'</a>'; }).join('');
       rows.push({k:sc_, ks:got.map(function(x){return x.k;}), po:PO[g[0]]!=null?PO[g[0]]:9, n:n,
-        h:'<div class="hrr hrw"><span class="hrn"><a class="hrm" href="#/records/player/'+c[0]+'_'+sc_+'"><b>'+esc(nm(sc_)+(seen[c[1]]>1&&GL[g[0]]?' ('+GL[g[0]]+')':''))+'</b></a><span class="hrsub"><small>'+when+(top.tie?'<i class="hrtie">Shared</i>':'')+'</small>'+also+'</span></span>'
+        h:'<div class="hrr hrw"><span class="hrn"><a class="hrm" href="#/records/player/'+c[0]+'_'+sc_+'"><b>'+esc(nm(sc_))+'</b></a><span class="hrsub"><small>'+when+(top.tie?'<i class="hrtie">Shared</i>':'')+'</small>'+also+'</span></span>'
           +'<a class="hrv" href="#/records/player/'+c[0]+'_'+sc_+'">'+esc(m[0])+'</a></div>'}); }); });
     if(!rows.length) return '';
     rows.sort(function(a,b){ return (a.po-b.po)||(a.n-b.n); });
