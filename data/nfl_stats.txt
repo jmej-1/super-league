@@ -2052,7 +2052,7 @@
 12|BUF|sack=1;pts_allow=10;yds_allow=241
 12|CHI|sack=1;int=1;pts_allow=33;yds_allow=549
 12|CIN|sack=2;int=1;pts_allow=9;yds_allow=313
-12|CLE|sack=6;pts_allow=16;yds_allow=227
+12|CLE|sack=6;pts_allow=16;yds_allow=223
 12|DAL|sack=5;int=1;pts_allow=39;yds_allow=369
 12|DEN|sack=1;fum_rec=1;safe=1;pts_allow=15;yds_allow=247
 12|DET|sack=4;fum_rec=1;safe=1;pts_allow=39;yds_allow=458

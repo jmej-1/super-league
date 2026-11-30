@@ -258,7 +258,7 @@
 3888|Lucas Patrick|G|WAS||10|OG,OL
 3973|Myles Garrett|DE|LAR||9|
 3976|Mitchell Trubisky|QB|TEN||9|
-4017|Deshaun Watson|QB|CLE||9|
+4017|Deshaun Watson|QB|CLE|Questionable|9|
 4018|Joe Mixon|RB||Questionable|9|
 4032|Jonathan Allen|DT|CIN||9|
 4033|David Njoku|TE|LAC||9|
@@ -477,7 +477,7 @@
 5869|Michael Jordan|G|BAL||7|OG,OL
 5870|Daniel Jones|QB|||7|
 5871|Zach Allen|DE|DEN||7|
-5872|Deebo Samuel Sr.|WR|SF||7|
+5872|Deebo Samuel Sr.|WR|SF|Questionable|7|
 5875|Erik McCoy|OL|NO||7|
 5876|Julian Love|DB|SEA||7|
 5877|Elgton Jenkins|G|CLE||7|OG,OL
