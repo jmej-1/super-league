@@ -1736,7 +1736,7 @@ class Site:
                     for X in (agg_t[(i, r)], agg_p[i]):
                         X["pts"] += p; X["war"] += wv; X["pm"] += pm; X["g"] += 1; X["gl"] = X.get("gl", 0) + 1; X["by"][r] += 1
                 st_ = [i for i in lv["starters"] if i and i != "0"]
-                if st_ and all(i in lv["played"] and i not in lv.get("inprog", ()) for i in st_):       # every starter has played: the team's score is final
+                if st_ and not s_.live_res(r) and all(i in lv["played"] and i not in lv.get("inprog", ()) for i in st_):       # every starter has played: the team's score is final (a decided game is counted already)
                     tsc = sum(lv["played"][i] for i in st_)
                     add("g_high", tsc, fp(tsc), r, [r], o=o, w=LW, u=u)
                     add("g_low", -tsc, fp(tsc), r, [r], o=o, w=LW, u=u)
