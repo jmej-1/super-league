@@ -820,7 +820,7 @@
 7653|Azeez Ojulari|LB|LV||5|DL,LB
 7654|Aaron Banks|OL|GB||5|
 7655|Asante Samuel Jr.|CB|PIT||5|
-7657|Walker Little|T|JAX|Questionable|5|
+7657|Walker Little|T|JAX|Out|5|
 7659|Tre'von Moehrig|DB|CAR||5|
 7661|Levi Onwuzurike|DE|DET||5|
 7663|Teven Jenkins|OL|CLE|IR|5|OL,OT
@@ -2446,7 +2446,7 @@
 13446|Blake Miller|OT|DET||0|
 13447|Vega Ioane|OG|BAL|Out|0|
 13448|Kadyn Proctor|OT|MIA||0|
-13449|Francis Mauigoa|OT|NYG||0|
+13449|Francis Mauigoa|OT|NYG|Questionable|0|
 13450|Spencer Fano|OT|CLE||0|
 13451|Jake Slaughter|C|LAC||0|
 13452|Bud Clark|DB|SEA|IR|0|
