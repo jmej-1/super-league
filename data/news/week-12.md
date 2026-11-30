@@ -236,6 +236,25 @@ Zack is consolidating two pieces into one receiver, at **95.7%** to make the pla
 ## What Nick got
 Nick is at **0.8%** to make the playoffs. {p:4881} is on his IR, and he picked up {p:4017} on Thanksgiving, dropping Goff to do it. Williams gives him a quarterback who averaged 21 points a start this season, and Odunze comes with him as his top target.
 
+## Who it moves
+We ran the rest of the season both ways, with the trade and without it, same 200,000 simulated seasons each time. Jefferson adds about **4 points a week** to Zack's best lineup in a full playoff week, and Nick loses about 3.
+
+| Team | Playoffs | Bye | Title |
+|---|---|---|---|
+| {t:3} | 92.7% → **95.2%** | 0.2% → 0.4% | 11.8% → **16.6%** |
+| {t:4} | 1.4% → **0.8%** | 0% | 0.1% → 0.0% |
+| {t:1} | 100% | 75.2% → 73.2% | 37.3% → **35.3%** |
+| {t:2} | 100% | 41.7% → 42.1% | 19.7% → 18.6% |
+| {t:7} | 100% | 66.5% → 67.0% | 12.5% → 11.8% |
+| {t:6} | 73.6% → 72.6% | 0% | 13.7% → 13.1% |
+| {t:10} | 17.5% → 16.6% | 0% | 2.1% → 1.9% |
+| {t:5} | 100% | 16.5% → 17.2% | 1.8% → 1.7% |
+| {t:9} | 14.8% → 14.7% | 0% | 1.0% |
+
+Zack is the big winner: almost five points of title odds, from about 1 in 8 to 1 in 6. Nobody pays more for it than Sammy, who loses two points of title odds and two points of bye odds. A better Zack is a tougher out in December, and Sammy is the favorite he'd have to go through. Jason and Thomas are chasing Zack for the last spots, so a stronger Zack costs them about a point of playoff odds each.
+
+For Nick, it doesn't move much. His playoff odds were already near zero, and the trade cuts them almost in half.
+
 ## Tonight
 None of that helps Nick against Sammy. {t:1} leads **100.44 to 92.0** after Sunday night, where {p:4017} put up 17.4 for Nick and {p:6083} 11.0 for Sammy. It comes down to one game, Carolina at Tampa Bay: {p:12526} (11.7 projected) for Nick against {p:11584} (19.2) for Sammy. Nick needs McMillan to beat Irving by more than 8.44. Sammy is **89%**.
 

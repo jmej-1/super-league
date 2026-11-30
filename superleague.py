@@ -965,6 +965,7 @@ def apply_live(s, T, TEAM, proj):
             if not c: continue
             b = max(c, key=lambda x: x[2]); cand.remove(b); slots[k] = b[0]; pu += b[2]; var += (cv.get(b[1], 0.6) * b[2]) ** 2
         t["live"] = dict(locked=locked, played=played, inprog=inprog, starters=[i or "0" for i in slots], actual=[i for i, _ in lu if i != "0"])
+        t.setdefault("mu0", t["mu"]); t.setdefault("sd0", t["sd"])   # the pre-game projection: what playoff strength is measured from
         t["mu"] = (locked + f * pu) / f                    # site multiplies by f again: shows locked + f * projection still to play
         t["sd"] = math.sqrt(var) * T["corr"] * (script_sd() if (played or inprog) else 1.0)     # wider spread only once his games are under way
         t["lineup"] = [i for i in slots if i]
@@ -1123,7 +1124,9 @@ def simulate(s, TEAM, weeks_left, sims=None, joint=False):
     order = np.argsort(-(W * 1e5 + PF), axis=1); seed = np.empty_like(order); seed[np.arange(N)[:, None], order] = np.arange(len(R))
     full = max(weeks_left, key=lambda w: len(s.byes.get(w, [])) == 0)  # a bye-free week ≈ playoff strength
     full = [w for w in weeks_left if not s.byes.get(w)] or weeks_left
-    mu = np.array([np.mean([TEAM[(w, r)]["mu"] for w in full]) for r in R]); sd = np.array([np.mean([TEAM[(w, r)]["sd"] for w in full]) for r in R])
+    # playoff strength comes from full-week projections; a week in progress uses its pre-game projection (its live number is
+    # mostly points already scored, which says nothing about how a team plays in December)
+    mu = np.array([np.mean([TEAM[(w, r)].get("mu0", TEAM[(w, r)]["mu"]) for w in full]) for r in R]); sd = np.array([np.mean([TEAM[(w, r)].get("sd0", TEAM[(w, r)]["sd"]) for w in full]) for r in R])
     g = lambda t: mu[t] + rng.normal(size=N) * sd[t]; play = lambda a, b: np.where(g(a) > g(b), a, b)
     P_, B_ = s.L["playoff_teams"], s.L["playoff_byes"]
     sd_ = [order[:, k] for k in range(P_)]
