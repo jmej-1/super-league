@@ -1784,7 +1784,7 @@
 11|11786|fgm=4;fga=4;fgm_lng=42
 11|11792|fgm=1;fga=3;fgm_lng=48;xpm=1;xpa=1
 11|12185|fgm=1;fga=3;fgm_lng=34
-11|12481|rush_att=14;rush_yd=34;rec_tgt=7;rec=3;rec_yd=14;fum_lost=1
+11|12481|rush_att=14;rush_yd=34;rec_tgt=6;rec=3;rec_yd=14;fum_lost=1
 11|12490|rush_att=10;rush_yd=33;rec_tgt=3;rec=3;rec_yd=20
 11|12495|rush_att=11;rush_yd=69;rec_tgt=3;rec=2;rec_yd=-2
 11|12507|rush_att=14;rush_yd=89;rec_tgt=1;rec=1;rec_yd=4
@@ -1802,7 +1802,7 @@
 11|13274|rec_tgt=10;rec=6;rec_yd=40
 11|13279|rec_tgt=5;rec=2;rec_yd=58;rec_td=1
 11|13281|pass_att=1;rush_att=1;rush_yd=4;rec_tgt=2;rec=1;rec_yd=6
-11|13285|rec_tgt=5;rec=2;rec_yd=25
+11|13285|rec_tgt=6;rec=2;rec_yd=25
 11|13294|rec_tgt=3;rec=1;rec_yd=3
 11|13296|rec_tgt=10;rec=2;rec_yd=30
 11|13301|rec_tgt=11;rec=9;rec_yd=122

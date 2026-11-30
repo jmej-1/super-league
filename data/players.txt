@@ -2578,7 +2578,7 @@
 13583|Ethan Onianwa|G|ATL||0|
 13584|Rayshaun Benny|DT|BAL||0|
 13585|Evan Beerntsen|OL|PHI||0|
-13586|Jackson Kuwatch|LB|CAR|Questionable|0|
+13586|Jackson Kuwatch|LB|CAR||0|
 13587|Parker Hughes|LB|JAX|IR|0|
 13588|Zach Durfee|DE|JAX|IR|0|
 13589|Nadame Tucker|DE|CLE||0|
