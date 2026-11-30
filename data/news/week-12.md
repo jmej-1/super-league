@@ -177,3 +177,36 @@ Sammy is still the favorite because of what he has left: 101.7 projected points,
 The quiet decision of the week: Hamish had started {p:4046} in 8 of the 9 weeks he's had him, and he sat him for {p:1373}. Mahomes managed 7.16 in Buffalo. Geno goes Sunday against Miami, projected 17.4.
 
 Thomas has more left, 95.4 projected to 83.4, but Hamish's 18.7-point lead is enough to flip it. Thomas was a **54% favorite** going in. Hamish is now **59%**.
+=====
+slug: w12-sunday
+title: Three Games Are Over in Everything but Name. Sammy and Nick Come Down to Cleveland.
+dek: Zack, Ben and Hamish all sit above 99%. Nick trails by 22.74 and has the most left, starting with two Browns tonight.
+week: 12
+kind: feature
+teams: 1,2,3,4,5,6,7,8,9,10
+date: 2026-11-29 20:20
+---
+Sunday's early and late games are in the books. One matchup is final, three are all but final, and one is still a real game. Lineups below are as set right now; anyone whose game hasn't started can still be swapped.
+
+## Sammy 89.44, Nick 66.7
+This is the one. {t:1} got **23.3** from {p:9488}, **19.14** from {p:6770} and **15.7** from {p:8130} on Sunday, and leads by 22.74. Sammy is **78%** to win. He was 80% before the week started and dipped as low as 48% along the way.
+
+{t:4} has more left, **35.6** projected points to Sammy's 24.6, and most of it comes tonight in Las Vegas at Cleveland. {p:4017} (15.2) and {p:12506} (8.8) both play for the Browns. Sammy's only piece of that game is the Raiders' kicker, {p:6083} (5.4). Then Monday night it's {p:12526} (11.6) for Nick against {p:11584} (19.2) for Sammy, in the same game.
+
+Nick needs to outscore Sammy by about 23 the rest of the way. His playoff odds are 2.3%, so this is close to his season.
+
+## Zack 131.6, Harrison 70.0
+{p:6813} ran it up for **31.4**, the best Sunday start in the league, and {t:3} now leads by 61.6. Zack is over **99.9%**. {t:7} has {p:12527} (11.5) tonight and is playing a lineup spot short.
+
+It costs Harrison less than it looks. He's still at 69.0% for a bye, and Zack is at 92.6% to make the playoffs.
+
+## Ben 124.7, Beck 104.84
+{t:8} is done for the week. {p:3294} (25.54) and {p:12507} (18.9) gave him a real number, but {t:5} had already put up 107.1 by Friday night, including **28.0** from the Steelers defense. Ben leads by 19.86 with {p:4892} still to go Monday. Beck's playoff odds are now 0%.
+
+## Hamish 113.22, Thomas 84.64
+Last time we flagged Hamish starting {p:1373} over {p:4046}. Geno finished with **13.52**, 6.36 more than Mahomes, and Hamish didn't need it: he leads by 28.58 and is **99.7%**. {t:10} has {p:12512} (12.8) tonight. {p:7564} managed 2.0 for Thomas.
+
+Both teams are still alive on the fringe, Thomas at 16.9% to make the playoffs and Hamish at 13.5%.
+
+## Jason 142.22, Jesse 83.04 (final)
+{p:9509} gave {t:2} **25.3** on Sunday, but this one was effectively over after Thanksgiving. The 59.18-point margin is the third-biggest blowout of the season. {t:6} is 6-6 and up to 74.6% to make the playoffs. Jesse is 7-5, and his bye odds sit at 43.9%.

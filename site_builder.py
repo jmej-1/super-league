@@ -3639,7 +3639,7 @@ class Site:
                 if lv.get("inprog") or any(i not in lv["played"] and s_.team_at(w, i) and s_.team_at(w, i) not in done | bye for i in st): break
                 sc[r] = round(sum(lv["played"].get(i, 0.0) for i in st), 2)
             else:
-                if sc[a] != sc[b]: out[(a, b)] = sc
+                if sc[a] != sc[b] and (b, a) not in out: out[(a, b)] = sc      # the schedule can list a pair both ways: once
         return out
 
     def improbable(s_):
