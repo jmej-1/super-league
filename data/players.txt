@@ -1567,7 +1567,7 @@
 11608|Isaiah Williams|WR|NYJ||2|
 11610|Malik Washington|WR|MIA|Out|2|
 11616|Jacob Cowing|WR|SF||2|
-11617|Malachi Corley|WR|CLE||2|
+11617|Malachi Corley|WR|CLE|Questionable|2|
 11618|Jalen McMillan|WR|TB|IR|2|
 11620|Rome Odunze|WR|CHI||2|
 11623|Jordan Whittington|WR|LAR|IR|2|
