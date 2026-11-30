@@ -210,3 +210,33 @@ Both teams are still alive on the fringe, Thomas at 16.9% to make the playoffs a
 
 ## Jason 142.22, Jesse 83.04 (final)
 {p:9509} gave {t:2} **25.3** on Sunday, but this one was effectively over after Thanksgiving. The 59.18-point margin is the third-biggest blowout of the season. {t:6} is 6-6 and up to 74.6% to make the playoffs. Jesse is 7-5, and his bye odds sit at 43.9%.
+=====
+slug: w12-monday-trade
+title: Zack Sells the Bears for Jefferson. Nick Buys Them, Then Needs McMillan Tonight.
+dek: Four days after Williams and Odunze made the biggest play in league history for Zack, both are Nick's. Monday night decides whether Nick's week ends in a win.
+week: 12
+kind: feature
+teams: 3,4,1
+date: 2026-11-30 13:45
+---
+The trade landed at 1:32 this afternoon. {t:3} sends {p:11560} and {p:11620} to {t:4} for {p:6794}.
+
+All three already played this week, so their Week 12 points stay where they were: Williams and Odunze count for Zack, Jefferson for Nick. The trade starts mattering in Week 13.
+
+## What Zack gave up
+Thanksgiving was the best day these two have had together. Williams hit Odunze for a 41-yard touchdown, ran in the two-point try himself, and the play was worth **18.24** points to Zack, the most by any team on a single play this season. Williams finished the week at **25.3**, Odunze at **23.7**.
+
+Williams averaged 21.16 points across his four starts for Zack. The catch is that Zack only started him four times. {p:9758} is the other quarterback on the roster and projects for 18.49 in Week 13, a point more than Williams' 17.49.
+
+## What Zack got
+Jefferson has been a steady starter for Nick: **10 starts, 113.2 points, 11.32 a start**, with one big week (27.2 in Week 1) and nothing above 15.8 since. He projects for 14.07 in Week 13, against 9.87 for Odunze.
+
+Zack is consolidating two pieces into one receiver, at **95.7%** to make the playoffs.
+
+## What Nick got
+Nick is at **0.8%** to make the playoffs. {p:4881} is on his IR, and he picked up {p:4017} on Thanksgiving, dropping Goff to do it. Williams gives him a quarterback who averaged 21 points a start this season, and Odunze comes with him as his top target.
+
+## Tonight
+None of that helps Nick against Sammy. {t:1} leads **100.44 to 92.0** after Sunday night, where {p:4017} put up 17.4 for Nick and {p:6083} 11.0 for Sammy. It comes down to one game, Carolina at Tampa Bay: {p:12526} (11.7 projected) for Nick against {p:11584} (19.2) for Sammy. Nick needs McMillan to beat Irving by more than 8.44. Sammy is **89%**.
+
+Everything else is settled in all but name. Zack (131.6 to 82.3, {p:7594} still to play), Ben (124.7 to 104.84, {p:4892} tonight) and Hamish (113.22 to 92.24, the Bucs defense tonight) all lead teams that are finished for the week.
