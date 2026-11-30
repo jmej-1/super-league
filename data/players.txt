@@ -367,7 +367,7 @@
 4989|Austin Corbett|OL|BUF||8|
 4992|Dante Pettis|WR||Questionable|8|
 4993|Mike Gesicki|TE|CIN||8|
-4995|Ian Thomas|TE|LV||8|
+4995|Ian Thomas|TE|LV|Questionable|8|
 4999|Josh Sweat|DE|ARI||8|
 5001|Dalton Schultz|TE|HOU||8|
 5008|Durham Smythe|TE|BAL|IR|8|
@@ -2376,7 +2376,7 @@
 13365|Anthony Hill Jr.|LB|TEN||0|
 13366|Joshua Josephs|DL|WAS||0|
 13367|Colton Hood|DB|NYG|Questionable|0|
-13368|Jermod McCoy|DB|LV||0|
+13368|Jermod McCoy|DB|LV|Questionable|0|
 13369|Brandon Cisse|DB|GB||0|
 13370|Chris Johnson|DB|MIA||0|
 13371|Dillon Thieneman|DB|CHI||0|
