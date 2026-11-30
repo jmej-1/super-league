@@ -1942,10 +1942,10 @@ class Site:
                     f'<label class="wlab"><span class="sr">Week</span><select class="wsel" data-default="{wk0}">{opts}</select></label>'
                     f'<button type="button" class="wstep" data-d="1" aria-label="Next week">&rsaquo;</button></div>{panels}')
         F["schedule"] = sched_ui
-        tot, gs, pts, teams, best = s_.season_pm(s, None, "war")      # MVP, Rookie and Undrafted mix positions: WAR (position awards stay PAA)
+        tot, gs, pts, teams, best = s_.season_pm(s, None, "par")      # MVP, Rookie and Undrafted mix positions: points above replacement (position awards stay PAA)
         F["mvp_order"] = order = sorted(tot, key=lambda i: -tot[i]); F["mvp"] = (tot, gs, pts, teams)
         tlinks = lambda names: f"{len(names)} teams" if len(names) > 2 else " / ".join(s_.tn(s_.bym[t], pre) for t in sorted(names))
-        mvp_rows = "".join(f'<tr><td class="rk">{k}</td><td><b>{s_.plink(i, pre)}</b><small>{tlinks(teams[i])}</small></td><td class="r big">{tot[i]:+.2f}</td><td class="r">{gs[i]}</td><td class="r">{pts[i] / gs[i]:.1f}</td></tr>' for k, i in enumerate(order[:10], 1))
+        mvp_rows = "".join(f'<tr><td class="rk">{k}</td><td><b>{s_.plink(i, pre)}</b><small>{tlinks(teams[i])}</small></td><td class="r big">{tot[i]:+.1f}</td><td class="r">{gs[i]}</td><td class="r">{pts[i] / gs[i]:.1f}</td></tr>' for k, i in enumerate(order[:10], 1))
         wk_rows = "".join(
             f'<tr><td class="rk">{a["w"]}</td>'
             f'<td><b>{s_.plink(a["mvp"][0], pre)}</b><small>{s_.tn(a["mvp"][1], pre)}, <a class="go" href="{s_.gurl_r(a["w"], a["mvp"][1], pre)}">{fp(a["mvp"][2])} pts</a></small></td><td class="r pos">+{a["mvp"][3]:.1f}</td>'
@@ -1953,7 +1953,7 @@ class Site:
             for a in reversed(s.awards))
         def mini(pool, k=10, bare=False, key="pm"):
             t_, g_, p_, tm_, _ = s_.season_pm(s, pool, key)
-            fmt_ = (lambda v: f"{v:+.1f}") if key == "pm" else (lambda v: f"{v:+.2f}") if key == "war" else fp
+            fmt_ = (lambda v: f"{v:+.1f}") if key in ("pm", "par") else (lambda v: f"{v:+.2f}") if key == "war" else fp
             return "".join(f'<tr><td class="rk">{j}</td><td><b>{s_.plink(i, pre, s.nm(i) if bare else None)}</b><small>{tlinks(tm_[i])}</small></td><td class="r big">{fmt_(t_[i])}</td></tr>' for j, i in enumerate(sorted(t_, key=lambda i: -t_[i])[:k], 1))
         rook = {i for i, v in s.PL.items() if v.get("exp") == 0}; und = {i for i in s.PL if i not in s.dpick}
         bbp_ = s_.bench_by_player()
@@ -1974,10 +1974,10 @@ class Site:
         eff_rows = "".join(f'<tr><td class="rk">{j}</td><td><b>{s_.plink(i, pre)}</b><small>{tlinks(teams[i])}</small></td><td class="r muted">{gs[i]}</td><td class="r big">{tot[i] / gs[i]:+.1f}</td></tr>' for j, i in enumerate(effp, 1))
         vote_ = open(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")).read().strip().split("\n")[-1] if os.path.exists(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")) else ""
         aw_html = s_.season_awards(pre)
-        races_extra = (f'<section><h2>MVP race</h2><p class="intro">WAR, since it compares players across positions. The top 10 go to a league vote after Week 14.'
-                       + (f' <b>MVP: {s_.plink(vote_, pre)}</b>' if vote_ in s.PL else "") + f'</p><div class="scroll"><table style="min-width:0"><thead><tr><th></th><th>Player</th><th class="r">WAR</th><th class="r">Starts</th><th class="r">Avg</th></tr></thead><tbody>{mvp_rows}</tbody></table></div></section>'
-                       f'<div class="grid2"><section><h2>Rookie of the Year race</h2><p class="intro">WAR, NFL rookies only.</p><table class="pt"><tbody>{mini(rook, key="war")}</tbody></table></section>'
-                       f'<section><h2>Undrafted Player of the Year race</h2><p class="intro">WAR, undrafted players only.</p><table class="pt"><tbody>{mini(und, key="war")}</tbody></table></section></div>'
+        races_extra = (f'<section><h2>MVP race</h2><p class="intro">Points above replacement (PAR): points scored minus what a free agent at his position would have scored. It compares players across positions. The top 10 go to a league vote after Week 14.'
+                       + (f' <b>MVP: {s_.plink(vote_, pre)}</b>' if vote_ in s.PL else "") + f'</p><div class="scroll"><table style="min-width:0"><thead><tr><th></th><th>Player</th><th class="r">PAR</th><th class="r">Starts</th><th class="r">Avg</th></tr></thead><tbody>{mvp_rows}</tbody></table></div></section>'
+                       f'<div class="grid2"><section><h2>Rookie of the Year race</h2><p class="intro">PAR, NFL rookies only.</p><table class="pt"><tbody>{mini(rook, key="par")}</tbody></table></section>'
+                       f'<section><h2>Undrafted Player of the Year race</h2><p class="intro">PAR, undrafted players only.</p><table class="pt"><tbody>{mini(und, key="par")}</tbody></table></section></div>'
                        + f'<div class="grid2"><section><h2>Benchwarmer of the Year race</h2><p class="intro">Wins a bench player would have added to the teams he sat on.</p><table class="pt"><tbody>{bench_rows}</tbody></table></section>'
                        + f'<section><h2>Sixth Man of the Year race</h2><p class="intro">PAA, players who started half their rostered weeks or fewer.</p><table class="pt"><tbody>{six_rows}</tbody></table></section></div>'
                        + f'<section><h2>Most Efficient Player race</h2><p class="intro">PAA per start.</p><div class="scroll"><table style="min-width:0"><thead><tr><th></th><th>Player</th><th class="r">Starts</th><th class="r">PAA/start</th></tr></thead><tbody>{eff_rows}</tbody></table></div></section>'
@@ -2060,7 +2060,7 @@ class Site:
         potw = (f'<a class="potw" href="{s_.gurl_r(w, mr, pre)}"><span class="lab">Week {w} MVP</span><span class="who"><b>{E(nm(mi).rsplit(" ", 1)[0])} <span class="nw">{E(nm(mi).rsplit(" ", 1)[-1])}{mtl}</span></b><span class="ptm"><i class="im L{mr}" aria-hidden="true"></i>{E(s_.TN(mr))}</span></span>'
                 f'<span class="pts">{fp(mp)}<small>pts</small></span></a>')
         tot, gs, pts_, teams = F["mvp"]
-        mvpl = "".join(f'<div><span class="rk">{k}</span><span><b>{s_.pa(i, nm(i))}</b><small class="muted"> {E(s.pos(i))}, {(str(len(teams[i])) + " teams") if len(teams[i]) > 2 else " / ".join(E(s_.TN(s_.bym[t])) for t in sorted(teams[i]))}</small></span><span class="v">{tot[i]:+.2f}</span></div>' for k, i in enumerate(F["mvp_order"][:5], 1))
+        mvpl = "".join(f'<div><span class="rk">{k}</span><span><b>{s_.pa(i, nm(i))}</b><small class="muted"> {E(s.pos(i))}, {(str(len(teams[i])) + " teams") if len(teams[i]) > 2 else " / ".join(E(s_.TN(s_.bym[t])) for t in sorted(teams[i]))}</small></span><span class="v">{tot[i]:+.1f}</span></div>' for k, i in enumerate(F["mvp_order"][:5], 1))
         teams_strip = "".join(f'<a href="{s_.turl(r, pre)}">{s_.logo(r, pre, "")}<b>{E(s_.TN(r))}</b><small>{E(s_.M[r])}</small></a>' for r in s_.stand)
         body = f"""{s_.front()}{hero}
 <main class="wrap">
