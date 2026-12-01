@@ -417,7 +417,7 @@ a.hrank{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px;text-dec
 @media (max-width:760px){.rtop .rlg2{width:36px;height:36px;align-self:start}.rtop .rlg2 .im{width:24px;height:24px}.rtop .rval{min-width:0;font-size:24px}.rtop .ryear{width:auto!important}.rtop .rk{width:22px;font-size:15px}.rtop li{gap:6px}}
 @media (max-width:760px){.rtop .ryear{width:auto;text-align:left} .rtop .rrow{grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"lg hold val" "lg yr val"} .rtop .ryear{display:flex;gap:6px;align-items:center;flex-wrap:wrap}}
 /* Record Book, white: same look as the records sections on game, week, team and player pages */
-main.book{background:var(--chalk);color:var(--ink)}.rbar{background:#fff;border-top:0;border-bottom:1px solid #E6E0CF;box-shadow:0 1px 0 rgba(0,0,0,.02)}.rbooks,.rper{background:#F1F3F7}.rbooks button,.rper button{color:var(--mute)}.rbooks button[aria-pressed=true],.rper button[aria-pressed=true]{background:var(--turf);color:#fff}.rscope{color:var(--ink);background-color:#F1F3F7;border-color:#D5DBE5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23A9851A' stroke-width='2' fill='none'/%3E%3C/svg%3E")}.book .rposc{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:24px 0 0}.rposs{appearance:none;-webkit-appearance:none;font:700 15px/1 var(--body);color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A9851A' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid #D5DBE5;border-radius:8px;padding:10px 36px 10px 12px;cursor:pointer}.rrook{display:inline-flex;align-items:center;gap:9px;border:0;background:none;font:600 15px var(--body);color:var(--ink);cursor:pointer;padding:6px 2px}.rrook .sw{position:relative;width:38px;height:22px;border-radius:999px;background:#CDD3DD;transition:background .15s}.rrook .sw i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}.rrook[aria-checked=true] .sw{background:#C9A227}.rrook[aria-checked=true] .sw i{left:19px}.rrook:focus-visible{outline:2px solid var(--turf);outline-offset:3px;border-radius:6px}.rsec{padding-top:40px}.rsec h2{color:var(--turf);background:var(--chalk);border-bottom:0;border-top:1px solid #C9A227;padding:18px 0 6px;position:sticky}.rsec h2::before{content:'';position:absolute;left:0;right:0;top:3px;border-top:1px solid #C9A227}.rcols{color:var(--mute);border-bottom:1px solid #E6E0CF}.rrow{border-bottom:1px solid #C9CFDA}.rrow:hover{background:linear-gradient(90deg,rgba(201,162,39,.07),transparent 70%)}.rrow:hover .rval{color:var(--turf)}.rlab{color:var(--ink);font-weight:700}.rlab .rhelp{color:var(--mute)}.rlg{box-shadow:0 0 0 2px #C9A227}.rlg2 .im{box-shadow:0 0 0 2px #fff}.rhold b{color:var(--ink)}.rhold small{color:var(--mute)}.rhold small.rwho b{color:var(--ink)}.ryear b{color:#8A6D12;border:1px solid rgba(201,162,39,.6);background:#FBF7EA;font-size:16px;padding:3px 7px}.ryear small{color:var(--mute)}.rval{color:var(--turf)}.tiepill{color:#8A6D12;border-color:rgba(201,162,39,.6);background:#FBF7EA}.rrow.rna .rval{color:#AEB6C4}.rrow.rna .rhold small{color:var(--mute)}.rmod .in{background:#fff;color:var(--ink);border-top:0;box-shadow:0 20px 50px rgba(11,31,68,.25)}.rmh{border-top:1px solid #C9A227;padding-top:14px;position:relative}.rmh::before{content:'';position:absolute;left:0;right:0;top:3px;border-top:1px solid #C9A227}.rmh .rlab{color:var(--mute);font-weight:600}.rmh b{color:var(--turf)}.rmod .x{color:var(--turf)}.rtop li.rmore{padding:14px 2px;color:var(--mute);font-size:14px}.rtop li.rmore b{color:var(--turf);font:800 17px var(--disp)}.rnone{margin:34px 0 0;color:var(--mute);font-size:16px}.rtop .rk{color:var(--mute)}.rtop li.r1 .rk{color:#8A6D12}.rtop li.r1 .rval{color:var(--turf)}.rtop li+li .rrow{border-top:0}.rtop .rrow{border-bottom:1px solid #C9CFDA}
+main.book{background:var(--chalk);color:var(--ink)}.rbar{background:#fff;border-top:0;border-bottom:1px solid #E6E0CF;box-shadow:0 1px 0 rgba(0,0,0,.02)}.rbooks,.rper{background:#F1F3F7}.rbooks button,.rper button{color:var(--mute)}.rbooks button[aria-pressed=true],.rper button[aria-pressed=true]{background:var(--turf);color:#fff}.rscope{color:var(--ink);background-color:#F1F3F7;border-color:#D5DBE5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23A9851A' stroke-width='2' fill='none'/%3E%3C/svg%3E")}.book .rposc{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:24px 0 0}.rposs{appearance:none;-webkit-appearance:none;font:700 15px/1 var(--body);color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A9851A' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid #D5DBE5;border-radius:8px;padding:10px 36px 10px 12px;cursor:pointer}.rrook{display:inline-flex;align-items:center;gap:9px;border:0;background:none;font:600 15px var(--body);color:var(--ink);cursor:pointer;padding:6px 2px}.rrook .sw{position:relative;width:38px;height:22px;border-radius:999px;background:#CDD3DD;transition:background .15s}.rrook .sw i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}.rrook[aria-checked=true] .sw{background:#C9A227}.rrook[aria-checked=true] .sw i{left:19px}.rrook:focus-visible{outline:2px solid var(--turf);outline-offset:3px;border-radius:6px}.rsec{padding-top:40px}.rsec h2{color:var(--turf);background:var(--chalk);border-bottom:0;border-top:1px solid #C9A227;padding:18px 0 6px;position:sticky}.rsec h2::before{content:'';position:absolute;left:0;right:0;top:3px;border-top:1px solid #C9A227}.rcols{color:var(--mute);border-bottom:1px solid #E6E0CF}.rrow{border-bottom:1px solid #C9CFDA}.rrow:hover{background:linear-gradient(90deg,rgba(201,162,39,.07),transparent 70%)}.rrow:hover .rval{color:var(--turf)}.rlab{color:var(--ink);font-weight:700}.rlab .rhelp{color:var(--mute)}.rlg{box-shadow:0 0 0 2px #C9A227}.rlg2 .im{box-shadow:0 0 0 2px #fff}.rhold b{color:var(--ink)}.rhold small{color:var(--mute)}.rhold small.rwho b{color:var(--ink)}.ryear b{color:#8A6D12;border:1px solid rgba(201,162,39,.6);background:#FBF7EA;font-size:16px;padding:3px 7px}.ryear small{color:var(--mute)}.rval{color:var(--turf)}.tiepill{color:#8A6D12;border-color:rgba(201,162,39,.6);background:#FBF7EA}.rrow.rna .rval{color:#AEB6C4}.rrow.rna .rhold small{color:var(--mute)}.rmod .in{background:#fff;color:var(--ink);border-top:0;box-shadow:0 20px 50px rgba(11,31,68,.25)}.rmh{border-top:1px solid #C9A227;padding-top:14px;position:relative}.rmh::before{content:'';position:absolute;left:0;right:0;top:3px;border-top:1px solid #C9A227}.rmh .rlab{color:var(--mute);font-weight:600}.rmh b{color:var(--turf)}.rmod .x{color:var(--turf)}.rtop li.rmore{padding:14px 2px;color:var(--mute);font-size:14px}.rtop li.rmore b{color:var(--turf);font:800 17px var(--disp)}.rnone{margin:34px 0 0;color:var(--mute);font-size:16px}.dlg{font-weight:800;margin-left:3px;opacity:.9}.dlgr{display:inline-block;margin-left:6px;font:800 12px var(--body);color:var(--mute)}.rtop .rk{color:var(--mute)}.rtop li.r1 .rk{color:#8A6D12}.rtop li.r1 .rval{color:var(--turf)}.rtop li+li .rrow{border-top:0}.rtop .rrow{border-bottom:1px solid #C9CFDA}
 b.ldr{font-weight:800;color:var(--ink);box-shadow:inset 0 -3px 0 var(--flag)} i.ldp{font-style:italic;font-weight:700}
 .ovw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
 .rost .prk{display:inline-block;margin-left:6px;padding:0 5px;border:1px solid var(--rule);border-radius:3px;font:700 11px/16px var(--body);color:var(--mute);vertical-align:1px}
@@ -884,43 +884,48 @@ class Site:
         s_.game_of = {(w, r): (a, b) for w, a, b, _ in s_.games for r in (a, b)}
 
     # ---- draft value: each pick vs what that slot is expected to produce
+    @staticmethod
+    def letter(p):
+        """Pick grade letter from where he lands among the picks around his spot."""
+        return "A+" if p >= .95 else "A" if p >= .8 else "B" if p >= .6 else "C" if p >= .4 else "D" if p >= .2 else "F"
     def draft_vals(s_):
-        """Redraft grades, no slot curve.
-        val  = fantasy points above replacement, only from weeks the player was in a Super League starting lineup (any team).
-        redraft = rank of every drafted player by val (ties take the lower spot). spots = pick - redraft (positive = outplayed his pick).
-        Pick grade (gap) = val minus the average val of the players ranked around that pick (5 either side) in the redraft.
-        Team grade = sum of its pick grades. own = val only while starting for the team that drafted him (GM of the Year uses it vs league average)."""
+        """Redraft grades.
+        val  = WAR from every week he played, started or not, rostered or not (a season below replacement counts as 0: nobody had to start him).
+               Weeks he missed count as nothing, so an injured pick sinks.
+        Pick grade (gap) = val minus what the drafted picks around his spot (7 either side, busts included) actually produced.
+        pct = where he lands among those same picks (0-100), shown as a letter grade.
+        redraft = his rank among every NFL player by val; everyone at 0 shares the spot right after the last player who produced.
+        Team grade = sum of its pick grades. own = value only while starting for the team that drafted him (GM of the Year uses it)."""
         if hasattr(s_, "_dvals"): return s_._dvals
         s = s_.s; R = s.repl["val"]; wpp = s.wpp
-        val = Counter(); own = Counter(); gs = Counter()
+        raw = Counter(); own = Counter(); gs = Counter()
         for w in s.weeks:
+            for i, p in (getattr(s, "NP", {}) or {}).get(w, {}).items():
+                ps = s.pos(i)
+                if ps in R: raw[i] += (p - R.at(w, ps)) * wpp
             for x, d in s.W[w].items():
                 for i, p in d["S"]:
                     if i == "0" or s.pos(i) not in R: continue
-                    v = p - R.at(w, s.pos(i)); val[i] += v * wpp; gs[i] += 1
-                    if s.dby.get(i) == x: own[i] += v
-        if s_.wk_live(s.nxt):              # this week's starts count once their game is final
-            for x in s.R:
-                for i, p in s_.live_final(x):
-                    if i == "0" or s.pos(i) not in R: continue
-                    v = p - R.at(s.nxt, s.pos(i)); val[i] += v * wpp; gs[i] += 1
-                    if s.dby.get(i) == x: own[i] += v
+                    gs[i] += 1
+                    if s.dby.get(i) == x: own[i] += p - R.at(w, s.pos(i))
         picks = sorted(s.draft, key=lambda d: d["pick"]); T = len(s.R); NP_ = len(picks)
-        # redraft pool = every drafted player + every player who started for anyone (waiver/free-agent pickups included)
-        pool = set(d["id"] for d in picks) | set(val)
-        order = sorted(pool, key=lambda i: -round(val[i], 6))
+        val = Counter({i: max(0.0, v) for i, v in raw.items()})
+        for d in picks: val[d["id"]] += 0.0
+        order = sorted(val, key=lambda i: -round(val[i], 6))
+        npos = sum(1 for i in order if val[i] > 0)
         rank_of = {}
-        for k, i in enumerate(order, 1): rank_of[round(val[i], 6)] = k          # ties end up on the lowest (last) spot
-        s_._pool = [(rank_of[round(val[i], 6)], i, val[i], gs[i]) for i in order]
-        # the bar for pick p = average production of the players ranked around p in the redraft (p-5 .. p+5)
-        sv = [val[i] for i in order]; K = 5
-        bar_at = lambda p: max(0.0, float(np.mean(sv[max(0, p - 1 - K):min(len(sv), p + K)])))   # never below 0: the floor is a pick who never starts
+        for k, i in enumerate(order, 1):
+            rv = round(val[i], 6)
+            if rv not in rank_of: rank_of[rv] = k if val[i] > 0 else npos + 1      # ties share the higher spot
+        s_._pool = [(rank_of[round(val[i], 6)], i, val[i], gs[i]) for i in order if val[i] > 0 or i in s.dby]
+        pk_ = np.array([d["pick"] for d in picks], dtype=float); pv_ = np.array([val[d["id"]] for d in picks]); K = 7
         rows = []
         for d in picks:
-            i = d["id"]; rr = rank_of[round(val[i], 6)]
-            rows.append(dict(pick=d["pick"], rd=(d["pick"] - 1) // T + 1, slot=(d["pick"] - 1) % T + 1, r=d["r"], i=i, val=val[i], gs=gs[i], own=own[i],
+            i = d["id"]; rr = rank_of[round(val[i], 6)]; m = np.abs(pk_ - d["pick"]) <= K; peers = pv_[m]; v = val[i]
+            bar = float(peers.mean()); pct_ = float((np.sum(peers < v - 1e-9) + 0.5 * np.sum(np.abs(peers - v) <= 1e-9)) / len(peers))
+            rows.append(dict(pick=d["pick"], rd=(d["pick"] - 1) // T + 1, slot=(d["pick"] - 1) % T + 1, r=d["r"], i=i, val=v, gs=gs[i], own=own[i],
                              redraft=rr, rrd=(rr - 1) // T + 1, rslot=(rr - 1) % T + 1, undrafted=rr > NP_, spots=d["pick"] - rr,
-                             slotval=bar_at(d["pick"]), gap=round(val[i] - bar_at(d["pick"]), 2) + 0.0))
+                             slotval=bar, gap=round(v - bar, 2) + 0.0, pct=round(pct_ * 100), grade=s_.letter(pct_)))
         team = Counter(); team_own = Counter(); s_._dtotal = Counter()
         for x in rows: team[x["r"]] += x["gap"]; team_own[x["r"]] += x["own"]; s_._dtotal[x["r"]] += x["val"]
         mt = sum(team.values()) / len(s.R)
@@ -1889,7 +1894,7 @@ class Site:
                         n1_ = (sum(toprk[i].values()) if only == "L" else toprk[i][r]) if P == "ROOK" else n1
                         if n1_ and not (P.startswith("ROOK") and P != "ROOK"): A("top", n1_, str(n1_), f"of {g_} starts")          # ties stay ties (the #1 rookie at a position isn't tracked)
                         if X.get("hasp", 0) >= 4 and pre_ == "py":    # clutch: the wins his plays added beyond what his points alone are worth
-                            A("wpa", X["cw"] - gp, f"{X['cw']:+.2f}", f"{g_} starts"); A("wpalo", -X["cw"] - gp, f"{X['cw']:+.2f}", f"{g_} starts")
+                            A("wpa", X["cw"] - gp, f"{X['cw'] * 100:+.1f}%", f"{g_} starts"); A("wpalo", -X["cw"] - gp, f"{X['cw'] * 100:+.1f}%", f"{g_} starts")      # win probability: a percent, like everywhere else
                             A("cpa", X.get("cpa", 0.0) - gp, f"{X.get('cpa', 0.0) * 100:+.2f}%", f"{g_} starts")
                     bn_ = X.get("bn", 0)
                     if X["ben"] > 0: A("ben", X["ben"] - bn_ * 1e-6, fp(X["ben"]), f"{bn_} week{'' if bn_ == 1 else 's'} on the bench", sq="bseq")
@@ -2263,7 +2268,7 @@ class Site:
             rgb = tuple(round(lo[c] + (hi[c] - lo[c]) * abs(t) ** 0.8) for c in range(3))
             ink = "#fff" if abs(t) > 0.62 else "var(--ink)"
             return (f'<td class="dc" style="background:rgb{rgb};color:{ink}"><span class="pk" style="color:inherit;opacity:.75">{x["rd"]}.{x["slot"]:02d}</span><b><a class="pn" href="{pre}player/{x["i"]}.html" style="color:inherit">{s_.pa(x["i"], nm(x["i"]))}</a></b>'
-                    f'<small>{v:+.2f}</small></td>')
+                    f'<small>{v:+.2f} <b class="dlg">{x["grade"]}</b></small></td>')
         board = "".join(f'<tr><th class="rk">{rd}</th>' + "".join(dcell(cellmap[(rd, first[k])]) if (rd, first[k]) in cellmap else "<td></td>" for k in range(1, T_ + 1)) + "</tr>" for rd in range(1, rounds + 1))
         bhead = "".join(f'<th class="c"><a class="tn" href="{s_.turl(first[k], pre)}">{s_.logo(first[k], pre, "lgs")}<br>{E(s_.M[first[k]])}</a></th>' for k in range(1, T_ + 1))
         pkl = lambda x: f'{s_.pa(x["i"], nm(x["i"]))} <span class="muted">({x["rd"]}.{x["slot"]:02d})</span>'
@@ -2272,7 +2277,7 @@ class Site:
                             for j, (r, v) in enumerate(sorted(dteam.items(), key=lambda kv: -kv[1]), 1))
         def pick_list(xs):
             return "".join(f'<tr><td class="rk">{j}</td><td>{s_.logo(x["r"], pre, "lgs")}</td><td><b>{s_.plink(x["i"], pre)}</b><small>Taken {x["rd"]}.{x["slot"]:02d}, now {s_.now_str(x)}, {E(s_.TN(x["r"]))}</small></td>'
-                           f'<td class="r big {"pos" if x["gap"] > 0 else "neg" if x["gap"] < 0 else ""}">{x["gap"]:+.2f}</td></tr>' for j, x in enumerate(xs, 1))
+                           f'<td class="r big {"pos" if x["gap"] > 0 else "neg" if x["gap"] < 0 else ""}">{x["gap"]:+.2f}<small class="dlgr">{x["grade"]}</small></td></tr>' for j, x in enumerate(xs, 1))
         dpick = {x["i"]: x for x in drows}; started_for = defaultdict(set)
         for w in s.weeks:
             for x_, d in s.W[w].items():
@@ -2280,20 +2285,21 @@ class Site:
         def rd_row(rk_, i, v, g):
             x = dpick.get(i); spot = f'{(rk_ - 1) // T_ + 1}.{(rk_ - 1) % T_ + 1:02d}'
             how = (f'{E(s_.TN(x["r"]))}, taken {x["rd"]}.{x["slot"]:02d}' if x else (f'Undrafted, started for {len(started_for[i])} teams' if len(started_for[i]) > 2 else f'Undrafted, started for {E(" / ".join(s_.TN(t) for t in sorted(started_for[i])))}'))
-            mv = (f'<td class="r {"pos" if x["gap"] > 0 else "neg" if x["gap"] < 0 else "muted"}">{x["gap"]:+.2f}</td>' if x else '<td class="r muted">pickup</td>')
+            if not x and not started_for[i]: how = "Undrafted, never started in our league"
+            mv = (f'<td class="r {"pos" if x["gap"] > 0 else "neg" if x["gap"] < 0 else "muted"}">{x["gap"]:+.2f} <small class="dlgr">{x["grade"]}</small></td>' if x else '<td class="r muted">undrafted</td>')
             return f'<tr><td class="rk">{spot}</td><td><b>{s_.plink(i, pre)}</b><small>{how}</small></td><td class="r">{g}</td><td class="r big">{v:+.2f}</td>{mv}</tr>'
         redraft_rows = "".join(rd_row(*t) for t in s_._pool[:30])
         explain = (f'''<section class="explain"><details><summary><h2>How it works</h2></summary><div class="steps">
-<div><b>1. WAR</b><p>Wins above replacement: fantasy points scored minus what a replacement-level free agent at the position scores ({E(", ".join(f"{p} {v:.1f}" for p, v in s.repl["val"].items()))} a week), turned into wins (about {s.ppw:.0f} points = 1 win). Only weeks the player was in a Super League starting lineup count, for any team.</p></div>
-<div><b>2. Redraft</b><p>Every player who has started in our league, drafted or picked up off waivers, sorted by WAR. That order is where each would go if we redrafted today. Past pick {len(drows)} means he'd go undrafted. Ties take the lower spot.</p></div>
-<div><b>3. The bar for each pick</b><p>The average WAR of the players ranked around that spot in the redraft (five either side). Taken 11th: you're measured against what picks 6 through 16 of the redraft actually produced, not one player.</p></div>
-<div><b>4. Grades</b><p>Pick grade = his WAR minus that bar. Team grade = all its pick grades added up and compared with the league's average draft, so where you picked is accounted for.</p></div></div></details></section>''')
+<div><b>1. WAR</b><p>Wins above replacement: fantasy points minus what a replacement-level free agent at the position scores ({E(", ".join(f"{p} {v:.1f}" for p, v in s.repl["val"].items()))} a week), turned into wins (about {s.ppw:.0f} points = 1 win). Every week he played counts, started or benched, on a roster or not: a draft pick is judged on the player, not on lineup calls. Weeks he missed count as nothing, so an injured pick sinks. A season below replacement counts as 0.</p></div>
+<div><b>2. Redraft</b><p>Every NFL player sorted by WAR: where each would go if we redrafted today. Everyone at 0 shares the spot right after the last player who produced anything.</p></div>
+<div><b>3. The bar for each pick</b><p>What the picks around that spot actually produced, seven either side, busts included. Taken 40th: you're measured against picks 33 through 47.</p></div>
+<div><b>4. Grades</b><p>Pick grade = his WAR minus that bar, in wins. The letter is where he ranks among those same picks: A+ top 5%, A top 20%, B, C, D, and F for the bottom 20%. Team grade = its pick grades added up, compared with the league's average draft.</p></div></details></section>''')
         P["draft.html"] = page(f"Draft, Super League {yr}", s_.head("Draft", f"Every {yr} pick, re-ranked by what the players have actually produced in our lineups.") +
                                f'<main class="wrap"><section><h2>Draft grades</h2>'
                                f'<div class="scroll"><table><thead><tr><th></th><th>Team</th><th class="r">Draft grade</th><th class="r">Total WAR</th><th>Best pick</th><th>Worst pick</th></tr></thead><tbody>{rank_rows}</tbody></table></div></section>'
-                               f'<div class="grid2"><section><h2>Biggest steals</h2><p class="intro">Pick grade: his WAR minus the bar for his draft spot.</p><table class="pt"><tbody>{pick_list(sorted(drows, key=lambda x: -x["gap"])[:10])}</tbody></table></section>'
-                               f'<section><h2>Biggest busts</h2><p class="intro">Pick grade: his WAR minus the bar for his draft spot.</p><table class="pt"><tbody>{pick_list(sorted(drows, key=lambda x: x["gap"])[:10])}</tbody></table></section></div>'
-                               f'<section><h2>Redraft top 30</h2><p class="intro">Waiver and free-agent pickups included.</p><div class="scroll"><table class="rdraft"><thead><tr><th>Redraft</th><th>Player</th><th class="r">Starts</th><th class="r">WAR</th><th class="r">Pick grade</th></tr></thead><tbody>{redraft_rows}</tbody></table></div></section>'
+                               f'<div class="grid2"><section><h2>Biggest steals</h2><p class="intro">Pick grade: his WAR minus what picks around his spot produced. The letter is where he ranks among those picks.</p><table class="pt"><tbody>{pick_list(sorted(drows, key=lambda x: -x["gap"])[:10])}</tbody></table></section>'
+                               f'<section><h2>Biggest busts</h2><p class="intro">Pick grade: his WAR minus what picks around his spot produced. The letter is where he ranks among those picks.</p><table class="pt"><tbody>{pick_list(sorted(drows, key=lambda x: x["gap"])[:10])}</tbody></table></section></div>'
+                               f'<section><h2>Redraft top 30</h2><p class="intro">Every NFL player, drafted or not, rostered or not.</p><div class="scroll"><table class="rdraft"><thead><tr><th>Redraft</th><th>Player</th><th class="r">Starts</th><th class="r">WAR</th><th class="r">Pick grade</th></tr></thead><tbody>{redraft_rows}</tbody></table></div></section>'
                                f'<section class="dbwide"><h2>Draft board</h2><p class="intro">Pick grade, from deep red to white to deep green.</p><div class="scroll"><table class="grid dboard"><thead><tr><th>Rd</th>{bhead}</tr></thead><tbody>{board}</tbody></table></div></section>'
                                f'{explain}</main>{s_.footer(pre)}', pre, "draft")
         # all-time head-to-head grid
@@ -5406,7 +5412,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         h:'<div class="hrr hrw" data-rk="1"><span class="hrn"><a class="hrm" href="#/records/player/'+c[0]+'_'+sc_+'"><b>'+esc(nm(sc_))+'</b></a><span class="hrsub"><small>'+when+(top.tie?'<i class="hrtie">'+top.tie+'-way tie</i>':'')+'</small>'+also+'</span>TGS</span>'
           +'<a class="hrv" href="#/records/player/'+c[0]+'_'+sc_+'">'+esc(m[0])+'</a></div>'}); }); });
     if(!rows.length) return '';
-    var nrec=rows.length, cnt0={}; SC.forEach(function(pp){ cnt0[pp[0]]=rows.filter(function(r){return r.ks.indexOf(pp[0])>=0;}).length; });
+    var nrec=rows.reduce(function(a,r){ return a+r.ks.length; },0), cnt0={};       // every record counts, so the parts add up to the total (one performance can hold a few) SC.forEach(function(pp){ cnt0[pp[0]]=rows.filter(function(r){return r.ks.indexOf(pp[0])>=0;}).length; });
     (function(){ var keep=[], at={}; rows.sort(function(a,b){ return (a.po-b.po)||(a.n-b.n); });
       rows.forEach(function(r){ if(r.fam&&at[r.fam]!==undefined){ at[r.fam].more.push(r); return; } r.more=[]; if(r.fam) at[r.fam]=r; keep.push(r); });
       keep.forEach(function(r){ r.h=r.h.replace('TGS', r.more.length?'<span class="hrtgs">'+r.more.map(function(t){ return '<a class="hrx hrtg" href="'+t.href+'">'+esc(t.lab)+' <b>'+esc(t.val)+'</b></a>'; }).join('')+'</span>':''); });
