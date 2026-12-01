@@ -4971,7 +4971,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         [].forEach.call(hit.querySelectorAll('.rbooks button'),function(x){x.setAttribute('aria-pressed',x.getAttribute('data-b')===RBOOK?'true':'false');});
         hit.querySelector('.rscope').value='L';
         [].forEach.call(hit.querySelectorAll('.rper button'),function(x){x.setAttribute('aria-pressed',x.getAttribute('data-v')==='all'?'true':'false');});
-        hit.querySelectorAll('.rper button')[0].textContent=RBOOK==='player'?'Career':'All-time';
+        hit.querySelectorAll('.rper button')[0].textContent='All-time';
         hit._done=1; renderRec(hit);
         var row=key&&hit.querySelector('button.rrow[data-k="'+key+'"]');
         if(row){ row.scrollIntoView({block:'center',behavior:'instant'}); row.classList.add('flash'); setTimeout(function(){row.classList.remove('flash');},2200); return; }
@@ -5627,7 +5627,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   }
   var rm=document.createElement('div'); rm.className='pcard rmod'; rm.hidden=true; rm.innerHTML='<div class="in" role="dialog" aria-modal="true"></div>'; document.body.appendChild(rm);
   function openRec(pg,b){ var k=b.getAttribute('data-k'), L=pg._x[k], sc=pg.querySelector('.rscope'), per=pg.querySelector('.rper [aria-pressed="true"]').textContent;
-    var h='<div class="rmh"><span class="rlab">'+esc(sc.options[sc.selectedIndex].text)+', '+esc(per)+'</span><b>'+esc(b.getAttribute('data-t'))+'</b></div><ol class="rtop">';
+    var gh_=b.closest('.rsec'), grp=gh_&&gh_.querySelector('h2')?gh_.querySelector('h2').textContent:'';      // which kind of record: the same name lives in several groups
+    var h='<div class="rmh"><span class="rlab">'+(grp?esc(grp)+', ':'')+esc(sc.options[sc.selectedIndex].text)+', '+esc(per)+'</span><b>'+esc(b.getAttribute('data-t'))+'</b></div><ol class="rtop">';
     L.forEach(function(e,i){ var first=L.findIndex(function(x){return tv(x)===tv(e);}), n=L.filter(function(x){return tv(x)===tv(e);}).length;
       h+='<li'+(first===0?' class="r1"':'')+'><span class="rk">'+(n>1?'T':'')+(first+1)+'</span>'+rrow(k,'',e,'a')+'</li>'; });
     rm.firstChild.innerHTML=h+'</ol><button type="button" class="x">Close</button>'; rm.hidden=false; rm.querySelector('.x').focus({preventScroll:true}); rm.firstChild.scrollTop=0; }
@@ -5636,7 +5637,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var c=e.target.closest&&e.target.closest('button.rrow'); if(c){ openRec(c.closest('.pg'),c); return; }
     var p=e.target.closest&&e.target.closest('.rpos'); if(p){ e.preventDefault(); RPOS=p.getAttribute('data-p'); renderRec(p.closest('.pg')); return; }
     var bk=e.target.closest&&e.target.closest('.rbooks button'); if(bk){ RBOOK=bk.getAttribute('data-b'); [].forEach.call(bk.parentNode.children,function(x){x.setAttribute('aria-pressed',x===bk?'true':'false');});
-      var pg=bk.closest('.pg'), bs=pg.querySelectorAll('.rper button'); bs[0].textContent=RBOOK==='player'?'Career':'All-time';
+      var pg=bk.closest('.pg'), bs=pg.querySelectorAll('.rper button'); bs[0].textContent='All-time';
       renderRec(pg); return; }
     var t=e.target.closest&&e.target.closest('.rper button'); if(t){ [].forEach.call(t.parentNode.children,function(x){x.setAttribute('aria-pressed',x===t?'true':'false');}); renderRec(t.closest('.pg')); }
   });
