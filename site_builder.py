@@ -5304,16 +5304,16 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if(!rows.length) return none?'<section class="hrsec grec"><h2>'+title+'</h2><p class="intro">'+none+'</p></section>':'';
     var n1=rows.filter(function(r){return r.rk===1;}).length, nT=rows.filter(function(r){return r.rk===1&&!r.p;}).length;
     var strip='<div class="hrstrip"><div><b>'+n1+'</b><span>Records set</span></div><div><b>'+nT+'</b><span>Team</span></div><div><b>'+(n1-nT)+'</b><span>Player</span></div><div><b>'+(rows.length-n1)+'</b><span>Top 3</span></div></div>';
-    // one row per performance: its best mark up top, every other record it holds underneath
+    // ordered by performance, so everything one start (or one game) set reads together
     var P={}, L=[];
     rows.forEach(function(r){ if(!P[r.perf]){ P[r.perf]=[]; L.push(P[r.perf]); } P[r.perf].push(r); });
     L.forEach(function(G){ G.sort(function(a,b){ return (a.rk-b.rk)||(a.o-b.o); }); });
-    L.sort(function(a,b){ return (a[0].rk-b[0].rk)||(b.length-a.length)||(a[0].o-b[0].o); });
+    L.sort(function(a,b){ var r1=function(G){ return G.filter(function(r){return r.rk===1;}).length; }; return (r1(b)-r1(a))||(b.length-a.length)||(a[0].o-b[0].o); });
     var nth=function(n){ return n===1?'Record':n===2?'2nd all-time':'3rd all-time'; };
-    var body=L.map(function(G){ var m=G[0];
-      var tags=G.slice(1).map(function(t){ return '<a class="hrx hrtg" href="'+t.href+'">'+esc(t.lab)+(t.val!==m.val?' <b>'+esc(t.val)+'</b>':'')+(t.rk>1?' <span>'+(t.rk===2?'2nd':'3rd')+'</span>':'')+(t.sh?' <span>shared</span>':'')+'</a>'; }).join('');
-      return '<div class="hrr hrw" data-rk="'+m.rk+'"><span class="hrn"><a class="hrm" href="'+m.href+'"><b>'+esc(m.lab)+'</b></a><span class="hrsub"><small>'+esc(m.who)+', '+nth(m.rk)+(m.sh?'<i class="hrtie">Shared</i>':'')+'</small></span>'
-        +(tags?'<span class="hrtgs">'+tags+'</span>':'')+'</span><a class="hrv" href="'+m.href+'">'+esc(m.val)+'</a></div>'; }).join('');
+    var gi={}; L.forEach(function(G,k){ G.forEach(function(r){ gi[r.o]=k; }); });     // records, then 2nd, then 3rd; inside each, one performance's marks together
+    var flat=rows.slice().sort(function(a,b){ return (a.rk-b.rk)||(gi[a.o]-gi[b.o])||(a.o-b.o); });
+    var body=flat.map(function(m){
+      return '<a class="hrr" data-rk="'+m.rk+'" href="'+m.href+'"><span class="hrn"><b>'+esc(m.lab)+'</b><small>'+esc(m.who)+', '+nth(m.rk)+(m.sh?'<i class="hrtie">Shared</i>':'')+'</small></span><span class="hrv">'+esc(m.val)+'</span></a>'; }).join('');
     return '<section class="hrsec grec"><h2>'+title+'</h2>'+strip+'<div class="hrl">'+body+'</div></section>';
   }
   // points, PAA and WAR for the same season or career are one feat on a player page: one row, the others as tags under it
