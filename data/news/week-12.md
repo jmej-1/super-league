@@ -300,3 +300,113 @@ Hamish moves to 5-7 and stays alive, at 15.7% to make the playoffs. Thomas is 5-
 Sammy is the title favorite at **36.0%**, then Jesse (20.8%) and Harrison (19.8%).
 
 The trade deadline closed with Monday night's final whistle, so rosters only change through waivers from here. Fittingly, Week 13 opens with Zack against Nick, the last two teams to make a deal.
+=====
+slug: w12-recap-jason-jesse
+title: Gibbs 45.7, Allen 3.54, and Jason Is Back in the Hunt
+dek: Jesse was a 56% favorite on Monday. By Thursday night it was over, and Jason won by 59.18.
+week: 12
+kind: recap
+game: 12-2-6
+teams: 6,2
+date: 2026-12-01 15:00
+---
+{t:2} went into the week a **55.9% favorite**. {t:6} won **142.22 to 83.04**, and it was decided before most of the league had sat down for Thanksgiving dinner.
+
+## The best start ever
+{p:9221} ran 21 times for 205 yards, scored three times and caught five balls for 47 more. **45.7 points**, the most any starter has ever scored in this league, and his +30.0 over an average back and +0.48 WAR are the best ever too. That made him the week's MVP and the game's MVP, his fourth game MVP of the season, the most of anyone.
+
+{p:9997} added 19.5 and the Vikings defense 19.0. Jason didn't need much else.
+
+## Allen's worst day
+{p:4984} went 10 of 21 for 81 yards with two interceptions: **3.54 points**, his lowest of the season by more than eight. {p:9509} did his part with 151 rushing yards (25.3), but DJ Moore (2.5), {p:12501} (4.4) and {p:8131} (3.5) gave Jesse almost nothing.
+
+The part that stings: {p:7611} scored **40.0 on Jesse's bench**, 109 yards and four touchdowns, the most bench points by any player in league history. His whole bench put up 60.6, also a record. Jesse lost 35.9 points to start/sit, second-most ever, and still would have lost by 23.
+
+## What it means
+Jason is 6-6 and went from 41.0% to make the playoffs before the week to **71.3%**. Jesse is 7-5 and his bye odds fell to **35.6%**.
+=====
+slug: w12-recap-zack-harrison
+title: Zack Hangs 173.6 on Harrison, the Biggest Blowout in League History
+dek: A 50/50 game on paper ended 91.3 points apart. Hubbard put up 42 on Monday night after the Bears' Thanksgiving did the rest.
+week: 12
+kind: recap
+game: 12-3-7
+teams: 3,7
+date: 2026-12-01 15:00
+---
+The projections had it at **108.1 to 108.1**. {t:3} won **173.6 to 82.3**.
+
+## Thanksgiving in Detroit
+Zack had four Bears starters in Chicago's game at Detroit and all of them showed up except one. {p:11560} threw for 345 yards (25.3), {p:11620} had 23.7, and the two of them combined on a 41-yard touchdown followed by a Williams two-point run: **18.24 points on one play**, the most any team has gotten from a single snap. {p:12517} was the exception. He lost a fumble and finished at **-1.0**, the worst tight end start in league history.
+
+## Hubbard closes it
+{p:6813} put up 31.4 on Sunday (133 yards, two scores), and then {p:7594} ran for 198 yards and three touchdowns at Tampa on Monday night. **42.0 points**, the third-best start ever, and the game MVP. Zack even left 24.54 from C.J. Stroud on his bench.
+
+The 173.6 is the **second-highest score in league history**, 1.04 short of Jesse's Week 10 mark, and the 91.3-point margin is the **biggest blowout ever**. With the outcome settled so early, it also goes down as the third-least exciting game on record.
+
+## Harrison's day
+{p:11566} managed 7.1 (160 yards, an interception), and nobody reached 17. Harrison played without a kicker. He's still 8-4, clinched, and 66.3% for a bye. Zack is up to 95.8% to make the playoffs.
+=====
+slug: w12-recap-sammy-nick
+title: Irving Shuts the Door on Nick
+dek: Nick led after Thanksgiving and still needed McMillan on Monday night. Bucky Irving ran for 144 in the same game and Sammy won by 26.
+week: 12
+kind: recap
+game: 12-1-4
+teams: 1,4
+date: 2026-12-01 15:00
+---
+{t:1} was a **77.8% favorite**, dipped below 50% after {t:4}'s 48.9-to-15.2 start on Thanksgiving, and still won **129.14 to 102.70**.
+
+## Sammy's Sunday
+{p:9488} caught 7 for 138 and a touchdown (23.3), {p:6770} added 19.14 and {p:8130} 15.7. That turned a 34-point hole into a lead going into Monday.
+
+## Monday night
+Nick's last chance was {p:12526} at Tampa Bay, needing to outscore Sammy's {p:11584} by 8.44 in the same game. McMillan caught all six of his targets for 77 yards (10.7). Irving ran 15 times for 144 yards and two touchdowns, **28.7 points**, and was the game MVP.
+
+{p:4017}, picked up on Thanksgiving, gave Nick 17.4 on Sunday night. {p:6794} added 11.4 in his last game for Nick before the trade to Zack.
+
+## What it means
+Sammy is 8-4, clinched, and 80.4% for a bye, the title favorite at 36.0%. Nick is 4-8 and isn't mathematically out, but the sim has him at 0%.
+=====
+slug: w12-recap-ben-beck
+title: DeVonta Smith and the Steelers Defense Make It Easy for Ben
+dek: A coin flip on paper turned into a 34.78-point win by Thanksgiving night, with a kicker slot left empty.
+week: 12
+kind: recap
+game: 12-5-8
+teams: 5,8
+date: 2026-12-01 15:00
+---
+{t:5} was a **51.7% favorite**. He won **139.62 to 104.84**, and he did it playing a man short: no kicker in the lineup.
+
+## Thanksgiving did it
+{p:7525} caught 11 of 14 targets for 200 yards and two touchdowns. **37.5 points**, the game MVP. {p:7588} scored three times on Thanksgiving (31.8). Then on Sunday the Steelers defense put up **28.0**, the best day any defense has had in this league, with defensive records for points above average (+18.0) and WAR (+0.26) to go with it.
+
+Not everybody delivered. {p:4866} scored 0.7, the week's LVP, and his -0.07 WAR ties the low mark for a running back. Ben could afford it, and he also left 56.7 on his bench, the third-most any team has.
+
+## Beck's best wasn't enough
+{p:3294} threw for 291 yards and three total touchdowns (25.54), and {p:13279} caught 8 for 141 (18.1). Rashee Rice (2.9) and {p:9484} (1.9) gave back most of it.
+
+## What it means
+Ben is 8-4 and has clinched a playoff spot, with a 16.8% shot at a bye. Beck, at 3-9, is the first team eliminated.
+=====
+slug: w12-recap-hamish-thomas
+title: Corum Runs Hamish Back Into It
+dek: Thomas was the favorite with a 44-point playoff swing on the line. Blake Corum's 184 yards on Wednesday night flipped it.
+week: 12
+kind: recap
+game: 12-9-10
+teams: 9,10
+date: 2026-12-01 15:00
+---
+{t:10} was a **61% favorite** with his playoff odds swinging from 82.5% with a win to 38.5% with a loss. {t:9} won **113.22 to 92.24**.
+
+## Wednesday night
+{p:11586} carried 32 times for 184 yards and a touchdown on Wednesday night, **27.5 points** and the game MVP. {p:6786} added 134 receiving yards (16.9) on Thanksgiving, and {p:5844} caught a touchdown for 15.8. Hamish sat {p:4046} for {p:1373} and Geno outscored him by 6.36.
+
+## Thomas came up short
+{p:6790} was everything for Thomas: 162 total yards and a score, 25.7 points. {p:10219} found the end zone three times for 21.8. But {p:7564} caught one ball for 15 yards (2.0), {p:1166} managed 9.24, and Thomas's kicker and defense combined for 4.0.
+
+## What it means
+Both are 5-7 and alive. Thomas is at 17.3% to make the playoffs, Hamish at 15.7%.
