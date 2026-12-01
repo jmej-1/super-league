@@ -5381,11 +5381,29 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       L.forEach(function(e){ if(tv(e)!==tv(L[0])||+e[1]!==+r) return; var nT_=L.filter(function(x){return tv(x)===tv(L[0]);}).length, shared=nT_>1?nT_:0;
         var when=e[4]?'Week '+e[4]+(e[5]?', '+e[5]:''):(e[5]||''); if(seen[c[1]+'|'+e[0]]) return; seen[c[1]+'|'+e[0]]=1;   // one season so far: season and all-time are the same record
         rows.push({sh:shared, mg:book==='mgr', h:'<a class="hrr" data-rk="1" href="#/records/'+book+'/'+c[0]+'"><span class="hrn"><b>'+esc(c[1])+'</b><small>'+esc(g[0])+(when?', '+esc(when):'')+(shared?'<i class="hrtie">'+shared+'-way tie</i>':'')+'</small></span><span class="hrv">'+esc(e[0])+'</span></a>'}); }); }); }); });
-    if(!rows.length) return '<section class="hrsec"><h2>Records held</h2><p class="intro">None yet.</p></section>';
-    var nS=rows.filter(function(x){return x.sh;}).length, nM=rows.filter(function(x){return x.mg;}).length;
-    var strip='<div class="hrstrip"><div><b>'+rows.length+'</b><span>Total</span></div><div><b>'+(rows.length-nM)+'</b><span>Team records</span></div><div><b>'+nM+'</b><span>Manager records</span></div>'+(nS?'<div><b>'+nS+'</b><span>Tied</span></div>':'')+'</div>';
+    // and every player record set for this team: one row per record, the same record in another book (RB, rookie) as a tag on it
+    var LONG={ALL:'league',QB:'quarterback',RB:'running back',WR:'receiver',TE:'tight end',K:'kicker',DEF:'defense',ROOK:'rookie'}, BYA={QB:'QB',RB:'RB',WR:'WR',TE:'TE',K:'K',DEF:'DEF',ROOK:'rookie'};
+    var lng=function(k){ return k.indexOf('ROOK')===0&&k.length>4?'rookie '+LONG[k.slice(4)]:LONG[k]; }, bya=function(k){ return k.indexOf('ROOK')===0&&k.length>4?'rookie '+k.slice(4):BYA[k]; };
+    var nP=0, pmap={};
+    if(BOOK.player) BOOK.player.forEach(function(g){ g[1].forEach(function(c){ ['ALL','QB','RB','WR','TE','K','DEF','ROOK','ROOKQB','ROOKRB','ROOKWR','ROOKTE','ROOKK'].forEach(function(ps){ var L=X[c[0]+'_'+ps]; if(!L||!L.length) return;
+      L.forEach(function(e){ if(tv(e)!==tv(L[0])||+e[1]!==+r) return; nP++; var id=c[0]+'|'+e[2]+'|'+e[4]+'|'+e[5]+'|'+e[0];
+        if(pmap[id]){ pmap[id].also.push(ps); return; }
+        var nT_=L.filter(function(x){return tv(x)===tv(L[0]);}).length, d=PD[e[2]];
+        pmap[id]={g:g[0], c:c, ps:ps, e:e, sh:nT_>1?nT_:0, also:[], who:d?d.n:''}; }); }); }); });
+    var byP={}, ordP=[];
+    Object.keys(pmap).forEach(function(id){ var x=pmap[id], e=x.e, k=x.ps;
+      var lab=k==='ALL'?x.c[1]:(/the #1 at his position/.test(x.c[1])?x.c[1].replace('the #1 at his position','the #1 '+bya(k)):x.c[1]+' by a '+bya(k));
+      var when=(x.g==='Single game'||x.g==='Single play')?x.g+', Week '+e[4]+', '+e[5]:x.g==='Season'?e[5]+' season':'Career';
+      var tags=x.also.map(function(a){ return '<a class="hrx" href="#/records/player/'+x.c[0]+'_'+a+'">Also the '+esc(lng(a))+' record</a>'; }).join('');
+      if(!byP[e[2]]){ byP[e[2]]={n:x.who, L:[]}; ordP.push(e[2]); }
+      byP[e[2]].L.push('<div class="hrr hrw" data-rk="1"><span class="hrn"><a class="hrm" href="#/records/player/'+x.c[0]+'_'+k+'"><b>'+esc(lab)+'</b></a><span class="hrsub"><small>'+esc(when)+(x.sh?'<i class="hrtie">'+x.sh+'-way tie</i>':'')+'</small>'+tags+'</span></span><a class="hrv" href="#/records/player/'+x.c[0]+'_'+k+'">'+esc(e[0])+'</a></div>'); });
+    ordP.sort(function(a,b){ return byP[b].L.length-byP[a].L.length; });
+    var prow=ordP.map(function(pid){ return '<details class="hrgp" open><summary><span class="hrn"><b><a href="#/player/'+pid+'" style="color:inherit;text-decoration:none">'+esc(byP[pid].n)+'</a></b></span><i class="hrchev" aria-hidden="true"></i></summary><div class="hrgl">'+byP[pid].L.join('')+'</div></details>'; });
+    if(!rows.length&&!prow.length) return '<section class="hrsec"><h2>Records held</h2><p class="intro">None yet.</p></section>';
+    var nM=rows.filter(function(x){return x.mg;}).length;
+    var strip='<div class="hrstrip"><div><b>'+(rows.length+nP)+'</b><span>Total</span></div><div><b>'+(rows.length-nM)+'</b><span>Team records</span></div><div><b>'+nM+'</b><span>Manager records</span></div><div><b>'+nP+'</b><span>Player records</span></div></div>';
     var grp=function(mg,lab){ var L=rows.filter(function(x){return x.mg===mg;}); return L.length?'<h3 class="hrgh">'+lab+'</h3><div class="hrl">'+L.map(function(x){return x.h;}).join('')+'</div>':''; };
-    return '<section class="hrsec"><h2>Records held</h2>'+strip+grp(false,'Team records')+grp(true,'Manager records')+'</section>';
+    return '<section class="hrsec"><h2>Records held</h2>'+strip+grp(false,'Team records')+grp(true,'Manager records')+(prow.length?'<h3 class="hrgh">Player records, for this team</h3><div class="hrl">'+prow.join('')+'</div>':'')+'</section>';
   }
   function addTeamRecords(){ var m=/^#\/team\/([^\/]+)$/.exec(RH()); if(!m) return;
     var pg=document.querySelector('.pg[data-p="team/'+m[1]+'"]'); if(!pg||pg._tr) return; var r=Object.keys(TM).filter(function(k){return TM[k][1]===decodeURIComponent(m[1]);})[0]; if(!r) return; pg._tr=1;
