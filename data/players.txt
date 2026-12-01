@@ -1951,7 +1951,7 @@
 12558|Josh Conerly Jr.|OL|WAS||1|
 12559|Shavon Revel Jr.|DB|DAL||1|
 12560|Shemar Stewart|DL|CIN||1|
-12561|Derrick Harmon|DL|PIT||1|
+12561|Derrick Harmon|DL|PIT|Out|1|
 12562|Nic Scourton|DL|CAR|IR|1|
 12563|Grey Zabel|OT|SEA||1|
 12564|Kenneth Grant|DL|MIA||1|
@@ -2083,7 +2083,7 @@
 12695|Robert Longerbeam|DB|ATL||1|
 12696|Aeneas Peebles|DT|BAL|Out|1|
 12698|Ajani Cornelius|OL|PHI|Out|1|
-12699|LaJohntay Wester|WR|||1|
+12699|LaJohntay Wester|WR|NYG||1|
 12700|Gavin Bartholomew|TE|MIN||1|
 12702|Rayuan Lane III|DB|JAX||1|
 12703|Branson Taylor|OL|LAC|IR|1|
