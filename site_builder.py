@@ -5414,7 +5414,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var top=got[0], m=top.e, sc_=top.k;
       var when=g[0]==='Single game'?'Single game, Week '+m[4]+', '+m[5]:g[0]==='Single play'?'Single play, Week '+m[4]+', '+m[5]:g[0]==='Season'?m[5]+' season':'Career';      // the type is said once, here
       var nm=function(k){ return k==='ALL'?c[1]:c[1].replace('the #1 at his position','the #1 '+(k==='ROOK'?'rookie':k.indexOf('ROOK')===0?'rookie '+d.p:d.p)); };
-      var also=got.slice(1).map(function(x){ return '<a class="hrx" href="#/records/player/'+c[0]+'_'+x.k+'" title="Also the '+esc(x.lab)+' record">'+esc(x.lab==='League'?'League':x.lab)+' record</a>'; }).join('');
+      var LONG={League:'league',QB:'quarterback',RB:'running back',WR:'receiver',TE:'tight end',K:'kicker',DEF:'defense',Rookie:'rookie'};
+      var lng=function(l){ return LONG[l]||l.split(' ').map(function(w){ return LONG[w]||w; }).join(' '); };      // 'Rookie RB' -> 'rookie running back'
+      var also=got.slice(1).map(function(x){ return '<a class="hrx" href="#/records/player/'+c[0]+'_'+x.k+'" title="The same record, in the '+esc(lng(x.lab))+' book">Also the '+esc(lng(x.lab))+' record</a>'; }).join('');
       rows.push({k:sc_, ks:got.map(function(x){return x.k;}), po:PO[g[0]]!=null?PO[g[0]]:9, n:n, fam:RFAM[c[0]]?RFAM[c[0]]+'|'+sc_+'|'+m[4]+'|'+m[5]:'', lab:nm(sc_), val:m[0], href:'#/records/player/'+c[0]+'_'+sc_,
         h:'<div class="hrr hrw" data-rk="1"><span class="hrn"><a class="hrm" href="#/records/player/'+c[0]+'_'+sc_+'"><b>'+esc(nm(sc_))+'</b></a><span class="hrsub"><small>'+when+(top.tie?'<i class="hrtie">'+top.tie+'-way tie</i>':'')+'</small>'+also+'</span>TGS</span>'
           +'<a class="hrv" href="#/records/player/'+c[0]+'_'+sc_+'">'+esc(m[0])+'</a></div>'}); }); });
