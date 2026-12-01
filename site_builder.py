@@ -5282,26 +5282,21 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var me=war(d); if(me===null) return null; var r=1;
     Object.keys(PD).forEach(function(i){ var x=PD[i]; if(i===id||(!all&&x.p!==d.p)) return; var v=war(x); if(v!==null&&Math.round(v*100)>Math.round(me*100)) r++; });
     return all?r:d.p+r; }
-  function recRows(hit){          // every record (top 3, all-time) whose entry passes hit(e), from the Record Book's own data
+  function recRows(hit){          // every record (top 3 all-time; position and rookie books: the record itself) whose entry passes hit(e)
     var rp=document.querySelector('.pg[data-p="records"]'); if(!rp||typeof BOOK==='undefined') return null;
     var D=recData(rp).L, X=D.all==='='?D[Object.keys(D).filter(function(k){return k!=='all';})[0]]:D.all, rows=[], ord=0;
-    var nth=function(n){ return n===1?'Record':n===2?'2nd all-time':'3rd all-time'; };
     var GS={'Single game':1,'Single play':1,'Biggest comebacks':1};
     var scan=function(book,isP){ BOOK[book].forEach(function(g){ if(!GS[g[0]]) return; g[1].forEach(function(c){
-      var keys=isP?['ALL','QB','RB','WR','TE','K','DEF','ROOK']:[''], got={}, best={};
-      keys.forEach(function(ps,ki){ var L=X[c[0]+(isP?'_'+ps:'')]; if(!L) return;        // one row per feat: its best rank in any category (overall first on a tie)
-        L.forEach(function(e){ if(!hit(e)) return; var first=0; while(first<L.length&&tv(L[first])!==tv(e)) first++; var rk=first+1; if(rk>3||(isP&&ps!=='ALL'&&rk>1)) return;
-          var id=(isP?e[2]:e[1])+'|'+e[6]; if(rk===1){ got[id]=got[id]||[]; got[id].push(ps); } if(!best[id]||rk<best[id].rk) best[id]={rk:rk,ps:ps,e:e,L:L}; }); });
-      Object.keys(best).forEach(function(id){ var B=best[id], ps=B.ps, e=B.e, L=B.L, rk=B.rk; {
-          var shared=L.filter(function(x){return tv(x)===tv(e);}).length>1, d=isP&&PD[e[2]], pn_=ps==='ROOK'?'rookie':ps, lab=isP&&ps!=='ALL'?c[1].replace('the #1 at his position','the #1 '+pn_)+' by a '+pn_:c[1];
-          var grp=g[0]==='Biggest comebacks'?'':(g[0]==='Single play'?'single play':'single game');
-          var lab2=grp&&grp!=='single game'?lab+' ('+grp+')':lab;
+      (isP?['ALL','QB','RB','WR','TE','K','DEF','ROOK']:['']).forEach(function(ps){ var L=X[c[0]+(isP?'_'+ps:'')]; if(!L) return;
+        L.forEach(function(e){ if(!hit(e)) return; var first=0; while(first<L.length&&tv(L[first])!==tv(e)) first++; var rk=first+1;
+          if(rk>3||(isP&&ps!=='ALL'&&rk>1)) return;
+          var shared=L.filter(function(x){return tv(x)===tv(e);}).length>1, d=isP&&PD[e[2]], pn_=ps==='ROOK'?'rookie':ps;
+          var lab=isP&&ps!=='ALL'?c[1].replace('the #1 at his position','the #1 '+pn_)+' by a '+pn_:c[1];
+          var play=g[0]==='Single play'; if(play) lab+=' (single play)';
           var who=isP?(d?d.n:'')+' ('+TM[e[1]][1]+')':(OVER[c[0]]&&e[3]?TM[e[1]][1]+(SYM[c[0]]?' vs ':' over ')+TM[e[3]][1]:TM[e[1]][1]);
-          var href='#/records/'+book+'/'+c[0]+(isP?'_'+ps:''), also=isP?(got[id]||[]).filter(function(x){return x!==ps;}).map(function(x){ var l_=x==='ROOK'?'Rookie':x; return '<a class="hrx" href="#/records/player/'+c[0]+'_'+x+'" title="Also the '+l_+' record">'+l_+' record</a>'; }).join(''):'';
-          rows.push({rk:rk, o:ord++, p:isP, fam:isP&&RFAM[c[0]]?RFAM[c[0]]+'|'+e[2]+'|'+e[6]:'', lab:lab2, val:e[0], href:href, sub:esc(who)+', '+nth(rk)+(shared?'<i class="hrtie">Shared</i>':''), also:also,
-            h:'<div class="hrr hrw" data-rk="'+rk+'"><span class="hrn"><a class="hrm" href="'+href+'"><b>'+esc(lab2)+'</b></a><span class="hrsub"><small>'+esc(who)+', '+nth(rk)+(shared?'<i class="hrtie">Shared</i>':'')+'</small>'+also+'</span></span><a class="hrv" href="'+href+'">'+esc(e[0])+'</a></div>'}); } }); }); }); };
+          rows.push({rk:rk, o:ord++, p:isP, sh:shared, lab:lab, val:e[0], who:who, href:'#/records/'+book+'/'+c[0]+(isP?'_'+ps:''),
+            perf:(isP?'p|'+e[2]:'t|'+e[1])+'|'+e[6]+'|'+(play?'play':'game')}); }); }); }); }); };
     scan('team',false); scan('player',true);
-    rows.sort(function(a,b){ return (a.rk-b.rk)||(a.o-b.o); });
     return rows;
   }
   function recSection(rows,title,none){
@@ -5309,19 +5304,20 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if(!rows.length) return none?'<section class="hrsec grec"><h2>'+title+'</h2><p class="intro">'+none+'</p></section>':'';
     var n1=rows.filter(function(r){return r.rk===1;}).length, nT=rows.filter(function(r){return r.rk===1&&!r.p;}).length;
     var strip='<div class="hrstrip"><div><b>'+n1+'</b><span>Records set</span></div><div><b>'+nT+'</b><span>Team</span></div><div><b>'+(n1-nT)+'</b><span>Player</span></div><div><b>'+(rows.length-n1)+'</b><span>Top 3</span></div></div>';
-    return '<section class="hrsec grec"><h2>'+title+'</h2>'+strip+'<div class="hrl">'+recMerge(rows).map(function(r){return r.h;}).join('')+'</div></section>';
+    // one row per performance: its best mark up top, every other record it holds underneath
+    var P={}, L=[];
+    rows.forEach(function(r){ if(!P[r.perf]){ P[r.perf]=[]; L.push(P[r.perf]); } P[r.perf].push(r); });
+    L.forEach(function(G){ G.sort(function(a,b){ return (a.rk-b.rk)||(a.o-b.o); }); });
+    L.sort(function(a,b){ return (a[0].rk-b[0].rk)||(b.length-a.length)||(a[0].o-b[0].o); });
+    var nth=function(n){ return n===1?'Record':n===2?'2nd all-time':'3rd all-time'; };
+    var body=L.map(function(G){ var m=G[0];
+      var tags=G.slice(1).map(function(t){ return '<a class="hrx hrtg" href="'+t.href+'">'+esc(t.lab)+(t.val!==m.val?' <b>'+esc(t.val)+'</b>':'')+(t.rk>1?' <span>'+(t.rk===2?'2nd':'3rd')+'</span>':'')+(t.sh?' <span>shared</span>':'')+'</a>'; }).join('');
+      return '<div class="hrr hrw" data-rk="'+m.rk+'"><span class="hrn"><a class="hrm" href="'+m.href+'"><b>'+esc(m.lab)+'</b></a><span class="hrsub"><small>'+esc(m.who)+', '+nth(m.rk)+(m.sh?'<i class="hrtie">Shared</i>':'')+'</small></span>'
+        +(tags?'<span class="hrtgs">'+tags+'</span>':'')+'</span><a class="hrv" href="'+m.href+'">'+esc(m.val)+'</a></div>'; }).join('');
+    return '<section class="hrsec grec"><h2>'+title+'</h2>'+strip+'<div class="hrl">'+body+'</div></section>';
   }
-  // points, PAA and WAR for the same start (or season, or career) are one feat: one row, the others as tags under it. The Record Book keeps them apart.
+  // points, PAA and WAR for the same season or career are one feat on a player page: one row, the others as tags under it
   var RFAM={p_start:'g+',p_pm:'g+',p_war1:'g+',p_startlo:'g-',p_pmlo:'g-',p_war1lo:'g-',py_pts:'s+',py_pm:'s+',py_war:'s+',py_ptslo:'s-',py_pmlo:'s-',py_warlo:'s-',pc_pts:'c+',pc_pm:'c+',pc_war:'c+',pc_ptslo:'c-',pc_pmlo:'c-',pc_warlo:'c-'};
-  function recMerge(rows){
-    var out=[], at={};
-    rows.forEach(function(r){ if(!r.fam){ out.push(r); return; }
-      if(at[r.fam]===undefined){ at[r.fam]=out.length; out.push({main:r, more:[]}); } else out[at[r.fam]].more.push(r); });
-    return out.map(function(x){ if(!x.main) return x; var m=x.main; if(!x.more.length) return m;
-      var sfx=/ by an? [A-Za-z]+$/.exec(m.lab), tl_=function(l){ return sfx&&l.slice(-sfx[0].length)===sfx[0]?l.slice(0,-sfx[0].length):l; };
-      var tags=x.more.map(function(t){ return '<a class="hrx hrtg" href="'+t.href+'">'+esc(t.lab)+' <b>'+esc(t.val)+'</b>'+(t.rk>1?' <span>'+(t.rk===2?'2nd':'3rd')+'</span>':'')+'</a>'; }).join('');
-      return {h:'<div class="hrr hrw" data-rk="'+m.rk+'"><span class="hrn"><a class="hrm" href="'+m.href+'"><b>'+esc(m.lab)+'</b></a><span class="hrsub"><small>'+m.sub+'</small>'+m.also+'</span><span class="hrtgs">'+tags+'</span></span><a class="hrv" href="'+m.href+'">'+esc(m.val)+'</a></div>'}; });
-  }
   function gameRecords(pg){ var u=pg.getAttribute('data-p')+'.html'; return recSection(recRows(function(e){ return e[6]===u; }),'Records from this game'); }
   function addWeekRecords(){ var sp=document.querySelector('.pg[data-p="schedule"]'); if(!sp) return;
     [].forEach.call(sp.querySelectorAll('.wkrec:not([data-done])'),function(el){ var w=+el.getAttribute('data-w');
