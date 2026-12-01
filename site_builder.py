@@ -334,7 +334,7 @@ footer{color:var(--mute);font-size:14px;padding:30px 0 50px;margin-top:40px;bord
 .ttabs a{font-weight:600;font-size:15px;text-decoration:none;color:var(--mute);padding:14px 0 12px;border-bottom:3px solid transparent;white-space:nowrap}
 .ttabs a:hover{color:var(--ink)} .ttabs a[aria-current=true]{color:var(--ink);border-color:var(--turf)}
 .herostats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px}@media(max-width:560px){.herostats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}.herostats:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}.herostats:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}}
-.herostats span{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px} .herostats b{font:900 30px/1 var(--disp);color:var(--chalk)}
+.herostats span{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px} .herostats a.hsl{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px;text-decoration:none} .herostats a.hsl:hover b{color:var(--flag)} .herostats a.hsl b{font:900 30px/1 var(--disp);color:var(--chalk)} .herostats b{font:900 30px/1 var(--disp);color:var(--chalk)}
 tr.gone td{color:var(--mute)}
 .lchart{position:relative} .lchart .hz{cursor:pointer;outline:none}
 .lcard{position:absolute;top:10px;transform:translateX(-50%);min-width:210px;max-width:260px;background:var(--ink);color:var(--chalk);padding:10px 12px;border-radius:6px;font-size:13px;line-height:1.35;display:flex;flex-direction:column;gap:2px;box-shadow:0 6px 18px rgba(0,0,0,.18);z-index:2;padding-right:30px}
@@ -2203,7 +2203,7 @@ class Site:
         P["standings.html"] = page(f"Standings, Super League {yr}", s_.head("Standings", f"Through Week {s.last}") +
                                    f'<main class="wrap"><section>{F["standings"]}</section>'
                                    f'<p class="more"><a class="go" href="playoffs.html">Playoff, bye and title odds, plus the odds tracker</a></p>'
-                                   f'<section><h2>Power rankings</h2><p class="intro">Who\'s best right now, regardless of record.</p>{F["power"]}</section>'
+                                   f'<section id="power"><h2>Power rankings</h2><p class="intro">Who\'s best right now, regardless of record.</p>{F["power"]}</section>'
                                    f'</main>{s_.footer(pre)}', pre, "standings")
         # ---------- playoffs: picture now, bracket, history
         P_, B_ = s.L["playoff_teams"], s.L["playoff_byes"]; pw0 = s.L["playoff_week_start"]
@@ -2506,7 +2506,7 @@ class Site:
                        for op in sorted([x for x in s.R if x != r], key=lambda op: (-(h[op][0] - h[op][1]), -h[op][2]))) + "</tbody>")
         dist = o["dist"]; mx = max(dist) or 1
         seeds = "".join(f'<div class="sd"><span class="sb" style="height:{v / mx * 70:.0f}px;background:{"var(--flag)" if k < s.L["playoff_byes"] else "var(--turf)" if k < s.L["playoff_teams"] else "var(--rule)"}"></span><span class="sv">{pct(v)}</span><span class="sk">{k + 1}</span></div>' for k, v in enumerate(dist))
-        pw_k, pwx = s_.power[r]; luck = s_.W0[r] - s_.xw[r]; rk = s_.stand.index(r) + 1
+        pw_k, pwx = s_.power[r]; luck = s_.W0[r] - s_.xw[r]; rk = st_rk = s_.stand.index(r) + 1      # st_rk: rk gets reused further down
         stat = lambda k, v, sub="": f'<div class="stat"><span class="k">{k}</span><span class="v">{v}</span><span class="w">{sub}</span></div>'
         ordn = lambda k: f'{k}{"st" if k % 10 == 1 and k != 11 else "nd" if k % 10 == 2 and k != 12 else "rd" if k % 10 == 3 and k != 13 else "th"}'
         # ---- franchise (all-time; one season so far, built to grow)
@@ -2680,7 +2680,7 @@ class Site:
                     f'</div></section>')
         hero_yr = (f'<section class="field"><div class="wrap"><a class="back" href="../teams.html">All teams</a>'
                    f'<div class="hero">{s_.logo(r, pre, "lgh")}<div><h1>{E(s_.TN(r))}</h1><div class="sub">{E(M[r])}, {yr}{(", formerly " + " / ".join(E(o) for o in dict.fromkeys(reversed([o for ts, rr, o, n_ in s_.name_hist() if rr == r and o and o != s_.TN(r)])))) if any(rr == r for _, rr, *__ in s_.name_hist()) else ""}</div></div></div>'
-                   f'<div class="herostats"><span><b>{s_.rec_str(r)}</b>record</span><span><b>{s_.xw[r]:.1f}</b>xWins</span><span><b>{ordn(rk)}</b>standings</span><span><b>{ordn(pw_k)}</b>power</span><span><b>{pct(o["po"])}</b>playoffs</span><span><b>{pct(o["ti"])}</b>title</span></div>'
+                   f'<div class="herostats"><span><b>{s_.rec_str(r)}</b>record</span><span><b>{s_.xw[r]:.1f}</b>xWins</span><a class="hsl" href="{pre}standings.html"><b>{ordn(st_rk)}</b>standings</a><a class="hsl" href="{pre}standings.html" data-goto="power"><b>{ordn(pw_k)}</b>power</a><a class="hsl" href="{pre}playoffs.html"><b>{pct(o["po"])}</b>playoffs</a><a class="hsl" href="{pre}playoffs.html"><b>{pct(o["ti"])}</b>title</a></div>'
                    f'</div></section>')
         byseason = (f'<div class="scroll"><table><thead><tr><th>Season</th><th>Team</th><th class="c">Record</th><th class="r">Points</th><th class="r">xWins</th><th class="r">Luck</th><th class="c">Finish</th></tr></thead><tbody>'
                     + "".join(f'<tr><td><a class="go" href="{tu}#{y}">{y}</a></td><td><b>{E(s_.TN(r))}</b></td><td class="c big">{s_.rec_str(r)}</td><td class="r">{s_.PF[r]:.1f}</td>'
@@ -5604,6 +5604,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       ['Season',[['m_total','Most total wins added'],['m_gm','Best GM'],['m_eff','Most efficient GM'],['m_trader','Best trader'],['m_treff','Most efficient trader'],['m_trades','Most trades'],['m_waiver','Best waiver work'],['m_wveff','Most efficient waiver work'],['m_dropcost','Costliest drops'],['m_moves','Most waiver and free-agent moves'],['m_allmv','Most total moves'],['m_draft','Best draft'],['l_eff','Best lineup efficiency'],['l_bench','Most points lost to start/sit'],['l_add','Most gut-call wins added'],['l_over','Most points over projection'],['m_noshow','Most no-shows started'],['w_high','Most weekly high scores'],['w_low','Most weekly low scores'],['w_mvp','Most weekly MVPs']],1],
       ['All-time',[['f_pct','Best win %'],['c_m_total','Most total wins added'],['c_m_gm','Best GM'],['c_m_eff','Most efficient GM'],['c_m_trader','Best trader'],['c_m_treff','Most efficient trader'],['c_m_trades','Most trades'],['c_m_waiver','Best waiver work'],['c_m_wveff','Most efficient waiver work'],['c_m_dropcost','Costliest drops'],['c_m_moves','Most waiver and free-agent moves'],['c_m_allmv','Most total moves'],['c_m_draft','Best drafter'],['c_l_eff','Best lineup efficiency'],['c_l_bench','Most points lost to start/sit'],['c_l_add','Most gut-call wins added'],['c_l_over','Most points over projection'],['c_m_noshow','Most no-shows started'],['c_w_high','Most weekly high scores'],['c_w_low','Most weekly low scores'],['c_w_mvp','Most weekly MVPs']],1,1]]};
   var OVER={g_blow:1,g_close:1,g_comb:1,g_upset:1,g_improb:1,g_down:1,g_excite:1,g_dull:1,g_flips:1,m_heist:1}, RBOOK='team', RPOS='ALL';
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[data-goto]'); if(!a) return; var id=a.getAttribute('data-goto');      // a link to a section further down a page
+    setTimeout(function(){ var t=[].filter.call(document.querySelectorAll('#'+id),function(x){ return x.offsetParent; })[0]; if(t) t.scrollIntoView({block:'start'}); },120); });
   function toHash(u){ var m;
     if((m=/^game\\/(.+)\\.html$/.exec(u))) return '#/game/'+m[1];
     if((m=/^player\\/(.+)\\.html$/.exec(u))) return '#/player/'+m[1];
