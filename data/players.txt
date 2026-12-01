@@ -888,7 +888,7 @@
 7812|Simi Fehoko|WR|ARI||5|
 7814|Cameron McGrone|LB|LV||5|
 7815|K.J. Britt|LB|DET||5|
-7816|Jason Pinnock|CB||Out|5|
+7816|Jason Pinnock|CB|||5|
 7817|Earnest Brown IV|DE|CHI||5|
 7818|T.J. Slaton Jr.|DT|CIN||5|
 7819|Deommodore Lenoir|DB|SF||5|
@@ -1490,7 +1490,7 @@
 11343|Starling Thomas V|CB|ARI|Out|3|
 11345|Chris Smith|DL|MIA||3|
 11348|Trevor Nowaske|LB|DET||3|
-11350|Mohamoud Diabate|LB||Out|3|
+11350|Mohamoud Diabate|LB|||3|
 11352|Ronnie Hickman|DB|CLE||3|
 11353|Tanner McCalister|DB|||3|
 11370|Chris Brooks|RB|GB||3|
@@ -1951,7 +1951,7 @@
 12558|Josh Conerly Jr.|OL|WAS||1|
 12559|Shavon Revel Jr.|DB|DAL||1|
 12560|Shemar Stewart|DL|CIN||1|
-12561|Derrick Harmon|DL|PIT|Out|1|
+12561|Derrick Harmon|DL|PIT|IR|1|
 12562|Nic Scourton|DL|CAR|IR|1|
 12563|Grey Zabel|OT|SEA||1|
 12564|Kenneth Grant|DL|MIA||1|
@@ -2105,7 +2105,7 @@
 12720|Zeek Biggers|DL|MIA|IR|1|
 12722|Cody Lindenberg|LB|LV||1|
 12723|Hunter Wohler|DB|IND||1|
-12724|Kyonte Hamilton|DL|||1|
+12724|Kyonte Hamilton|DL|PIT||1|
 12727|Julian Ashby|LS|NE||1|
 12728|Marcus Bryant|OL|NE|Out|1|
 12729|John Williams|OL|GB||1|
