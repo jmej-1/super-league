@@ -2168,7 +2168,7 @@ class Site:
         tot, gs, pts_, teams = F["mvp"]
         mvpl = "".join(f'<div><span class="rk">{k}</span><span><b>{s_.pa(i, nm(i))}</b><small class="muted"> {E(s.pos(i))}, {(str(len(teams[i])) + " teams") if len(teams[i]) > 2 else " / ".join(E(s_.TN(s_.bym[t])) for t in sorted(teams[i]))}</small></span><span class="v">{tot[i]:+.1f}</span></div>' for k, i in enumerate(F["mvp_order"][:5], 1))
         teams_strip = "".join(f'<a href="{s_.turl(r, pre)}">{s_.logo(r, pre, "")}<b>{E(s_.TN(r))}</b><small>{E(s_.M[r])}</small></a>' for r in s_.stand)
-        body = f"""{s_.front()}{hero}
+        body = f"""{hero}{s_.front()}
 <main class="wrap">
 <div class="cols">
 <section><h2>Playoff race</h2><div class="race">{"".join(race)}</div><a class="more" href="standings.html">Full standings and title odds</a></section>
