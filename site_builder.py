@@ -37,6 +37,14 @@ def pct(p, dp=1):
     return f"{round(p * 100, 1):.1f}".rstrip("0").rstrip(".") + "%"
 
 
+def shr(p):
+    """A share of something (lineup efficiency), not a chance: a perfect one is 100%, a near-perfect one shows its decimals."""
+    p = round(p, 6)
+    if p >= 1 - 1e-9: return "100%"
+    if p >= 0.9995: return f"{p * 100:.2f}%"
+    return pct(p)
+
+
 def fp(v):
     """Fantasy points: two decimals when the hundredths matter, otherwise one (never a trailing zero past the tenths)."""
     r = round(float(v), 2)
@@ -1955,7 +1963,7 @@ class Site:
                 d = s.W[w][r]; o_, _ = s.best([(i, s.pos(i), p) for i, p in d["S"] + d["B"] if i != "0"]); opt += o_; act += s.G[w]["scores"][r]
                 pg_ = s_.pregame(w, r)
                 if pg_: over += s.G[w]["scores"][r] - pg_[0]; nproj += 1
-            add("l_eff", act / opt, pct(act / opt), r, [r], u=ul, x=f"{fp(act)} of {fp(opt)}")
+            add("l_eff", act / opt, shr(round(act, 2) / round(opt, 2)), r, [r], u=ul, x=f"{fp(act)} of {fp(opt)}")
             add("l_bench", opt - act, fp(opt - act), r, [r], u=ul, x="")
             if nproj: add("l_over", over, f"{over:+.1f}", r, [r], u=u, x="")
             add("w_high", hi[r], str(hi[r]), r, [r], u=u)
@@ -2520,7 +2528,7 @@ class Site:
             if s.best([(i, s.pos(i), p) for i, p in d["S"] + d["B"] if i != "0"])[0] > x["th"] > x["me"]: hl += 1
         dd_ = [(w, x) for w in s.weeks for x in s_.dead_spots(w, r)]
         lineup = (f'<div class="stats">'
-                  f'{stat("Left on bench", f"{left[r]:.1f}", f"pts in hindsight, {ordn(bench_rank)} most")}{stat("Lineup efficiency", pct(eff), "of the perfect lineup")}'
+                  f'{stat("Left on bench", f"{left[r]:.1f}", f"pts in hindsight, {ordn(bench_rank)} most")}{stat("Lineup efficiency", shr(eff), "of the perfect lineup")}'
                   f'{stat("Hindsight losses", str(hl), "losses the perfect lineup wins")}{stat("Dead lineup spots", str(len(dd_)), ("empty, on bye or ruled out" + (f", {len({w for w, _ in dd_})} weeks" if dd_ else "")))}</div>')
         # ---- draft class
         war_any = Counter(); gs_any = Counter()
@@ -4684,7 +4692,7 @@ class Site:
                        + '</div>')
         n9 = len(s.R) - 1
         outsc = lambda r: sum(G["scores"][r] > G["scores"][x] for x in s.R if x != r)
-        extra = {r: [("outscored", f"{outsc(r)} of {n9}"), (f"of best possible ({fp(opt[r])})", pct(G["scores"][r] / opt[r] if opt[r] else 1))] for r in (a, b)}
+        extra = {r: [("outscored", f"{outsc(r)} of {n9}"), (f"of best possible ({fp(opt[r])})", shr(round(G["scores"][r], 2) / round(opt[r], 2) if opt[r] else 1))] for r in (a, b)}
         series = s_.series_html(w, a, b, pre)      # every other meeting this season, played or still to come
         mid = f'<span class="tag">Final</span><div style="margin-top:8px">by {fp(abs(sa - sb))}</div>'
         body = f"""<section class="field"><div class="wrap"><a class="back" href="../schedule.html#wk{w}">Week {w} schedule</a>
