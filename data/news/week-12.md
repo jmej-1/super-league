@@ -261,7 +261,7 @@ None of that helps Nick against Sammy. {t:1} leads **100.44 to 92.0** after Sund
 Everything else is settled in all but name. Zack (131.6 to 82.3, {p:7594} still to play), Ben (124.7 to 104.84, {p:4892} tonight) and Hamish (113.22 to 92.24, the Bucs defense tonight) all lead teams that are finished for the week.
 =====
 slug: w12-recap
-title: Gibbs Owns Week 12, and Eight League Records Fall
+title: Gibbs Owns Week 12, and 12 League Records Fall
 dek: The best start in league history wins Jason the week's MVP. Zack wins by 91.3, Jesse leaves 40 points on his bench, and three teams clinch.
 week: 12
 kind: feature
@@ -276,7 +276,7 @@ It was also most of the reason {t:6} beat {t:2} **142.22 to 83.04**, a win that 
 **LVP:** {p:4866} for Ben, at **0.7 points**, 15.0 below average. It's his second LVP of the season, both for Ben. {t:5} won anyway.
 
 ## The records
-Eight league records were set this week, and every one is the new all-time mark:
+Twelve league records were set this week, every one of them a new all-time mark:
 
 | Record | Holder | Mark |
 |---|---|---|
@@ -285,11 +285,15 @@ Eight league records were set this week, and every one is the new all-time mark:
 | Most WAR, one start | {p:9221}, Jason | +0.48 |
 | Biggest blowout | {t:3} over {t:7} | 91.3 |
 | Most points on one play | {t:3}, Williams to Odunze + 2-pt run | 18.24 |
-| Best defense start | Steelers, Ben | 28.0 (+18.0) |
+| Best defense start | Steelers, Ben | 28.0 |
+| Best PAA, defense | Steelers, Ben | +18.0 |
+| Most WAR, defense | Steelers, Ben | +0.26 |
 | Most bench points | {p:7611}, Jesse | 40.0 |
 | Worst tight end start | {p:12517}, Zack | -1.0 |
+| Worst PAA, tight end | {p:12517}, Zack | -8.9 |
+| Fewest WAR, tight end | {p:12517}, Zack | -0.09 (shared) |
 
-Gibbs also holds the running back versions of his three. The Steelers hold the defense marks for points above average and WAR too.
+Gibbs also holds the running back versions of his three.
 
 ## Zack 173.6, Harrison 82.3
 The Thanksgiving play did the early damage. Monday night finished it: {p:7594} put up **42.0**, the third-best start in league history, and Zack's 173.6 is the second-highest score ever, 1.04 behind Jesse's 174.64 in Week 10. The 91.3-point margin breaks Jesse's 86.94 over Ben in Week 5.

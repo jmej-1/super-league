@@ -454,7 +454,7 @@ a.hrr{display:flex;align-items:center;justify-content:space-between;gap:16px;pad
 .hrsec .hrr.hrw{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:16px;padding:11px 0;border-top:1px solid rgba(255,255,255,.08)}.hrw .hrv{align-self:center;text-decoration:none}.hrw .hrm:hover .hrn b{text-decoration:underline;text-decoration-color:var(--flag)}.hrw .hrm{text-decoration:none;color:var(--chalk)}.hrsub{display:flex;align-items:center;gap:6px;margin-top:2px}.hrsub small{margin:0!important}.hrw .hrn b{display:block}.hrsub .hrx{font:700 10.5px/1 var(--body);letter-spacing:.02em;color:var(--flag);border:1px solid rgba(226,174,42,.55);border-radius:3px;padding:3px 6px;text-decoration:none}.hrsub .hrx:hover{background:var(--flag);color:var(--ink)}
 .hrn{display:flex;flex-direction:column;min-width:0}.hrn b{font:600 15px var(--body);color:var(--chalk)}.hrn small{font-size:12px;color:#9FAAC0;margin-top:2px;display:flex;align-items:center;gap:8px}.hrtie{font-style:normal;font-weight:700;font-size:11px;color:var(--turf);background:#B8C2D6;border-radius:3px;padding:0 5px}
 .hrv{font:800 26px/1 var(--disp);color:var(--flag);white-space:nowrap}
-@media(max-width:560px){.hrstrip{gap:16px;flex-wrap:wrap}.hrstrip b{font-size:22px}.hrv{font-size:22px}.hrn b{font-size:14px}}
+.grec .hrstrip{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;column-gap:28px}@media(max-width:560px){.grec .hrstrip{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.hrstrip{gap:16px;flex-wrap:wrap}.hrstrip b{font-size:22px}.hrv{font-size:22px}.hrn b{font-size:14px}}
 .hrsec .scroll{background:transparent;border-top:2px solid var(--flag)}.hrsec .hrt{background:transparent}.hrsec .hrt th{color:#B8C2D6;background:transparent}.hrsec .hrt td{color:var(--chalk);border-color:rgba(255,255,255,.1);background:transparent}.hrsec .hrt a.go{color:var(--chalk);text-decoration-color:rgba(226,174,42,.6)}.hrsec .hrt .muted{color:#9FAAC0}.hrsec .hrt td.big{color:var(--flag)}.hrsec .hmk{display:block;font:800 22px/1.1 var(--disp);color:var(--flag);white-space:nowrap}.hrsec .hsc2{display:block;font-size:11.5px;color:#9FAAC0;white-space:nowrap;margin-top:2px}.hrsec .hsc2.lgr{color:var(--flag);font-weight:700}.hrsec .hrt{width:100%;min-width:0!important}.hrsec .hrt td{padding:10px 10px;white-space:normal}.hrsec .hrt td:last-child{width:1%}.hrsec .hrt a.go{white-space:normal}.hrsec .hrt th{white-space:nowrap}.hrsec .scroll{overflow-x:visible}
 @media(max-width:560px){.hrstrip{grid-template-columns:repeat(2,1fr)}.hrsec{padding:14px 10px 6px}}
 .hrt .hrg{display:block;font-size:11.5px}.hscp{display:inline-block;font:800 11.5px var(--body);padding:2px 8px;border-radius:999px;background:#EEF1F6;color:var(--ink)}.hscp.lgr{background:var(--turf);color:var(--flag)}.hrt td.big{font-size:20px}.hrt td{vertical-align:middle}
@@ -1580,9 +1580,7 @@ class Site:
         fs = [n for n in s_.features() if n["week"] == w]
         out = ""
         if w in s_.s.G: out += f'<h3 class="wsub">Numbers of the week</h3>{s_.issue_numbers(w, pre)}'
-        if w in s_.s.G:
-            rh = s_.week_records(w, pre)
-            out += f'<h3 class="wsub">Records set this week</h3>' + (rh or '<p class="note">No league records set this week still stand.</p>')
+        if w in s_.s.G: out += f'<div class="wkrec" data-w="{w}"></div>'
         if fs: out += f'<h3 class="wsub">Features</h3><div class="ngrid">{"".join(s_.ncard(n, pre) for n in fs)}</div>'
         return out
     def news_pages(s_):
@@ -5281,26 +5279,39 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var me=war(d); if(me===null) return null; var r=1;
     Object.keys(PD).forEach(function(i){ var x=PD[i]; if(i===id||(!all&&x.p!==d.p)) return; var v=war(x); if(v!==null&&Math.round(v*100)>Math.round(me*100)) r++; });
     return all?r:d.p+r; }
-  function gameRecords(pg){       // a game page: every record (top 3, all-time) set in this game, from the Record Book's own data
-    var rp=document.querySelector('.pg[data-p="records"]'); if(!rp||typeof BOOK==='undefined') return '';
-    var u=pg.getAttribute('data-p')+'.html', D=recData(rp).L, X=D.all==='='?D[Object.keys(D).filter(function(k){return k!=='all';})[0]]:D.all, rows=[], ord=0;
+  function recRows(hit){          // every record (top 3, all-time) whose entry passes hit(e), from the Record Book's own data
+    var rp=document.querySelector('.pg[data-p="records"]'); if(!rp||typeof BOOK==='undefined') return null;
+    var D=recData(rp).L, X=D.all==='='?D[Object.keys(D).filter(function(k){return k!=='all';})[0]]:D.all, rows=[], ord=0;
     var nth=function(n){ return n===1?'Record':n===2?'2nd all-time':'3rd all-time'; };
-    var scan=function(book,isP){ BOOK[book].forEach(function(g){ if(g[0]!=='Single game'&&g[0]!=='Biggest comebacks') return; g[1].forEach(function(c){
-      var keys=isP?['ALL','QB','RB','WR','TE','K','DEF','ROOK']:[''], got={};
-      keys.forEach(function(ps){ var L=X[c[0]+(isP?'_'+ps:'')]; if(!L) return;
-        L.forEach(function(e,ix){ if(e[6]!==u) return; var id=(isP?e[2]:e[1])+'|'+c[0]; if(got[id]) return;
-          var first=0; while(first<L.length&&tv(L[first])!==tv(e)) first++; var rk=first+1; if(rk>3) return;
+    var GS={'Single game':1,'Single play':1,'Biggest comebacks':1};
+    var scan=function(book,isP){ BOOK[book].forEach(function(g){ if(!GS[g[0]]) return; g[1].forEach(function(c){
+      var keys=isP?['ALL','QB','RB','WR','TE','K','DEF','ROOK']:[''], got={}, best={};
+      keys.forEach(function(ps,ki){ var L=X[c[0]+(isP?'_'+ps:'')]; if(!L) return;        // one row per feat: its best rank in any category (overall first on a tie)
+        L.forEach(function(e){ if(!hit(e)) return; var first=0; while(first<L.length&&tv(L[first])!==tv(e)) first++; var rk=first+1; if(rk>3||(isP&&ps!=='ALL'&&rk>1)) return;
+          var id=(isP?e[2]:e[1])+'|'+e[6]; if(!best[id]||rk<best[id].rk) best[id]={rk:rk,ps:ps,e:e,L:L}; }); });
+      Object.keys(best).forEach(function(id){ var B=best[id], ps=B.ps, e=B.e, L=B.L, rk=B.rk; {
           var shared=L.filter(function(x){return tv(x)===tv(e);}).length>1, d=isP&&PD[e[2]], pn_=ps==='ROOK'?'rookie':ps, lab=isP&&ps!=='ALL'?c[1].replace('the #1 at his position','the #1 '+pn_)+' by a '+pn_:c[1];
-          if(isP&&ps!=='ALL'&&rk>1) return;
-          got[id]=1;
+          var grp=g[0]==='Biggest comebacks'?'':(g[0]==='Single play'?'single play':'single game');
+          var lab2=grp&&grp!=='single game'?lab+' ('+grp+')':lab;
           var who=isP?(d?d.n:'')+' ('+TM[e[1]][1]+')':(OVER[c[0]]&&e[3]?TM[e[1]][1]+(SYM[c[0]]?' vs ':' over ')+TM[e[3]][1]:TM[e[1]][1]);
-          rows.push({rk:rk, o:ord++, h:'<a class="hrr" href="#/records/'+book+'/'+c[0]+(isP?'_'+ps:'')+'"><span class="hrn"><b>'+esc(lab)+'</b><small>'+esc(who)+', '+nth(rk)+(shared?'<i class="hrtie">Shared</i>':'')+'</small></span><span class="hrv">'+esc(e[0])+'</span></a>'}); }); }); }); }); };
+          rows.push({rk:rk, o:ord++, p:isP, h:'<a class="hrr" href="#/records/'+book+'/'+c[0]+(isP?'_'+ps:'')+'"><span class="hrn"><b>'+esc(lab2)+'</b><small>'+esc(who)+', '+nth(rk)+(shared?'<i class="hrtie">Shared</i>':'')+'</small></span><span class="hrv">'+esc(e[0])+'</span></a>'}); } }); }); }); };
     scan('team',false); scan('player',true);
-    if(!rows.length) return '';
     rows.sort(function(a,b){ return (a.rk-b.rk)||(a.o-b.o); });
-    var n1=rows.filter(function(r){return r.rk===1;}).length;
-    return '<section class="hrsec grec"><h2>Records from this game</h2><div class="hrstrip"><div><b>'+n1+'</b><span>Records set</span></div><div><b>'+(rows.length-n1)+'</b><span>Top 3 all-time</span></div></div><div class="hrl">'+rows.map(function(r){return r.h;}).join('')+'</div></section>';
+    return rows;
   }
+  function recSection(rows,title,none){
+    if(!rows) return '';
+    if(!rows.length) return none?'<section class="hrsec grec"><h2>'+title+'</h2><p class="intro">'+none+'</p></section>':'';
+    var n1=rows.filter(function(r){return r.rk===1;}).length, nT=rows.filter(function(r){return r.rk===1&&!r.p;}).length;
+    var strip='<div class="hrstrip"><div><b>'+n1+'</b><span>Records set</span></div><div><b>'+nT+'</b><span>Team</span></div><div><b>'+(n1-nT)+'</b><span>Player</span></div><div><b>'+(rows.length-n1)+'</b><span>Top 3 all-time</span></div></div>';
+    return '<section class="hrsec grec"><h2>'+title+'</h2>'+strip+'<div class="hrl">'+rows.map(function(r){return r.h;}).join('')+'</div></section>';
+  }
+  function gameRecords(pg){ var u=pg.getAttribute('data-p')+'.html'; return recSection(recRows(function(e){ return e[6]===u; }),'Records from this game'); }
+  function addWeekRecords(){ var sp=document.querySelector('.pg[data-p="schedule"]'); if(!sp) return;
+    [].forEach.call(sp.querySelectorAll('.wkrec:not([data-done])'),function(el){ var w=+el.getAttribute('data-w');
+      var rows=recRows(function(e){ return +e[4]===w&&String(e[5])===String(YR); }); if(rows===null) return; el.setAttribute('data-done','1');
+      el.innerHTML=recSection(rows,'Records from this week','No league records from this week are in the all-time top 3.'); }); }
+  window.addEventListener('hashchange',function(){ setTimeout(addWeekRecords,30); }); setTimeout(addWeekRecords,80);
   function teamRecords(r){        // a manager page: every Record Book record (all-time #1) this manager holds
     var rp=document.querySelector('.pg[data-p="records"]'); if(!rp||typeof BOOK==='undefined') return '';
     var D=recData(rp).L, X=D.all==='='?D[Object.keys(D).filter(function(k){return k!=='all';})[0]]:D.all, rows=[], seen={};
