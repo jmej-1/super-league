@@ -259,3 +259,56 @@ For Nick, it doesn't move much. His playoff odds were already near zero, and the
 None of that helps Nick against Sammy. {t:1} leads **100.44 to 92.0** after Sunday night, where {p:4017} put up 17.4 for Nick and {p:6083} 11.0 for Sammy. It comes down to one game, Carolina at Tampa Bay: {p:12526} (11.7 projected) for Nick against {p:11584} (19.2) for Sammy. Nick needs McMillan to beat Irving by more than 8.44. Sammy is **89%**.
 
 Everything else is settled in all but name. Zack (131.6 to 82.3, {p:7594} still to play), Ben (124.7 to 104.84, {p:4892} tonight) and Hamish (113.22 to 92.24, the Bucs defense tonight) all lead teams that are finished for the week.
+=====
+slug: w12-recap
+title: Gibbs Owns Week 12, and Eight League Records Fall
+dek: The best start in league history wins Jason the week's MVP. Zack wins by 91.3, Jesse leaves 40 points on his bench, and three teams clinch.
+week: 12
+kind: feature
+teams: 6,3,2,1,4,5,8,9,10,7
+date: 2026-12-01 00:50
+---
+## MVP: Jahmyr Gibbs, Jason
+{p:9221} put up **45.7 points** on Thanksgiving: 205 rushing yards, three touchdowns and five catches. That's **30.0 points above an average running back**, the biggest MVP number of any week this season, just ahead of {p:4034}'s 29.7 in Week 10. It's his second MVP after Week 5, and he joins McCaffrey as the only players with two.
+
+It was also most of the reason {t:6} beat {t:2} **142.22 to 83.04**, a win that pushed Jason's playoff odds from 41.0% before the week to 71.3% now.
+
+**LVP:** {p:4866} for Ben, at **0.7 points**, 15.0 below average. It's his second LVP of the season, both for Ben. {t:5} won anyway.
+
+## The records
+Eight league records were set this week, and every one is the new all-time mark:
+
+| Record | Holder | Mark |
+|---|---|---|
+| Best start | {p:9221}, Jason | 45.7 |
+| Most points above average, one start | {p:9221}, Jason | +30.0 |
+| Most WAR, one start | {p:9221}, Jason | +0.48 |
+| Biggest blowout | {t:3} over {t:7} | 91.3 |
+| Most points on one play | {t:3}, Williams to Odunze + 2-pt run | 18.24 |
+| Best defense start | Steelers, Ben | 28.0 (+18.0) |
+| Most bench points | {p:7611}, Jesse | 40.0 |
+| Worst tight end start | {p:12517}, Zack | -1.0 |
+
+Gibbs also holds the running back versions of his three. The Steelers hold the defense marks for points above average and WAR too.
+
+## Zack 173.6, Harrison 82.3
+The Thanksgiving play did the early damage. Monday night finished it: {p:7594} put up **42.0**, the third-best start in league history, and Zack's 173.6 is the second-highest score ever, 1.04 behind Jesse's 174.64 in Week 10. The 91.3-point margin breaks Jesse's 86.94 over Ben in Week 5.
+
+## Jesse's bench
+{p:7611} scored **40.0 points on Jesse's bench**, beating the old bench record by 4.5. It wouldn't have saved him. Jesse lost by 59.18.
+
+## Sammy 129.14, Nick 102.70
+{p:11584} closed it Monday night with **28.7**. {p:12526} needed to beat him by 8.44 and finished with 10.7. Sammy is 8-4.
+
+## Ben 139.6, Beck 104.84
+The Steelers defense and {p:7525} (37.5) carried Ben. Ben is 8-4 and has clinched a playoff spot.
+
+## Hamish 113.22, Thomas 92.24
+Hamish moves to 5-7 and stays alive, at 15.7% to make the playoffs. Thomas is 5-7 too, at 17.3%.
+
+## Where it stands
+{t:1}, {t:7} and {t:5} are all 8-4 and have **clinched playoff spots**. {t:8} is **eliminated**. Sammy is 80.4% for a bye and Harrison 66.3%. Jesse is at 35.6%, and he's the only 7-5 team.
+
+Sammy is the title favorite at **36.0%**, then Jesse (20.8%) and Harrison (19.8%).
+
+In Week 13, Zack plays Nick, days after the two of them traded.
