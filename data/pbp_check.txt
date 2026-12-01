@@ -86,8 +86,14 @@ plays don't add up|10|11792|Will Reichard|plays 6.1|final 8.1
 plays don't add up|11|4984|Josh Allen|plays 14.16|final 12.16
 plays don't add up|11|7588|Javonte Williams|plays 23.1|final 22.6
 plays don't add up|11|7523|Trevor Lawrence|plays 10.94|final 12.74
+plays don't add up|12|6083|Matt Gay|plays 9.0|final 11.0
+plays don't add up|12|11560|Caleb Williams|plays 19.06|final 25.3
+plays don't add up|12|11620|Rome Odunze|plays 16.6|final 23.7
+plays don't add up|12|12495|Ollie Gordon II|plays 18.0|final 14.8
+plays don't add up|12|7523|Trevor Lawrence|plays 16.98|final 16.42
+plays don't add up|12|9997|Zay Flowers|plays 20.1|final 19.5
+plays don't add up|12|2020|Cairo Santos|plays 4.5|final 5.0
 same short name, no way to tell|W12 ATL@MIN|A.Terrell|Avieon Terrell, A.J. Terrell Jr.
-same short name, no way to tell|W12 TEN@JAX|A.Johnson|Antonio Johnson, Austin Johnson
 same short name, no way to tell|W5 MIN@NO|J.Ward|Jay Ward, Jihad Ward
 same short name, no way to tell|W8 ATL@TB|A.Terrell|Avieon Terrell, A.J. Terrell Jr.
 same short name, no way to tell|W9 CIN@ATL|A.Terrell|Avieon Terrell, A.J. Terrell Jr.

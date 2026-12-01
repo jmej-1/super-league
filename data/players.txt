@@ -773,7 +773,7 @@
 7561|Elijah Mitchell|RB|PHI||5|
 7562|Tutu Atwell|WR|LAR||5|
 7564|Ja'Marr Chase|WR|CIN||5|
-7567|Kenny Gainwell|RB|TB||5|
+7567|Kenny Gainwell|RB|TB|Questionable|5|
 7568|Brevin Jordan|TE|HOU|Out|5|
 7569|Nico Collins|WR|HOU||5|
 7571|Rashod Bateman|WR|BAL|Questionable|5|
@@ -1049,6 +1049,7 @@
 8329|Devin Lloyd|LB|CAR||4|
 8330|Quentin Lake|DB|LAR||4|
 8331|Otito Ogbonnia|DL|DAL||4|
+8332|Matthew Butler|DL|MIA||4|
 8333|Alontae Taylor|DB|TEN|Questionable|4|
 8334|Malcolm Rodriguez|LB|DET|Questionable|4|
 8336|Tyreke Smith|DL|KC||4|
@@ -1732,6 +1733,7 @@
 11799|Tyler Davis|DT|LAR||2|
 11802|Tejhaun Palmer|WR|LAC||2|
 11803|Dylan McMahon|OL|LAR|IR|2|
+11804|Mekhi Wingo|DT|DET||2|
 11805|Jamal Hill|LB|JAX||2|
 11806|Casey Washington|WR|CAR||2|
 11807|Darius Muasau|LB|NE||2|
@@ -2320,6 +2322,7 @@
 13292|Lake McRee|TE|PIT||0|
 13293|Ja'Kobi Lane|WR|BAL||0|
 13294|Makai Lemon|WR|PHI||0|
+13295|Behren Morton|QB|NE||0|
 13296|Caleb Douglas|WR|MIA||0|
 13297|Reggie Virgil|WR|ARI||0|
 13298|KC Concepcion Jr.|WR|CLE||0|
@@ -2544,6 +2547,7 @@
 13546|Brian Parker II|OT|CIN||0|
 13547|Skyler Gill-Howard|DT|DET|IR|0|
 13548|Gabriel Rubio|DL|PIT|Out|0|
+13549|Jackie Marshall|DE|TEN||0|
 13550|Pat Coogan|C|TEN||0|
 13551|Karson Sharar|LB|ARI||0|
 13552|Anterio Thompson|DT|ATL|PUP|0|
