@@ -261,53 +261,35 @@ None of that helps Nick against Sammy. {t:1} leads **100.44 to 92.0** after Sund
 Everything else is settled in all but name. Zack (131.6 to 82.3, {p:7594} still to play), Ben (124.7 to 104.84, {p:4892} tonight) and Hamish (113.22 to 92.24, the Bucs defense tonight) all lead teams that are finished for the week.
 =====
 slug: w12-recap
-title: Gibbs Owns Week 12, and 16 League Records Fall
-dek: The best start in league history wins Jason the week's MVP. Zack wins by 91.3, Jesse leaves 40 points on his bench, and three teams clinch.
+title: Gibbs Owns Thanksgiving, and Zack Owns the Week
+dek: The best start in league history wins Jason the MVP. Zack wins by a record 91.3, Jesse leaves 40 on his bench, and three teams clinch.
 week: 12
 kind: feature
 teams: 6,3,2,1,4,5,8,9,10,7
 date: 2026-12-01 00:50
 ---
 ## MVP: Jahmyr Gibbs, Jason
-{p:9221} put up **45.7 points** on Thanksgiving: 205 rushing yards, three touchdowns and five catches. That's **30.0 points above an average running back**, the biggest MVP number of any week this season, just ahead of {p:4034}'s 29.7 in Week 10. It's his second MVP after Week 5, and he joins McCaffrey as the only players with two.
+{p:9221} put up **45.7 points** on Thanksgiving: 205 rushing yards, three touchdowns and five catches. It's **the best start in league history**, by anyone at any position, breaking {p:4034}'s 44.3 from Week 10. His **+30.0 over an average running back** and **+0.48 WAR** are both all-time bests too, and all three marks double as the running back records.
 
-It was also most of the reason {t:6} beat {t:2} **142.22 to 83.04**, a win that pushed Jason's playoff odds from 41.0% before the week to 71.3% now.
+It's his second MVP after Week 5, and he joins McCaffrey as the only players with two. It was also most of the reason {t:6} beat {t:2} **142.22 to 83.04**, a win that pushed Jason's playoff odds from 41.0% before the week to 71.3% now.
 
-**LVP:** {p:4866} for Ben, at **0.7 points**, 15.0 below average. It's his second LVP of the season, both for Ben. {t:5} won anyway.
-
-## The records
-Sixteen league records were set this week. Here are the 12 overall and position marks:
-
-| Record | Holder | Mark |
-|---|---|---|
-| Best start | {p:9221}, Jason | 45.7 |
-| Most points above average, one start | {p:9221}, Jason | +30.0 |
-| Most WAR, one start | {p:9221}, Jason | +0.48 |
-| Biggest blowout | {t:3} over {t:7} | 91.3 |
-| Most points on one play | {t:3}, Williams to Odunze + 2-pt run | 18.24 |
-| Best defense start | Steelers, Ben | 28.0 |
-| Best PAA, defense | Steelers, Ben | +18.0 |
-| Most WAR, defense | Steelers, Ben | +0.26 |
-| Most bench points | {p:7611}, Jesse | 40.0 |
-| Worst tight end start | {p:12517}, Zack | -1.0 |
-| Worst PAA, tight end | {p:12517}, Zack | -8.9 |
-| Fewest WAR, tight end | {p:12517}, Zack | -0.09 (shared) |
-
-Gibbs' three also count as the running back records, and Stevenson's bench mark is the running back one too. That's four more, 16 in all.
-
-Six more landed in the all-time top 3. Zack's 173.6 is the second-highest score ever, and Jesse's 35.9 points lost to start/sit are the second-most. Hubbard's 42.0 points and +0.44 WAR are both the third-best single starts. Loveland's -1.0 is the second-fewest points by any starter, shared. And Zack vs Harrison, decided by Thanksgiving dinner, goes down as the third-least exciting game on record.
+**LVP:** {p:4866} for Ben, at **0.7 points**, 15.0 below average. It's his second LVP, both for Ben, and it ties the record for the fewest WAR by a running back (-0.07). {t:5} won anyway.
 
 ## Zack 173.6, Harrison 82.3
-The Thanksgiving play did the early damage. Monday night finished it: {p:7594} put up **42.0**, the third-best start in league history, and Zack's 173.6 is the second-highest score ever, 1.04 behind Jesse's 174.64 in Week 10. The 91.3-point margin breaks Jesse's 86.94 over Ben in Week 5.
+Zack's Thanksgiving in Detroit had already produced **the biggest single play in league history**: Williams to Odunze for 41 yards and a touchdown, then Williams running in the two-point try, 18.24 points on one snap. Monday night finished the job. {p:7594} put up **42.0**, the third-best start ever (his +0.44 WAR ranks third too), and Zack's 173.6 is the **second-highest score in league history**, 1.04 behind Jesse's 174.64 in Week 10.
+
+The 91.3-point margin is **the biggest blowout ever**, breaking Jesse's 86.94 over Ben in Week 5. It was over so early that it goes down as the third-least exciting game on record.
+
+Not everyone in Zack's lineup chipped in. {p:12517} lost a fumble and finished at -1.0, the **worst tight end start in league history** and tied for the second-fewest points by anyone. His -8.9 below average is the worst ever by a tight end, and his -0.09 WAR ties the low mark.
 
 ## Jesse's bench
-{p:7611} scored **40.0 points on Jesse's bench**, beating the old bench record by 4.5. It wouldn't have saved him. Jesse lost by 59.18.
+{p:7611} scored **40.0 points on Jesse's bench**, beating the old bench record by 4.5. Jesse's 35.9 points lost to start/sit are the second-most ever. None of it would have saved him. He lost by 59.18.
+
+## Ben 139.6, Beck 104.84
+The Steelers defense put up **28.0, the best day any defense has had**. Its +18.0 over average and +0.26 WAR are defensive records too. {p:7525} added 37.5. Ben is 8-4 and has clinched a playoff spot.
 
 ## Sammy 129.14, Nick 102.70
 {p:11584} closed it Monday night with **28.7**. {p:12526} needed to beat him by 8.44 and finished with 10.7. Sammy is 8-4.
-
-## Ben 139.6, Beck 104.84
-The Steelers defense and {p:7525} (37.5) carried Ben. Ben is 8-4 and has clinched a playoff spot.
 
 ## Hamish 113.22, Thomas 92.24
 Hamish moves to 5-7 and stays alive, at 15.7% to make the playoffs. Thomas is 5-7 too, at 17.3%.
@@ -317,4 +299,4 @@ Hamish moves to 5-7 and stays alive, at 15.7% to make the playoffs. Thomas is 5-
 
 Sammy is the title favorite at **36.0%**, then Jesse (20.8%) and Harrison (19.8%).
 
-In Week 13, Zack plays Nick, days after the two of them traded.
+The trade deadline closed with Monday night's final whistle, so rosters only change through waivers from here. Fittingly, Week 13 opens with Zack against Nick, the last two teams to make a deal.
