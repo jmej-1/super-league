@@ -283,10 +283,10 @@ The 91.3-point margin is **the biggest blowout ever**, breaking Jesse's 86.94 ov
 Not everyone in Zack's lineup chipped in. {p:12517} lost a fumble and finished at -1.0, the **worst tight end start in league history** and tied for the second-fewest points by anyone. His -8.9 below average is the worst ever by a tight end, and his -0.09 WAR ties the low mark.
 
 ## Jesse's bench
-{p:7611} scored **40.0 points on Jesse's bench**, beating the old bench record by 4.5. Jesse's 35.9 points lost to start/sit are the second-most ever. None of it would have saved him. He lost by 59.18.
+{p:7611} scored **40.0 points on Jesse's bench**, beating the old bench record by 4.5, and the bench as a whole put up **60.6**, the most any team has left sitting in a week. Jesse's 35.9 points lost to start/sit are the second-most ever. None of it would have saved him. He lost by 59.18.
 
 ## Ben 139.6, Beck 104.84
-The Steelers defense put up **28.0, the best day any defense has had**. Its +18.0 over average and +0.26 WAR are defensive records too. {p:7525} added 37.5. Ben is 8-4 and has clinched a playoff spot.
+The Steelers defense put up **28.0, the best day any defense has had**. Its +18.0 over average and +0.26 WAR are defensive records too. {p:7525} added 37.5, and Ben could afford to leave 56.7 on his bench, the third-most ever. Ben is 8-4 and has clinched a playoff spot.
 
 ## Sammy 129.14, Nick 102.70
 {p:11584} closed it Monday night with **28.7**. {p:12526} needed to beat him by 8.44 and finished with 10.7. Sammy is 8-4.

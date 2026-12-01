@@ -1663,6 +1663,8 @@ class Site:
                     if w not in s.weeks: continue                      # a decided game this week: bench players may still be playing
                     d = s.W[w][r]; opt, _ = s.best([(i, s.pos(i), p) for i, p in d["S"] + d["B"] if i != "0"])
                     add("g_bench", opt - sc[r], fp(opt - sc[r]), r, [r], o=o, w=w, u=u, x=f"{fp(sc[r])} of {fp(opt)} possible")
+                    bt_ = sum(p for i, p in d["B"] if i != "0")           # everyone not starting: bench and IR
+                    add("g_bentot", bt_, fp(bt_), r, [r], o=o, w=w, u=u, x=wl_)
                 add("g_blow", m, fp(m), wi, [wi, lo], o=lo, w=w, u=u, x=res)
                 add("g_close", -m, fp(m), wi, [wi, lo], o=lo, w=w, u=u, x=res)
                 add("g_comb", sc[a] + sc[b], fp(sc[a] + sc[b]), wi, [a, b], o=lo, w=w, u=u, x=res)
@@ -1701,6 +1703,8 @@ class Site:
             add("s_pf", s_.PF[r], fp(s_.PF[r]), r, [r], u=u, x=f"{s_.PF[r] / n:.1f} a week")
             add("s_pflow", -s_.PF[r], fp(s_.PF[r]), r, [r], u=u, x=f"{s_.PF[r] / n:.1f} a week")
             add("s_pa", pa_, fp(pa_), r, [r], u=u, x=f"{pa_ / n:.1f} a week")
+            bs_ = sum(p for w in s.weeks for i, p in s.W[w][r]["B"] if i != "0")
+            add("s_bentot", bs_, fp(bs_), r, [r], u=u, x=f"{bs_ / n:.1f} a week")
             add("s_xw", s_.xw[r], f"{s_.xw[r]:.1f}", r, [r], u=u, x=rec)
             add("s_lucky", lk, f"{lk:+.1f}", r, [r], u=u, x=f"{rec}, {s_.xw[r]:.1f} xWins")
             add("s_unlucky", -lk, f"{lk:+.1f}", r, [r], u=u, x=f"{rec}, {s_.xw[r]:.1f} xWins")
@@ -1971,7 +1975,6 @@ class Site:
                 d_ = {}
                 for k, L_ in E_.items():
                     xs = [e for e in L_ if (e["only"] != ("T" if sc_ == "L" else "L")) and (sc_ == "L" or int(sc_) in e["rs"]) and (per == "all" or str(e["y"]) == per)]
-                    if k.startswith("p_startlo_") and any(e["v"] > 0 for e in xs): xs = [e for e in xs if e["v"] > 0]     # once anyone at this position has gone negative, only negatives count
                     if xs:
                         xs = sorted(xs, key=lambda e: (-e["v"], -e.get("tb", 0.0))); n10 = min(10, len(xs))
                         while n10 < len(xs) and xs[n10]["e"][0] == xs[n10 - 1]["e"][0]: n10 += 1     # a tie at 10th keeps everyone tied
@@ -5547,9 +5550,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   document.addEventListener('mouseout',function(e){ var t=e.target.closest&&e.target.closest('.tip'); if(t&&!tipEl.classList.contains('pin')) tipEl.hidden=true; });
   document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('.tip'); if(t&&t.closest('th.sortable,th.srt')){ tipEl.hidden=true; return; } if(t){ showTip(t,1); } else if(!(e.target.closest&&e.target.closest('.tipbox')&&!e.target.closest('.cx'))) tipEl.hidden=true; },true);
   window.addEventListener('scroll',function(){tipEl.hidden=true;},{passive:true}); window.addEventListener('hashchange',function(){tipEl.hidden=true;});
-  var BOOK={team:[['Single game',[['g_high','Highest score'],['g_low','Lowest score'],['g_blow','Biggest blowout'],['g_close','Closest game'],['g_comb','Most combined points'],['g_hiloss','Highest score in a loss'],['g_lowin','Lowest score in a win'],['g_upset','Biggest upset'],['g_excite','Most exciting game'],['g_flips','Most lead changes'],['g_dull','Least exciting game'],['g_bench','Most points lost to start/sit']]],
+  var BOOK={team:[['Single game',[['g_high','Highest score'],['g_low','Lowest score'],['g_blow','Biggest blowout'],['g_close','Closest game'],['g_comb','Most combined points'],['g_hiloss','Highest score in a loss'],['g_lowin','Lowest score in a win'],['g_upset','Biggest upset'],['g_excite','Most exciting game'],['g_flips','Most lead changes'],['g_dull','Least exciting game'],['g_bench','Most points lost to start/sit'],['g_bentot','Most bench points']]],
       ['Single play',[['t_ppts','Most points'],['t_wpa','Most win probability added'],['t_cpa','Most championship probability added']]],['Biggest comebacks',[['g_improb','Lowest win chance overcome'],['g_down','Biggest deficit overcome'],['g_choke','Highest win chance lost'],['g_blown','Biggest lead blown']]],
-      ['Season',[['s_pct','Best record'],['s_pctlo','Worst record'],['s_wins','Most wins'],['s_pf','Most points'],['s_pflow','Fewest points'],['s_pa','Most points against'],['s_xw','Most xWins'],['s_lucky','Luckiest'],['s_unlucky','Unluckiest'],['s_wstreak','Longest win streak'],['s_lstreak','Longest losing streak']],1]],
+      ['Season',[['s_pct','Best record'],['s_pctlo','Worst record'],['s_wins','Most wins'],['s_pf','Most points'],['s_pflow','Fewest points'],['s_pa','Most points against'],['s_bentot','Most bench points'],['s_xw','Most xWins'],['s_lucky','Luckiest'],['s_unlucky','Unluckiest'],['s_wstreak','Longest win streak'],['s_lstreak','Longest losing streak']],1]],
     player:[['Single game',[['p_start','Most points'],['p_startlo','Fewest points'],['p_pm','Best PAA'],['p_pmlo','Worst PAA'],['p_war1','Most WAR'],['p_war1lo','Fewest WAR'],['p_bench','Most bench points']]],
       ['Single play',[['p_ppts','Most points'],['p_wpa','Most win probability added'],['p_cpa','Most championship probability added']]],
       ['Season',[['py_pts','Most points'],['py_ppg','Most points per game'],['py_ptslo','Fewest points'],['py_ppglo','Fewest points per game'],['py_pm','Best PAA'],['py_pmlo','Worst PAA'],['py_war','Most WAR'],['py_warlo','Fewest WAR'],['py_wpa','Most win probability added'],['py_wpalo','Least win probability added'],['py_wins','Most wins'],['py_loss','Most losses'],['py_wpct','Best win %'],['py_wpctlo','Worst win %'],['py_unbeat','Longest perfect record'],['py_winless','Longest winless record'],['py_wstreak','Longest win streak'],['py_lstreak','Longest losing streak'],['py_wi','Most Win Impact'],['py_wilo','Least Win Impact'],['py_luck','Best supporting cast'],['py_unluck','Worst supporting cast'],['py_gs','Most starts'],['py_noshow','Most no-show starts'],['py_ptd','Most passing touchdowns'],['py_std','Most scrimmage touchdowns'],['py_top','Most weeks as the #1 at his position'],['py_ben','Most bench points'],['py_benppg','Most bench points per week']]],
