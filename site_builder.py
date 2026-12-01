@@ -1160,8 +1160,8 @@ class Site:
         ok = (getattr(s_.s, "seedok", None) or {}).get(r)
         if not ok: return ""
         P_, B_ = s_.s.L["playoff_teams"], s_.s.L["playoff_byes"]; mx, mn = max(ok), min(ok)
-        k = "z" if mx == 1 else "y" if mx <= B_ else "x" if mx <= P_ else "e" if mn > P_ else ""
-        tip = {"z": "Clinched the #1 seed", "y": "Clinched a bye", "x": "Clinched a playoff spot", "e": "Eliminated"}.get(k, "")
+        k = "y" if mx <= B_ else "x" if mx <= P_ else "e" if mn > P_ else ""          # no #1-seed tag: both byes are the same
+        tip = {"y": "Clinched a bye", "x": "Clinched a playoff spot", "e": "Eliminated"}.get(k, "")
         return f'<span class="clz cl{k}" title="{tip}">{k}</span>' if k else ""
 
     def rec_str(s_, r, upto=None):
@@ -2039,7 +2039,7 @@ class Site:
             rows.append(f'<tr class="{cls}"><td class="rk">{k}<span class="mv">{mvr(r, k)}</span></td><td>{s_.tl(r, pre).replace("</b><small>", s_.clinch(r) + "</b><small>", 1)}</td><td class="c big">{s_.rec_str(r)}</td>'
                         f'<td class="r cp">{PFd[r]:.1f}</td><td class="r cp">{PA0[r]:.1f}</td><td class="r cp">{s_.xw[r]:.1f}</td><td class="r cp {"pos" if luck > 0.25 else "neg" if luck < -0.25 else ""}">{luck:+.1f}</td>'
                         f'<td class="b co">{bmv(r, "po")}</td><td class="b co">{bmv(r, "bye", "b2")}</td><td class="b co">{bmv(r, "ti", "b3")}</td></tr>')
-        F["standings"] = (f'<div class="zkey"><span class="zk zb">Bye</span><span class="zk zp">Playoffs</span><span class="clkey"><span><span class="clz clz">z</span>#1 seed</span><span><span class="clz cly">y</span>bye</span><span><span class="clz clx">x</span>playoffs</span><span><span class="clz cle">e</span>eliminated</span></span></div><div class="rtog chips stog" role="group" aria-label="Standings view"><button type="button" data-v="odds" aria-pressed="true">Odds</button><button type="button" data-v="points" aria-pressed="false">Points</button></div>'
+        F["standings"] = (f'<div class="zkey"><span class="zk zb">Bye</span><span class="zk zp">Playoffs</span><span class="clkey"><span><span class="clz cly">y</span>bye</span><span><span class="clz clx">x</span>playoffs</span><span><span class="clz cle">e</span>eliminated</span></span></div><div class="rtog chips stog" role="group" aria-label="Standings view"><button type="button" data-v="odds" aria-pressed="true">Odds</button><button type="button" data-v="points" aria-pressed="false">Points</button></div>'
                           f'<div class="scroll"><table class="stand" data-v="odds"><thead><tr><th></th><th>Team</th><th class="c">Record</th><th class="r cp">PF</th><th class="r cp">PA</th><th class="r cp">xWins</th>'
                           f'<th class="r cp">Luck</th><th class="co">Playoffs</th><th class="co">Bye</th><th class="co">Title</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
                           '')
@@ -5412,8 +5412,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         if(mine) got.push({k:pp[0],lab:pp[1],e:mine,tie:lead.length>1?lead.length:0}); });
       if(!got.length) return;
       var top=got[0], m=top.e, sc_=top.k;
-      var when=g[0]==='Single game'?'Single game, Week '+m[4]+', '+m[5]:g[0]==='Single play'?'Single play, Week '+m[4]+', '+m[5]:g[0]==='Season'?m[5]+' season':'Career';      // the type is said once, here
-      var nm=function(k){ return k==='ALL'?c[1]:c[1].replace('the #1 at his position','the #1 '+(k==='ROOK'?'rookie':k.indexOf('ROOK')===0?'rookie '+d.p:d.p)); };
+      var when=g[0]==='Single game'||g[0]==='Single play'?'Week '+m[4]+', '+m[5]:g[0]==='Season'?m[5]+' season':(m[7]||'All seasons');      // the section heading says which kind      // the type is said once, here
+      var nm=function(k){ if(k==='ALL') return c[1]; var who_=k==='ROOK'?'rookie':k.indexOf('ROOK')===0?'rookie '+d.p:d.p;       // a position or rookie record says so in its name
+        return /the #1 at his position/.test(c[1])?c[1].replace('the #1 at his position','the #1 '+who_):c[1]+' by a '+who_; };
       var LONG={League:'league',QB:'quarterback',RB:'running back',WR:'receiver',TE:'tight end',K:'kicker',DEF:'defense',Rookie:'rookie'};
       var lng=function(l){ return LONG[l]||l.split(' ').map(function(w){ return LONG[w]||w; }).join(' '); };      // 'Rookie RB' -> 'rookie running back'
       var also=got.slice(1).map(function(x){ return '<a class="hrx" href="#/records/player/'+c[0]+'_'+x.k+'" title="The same record, in the '+esc(lng(x.lab))+' book">Also the '+esc(lng(x.lab))+' record</a>'; }).join('');
@@ -5430,8 +5431,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     rows.sort(function(a,b){ return (a.po-b.po)||(a.n-b.n); });
     var cnt=function(k){ return cnt0[k]; };
     var strip='<div class="hrstrip"><div><b>'+nrec+'</b><span>Total</span></div>'+SC.map(function(pp){ return '<div><b>'+cnt(pp[0])+'</b><span>'+esc(pp[1])+' records</span></div>'; }).join('')+'</div>';
-    var grp=function(k,lab){ var L=rows.filter(function(r){return r.k===k;}); return L.length?'<h3 class="hrgh">'+esc(lab)+' records</h3><div class="hrl">'+L.map(function(r){return r.h;}).join('')+'</div>':''; };
-    return '<section class="hrsec"><h2>Records held</h2>'+strip+SC.map(function(pp){ return grp(pp[0],pp[1]); }).join('')+'</section>';
+    // split like the Record Book: single game, single play, season, career
+    var grp=function(po,lab){ var L=rows.filter(function(r){return r.po===po;}); return L.length?'<h3 class="hrgh">'+esc(lab)+'</h3><div class="hrl">'+L.map(function(r){return r.h;}).join('')+'</div>':''; };
+    return '<section class="hrsec"><h2>Records held</h2>'+strip+[['Single game',0],['Single play',1],['Season',2],['Career',3]].map(function(g){ return grp(g[1],g[0]); }).join('')+'</section>';
   }
   // NFL colors for the jersey badge: [jersey, number, trim]
   var JCOL={ARI:['#97233F','#FFFFFF','#FFFFFF','#000000'],ATL:['#A71930','#FFFFFF','#000000'],BAL:['#241773','#FFFFFF','#9E7C0C'],BUF:['#00338D','#FFFFFF','#C60C30'],CAR:['#0085CA','#FFFFFF','#101820'],
