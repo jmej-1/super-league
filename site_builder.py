@@ -139,7 +139,7 @@ tr.tstart td{border-top:2px solid var(--rule)}
 
 .stand tr.zb td.rk{box-shadow:inset 4px 0 0 var(--flag)} .stand tr.zp td.rk{box-shadow:inset 4px 0 0 var(--turf)}
 .stand td.rk{padding-left:14px}
-.clz{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;line-height:1;padding:2px 4px;border-radius:3px;background:var(--gold,#C9A227);color:var(--navy,#0B1F44);vertical-align:2px;text-transform:lowercase} .clz.cle{background:none;color:var(--mute);border:1px solid #CBD2DD;padding:1px 3px} .clkey{margin-left:auto;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center} .clkey .clz{margin:0 3px 0 0}
+.clz{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;line-height:1;padding:2px 4px;border-radius:3px;background:var(--gold,#C9A227);color:var(--navy,#0B1F44);vertical-align:2px;text-transform:lowercase} .clz.cle{background:none;color:var(--mute);border:1px solid #CBD2DD;padding:1px 3px} .clkey{margin-left:auto;display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center} .clkey>span{white-space:nowrap} .clkey .clz{margin:0 4px 0 0} .zkey{flex-wrap:wrap;row-gap:8px} .tl b .clz{margin-left:5px;vertical-align:1px;font-size:10px;padding:2px 3px} @media(max-width:560px){.clkey{margin-left:0;width:100%;font-size:12px}}
 .zkey{display:flex;gap:16px;margin:0 0 10px;font-size:13px;color:var(--mute)} .zk::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .zk.zb::before{background:var(--flag)} .zk.zs::before{background:var(--turf)} .zk.zn::before{background:#9AA3B5} .zk.zf::before{background:#D3DACF} .zk.zp::before{background:var(--turf)}
 .stand tr.out td{color:var(--mute)}
@@ -1997,10 +1997,10 @@ class Site:
             o = out[r]; luck = W0[r] - s_.xw[r]
             P_, B_ = s.L["playoff_teams"], s.L["playoff_byes"]
             cls = ("zb " if k <= B_ else "zp " if k <= P_ else "out ") + ("byecut" if k == B_ else "cut" if k == P_ else "")
-            rows.append(f'<tr class="{cls}"><td class="rk">{k}<span class="mv">{mvr(r, k)}</span></td><td>{s_.tl(r, pre)}{s_.clinch(r)}</td><td class="c big">{s_.rec_str(r)}</td>'
+            rows.append(f'<tr class="{cls}"><td class="rk">{k}<span class="mv">{mvr(r, k)}</span></td><td>{s_.tl(r, pre).replace("</b><small>", s_.clinch(r) + "</b><small>", 1)}</td><td class="c big">{s_.rec_str(r)}</td>'
                         f'<td class="r cp">{PFd[r]:.1f}</td><td class="r cp">{PA0[r]:.1f}</td><td class="r cp">{s_.xw[r]:.1f}</td><td class="r cp {"pos" if luck > 0.25 else "neg" if luck < -0.25 else ""}">{luck:+.1f}</td>'
                         f'<td class="b co">{bmv(r, "po")}</td><td class="b co">{bmv(r, "bye", "b2")}</td><td class="b co">{bmv(r, "ti", "b3")}</td></tr>')
-        F["standings"] = (f'<div class="zkey"><span class="zk zb">Bye</span><span class="zk zp">Playoffs</span><span class="clkey"><span class="clz clz">z</span>#1 seed <span class="clz cly">y</span>bye <span class="clz clx">x</span>playoffs <span class="clz cle">e</span>eliminated</span></div><div class="rtog chips stog" role="group" aria-label="Standings view"><button type="button" data-v="odds" aria-pressed="true">Odds</button><button type="button" data-v="points" aria-pressed="false">Points</button></div>'
+        F["standings"] = (f'<div class="zkey"><span class="zk zb">Bye</span><span class="zk zp">Playoffs</span><span class="clkey"><span><span class="clz clz">z</span>#1 seed</span><span><span class="clz cly">y</span>bye</span><span><span class="clz clx">x</span>playoffs</span><span><span class="clz cle">e</span>eliminated</span></span></div><div class="rtog chips stog" role="group" aria-label="Standings view"><button type="button" data-v="odds" aria-pressed="true">Odds</button><button type="button" data-v="points" aria-pressed="false">Points</button></div>'
                           f'<div class="scroll"><table class="stand" data-v="odds"><thead><tr><th></th><th>Team</th><th class="c">Record</th><th class="r cp">PF</th><th class="r cp">PA</th><th class="r cp">xWins</th>'
                           f'<th class="r cp">Luck</th><th class="co">Playoffs</th><th class="co">Bye</th><th class="co">Title</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
                           '')
