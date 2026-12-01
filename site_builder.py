@@ -5297,7 +5297,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
           var grp=g[0]==='Biggest comebacks'?'':(g[0]==='Single play'?'single play':'single game');
           var lab2=grp&&grp!=='single game'?lab+' ('+grp+')':lab;
           var who=isP?(d?d.n:'')+' ('+TM[e[1]][1]+')':(OVER[c[0]]&&e[3]?TM[e[1]][1]+(SYM[c[0]]?' vs ':' over ')+TM[e[3]][1]:TM[e[1]][1]);
-          var href='#/records/'+book+'/'+c[0]+(isP?'_'+ps:''), also=isP?(got[id]||[]).filter(function(x){return x!==ps;}).map(function(x){ var l_=x==='ROOK'?'Rookie':x; return '<a class="hrx" href="#/records/player/'+c[0]+'_'+x+'" title="Also the '+l_+' record">'+l_+'</a>'; }).join(''):'';
+          var href='#/records/'+book+'/'+c[0]+(isP?'_'+ps:''), also=isP?(got[id]||[]).filter(function(x){return x!==ps;}).map(function(x){ var l_=x==='ROOK'?'Rookie':x; return '<a class="hrx" href="#/records/player/'+c[0]+'_'+x+'" title="Also the '+l_+' record">'+l_+' record</a>'; }).join(''):'';
           rows.push({rk:rk, o:ord++, p:isP, fam:isP&&RFAM[c[0]]?RFAM[c[0]]+'|'+e[2]+'|'+e[6]:'', lab:lab2, val:e[0], href:href, sub:esc(who)+', '+nth(rk)+(shared?'<i class="hrtie">Shared</i>':''), also:also,
             h:'<div class="hrr hrw" data-rk="'+rk+'"><span class="hrn"><a class="hrm" href="'+href+'"><b>'+esc(lab2)+'</b></a><span class="hrsub"><small>'+esc(who)+', '+nth(rk)+(shared?'<i class="hrtie">Shared</i>':'')+'</small>'+also+'</span></span><a class="hrv" href="'+href+'">'+esc(e[0])+'</a></div>'}); } }); }); }); };
     scan('team',false); scan('player',true);
@@ -5319,7 +5319,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       if(at[r.fam]===undefined){ at[r.fam]=out.length; out.push({main:r, more:[]}); } else out[at[r.fam]].more.push(r); });
     return out.map(function(x){ if(!x.main) return x; var m=x.main; if(!x.more.length) return m;
       var sfx=/ by an? [A-Za-z]+$/.exec(m.lab), tl_=function(l){ return sfx&&l.slice(-sfx[0].length)===sfx[0]?l.slice(0,-sfx[0].length):l; };
-      var tags=x.more.map(function(t){ return '<a class="hrx hrtg" href="'+t.href+'">'+esc(tl_(t.lab))+' <b>'+esc(t.val)+'</b>'+(t.rk>1?' <span>'+(t.rk===2?'2nd':'3rd')+'</span>':'')+'</a>'; }).join('');
+      var tags=x.more.map(function(t){ return '<a class="hrx hrtg" href="'+t.href+'">'+esc(t.lab)+' <b>'+esc(t.val)+'</b>'+(t.rk>1?' <span>'+(t.rk===2?'2nd':'3rd')+'</span>':'')+'</a>'; }).join('');
       return {h:'<div class="hrr hrw" data-rk="'+m.rk+'"><span class="hrn"><a class="hrm" href="'+m.href+'"><b>'+esc(m.lab)+'</b></a><span class="hrsub"><small>'+m.sub+'</small>'+m.also+'</span><span class="hrtgs">'+tags+'</span></span><a class="hrv" href="'+m.href+'">'+esc(m.val)+'</a></div>'}; });
   }
   function gameRecords(pg){ var u=pg.getAttribute('data-p')+'.html'; return recSection(recRows(function(e){ return e[6]===u; }),'Records from this game'); }
@@ -5368,7 +5368,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var top=got[0], m=top.e, sc_=top.k;
       var when=g[0]==='Single game'?'Single game, Week '+m[4]+', '+m[5]:g[0]==='Single play'?'Single play, Week '+m[4]+', '+m[5]:g[0]==='Season'?m[5]+' season':'Career';      // the type is said once, here
       var nm=function(k){ return k==='ALL'?c[1]:c[1].replace('the #1 at his position','the #1 '+(k==='ROOK'?'rookie':d.p)); };
-      var also=got.slice(1).map(function(x){ return '<a class="hrx" href="#/records/player/'+c[0]+'_'+x.k+'" title="Also the '+esc(x.lab)+' record">'+esc(x.lab)+'</a>'; }).join('');
+      var also=got.slice(1).map(function(x){ return '<a class="hrx" href="#/records/player/'+c[0]+'_'+x.k+'" title="Also the '+esc(x.lab)+' record">'+esc(x.lab==='League'?'League':x.lab)+' record</a>'; }).join('');
       rows.push({k:sc_, ks:got.map(function(x){return x.k;}), po:PO[g[0]]!=null?PO[g[0]]:9, n:n, fam:RFAM[c[0]]?RFAM[c[0]]+'|'+sc_+'|'+m[4]+'|'+m[5]:'', lab:nm(sc_), val:m[0], href:'#/records/player/'+c[0]+'_'+sc_,
         h:'<div class="hrr hrw" data-rk="1"><span class="hrn"><a class="hrm" href="#/records/player/'+c[0]+'_'+sc_+'"><b>'+esc(nm(sc_))+'</b></a><span class="hrsub"><small>'+when+(top.tie?'<i class="hrtie">Shared</i>':'')+'</small>'+also+'</span>TGS</span>'
           +'<a class="hrv" href="#/records/player/'+c[0]+'_'+sc_+'">'+esc(m[0])+'</a></div>'}); }); });
