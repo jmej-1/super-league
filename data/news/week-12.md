@@ -295,6 +295,8 @@ Twelve league records were set this week, every one of them a new all-time mark:
 
 Gibbs also holds the running back versions of his three.
 
+Five more landed in the all-time top 3. Zack's 173.6 is the second-highest score ever, and Jesse's 35.9 points lost to start/sit are the second-most. Hubbard's 42.0 points and +0.44 WAR are both the third-best single starts. And Zack vs Harrison, decided by Thanksgiving dinner, goes down as the third-least exciting game on record.
+
 ## Zack 173.6, Harrison 82.3
 The Thanksgiving play did the early damage. Monday night finished it: {p:7594} put up **42.0**, the third-best start in league history, and Zack's 173.6 is the second-highest score ever, 1.04 behind Jesse's 174.64 in Week 10. The 91.3-point margin breaks Jesse's 86.94 over Ben in Week 5.
 
