@@ -1470,6 +1470,7 @@ class Site:
         aw = [a for a in getattr(s, "awards", []) if a["w"] == w]
         cells = [("High score", fp(sc[hi]), f"{s_.M[hi]} ({s_.TN(hi)})", s_.gurl_r(w, hi, pre)), ("Low score", fp(sc[lo]), f"{s_.M[lo]} ({s_.TN(lo)})", s_.gurl_r(w, lo, pre))]
         if aw: mi, mr, mp, mpm, _ = aw[0]["mvp"]; cells.append(("Week MVP", fp(mp), f"{s_.pn(mi)}, {s_.M[mr]}", s_.gurl_r(w, mr, pre)))
+        if aw and aw[0].get("lvp"): li, lr, lp, lpm, _ = aw[0]["lvp"]; cells.append(("Week LVP", fp(lp), f"{s_.pn(li)}, {s_.M[lr]}", s_.gurl_r(w, lr, pre)))
         if ups: u = min(ups); cells.append(("Biggest upset", pct(u[0]), f"{s_.M[u[1]]} over {s_.M[u[2]]}", s_.gurl(w, u[1], u[2], pre)))
         cells.append(("Closest game", fp(close[0]), f"{s_.M[close[1]]} and {s_.M[close[2]]}", s_.gurl(w, close[1], close[2], pre)))
         cells.append(("Most left on the bench", fp(left[most]), f"{s_.M[most]} ({s_.TN(most)})", s_.gurl_r(w, most, pre)))
@@ -1537,12 +1538,52 @@ class Site:
     def story_list(s_, ns, pre, title="Stories"):
         if not ns: return ""
         return f'<section><h2>{title}</h2><div class="ngrid">{"".join(s_.ncard(n, pre) for n in ns)}</div></section>'
+    def rd(s_):
+        if getattr(s_, "_RD", None) is None: s_._RD = s_.records_data()
+        return s_._RD
+    def rec_labels(s_):
+        """Record names, read from the record book's own list (BOOK in the page script) so the two never disagree."""
+        if getattr(s_, "_RLB", None) is None:
+            src = open(__file__).read(); m = re.search(r"var BOOK=\{(.*?)\};\n", src, re.S); L = {}
+            for bk, body in re.findall(r"(team|player|mgr):\[(.*?)\]\]\]?,?\s*(?=player:|mgr:|$)", m.group(1), re.S) if m else []:
+                for grp, items in re.findall(r"\['([^']+)',\[((?:\['[a-z_0-9]+','[^']+'\],?)+)\]", body):
+                    for k, lb in re.findall(r"\['([a-z_0-9]+)','([^']+)'\]", items): L[k] = (bk, grp, lb)
+            s_._RLB = L
+        return s_._RLB
+    def week_records(s_, w, pre):
+        """Every league record (all-time) that was set in week w and still stands: one card per feat, its other categories in parentheses."""
+        book = (s_.rd().get("L") or {}).get("all") or {}; LB = s_.rec_labels(); yr = str(s_.yr); feats = {}
+        CAT = {"ALL": "overall", "ROOK": "rookie"}
+        for k, L in book.items():
+            if not L: continue
+            top = L[0][8]
+            for e in L:
+                if e[8] != top: break
+                if int(e[4] or 0) != w or str(e[5]) != yr: continue
+                m = re.match(r"(.+)_(ALL|QB|RB|WR|TE|K|DEF|ROOK)$", k); base, cat = (m.group(1), m.group(2)) if m else (k, "")
+                if base not in LB: continue
+                key = (base, e[1], e[2], e[3], e[6], e[0])
+                f = feats.setdefault(key, dict(e=e, base=base, cats=[]))
+                if cat: f["cats"].append(cat)
+        if not feats: return ""
+        order = list(LB)
+        cards = []
+        for f in sorted(feats.values(), key=lambda f: order.index(f["base"])):
+            bk, grp, lb = LB[f["base"]]; e = f["e"]; cats = f["cats"]
+            if cats: lb += " (" + ", ".join(CAT.get(c, c) for c in sorted(cats, key=lambda c: ["ALL", "QB", "RB", "WR", "TE", "K", "DEF", "ROOK"].index(c))) + ")"
+            who = f"{s_.pn(e[2])}, {s_.M[e[1]]}" if e[2] else (f"{s_.M[e[1]]} over {s_.M[e[3]]}" if f["base"] in ("g_blow", "g_upset", "g_improb", "g_down") and e[3] else s_.M[e[1]])
+            kind = {"team": "Team", "player": "Player", "mgr": "Manager"}[bk] + ", " + grp.lower()
+            cards.append((lb, e[0], f"{who}. {kind}", (pre + e[6]) if e[6] else ""))
+        return '<div class="recs">' + "".join(f'<a class="rec" href="{u or "#"}"><span class="k">{E(k)}</span><span class="v">{E(v)}</span><span class="w">{E(x)}</span></a>' for k, v, x, u in cards) + "</div>"
     def week_extras(s_, w, pre):
-        """Under a finished week on the schedule: numbers of the week and that week's features."""
+        """Under a finished week on the schedule: numbers of the week, records set that week, and that week's features."""
         fs = [n for n in s_.features() if n["week"] == w]
         out = ""
-        if fs: out += f'<h3 class="wsub">Features</h3><div class="ngrid">{"".join(s_.ncard(n, pre) for n in fs)}</div>'
         if w in s_.s.G: out += f'<h3 class="wsub">Numbers of the week</h3>{s_.issue_numbers(w, pre)}'
+        if w in s_.s.G:
+            rh = s_.week_records(w, pre)
+            out += f'<h3 class="wsub">Records set this week</h3>' + (rh or '<p class="note">No league records set this week still stand.</p>')
+        if fs: out += f'<h3 class="wsub">Features</h3><div class="ngrid">{"".join(s_.ncard(n, pre) for n in fs)}</div>'
         return out
     def news_pages(s_):
         s = s_.s; P = {}; NL = s_.news_list(); yr = s_.yr
@@ -2277,7 +2318,7 @@ class Site:
         P["analyzer.html"] = page(f"Trade analyzer, Super League {yr}", s_.head("Trade analyzer", "Build any trade and see what it does to both teams' rest of the season.") +
                                   '<main class="wrap"><div id="ta"></div></main>' + s_.footer(pre), pre, "analyzer")
         import json as _j
-        RD = s_.records_data()
+        RD = s_.rd()
         opts = '<option value="L">Whole league</option>' + "".join(f'<option value="{r}">{E(s_.M[r])}</option>' for r in sorted(s.R, key=lambda r: s_.M[r].lower()))
         ctrl = (f'<div class="rbar"><div class="wrap"><nav class="rbooks" aria-label="Record book">'
                 f'<button type="button" data-b="team" aria-pressed="true">Team</button><button type="button" data-b="player" aria-pressed="false">Players</button><button type="button" data-b="mgr" aria-pressed="false">Managers</button></nav>'
