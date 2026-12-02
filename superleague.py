@@ -146,17 +146,29 @@ def load(D):
                 m["slug"] = m.get("slug") or fn[:-3]; m["body"] = body.strip(); m["week"] = int(m.get("week", 0))
                 m["teams"] = [int(x) for x in m.get("teams", "").split(",") if x.strip()]
                 NEWS.append(m)
-    # every story gets an easy address, superleague.website/story/<url>: its own 'url:' line, or the first few words of its title
-    STOP = {"a", "an", "the", "and", "or", "of", "to", "in", "is", "for", "on", "with", "it", "but", "at", "by", "his", "her", "their", "its", "s"}
-    used = set()
+    # every story gets a one-word address, superleague.website/story/<word>, kept in data/news/urls.txt so it never changes or repeats
+    ULOG = f"{D}/news/urls.txt"; ulog = {}
+    if os.path.exists(ULOG):
+        for l in open(ULOG).read().splitlines():
+            if "|" in l and not l.startswith("#"): a_, b_ = l.split("|", 1); ulog[a_.strip()] = b_.strip()
+    used = set(ulog.values()); new_ = []
+    STOP = {"the", "and", "for", "with", "but", "his", "her", "their", "its", "from", "into", "over", "after", "week", "game", "games",
+            "wins", "beats", "gets", "puts", "takes", "past", "this", "that", "they", "isnt", "dont", "just", "first", "point", "points"}
+    OLD4 = {"a", "an", "the", "and", "or", "of", "to", "in", "is", "for", "on", "with", "it", "but", "at", "by", "his", "her", "their", "its", "s"}
     for m in sorted(NEWS, key=lambda m: (m.get("date", ""), m["slug"])):
-        u = re.sub(r"[^a-z0-9-]+", "-", m.get("url", "").lower()).strip("-")
-        if not u:
-            ws = [w for w in re.findall(r"[a-z0-9]+", m.get("title", "").lower().replace("'", "")) if w not in STOP]
-            u = "-".join(ws[:4]) or m["slug"]
-        b_, k = u, 2
-        while u in used: u = f"{b_}-{k}"; k += 1
-        used.add(u); m["url"] = u
+        ws = re.findall(r"[a-z0-9]+", m.get("title", "").lower().replace("'", ""))
+        m["url_old"] = m.get("alias") or "-".join([w for w in ws if w not in OLD4][:4])          # the old address keeps working
+        if m["slug"] in ulog: m["url"] = ulog[m["slug"]]; continue
+        u = re.sub(r"[^a-z0-9]+", "", m.get("url", "").lower())
+        if not u or u in used:
+            u = next((w for w in ws if len(w) >= 4 and w not in STOP and not w.isdigit() and w not in used), "")
+        if not u or u in used:
+            b_ = (ws[0] if ws else "story") + str(m["week"]); u, k = b_, 2
+            while u in used: u = f"{b_}{k}"; k += 1
+        used.add(u); m["url"] = u; ulog[m["slug"]] = u; new_.append(f'{m["slug"]}|{u}')
+    if new_ and os.path.isdir(f"{D}/news"):
+        with open(ULOG, "a") as f_:
+            f_.write("".join(x + "\n" for x in new_))
     if os.path.exists(f"{D}/ir_fix.txt"):     # checked by hand in Sleeper: wins over the snapshot (week|roster_id|player ids, blank = nobody)
         for x in rows(f"{D}/ir_fix.txt"): reserve_wk[int(x[0])][int(x[1])] = [i for i in (x[2] if len(x) > 2 else "").split(",") if i]
     reserve_live = defaultdict(lambda: defaultdict(set))    # week -> roster -> IR players locked once their game kicked off

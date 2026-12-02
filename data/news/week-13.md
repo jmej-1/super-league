@@ -1,7 +1,7 @@
 # Super League Desk, Week 13. One file per week; stories are separated by a line of five equals signs.
 =====
 slug: w13-hamish-comeback
-url: hamish-comeback
+alias: hamish-comeback
 title: 1-6 to the Bubble: Hamish Isn't Done Yet
 dek: Six losses in seven weeks, then a rebuilt roster and four wins in five. Hamish is 5-7, alive, and gets Jason head-to-head in Week 14.
 week: 13
