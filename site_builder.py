@@ -1449,6 +1449,8 @@ class Site:
         if "waiver" in sl: return "waivers"
         if k == "cover" or any(x in sl for x in ("sunday", "monday", "thursday", "thanksgiving", "night")): return "gameday"
         return "feature"
+    WRITERS = {"dunn": 'Ricky "Sources" Dunn', "ortiz": "Dr. Marcus Ortiz", "vance": "Tony Vance"}
+    def byname(s_, n): return s_.WRITERS.get(str(n.get("by", "")).strip().lower(), "Super League Desk")
     def tlabel(s_, n): return {k: v for k, _, v in s_.TYPES}[s_.ntype(n)]
     def news_list(s_):
         order = {"cover": 0, "recap": 1, "feature": 2, "preview": 3}
@@ -1533,7 +1535,7 @@ class Site:
         if part == "more": return more
         if not n: return "" if part == "main" else more
         return ("" if part == "main" else more) + (f'<section><details class="sblock"><summary><span class="kick">{s_.KIND[n["kind"]]}</span><b>{E(n["title"])}</b>'
-                f'<span class="dek">{E(n.get("dek", ""))}</span><span class="by">Super League Desk, {s_.ndate(n)}</span><span class="more"><span class="o">Read the full {n["kind"]}</span><span class="c">Close</span></span></summary>'
+                f'<span class="dek">{E(n.get("dek", ""))}</span><span class="by">{E(s_.byname(n))}, {s_.ndate(n)}</span><span class="more"><span class="o">Read the full {n["kind"]}</span><span class="c">Close</span></span></summary>'
                 f'<article class="story">{s_.md(n["body"], pre)}</article></details></section>')
     def gut_row(s_, w, a, b):
         """One line: how many gut calls each side made (started someone the projections wouldn't have) and the wins they added."""
@@ -1632,7 +1634,7 @@ class Site:
             more = ([x for x in s_.features() if x is not n and s_.ntype(x) == s_.ntype(n)] + [x for x in s_.features() if x is not n and s_.ntype(x) != s_.ntype(n)])[:6]
             body = (f'<section class="field nhero"><div class="wrap"><a class="back" href="{pre}news.html">Stories</a>'
                     f'<div class="kick">{s_.tlabel(n)}, Week {n["week"]}</div><h1>{E(n["title"])}</h1><p class="lede">{E(n.get("dek", ""))}</p>'
-                    f'<div class="byline">{lg}<span>Super League Desk, {s_.ndate(n)}</span></div></div></section>'
+                    f'<div class="byline">{lg}<span>{E(s_.byname(n))}, {s_.ndate(n)}</span></div></div></section>'
                     f'<main class="wrap"><article class="story">{s_.md(n["body"], pre)}</article>'
                     + (f'<section><h2>More stories</h2><div class="ngrid">{"".join(s_.ncard(x, pre) for x in more)}</div></section>' if more else "")
                     + f'</main>{s_.footer(pre)}')
@@ -1667,7 +1669,6 @@ class Site:
         if not NL: return ""
         fs = sorted([n for n in s_.features() if n["week"] >= s.last], key=lambda n: str(n.get("date", "")), reverse=True)   # the newest story leads; previews stay on game pages
         pins = [n for n in s_.features() if str(n.get("pin", "")).lower() in ("yes", "true", "1")]   # "pin: yes" keeps a story as the home cover
-        fs = [n for n in fs if s_.ntype(n) != "waivers"] + [n for n in fs if s_.ntype(n) == "waivers"]   # waiver wrap-ups never bump the lead story
         if pins: fs = pins[:1] + [n for n in fs if n is not pins[0]]
         if fs:
             n = fs[0]; href = s_.nurl(n, ""); lg = "".join(s_.logo(r, "", "lgh") for r in n["teams"][:2]); kick = s_.tlabel(n)

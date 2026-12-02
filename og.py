@@ -238,7 +238,7 @@ class Cards:
 
     def story(s, n):
         S = s.S; im, d = s.base(f"Week {n['week']}" if n.get("week") else "Super League Desk")
-        d.text((56, 118), "Super League Desk", font=s.bold(28), fill=GOLD)
+        d.text((56, 118), {"dunn": 'Ricky "Sources" Dunn', "ortiz": "Dr. Marcus Ortiz", "vance": "Tony Vance"}.get(str(n.get("by", "")).strip().lower(), "Super League Desk"), font=s.bold(28), fill=GOLD)
         ts = [int(t) for t in str(n.get("teams", "")).replace(" ", "").split(",") if t.isdigit()][:4]
         tw = W_ - 112
         f = s.disp(82)

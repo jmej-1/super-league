@@ -48,40 +48,51 @@ Five weeks ago, Hamish was playing for pride. Now he gets the one team he has to
 slug: w13-waivers
 url: metcalf
 type: waivers
-title: Sammy Claims the DK Metcalf That Hamish Cut
-dek: Waivers cleared overnight. Ben gets his kicker back, Sammy and Jesse patch bye-week holes, and the busiest stretch of the week hasn't started yet.
+by: dunn
+title: Sammy Raids Hamish's Trash Can at 3 A.M.
+dek: Waivers broke overnight. Sammy walked out with DK Metcalf, Ben finally found a kicker, and the real frenzy hasn't started yet.
 week: 13
 kind: feature
 teams: 1,5,9,2
 date: 2026-12-02 03:45
 ---
-Waivers ran at 3:13 a.m., and only two teams came away with anyone. Week 13 byes are what drove most of it: the Ravens, Colts, Raiders and Jets are all off this week.
+Waivers broke at 3:13 a.m. Two front offices walked away with players. Everyone else, according to people familiar with the situation, was asleep.
 
-## Sammy goes shopping
+## Sammy goes dumpster diving
 
-{t:1} made two claims and got both. He picked up {p:5846} and dropped {p:11637}, who has 5.8 points a game and hasn't topped 3.2 in any of his last five. Metcalf averages 8.0. He's also been all over the place: 14.4 in Week 10, 0.7 in Week 11, 11.1 last week.
+{t:1} hit on both of his claims, and the first one is going to sting. He grabbed {p:5846}. That's the receiver Hamish got from Ben in the Lamb trade, then threw back eight days ago to make room for {p:5844}.
 
-The twist is where Metcalf came from. Hamish got him from Ben in the Lamb trade, then cut him a week ago to make room for {p:5844}. Now he's on the first-place team.
+Sources describe the mood inside the Winners of Oz operation as fine. Hamish has not commented. Hamish was asleep.
 
-Sammy also swapped kickers. {p:6083}'s Raiders are on bye, so Gay is gone and {p:7042} is in. Bass has been the steadier kicker anyway, at 8.4 points a game to Gay's 7.1. Sammy will also be without {p:3198} this week, with Baltimore off.
+To make room, Sammy cut {p:11637}, who averages 5.8 a game and hasn't topped 3.2 in five weeks. Metcalf averages 8.0. Read between the lines, though: he's been a coin toss lately. 14.4 in Week 10, 0.7 in Week 11, 11.1 last week.
+
+The second move was quieter. The Raiders are on bye, so {p:6083} is out and {p:7042} is in. Bass has been the better kicker anyway, 8.4 a game to Gay's 7.1.
+
+What the first-place team can't patch is {p:3198}. Baltimore is off too.
 
 ## Ben finds a kicker
 
-{t:5} played all of Week 12 with nobody in his kicker slot and still beat Beck. He isn't risking that again. He claimed {p:6650}, the same Bucs kicker he started in Weeks 6 through 9, and dropped {p:4177}.
+{t:5} played all of Week 12 with nobody in his kicker slot and beat Beck anyway. People around the league assumed it was a statement. It was not a statement. He just didn't have one.
 
-His other move cut his backup quarterback. {p:4892} started for Ben in Week 12 and put up 14.92, but {p:8183} projects for 19.0 this week, and Mayfield is gone. In his spot is {p:2359}, a Jaguars running back. Abdullah has 1.6 points a game. That makes him a handcuff for Ben's own {p:12490}, not a lineup piece.
+That's fixed. Ben claimed {p:6650}, the Bucs kicker he ran out there in Weeks 6 through 9, and cut {p:4177}.
 
-## The free-agent window opens
+He also cut {p:4892}, who started for him in Week 12 and put up 14.92. With {p:8183} projected for 19.0 this week, Ben has decided two quarterbacks is one too many.
 
-Twenty minutes after waivers cleared, two more moves came in:
+The spot went to {p:2359}, a Jaguars running back with 1.6 points a game. Read between the lines: that's insurance on Ben's own {p:12490}, not a lineup piece.
 
-- **Jesse** dropped the Jets defense for the Bills (8.7 projected). New York is on bye.
-- **Hamish** dropped {p:1373} for {p:5872}. Geno's one week in the lineup went fine: he outscored Mahomes by 6.36 and beat Thomas. But the Jets are off, so Hamish is back to one quarterback.
+## Correction from the 3:13 desk
 
-## Still to come
+Hamish was not asleep.
 
-If this league holds to form, most of this week's moves haven't happened yet. Of 147 free-agent pickups this season, **95 came on Wednesday or Thursday**. Thursday from noon to 6 p.m. is the busiest stretch of the whole week. After Thursday night's kickoff, it drops to a trickle: 52 pickups across Friday through Tuesday combined.
+At 3:20, seven minutes after Sammy took Metcalf, the free-agent window opened and two more managers were on their phones:
 
-The waiver order resets too. Jason is now first, followed by Harrison, Beck and Hamish. Sammy and Ben drop to the bottom.
+- **Hamish** cut {p:1373} for {p:5872}. Geno's tenure: one week, one win over Thomas, 6.36 more points than Mahomes. The Jets are on bye, and Hamish is back to a one-quarterback operation.
+- **Jesse** dumped the Jets defense for the Bills, projected for 8.7.
 
-This story will be updated as more moves come in.
+## What's coming
+
+If this league holds to form, tonight was the appetizer. Of 147 free-agent pickups this season, 95 have come on Wednesday or Thursday. The busiest window of the week is Thursday, noon to 6 p.m. After Thursday night's kickoff it nearly dies: 52 pickups across Friday through Tuesday combined.
+
+The waiver order has reset. Jason is up first, then Harrison, Beck and Hamish. Sammy and Ben go to the back of the line.
+
+Developing. Phones are on.
