@@ -175,7 +175,7 @@
 2197|Brandin Cooks|WR|SF||12|
 2216|Mike Evans|WR|SF||12|
 2227|Aaron Donald|DT|LAR||12|
-2306|Jameis Winston|QB|NYG||11|
+2306|Jameis Winston|QB|NYG|Questionable|11|
 2307|Marcus Mariota|QB|WAS||11|
 2308|Dante Fowler Jr.|LB|SEA||11|DL,LB
 2311|Leonard Williams|DE|SEA||11|
