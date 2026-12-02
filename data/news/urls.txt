@@ -85,3 +85,4 @@ w12-recap-sammy-nick|irving
 w12-recap-ben-beck|devonta
 w12-recap-hamish-thomas|corum
 w13-hamish-comeback|comeback
+w13-waivers|metcalf

@@ -44,3 +44,44 @@ Week 13 is {t:2}, and it's close to a coin flip, 48.6% for Hamish. Here's the st
 Week 14 is the whole season. {t:6} projects for 120.6, the most of anyone that week, to Hamish's 99.9, and Hamish wins that one only about a quarter of the time. If he does it and also beats Jesse, he's in roughly **90%** of the time. Points are the tiebreaker, and he already leads Jason there by 24.1 (1,288.8 to 1,264.7). Thomas is 9.4 ahead of him, which is the main way a 7-7 Hamish still misses.
 
 Five weeks ago, Hamish was playing for pride. Now he gets the one team he has to beat, head-to-head, in the last week of the regular season. That's about all a 1-6 team can ask for.
+=====
+slug: w13-waivers
+url: metcalf
+type: waivers
+title: Sammy Claims the DK Metcalf That Hamish Cut
+dek: Waivers cleared overnight. Ben gets his kicker back, Sammy and Jesse patch bye-week holes, and the busiest stretch of the week hasn't started yet.
+week: 13
+kind: feature
+teams: 1,5,9,2
+date: 2026-12-02 03:45
+---
+Waivers ran at 3:13 a.m., and only two teams came away with anyone. Week 13 byes are what drove most of it: the Ravens, Colts, Raiders and Jets are all off this week.
+
+## Sammy goes shopping
+
+{t:1} made two claims and got both. He picked up {p:5846} and dropped {p:11637}, who has 5.8 points a game and hasn't topped 3.2 in any of his last five. Metcalf averages 8.0. He's also been all over the place: 14.4 in Week 10, 0.7 in Week 11, 11.1 last week.
+
+The twist is where Metcalf came from. Hamish got him from Ben in the Lamb trade, then cut him a week ago to make room for {p:5844}. Now he's on the first-place team.
+
+Sammy also swapped kickers. {p:6083}'s Raiders are on bye, so Gay is gone and {p:7042} is in. Bass has been the steadier kicker anyway, at 8.4 points a game to Gay's 7.1. Sammy will also be without {p:3198} this week, with Baltimore off.
+
+## Ben finds a kicker
+
+{t:5} played all of Week 12 with nobody in his kicker slot and still beat Beck. He isn't risking that again. He claimed {p:6650}, the same Bucs kicker he started in Weeks 6 through 9, and dropped {p:4177}.
+
+His other move cut his backup quarterback. {p:4892} started for Ben in Week 12 and put up 14.92, but {p:8183} projects for 19.0 this week, and Mayfield is gone. In his spot is {p:2359}, a Jaguars running back. Abdullah has 1.6 points a game. That makes him a handcuff for Ben's own {p:12490}, not a lineup piece.
+
+## The free-agent window opens
+
+Twenty minutes after waivers cleared, two more moves came in:
+
+- **Jesse** dropped the Jets defense for the Bills (8.7 projected). New York is on bye.
+- **Hamish** dropped {p:1373} for {p:5872}. Geno's one week in the lineup went fine: he outscored Mahomes by 6.36 and beat Thomas. But the Jets are off, so Hamish is back to one quarterback.
+
+## Still to come
+
+If this league holds to form, most of this week's moves haven't happened yet. Of 147 free-agent pickups this season, **95 came on Wednesday or Thursday**. Thursday from noon to 6 p.m. is the busiest stretch of the whole week. After Thursday night's kickoff, it drops to a trickle: 52 pickups across Friday through Tuesday combined.
+
+The waiver order resets too. Jason is now first, followed by Harrison, Beck and Hamish. Sammy and Ben drop to the bottom.
+
+This story will be updated as more moves come in.

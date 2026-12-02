@@ -497,7 +497,7 @@ details.sblock .more{font-weight:700;font-size:14px;color:var(--turf)} details.s
 details.sblock article.story{padding:0 18px 18px;margin:0;max-width:68ch} details.sblock .by{color:var(--mute);font-size:13px}
 .wsub{font:800 24px var(--disp);margin:30px 0 10px}
 .glist{border-top:2px solid var(--ink);background:var(--paper)} a.grow{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--rule);text-decoration:none}
-a.grow .kick{width:64px;flex:none;color:#A8860F} a.grow b{font-weight:600} a.grow:hover b{text-decoration:underline}
+a.grow .kick{width:84px;flex:none;color:#A8860F} a.grow b{font-weight:600} a.grow:hover b{text-decoration:underline}
 .front{background:var(--turf);color:var(--chalk);padding:26px 0 30px;border-bottom:1px solid var(--yard)}
 .front .wrap{display:block}
 a.fcover{display:flex;align-items:center;gap:22px;text-decoration:none;color:inherit;padding:22px;background:linear-gradient(160deg,rgba(226,174,42,.16),rgba(255,255,255,.03));border-top:4px solid var(--flag)}
@@ -508,6 +508,9 @@ a.fcover:hover>b{color:var(--flag)}
 .fside{display:flex;flex-direction:column;border-top:1px solid var(--yard)}
 a.nside{display:flex;flex-direction:column;gap:4px;padding:14px 4px;border-bottom:1px solid var(--yard);text-decoration:none;color:inherit}
 a.nside b{font:800 21px/1.1 var(--disp)} a.nside:hover b{color:var(--flag)} a.nside.issue b{color:var(--flag)}
+.stabs>input{position:absolute;opacity:0;pointer-events:none}.sbar{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.sbar label{cursor:pointer;font:700 14px var(--body);padding:7px 13px;border:1px solid #C9CFDA;border-radius:999px;background:var(--paper);user-select:none}
+.sbar label span{margin-left:7px;font-weight:600;opacity:.6}.spanel{display:none}.swk{margin-bottom:26px}.swk .glist{margin-top:10px}
 .ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .clipx{display:none!important}.clipbtn{display:block;margin:12px 0 4px;font:700 14px var(--body);padding:9px 16px;border-radius:999px;border:1px solid var(--turf);background:#fff;color:var(--turf);cursor:pointer}
 .explain details>summary{list-style:none;cursor:pointer}.explain details>summary::-webkit-details-marker{display:none}.explain summary h2{display:inline-block}.explain summary h2::after{content:' +';color:var(--mute)}.explain details[open] summary h2::after{content:' \2013'}
@@ -795,7 +798,7 @@ def nfl_sched(s):
     return out
 
 
-NAV = [("index.html", "Home", "home"), ("news.html", "News", "news"), ("standings.html", "Standings", "standings"), ("schedule.html", "Schedule", "schedule"), ("playoffs.html", "Playoffs", "playoffs"),
+NAV = [("index.html", "Home", "home"), ("news.html", "Stories", "news"), ("standings.html", "Standings", "standings"), ("schedule.html", "Schedule", "schedule"), ("playoffs.html", "Playoffs", "playoffs"),
        ("teams.html", "Teams", "teams"), ("players.html", "Players", "players"),
        ("races.html", "Awards", "races"), ("records.html", "Records", "records"), ("h2h.html", "Head to head", "h2h"),
        ("transactions.html", "Transactions", "transactions"), ("trades.html", "Trades", "trades"), ("analyzer.html", "Analyzer", "analyzer"), ("draft.html", "Draft", "draft")]   # this week, then people, then honors, then the front office
@@ -1431,6 +1434,22 @@ class Site:
 
     # ------------------------------------------------------------------ news
     KIND = {"cover": "Cover story", "recap": "Recap", "feature": "Feature", "preview": "Preview"}
+    # story types, in the order the Stories page tabs show them: key, tab label, kicker
+    TYPES = [("feature", "Features", "Feature"), ("weekly", "Weekly recaps", "Weekly recap"), ("game", "Game recaps", "Game recap"), ("preview", "Previews", "Preview"),
+             ("gameday", "Gameday", "Gameday"), ("trade", "Trades", "Trade"), ("waivers", "Waivers", "Waivers")]
+    def ntype(s_, n):
+        """A story's type: its own 'type:' line, else worked out from its kind and slug."""
+        t = str(n.get("type", "")).strip().lower()
+        if t in {k for k, _, _ in s_.TYPES}: return t
+        k, sl = n.get("kind"), n["slug"]
+        if k == "preview": return "preview"
+        if k == "recap": return "game" if n.get("game") else "weekly"
+        if "recap" in sl and not n.get("game"): return "weekly"
+        if "trade" in sl: return "trade"
+        if "waiver" in sl: return "waivers"
+        if k == "cover" or any(x in sl for x in ("sunday", "monday", "thursday", "thanksgiving", "night")): return "gameday"
+        return "feature"
+    def tlabel(s_, n): return {k: v for k, _, v in s_.TYPES}[s_.ntype(n)]
     def news_list(s_):
         order = {"cover": 0, "recap": 1, "feature": 2, "preview": 3}
         # newest first, by publish time; stories published together keep cover, recap, feature, preview order
@@ -1470,7 +1489,7 @@ class Site:
         return "".join(out)
     def ncard(s_, n, pre, big=False):
         lg = "".join(s_.logo(r, pre, "lgs") for r in n["teams"][:2])
-        return (f'<a class="ncard{" lead" if big else ""}" href="{s_.nurl(n, pre)}"><span class="kick">{s_.KIND.get(n.get("kind"), "Story")}, Week {n["week"]}</span>'
+        return (f'<a class="ncard{" lead" if big else ""}" href="{s_.nurl(n, pre)}"><span class="kick">{s_.tlabel(n)}, Week {n["week"]}</span>'
                 f'<b>{E(n["title"])}</b><span class="dek">{E(n.get("dek", ""))}</span><span class="nlg">{lg}</span></a>')
     def issue_numbers(s_, w, pre):
         s = s_.s
@@ -1610,26 +1629,37 @@ class Site:
             try: s_._at = datetime.datetime.strptime(str(n.get("date", ""))[:16], "%Y-%m-%d %H:%M") + datetime.timedelta(hours=5)   # ET story time to UTC
             except Exception: s_._at = s_.wk_start(n["week"])
             lg = "".join(s_.logo(r, pre, "lgb") for r in n["teams"][:2])
-            more = [x for x in s_.features() if x is not n][:6]
-            body = (f'<section class="field nhero"><div class="wrap"><a class="back" href="{pre}news.html">News</a>'
-                    f'<div class="kick">{s_.KIND.get(n["kind"], "Feature")}, Week {n["week"]}</div><h1>{E(n["title"])}</h1><p class="lede">{E(n.get("dek", ""))}</p>'
+            more = ([x for x in s_.features() if x is not n and s_.ntype(x) == s_.ntype(n)] + [x for x in s_.features() if x is not n and s_.ntype(x) != s_.ntype(n)])[:6]
+            body = (f'<section class="field nhero"><div class="wrap"><a class="back" href="{pre}news.html">Stories</a>'
+                    f'<div class="kick">{s_.tlabel(n)}, Week {n["week"]}</div><h1>{E(n["title"])}</h1><p class="lede">{E(n.get("dek", ""))}</p>'
                     f'<div class="byline">{lg}<span>Super League Desk, {s_.ndate(n)}</span></div></div></section>'
                     f'<main class="wrap"><article class="story">{s_.md(n["body"], pre)}</article>'
-                    + (f'<section><h2>More features</h2><div class="ngrid">{"".join(s_.ncard(x, pre) for x in more)}</div></section>' if more else "")
+                    + (f'<section><h2>More stories</h2><div class="ngrid">{"".join(s_.ncard(x, pre) for x in more)}</div></section>' if more else "")
                     + f'</main>{s_.footer(pre)}')
             P[f"news/{n['slug']}.html"] = page(f"{n['title']}, Super League", body, pre, "news")
             s_._at = None
         pre = ""
-        feats = "".join(s_.ncard(n, pre) for n in s_.features())
-        weeks = sorted({n["week"] for n in NL if n.get("game")}, reverse=True)
         def grow(n):
             gw, ga, gb = (int(x) for x in n["game"].split("-"))
-            return (f'<a class="grow" href="{s_.gurl(gw, ga, gb, pre)}"><span class="kick">{s_.KIND[n["kind"]]}</span>{s_.logo(ga, pre, "lgs", gw)}{s_.logo(gb, pre, "lgs", gw)}'
+            return (f'<a class="grow" href="{s_.gurl(gw, ga, gb, pre)}"><span class="kick">{s_.tlabel(n)}</span>{s_.logo(ga, pre, "lgs", gw)}{s_.logo(gb, pre, "lgs", gw)}'
                     f'<b>{E(n["title"])}</b></a>')
-        games = '<div class="gweeks">' + "".join(f'<div><h3 class="wsub">Week {w}</h3><div class="glist">' + "".join(grow(n) for n in NL if n.get("game") and n["week"] == w) + "</div></div>" for w in weeks) + '</div>'
-        P["news.html"] = page(f"News, Super League {yr}", s_.head("News", "") +
-                              f'<main class="wrap">{f"<section><h2>Features</h2><div class=ngrid>{feats}</div></section>" if feats else ""}'
-                              f'<section><h2>Game stories</h2>{games}</section></main>{s_.footer(pre)}', pre, "news")
+        def panel(ns):
+            out = ""
+            for w in sorted({n["week"] for n in ns}, reverse=True):
+                wk = [n for n in ns if n["week"] == w]
+                cards = [n for n in wk if s_.ntype(n) not in ("game", "preview")]; rows = [n for n in wk if s_.ntype(n) in ("game", "preview")]
+                out += (f'<div class="swk"><h3 class="wsub">Week {w}</h3>' + (f'<div class="ngrid">{"".join(s_.ncard(n, pre) for n in cards)}</div>' if cards else "")
+                        + (f'<div class="glist">{"".join(grow(n) for n in rows)}</div>' if rows else "") + "</div>")
+            return out
+        tabs = [("all", "All", NL)] + [(k, lab, [n for n in NL if s_.ntype(n) == k]) for k, lab, _ in s_.TYPES]
+        tabs = [t for t in tabs if t[2]]
+        css = "".join(f"#st-{k}:checked~.sbar label[for=st-{k}]{{background:var(--turf);color:var(--chalk);border-color:var(--turf)}}#st-{k}:checked~.spanels .sp-{k}{{display:block}}" for k, _, _ in tabs)
+        P["news.html"] = page(f"Stories, Super League {yr}", s_.head("Stories", "") +
+                              f'<main class="wrap"><style>{css}</style><div class="stabs">'
+                              + "".join(f'<input type="radio" name="stype" id="st-{k}"{" checked" if k == "all" else ""}>' for k, _, _ in tabs)
+                              + '<div class="sbar">' + "".join(f'<label for="st-{k}">{lab}<span>{len(ns)}</span></label>' for k, lab, ns in tabs) + "</div>"
+                              + '<div class="spanels">' + "".join(f'<div class="spanel sp-{k}">{panel(ns)}</div>' for k, _, ns in tabs) + "</div></div>"
+                              f'</main>{s_.footer(pre)}', pre, "news")
         return P
     def front(s_):
         """Home headline: the newest feature if it is from the latest week, else the story of the most important game."""
@@ -1637,9 +1667,10 @@ class Site:
         if not NL: return ""
         fs = sorted([n for n in s_.features() if n["week"] >= s.last], key=lambda n: str(n.get("date", "")), reverse=True)   # the newest story leads; previews stay on game pages
         pins = [n for n in s_.features() if str(n.get("pin", "")).lower() in ("yes", "true", "1")]   # "pin: yes" keeps a story as the home cover
+        fs = [n for n in fs if s_.ntype(n) != "waivers"] + [n for n in fs if s_.ntype(n) == "waivers"]   # waiver wrap-ups never bump the lead story
         if pins: fs = pins[:1] + [n for n in fs if n is not pins[0]]
         if fs:
-            n = fs[0]; href = s_.nurl(n, ""); lg = "".join(s_.logo(r, "", "lgh") for r in n["teams"][:2]); kick = s_.KIND.get(n["kind"], "Feature")
+            n = fs[0]; href = s_.nurl(n, ""); lg = "".join(s_.logo(r, "", "lgh") for r in n["teams"][:2]); kick = s_.tlabel(n)
         else:
             n = None
             for w in (s.last,):
@@ -4576,7 +4607,7 @@ class Site:
             dx = dmap.get(i)
             P_ = s.PL.get(i, {})
             ab = (P_.get("team") or "") if i.isdigit() else i
-            out[i] = dict(ns=[[n["title"], n["slug"], n["week"], s_.KIND.get(n.get("kind"), "Story")] for n in s_.stories_for(player=i)], n=s.nm(i), p=s.pos(i), pd=s_.posd(i, ", "), t=(P_.get("team") or "FA") if i.isdigit() else i, tf=(f"{NFL_CITY[ab]} {NFL_NICK[ab]}" if ab in NFL_NICK else ("Free agent" if i.isdigit() else "")),
+            out[i] = dict(ns=[[n["title"], n["slug"], n["week"], s_.tlabel(n)] for n in s_.stories_for(player=i)], n=s.nm(i), p=s.pos(i), pd=s_.posd(i, ", "), t=(P_.get("team") or "FA") if i.isdigit() else i, tf=(f"{NFL_CITY[ab]} {NFL_NICK[ab]}" if ab in NFL_NICK else ("Free agent" if i.isdigit() else "")),
                           wr=sum(1 for x in wk if x[1]), j=P_.get("inj") or "", rk=1 if P_.get("exp") == 0 else 0, ag=s_.age_of(i), ex=s_.bio().get(i, ("", None))[1], no=(s_.bio().get(i, ("", None, ""))[2:] or [""])[0],
                           o=owner.get(i, 0), ir=1 if i in set().union(*[set(v) for v in getattr(s, "reserve", {}).values()]) else 0,
                           sea={str(yr): dict(
@@ -5875,7 +5906,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   })();
 
   (function(){   // menu and search: every page in one panel, plus teams, players, NFL teams, stories and records
-    var GR=[['This week',[['','Home'],['news','News'],['schedule','Schedule'],['playoffs','Playoffs']]],
+    var GR=[['This week',[['','Home'],['news','Stories'],['schedule','Schedule'],['playoffs','Playoffs']]],
             ['Standings and honors',[['standings','Standings'],['races','Awards'],['records','Records'],['excitement','Excitement']]],
             ['Teams and players',[['teams','Teams'],['players','Players'],['nfl','NFL teams'],['h2h','Head to head']]],
             ['Front office',[['transactions','Transactions'],['trades','Trades'],['analyzer','Trade analyzer'],['draft','Draft']]]];
