@@ -4798,6 +4798,7 @@ class Site:
             def item(i):
                 st_ = bstate(i); pj, why = s_.proj(i, w)
                 if st_: return (i, f'{fp(lp[i])}', stg("pk", "Live") if st_ == "live" else stg("fin", "Final"))
+                if why == "bye": return (i, '<span class="byec">BYE</span>', "")          # on bye: the chip, not a 0.0 projection
                 return (i, f'<span class="bpj">{pj:.1f}<small>proj</small></span>', (inj_tag(s.PL.get(i, {}).get("inj")) if s.PL.get(i, {}).get("inj") else ("" if why == "bye" else f'<span class="muted">{E(why)}</span>')))
             items = [item(i) for i in sorted(pool, key=lambda i: (s_.pos_key(i), -(lp[i] if i in lp else s_.proj(i, w)[0])))]
             return s_.bench_tbl(r, items, f"{s_.M[r]}{chr(39) if s_.M[r].endswith('s') else chr(39) + 's'} bench", s_.ir_set(r, None, pool), bw=w, lpts=lp)
@@ -4931,13 +4932,15 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   if(/^\/team\//.test(location.pathname)) history.replaceState(null,'',location.pathname.replace(/^\/team\//,'/'));
   // team pages live at the top level: superleague.website/Jesse
   var TMN={}; Object.keys(TM).forEach(function(r){ TMN[TM[r][1].toLowerCase()]=TM[r][1]; });
-  function short(path){ return path.replace(/^\/team\/([^\/]+)/,'/$1'); }
+  var SL={}; Object.keys(window.SU||{}).forEach(function(u){ SL[SU[u]]=u; });      // stories live at /story/<easy name>
+  function short(path){ return path.replace(/^\/team\/([^\/]+)/,'/$1').replace(/^\/news\/([\w-]+)$/,function(m,sl){ return SL[sl]?'/story/'+SL[sl]:m; }); }
   var TMR={}; Object.keys(TM).forEach(function(r){ TMR[TM[r][1].toLowerCase()]=r; });
   function RH(){ var p=location.pathname.replace(/\/+$/,'');
     var wk=/^\/week(\d+)(?:\/([^\/]+))?$/i.exec(p);           // /week12 = that week's schedule, /week12/jesse = Jesse's game that week
     if(wk){ var r=wk[2]&&TMR[decodeURIComponent(wk[2]).toLowerCase()], o=r&&window.GOF&&GOF[wk[1]]&&GOF[wk[1]][r];
       if(o){ var x=Math.min(+r,+o), y=Math.max(+r,+o); return '#/game/w'+wk[1]+'-'+x+'-'+y; }
       return '#/schedule/wk'+wk[1]; }
+    var st=/^\/story\/([^\/]+)$/i.exec(p); if(st){ var k_=decodeURIComponent(st[1]).toLowerCase(); return '#/news/'+((window.SU||{})[k_]||k_); }
     var m=/^\/team\/(.+)$/.exec(p); if(m) p='/'+m[1]; var q=p.split('/'); if(q[1]&&TMN[q[1].toLowerCase()]) p='/team/'+TMN[q[1].toLowerCase()]+(q.length>2?'/'+q.slice(2).join('/'):''); return '#'+(p||'/'); }
   function nav(u,rep){ var path=short(String(u).replace(/^#/,'')); if(path.charAt(0)!=='/') path='/'+path;
     if(path!==location.pathname){ history[rep?'replaceState':'pushState'](null,'',path); }
@@ -5933,7 +5936,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         import json as _json
         teams = {r: [site.TN(r), s.M[r]] for r in s.R}
         pdata = ("<script>var TA=" + _json.dumps(site.ta_data(), separators=(",", ":")) + ";</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ta.js")).read() + "<script>var WKD=" + _json.dumps(site.week_data(), separators=(",", ":")) + ";var PD=" + _json.dumps(site.players_data(), separators=(",", ":")) + ";var TM=" + _json.dumps(teams, separators=(",", ":")) + ";var TMW=" + _json.dumps(site.names_js(), separators=(",", ":")) +
-                 ";var NG=" + _json.dumps({n["slug"]: "game/w%s-%s-%s" % ((lambda w, a, b: (w, min(a, b), max(a, b)))(*(int(x) for x in n["game"].split("-")))) for n in site.news_list() if n.get("kind") not in ("feature", "cover") and n.get("game")}, separators=(",", ":")) + ";var NFLN=" + _json.dumps({k: f"{NFL_CITY[k]} {NFL_NICK[k]}" for k in NFL_NICK if k in NFL_CITY}, separators=(",", ":")) + ";var NFLK=" + _json.dumps(NFL_NICK, separators=(",", ":")) + ";var OH=" + _json.dumps([[lab, ts, {str(r): [round(v[0], 4), round(v[1], 4), round(v[2], 4)] + ([round(v[3], 3)] if len(v) > 3 and v[3] is not None else []) for r, v in d.items()}] for lab, ts, d in site.oh_ext()], separators=(",", ":")) + ";var NWS=" + _json.dumps([[n["title"], n["slug"], n.get("week")] for n in site.news_list()], separators=(",", ":")) + ";var GOF=" + _json.dumps({str(w): {str(r): (g[1] if g[0] == r else g[0]) for (w_, r), g in site.game_of.items() if w_ == w} for w in sorted({k[0] for k in site.game_of})}, separators=(",", ":")) + ";var NSCH=" + _json.dumps(nfl_sched(s), separators=(",", ":")) + ";var YR=" + _json.dumps(str(site.yr)) + ";var BY=" + _json.dumps({t: 0 for t in NFL_NICK} | {t: w for w, ts in s.byes.items() for t in ts}) + ";</script>")
+                 ";var NG=" + _json.dumps({n["slug"]: "game/w%s-%s-%s" % ((lambda w, a, b: (w, min(a, b), max(a, b)))(*(int(x) for x in n["game"].split("-")))) for n in site.news_list() if n.get("kind") not in ("feature", "cover") and n.get("game")}, separators=(",", ":")) + ";var SU=" + _json.dumps({n["url"]: n["slug"] for n in site.news_list() if n.get("url")}, separators=(",", ":")) + ";var NFLN=" + _json.dumps({k: f"{NFL_CITY[k]} {NFL_NICK[k]}" for k in NFL_NICK if k in NFL_CITY}, separators=(",", ":")) + ";var NFLK=" + _json.dumps(NFL_NICK, separators=(",", ":")) + ";var OH=" + _json.dumps([[lab, ts, {str(r): [round(v[0], 4), round(v[1], 4), round(v[2], 4)] + ([round(v[3], 3)] if len(v) > 3 and v[3] is not None else []) for r, v in d.items()}] for lab, ts, d in site.oh_ext()], separators=(",", ":")) + ";var NWS=" + _json.dumps([[n["title"], n["slug"], n.get("week")] for n in site.news_list()], separators=(",", ":")) + ";var GOF=" + _json.dumps({str(w): {str(r): (g[1] if g[0] == r else g[0]) for (w_, r), g in site.game_of.items() if w_ == w} for w in sorted({k[0] for k in site.game_of})}, separators=(",", ":")) + ";var NSCH=" + _json.dumps(nfl_sched(s), separators=(",", ":")) + ";var YR=" + _json.dumps(str(site.yr)) + ";var BY=" + _json.dumps({t: 0 for t in NFL_NICK} | {t: w for w, ts in s.byes.items() for t in ts}) + ";</script>")
         chrome = first[first.index("<body>") + 6:first.index("</div></div></div>", first.index('class="top"')) + 18]
         chrome = re.sub(r' aria-current=page', '', chrome)
         chrome = re.sub(r'href="(index|news|standings|playoffs|schedule|teams|players|h2h|draft|races|awards|trades|transactions|excitement|analyzer|records)\.html"', lambda m: f'href="#/{"" if m.group(1) == "index" else m.group(1)}"', chrome)

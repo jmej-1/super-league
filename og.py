@@ -253,7 +253,7 @@ class Cards:
                     lg = s.logo(r, int(wk) if str(wk).isdigit() else None, 84); im.paste(lg, (x, H_ - 14 - 40 - 84), lg); x += 100
         key = f"news-{n['slug']}"
         desc = re.sub(r"\{[tpm]:[^}]*\}", "", n.get("dek", "")).strip() or "From the Super League Desk."
-        s.save(key, im, n["title"], desc, f"/news/{n['slug']}")
+        s.save(key, im, n["title"], desc, f"/story/{n.get('url') or n['slug']}")
 
     def players(s):
         S = s.S; s_ = S.s

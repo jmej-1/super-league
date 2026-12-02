@@ -146,6 +146,17 @@ def load(D):
                 m["slug"] = m.get("slug") or fn[:-3]; m["body"] = body.strip(); m["week"] = int(m.get("week", 0))
                 m["teams"] = [int(x) for x in m.get("teams", "").split(",") if x.strip()]
                 NEWS.append(m)
+    # every story gets an easy address, superleague.website/story/<url>: its own 'url:' line, or the first few words of its title
+    STOP = {"a", "an", "the", "and", "or", "of", "to", "in", "is", "for", "on", "with", "it", "but", "at", "by", "his", "her", "their", "its", "s"}
+    used = set()
+    for m in sorted(NEWS, key=lambda m: (m.get("date", ""), m["slug"])):
+        u = re.sub(r"[^a-z0-9-]+", "-", m.get("url", "").lower()).strip("-")
+        if not u:
+            ws = [w for w in re.findall(r"[a-z0-9]+", m.get("title", "").lower().replace("'", "")) if w not in STOP]
+            u = "-".join(ws[:4]) or m["slug"]
+        b_, k = u, 2
+        while u in used: u = f"{b_}-{k}"; k += 1
+        used.add(u); m["url"] = u
     if os.path.exists(f"{D}/ir_fix.txt"):     # checked by hand in Sleeper: wins over the snapshot (week|roster_id|player ids, blank = nobody)
         for x in rows(f"{D}/ir_fix.txt"): reserve_wk[int(x[0])][int(x[1])] = [i for i in (x[2] if len(x) > 2 else "").split(",") if i]
     reserve_live = defaultdict(lambda: defaultdict(set))    # week -> roster -> IR players locked once their game kicked off
