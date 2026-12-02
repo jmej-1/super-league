@@ -49,50 +49,64 @@ slug: w13-waivers
 url: metcalf
 type: waivers
 by: dunn
-title: Sammy Raids Hamish's Trash Can at 3 A.M.
-dek: Waivers broke overnight. Sammy walked out with DK Metcalf, Ben finally found a kicker, and the real frenzy hasn't started yet.
+title: DK Metcalf Lands on His Fourth Team. Ben Rehires the Kicker He Fired.
+dek: Waivers broke at 3:13 a.m. Sammy took the receiver nobody keeps, Ben undid two weeks of moves, and the bubble teams still haven't picked up the phone.
 week: 13
 kind: feature
-teams: 1,5,9,2
+teams: 1,5,9,10
 date: 2026-12-02 03:45
 ---
-Waivers broke at 3:13 a.m. Two front offices walked away with players. Everyone else, according to people familiar with the situation, was asleep.
+3:13 a.m., Wednesday. Waivers clear. Two front offices walk away with players. Four claims, four hits, zero fights.
 
-## Sammy goes dumpster diving
+3:20 a.m. The free-agent window opens. Two more moves land inside a minute.
 
-{t:1} hit on both of his claims, and the first one is going to sting. He grabbed {p:5846}. That's the receiver Hamish got from Ben in the Lamb trade, then threw back eight days ago to make room for {p:5844}.
+Here's what happened, and what people around the league are reading into it.
 
-Sources describe the mood inside the Winners of Oz operation as fine. Hamish has not commented. Hamish was asleep.
+## The paper trail
 
-To make room, Sammy cut {p:11637}, who averages 5.8 a game and hasn't topped 3.2 in five weeks. Metcalf averages 8.0. Read between the lines, though: he's been a coin toss lately. 14.4 in Week 10, 0.7 in Week 11, 11.1 last week.
+{t:1} claimed {p:5846} and cut {p:11637}. On its face, a depth move. Coleman averages 5.8 and hasn't topped 3.2 in five weeks. Metcalf averages 8.0.
 
-The second move was quieter. The Raiders are on bye, so {p:6083} is out and {p:7042} is in. Bass has been the better kicker anyway, 8.4 a game to Gay's 7.1.
+Then you pull the paper trail.
 
-What the first-place team can't patch is {p:3198}. Baltimore is off too.
+Harrison cut Metcalf before Week 1 even kicked off. Ben claimed him the next day. Ben shipped him to Hamish in the Lamb trade on Nov. 17. Hamish cut him at 1:51 a.m. on Thanksgiving to make room for {p:5844}. Six days later, he's a Katz & Kriminal.
 
-## Ben finds a kicker
+Four front offices. Five transactions. One receiver nobody can decide on: 14.4 points in Week 10, 0.7 in Week 11, 11.1 last week.
 
-{t:5} played all of Week 12 with nobody in his kicker slot and beat Beck anyway. People around the league assumed it was a statement. It was not a statement. He just didn't have one.
+Read between the lines. Sammy runs the most active trade desk in the league, with eight deals this season. He doesn't need Metcalf. He likes having things other people gave up on.
 
-That's fixed. Ben claimed {p:6650}, the Bucs kicker he ran out there in Weeks 6 through 9, and cut {p:4177}.
+He also swapped kickers, {p:6083} out and {p:7042} in, with the Raiders on bye. Bass has been the better kicker anyway, 8.4 a game to Gay's 7.1.
 
-He also cut {p:4892}, who started for him in Week 12 and put up 14.92. With {p:8183} projected for 19.0 this week, Ben has decided two quarterbacks is one too many.
+## The kicker carousel
 
-The spot went to {p:2359}, a Jaguars running back with 1.6 points a game. Read between the lines: that's insurance on Ben's own {p:12490}, not a lineup piece.
+This is the one sources can't stop talking about.
 
-## Correction from the 3:13 desk
+- **Sept. 23:** {t:5} claims {p:6650}. He's Ben's kicker into November.
+- **Nov. 18:** Ben cuts McLaughlin for {p:12514}. {p:12185}, already on the roster, takes over.
+- **Nov. 28, Saturday morning:** Ben cuts Shrader to make room for {p:4892}. He does not replace him.
+- **Week 12:** Ben plays the entire week with nobody at kicker. He beats Beck anyway.
+- **Dec. 2, 3:13 a.m.:** Ben claims McLaughlin. Again.
 
-Hamish was not asleep.
+Fourteen days after firing him, Ben brought him back. To make room, he cut {p:4177} and, in a separate claim, the quarterback who caused all this. Mayfield started for him in Week 12 and put up 14.92. With {p:8183} projected for 19.0 this week, Ben has decided two quarterbacks is one too many.
 
-At 3:20, seven minutes after Sammy took Metcalf, the free-agent window opened and two more managers were on their phones:
+That spot went to {p:2359}, a Jaguars running back averaging 1.6 points a game. Read between the lines: that's insurance on Ben's own {p:12490}, not a lineup piece.
 
-- **Hamish** cut {p:1373} for {p:5872}. Geno's tenure: one week, one win over Thomas, 6.36 more points than Mahomes. The Jets are on bye, and Hamish is back to a one-quarterback operation.
-- **Jesse** dumped the Jets defense for the Bills, projected for 8.7.
+## The 3:20 crowd
+
+- **{t:9}** cut {p:1373} for {p:5872}. The Geno era lasted one week: one start, one win over Thomas, 6.36 more points than Mahomes. The Jets are on bye, and a front office that never sits still is back to one quarterback. Fun fact from the archives: Jason picked Deebo up in Week 2 and dropped him two minutes later.
+- **{t:2}** dumped the Jets defense for the Bills, projected for 8.7.
+
+## The phones that haven't rung
+
+Here's what has league insiders curious. The teams fighting for the last two playoff spots have bye-week holes, and as of press time, none of them have made a move.
+
+- **Thomas** (5-7) has three players on bye: {p:8146} and {p:8155} with the Jets, and {p:8142} with the Colts. Silence.
+- **Zack** (6-6) is without {p:6813}, the back he got from Hamish in Week 5. The Colts are off. Silence.
+- **Jason** (6-6) is without {p:9997} and sits first in the waiver order. Silence.
 
 ## What's coming
 
-If this league holds to form, tonight was the appetizer. Of 147 free-agent pickups this season, 95 have come on Wednesday or Thursday. The busiest window of the week is Thursday, noon to 6 p.m. After Thursday night's kickoff it nearly dies: 52 pickups across Friday through Tuesday combined.
+If this league holds to form, that silence won't last. Of 147 free-agent pickups this season, 95 have come on Wednesday or Thursday. The busiest window of the whole week is Thursday, noon to 6 p.m. After Thursday's kickoff it nearly dies: 52 pickups across Friday through Tuesday combined.
 
-The waiver order has reset. Jason is up first, then Harrison, Beck and Hamish. Sammy and Ben go to the back of the line.
+The waiver order has reset. Jason, Harrison, Beck and Hamish sit at the top. Sammy and Ben go to the back.
 
 Developing. Phones are on.
