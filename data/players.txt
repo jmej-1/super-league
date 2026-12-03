@@ -395,7 +395,7 @@
 5060|Braden Smith|OL|HOU||8|OG,OL
 5061|Uchenna Nwosu|LB|SEA||8|DL,LB
 5067|Arden Key|DE|IND|Questionable|8|DL,LB
-5071|DeShon Elliott|DB|PIT|Out|8|
+5071|DeShon Elliott|DB|PIT|IR|8|
 5073|Sebastian Joseph-Day|DT|PIT|IR|8|
 5075|Ogbo Okoronkwo|LB|SF||8|DL,LB
 5086|Marquez Valdes-Scantling|WR|DAL||8|
@@ -618,7 +618,7 @@
 6802|A.J. Epenesa|DE|PHI||6|
 6803|Brandon Aiyuk|WR|WAS||6|
 6804|Jordan Love|QB|GB||6|
-6806|J.K. Dobbins|RB|DEN||6|
+6806|J.K. Dobbins|RB|||6|
 6807|Patrick Queen|LB|PIT||6|
 6808|Josh Jones|OL|SEA||6|
 6809|Trevon Diggs|CB|SEA||6|
@@ -1095,7 +1095,7 @@
 8394|Percy Butler|DB|WAS||4|
 8395|Dane Belton|DB|NYJ||4|
 8396|Micah McFadden|LB|NYG||4|
-8397|Juanyeh Thomas|DB|||4|
+8397|Juanyeh Thomas|DB|DAL||4|
 8398|Jermaine Johnson II|LB|TEN||4|DL,LB
 8399|Markquese Bell|DB|DAL||4|DB,LB
 8400|Travis Jones|DL|BAL||4|
@@ -1209,7 +1209,7 @@
 8860|Tony Adams|DB|TEN||4|
 8861|Irvin Charles|WR|SEA||4|
 8865|Dylan Cook|T|PIT||4|
-8901|Ja'Marcus Ingram|CB|||4|
+8901|Ja'Marcus Ingram|CB|HOU||4|
 8914|Jeremiah Pharms Jr.|DT|NE||4|
 8917|KaVontae Turpin|WR|DAL||4|
 8924|Thomas Odukoya|TE|KC||4|
@@ -1871,7 +1871,7 @@
 12429|Kohl Levao|OL|NYJ||3|
 12436|Jamie Sheriff|LB|SEA||2|
 12455|Brashard Smith|RB|KC|IR|1|
-12457|Jaydon Blue|RB|||1|
+12457|Jaydon Blue|RB|PHI||1|
 12460|Antwane Wells Jr.|WR|ATL||1|
 12467|Jordan James|RB|SF||1|
 12469|Dylan Sampson|RB|CLE||1|
@@ -2750,7 +2750,7 @@
 13915|Khalil Jacobs|LB|NE|IR|0|
 13918|Kahlil Benson|T|KC||0|
 13922|Sam Hagen|OL|HOU|IR|0|
-13923|Joshua Pitsenberger|RB|HOU||0|
+13923|Joshua Pitsenberger|RB|||0|
 13928|Geno VanDeMark|OL|NYG||0|
 13934|Rodney McGraw|DL|MIA||0|
 13937|Jackson Acker|RB|||0|
