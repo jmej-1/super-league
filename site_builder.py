@@ -1436,7 +1436,7 @@ class Site:
     KIND = {"cover": "Cover story", "recap": "Recap", "feature": "Feature", "preview": "Preview"}
     # story types, in the order the Stories page tabs show them: key, tab label, kicker
     TYPES = [("feature", "Features", "Feature"), ("weekly", "Weekly recaps", "Weekly recap"), ("game", "Game recaps", "Game recap"), ("preview", "Previews", "Preview"),
-             ("gameday", "Gameday", "Gameday"), ("trade", "Trades", "Trade"), ("waivers", "Waivers", "Waivers")]
+             ("lines", "The Board", "The Board"), ("gameday", "Gameday", "Gameday"), ("trade", "Trades", "Trade"), ("waivers", "Waivers", "Waivers")]
     def ntype(s_, n):
         """A story's type: its own 'type:' line, else worked out from its kind and slug."""
         t = str(n.get("type", "")).strip().lower()

@@ -86,3 +86,10 @@ w12-recap-ben-beck|devonta
 w12-recap-hamish-thomas|corum
 w13-hamish-comeback|comeback
 w13-waivers|metcalf
+w13-preview-sammy-jason|unsafe
+w13-preview-jesse-hamish|favored
+w13-preview-zack-nick|evenmoney
+w13-preview-ben-thomas|lifeline
+w13-preview-harrison-beck|kicker
+w13-board|board
+w13-vance-jesse-hamish|lazarus

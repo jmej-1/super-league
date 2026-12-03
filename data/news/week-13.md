@@ -130,3 +130,236 @@ If this league holds to form, Thursday is the big day. Of 147 free-agent pickups
 The waiver order has reset. Jason, Harrison, Beck and Hamish sit at the top. Sammy and Ben go to the back.
 
 Developing. Phones are on.
+=====
+slug: w13-preview-sammy-jason
+url: unsafe
+type: preview
+by: ortiz
+title: Sammy by 20.3, and It Still Isn't Safe
+dek: The highest projection of the week against a team missing its tight end and a top receiver. 73.0%.
+week: 13
+kind: preview
+game: 13-1-6
+teams: 1,6
+date: 2026-12-03 03:20
+---
+{t:1} projects for 126.1. That is the highest number on the slate by 15.7 points. {t:6} projects for 105.8. I ran it a million times, and the 8-4 team wins 73.0% of them.
+
+The 27.0% is not nothing. Jason has the single highest-projected player of the week in {p:9221} (24.7), and Gibbs scored 45.7 against Jesse a week ago. One game like that and the spread is gone.
+
+The rest of Jason's roster is the problem. {p:9997} is on bye with Baltimore. {p:5022} is listed as doubtful, which is why {p:13322} (5.7 projected) now sits where Goedert used to.
+
+Sammy has his own question mark. {p:6770} is listed as questionable, and {p:3198} is on bye.
+
+**What it is worth:**
+- Sammy's odds of a first-round bye: 96.3% with a win, 51.2% with a loss.
+- Jason's playoff odds: 88.3% with a win, 62.1% with a loss.
+
+A loss costs Sammy 45.1 points of bye probability. That is the second-largest swing of the week.
+=====
+slug: w13-preview-jesse-hamish
+url: favored
+type: preview
+by: ortiz
+title: The 7-5 Team Is Favored by 1.6 Points
+dek: Records say this is a mismatch. The projections say it is a coin flip with a slight lean. 52.2% to 47.8%.
+week: 13
+kind: preview
+game: 13-2-9
+teams: 2,9
+date: 2026-12-03 03:22
+---
+{t:2} is 7-5. {t:9} is 5-7. If you set this line by record, you would set it wrong.
+
+Jesse projects for 109.0. Hamish projects for 107.4. Over a million simulations, Jesse wins 52.2%. The game finishes inside 10 points 26.8% of the time.
+
+Recent form leans the other way. Jesse's last two weeks: 92.86 and 83.04. Hamish's: 141.56 and 113.22. I do not weight two weeks heavily (n = 2). I mention it because people will.
+
+**Timing:** Hamish has {p:4046} (17.0) and {p:11586} (13.5) in Thursday's game, Kansas City at the Rams. Jesse has nobody in it. Roughly 30 of Hamish's projected points will be known before Jesse's first player kicks off. Both teams have someone on Monday night: {p:6786} for Hamish, {p:11533} for Jesse.
+
+Two of Jesse's players, {p:12501} and {p:12481}, are listed as questionable.
+
+**What it is worth:**
+- Jesse's odds of a first-round bye: 60.4% with a win, 8.9% with a loss. That 51.5-point swing is the largest of the week.
+- Hamish's playoff odds: 20.5% with a win, 6.5% with a loss.
+
+The last time they met, in Week 4, Hamish won 123.9 to 107.42. That result has no predictive value. It is listed here for completeness.
+=====
+slug: w13-preview-zack-nick
+url: evenmoney
+type: preview
+by: ortiz
+title: Zack and Nick Are Separated by 0.2 Points
+dek: The closest projection of the week, between a team that is eliminated and a team that is not quite safe. 50.3%.
+week: 13
+kind: preview
+game: 13-3-4
+teams: 3,4
+date: 2026-12-03 03:24
+---
+{t:3} projects for 98.6. {t:4} projects for 98.4. Zack wins 50.3% of the simulations. That is as close to a coin flip as this league gets.
+
+The stakes are not symmetrical. Nick is 4-8 and has been eliminated. His playoff odds are 0.0% either way. Zack's are 100.0% with a win and 88.9% with a loss.
+
+Both teams are missing a player to byes. Zack is without {p:6813}, with the Colts off. Nick is without {p:4881}, with Baltimore off; {p:11560} (17.3) is the next quarterback on his roster.
+
+Both teams are also among the likeliest to post the lowest score of the week: Zack 14.7%, Nick 13.9%. Only Ben is more likely, at 18.4%.
+
+A team with nothing to play for wins this game 49.7% of the time.
+=====
+slug: w13-preview-ben-thomas
+url: lifeline
+type: preview
+by: ortiz
+title: Thomas Is a 69.1% Favorite. He Needs All of It.
+dek: The biggest playoff swing of the week belongs to a 5-7 team: 32.6% with a win, 2.1% with a loss.
+week: 13
+kind: preview
+game: 13-5-10
+teams: 5,10
+date: 2026-12-03 03:26
+---
+{t:10} projects for 107.6. {t:5} projects for 94.3. Thomas wins 69.1% of the simulations.
+
+This is the most important game of the week for anyone's playoff odds. With a win, Thomas is at 32.6%. With a loss, 2.1%. That is a 30.5-point swing. No other team's playoff odds move more this week.
+
+Thomas changed quarterbacks on Wednesday. {p:4943} projects for 19.3, which is 2.8 more than {p:1166} did. The receivers are thinner: {p:8146}, {p:8155} and {p:8142} are all on bye.
+
+Ben is 8-4 and already in. What he is playing for is the bye: 27.2% with a win, 4.7% with a loss. Four of his top projections are listed as questionable: {p:8183}, {p:12490}, {p:7525} and {p:11632}. Ben is the likeliest team in the league to post the week's lowest score, at 18.4%.
+
+Ben has more to gain from this game than his projection suggests he will collect. Thomas has more to lose. 2.1%.
+=====
+slug: w13-preview-harrison-beck
+url: kicker
+type: preview
+by: ortiz
+title: Harrison's Projection Includes a Kicker He Does Not Have
+dek: 110.4 assumes Harrison fills an empty kicker slot. Without one, 104.0. He is a 65.6% favorite either way.
+week: 13
+kind: preview
+game: 13-7-8
+teams: 7,8
+date: 2026-12-03 03:28
+---
+{t:7} projects for 110.4. That number assumes he picks up a kicker. He does not currently have one on his roster. Without one, the projection is 104.0. {t:8} projects for 99.1.
+
+Harrison wins 65.6% of the simulations at full strength. The kicker is worth about 6.4 points of projection, which is not nothing in a game projected to be decided by 11.3.
+
+Harrison is without {p:12527}, with the Raiders on bye.
+
+Beck is 3-9 and eliminated. He does have both {p:8151} (15.8) and {p:10229} (11.2) in Thursday's game, so roughly 27 of his points will be known early.
+
+**What it is worth:** Harrison's odds of a first-round bye are 83.6% with a win and 35.4% with a loss.
+
+Beck has nothing left to win. He can take 48.2 points of bye probability from Harrison. 34.4%.
+=====
+slug: w13-board
+url: board
+type: lines
+by: ortiz
+title: The Board, Week 13: Lines, Props and the Bets I Would Make Against You
+dek: Every line comes from a million simulations. No money changes hands. I checked.
+week: 13
+kind: feature
+teams: 1,2,9,10,7
+date: 2026-12-03 03:35
+---
+These are fair lines. There is no house edge built in, because there is no house. Each number below is what the simulations say, converted into the format people seem to understand better than percentages.
+
+## The games
+
+| Game | Line | Money | O/U |
+|---|---|---|---|
+| Sammy / Jason | Sammy -20.3 | -270 | 231.9 |
+| Jesse / Hamish | Jesse -1.6 | -109 | 216.4 |
+| Zack / Nick | Zack -0.2 | -101 | 197.0 |
+| Ben / Thomas | Thomas -13.3 | -224 | 201.9 |
+| Harrison / Beck | Harrison -11.3 | -191 | 209.5 |
+
+The moneyline is the favorite's. The underdog's is the same number with a plus sign.
+
+Harrison's line assumes he adds a kicker. He does not have one.
+
+## The props
+
+**Highest score of the week**
+
+- Sammy +160 (38.5%)
+- Harrison +713 (12.3%)
+- Jesse +843 (10.6%)
+- Hamish +987 (9.2%)
+- Thomas +1011 (9.0%)
+- Jason +1090 (8.4%)
+- The other four combined: 12.0%
+
+**Lowest score of the week**
+
+- Ben +443 (18.4%)
+- Zack +580 (14.7%)
+- Nick +619 (13.9%)
+- Beck +669 (13.0%)
+- Sammy is the least likely, at 2.9%.
+
+**The rest**
+
+- Someone scores 150 or more: Yes +272 (26.8%)
+- Someone breaks the league's single-game record: Yes +2731 (3.5%)
+- Someone scores under 80: Yes -255 (71.8%)
+- Jesse vs. Hamish decided by fewer than 10 points: Yes +272 (26.8%)
+- All five favorites win: Yes +1054 (8.7%)
+- Total points across the league: 1,056.5
+
+## The bets I would make against you
+
+A fair line has no edge by definition. The edge comes from the person on the other side, who has a feeling. These are the bets I would take from the group chat.
+
+**1. Hamish +1.6.** You see a 7-5 team against a 5-7 team. I see a game projected to be decided by 1.6 points. Anyone giving me more than that, I take Hamish.
+
+**2. Someone scores under 80: Yes.** An 80-point week feels like a disaster, so people assume it is rare. It happens in 71.8% of simulated weeks. The median lowest score is 73.6.
+
+**3. The field over Sammy for the high score.** Sammy is the clear favorite, at 38.5%. He is still more likely not to post the week's best score than to post it. 61.5%.
+
+**4. At least one favorite loses.** Five favorites feels safe. All five winning happens 8.7% of the time. The other side wins 91.3%.
+=====
+slug: w13-vance-jesse-hamish
+url: lazarus
+type: feature
+by: vance
+title: Hamish Beats the Commissioner Again. Write It Down.
+dek: The Calculator says it's a coin flip. I say Week 4 was a warning, the last two weeks were a trend, and Thursday night is a head start.
+week: 13
+kind: feature
+teams: 2,9
+date: 2026-12-03 03:45
+---
+Hamish wins this game. I'm not hedging, I'm not giving you a percentage, and I'm not checking with anybody first.
+
+Let's start with the history, because somebody has to. Week 4. {t:9} is 0-3 and looks like he's playing with a roster he found in a parking lot. He puts up 123.9 and beats Jesse by 16.5. It was his only win in the first seven weeks. Seven weeks! One win! And it came against the Commissioner. We all remember Week 4. Some of us remember it more than others.
+
+Now look at the last two weeks, Commish. You put up 92.86 and 83.04. The guy who hung 174.64 on Beck in Week 10 has disappeared, and somebody who scores like a 4-8 team has been logging in with your password. Meanwhile, Lazarus over here went 141.56 and 113.22.
+
+Yes, Lazarus. He was 1-6. He was dead. Now he's 5-7 and he wants your bye.
+
+## The Calculator has thoughts
+
+The Calculator says Jesse is a 52.2% favorite. Fifty-two point two. You know what 52.2% is? That's a coin flip in a nicer suit. The Calculator would tell you a guy walking into a burning building has a 52.2% chance of walking out and then ask why you look upset.
+
+Here's what the Calculator's spreadsheet can't measure. One team is playing for a bye. The other team is playing for his life. Jesse's bye odds are 60.4% if he wins and 8.9% if he loses. Hamish's season is basically on the line twice, this week and next. I'll take the man with nothing to lose every time.
+
+## Three reasons Hamish wins, ranked
+
+**3. Monday night is a wash.** Hamish has {p:6786} in Dallas-Seattle. Jesse has his kicker in it. That's not a matchup, that's an insult to Lamb.
+
+**2. The roster is different now.** This is not the Week 4 team. Hamish blew it up. Lamb, {p:11586}, Hockenson, Deebo. He's been on the phone more than Dunn.
+
+**1. Thursday night.** Hamish has {p:4046} and Corum in Kansas City at the Rams. Jesse has nobody in that game. By the time Jesse's guys wake up Sunday, Hamish could already be up 30. You want to talk about pressure? Try checking your phone Sunday morning and seeing that.
+
+## A word to the Commissioner
+
+Jesse, buddy. You run this league, and here I am picking against you in it. That's called journalism.
+
+And just so we're clear: I hope you go out there and score 140 and make me look stupid. I'll admit it once. Grudgingly. Then I'll never bring it up again.
+
+But you won't.
+
+**Vance's Verdict:** Hamish by 12, and the Commissioner spends Monday in the group chat explaining what a "projection" is.
