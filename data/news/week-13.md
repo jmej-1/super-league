@@ -311,38 +311,57 @@ url: locks
 alias: lazarus
 type: lines
 by: vance
-title: Vance's Card, Week 13: Burn the Board
-dek: The Calculator posted his lines. Here's where he's wrong, which is most places, plus a lock you can take to the bank.
+title: Sammy Goes Down This Week, and I'm Putting Money on It
+dek: Four bets for Week 13, all against the favorites. The numbers guy says I'm crazy. The numbers guy has never won anything.
 week: 13
 kind: feature
-teams: 9,6,4,10,8
+teams: 6,1,9,2,8,7
 date: 2026-12-03 03:45
 ---
-The Calculator put out his numbers. A million simulations, four little bets. Very nice. Very clean. Not one of those simulations has ever had its heart broken by a Monday night kicker.
+Every week, Marcus Ortiz runs a million simulations and tells you what's going to happen. This week he says the favorites are favorites. Thank you, Marcus.
 
-He won't pick every game. I will, because that's what a man does. The lines are his. The guts are mine.
+I'm betting against him. Four bets, every one of them an underdog. The odds are his, straight from his simulations. The picks are mine.
 
-## The games
+Quick guide if you don't bet: +270 means a $10 bet wins you $27. The bigger the number, the less anyone believes in it.
 
-**Hamish +1.5 over Jesse.** Lazarus. The man was 1-6 and buried, and now he's 5-7 and coming for the Commissioner's bye. He beat Jesse in Week 4 when he had nothing. He has Mahomes and Corum in Thursday night's game, and Jesse doesn't have anybody in it. Commish, buddy, you scored 92.86 and 83.04 the last two weeks. I'm not betting on that. The Calculator says there's no value at +1.5. Of course he does. He got there with math. I got there with my heart.
+## Bet 1: Jason beats Sammy
 
-**Jason +270 over Sammy.** Yes, the 20-point underdog. Sammy is in first place with Burrow listed as questionable and Henry on bye, and he spent his Wednesday collecting other teams' trash. Jason has the top-projected player in the league in Gibbs, who put 45.7 on Jesse a week ago. One more of those and the first-place team is sweating out the bye. Villains fall. That's how stories work.
+**Odds: +270.** Ortiz gives Jason a 27% chance.
 
-**Nick +100 over Zack.** The Calculator calls this a pick'em. Nick is 4-8 and eliminated. You know who's dangerous? A man with nothing to lose and a chance to ruin your week. Zack is 6-6 and still not technically in. Spoiler season is open.
+Sammy's the best team in the league. I know. I also know Burrow is listed as questionable, Derrick Henry is on bye, and Sammy spent his Wednesday picking up two receivers other people threw away.
 
-**Thomas -13.5 over Ben.** Ben, buddy. You played an entire week without a kicker. You've got four guys listed as questionable. Thomas is 5-7 and changed quarterbacks twice in two weeks because he's desperate, and I respect desperate. Thomas covers.
+Meanwhile, Jason has Gibbs, the highest-projected player in the entire league this week, and Gibbs just put 45.7 on Jesse on Thanksgiving. Gibbs does that again, and first place is sweating out the bye.
 
-**Beck +11.5 over Harrison.** A man without a kicker on his roster does not deserve a bye. I said it. Beck is 3-9 with nothing left but spite, and spite has Walker and Rice going Thursday night.
+Every season needs a villain to lose a game he shouldn't. This is the week.
 
-## The props
+## Bet 2: Hamish beats Jesse
 
-- **Highest score of the week: Hamish +985.** Lazarus doesn't just win. He wins loud.
-- **Lowest score of the week: Ben +445.** See above. Kicker. Questionables. It writes itself.
-- **Someone scores 150: Yes +270.** It's December. Somebody's going nuclear.
-- **All five favorites win: No.** I just picked four underdogs. Obviously no.
+**Odds: +110.** Ortiz has it at 48%. Basically a coin flip, and I'm getting paid like it's not.
 
-## The lock
+Hamish was 1-6. Now he's won four of five, and he needs this one. Jesse is 7-5 and playing for a first-round bye, which is a nice thing to play for. Hamish is playing for his season.
 
-**Hamish +1.5.** Bet the house. Bet the Calculator's house. He has a cat named Variance; he'll be fine.
+The Commissioner's last two scores: 92.86 and 83.04. Hamish's: 141.56 and 113.22. And the only game Hamish won in the first seven weeks? Week 4. Against Jesse.
 
-**Vance's Verdict:** Four underdogs, one lock, zero spreadsheets. If I go 5-0, I want a parade. If I go 0-5, this column never happened.
+Plus, Hamish has Mahomes and Corum in Thursday night's game. Jesse has nobody in it. Hamish could be up 30 before Jesse's team plays a snap.
+
+## Bet 3: Beck beats Harrison
+
+**Odds: +190.** Ortiz gives Beck 34%, and that's assuming Harrison finds a kicker.
+
+Harrison doesn't have a kicker. Not a bad kicker. No kicker. Ortiz's number assumes he picks one up. If he doesn't, Beck's chances go up.
+
+Beck is 3-9 and eliminated, which means he has nothing to do this week except ruin someone's bye. He's got Walker and Rice in Thursday night's game. Spite is a powerful thing.
+
+## Bet 4: Ben puts up the lowest score of the week
+
+**Odds: +445.** Out of ten teams, Ortiz has Ben as the most likely to finish last, at 18%.
+
+Ben played all of Week 12 without a kicker. This week, four of his top guys are listed as questionable: Purdy, Tuten, DeVonta Smith and Nabers. I'm not saying it's going to be ugly. I'm saying I'd bet on ugly.
+
+## The Vance Special
+
+All three upsets, together: **Jason, Hamish and Beck all win. Odds: +2150.** A $10 bet pays $215.
+
+Will it hit? Probably not. Ortiz says it happens about 4% of the time. But nobody ever got a parade for taking the favorite.
+
+**Vance's Verdict:** Sammy loses, Hamish wins, and Ortiz writes 800 words next week explaining why it was statistically unlikely.
