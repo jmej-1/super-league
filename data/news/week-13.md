@@ -50,12 +50,32 @@ url: metcalf
 type: waivers
 by: dunn
 title: DK Metcalf Lands on His Fourth Team. Ben Rehires the Kicker He Fired.
-dek: Waivers broke at 3:13 a.m. Sammy took the receiver nobody keeps, Ben undid two weeks of moves, and the bubble teams still haven't picked up the phone.
+dek: Updated 7 p.m. Wednesday. Thomas cuts his second quarterback in two weeks, Sammy grabs another castoff, and Zack still hasn't picked up the phone.
 week: 13
 kind: feature
-teams: 1,5,9,10
+teams: 1,5,9,10,6
 date: 2026-12-02 03:45
 ---
+## Update, 7 p.m. Wednesday
+
+Four more moves since the overnight report. One of the bubble phones finally rang.
+
+**4:54 p.m.** {t:10} picks up {p:4943} and cuts {p:10219}. For four minutes, he carries two quarterbacks.
+
+**4:58 p.m.** He cuts {p:1166} for {p:12540}.
+
+Pull the paper trail. Thomas cut {p:11564} for Cousins on Nov. 18. Cousins got two starts, 7.4 and 9.24, and was gone 14 days later. On the season, Darnold averages 13.4 to Cousins' 17.0. This week, Darnold projects for 19.3 and Cousins for 16.5. Read between the lines: Thomas is managing this week, not the season.
+
+The receiver tells the rest. With {p:8146}, {p:8155} and {p:8142} all on bye, Thomas needed a body. Dike averages 3.6 a game, with one big week (15.6 in Week 8). And to make room for Darnold, he cut Rodriguez, six days after Rodriguez put up 21.8.
+
+**Earlier, 5:57 a.m.** {t:6} cut {p:7600} for {p:13322}, a rookie. The reason is upstairs: {p:5022} is listed as doubtful after a 1.4-point week. Freiermuth lasted three weeks in Jason's building and scored 0.6 last week. Roush averages 1.5 but projects for 5.7, about even with Freiermuth's 5.9. It was a free-agent move, so Jason is still first in the waiver order.
+
+**5:01 p.m.** {t:1} made his third pickup in 14 hours: {p:13285} in, {p:13274} out, rookie for rookie. Pull that paper trail too. Beck picked Fields up in Week 2 and cut him a week later for Tyreek Hill. Fields put up 22.0 last week. For those keeping count, Sammy's castoff collection now includes Metcalf and Fields.
+
+**Still silent:** Zack. He's 6-6, without {p:6813}, and hasn't made a move in almost 16 hours since waivers cleared.
+
+## The original report
+
 3:13 a.m., Wednesday. Waivers clear. Two front offices walk away with players. Four claims, four hits, zero fights.
 
 3:20 a.m. The free-agent window opens. Two more moves land inside a minute.
@@ -95,17 +115,17 @@ That spot went to {p:2359}, a Jaguars running back averaging 1.6 points a game. 
 - **{t:9}** cut {p:1373} for {p:5872}. The Geno era lasted one week: one start, one win over Thomas, 6.36 more points than Mahomes. The Jets are on bye, and a front office that never sits still is back to one quarterback. Fun fact from the archives: Jason picked Deebo up in Week 2 and dropped him two minutes later.
 - **{t:2}** dumped the Jets defense for the Bills, projected for 8.7.
 
-## The phones that haven't rung
+## The phones that hadn't rung
 
-Here's what has league insiders curious. The teams fighting for the last two playoff spots have bye-week holes, and as of press time, none of them have made a move.
+As of the 3:45 a.m. report, the teams fighting for the last two playoff spots all had bye-week holes, and none of them had made a move.
 
-- **Thomas** (5-7) has three players on bye: {p:8146} and {p:8155} with the Jets, and {p:8142} with the Colts. Silence.
-- **Zack** (6-6) is without {p:6813}, the back he got from Hamish in Week 5. The Colts are off. Silence.
-- **Jason** (6-6) is without {p:9997} and sits first in the waiver order. Silence.
+- **Thomas** (5-7) had three players on bye: {p:8146} and {p:8155} with the Jets, and {p:8142} with the Colts. Silence.
+- **Zack** (6-6) was without {p:6813}, the back he got from Hamish in Week 5. The Colts are off. Silence.
+- **Jason** (6-6) was without {p:9997} and sat first in the waiver order. Silence.
 
 ## What's coming
 
-If this league holds to form, that silence won't last. Of 147 free-agent pickups this season, 95 have come on Wednesday or Thursday. The busiest window of the whole week is Thursday, noon to 6 p.m. After Thursday's kickoff it nearly dies: 52 pickups across Friday through Tuesday combined.
+If this league holds to form, Thursday is the big day. Of 147 free-agent pickups this season, 95 have come on Wednesday or Thursday. The busiest window of the whole week is Thursday, noon to 6 p.m. After Thursday's kickoff it nearly dies: 52 pickups across Friday through Tuesday combined.
 
 The waiver order has reset. Jason, Harrison, Beck and Hamish sit at the top. Sammy and Ben go to the back.
 
