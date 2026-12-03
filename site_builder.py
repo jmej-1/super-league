@@ -1804,12 +1804,6 @@ class Site:
             scw = s.G[w]["scores"]
             for r, d in s.W[w].items():
                 a, b = s_.game_of[(w, r)]; o = b if r == a else a; won = s.G[w]["scores"][r] > s.G[w]["scores"][o]
-                if yr == s_.yr and w <= s.last:        # single game, whole team: every play's WPA and CPA in that game, added up
-                    tg_ = [sum(c[k] for (w_, r_, i_), c in PC_.items() if w_ == w and r_ == r and any(j == i_ for j, _ in d["S"])) for k in (0, 1)]
-                    if any(tg_):
-                        wl_ = f"{'W' if won else 'L'} {fp(scw[r])}-{fp(scw[o])}"
-                        add("g_wpa", tg_[0], f"{tg_[0] * 100:+.1f}%", r, [r], o=o, w=w, u=G_(w, a, b), x=wl_)
-                        add("g_cpa", tg_[1], f"{tg_[1] * 100:+.2f}%", r, [r], o=o, w=w, u=G_(w, a, b), x=wl_)
                 for i, p in d["S"]:
                     if i == "0": continue
                     ps = s.pos(i); pm = p - med[w][ps]; wv = (p - R.at(w, ps)) * wpp
@@ -5660,7 +5654,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   document.addEventListener('mouseout',function(e){ var t=e.target.closest&&e.target.closest('.tip'); if(t&&!tipEl.classList.contains('pin')) tipEl.hidden=true; });
   document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('.tip'); if(t&&t.closest('th.sortable,th.srt')){ tipEl.hidden=true; return; } if(t){ showTip(t,1); } else if(!(e.target.closest&&e.target.closest('.tipbox')&&!e.target.closest('.cx'))) tipEl.hidden=true; },true);
   window.addEventListener('scroll',function(){tipEl.hidden=true;},{passive:true}); window.addEventListener('hashchange',function(){tipEl.hidden=true;});
-  var BOOK={team:[['Single game',[['g_high','Highest score'],['g_low','Lowest score'],['g_comb','Most combined points'],['g_hiloss','Highest score in a loss'],['g_lowin','Lowest score in a win'],['g_blow','Biggest blowout'],['g_close','Closest game'],['g_upset','Biggest upset'],['g_excite','Most exciting game'],['g_flips','Most lead changes'],['g_dull','Least exciting game'],['g_bentot','Most bench points'],['g_bench','Most points lost to start/sit'],['g_wpa','Most win probability added'],['g_cpa','Most championship probability added']]],['Biggest comebacks',[['g_down','Biggest deficit overcome'],['g_improb','Lowest win chance overcome'],['g_blown','Biggest lead blown'],['g_choke','Highest win chance lost']]],
+  var BOOK={team:[['Single game',[['g_high','Highest score'],['g_low','Lowest score'],['g_comb','Most combined points'],['g_hiloss','Highest score in a loss'],['g_lowin','Lowest score in a win'],['g_blow','Biggest blowout'],['g_close','Closest game'],['g_upset','Biggest upset'],['g_excite','Most exciting game'],['g_flips','Most lead changes'],['g_dull','Least exciting game'],['g_bentot','Most bench points'],['g_bench','Most points lost to start/sit']]],['Biggest comebacks',[['g_down','Biggest deficit overcome'],['g_improb','Lowest win chance overcome'],['g_blown','Biggest lead blown'],['g_choke','Highest win chance lost']]],
       ['Single play',[['t_ppts','Most points'],['t_wpa','Most win probability added'],['t_cpa','Most championship probability added']]],
       ['Season',[['s_pct','Best record'],['s_pctlo','Worst record'],['s_wins','Most wins'],['s_wstreak','Longest win streak'],['s_lstreak','Longest losing streak'],['s_pf','Most points'],['s_pflow','Fewest points'],['s_pa','Most points against'],['s_xw','Most xWins'],['s_lucky','Luckiest'],['s_unlucky','Unluckiest'],['s_bentot','Most bench points']],1]],
     player:[['Single game',[['p_start','Most points'],['p_startlo','Fewest points'],['p_pm','Best PAA'],['p_pmlo','Worst PAA'],['p_war1','Most WAR'],['p_war1lo','Fewest WAR'],['p_gwpa','Most win probability added'],['p_gwpalo','Least win probability added'],['p_gcpa','Most championship probability added'],['p_bench','Most bench points']]],
@@ -5714,7 +5708,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   function rrow(k,t,e,tag){ var h=hold(k,e);
     return '<'+tag+' class="rrow"'+(tag==='button'?' type="button" data-k="'+k+'" data-t="'+esc(t)+'"':' href="'+toHash(e[6])+'"')+'><span class="rlab">'+esc(t)+(RHELP[rbase(k)]?'<small class="rhelp">'+esc(RHELP[rbase(k)])+'</small>':'')+'</span>'+rlogo(k,e,h)
       +'<span class="rhold"><b>'+hname(h)+'</b>'+nflc(h)+rsm(h)+'</span><span class="ryear">'+ychip(k,e,h)+'</span><span class="rval">'+esc(e[0])+(RUNIT[rbase(k)]?'<small class="runit">'+RUNIT[rbase(k)]+'</small>':'')+'</span></'+tag+'>'; }
-  var RUNIT={g_excite:'excitement score',g_dull:'excitement score',g_flips:'lead changes',p_wpa:'win chance',p_cpa:'title odds',t_wpa:'win chance',t_cpa:'title odds',py_wpa:'wins',py_wpalo:'wins',pc_wpa:'wins',pc_wpalo:'wins',py_cpa:'title odds',pc_cpa:'title odds',p_gwpa:'win chance',p_gwpalo:'win chance',p_gcpa:'title odds',g_wpa:'win chance',g_cpa:'title odds'};
+  var RUNIT={g_excite:'excitement score',g_dull:'excitement score',g_flips:'lead changes',p_wpa:'win chance',p_cpa:'title odds',t_wpa:'win chance',t_cpa:'title odds',py_wpa:'wins',py_wpalo:'wins',pc_wpa:'wins',pc_wpalo:'wins',py_cpa:'title odds',pc_cpa:'title odds',p_gwpa:'win chance',p_gwpalo:'win chance',p_gcpa:'title odds'};
   var RHELP={};
   function rbase(k){ return k.replace(/_(ALL|QB|RB|WR|TE|K|DEF)$/,''); }
   function trow(k,t,L){ var T=L.filter(function(e){return tv(e)===tv(L[0]);}), nT=T.length, more=''; T=T.slice(0,4);
