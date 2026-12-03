@@ -2237,7 +2237,7 @@ class Site:
         P["index.html"] = page(f"Super League {yr}", body, pre, "home")
         # ---------- inner pages
         P["standings.html"] = page(f"Standings, Super League {yr}", s_.head("Standings", f"Through Week {s.last}") +
-                                   f'<main class="wrap"><section>{F["standings"]}</section>'
+                                   f'<main class="wrap"><section id="stand">{F["standings"]}</section>'
                                    f'<p class="more"><a class="go" href="playoffs.html">Playoff, bye and title odds, plus the odds tracker</a></p>'
                                    f'<section id="power"><h2>Power rankings</h2><p class="intro">Who\'s best right now, regardless of record.</p>{F["power"]}</section>'
                                    f'</main>{s_.footer(pre)}', pre, "standings")
@@ -2716,7 +2716,7 @@ class Site:
                     f'</div></section>')
         hero_yr = (f'<section class="field"><div class="wrap"><a class="back" href="../teams.html">All teams</a>'
                    f'<div class="hero">{s_.logo(r, pre, "lgh")}<div><h1>{E(s_.TN(r))}</h1><div class="sub">{E(M[r])}, {yr}{(", formerly " + " / ".join(E(o) for o in dict.fromkeys(reversed([o for ts, rr, o, n_ in s_.name_hist() if rr == r and o and o != s_.TN(r)])))) if any(rr == r for _, rr, *__ in s_.name_hist()) else ""}</div></div></div>'
-                   f'<div class="herostats"><span><b>{s_.rec_str(r)}</b>record</span><span><b>{s_.xw[r]:.1f}</b>xWins</span><a class="hsl" href="{pre}standings.html"><b>{ordn(st_rk)}</b>standings</a><a class="hsl" href="{pre}standings.html" data-goto="power"><b>{ordn(pw_k)}</b>power</a><a class="hsl" href="{pre}playoffs.html"><b>{pct(o["po"])}</b>playoffs</a><a class="hsl" href="{pre}playoffs.html"><b>{pct(o["ti"])}</b>title</a></div>'
+                   f'<div class="herostats"><span><b>{s_.rec_str(r)}</b>record</span><a class="hsl" href="{pre}standings.html" data-goto="stand" data-sv="points"><b>{s_.xw[r]:.1f}</b>xWins</a><a class="hsl" href="{pre}standings.html"><b>{ordn(st_rk)}</b>standings</a><a class="hsl" href="{pre}standings.html" data-goto="power"><b>{ordn(pw_k)}</b>power</a><a class="hsl" href="{pre}playoffs.html"><b>{pct(o["po"])}</b>playoffs</a><a class="hsl" href="{pre}playoffs.html"><b>{pct(o["ti"])}</b>title</a></div>'
                    f'</div></section>')
         byseason = (f'<div class="scroll"><table><thead><tr><th>Season</th><th>Team</th><th class="c">Record</th><th class="r">Points</th><th class="r">xWins</th><th class="r">Luck</th><th class="c">Finish</th></tr></thead><tbody>'
                     + "".join(f'<tr><td><a class="go" href="{tu}#{y}">{y}</a></td><td><b>{E(s_.TN(r))}</b></td><td class="c big">{s_.rec_str(r)}</td><td class="r">{s_.PF[r]:.1f}</td>'
@@ -2744,7 +2744,7 @@ class Site:
 <div class="stats">{stat("Bye chance", pct(o["bye"]))}{stat("Projected wins", f'{o["pw"]:.1f}', "end of regular season")}{stat("Points for", f"{s_.PF[r]:.1f}", f"{s_.PF[r] / n:.1f} per week")}{stat("Points against", f"{PA_:.1f}", f"{PA_ / n:.1f} per week")}</div></section>
 <section><h2>Where they'll finish <small>seed odds</small></h2><div class="panel"><div class="seeds">{seeds}</div></div></section>
 <section><h2>Weekly scores</h2>{chart}</section>
-<section><h2>Luck <small>wins vs xWins after every game</small></h2><div class="stats" style="grid-template-columns:repeat(3,1fr)">{stat("Wins", str(s_.W0[r]))}{stat("xWins", f"{s_.xw[r]:.1f}")}{stat("Luck", f"{lk:+.1f}", f"{ordn(lrank)} luckiest of {len(s.R)}")}</div>{s_.luck_chart(luck_rows, f"{M[r]} {yr} wins and xWins by game")}</section>
+<section><h2>Luck <small>wins vs xWins after every game, <a href="{pre}standings.html" data-goto="stand" data-sv="points">compare all teams</a></small></h2><a class="stats" href="{pre}standings.html" data-goto="stand" data-sv="points" style="grid-template-columns:repeat(3,1fr);color:inherit;text-decoration:none">{stat("Wins", str(s_.W0[r]))}{stat("xWins", f"{s_.xw[r]:.1f}")}{stat("Luck", f"{lk:+.1f}", f"{ordn(lrank)} luckiest of {len(s.R)}")}</a>{s_.luck_chart(luck_rows, f"{M[r]} {yr} wins and xWins by game")}</section>
 {s_.story_list(s_.stories_for(team=r)[:3], "")}
 </div>
 <div class="tpanel" data-t="schedule"><section><h2>Schedule</h2>{sched_t}</section></div>
@@ -5665,7 +5665,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       ['All-time',[['f_pct','Best win %'],['c_m_total','Most total wins added'],['c_m_gm','Best GM'],['c_m_eff','Most efficient GM'],['c_m_trader','Best trader'],['c_m_treff','Most efficient trader'],['c_m_trades','Most trades'],['c_m_waiver','Best waiver work'],['c_m_wveff','Most efficient waiver work'],['c_m_dropcost','Costliest drops'],['c_m_moves','Most waiver and free-agent moves'],['c_m_allmv','Most total moves'],['c_m_draft','Best drafter'],['c_l_eff','Best lineup efficiency'],['c_l_bench','Most points lost to start/sit'],['c_l_add','Most gut-call wins added'],['c_l_over','Most points over projection'],['c_m_noshow','Most no-shows started'],['c_w_high','Most weekly high scores'],['c_w_low','Most weekly low scores'],['c_w_mvp','Most weekly MVPs']],1,1]]};
   var OVER={g_blow:1,g_close:1,g_comb:1,g_upset:1,g_improb:1,g_down:1,g_excite:1,g_dull:1,g_flips:1,m_heist:1}, RBOOK='team', RPOS='ALL';
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[data-goto]'); if(!a) return; var id=a.getAttribute('data-goto');      // a link to a section further down a page
-    setTimeout(function(){ var t=[].filter.call(document.querySelectorAll('#'+id),function(x){ return x.offsetParent; })[0]; if(t) t.scrollIntoView({block:'start'}); },120); });
+    var sv=a.getAttribute('data-sv');
+    setTimeout(function(){ var t=[].filter.call(document.querySelectorAll('#'+id),function(x){ return x.offsetParent; })[0]; if(t){ if(sv){ var b=t.querySelector('.stog button[data-v='+sv+']'); if(b&&b.offsetParent) b.click(); } t.scrollIntoView({block:'start'}); } },120); });
   function toHash(u){ var m;
     if((m=/^game\\/(.+)\\.html$/.exec(u))) return '#/game/'+m[1];
     if((m=/^player\\/(.+)\\.html$/.exec(u))) return '#/player/'+m[1];
