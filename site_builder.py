@@ -2593,17 +2593,19 @@ class Site:
         spf = lambda v: f"+{v}" if v > 0 else str(v)
         drank = sorted(s.R, key=lambda x: -dv_team[x]).index(r) + 1
         drows = []
+        fin_ = s.L.get("playoff_week_start", 15) + 2          # the season's last week: once it's played, "kept" means he finished the season here
+        kept_ = (lambda i: any(i == j for j, _ in s.W[fin_][r]["S"] + s.W[fin_][r]["B"])) if s.last >= fin_ and fin_ in s.W and r in s.W[fin_] else (lambda i: owner.get(i) == r)
         for d in sorted([d for d in s.draft if d["r"] == r], key=lambda d: d["pick"]):
             i = d["id"]; g_, p_, wr = st.get(i, [0, 0, 0]); now = owner.get(i)
             now_t = ('<span class="muted">Here</span>' if now == r else f'<a class="tn" href="{s_.turl(now, pre)}">{E(s_.TN(now))}</a>') if now else '<span class="muted">Free agent</span>'
             cvd = lambda v: "pos" if v > 0.005 else "neg" if v < -0.005 else "muted"; gp = dvp[d["pick"]]["gap"]
-            drows.append(f'<tr class="{"" if now == r else "gone"}"><td class="c">{(d["pick"] - 1) // len(s.R) + 1}.{(d["pick"] - 1) % len(s.R) + 1:02d}</td><td class="pl"><b>{s_.plink(i, pre, s.nm(i))}</b><small>{s.pos(i)}</small><small class="mnow">{"Still here" if now == r else ("Now: " + E(s_.TN(now))) if now else "Now: free agent"}</small></td><td class="xd">{now_t}</td>'
+            drows.append(f'<tr class="{"" if now == r else "gone"}"><td class="c">{(d["pick"] - 1) // len(s.R) + 1}.{(d["pick"] - 1) % len(s.R) + 1:02d}</td><td class="pl">{("<b>" + s_.plink(i, pre, s.nm(i)) + "</b>") if kept_(i) else s_.plink(i, pre, s.nm(i))}<small>{s.pos(i)}</small><small class="mnow">{"Still here" if now == r else ("Now: " + E(s_.TN(now))) if now else "Now: free agent"}</small></td><td class="xd">{now_t}</td>'
                          f'<td class="r">{g_}</td><td class="r {cvd(wr)}">{wr:+.2f}</td><td class="r xd {cvd(war_any[i])}">{war_any[i]:+.2f}</td><td class="r xd">{s_.now_str(dvp[d["pick"]])}</td><td class="r big {cvd(gp)}">{gp:+.2f}</td></tr>')
         dtot = sum(st.get(d["id"], [0, 0, 0])[2] for d in s.draft if d["r"] == r)
         mine_ = [d for d in s.draft if d["r"] == r]
         draft_t = (f'<div class="stats" style="grid-template-columns:repeat(2,1fr)">{stat("Draft grade", f"{dv_team[r]:+.2f}", f"{ordn(drank)} of {len(s.R)}")}{stat("Picks still here", f"{sum(1 for d in mine_ if owner.get(d[chr(105)+chr(100)]) == r)} of {len(mine_)}")}</div>'
                    f'<div class="scroll"><table class="dcls" style="min-width:0"><thead><tr><th class="c">Pick</th><th>Player</th><th class="xd">Now with</th><th class="r">Starts</th><th class="r">WAR</th><th class="r xd">WAR anywhere</th><th class="r xd">Redraft</th><th class="r">Grade</th></tr></thead><tbody>{"".join(drows)}</tbody></table></div>'
-                   f'<p class="note">Starts and WAR are for this team. Grade = WAR above (+) or below (-) what that pick usually produces. Redraft = where he\'d go if every drafted player were re-ranked by production. Gray = no longer here. <a class="go" href="../draft.html">Full draft board</a></p>')
+                   f'<p class="note">Starts and WAR are for this team. Grade = WAR above (+) or below (-) what that pick usually produces. Redraft = where he\'d go if every drafted player were re-ranked by production. Bold = still on the team (or, once a season is over, finished it here). Gray = no longer here. <a class="go" href="../draft.html">Full draft board</a></p>')
         # ---- moves (waivers, free agents, commissioner)
         mrows = []
         for t in sorted(s.tx, key=lambda t: t["w"]):
