@@ -1467,13 +1467,14 @@ class Site:
             return datetime.date.fromisoformat(v).strftime("%b %-d, %Y")
         except ValueError: return ""
     def md(s_, body, pre):
-        """Story markdown: ## headings, - lists, **bold**, {p:ID} {t:R} {m:R} links."""
+        """Story markdown: ## headings, - lists, **bold**, {p:ID} {t:R} {m:R} {s:story|text} links."""
         import re as _re
         s = s_.s
         def inline(t):
             t = E(t)
             t = _re.sub(r"\{p:([\w]+)(?:\|([^}]*))?\}", lambda m: f'<a class="pn" href="{pre}player/{m.group(1)}.html">{m.group(2) or E(s.nm(m.group(1)))}</a>', t)
             t = _re.sub(r"\{t:(\d+)\}", lambda m: f'<a class="pn" href="{s_.turl(int(m.group(1)), pre)}"><b>{E(s_.TN(int(m.group(1))))}</b></a>', t)
+            t = _re.sub(r"\{s:([\w-]+)\|([^}]*)\}", lambda m: (lambda n_: f'<a class="pn" href="{s_.nurl(n_, pre)}">{m.group(2)}</a>' if n_ else m.group(2))(next((x for x in s_.news_list() if x.get("url") == m.group(1) or x["slug"] == m.group(1)), None)), t)      # {s:word|text}: a link to another story
             t = _re.sub(r"\{m:(\d+)\}", lambda m: f'<a class="pn" href="{s_.turl(int(m.group(1)), pre)}">{E(s_.M[int(m.group(1))])}</a>', t)
             return _re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
         out = []

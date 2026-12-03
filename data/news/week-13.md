@@ -318,9 +318,9 @@ kind: feature
 teams: 6,1,9,2,8,7
 date: 2026-12-03 03:45
 ---
-Every week, Marcus Ortiz runs a million simulations and tells you what's going to happen. This week he says the favorites are favorites. Thank you, Marcus.
+Marcus Ortiz, who does the numbers here, simulated this week a million times and posted {s:board|his four best bets}. His big takeaway: the favorites are favorites. Thank you, Marcus.
 
-I'm betting against him. Four bets, every one of them an underdog. The odds are his, straight from his simulations. The picks are mine.
+I'm going the other way. Four bets, every one of them an underdog. The odds come from his simulations. The picks are mine.
 
 Quick guide if you don't bet: +270 means a $10 bet wins you $27. The bigger the number, the less anyone believes in it.
 
@@ -364,4 +364,4 @@ All three upsets, together: **Jason, Hamish and Beck all win. Odds: +2150.** A $
 
 Will it hit? Probably not. Ortiz says it happens about 4% of the time. But nobody ever got a parade for taking the favorite.
 
-**Vance's Verdict:** Sammy loses, Hamish wins, and Ortiz writes 800 words next week explaining why it was statistically unlikely.
+**Vance's Verdict:** Sammy loses, Hamish wins, and Marcus writes 800 words next week explaining why it was statistically unlikely.

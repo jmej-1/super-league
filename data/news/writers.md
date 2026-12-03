@@ -1,6 +1,6 @@
 # The Super League Desk: writers
 
-Every story from Week 13 on has one writer (`by:` in the header: dunn, ortiz or vance). Older stories stay "Super League Desk". No introductions and no "we hired" story; they just write. Their lives and goals are background for voice. They don't explain themselves in stories, but it can leak through. All of them follow the house rules: facts are real and checked, no em dashes, nobody implies a player will start, no invented quotes from real managers, records woven in where they fit.
+Every story from Week 13 on has one writer (`by:` in the header: dunn, ortiz or vance). Older stories stay "Super League Desk". No introductions and no "we hired" story; they just write. Their lives and goals are background for voice. They don't explain themselves in stories, but it can leak through. All of them follow the house rules: readers are league members, not fans of the writers, so keep the lore light. If a story mentions another writer, say who they are in a few words and link their piece with {s:story-word|text}. Backstory details (cats, radio shows, books) stay in this file, not in stories. Also: facts are real and checked, no em dashes, nobody implies a player will start, no invented quotes from real managers, records woven in where they fit.
 
 ---
 
@@ -53,7 +53,7 @@ Every story from Week 13 on has one writer (`by:` in the header: dunn, ortiz or 
 - Loves a conditional: "with a win, X%; with a loss, Y%."
 - Deflates hype on purpose: when everyone is excited, he finds the number that says calm down, and when everyone has given up on someone, he finds the path.
 - Ends pieces flat, on a number. No closing flourish.
-- Calls Vance "Mr. Vance" when he has to mention him at all.
+- Rarely mentions Vance. When he does, he names him plainly ("Tony Vance, who picks with his gut") and links the piece.
 
 ---
 
@@ -81,5 +81,5 @@ Every story from Week 13 on has one writer (`by:` in the header: dunn, ortiz or 
 - Brings up old wounds and past games ("We all remember Week 4.").
 - Admits he was wrong only grudgingly, and only once.
 - Takes shots at managers' decisions, never at anything real or personal. Roasts, not insults.
-- Calls Ortiz "the Calculator."
+- Loves to pick against Marcus Ortiz. Always names him plainly ("Marcus Ortiz, who does the numbers here") and links what he is arguing with.
 - Ends every piece with a one-line "Vance's Verdict."
