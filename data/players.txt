@@ -180,7 +180,7 @@
 2308|Dante Fowler Jr.|LB|SEA||11|DL,LB
 2311|Leonard Williams|DE|SEA||11|
 2322|Arik Armstead|DE|JAX||11|
-2327|Bud Dupree|LB|LAC||11|DL,LB
+2327|Bud Dupree|LB|LAC|Questionable|11|DL,LB
 2330|Shaq Thompson|LB|BUF||11|
 2333|Laken Tomlinson|OL|GB||11|OG,OL
 2334|Phillip Dorsett|WR|ARI||11|
@@ -279,7 +279,7 @@
 4077|Jamal Adams|SS|MIN|IR|9|DB,LB
 4080|Zay Jones|WR|ARI||9|
 4081|Budda Baker|DB|ARI||9|
-4092|Dalvin Tomlinson|DT|LAC||9|
+4092|Dalvin Tomlinson|DT|LAC|Questionable|9|
 4102|Dion Dawkins|OT|BUF||9|OL,OT
 4104|Taylor Moton|T|CAR|IR|9|OL,OT
 4107|Chidobe Awuzie|CB|BAL||9|
@@ -1310,7 +1310,7 @@
 10895|O'Cyrus Torrence|OL|BUF||3|
 10896|John Michael Schmitz Jr.|OL|NYG||3|
 10897|Tyrique Stevenson Sr.|CB|CHI||3|
-10898|Tuli Tuipulotu|DL|LAC||3|DL,LB
+10898|Tuli Tuipulotu|DL|LAC|Questionable|3|DL,LB
 10899|Gervon Dexter Sr.|DL|ATL||3|
 10901|Keeanu Benton|NT|PIT||3|
 10902|Cody Mauch|T|TB||3|
@@ -1614,7 +1614,7 @@
 11671|Olu Fashanu|OL|NYJ||2|
 11672|JC Latham|OL|TEN||2|
 11673|Joe Alt|OL|LAC||2|
-11674|Tyler Nubin|DB|NYG|Questionable|2|
+11674|Tyler Nubin|DB|NYG||2|
 11675|Kool-Aid McKinstry|DB|NO||2|
 11676|Mike Sainristil|DB|WAS||2|
 11677|Braden Fiske|DL|LAR||2|
@@ -1821,7 +1821,7 @@
 12111|Levelle Bailey|LB|DEN|IR|2|
 12113|Thomas Yassmin|TE|GB|IR|2|
 12115|Dell Pettus|DB|NE|IR|2|
-12125|Mark Perry|DB|||2|
+12125|Mark Perry|DB|SEA||2|
 12131|Bryan Hudson|OL|NYG||2|
 12132|Josh Wallace|DB|LAR||2|
 12137|Charles Woods|CB|NE||2|
@@ -1905,11 +1905,11 @@
 12502|Gunnar Helm|TE|TEN||1|
 12503|Isaiah Bond|WR|CLE||1|
 12504|Kaleb Johnson|RB|GB||1|
-12505|Jalen Royals|WR|KC|Out|1|
+12505|Jalen Royals|WR|KC|IR|1|
 12506|Harold Fannin Jr.|TE|CLE|Questionable|1|
 12507|Omarion Hampton|RB|LAC||1|
 12508|Jaxson Dart|QB|NYG|IR|1|
-12509|Tre' Harris|WR|LAC||1|
+12509|Tre' Harris|WR|LAC|Questionable|1|
 12510|Jalen Milroe|QB|SEA||1|
 12512|Quinshon Judkins|RB|CLE||1|
 12514|Emeka Egbuka|WR|TB||1|
@@ -2378,7 +2378,7 @@
 13364|Cashius Howell|DL|CIN|IR|0|
 13365|Anthony Hill Jr.|LB|TEN||0|
 13366|Joshua Josephs|DL|WAS||0|
-13367|Colton Hood|DB|NYG|Questionable|0|
+13367|Colton Hood|DB|NYG||0|
 13368|Jermod McCoy|DB|LV|Questionable|0|
 13369|Brandon Cisse|DB|GB||0|
 13370|Chris Johnson|DB|MIA|Questionable|0|
@@ -2495,7 +2495,7 @@
 13492|Dani Dennis-Sutton|DE|GB||0|
 13493|Wesley Williams|DE|JAX||0|
 13494|Jimmy Rolder|LB|DET|IR|0|
-13495|Travis Burke|OT|LAC||0|
+13495|Travis Burke|OT|LAC|Questionable|0|
 13496|Devin Moore|CB|DAL||0|
 13497|Jalen Farmer|G|IND||0|
 13498|Drew Shelton|OT|DAL||0|
