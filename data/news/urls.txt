@@ -93,3 +93,4 @@ w13-preview-ben-thomas|lifeline
 w13-preview-harrison-beck|kicker
 w13-board|board
 w13-vance-jesse-hamish|lazarus
+w13-vance-card|locks

@@ -321,45 +321,43 @@ A fair line has no edge by definition. The edge comes from the person on the oth
 
 **4. At least one favorite loses.** Five favorites feels safe. All five winning happens 8.7% of the time. The other side wins 91.3%.
 =====
-slug: w13-vance-jesse-hamish
-url: lazarus
-type: feature
+slug: w13-vance-card
+url: locks
+alias: lazarus
+type: lines
 by: vance
-title: Hamish Beats the Commissioner Again. Write It Down.
-dek: The Calculator says it's a coin flip. I say Week 4 was a warning, the last two weeks were a trend, and Thursday night is a head start.
+title: Vance's Card, Week 13: Burn the Board
+dek: The Calculator posted his lines. Here's where he's wrong, which is most places, plus a lock you can take to the bank.
 week: 13
 kind: feature
-teams: 2,9
+teams: 9,6,4,10,8
 date: 2026-12-03 03:45
 ---
-Hamish wins this game. I'm not hedging, I'm not giving you a percentage, and I'm not checking with anybody first.
+The Calculator put out a board. Spreads, moneylines, a million simulations. Very nice. Very clean. Not one of those simulations has ever had its heart broken by a Monday night kicker.
 
-Let's start with the history, because somebody has to. Week 4. {t:9} is 0-3 and looks like he's playing with a roster he found in a parking lot. He puts up 123.9 and beats Jesse by 16.5. It was his only win in the first seven weeks. Seven weeks! One win! And it came against the Commissioner. We all remember Week 4. Some of us remember it more than others.
+I'm taking his lines and picking every game, because that's what a man does. All lines are his. All the guts are mine.
 
-Now look at the last two weeks, Commish. You put up 92.86 and 83.04. The guy who hung 174.64 on Beck in Week 10 has disappeared, and somebody who scores like a 4-8 team has been logging in with your password. Meanwhile, Lazarus over here went 141.56 and 113.22.
+## The games
 
-Yes, Lazarus. He was 1-6. He was dead. Now he's 5-7 and he wants your bye.
+**Hamish +1.6 over Jesse.** Lazarus. The man was 1-6 and buried, and now he's 5-7 and coming for the Commissioner's bye. He beat Jesse in Week 4 when he had nothing. He has Mahomes and Corum in Thursday night's game, and Jesse doesn't have anybody in it. Commish, buddy, you scored 92.86 and 83.04 the last two weeks. I'm not betting on that. The Calculator likes Hamish here too. He got there with math. I got there with my heart.
 
-## The Calculator has thoughts
+**Jason +270 over Sammy.** Yes, the 20-point underdog. Sammy is in first place with Burrow listed as questionable and Henry on bye, and he spent his Wednesday collecting other teams' trash. Jason has the top-projected player in the league in Gibbs, who put 45.7 on Jesse a week ago. One more of those and the first-place team is sweating out the bye. Villains fall. That's how stories work.
 
-The Calculator says Jesse is a 52.2% favorite. Fifty-two point two. You know what 52.2% is? That's a coin flip in a nicer suit. The Calculator would tell you a guy walking into a burning building has a 52.2% chance of walking out and then ask why you look upset.
+**Nick +101 over Zack.** Nick is 4-8 and eliminated. You know who's dangerous? A man with nothing to lose and a chance to ruin your week. Zack is 6-6 and still not technically in. Spoiler season is open.
 
-Here's what the Calculator's spreadsheet can't measure. One team is playing for a bye. The other team is playing for his life. Jesse's bye odds are 60.4% if he wins and 8.9% if he loses. Hamish's season is basically on the line twice, this week and next. I'll take the man with nothing to lose every time.
+**Thomas -13.3 over Ben.** Ben, buddy. You played an entire week without a kicker. You've got four guys listed as questionable. Thomas is 5-7 and changed quarterbacks twice in two weeks because he's desperate, and I respect desperate. Thomas covers.
 
-## Three reasons Hamish wins, ranked
+**Beck +11.3 over Harrison.** A man without a kicker on his roster does not deserve a bye. I said it. Beck is 3-9 with nothing left but spite, and spite has Walker and Rice going Thursday night.
 
-**3. Monday night is a wash.** Hamish has {p:6786} in Dallas-Seattle. Jesse has his kicker in it. That's not a matchup, that's an insult to Lamb.
+## The props
 
-**2. The roster is different now.** This is not the Week 4 team. Hamish blew it up. Lamb, {p:11586}, Hockenson, Deebo. He's been on the phone more than Dunn.
+- **Highest score of the week: Hamish +987.** Lazarus doesn't just win. He wins loud.
+- **Lowest score of the week: Ben +443.** See above. Kicker. Questionables. It writes itself.
+- **Someone scores 150: Yes +272.** It's December. Somebody's going nuclear.
+- **All five favorites win: No.** I just picked four underdogs. Obviously no.
 
-**1. Thursday night.** Hamish has {p:4046} and Corum in Kansas City at the Rams. Jesse has nobody in that game. By the time Jesse's guys wake up Sunday, Hamish could already be up 30. You want to talk about pressure? Try checking your phone Sunday morning and seeing that.
+## The lock
 
-## A word to the Commissioner
+**Hamish +1.6.** Bet the house. Bet the Calculator's house. He has a cat named Variance; he'll be fine.
 
-Jesse, buddy. You run this league, and here I am picking against you in it. That's called journalism.
-
-And just so we're clear: I hope you go out there and score 140 and make me look stupid. I'll admit it once. Grudgingly. Then I'll never bring it up again.
-
-But you won't.
-
-**Vance's Verdict:** Hamish by 12, and the Commissioner spends Monday in the group chat explaining what a "projection" is.
+**Vance's Verdict:** Four underdogs, one lock, zero spreadsheets. If I go 5-0, I want a parade. If I go 0-5, this column never happened.
