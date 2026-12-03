@@ -1031,7 +1031,7 @@
 8290|Sauce Gardner|DB|IND||4|
 8293|Coby Bryant|DB|CHI|IR|4|
 8294|Bryan Cook|DB|CIN||4|
-8295|Zach Carter|DL|ARI|IR|4|
+8295|Zach Carter|DL|ARI||4|
 8296|Kaiir Elam|DB|LAC||4|
 8297|Jeremiah Moon|LB|||4|
 8303|Roger McCreary|DB|DET||4|
@@ -1319,7 +1319,7 @@
 10905|Brian Branch|DB|DET|Questionable|3|
 10906|JuJu Brents|DB|MIA|Questionable|3|
 10907|Joe Tippmann|OL|NYJ||3|
-10908|BJ Ojulari|DE|||3|
+10908|BJ Ojulari|DE|MIA||3|
 10909|Isaiah Foskey|DL|CIN||3|
 10910|Matthew Bergeron|OL|ATL|Questionable|3|
 10911|Derick Hall|DE|SEA||3|
@@ -1834,7 +1834,7 @@
 12151|Julian Hicks|WR|||2|
 12153|Donovan Jennings|OL|GB||2|
 12154|Messiah Swinson|TE|||2|
-12155|Nate Lynn|DL|||2|
+12155|Nate Lynn|DL|NYJ||2|
 12159|Hogan Hatten|LS|DET||2|
 12162|Ethan Driskell|OL|KC||2|
 12163|Ryan Rehkow|P|CIN||2|
