@@ -257,69 +257,54 @@ slug: w13-board
 url: board
 type: lines
 by: ortiz
-title: The Board, Week 13: Lines, Props and the Bets I Would Make Against You
-dek: Every line comes from a million simulations. No money changes hands. I checked.
+title: Four Bets the Group Chat Is Pricing Wrong
+dek: A fair line has no edge. Your feelings do. Here is where they are worth the most, per $100.
 week: 13
 kind: feature
-teams: 1,2,9,10,7
+teams: 9,2,7,8,1
 date: 2026-12-03 03:35
 ---
-These are fair lines. There is no house edge built in, because there is no house. Each number below is what the simulations say, converted into the format people seem to understand better than percentages.
+I am not going to list every line. A fair line is worth exactly nothing to bet, by definition. The money is in the gap between what the simulations say and what a person with a feeling would offer you.
 
-## The games
+Every number below is from a million simulated weeks. A standard bet at -110 needs to win 52.4% of the time to break even. Everything here clears that, some of it by a lot.
 
-| Game | Line | Money | O/U |
-|---|---|---|---|
-| Sammy / Jason | Sammy -20.3 | -270 | 231.9 |
-| Jesse / Hamish | Jesse -1.6 | -109 | 216.4 |
-| Zack / Nick | Zack -0.2 | -101 | 197.0 |
-| Ben / Thomas | Thomas -13.3 | -224 | 201.9 |
-| Harrison / Beck | Harrison -11.3 | -191 | 209.5 |
+## 1. Someone scores under 80: Yes
 
-The moneyline is the favorite's. The underdog's is the same number with a plus sign.
+**Fair price: -255. Wins 71.8%.**
 
-Harrison's line assumes he adds a kicker. He does not have one.
+An 80-point week feels like a disaster, so people treat it as rare. It is not. Across ten teams, the lowest score of the week has a median of 73.6. If anyone in this league offers you even money that somebody goes under 80, take it. Expected profit: **$43.60 per $100.**
 
-## The props
+This is the best bet on the board, and it will never feel like it.
 
-**Highest score of the week**
+## 2. Beck +11.5 over Harrison
 
-- Sammy +160 (38.5%)
-- Harrison +713 (12.3%)
-- Jesse +843 (10.6%)
-- Hamish +987 (9.2%)
-- Thomas +1011 (9.0%)
-- Jason +1090 (8.4%)
-- The other four combined: 12.0%
+**Covers 59.2% at Harrison's current roster.**
 
-**Lowest score of the week**
+Harrison is projected for 110.4, and the line follows that. But 110.4 assumes he adds a kicker, and he does not currently have one. At 104.0, the projection without one, Beck covers 59.2% of the time. That is **$13.00 per $100** at -110.
 
-- Ben +443 (18.4%)
-- Zack +580 (14.7%)
-- Nick +619 (13.9%)
-- Beck +669 (13.0%)
-- Sammy is the least likely, at 2.9%.
+This one has an expiration date. The moment Harrison picks up a kicker, it drops to 50.3%, which is a coin flip with a fee attached. Bet it early or not at all.
 
-**The rest**
+## 3. The field over Sammy for the high score
 
-- Someone scores 150 or more: Yes +272 (26.8%)
-- Someone breaks the league's single-game record: Yes +2731 (3.5%)
-- Someone scores under 80: Yes -255 (71.8%)
-- Jesse vs. Hamish decided by fewer than 10 points: Yes +272 (26.8%)
-- All five favorites win: Yes +1054 (8.7%)
-- Total points across the league: 1,056.5
+**Field wins 61.5%.**
 
-## The bets I would make against you
+Sammy is projected 15.7 points ahead of anyone else this week. That makes him the clear favorite for the week's high score, at 38.5%. It does not make him likely. Nine teams against one, and the nine win more often. At even money, **$23.00 per $100.**
 
-A fair line has no edge by definition. The edge comes from the person on the other side, who has a feeling. These are the bets I would take from the group chat.
+## 4. Hamish +5.5 over Jesse
 
-**1. Hamish +1.6.** You see a 7-5 team against a 5-7 team. I see a game projected to be decided by 1.6 points. Anyone giving me more than that, I take Hamish.
+**Covers 55.3%.**
 
-**2. Someone scores under 80: Yes.** An 80-point week feels like a disaster, so people assume it is rare. It happens in 71.8% of simulated weeks. The median lowest score is 73.6.
+If you set this line by record, 7-5 against 5-7, something like Jesse -5.5 sounds reasonable. The projections have it at 1.6 points. Hamish covers +5.5 in 55.3% of simulations. **$5.60 per $100** at -110.
 
-**3. The field over Sammy for the high score.** Sammy is the clear favorite, at 38.5%. He is still more likely not to post the week's best score than to post it. 61.5%.
+The smallest edge of the four, and the one I would most enjoy collecting.
 
-**4. At least one favorite loses.** Five favorites feels safe. All five winning happens 8.7% of the time. The other side wins 91.3%.
+## What I am not betting
+
+The fair line for Jesse vs. Hamish is Jesse -1.5. At that number, Hamish covers 49.9%. If someone offers it at -110, there is nothing there.
+
+Thomas -13.5 over Ben covers 49.7%. Also nothing.
+
+Total expected profit on the four at $100 each: $85.20.
 =====
 slug: w13-vance-card
 url: locks
@@ -333,31 +318,31 @@ kind: feature
 teams: 9,6,4,10,8
 date: 2026-12-03 03:45
 ---
-The Calculator put out a board. Spreads, moneylines, a million simulations. Very nice. Very clean. Not one of those simulations has ever had its heart broken by a Monday night kicker.
+The Calculator put out his numbers. A million simulations, four little bets. Very nice. Very clean. Not one of those simulations has ever had its heart broken by a Monday night kicker.
 
-I'm taking his lines and picking every game, because that's what a man does. All lines are his. All the guts are mine.
+He won't pick every game. I will, because that's what a man does. The lines are his. The guts are mine.
 
 ## The games
 
-**Hamish +1.6 over Jesse.** Lazarus. The man was 1-6 and buried, and now he's 5-7 and coming for the Commissioner's bye. He beat Jesse in Week 4 when he had nothing. He has Mahomes and Corum in Thursday night's game, and Jesse doesn't have anybody in it. Commish, buddy, you scored 92.86 and 83.04 the last two weeks. I'm not betting on that. The Calculator likes Hamish here too. He got there with math. I got there with my heart.
+**Hamish +1.5 over Jesse.** Lazarus. The man was 1-6 and buried, and now he's 5-7 and coming for the Commissioner's bye. He beat Jesse in Week 4 when he had nothing. He has Mahomes and Corum in Thursday night's game, and Jesse doesn't have anybody in it. Commish, buddy, you scored 92.86 and 83.04 the last two weeks. I'm not betting on that. The Calculator says there's no value at +1.5. Of course he does. He got there with math. I got there with my heart.
 
 **Jason +270 over Sammy.** Yes, the 20-point underdog. Sammy is in first place with Burrow listed as questionable and Henry on bye, and he spent his Wednesday collecting other teams' trash. Jason has the top-projected player in the league in Gibbs, who put 45.7 on Jesse a week ago. One more of those and the first-place team is sweating out the bye. Villains fall. That's how stories work.
 
-**Nick +101 over Zack.** Nick is 4-8 and eliminated. You know who's dangerous? A man with nothing to lose and a chance to ruin your week. Zack is 6-6 and still not technically in. Spoiler season is open.
+**Nick +100 over Zack.** The Calculator calls this a pick'em. Nick is 4-8 and eliminated. You know who's dangerous? A man with nothing to lose and a chance to ruin your week. Zack is 6-6 and still not technically in. Spoiler season is open.
 
-**Thomas -13.3 over Ben.** Ben, buddy. You played an entire week without a kicker. You've got four guys listed as questionable. Thomas is 5-7 and changed quarterbacks twice in two weeks because he's desperate, and I respect desperate. Thomas covers.
+**Thomas -13.5 over Ben.** Ben, buddy. You played an entire week without a kicker. You've got four guys listed as questionable. Thomas is 5-7 and changed quarterbacks twice in two weeks because he's desperate, and I respect desperate. Thomas covers.
 
-**Beck +11.3 over Harrison.** A man without a kicker on his roster does not deserve a bye. I said it. Beck is 3-9 with nothing left but spite, and spite has Walker and Rice going Thursday night.
+**Beck +11.5 over Harrison.** A man without a kicker on his roster does not deserve a bye. I said it. Beck is 3-9 with nothing left but spite, and spite has Walker and Rice going Thursday night.
 
 ## The props
 
-- **Highest score of the week: Hamish +987.** Lazarus doesn't just win. He wins loud.
-- **Lowest score of the week: Ben +443.** See above. Kicker. Questionables. It writes itself.
-- **Someone scores 150: Yes +272.** It's December. Somebody's going nuclear.
+- **Highest score of the week: Hamish +985.** Lazarus doesn't just win. He wins loud.
+- **Lowest score of the week: Ben +445.** See above. Kicker. Questionables. It writes itself.
+- **Someone scores 150: Yes +270.** It's December. Somebody's going nuclear.
 - **All five favorites win: No.** I just picked four underdogs. Obviously no.
 
 ## The lock
 
-**Hamish +1.6.** Bet the house. Bet the Calculator's house. He has a cat named Variance; he'll be fine.
+**Hamish +1.5.** Bet the house. Bet the Calculator's house. He has a cat named Variance; he'll be fine.
 
 **Vance's Verdict:** Four underdogs, one lock, zero spreadsheets. If I go 5-0, I want a parade. If I go 0-5, this column never happened.
