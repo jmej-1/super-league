@@ -121,7 +121,7 @@
 129|Kroy Biermann|LB|||12|DL,LB
 130|Eric Weems|WR|||13|
 260|Josh Johnson|QB|ARI||18|
-421|Matthew Stafford|QB|LAR||17|
+421|Matthew Stafford|QB|LAR|Questionable|17|
 439|JJ Jansen|LS|CAR||18|
 445|Thomas Morstead|P|TEN||17|
 525|Morgan Cox|LS|TEN||16|
