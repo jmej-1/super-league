@@ -191,7 +191,7 @@
 2393|Danielle Hunter|DE|HOU|Doubtful|11|DL,LB
 2427|Za'Darius Smith|LB|ATL||11|DL,LB
 2449|Stefon Diggs|WR|WAS||11|
-2468|Bradley Pinion|P|MIA|Questionable|11|
+2468|Bradley Pinion|P|MIA|Out|11|
 2469|Joe Cardona|LS|LAR||11|
 2471|Michael Burton|RB|CLE|IR|11|
 2505|Darren Waller|TE|CAR|Questionable|11|
@@ -630,7 +630,7 @@
 6817|Noah Igbinoghene|CB|CLE||6|
 6818|Nnamdi Madubuike|DT|BAL|Out|6|
 6819|Michael Pittman Jr.|WR|PIT|Questionable|6|
-6821|Austin Jackson|T|MIA|Questionable|6|OL,OT
+6821|Austin Jackson|T|MIA|Out|6|OL,OT
 6825|Neville Gallimore|DT|CHI||6|
 6826|Cole Kmet|TE|CHI|IR|6|
 6828|A.J. Dillon|RB|PHI||6|
@@ -1430,7 +1430,7 @@
 11050|DeMarcco Hellams|DB|ATL|Questionable|3|
 11051|Ethan Evans|P|LAR|Questionable|3|
 11052|Jaylon Jones|DB|TEN||3|
-11056|Jared Wayne|WR|MIA|Questionable|3|
+11056|Jared Wayne|WR|MIA|Out|3|
 11058|Blake Grupe|K|LAR|IR|3|
 11062|Ali Gaye|DE|HOU|IR|3|
 11065|Adrian Martinez|QB|SEA||3|
