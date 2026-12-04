@@ -1428,7 +1428,7 @@
 11045|Andrew Vorhees|OL|ATL||3|
 11049|Jovaughn Gwyn|OL|BAL|IR|3|
 11050|DeMarcco Hellams|DB|ATL|Questionable|3|
-11051|Ethan Evans|P|LAR||3|
+11051|Ethan Evans|P|LAR|Questionable|3|
 11052|Jaylon Jones|DB|TEN||3|
 11056|Jared Wayne|WR|MIA|Questionable|3|
 11058|Blake Grupe|K|LAR|IR|3|
