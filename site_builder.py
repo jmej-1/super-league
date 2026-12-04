@@ -2583,10 +2583,10 @@ class Site:
               f'{stat("Waiver and FA moves", str(n_mv), "completed adds")}{stat("All-time xWins", f"{s_.xw[r]:.1f}", f"luck {s_.W0[r] - s_.xw[r]:+.1f} wins")}{stat("Dead lineup spots", str(sum(len(s_.dead_spots(w, r)) for w in s.weeks)), "empty, on bye or ruled out")}</div>'
               '')
         my_picks = sorted([(i, v) for (x, i), v in pick.items() if x == r], key=lambda kv: -kv[1][0])[:5]
-        picks_t = ("".join(f'<tr><td class="rk">{k}</td><td><b>{s_.pa(i, nm(i))}</b><small>{v[1]} start{"" if v[1] == 1 else "s"}, {v[2] / max(v[1], 1):.1f} avg</small></td><td class="r big pos">{v[0]:+.2f}</td></tr>' for k, (i, v) in enumerate(my_picks, 1))
+        picks_t = ("".join(f'<tr><td class="rk">{k}</td><td><b>{s_.pa(i, nm(i))}</b><small>{v[1]} start{"" if v[1] == 1 else "s"}, {v[2] / max(v[1], 1):.1f} avg</small></td><td class="r big {"pos" if v[0] > 0 else "neg" if v[0] < 0 else "muted"}">{v[0]:+.2f}</td></tr>' for k, (i, v) in enumerate(my_picks, 1))
                    or '<tr><td class="muted">No pickups started yet.</td></tr>')
         my_drops = sorted([d for d in dv if d["r"] == r], key=lambda d: -d["war"])[:5]
-        drops_t = ("".join(f'<tr><td class="rk">{k}</td><td><b>{s_.pa(d["i"], nm(d["i"]))}</b><small>Cut Week {d["w"]}. Since: {d["pts"]:.1f} pts, {d["g"]} game{"" if d["g"] == 1 else "s"}</small></td><td class="r big {"neg" if d["war"] > 0 else "muted"}">{d["war"]:+.2f}</td></tr>' for k, d in enumerate(my_drops, 1))
+        drops_t = ("".join(f'<tr><td class="rk">{k}</td><td><b>{s_.pa(d["i"], nm(d["i"]))}</b><small>Cut Week {d["w"]}. Since: {d["pts"]:.1f} pts, {d["g"]} game{"" if d["g"] == 1 else "s"}</small></td><td class="r big {"neg" if d["war"] > 0 else "muted"}">{-d["war"]:+.2f}</td></tr>' for k, d in enumerate(my_drops, 1))
                    or '<tr><td class="muted">No drops yet.</td></tr>')
         # ---- lineup report
         g = getattr(s, "grades", {})
@@ -2779,8 +2779,8 @@ class Site:
 <div class="tpanel" data-t="moves" hidden>
 <div class="grid2"><section><h2>Best trades <small>wins added, all-time</small></h2><table class="pt"><tbody>{best_tr}</tbody></table></section>
 <section><h2>Worst trades</h2><table class="pt"><tbody>{worst_tr}</tbody></table></section></div>
-<div class="grid2"><section><h2>Best pickups</h2><table class="pt"><tbody>{picks_t}</tbody></table></section>
-<section><h2>Worst drops</h2><table class="pt"><tbody>{drops_t}</tbody></table></section></div>
+<div class="grid2"><section><h2>Best pickups <small>wins added in his starts here</small></h2><table class="pt"><tbody>{picks_t}</tbody></table></section>
+<section><h2>Worst drops <small>wins given away: his WAR after the cut</small></h2><table class="pt"><tbody>{drops_t}</tbody></table></section></div>
 <div class="grid2"><section><h2>Best start/sit calls <small>close or against the projection, and it paid off</small></h2><table class="pt"><tbody>{best_calls}</tbody></table></section>
 <section><h2>Worst start/sit calls <small>the bench outscored the starter</small></h2><table class="pt"><tbody>{worst_calls}</tbody></table></section></div>
 <p class="note">Start/sit calls compare a starter with a benched player at the same position that week. A best call is one where the benched player was projected within 3 points of the starter, or higher. Every season in this league counts here. Season-by-season moves are under each season's Moves tab.</p>
@@ -2810,8 +2810,8 @@ class Site:
 <div class="tpanel" data-t="draft"><section><h2>{yr} draft</h2>{draft_t}</section></div>
 <div class="tpanel" data-t="moves">
 <section><h2>Trades</h2>{trades_t}</section>
-<div class="grid2"><section><h2>Best pickups</h2><table class="pt"><tbody>{picks_t}</tbody></table></section>
-<section><h2>Worst drops</h2><table class="pt"><tbody>{drops_t}</tbody></table></section></div>
+<div class="grid2"><section><h2>Best pickups <small>wins added in his starts here</small></h2><table class="pt"><tbody>{picks_t}</tbody></table></section>
+<section><h2>Worst drops <small>wins given away: his WAR after the cut</small></h2><table class="pt"><tbody>{drops_t}</tbody></table></section></div>
 <section><h2>Waiver and free-agent log</h2>{moves_t}</section>
 </div>
 <div class="tpanel" data-t="lineups">
