@@ -1616,7 +1616,7 @@ class Site:
                     for a in st:
                         if not ok(a, b) or a not in excl or fluke(a, b): continue
                         p = float((excl[b] > excl[a]).mean())               # A over B: the lineup with A beats the lineup with B
-                        parts.append(dict(a=a, p=p, ap=act[a], v=act[a] - act[b], wt=max(1 - p, 1e-6)))
+                        parts.append(dict(a=a, p=p, ap=act[a], v=(act[a] - act[b]) * (1 - p), raw=act[a] - act[b], wt=max(1 - p, 1e-6)))
                     if not parts: continue
                     tw = sum(x["wt"] for x in parts)
                     for x in parts: x["wt"] /= tw
