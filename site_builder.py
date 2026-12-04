@@ -1548,13 +1548,13 @@ class Site:
         cell = lambda n, v, side: (f'<div class="{side} gut">{n}' + (f'<small class="{"pos" if v > 0.005 else "neg" if v < -0.005 else "muted"}">({v:+.2f})</small>' if n else "") + '</div>')
         return cell(na, la, "a") + '<div class="k">Gut calls (wins added)</div>' + cell(nb, lb, "b")
     def startsit(s_):
-        """Start/sit calls. Every week, each healthy bench player who played is one decision: benching him is compared with every
-        starter he could have replaced (same position, or RB/WR/TE through the FLEX shuffle), each comparison weighted by how likely
-        that swap was. The odds come from the final pregame projections: the week is simulated with each player's score on a bell
-        curve around his projection (spreads fit to real teammate head-to-heads), and A-over-B is how often the lineup without B
-        beats the lineup without A. One comparison scores (starter's points - bench player's points) x (0.5 + 0.5 x the chance the
-        call went against the odds): every call counts at least half, a call against the odds up to full. Starting a player with no
-        game or no projection while a real option sat on the bench is a full miss. Weeks are measured against the league average."""
+        """Start/sit calls, no simulation. Each player's score is a bell curve around his final pregame projection (spread by position,
+        fit to real teammate head-to-heads). Benching b: with b added, the lineup drops whoever scores least among b and the starters he
+        could legally replace (same slot, or RB/WR/TE through the FLEX, leaving every slot filled); the chance he bumps starter a is
+        P(a is lowest of that group), one exact integral. Starting a: the chance he gets benched for bench player b is P(b is the best
+        bench option for his spot and a is lowest of b's group). Each call = sum of (chance of that swap) x (points gained), so expected
+        calls barely count and long shots that hit count nearly in full. Starting a player with no game or projection over a legal
+        healthy option is a full miss. Totals count each starter once; weeks are measured against the league average."""
         if getattr(s_, "_ss", None) is not None: return s_._ss
         import numpy as np, math
         from scipy.stats import norm
@@ -1601,42 +1601,58 @@ class Site:
                 act = {i: p for i, p in d["S"] + d["B"] if i != "0"}; st = [i for i, _ in d["S"] if i != "0"]; bn = [i for i, _ in d["B"] if i != "0"]
                 pool = [i for i in act if pj(w, i) > 0]
                 if not pool: continue
-                pos = [s.pos(i) for i in pool]; mu = np.array([pj(w, i) for i in pool]); sv = np.array([cv.get(p_, .7) * m * k for p_, m in zip(pos, mu)])
-                rng = np.random.default_rng(w * 100 + r); N = 600          # seeded per week and team: the same numbers every build
-                dr = np.maximum(mu + rng.normal(size=(N, len(pool))) * sv, -5)
-                excl = {pool[j]: np.array([s.best([(pool[x], pos[x], dr[n, x]) for x in range(len(pool)) if x != j])[0] for n in range(N)]) for j in range(len(pool))}
-                ok = lambda a, b: s.pos(a) == s.pos(b) or (s.pos(a) in FF and s.pos(b) in FF)
+                # each player's score is a bell curve around his projection (spread = position cv x projection x fitted k)
+                mu = {i: pj(w, i) for i in pool}; sg = {i: max(cv.get(s.pos(i), .7) * mu[i] * k, .5) for i in pool}
+                lo_ = min(mu[i] - 6 * sg[i] for i in pool); hi_ = max(mu[i] + 6 * sg[i] for i in pool); X = np.linspace(lo_, hi_, 3001)
+                f = {i: norm.pdf(X, mu[i], sg[i]) for i in pool}; F = {i: norm.cdf(X, mu[i], sg[i]) for i in pool}
+                def legal(ids):         # can these players all hold their own lineup slot (FLEX takes RB/WR/TE)?
+                    sl = s.slots; own = {}
+                    def put(i, seen):
+                        for j, okp in enumerate(sl):
+                            if s.pos(i) in okp and j not in seen:
+                                seen.add(j)
+                                if j not in own or put(own[j], seen): own[j] = i; return True
+                        return False
+                    return all(put(i, set()) for i in ids)
+                stp = [a for a in st if a in pool]
+                def G(b):               # starters b could have replaced and still left a legal lineup
+                    return [a for a in stp if legal([x for x in st if x != a] + [b]) and not fluke(a, b)]
                 def fluke(a, b):      # a starter who didn't play: no fault if the news came after B's game had already locked
                     if played(w, a): return False
                     ka, kb = ko(w, a), ko(w, b)
                     return bool(ka and kb and kb < ka - datetime.timedelta(minutes=90))
-                for b in bn:
-                    if b not in excl or not played(w, b): continue        # bye, out or didn't play: no decision to sit him
+                bnp = [b for b in bn if b in pool and played(w, b)]     # bench: bye, out or didn't play is no decision
+                GG = {b: G(b) for b in bnp}
+                surv = lambda ids: np.prod([1 - F[i] for i in ids], axis=0) if ids else np.ones_like(X)
+                # benching b: with b added, the lineup drops whoever scores least among b and the starters he could replace.
+                # chance he bumps starter a = P(a is the lowest of that group) = integral of f_a x every other one above it
+                for b in bnp:
+                    g_ = GG[b]
+                    if not g_: continue
                     parts = []
-                    for a in st:
-                        if not ok(a, b) or a not in excl or fluke(a, b): continue
-                        p = float((excl[b] > excl[a]).mean())               # A over B: the lineup with A beats the lineup with B
-                        parts.append(dict(a=a, p=p, ap=act[a], v=(act[a] - act[b]) * (1 - p), raw=act[a] - act[b], wt=max(1 - p, 1e-6)))
-                    if not parts: continue
-                    tw = sum(x["wt"] for x in parts)
-                    for x in parts: x["wt"] /= tw
-                    calls.append(dict(kind="sit", w=w, r=r, b=b, bp=act[b], v=sum(x["wt"] * x["v"] for x in parts), parts=sorted(parts, key=lambda x: -x["wt"]), out=False))
+                    for a in g_:
+                        pa = float(np.trapezoid(f[a] * surv([x for x in g_ if x != a] + [b]), X))
+                        parts.append(dict(a=a, p=pa, ap=act[a], v=pa * (act[a] - act[b]), wt=pa))
+                    calls.append(dict(kind="sit", w=w, r=r, b=b, bp=act[b], v=sum(x["v"] for x in parts), parts=sorted(parts, key=lambda x: -x["wt"]), out=False))
+                # starting a: he gets benched for bench player b when b is the best of the bench options for his spot
+                # and a is the lowest of b's group. Chance = integral over b's score x of f_b(x) x every other option below x
+                # x P(a is below x and below the rest of b's group)
+                dX = X[1] - X[0]
+                for a in stp:
+                    C_ = [b for b in bnp if a in GG[b]]
+                    if not C_: continue
+                    parts = []
+                    for b in C_:
+                        M = np.concatenate([[0], np.cumsum((f[a] * surv([x for x in GG[b] if x != a]))[1:] + (f[a] * surv([x for x in GG[b] if x != a]))[:-1]) * dX / 2])
+                        pb = float(np.trapezoid(f[b] * np.prod([F[x] for x in C_ if x != b], axis=0) * M if len(C_) > 1 else f[b] * M, X))
+                        parts.append(dict(a=a, b=b, p=pb, ap=act[a], bp=act[b], v=pb * (act[a] - act[b]), wt=pb))
+                    calls.append(dict(kind="start", w=w, r=r, a=a, ap=act[a], v=sum(x["v"] for x in parts), parts=sorted(parts, key=lambda x: -x["wt"]), out=False))
                 for a in st:                                                 # started a man with no game or projection over a real option
-                    if a in excl: continue
-                    alts = [b for b in bn if b in excl and played(w, b) and ok(a, b)]
+                    if a in pool: continue
+                    alts = [b for b in bnp if legal([x for x in st if x != a] + [b])]
                     if alts:
                         b = max(alts, key=lambda b: act[b])
-                        calls.append(dict(kind="start", w=w, r=r, a=a, ap=act[a], b=b, bp=act[b], v=act[a] - act[b], parts=[dict(a=a, b=b, p=0.0, ap=act[a], bp=act[b], v=act[a] - act[b], wt=1.0)], out=True))
-        # start calls: each starter, judged against every healthy bench player who could have taken his spot, each weighted by how likely
-        # that swap was (the same pairs as the sit calls, seen from the starter's side)
-        byst = defaultdict(list)
-        for c in calls:
-            if c["kind"] == "sit":
-                for x in c["parts"]: byst[(c["w"], c["r"], x["a"])].append(dict(x, b=c["b"], bp=c["bp"]))
-        for (w, r, a), L in byst.items():
-            tw = sum(max(1 - x["p"], 1e-6) for x in L)
-            parts = [dict(x, wt=max(1 - x["p"], 1e-6) / tw) for x in L]
-            calls.append(dict(kind="start", w=w, r=r, a=a, ap=L[0]["ap"], v=sum(x["wt"] * x["v"] for x in parts), parts=sorted(parts, key=lambda x: -x["wt"]), out=False))
+                        calls.append(dict(kind="start", w=w, r=r, a=a, ap=act[a], b=b, bp=act[b], v=act[a] - act[b], parts=[dict(a=a, b=b, p=1.0, ap=act[a], bp=act[b], v=act[a] - act[b], wt=1.0)], out=True))
         # one possible swap: starting A and benching B are the same decision, so the call lists show it once
         seen_ = set()
         for c in calls:
@@ -2916,7 +2932,7 @@ class Site:
 <section><h2>Start/sit <small>how well his lineup calls turned out</small></h2>{ss_stats}</section>
 <div class="grid2"><section><h2>Best start/sit calls</h2><table class="pt"><tbody>{best_calls}</tbody></table></section>
 <section><h2>Worst start/sit calls</h2><table class="pt"><tbody>{worst_calls}</tbody></table></section></div>
-<p class="note">Start/sit: every start and every benching is a move. Each start is the starter's points minus what the bench players who could have taken his spot scored, weighted by how likely each was to start instead (odds from the final pregame projections; same position, or RB/WR/TE through the FLEX). Each benching is the same, from the bench player's side. Each swap is then multiplied by the chance it went against the odds, so starting someone who was supposed to start counts for little and starting someone who was supposed to sit counts for a lot. The totals count every starter once. Starting a player with no game or projection counts against the best healthy option. Each week is measured against the league average. The percentages are each player's share of the call. Every season in this league counts here.</p>
+<p class="note">Start/sit: every start and every benching is a move, judged from the final pregame projections with no simulation. Benching a player counts each starter he could have legally replaced (same slot, or RB/WR/TE through the FLEX, with every slot still filled), times the exact chance the projections had him bumping that starter. Starting a player counts each bench player who could have taken his spot, times the chance that swap would have happened. The percentages are those chances; whatever is left is the chance the lineup stays as it was. So starting someone who was supposed to start counts for little, and starting someone who was supposed to sit counts for a lot. Starting a player with no game or projection over a healthy option counts in full. The totals count every starter once, and each week is measured against the league average. Every season in this league counts here.</p>
 </div>
 <div class="tpanel" data-t="history" hidden>
 <section><h2>Record vs. xRecord <small>wins and expected wins after every game, all-time</small></h2>{s_.luck_chart(luck_rows, f"{M[r]} all-time wins and xWins by game")}</section>
@@ -6183,7 +6199,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
             "Best GM": "Wins added by roster moves: draft, trades and waiver or free-agent moves, with every move graded the same way as trades. The same measure as the GM of the Year race.",
             "Most wins gained in a trade": "The most one team has gained from a single trade: its best lineup with the deal versus without it, in wins. The other side can gain too.",
             "Most lopsided trade": "The biggest gap between the two sides of one trade: the winner's wins gained minus the loser's.",
-            "Best start/sit call": "One decision: starting a player, minus what the bench players who could have taken his spot scored, or benching a player, minus what the starters he could have replaced scored. Each alternative is weighted by how likely it was to happen instead, and the points are multiplied by the chance the call went against the odds (from the final pregame projections), so expected calls barely count. Starting a player with no game or projection counts against the best healthy option.",
+            "Best start/sit call": "One move: starting a player or benching one. Each possible swap (same slot, or RB/WR/TE through the FLEX) counts its points gained times the exact chance the final pregame projections had that swap happening, so expected calls barely count and long shots that hit count nearly in full. Starting a player with no game or projection over a healthy option counts in full.",
             "Worst start/sit call": "One start or one benching, judged the same way. Negative: the decision cost points.",
             "Best start/sit week": "A team's lineup calls that week: every starter's points minus what his likely replacements scored, times the chance the call went against the odds, added up, minus the league average that week.",
             "Worst start/sit week": "A team's start/sit calls that week, added up, minus the league average that week.",
