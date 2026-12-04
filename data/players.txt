@@ -2383,7 +2383,7 @@
 13369|Brandon Cisse|DB|GB||0|
 13370|Chris Johnson|DB|MIA|Questionable|0|
 13371|Dillon Thieneman|DB|CHI||0|
-13372|R Mason Thomas|DL|KC||0|
+13372|R Mason Thomas|DL|KC|Questionable|0|
 13373|Caden Curry|DL|IND|IR|0|
 13374|Kayden McDonald|DL|HOU||0|
 13375|Sonny Styles|LB|WAS||0|
