@@ -2527,8 +2527,27 @@ class Site:
         trl_ = sorted([(x["pts"] / s.ppw, t, x) for t in s.trade_res for x in t["sides"] if x["r"] == r], key=lambda z: -z[0])
         trrow_ = lambda k, z: (f'<tr><td class="rk">{k}</td><td><b>{", ".join(s_.pa(i, nm(i)) for i in z[2]["got"])}</b><small>for {", ".join(nm(i) for i in z[2]["gave"])}, '
                                f'with {", ".join(E(s_.TN(y["r"])) for y in z[1]["sides"] if y["r"] != r)}, Week {z[1]["w"]}, {yr}</small></td><td class="r big {"pos" if z[0] > 0 else "neg"}">{z[0]:+.2f}</td></tr>')
-        best_tr = "".join(trrow_(k, z) for k, z in enumerate([z for z in trl_ if z[0] > 0][:5], 1)) or '<tr><td class="muted">No trade has paid off yet.</td></tr>'
-        worst_tr = "".join(trrow_(k, z) for k, z in enumerate([z for z in reversed(trl_) if z[0] < 0][:5], 1)) or '<tr><td class="muted">No trade has backfired yet.</td></tr>'
+        kb_ = min(5, (len(trl_) + 1) // 2)            # split his trades: the top half (up to 5) are the best, the rest (worst first, up to 5) the worst
+        best_tr = "".join(trrow_(k, z) for k, z in enumerate(trl_[:kb_], 1)) or '<tr><td class="muted">No trades yet.</td></tr>'
+        worst_tr = "".join(trrow_(k, z) for k, z in enumerate(list(reversed(trl_[kb_:]))[:5], 1)) or '<tr><td class="muted">Not enough trades yet.</td></tr>'
+        # start/sit calls: a starter and a benched player at the same position, both with a projection that week
+        calls_ = []
+        for w in s.weeks:
+            d = s.W[w][r]; SPw = getattr(s, "SP", {}).get(w, {})
+            for i, p in d["S"]:
+                for j, q in d["B"]:
+                    if "0" in (i, j) or s.pos(i) != s.pos(j) or i not in SPw or j not in SPw or SPw[j] <= 0: continue
+                    calls_.append((w, i, p, SPw[i], j, q, SPw[j]))
+        def call_rows(L, best):
+            seen, out = set(), []
+            for c in L:
+                if (c[0], c[1]) in seen or (c[0], c[4]) in seen: continue
+                seen |= {(c[0], c[1]), (c[0], c[4])}; out.append(c)
+                if len(out) == 5: break
+            return "".join(f'<tr><td class="rk">{k}</td><td><b>Started {s_.pa(c[1], nm(c[1]))} over {s_.pa(c[4], nm(c[4]))}</b><small>{fp(c[2])} to {fp(c[5])}. Projected {c[3]:.1f} to {c[6]:.1f}. '
+                           f'<a class="go" href="{s_.gurl_r(c[0], r, pre)}">Week {c[0]}, {yr}</a></small></td><td class="r big {"pos" if best else "neg"}">{"+" if best else "−"}{abs(c[2] - c[5]):.1f}</td></tr>' for k, c in enumerate(out, 1))
+        best_calls = call_rows(sorted([c for c in calls_ if c[6] >= c[3] - 3 and c[2] > c[5]], key=lambda c: -(c[2] - c[5])), True) or '<tr><td class="muted">None yet.</td></tr>'
+        worst_calls = call_rows(sorted([c for c in calls_ if c[5] > c[2]], key=lambda c: -(c[5] - c[2])), False) or '<tr><td class="muted">None yet.</td></tr>'
         trades_t = (f'<div class="scroll"><table><thead><tr><th class="c">Wk</th><th>With</th><th>Got</th><th>Gave</th><th class="r">Wins added</th></tr></thead><tbody>{"".join(tr)}</tbody></table></div>') if tr else '<p class="muted">No trades yet.</p>'
         mv = [a for a in s.awards if a["mvp"][1] == r]; lv = [a for a in s.awards if a["lvp"][1] == r]
         tm = Counter(); tlo = Counter()
@@ -2762,7 +2781,9 @@ class Site:
 <section><h2>Worst trades</h2><table class="pt"><tbody>{worst_tr}</tbody></table></section></div>
 <div class="grid2"><section><h2>Best pickups</h2><table class="pt"><tbody>{picks_t}</tbody></table></section>
 <section><h2>Worst drops</h2><table class="pt"><tbody>{drops_t}</tbody></table></section></div>
-<p class="note">Every season in this league counts here. Season-by-season moves are under each season's Moves tab.</p>
+<div class="grid2"><section><h2>Best start/sit calls <small>close or against the projection, and it paid off</small></h2><table class="pt"><tbody>{best_calls}</tbody></table></section>
+<section><h2>Worst start/sit calls <small>the bench outscored the starter</small></h2><table class="pt"><tbody>{worst_calls}</tbody></table></section></div>
+<p class="note">Start/sit calls compare a starter with a benched player at the same position that week. A best call is one where the benched player was projected within 3 points of the starter, or higher. Every season in this league counts here. Season-by-season moves are under each season's Moves tab.</p>
 </div>
 <div class="tpanel" data-t="history" hidden>
 <section><h2>Record vs. xRecord <small>wins and expected wins after every game, all-time</small></h2>{s_.luck_chart(luck_rows, f"{M[r]} all-time wins and xWins by game")}</section>
