@@ -383,3 +383,75 @@ All three upsets, together: **Jason, Hamish and Beck all win. Odds: +2150.** A $
 Will it hit? Probably not. Ortiz says it happens about 4% of the time. But nobody ever got a parade for taking the favorite.
 
 **Vance's Verdict:** Sammy loses, Hamish wins, and Marcus writes 800 words next week explaining why it was statistically unlikely.
+=====
+slug: w13-clinch
+url: clinch
+type: feature
+by: ortiz
+title: Who's In, Who's Out, and What Everyone Else Needs
+dek: Two weeks, six playoff spots, two byes. I ran every possible outcome. Four teams are already settled. Here's the math for the other six.
+week: 13
+kind: feature
+teams: 1,2,3,5,6,7,9,10
+date: 2026-12-04 00:45
+---
+Two weeks are left: Week 13 and Week 14, ten games. Six teams make the playoffs. The top two get a first-round bye. If two teams finish with the same record, the one with more total points wins the tiebreaker.
+
+Ten games with two possible results each makes 1,024 ways the rest of the regular season can go. I went through all 1,024 to see what is mathematically settled. Then I simulated the last two weeks 400,000 times, scores included, to get the odds. Thursday's game is already counted: Hamish has 25.2 points on the board, Beck 7.2, Nick 5.0 and Ben 4.9.
+
+## Already settled
+
+**In: Sammy, Ben and Harrison.** All three are 8-4. They make the playoffs in all 1,024 outcomes.
+
+**Out: Beck.** At 3-9, there is no path.
+
+**Nick** is not technically eliminated. He would need to win both games, finish 6-8, and outscore teams that are 150-plus points ahead of him. It happened in 0 of 400,000 simulations.
+
+## The playoff race
+
+**Jesse (7-5): one win clinches.** At 8-6, no more than five teams can finish with as many wins as him, so he is in regardless of points. Even at 0-2, he makes it 99.94% of the time. Missing would take Zack and Jason both winning out, plus Thomas or Hamish winning out and passing Jesse by well over 100 points.
+
+**Zack (6-6): one win is almost certainly enough.** With a win over either Nick or Sammy, he is in 99.98% of the time. The only way out at 7-7 is Jason winning out while Thomas also wins out and makes up a 110-point deficit. If Zack loses both, he is in 71.9% of the time.
+
+**Jason (6-6): Week 14 matters more than Week 13.** Win both and he is in, guaranteed. Otherwise:
+- Lose to Sammy, beat Hamish: 78.8%
+- Beat Sammy, lose to Hamish: 54.7%
+- Lose both: 2.0%
+
+Overall: 67.1%.
+
+**Thomas (5-7): has to win out.** Win both and he is in 74.4% of the time. Win one and it is about 7%. What decides it, if he does win out, is Jason. If Jason also wins out, Thomas's odds drop to 16.2%. If Jason wins one or none, Thomas is in at least 87% of the time, because Thomas leads Jason in points by 33.5. Overall: 25.9%.
+
+**Hamish (5-7): has to win out too.** Win both, over Jesse and Jason, and he is in 82.3% of the time. Lose to Jesse but beat Jason: 24.6%. Beat Jesse but lose to Jason: 0.02%. Of his two games, the one against Jason is the one that counts. Overall: 11.6%.
+
+## The bye race
+
+Five teams can still get a bye in practice. Two will.
+
+| Team | Bye chance |
+|---|---|
+| Sammy | 84.5% |
+| Harrison | 71.4% |
+| Jesse | 34.5% |
+| Ben | 8.4% |
+| Zack | 1.1% |
+
+**Sammy:** win both and the bye is clinched. Win either one and it is above 91%. Lose both: 18.8%.
+
+**Harrison:** win both, over Beck and Thomas, and it is clinched for practical purposes, 99.99%. Split the two: about 52%. Lose both: no bye.
+
+**Jesse:** he has to win both, over Hamish and Ben. If he does, he gets the bye 99.99% of the time, as long as Harrison does not also win out. If Harrison wins out too, Jesse's chance falls to 25.7%. If Sammy and Harrison both win out, it is 0. Win only one of the two: 6.5% at best.
+
+**Ben:** has to win out, over Thomas and Jesse. If he does, 84.6%. Anything less and it is effectively gone.
+
+The most likely bye pairs:
+- Sammy and Harrison: 56.2%
+- Sammy and Jesse: 24.3%
+- Harrison and Jesse: 10.0%
+- Everything else: 9.5%
+
+## The games that matter most
+
+Week 14's Jason vs. Hamish decides more playoff spots than any other game left. Week 14's Jesse vs. Ben decides more byes than any other.
+
+Teams whose seasons are fully decided: 4 of 10.

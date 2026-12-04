@@ -94,3 +94,4 @@ w13-preview-harrison-beck|kicker
 w13-board|board
 w13-vance-jesse-hamish|lazarus
 w13-vance-card|locks
+w13-clinch|clinch
