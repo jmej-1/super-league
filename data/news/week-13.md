@@ -265,7 +265,7 @@ Harrison wins 65.6% of the simulations at full strength. The kicker is worth abo
 
 Harrison is without {p:12527}, with the Raiders on bye.
 
-Beck is 3-9 and eliminated. He does have both {p:8151} (15.8) and {p:10229} (11.2) in Thursday's game, so roughly 27 of his points will be known early.
+Beck is 3-9 and eliminated. {p:10229} (11.2 projected) plays in Thursday's game, so some of his points will be known early.
 
 **What it is worth:** Harrison's odds of a first-round bye are 83.6% with a win and 35.4% with a loss.
 
@@ -368,7 +368,7 @@ Plus, Hamish has Mahomes and Corum in Thursday night's game. Jesse has nobody in
 
 Harrison doesn't have a kicker. Not a bad kicker. No kicker. Ortiz's number assumes he picks one up. If he doesn't, Beck's chances go up.
 
-Beck is 3-9 and eliminated, which means he has nothing to do this week except ruin someone's bye. He's got Walker and Rice in Thursday night's game. Spite is a powerful thing.
+Beck is 3-9 and eliminated, which means he has nothing to do this week except ruin someone's bye. Spite is a powerful thing.
 
 ## Bet 4: Ben puts up the lowest score of the week
 
