@@ -358,7 +358,7 @@ Every season needs a villain to lose a game he shouldn't. This is the week.
 
 Hamish was 1-6. Now he's won four of five, and he needs this one. Jesse is 7-5 and playing for a first-round bye, which is a nice thing to play for. Hamish is playing for his season.
 
-The Commissioner's last two scores: 92.86 and 83.04. Hamish's: 141.56 and 113.22. And the only game Hamish won in the first seven weeks? Week 4. Against Jesse.
+Jesse's last two scores: 92.86 and 83.04. Hamish's: 141.56 and 113.22. And the only game Hamish won in the first seven weeks? Week 4. Against Jesse.
 
 Plus, Hamish has Mahomes and Corum in Thursday night's game. Jesse has nobody in it. Hamish could be up 30 before Jesse's team plays a snap.
 
