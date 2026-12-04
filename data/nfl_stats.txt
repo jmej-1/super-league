@@ -2132,3 +2132,8 @@
 12|SF|sack=9;int=2;pts_allow=17;yds_allow=256
 12|TB|sack=2;pts_allow=38;yds_allow=494
 12|WAS|sack=1;int=4;fum_rec=1;def_td=1;pts_allow=17;yds_allow=315
+13|11624|rec_tgt=1;rec=1;rec_yd=5
+13|1466|rec_tgt=1
+13|4046|pass_att=4;pass_cmp=2;pass_yd=23
+13|8151|rec_tgt=1;rec=1;rec_yd=18
+13|LAR|yds_allow=23
