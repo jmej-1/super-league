@@ -24,4 +24,4 @@ except Exception:
 run = live or stale or os.environ.get("FORCE") == "1"
 print(f"run={int(run)} live={int(live)}")
 if os.environ.get("GITHUB_OUTPUT"):
-    open(os.environ["GITHUB_OUTPUT"], "a").write(f"run={int(run)}\n")
+    open(os.environ["GITHUB_OUTPUT"], "a").write(f"run={int(run)}\nlive={int(live)}\n")

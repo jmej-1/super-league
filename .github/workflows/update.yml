@@ -21,7 +21,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - name: Game on?
@@ -36,17 +36,24 @@ jobs:
           cache: pip
       - if: steps.gate.outputs.run == '1'
         run: pip install -r requirements.txt
-      - name: Pull Sleeper + ESPN, rebuild
+      - name: Pull Sleeper + ESPN, rebuild, commit (and keep going about every 10 minutes while a game is on)
         if: steps.gate.outputs.run == '1'
         env:
           CI: "1"
-        run: bash update.sh
-      - name: Commit the data
-        if: steps.gate.outputs.run == '1'
+        # GitHub only fires the 15-minute schedule every hour or two, so one run stays alive through the games itself.
         run: |
           git config user.name "super-league-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data
-          git diff --cached --quiet && exit 0
-          git commit -m "Auto update $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
+          stop=$(( $(date +%s) + 5*3600 + 30*60 ))
+          while :; do
+            bash update.sh || true
+            git add data
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Auto update $(date -u +%Y-%m-%dT%H:%MZ)"
+              for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin main && git push -q && break; sleep 5; done
+            fi
+            live=$(python3 ci_gate.py | sed -n 's/.*live=\([01]\).*/\1/p')
+            [ "$live" = "1" ] && [ $(date +%s) -lt $stop ] || break
+            sleep 540
+            git pull -q --rebase --autostash -X theirs origin main || true
+          done
