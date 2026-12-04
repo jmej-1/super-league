@@ -184,7 +184,7 @@ class Ctx:
         s.R = sorted(s.M)
         s.last = max(s.weeks); s.nxt = s.last + 1
         s.pos = lambda i: s.PL.get(i, {}).get("pos") or "DEF"
-        s.nm = lambda i: (i + " DEF") if not i.isdigit() else s.PL.get(i, {}).get("name", "#" + i)
+        s.nm = lambda i: (i + " DEF") if not i.isdigit() else s.PL.get(i, {}).get("name", "#" + i) + (" (R)" if s.PL.get(i, {}).get("exp") == 0 else "")     # rookies: "Name (R)"
         s.slots = [s.L["flex"] if x == "FLEX" else {x} for x in s.L["lineup"]]
         s.dpick = {d["id"]: d["pick"] for d in s.draft}
         s.dby = {d["id"]: d["r"] for d in s.draft}
