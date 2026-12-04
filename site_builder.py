@@ -1616,7 +1616,7 @@ class Site:
                     for a in st:
                         if not ok(a, b) or a not in excl or fluke(a, b): continue
                         p = float((excl[b] > excl[a]).mean())               # A over B: the lineup with A beats the lineup with B
-                        parts.append(dict(a=a, p=p, ap=act[a], v=(act[a] - act[b]) * (0.5 + 0.5 * (1 - p)), bold=(act[a] - act[b]) * (1 - p), wt=max(1 - p, 1e-6)))
+                        parts.append(dict(a=a, p=p, ap=act[a], v=act[a] - act[b], wt=max(1 - p, 1e-6)))
                     if not parts: continue
                     tw = sum(x["wt"] for x in parts)
                     for x in parts: x["wt"] /= tw
@@ -1626,7 +1626,7 @@ class Site:
                     alts = [b for b in bn if b in excl and played(w, b) and ok(a, b)]
                     if alts:
                         b = max(alts, key=lambda b: act[b])
-                        calls.append(dict(kind="start", w=w, r=r, a=a, ap=act[a], b=b, bp=act[b], v=act[a] - act[b], parts=[dict(a=a, b=b, p=0.0, ap=act[a], bp=act[b], v=act[a] - act[b], bold=act[a] - act[b], wt=1.0)], out=True))
+                        calls.append(dict(kind="start", w=w, r=r, a=a, ap=act[a], b=b, bp=act[b], v=act[a] - act[b], parts=[dict(a=a, b=b, p=0.0, ap=act[a], bp=act[b], v=act[a] - act[b], wt=1.0)], out=True))
         # start calls: each starter, judged against every healthy bench player who could have taken his spot, each weighted by how likely
         # that swap was (the same pairs as the sit calls, seen from the starter's side)
         byst = defaultdict(list)
@@ -1637,25 +1637,23 @@ class Site:
             tw = sum(max(1 - x["p"], 1e-6) for x in L)
             parts = [dict(x, wt=max(1 - x["p"], 1e-6) / tw) for x in L]
             calls.append(dict(kind="start", w=w, r=r, a=a, ap=L[0]["ap"], v=sum(x["wt"] * x["v"] for x in parts), parts=sorted(parts, key=lambda x: -x["wt"]), out=False))
-        # how notable each call was: the same swaps scored only on boldness, (points gained) x (chance it went against the odds), so a lock
-        # that boomed or a scrub left on the bench barely registers. The best/worst call lists use this; totals use every decision.
+        # one possible swap: starting A and benching B are the same decision, so the call lists show it once
         seen_ = set()
         for c in calls:
-            c["bold"] = sum(x["wt"] * x["bold"] for x in c["parts"])
             if len(c["parts"]) == 1:          # one possible swap: starting A and benching B are the same decision, so it is listed once
                 x = c["parts"][0]; key = (c["w"], c["r"], c.get("a") or x.get("a"), c.get("b") or x.get("b"))
                 c["dup"] = key in seen_; seen_.add(key)
             else: c["dup"] = False
         wk = defaultdict(float)
         for c in calls:
-            if not c["dup"]: wk[(c["w"], c["r"])] += c["v"]
+            if c["kind"] == "start": wk[(c["w"], c["r"])] += c["v"]   # exact points: every starter vs. who would likely have played instead, once each
         mean = {w: sum(wk[(w, r)] for r in s.R) / len(s.R) for w in s.weeks}
         adj = {(w, r): wk[(w, r)] - mean[w] for w in s.weeks for r in s.R}
         season = {r: sum(adj[(w, r)] for w in s.weeks) for r in s.R}
-        # a player: his start calls (times he was started over someone) and sit calls (times he was benched), each pair scored on boldness:
+        # (stc/sic/pr kept empty: start/sit is a manager stat only)
         # (starter's points - bench player's) x the chance the call went against the odds, so locks and scrubs barely register
         stc = defaultdict(float); sic = defaultdict(float); pr = defaultdict(lambda: defaultdict(float))
-        pairs = [dict(w=c["w"], r=c["r"], a=x["a"], ap=x["ap"], b=c["b"], bp=c["bp"], p=x["p"], bold=x["bold"], out=c["out"]) for c in calls if c["kind"] == "sit" or c["out"] for x in c["parts"]]
+        pairs = [dict(w=c["w"], r=c["r"], a=x["a"], ap=x["ap"], b=c["b"], bp=c["bp"], p=x["p"], out=c["out"]) for c in calls if c["kind"] == "sit" or c["out"] for x in c["parts"]]
         s_._ss = dict(calls=calls, pairs=pairs, adj=adj, season=season, n={r: sum(1 for c in calls if c["r"] == r and not c["dup"]) for r in s.R}, k=k, stc=stc, sic=sic, pr=pr)
         return s_._ss
     def pair_line(s_, c):
@@ -2121,8 +2119,8 @@ class Site:
         for c in SS_["calls"]:
             if c["dup"]: continue
             a_, b_ = s_.game_of.get((c["w"], c["r"]), (c["r"], c["r"])); o_ = b_ if c["r"] == a_ else a_; ug_ = s_.gurl(c["w"], a_, b_, "")
-            if c["bold"] > 0: add("m_ssbest", c["bold"], f'{c["bold"]:+.1f}', c["r"], [c["r"]], p=c["a"] if c["kind"] == "start" else c["b"], o=o_, w=c["w"], u=ug_, x=s_.ss_line(c, 2))
-            if c["bold"] < 0: add("m_ssworst", -c["bold"], f'{c["bold"]:+.1f}', c["r"], [c["r"]], p=c["a"] if c["kind"] == "start" else c["b"], o=o_, w=c["w"], u=ug_, x=s_.ss_line(c, 2))
+            if c["v"] > 0: add("m_ssbest", c["v"], f'{c["v"]:+.1f}', c["r"], [c["r"]], p=c["a"] if c["kind"] == "start" else c["b"], o=o_, w=c["w"], u=ug_, x=s_.ss_line(c, 2))
+            if c["v"] < 0: add("m_ssworst", -c["v"], f'{c["v"]:+.1f}', c["r"], [c["r"]], p=c["a"] if c["kind"] == "start" else c["b"], o=o_, w=c["w"], u=ug_, x=s_.ss_line(c, 2))
         for (w, r), v in SS_["adj"].items():
             a_, b_ = s_.game_of.get((w, r), (r, r)); o_ = b_ if r == a_ else a_
             add("g_ss", v, f"{v:+.1f}", r, [r], o=o_, w=w, u=s_.gurl(w, a_, b_, ""), x="start/sit vs. the league average that week")
@@ -2671,14 +2669,14 @@ class Site:
         ss_rk = sorted(s.R, key=lambda x: -SSd["season"][x]).index(r) + 1
         def call_rows(L, best):
             return "".join(f'<tr><td class="rk">{k}</td><td><b>{s_.ss_line(c, 3)}</b><small><a class="go" href="{s_.gurl_r(c["w"], r, pre)}">Week {c["w"]}, {yr}</a></small></td>'
-                           f'<td class="r big {"pos" if c["bold"] > 0 else "neg"}">{c["bold"]:+.1f}</td></tr>' for k, c in enumerate(L, 1))
+                           f'<td class="r big {"pos" if c["v"] > 0 else "neg"}">{c["v"]:+.1f}</td></tr>' for k, c in enumerate(L, 1))
         mp_ = [c for c in SSd["pairs"] if c["r"] == r]
         def pair_rows(L):
             return "".join(f'<tr><td class="rk">{k}</td><td><b>Started {s_.pa(c["a"], nm(c["a"]))} ({fp(c["ap"])}) over {s_.pa(c["b"], nm(c["b"]))} ({fp(c["bp"])})</b>'
                            f'<small>{"No game or projection. " if c["out"] else f"Projections made it a {c["p"] * 100:.0f}% call. "}<a class="go" href="{s_.gurl_r(c["w"], r, pre)}">Week {c["w"]}, {yr}</a></small></td>'
-                           f'<td class="r big {"pos" if c["bold"] > 0 else "neg"}">{c["bold"]:+.1f}</td></tr>' for k, c in enumerate(L, 1))
-        best_calls = call_rows(sorted([c for c in mine_ if c["bold"] > 0 and not c["dup"]], key=lambda c: -c["bold"])[:5], True) or '<tr><td class="muted">None yet.</td></tr>'
-        worst_calls = call_rows(sorted([c for c in mine_ if c["bold"] < 0 and not c["dup"]], key=lambda c: c["bold"])[:5], False) or '<tr><td class="muted">None yet.</td></tr>'
+                           f'<td class="r big {"pos" if c["v"] > 0 else "neg"}">{c["v"]:+.1f}</td></tr>' for k, c in enumerate(L, 1))
+        best_calls = call_rows(sorted([c for c in mine_ if c["v"] > 0 and not c["dup"]], key=lambda c: -c["v"])[:5], True) or '<tr><td class="muted">None yet.</td></tr>'
+        worst_calls = call_rows(sorted([c for c in mine_ if c["v"] < 0 and not c["dup"]], key=lambda c: c["v"])[:5], False) or '<tr><td class="muted">None yet.</td></tr>'
         ss_stats = (f'<div class="stats"><div class="stat"><span class="k">Start/sit</span><span class="v">{SSd["season"][r]:+.1f}</span><span class="w">vs. the league average, {ss_rk}{"st" if ss_rk == 1 else "nd" if ss_rk == 2 else "rd" if ss_rk == 3 else "th"} of {len(s.R)}</span></div>'
                     f'<div class="stat"><span class="k">Calls</span><span class="v">{len(mine_)}</span><span class="w">starts and benchings judged</span></div>'
                     f'<div class="stat"><span class="k">Paid off</span><span class="v">{sum(1 for c in mine_ if c["v"] > 0 and not c["dup"])}-{sum(1 for c in mine_ if c["v"] < 0 and not c["dup"])}</span><span class="w">calls that paid off vs. backfired</span></div></div>')
@@ -2918,7 +2916,7 @@ class Site:
 <section><h2>Start/sit <small>how well his lineup calls turned out</small></h2>{ss_stats}</section>
 <div class="grid2"><section><h2>Best start/sit calls</h2><table class="pt"><tbody>{best_calls}</tbody></table></section>
 <section><h2>Worst start/sit calls</h2><table class="pt"><tbody>{worst_calls}</tbody></table></section></div>
-<p class="note">Start/sit: every start and every benching of a healthy player is one decision. A start is judged against everyone on the bench who could have taken his spot, and a benching against everyone started who he could have replaced (same position, or RB/WR/TE through the FLEX), each weighted by how likely that swap was, with odds from the final pregame projections. Every decision counts at least half, and up to full when it went against the odds. When there was only one possible swap, the start and the benching are one decision and count once. The best and worst calls are ranked on boldness: points gained times the chance it went against the odds. Each week is measured against the league average. The percentages are each player's share of the call. Every season in this league counts here.</p>
+<p class="note">Start/sit, in real fantasy points. Each start is the starter's points minus what the bench players who could have taken his spot scored, weighted by how likely each was to start instead (odds from the final pregame projections; same position, or RB/WR/TE through the FLEX). Each benching is the same, from the bench player's side. The totals count every starter once, so they add up to points actually gained or lost. Starting a player with no game or projection counts against the best healthy option. Each week is measured against the league average. The percentages are each player's share of the call. Every season in this league counts here.</p>
 </div>
 <div class="tpanel" data-t="history" hidden>
 <section><h2>Record vs. xRecord <small>wins and expected wins after every game, all-time</small></h2>{s_.luck_chart(luck_rows, f"{M[r]} all-time wins and xWins by game")}</section>
@@ -6185,11 +6183,11 @@ def bundle(files, s, logo_dir, font_dir, site=None):
             "Best GM": "Wins added by roster moves: draft, trades and waiver or free-agent moves, with every move graded the same way as trades. The same measure as the GM of the Year race.",
             "Most wins gained in a trade": "The most one team has gained from a single trade: its best lineup with the deal versus without it, in wins. The other side can gain too.",
             "Most lopsided trade": "The biggest gap between the two sides of one trade: the winner's wins gained minus the loser's.",
-            "Best start/sit call": "One decision: starting a player, judged against everyone on the bench who could have taken his spot, or benching a player, judged against everyone started who he could have replaced, each swap weighted by how likely it was (odds from the final pregame projections). Scored on how bold it was: points gained times the chance the call went against the odds, so starting a lock who went off barely counts. Starting a player with no game or projection over a real option counts in full.",
+            "Best start/sit call": "One decision, in real fantasy points: starting a player, minus what the bench players who could have taken his spot scored, or benching a player, minus what the starters he could have replaced scored. Each alternative is weighted by how likely it was to happen instead, with odds from the final pregame projections. Starting a player with no game or projection counts against the best healthy option.",
             "Worst start/sit call": "One start or one benching, judged the same way. Negative: the decision cost points.",
-            "Best start/sit week": "A team's start/sit calls that week, added up, minus the league average that week.",
+            "Best start/sit week": "Points gained by a team's lineup calls that week: every starter's points minus what his likely replacements scored, added up, minus the league average that week.",
             "Worst start/sit week": "A team's start/sit calls that week, added up, minus the league average that week.",
-            "Best start/sit season": "Every start/sit call of the season, each week measured against the league average. Odds come from the final pregame projections, with spreads fit to how often projected favorites really won.",
+            "Best start/sit season": "Points gained by lineup calls over the season, each week measured against the league average. Odds come from the final pregame projections, with spreads fit to how often projected favorites really won.",
             "Worst start/sit season": "Every start/sit call of the season, each week measured against the league average.",
             "Best start calls": "Every time he was started over a bench player who could have taken his spot: (his points minus the bench player's) times the chance that call went against the projections, each swap weighted by how likely it was. Locks barely count; bold starts that paid off count most.",
             "Worst start calls": "Every time he was started over a bench player who could have taken his spot, scored on how bold the call was and how it turned out. Negative: the bench outscored him.",
