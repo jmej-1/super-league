@@ -50,12 +50,30 @@ url: metcalf
 type: waivers
 by: dunn
 title: DK Metcalf Lands on His Fourth Team. Ben Rehires the Kicker He Fired.
-dek: Updated 7 p.m. Wednesday. Thomas cuts his second quarterback in two weeks, Sammy grabs another castoff, and Zack still hasn't picked up the phone.
+dek: Final update, 7:35 p.m. Thursday. The busiest window of the week came and went without a single move. Harrison still has no kicker. Zack still hasn't called.
 week: 13
 kind: feature
 teams: 1,5,9,10,6
 date: 2026-12-02 03:45
 ---
+## Final update, 7:35 p.m. Thursday
+
+Nothing.
+
+Thursday, noon to 6 p.m., is the busiest stretch of the week in this league. Not this week. Zero moves since Sammy's at 5:01 p.m. Wednesday. It's only the fourth Thursday all season without a single pickup before kickoff.
+
+Here's who that silence belongs to, as of an hour before the Chiefs and Rams kick off.
+
+- **Harrison** still has no kicker. Not a bad one. None. His projection assumes he finds one. Marcus Ortiz, who does the numbers here, made Beck +11.5 one of {s:board|his four best bets} because of it, and said the edge disappears the moment Harrison adds one. So far, it hasn't.
+- **Zack** never picked up the phone. He's 6-6, without {p:6813} this week, and carrying 12 players on a 14-man roster. That's two open spots in a week he needs a win to lock up a playoff spot.
+- **Sammy** is down to 13 after his Wednesday shopping spree.
+
+Final count for the week: four waiver claims, six free-agent moves, and nothing at all on the day this league usually does its business.
+
+Read between the lines: the bubble teams are done shopping. Now they find out if what they've got is enough.
+
+That's the last update for Week 13. Phones are still on.
+
 ## Update, 7 p.m. Wednesday
 
 Four more moves since the overnight report. One of the bubble phones finally rang.
@@ -125,11 +143,11 @@ As of the 3:45 a.m. report, the teams fighting for the last two playoff spots al
 
 ## What's coming
 
-If this league holds to form, Thursday is the big day. Of 147 free-agent pickups this season, 95 have come on Wednesday or Thursday. The busiest window of the whole week is Thursday, noon to 6 p.m. After Thursday's kickoff it nearly dies: 52 pickups across Friday through Tuesday combined.
+Going into the week, the history said Thursday would be the big day. Of 147 free-agent pickups this season, 95 have come on Wednesday or Thursday. The busiest window of the whole week is Thursday, noon to 6 p.m. After Thursday's kickoff it nearly dies: 52 pickups across Friday through Tuesday combined.
 
 The waiver order has reset. Jason, Harrison, Beck and Hamish sit at the top. Sammy and Ben go to the back.
 
-Developing. Phones are on.
+Then Thursday came, and nobody moved. See the top of this story.
 =====
 slug: w13-preview-sammy-jason
 url: unsafe
