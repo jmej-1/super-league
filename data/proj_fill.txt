@@ -1,0 +1,8 @@
+# week|player_id|projection  Final pregame projections (half-PPR) for players Sleeper left unprojected though they were healthy and played.
+# Sources: public pregame projections (Dimers, FantasySP, FantasyPros, Fantasy Life, StatPick), converted to this league's scoring.
+4|7564|16.5
+4|4866|13.5
+4|11635|8.2
+6|2133|10.0
+8|13287|9.5
+9|10232|10.0
