@@ -2137,10 +2137,10 @@
 13|11624|rec_tgt=4;rec=3;rec_yd=55
 13|13337|rush_att=1;rush_yd=-2;rec_tgt=3;rec=3;rec_yd=32
 13|1466|rec_tgt=7;rec=3;rec_yd=14;rec_2pt=1
-13|4046|pass_att=43;pass_cmp=28;pass_yd=315;pass_int=2;pass_2pt=1;rush_att=2;rush_yd=17
+13|4046|pass_att=43;pass_cmp=28;pass_yd=315;pass_int=2;pass_2pt=1;rush_att=5;rush_yd=26
 13|421|pass_att=22;pass_cmp=14;pass_yd=126;pass_td=1;rush_att=3;rush_yd=12
 13|8150|rush_att=4;rush_yd=14;rec_tgt=2;rec=1;rec_yd=1
 13|8151|rush_att=20;rush_yd=60;rush_td=1;rec_tgt=3;rec=3;rec_yd=40
 13|9500|rec_tgt=10;rec=8;rec_yd=86
 13|KC|sack=3;pts_allow=10;yds_allow=238
-13|LAR|int=2;pts_allow=17;yds_allow=390
+13|LAR|int=2;pts_allow=17;yds_allow=399

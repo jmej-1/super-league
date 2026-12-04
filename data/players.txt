@@ -256,7 +256,7 @@
 3678|Wil Lutz|K|DEN||10|
 3882|Zach Wood|LS|NO||10|DL,LS
 3888|Lucas Patrick|G|WAS|Questionable|10|OG,OL
-3973|Myles Garrett|DE|LAR||9|
+3973|Myles Garrett|DE|LAR|Questionable|9|
 3976|Mitchell Trubisky|QB|TEN||9|
 4017|Deshaun Watson|QB|CLE|IR|9|
 4018|Joe Mixon|RB||Questionable|9|
