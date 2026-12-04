@@ -1548,8 +1548,8 @@ class Site:
         cell = lambda n, v, side: (f'<div class="{side} gut">{n}' + (f'<small class="{"pos" if v > 0.005 else "neg" if v < -0.005 else "muted"}">({v:+.2f})</small>' if n else "") + '</div>')
         return cell(na, la, "a") + '<div class="k">Gut calls (wins added)</div>' + cell(nb, lb, "b")
     def startsit(s_):
-        """Start/sit calls, no simulation. Each player's score is a bell curve around his final pregame projection (spread by position,
-        fit to real teammate head-to-heads). Benching b: with b added, the lineup drops whoever scores least among b and the starters he
+        """Start/sit calls, no simulation. Each player's score is a bell curve around his final pregame projection (width by position, base + slope x
+        projection, measured on every projected player this season). Benching b: with b added, the lineup drops whoever scores least among b and the starters he
         could legally replace (same slot, or RB/WR/TE through the FLEX, leaving every slot filled); the chance he bumps starter a is
         P(a is lowest of that group), one exact integral. Starting a: the chance he gets benched for bench player b is P(b is the best
         bench option for his spot and a is lowest of b's group). Each call = sum of (chance of that swap) x (points gained), so expected
@@ -1579,30 +1579,30 @@ class Site:
                 if l.startswith("#") or "|" not in l: continue
                 f = l.strip().split("|"); t_ = _dt.strptime(f[1], "%Y-%m-%dT%H:%MZ"); KO[(int(f[0]), f[2])] = t_; KO[(int(f[0]), f[3])] = t_
         ko = lambda w, i: KO.get((w, s_.team_at(w, i) if i.isdigit() else i))
-        # spreads: fit one scale so projected favorites win as often as they really have (teammates at the same position)
-        g, sd, y = [], [], []
+        # spreads, measured: every player with a projection who played, every week so far. Per position, how far actual scores land
+        # from the projection is fit as a bell curve whose width = base + slope x projection (QBs swing about the same at any
+        # projection; RBs and TEs swing more the higher they are projected)
+        from scipy.optimize import minimize
+        RS = defaultdict(list)
         for w in s.weeks:
-            for r, d in s.W[w].items():
-                ps = [(i, s.pos(i), pj(w, i), NP[w].get(i)) for i, _ in d["S"] + d["B"] if i != "0" and i.isdigit()]
-                ps = [x for x in ps if x[2] > 0 and x[3] is not None]
-                for a in range(len(ps)):
-                    for b in range(a + 1, len(ps)):
-                        A_, B_ = ps[a], ps[b]
-                        if A_[1] != B_[1] or A_[3] == B_[3]: continue
-                        g.append(A_[2] - B_[2]); sd.append(math.hypot(cv[A_[1]] * A_[2], cv[B_[1]] * B_[2])); y.append(A_[3] > B_[3])
-        g, sd, y = np.array(g), np.array(sd), np.array(y)
-        k = 1.0
-        if len(g) > 50:
-            ll = lambda k_: -float(np.sum(np.where(y, np.log(np.clip(norm.cdf(g / (sd * k_)), 1e-6, 1)), np.log(np.clip(1 - norm.cdf(g / (sd * k_)), 1e-6, 1)))))
-            k = float(minimize_scalar(ll, bounds=(0.3, 1.5), method="bounded").x)
+            for i, m in (getattr(s, "SP", {}).get(w) or {}).items():
+                if m and m > 0 and i in NP[w]: RS[s.pos(i)].append((m, NP[w][i]))
+        SPR = {}
+        for pos_, L in RS.items():
+            if len(L) < 40: continue
+            m_, a_ = np.array(L).T; r2 = (a_ - m_) ** 2
+            o = minimize(lambda t: float(np.sum(np.log(t[0] + t[1] * m_) + r2 / (2 * (t[0] + t[1] * m_) ** 2))), [2.0, .5], bounds=[(.1, 20), (0, 2)])
+            SPR[pos_] = (float(o.x[0]), float(o.x[1]))
+        spread = lambda i, m: (lambda ab: ab[0] + ab[1] * m)(SPR.get(s.pos(i), (2.0, .6)))
+        k = SPR
         calls = []
         for w in s.weeks:
             for r, d in s.W[w].items():
                 act = {i: p for i, p in d["S"] + d["B"] if i != "0"}; st = [i for i, _ in d["S"] if i != "0"]; bn = [i for i, _ in d["B"] if i != "0"]
                 pool = [i for i in act if pj(w, i) > 0]
                 if not pool: continue
-                # each player's score is a bell curve around his projection (spread = position cv x projection x fitted k)
-                mu = {i: pj(w, i) for i in pool}; sg = {i: max(cv.get(s.pos(i), .7) * mu[i] * k, .5) for i in pool}
+                # each player's score is a bell curve around his projection, width from the measured spreads above
+                mu = {i: pj(w, i) for i in pool}; sg = {i: max(spread(i, mu[i]), .5) for i in pool}
                 lo_ = min(mu[i] - 6 * sg[i] for i in pool); hi_ = max(mu[i] + 6 * sg[i] for i in pool); X = np.linspace(lo_, hi_, 3001)
                 f = {i: norm.pdf(X, mu[i], sg[i]) for i in pool}; F = {i: norm.cdf(X, mu[i], sg[i]) for i in pool}
                 def legal(ids):         # can these players all hold their own lineup slot (FLEX takes RB/WR/TE)?
@@ -2932,7 +2932,7 @@ class Site:
 <section><h2>Start/sit <small>how well his lineup calls turned out</small></h2>{ss_stats}</section>
 <div class="grid2"><section><h2>Best start/sit calls</h2><table class="pt"><tbody>{best_calls}</tbody></table></section>
 <section><h2>Worst start/sit calls</h2><table class="pt"><tbody>{worst_calls}</tbody></table></section></div>
-<p class="note">Start/sit: every start and every benching is a move, judged from the final pregame projections with no simulation. Benching a player counts each starter he could have legally replaced (same slot, or RB/WR/TE through the FLEX, with every slot still filled), times the exact chance the projections had him bumping that starter. Starting a player counts each bench player who could have taken his spot, times the chance that swap would have happened. The percentages are those chances; whatever is left is the chance the lineup stays as it was. So starting someone who was supposed to start counts for little, and starting someone who was supposed to sit counts for a lot. Starting a player with no game or projection over a healthy option counts in full. The totals count every starter once, and each week is measured against the league average. Every season in this league counts here.</p>
+<p class="note">Start/sit: every start and every benching is a move, judged from the final pregame projections with no simulation. Each player's range of outcomes comes from how far every projected player at his position has actually landed from his projection this season. Benching a player counts each starter he could have legally replaced (same slot, or RB/WR/TE through the FLEX, with every slot still filled), times the exact chance the projections had him bumping that starter. Starting a player counts each bench player who could have taken his spot, times the chance that swap would have happened. The percentages are those chances; whatever is left is the chance the lineup stays as it was. So starting someone who was supposed to start counts for little, and starting someone who was supposed to sit counts for a lot. Starting a player with no game or projection over a healthy option counts in full. The totals count every starter once, and each week is measured against the league average. Every season in this league counts here.</p>
 </div>
 <div class="tpanel" data-t="history" hidden>
 <section><h2>Record vs. xRecord <small>wins and expected wins after every game, all-time</small></h2>{s_.luck_chart(luck_rows, f"{M[r]} all-time wins and xWins by game")}</section>
