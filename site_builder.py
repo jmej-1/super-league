@@ -1219,8 +1219,9 @@ class Site:
         out += [i for i in (LV.get("reserve_live") or {}).get(s.nxt, {}).get(r, set()) if i not in out]
         return out
     def wk_live(s_, w):
-        """Game mode: some NFL game in week w has finished, so every matchup that week shows actual score big, projection small."""
-        return bool((getattr(s_.s, "LIVE", None) or {}).get("done")) and any((s_.TEAM.get((w, r)) or {}).get("live") for r in s_.s.R)
+        """Game mode: some NFL game in week w has kicked off, so every matchup that week shows the actual score big, projection small."""
+        LV_ = getattr(s_.s, "LIVE", None) or {}
+        return bool(LV_.get("done") or LV_.get("prog")) and any((s_.TEAM.get((w, r)) or {}).get("live") for r in s_.s.R)
     def now_pts(s_, w, r):
         lv = s_.live_of(w, r); return lv["locked"] if lv else 0.0
 
@@ -1240,7 +1241,7 @@ class Site:
         live = s_.wk_live(w)
         def side(r, mu, cls):
             big = fp(s_.now_pts(w, r)) if live else f"{mu:.1f}"
-            pj = f'<span class="fproj">Proj {mu:.1f}</span>' if live else ""
+            pj = f'<span class="fproj">Proj {mu:.1f}</span>' if live else '<span class="fproj">Projected</span>'
             return (f'<div class="ft {cls}">{s_.logo(r, pre, "")}<span class="who"><span class="fn">{E(s_.TN(r))}</span>'
                     f'<span class="fm">{E(s_.M[r])}, {s_.rec_str(r)}</span></span><span class="fp">{big}{pj}</span></div>')
         return (f'<a class="fo" href="{s_.gurl(w, a, b, pre)}" aria-label="{E(s_.TN(a))} vs {E(s_.TN(b))}, preview">{side(a, A[0], "a")}'
