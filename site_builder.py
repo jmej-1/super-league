@@ -2670,8 +2670,8 @@ class Site:
                 if v > 0: byp_[s.pos(j)].append((v, j))
             for P, L in byp_.items():
                 L.sort(reverse=True); prev, rk = None, 0
-                for n, (v, j) in enumerate(L, 1):
-                    if round(v, 2) != prev: rk, prev = n, round(v, 2)
+                for k_, (v, j) in enumerate(L, 1):
+                    if round(v, 2) != prev: rk, prev = k_, round(v, 2)
                     s_._srank[j] = f"{P}{rk}"
         nxt_ = s_.TEAM.get((wk0, r)); lu_set = set(nxt_["lineup"]) if nxt_ else set()
         ros_rows = []
