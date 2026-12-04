@@ -2524,6 +2524,11 @@ class Site:
             if t["vetoed"] and r in t["sides"]:
                 got, gave = t["sides"][r]
                 tr.append(f'<tr class="bn"><td class="c">{t["w"]}</td><td>{" ".join(s_.tl(x, pre) for x in t["sides"] if x != r)}</td><td>{", ".join(s_.pa(i, nm(i)) for i in got)}</td><td>{", ".join(s_.pa(i, nm(i)) for i in gave)}</td><td class="r"><b>Vetoed</b></td></tr>')
+        trl_ = sorted([(x["pts"] / s.ppw, t, x) for t in s.trade_res for x in t["sides"] if x["r"] == r], key=lambda z: -z[0])
+        trrow_ = lambda k, z: (f'<tr><td class="rk">{k}</td><td><b>{", ".join(s_.pa(i, nm(i)) for i in z[2]["got"])}</b><small>for {", ".join(nm(i) for i in z[2]["gave"])}, '
+                               f'with {", ".join(E(s_.TN(y["r"])) for y in z[1]["sides"] if y["r"] != r)}, Week {z[1]["w"]}, {yr}</small></td><td class="r big {"pos" if z[0] > 0 else "neg"}">{z[0]:+.2f}</td></tr>')
+        best_tr = "".join(trrow_(k, z) for k, z in enumerate([z for z in trl_ if z[0] > 0][:5], 1)) or '<tr><td class="muted">No trade has paid off yet.</td></tr>'
+        worst_tr = "".join(trrow_(k, z) for k, z in enumerate([z for z in reversed(trl_) if z[0] < 0][:5], 1)) or '<tr><td class="muted">No trade has backfired yet.</td></tr>'
         trades_t = (f'<div class="scroll"><table><thead><tr><th class="c">Wk</th><th>With</th><th>Got</th><th>Gave</th><th class="r">Wins added</th></tr></thead><tbody>{"".join(tr)}</tbody></table></div>') if tr else '<p class="muted">No trades yet.</p>'
         mv = [a for a in s.awards if a["mvp"][1] == r]; lv = [a for a in s.awards if a["lvp"][1] == r]
         tm = Counter(); tlo = Counter()
@@ -2627,6 +2632,16 @@ class Site:
         if wins_: bw_ = max(wins_, key=lambda x: x["me"] - x["th"]); trec.append(("Biggest win", f'by {fp(bw_["me"] - bw_["th"])} over {s_.TN(bw_["op"], bw_["w"])}', bw_["w"]))
         if loss_: wl_ = max(loss_, key=lambda x: x["th"] - x["me"]); trec.append(("Worst loss", f'by {fp(wl_["th"] - wl_["me"])} to {s_.TN(wl_["op"], wl_["w"])}', wl_["w"]))
         trec.append(("Best start", f"{nm(bs[2])}, {fp(bs[0])}", bs[1]))
+        if loss_: hl_ = max(loss_, key=lambda x: x["me"]); trec.append(("Most points in a loss", f'{fp(hl_["me"])} to {s_.TN(hl_["op"], hl_["w"])}', hl_["w"]))
+        if wins_: lw_ = min(wins_, key=lambda x: x["me"]); trec.append(("Fewest points in a win", f'{fp(lw_["me"])} over {s_.TN(lw_["op"], lw_["w"])}', lw_["w"]))
+        for lab_, flag_ in (("Longest win streak", True), ("Longest losing streak", False)):
+            best_, cur_, end_ = 0, 0, None
+            for x in sorted(res, key=lambda x: x["w"]):
+                cur_ = cur_ + 1 if x["win"] == flag_ else 0
+                if cur_ > best_: best_, end_ = cur_, x["w"]
+            if best_: trec.append((lab_, f'{best_} game{"" if best_ == 1 else "s"}', end_))
+        bweek_ = max(s.weeks, key=lambda w: sum(p for _, p in s.W[w][r]["B"]))
+        trec.append(("Most bench points", fp(sum(p for _, p in s.W[bweek_][r]["B"])), bweek_))
         trecs = '<div class="recs">' + "".join(f'<a class="rec" href="{s_.gurl_r(w, r, pre)}"><span class="k">{E(k)}</span><span class="v">{E(v)}</span><span class="w">Week {w}, {yr}</span></a>' for k, v, w in trec) + "</div>"
         seasons_nav = '<div class="seasons">' + "".join(f'<a href="{s_.turl(r, pre)}" aria-current="page">{y}</a>' for y in seasons) + '</div>'
         upnext = f'<section class="unx"><h2>Up next <small>Week {wk0}</small></h2><div class="faceoffs dk">{s_.faceoff(wk0, *s_.game_of[(wk0, r)], pre)}</div></section>' if (wk0, r) in s_.game_of else ""
@@ -2703,11 +2718,12 @@ class Site:
                       f'{th_("war", "WAR")}{th_("pts", "Pts")}{th_("avg", "Avg")}{th_("edge", "PAA", "r xd")}{th_("best", "High", "r xd")}{th_("bench", "Bench pts", "r xd")}{th_("lob", "Left on bench", "r xd")}{th_("wmvp", "Wk MVP", "r xd")}{th_("gmvp", "Gm MVP", "r xd")}</tr></thead><tbody>{"".join(ros_rows)}</tbody></table></div>'
                       f'<p class="note">Everyone on the team for at least one week\'s games in {yr} (started or on the bench). Players added and dropped between games are in Moves. Bold = on the roster now. Pts and Avg are from starts. High = his best single start. Left on bench = points the team missed by benching him in weeks he should have started. Wk MVP = Week MVP awards, Gm MVP = top player on the winning side of a game, both for this team. Started = weeks started of the weeks he was available (on the roster, not on bye or IR). Tap a column to sort.</p>')
         tabs = [("overview", "Overview"), ("schedule", "Schedule"), ("roster", "Roster"), ("draft", "Draft"), ("moves", "Moves"), ("lineups", "Lineups")]
+        ctabs = [("overview", "Overview"), ("records", "Records"), ("h2h", "Head to head"), ("moves", "Moves"), ("history", "History")]
         tu = s_.turl(r, pre, True)
         def chips(cur):
             """One bar for both views: Career, each season, and (on a season) its sections. Same height either way, so switching doesn't jump."""
             yrs_ = "".join(f'<a class="tvw" href="{tu}#{y}"{" aria-current=true" if cur == str(y) else ""}>{y} season</a>' for y in sorted(seasons, reverse=True))
-            sec = ('<span class="tsep" aria-hidden="true"></span>' + "".join(f'<a href="{tu}#{yr}-{k}" data-tab="{k}">{t}</a>' for k, t in tabs)) if cur != "all" else ""
+            sec = ('<span class="tsep" aria-hidden="true"></span>' + ("".join(f'<a href="{tu}#{yr}-{k}" data-tab="{k}">{t}</a>' for k, t in tabs) if cur != "all" else "".join(f'<a href="{tu}#{k}" data-tab="{k}">{t}</a>' for k, t in ctabs)))
             return (f'<nav class="ttabs" aria-label="{E(M[r])} pages"><div class="wrap"><a class="tvw" href="{tu}"{" aria-current=true" if cur == "all" else ""}>Career</a>{yrs_}{sec}</div></nav>')
         tabbar = ""
         names = " / ".join(f"{E(s_.TN(r))} ({y})" for y in sorted(seasons, reverse=True))
@@ -2730,12 +2746,28 @@ class Site:
 {hero_all}
 {chips("all")}
 <main class="wrap">
+<div class="tpanel" data-t="overview">
 <section><h2>Career</h2>{fr}</section>
 <section><h2>Seasons</h2>{byseason}</section>
-<section><h2>Head to head</h2><div class="scroll"><table>{h2h}</table></div></section>
-<section><h2>Personal bests</h2>{trecs}</section>
-{"" if len(seasons) == 1 else f'<section><h2>Luck <small>wins vs xWins after every game</small></h2>{s_.luck_chart(luck_rows, f"{M[r]} all-time wins and xWins by game")}</section>'}
 {s_.story_list(s_.stories_for(team=r)[:3], "")}
+</div>
+<div class="tpanel" data-t="records" hidden>
+<section><h2>Team bests <small>this manager's best and worst games, all-time</small></h2>{trecs}</section>
+</div>
+<div class="tpanel" data-t="h2h" hidden>
+<section><h2>Head to head</h2><div class="scroll"><table>{h2h}</table></div></section>
+</div>
+<div class="tpanel" data-t="moves" hidden>
+<div class="grid2"><section><h2>Best trades <small>wins added, all-time</small></h2><table class="pt"><tbody>{best_tr}</tbody></table></section>
+<section><h2>Worst trades</h2><table class="pt"><tbody>{worst_tr}</tbody></table></section></div>
+<div class="grid2"><section><h2>Best pickups</h2><table class="pt"><tbody>{picks_t}</tbody></table></section>
+<section><h2>Worst drops</h2><table class="pt"><tbody>{drops_t}</tbody></table></section></div>
+<p class="note">Every season in this league counts here. Season-by-season moves are under each season's Moves tab.</p>
+</div>
+<div class="tpanel" data-t="history" hidden>
+<section><h2>Record vs. xRecord <small>wins and expected wins after every game, all-time</small></h2>{s_.luck_chart(luck_rows, f"{M[r]} all-time wins and xWins by game")}</section>
+<section><h2>By season</h2>{byseason}</section>
+</div>
 </main>
 </div>
 <div class="tview" data-v="{yr}" data-cur="1" hidden>
@@ -5056,6 +5088,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if(views.length){
       var ym=sub&&/^(\\d{4})(?:-(\\w+))?$/.exec(sub), cur=hit.querySelector('.tview[data-cur]');
       var v=ym?ym[1]:((sub||hit.querySelector('.tview[data-solo]'))?cur.getAttribute('data-v'):'all'), tab=ym?ym[2]:sub;
+      if(sub&&!ym&&hit.querySelector('.tview[data-v="all"] .tpanel[data-t="'+sub+'"]')) v='all';
       if(!hit.querySelector('.tview[data-v="'+v+'"]')) v='all';
       [].forEach.call(views,function(x){x.hidden=x.getAttribute('data-v')!==v;});
       var vw=hit.querySelector('.tview[data-v="'+v+'"]'), tp=vw.querySelectorAll('.tpanel');
@@ -5449,9 +5482,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var grp=function(mg,lab){ var L=rows.filter(function(x){return x.mg===mg;}); return L.length?box(lab,L.length,L.map(function(x){return x.h;}).join('')):''; };
     return '<section class="hrsec"><h2>Records held</h2>'+strip+grp(false,'Team records')+grp(true,'Manager records')+(prow.length?box('Player records, for this team',nP,prow.join('')):'')+'</section>';
   }
-  function addTeamRecords(){ var m=/^#\/team\/([^\/]+)$/.exec(RH()); if(!m) return;
+  function addTeamRecords(){ var m=/^#\/team\/([^\/]+)/.exec(RH()); if(!m) return;
     var pg=document.querySelector('.pg[data-p="team/'+m[1]+'"]'); if(!pg||pg._tr) return; var r=Object.keys(TM).filter(function(k){return TM[k][1]===decodeURIComponent(m[1]);})[0]; if(!r) return; pg._tr=1;
-    var v=pg.querySelector('.tview[data-v="all"] main'); if(!v) return; var box=document.createElement('div'); box.innerHTML=teamRecords(r);
+    var v=pg.querySelector('.tview[data-v="all"] .tpanel[data-t="records"]')||pg.querySelector('.tview[data-v="all"] main'); if(!v) return; var box=document.createElement('div'); box.innerHTML=teamRecords(r);
     var first=v.querySelector('section'); if(first&&first.nextSibling) v.insertBefore(box.firstChild, first.nextSibling); else v.appendChild(box.firstChild); }
   window.addEventListener('hashchange',function(){ setTimeout(addTeamRecords,30); }); setTimeout(addTeamRecords,80);
   function addGameRecords(){ var h=RH().replace(/^#\\//,''); if(!/^game\\/w\\d+-\\d+-\\d+$/.test(h)) return;
