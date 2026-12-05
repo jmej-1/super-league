@@ -1716,6 +1716,17 @@ class Site:
     def pair_line(s_, c):
         if c["out"]: return f'Started {s_.s.nm(c["a"])} (no game or projection) over {s_.s.nm(c["b"])} ({fp(c["bp"])})'
         return f'Started {s_.s.nm(c["a"])} ({fp(c["ap"])}) over {s_.s.nm(c["b"])} ({fp(c["bp"])}): {(1 - c["p"]) * 100:.0f}% against the odds'
+    def ss_game(s_, w, r):
+        """A finished game: one team's start/sit total and its best and worst decisions that week."""
+        SS_ = s_.startsit(); tot = SS_["wk"].get((w, r))
+        if tot is None: return ""
+        cs = [c for c in SS_["calls"] if c["w"] == w and c["r"] == r and not c["dup"] and abs(c["v"]) >= 0.05]
+        good = sorted([c for c in cs if c["v"] > 0], key=lambda c: -c["v"])[:3]; bad = sorted([c for c in cs if c["v"] < 0], key=lambda c: c["v"])[:3]
+        row = lambda c: f'<tr><td><b>{s_.ss_line(c, 3)}</b></td><td class="r big {"pos" if c["v"] > 0 else "neg"}">{c["v"]:+.1f}</td></tr>'
+        body = "".join(row(c) for c in good + bad) or '<tr><td class="muted">Every decision went the way the projections said.</td></tr>'
+        tm = s_.M[r] + (chr(39) if s_.M[r].endswith("s") else chr(39) + "s")
+        return (f'<h3 class="pgh3" style="margin-top:0">{E(tm)} decisions <span class="{"pos" if tot > 0.05 else "neg" if tot < -0.05 else "muted"}">{tot:+.1f}</span></h3>'
+                f'<table class="pt"><tbody>{body}</tbody></table>')
     def ss_line(s_, c, n=2):
         """'Benched Rhamondre Stevenson (40.0) for DJ Moore (2.5, 25%)...' or 'Started Cam Skattebo (6.8) instead of ...'."""
         s = s_.s
@@ -1982,7 +1993,7 @@ class Site:
         PC_ = getattr(s_, "_pcred", None) or {}; CL_ = getattr(s_, "_clutch", None) or {}
         PSS_ = defaultdict(float)          # start/sit per player per week: starting him (as a starter) or benching him (on the bench)
         for c_ in s_.startsit()["calls"]:
-            PSS_[(c_["w"], c_["r"], c_["a"] if c_["kind"] == "start" else c_["b"])] += c_["v"]
+            PSS_[(c_["w"], c_["r"], c_["a"] if c_["kind"] == "start" else c_["b"])] += round(c_["v"], 4)     # the same swap seen from both players: an exact tie
         def ss_add(w, r, i, o, a, b):
             v_ = PSS_.get((w, r, i))
             if v_ is None: return
@@ -2241,7 +2252,7 @@ class Site:
         for k in list(E_):
             if k.startswith(("py_", "pc_")) and k.split("_")[1].endswith("lo") and len({e["e"][2] for e in E_[k]}) < 2: E_[k] = []
         # ---- decimals: two different values never show the same. Each record list gets as many decimals as it takes
-        # to tell apart the different values at the top of it (up to 3 more); values that really are equal stay a tie.
+        # to tell an entry from the different values next to it near the top (up to 3 more); really equal values stay a tie.
         NUM_ = re.compile(r"^([+\-\u2212]?)([\d,]+(?:\.(\d+))?)(%?)$")
         for k, es in E_.items():
             ms_ = [(e, NUM_.match(str(e["e"][0]))) for e in es]
@@ -2255,14 +2266,16 @@ class Site:
             if min(abs(abs(ratio) - 1), abs(abs(ratio) - 100)) > 0.06 * abs(ratio): continue     # not a plain number or percent of the value
             ratio = (1 if abs(abs(ratio) - 1) < abs(abs(ratio) - 100) else 100) * (1 if ratio > 0 else -1)
             if any(f"{abs(e['v'] * ratio):.{dec0}f}" != f"{abs(float(m.group(2).replace(',', ''))):.{dec0}f}" for e, m in ms_): continue   # text isn't the value itself
-            vals = sorted({round(e["v"], 6) for e in es}, reverse=True)[:12]        # the top of the list, where places are decided
-            need = dec0
-            for d_ in range(dec0, dec0 + 4):
-                need = d_
-                shown = [f"{v * ratio:.{d_}f}" for v in vals]
-                if all(shown[j] != shown[j + 1] for j in range(len(shown) - 1)): break
-            if need == dec0: continue
-            for e, m in ms_:
+            # only the entries whose neighbours show the same number get more decimals, just enough to tell them apart
+            top_ = sorted(es, key=lambda e: -e["v"])[:12]
+            for j, e in enumerate(top_):
+                m = NUM_.match(str(e["e"][0])); d0 = len(m.group(3) or ""); need = d0
+                nb_ = [x for x in (top_[j - 1] if j else None, top_[j + 1] if j + 1 < len(top_) else None) if x is not None and abs(round(x["v"], 6) - round(e["v"], 6)) > 1e-6]
+                ok_ = False
+                for d_ in range(d0, d0 + 4):
+                    need = d_
+                    if all(f"{e['v'] * ratio:.{d_}f}" != f"{x['v'] * ratio:.{d_}f}" for x in nb_): ok_ = True; break
+                if need == d0 or not ok_: continue
                 x_ = e["v"] * ratio; sg_ = m.group(1)
                 txt_ = f"{abs(x_):,.{need}f}" if "," in m.group(2) else f"{abs(x_):.{need}f}"
                 e["e"][0] = (("+" if x_ > 0 else "\u2212" if sg_ == "\u2212" else "-") if sg_ and abs(x_) > 0 else ("-" if x_ < 0 and not sg_ else "")) + txt_ + m.group(4)
@@ -5078,6 +5091,7 @@ class Site:
 {s_.story_block(w, a, b, pre, "main")}
 <section><h2>Box score</h2>{lu}</section>
 <div class="grid2"><section>{bench(a)}</section><section>{bench(b)}</section></div>
+{(lambda x_, y_: f'<section><h2>Start/sit <small>points each lineup decision gained or lost, judged from the pregame projections</small></h2><div class="grid2"><div>{x_}</div><div>{y_}</div></div><p class="note">The best and worst three each way. The total adds up every starter once (his points minus who would likely have played instead, times the chance of that swap); a benching is the same swap seen from the bench. Percentages: the chance of each swap.</p></section>' if x_ or y_ else "")(s_.ss_game(w, a), s_.ss_game(w, b))}
 {s_.wp_chart(w, a, b, pre)}
 {(lambda x_, rk_: f'<div class="xcap"><div class="xhd"><span class="xl">Excitement</span><b>{x_:.1f}</b><span class="exm" aria-hidden="true"><i style="width:{s_.exc_bar(x_)}%"></i></span></div>'
                   + f'<div class="xft"><span class="xrk">{rk_[0]} most exciting of {rk_[1]} games this season</span><a class="xgo" href="#/excitement">All games ranked</a></div>'
@@ -5694,41 +5708,47 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var me=war(d); if(me===null) return null; var r=1;
     Object.keys(PD).forEach(function(i){ var x=PD[i]; if(i===id||(!all&&x.p!==d.p)) return; var v=war(x); if(v!==null&&Math.round(v*100)>Math.round(me*100)) r++; });
     return all?r:d.p+r; }
+  var RLONG={ALL:'league',QB:'quarterback',RB:'running back',WR:'receiver',TE:'tight end',K:'kicker',DEF:'defense',ROOK:'rookie'};
+  function rlong(k){ return k.indexOf('ROOK')===0&&k.length>4?'rookie '+RLONG[k.slice(4)]:RLONG[k]; }
   function recRows(hit){          // every record (top 3 all-time; position and rookie books: the record itself) whose entry passes hit(e)
     var rp=document.querySelector('.pg[data-p="records"]'); if(!rp||typeof BOOK==='undefined') return null;
-    var D=recData(rp).L, X=D.all==='='?D[Object.keys(D).filter(function(k){return k!=='all';})[0]]:D.all, rows=[], ord=0;
-    var GS={'Single game':1,'Single play':1,'Biggest comebacks':1};
-    var scan=function(book,isP){ BOOK[book].forEach(function(g){ if(!GS[g[0]]) return; g[1].forEach(function(c){
-      (isP?['ALL','QB','RB','WR','TE','K','DEF','ROOK','ROOKQB','ROOKRB','ROOKWR','ROOKTE','ROOKK','ROOKDEF']:['']).forEach(function(ps){ var L=X[c[0]+(isP?'_'+ps:'')]; if(!L) return;
+    var D=recData(rp).L, X=D.all==='='?D[Object.keys(D).filter(function(k){return k!=='all';})[0]]:D.all, rows=[], ord=0, pm={};
+    var GS={'Single game':1,'Single play':1,'Biggest comebacks':1,'Single week or move':1};
+    var PS=['ALL','QB','RB','WR','TE','K','DEF','ROOK','ROOKQB','ROOKRB','ROOKWR','ROOKTE','ROOKK','ROOKDEF'];
+    var scan=function(book,isP){ if(!BOOK[book]) return; BOOK[book].forEach(function(g){ if(!GS[g[0]]) return; g[1].forEach(function(c){
+      (isP?PS:['']).forEach(function(ps){ var L=X[c[0]+(isP?'_'+ps:'')]; if(!L) return;
         L.forEach(function(e){ if(!hit(e)) return; var first=0; while(first<L.length&&tv(L[first])!==tv(e)) first++; var rk=first+1;
           if(rk>3||(isP&&ps!=='ALL'&&rk>1)) return;
           var nT_=L.filter(function(x){return tv(x)===tv(e);}).length, shared=nT_>1?nT_:0, d=isP&&PD[e[2]], pn_=ps.indexOf('ROOK')===0?'rookie'+(ps.length>4?' '+ps.slice(4):''):ps;
-          var lab=isP&&ps!=='ALL'?c[1].replace('the #1 at his position','the #1 '+pn_)+' by a '+pn_:c[1];
+          var lab=isP&&ps!=='ALL'?(/the #1 at his position/.test(c[1])?c[1].replace('the #1 at his position','the #1 '+pn_):c[1]+' by a '+pn_):c[1];
           var play=g[0]==='Single play', ty=play?'single play':g[0]==='Biggest comebacks'?'comeback':'single game';
           var who=isP?(d?d.n:'')+' ('+TM[e[1]][1]+')':(OVER[c[0]]&&e[3]?TM[e[1]][1]+(SYM[c[0]]?' vs ':' over ')+TM[e[3]][1]:TM[e[1]][1]);
-          rows.push({rk:rk, o:ord++, p:isP, sh:shared, lab:lab, ty:ty, val:e[0], who:who, href:'#/records/'+book+'/'+c[0]+(isP?'_'+ps:''),
-            perf:(isP?'p|'+e[2]:'t|'+e[1])+'|'+e[6]+'|'+(play?'play':'game')}); }); }); }); }); };
-    scan('team',false); scan('player',true);
+          var href='#/records/'+book+'/'+c[0]+(isP?'_'+ps:'');
+          if(isP){ var id=c[0]+'|'+e[2]+'|'+e[4]+'|'+e[5]+'|'+e[0];       // the same performance in the league, position and rookie books: one row, the rest as tags
+            if(pm[id]){ pm[id].also.push({lab:'Also the '+rlong(ps)+' record', href:href}); return; } }
+          var r_={rk:rk, o:ord++, p:isP, bk:book, sh:shared, lab:lab, ty:ty, val:e[0], who:who, href:href, also:[],
+            perf:(isP?'p|'+e[2]:'t|'+e[1])+'|'+e[6]+'|'+(play?'play':'game')};
+          if(isP) pm[id]=r_; rows.push(r_); }); }); }); }); };
+    scan('team',false); scan('mgr',false); scan('player',true);
     return rows;
   }
   function recSection(rows,title,none){
     if(!rows) return '';
     if(!rows.length) return none?'<section class="hrsec grec"><h2>'+title+'</h2><p class="intro">'+none+'</p></section>':'';
-    var n1=rows.filter(function(r){return r.rk===1;}).length, nT=rows.filter(function(r){return r.rk===1&&!r.p;}).length;
-    var strip='<div class="hrstrip"><div><b>'+n1+'</b><span>Records set</span></div><div><b>'+nT+'</b><span>Team</span></div><div><b>'+(n1-nT)+'</b><span>Player</span></div><div><b>'+(rows.length-n1)+'</b><span>Top 3</span></div></div>';
-    // gold to bronze. A player with more than one mark gets his own open drop-down, placed by his best mark, his records inside from gold to bronze.
-    var nth=function(n){ return n===1?'Record':n===2?'2nd all-time':'3rd all-time'; };
+    var n1=rows.filter(function(r){return r.rk===1;}).length, c1=function(bk){ return rows.filter(function(r){return r.rk===1&&r.bk===bk;}).length; };
+    var strip='<div class="hrstrip"><div><b>'+n1+'</b><span>Records set</span></div><div><b>'+c1('team')+'</b><span>Team</span></div><div><b>'+c1('mgr')+'</b><span>Manager</span></div><div><b>'+c1('player')+'</b><span>Player</span></div><div><b>'+(rows.length-n1)+'</b><span>Top 3</span></div></div>';
     var row=function(m,inG){ var sub=(inG?'':esc(m.who))+(m.sh?'<i class="hrtie">'+m.sh+'-way tie</i>':'');      // the medal says the rank; the line under says who
-      return '<a class="hrr" data-rk="'+m.rk+'" href="'+m.href+'"><span class="hrn"><b>'+esc(m.lab)+'<span class="hrty">'+m.ty+'</span></b>'+(sub?'<small>'+sub+'</small>':'')+'</span><span class="hrv">'+esc(m.val)+'</span></a>'; };
-    var byP={}, units=[];
-    rows.forEach(function(r){ var k=r.p?r.perf.split('|')[1]:null; if(k){ if(!byP[k]){ byP[k]={g:[]}; units.push(byP[k]); } byP[k].g.push(r); } else units.push({g:[r]}); });
-    units.forEach(function(u){ u.g.sort(function(a,b){ return (a.rk-b.rk)||(a.o-b.o); }); u.rk=u.g[0].rk; u.o=u.g[0].o; });
-    units.sort(function(a,b){ return ((b.g.length>1)-(a.g.length>1))||(a.rk-b.rk)||(b.g.filter(function(r){return r.rk===1;}).length-a.g.filter(function(r){return r.rk===1;}).length)||(a.o-b.o); });
-    var body=units.map(function(u){ if(u.g.length===1) return row(u.g[0]);
-      var m=u.g[0], n1=u.g.filter(function(r){return r.rk===1;}).length, nt=u.g.length-n1;
-      var cnt=(n1?n1+' record'+(n1===1?'':'s'):'')+(n1&&nt?', ':'')+(nt?nt+' in the top 3':'');
-      return '<details class="hrgp" open><summary><span class="hrn"><b>'+esc(m.who)+'</b></span><i class="hrchev" aria-hidden="true"></i></summary><div class="hrgl">'+u.g.map(function(r){ return row(r,1); }).join('')+'</div></details>'; }).join('');
-    return '<section class="hrsec grec"><h2>'+title+'</h2>'+strip+'<div class="hrl">'+body+'</div></section>';
+      var tags=m.also.map(function(t){ return '<a class="hrx" href="'+t.href+'">'+esc(t.lab)+'</a>'; }).join('');
+      return '<div class="hrr hrw" data-rk="'+m.rk+'"><span class="hrn"><a class="hrm" href="'+m.href+'"><b>'+esc(m.lab)+'<span class="hrty">'+m.ty+'</span></b></a>'+(sub||tags?'<span class="hrsub">'+(sub?'<small>'+sub+'</small>':'')+tags+'</span>':'')+'</span><a class="hrv" href="'+m.href+'">'+esc(m.val)+'</a></div>'; };
+    var units=function(R){ var byP={}, U=[];
+      R.forEach(function(r){ var k=r.p?r.perf.split('|')[1]:null; if(k){ if(!byP[k]){ byP[k]={g:[]}; U.push(byP[k]); } byP[k].g.push(r); } else U.push({g:[r]}); });
+      U.forEach(function(u){ u.g.sort(function(a,b){ return (a.rk-b.rk)||(a.o-b.o); }); u.rk=u.g[0].rk; u.o=u.g[0].o; });
+      U.sort(function(a,b){ return ((b.g.length>1)-(a.g.length>1))||(a.rk-b.rk)||(a.o-b.o); });
+      return U.map(function(u){ if(u.g.length===1) return row(u.g[0]);
+        return '<details class="hrgp" open><summary><span class="hrn"><b>'+esc(u.g[0].who)+'</b></span><i class="hrchev" aria-hidden="true"></i></summary><div class="hrgl">'+u.g.map(function(r){ return row(r,1); }).join('')+'</div></details>'; }).join(''); };
+    var box=function(bk,lab){ var R=rows.filter(function(r){return r.bk===bk;}); if(!R.length) return '';
+      return '<details class="hrbox" open><summary><span>'+lab+'</span><b>'+R.length+'</b><i class="hrchev" aria-hidden="true"></i></summary><div class="hrbi"><div class="hrl">'+units(R)+'</div></div></details>'; };
+    return '<section class="hrsec grec"><h2>'+title+'</h2>'+strip+box('team','Team records')+box('mgr','Manager records')+box('player','Player records')+'</section>';
   }
   // points, PAA and WAR for the same season or career are one feat on a player page: one row, the others as tags under it
   var RFAM={p_start:'g+',p_pm:'g+',p_war1:'g+',p_startlo:'g-',p_pmlo:'g-',p_war1lo:'g-',py_pts:'s+',py_pm:'s+',py_war:'s+',py_ptslo:'s-',py_pmlo:'s-',py_warlo:'s-',pc_pts:'c+',pc_pm:'c+',pc_war:'c+',pc_ptslo:'c-',pc_pmlo:'c-',pc_warlo:'c-'};
@@ -5985,10 +6005,10 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   var BOOK={team:[['Single game',[['g_high','Highest score'],['g_low','Lowest score'],['g_comb','Most combined points'],['g_hiloss','Highest score in a loss'],['g_lowin','Lowest score in a win'],['g_blow','Biggest blowout'],['g_close','Closest game'],['g_upset','Biggest upset'],['g_excite','Most exciting game'],['g_flips','Most lead changes'],['g_dull','Least exciting game'],['g_bentot','Most bench points']]],['Biggest comebacks',[['g_down','Biggest deficit overcome'],['g_improb','Lowest win chance overcome'],['g_blown','Biggest lead blown'],['g_choke','Highest win chance lost']]],
       ['Single play',[['t_ppts','Most points'],['t_wpa','Most win probability added'],['t_cpa','Most championship probability added']]],
       ['Season',[['s_pct','Best record'],['s_pctlo','Worst record'],['s_wins','Most wins'],['s_wstreak','Longest win streak'],['s_lstreak','Longest losing streak'],['s_pf','Most points'],['s_pflow','Fewest points'],['s_pa','Most points against'],['s_xw','Most xWins'],['s_lucky','Luckiest'],['s_unlucky','Unluckiest'],['s_bentot','Most bench points']],1]],
-    player:[['Single game',[['p_start','Most points'],['p_startlo','Fewest points'],['p_pm','Best PAA'],['p_pmlo','Worst PAA'],['p_war1','Most WAR'],['p_war1lo','Fewest WAR'],['p_gwpa','Most win probability added'],['p_gcpa','Most championship probability added'],['p_ss','Best start/sit decision'],['p_sslo','Worst start/sit decision'],['p_bench','Most bench points']]],
+    player:[['Single game',[['p_start','Most points'],['p_startlo','Fewest points'],['p_pm','Best PAA'],['p_pmlo','Worst PAA'],['p_war1','Most WAR'],['p_war1lo','Fewest WAR'],['p_gwpa','Most win probability added'],['p_gcpa','Most championship probability added'],['p_ss','Best start/sit decision'],['p_sslo','Worst start/sit decision'],['p_bench','Most points on the bench']]],
       ['Single play',[['p_ppts','Most points'],['p_wpa','Most win probability added'],['p_cpa','Most championship probability added']]],
-      ['Season',[['py_pts','Most points'],['py_ptslo','Fewest points'],['py_ppg','Most points per game'],['py_ppglo','Fewest points per game'],['py_ptd','Most passing touchdowns'],['py_std','Most scrimmage touchdowns'],['py_pm','Best PAA'],['py_pmlo','Worst PAA'],['py_war','Most WAR'],['py_warlo','Fewest WAR'],['py_wi','Most Win Impact'],['py_wilo','Least Win Impact'],['py_wpa','Most win probability added'],['py_cpa','Most championship probability added'],['py_gmvp','Most game MVPs'],['py_top','Most weeks as the #1 at his position'],['py_wins','Most wins'],['py_loss','Most losses'],['py_wpct','Best win %'],['py_wpctlo','Worst win %'],['py_wstreak','Longest win streak'],['py_lstreak','Longest losing streak'],['py_unbeat','Longest perfect start'],['py_winless','Longest winless start'],['py_luck','Best supporting cast'],['py_unluck','Worst supporting cast'],['py_gs','Most starts'],['py_noshow','Most no-show starts'],['py_ss','Best start/sit decisions'],['py_sslo','Worst start/sit decisions'],['py_ben','Most bench points'],['py_benppg','Most bench points per week']]],
-      ['Career',[['pc_pts','Most points'],['pc_ptslo','Fewest points'],['pc_ppg','Most points per game'],['pc_ppglo','Fewest points per game'],['pc_ptd','Most passing touchdowns'],['pc_std','Most scrimmage touchdowns'],['pc_pm','Best PAA'],['pc_pmlo','Worst PAA'],['pc_war','Most WAR'],['pc_warlo','Fewest WAR'],['pc_wi','Most Win Impact'],['pc_wilo','Least Win Impact'],['pc_wpa','Most win probability added'],['pc_cpa','Most championship probability added'],['pc_gmvp','Most game MVPs'],['pc_top','Most weeks as the #1 at his position'],['pc_wins','Most wins'],['pc_loss','Most losses'],['pc_wpct','Best win %'],['pc_wpctlo','Worst win %'],['pc_wstreak','Longest win streak'],['pc_lstreak','Longest losing streak'],['pc_unbeat','Longest perfect start'],['pc_winless','Longest winless start'],['pc_luck','Best supporting cast'],['pc_unluck','Worst supporting cast'],['pc_gs','Most starts'],['pc_noshow','Most no-show starts'],['pc_ss','Best start/sit decisions'],['pc_sslo','Worst start/sit decisions'],['pc_ben','Most bench points'],['pc_benppg','Most bench points per week']],0,1]],
+      ['Season',[['py_pts','Most points'],['py_ptslo','Fewest points'],['py_ppg','Most points per game'],['py_ppglo','Fewest points per game'],['py_ptd','Most passing touchdowns'],['py_std','Most scrimmage touchdowns'],['py_pm','Best PAA'],['py_pmlo','Worst PAA'],['py_war','Most WAR'],['py_warlo','Fewest WAR'],['py_wi','Most Win Impact'],['py_wilo','Least Win Impact'],['py_wpa','Most win probability added'],['py_cpa','Most championship probability added'],['py_gmvp','Most game MVPs'],['py_top','Most weeks as the #1 at his position'],['py_wins','Most wins'],['py_loss','Most losses'],['py_wpct','Best win %'],['py_wpctlo','Worst win %'],['py_wstreak','Longest win streak'],['py_lstreak','Longest losing streak'],['py_unbeat','Longest perfect start'],['py_winless','Longest winless start'],['py_luck','Best supporting cast'],['py_unluck','Worst supporting cast'],['py_gs','Most starts'],['py_noshow','Most no-show starts'],['py_ss','Best start/sit decisions'],['py_sslo','Worst start/sit decisions'],['py_ben','Most points on the bench'],['py_benppg','Most points per week on the bench']]],
+      ['Career',[['pc_pts','Most points'],['pc_ptslo','Fewest points'],['pc_ppg','Most points per game'],['pc_ppglo','Fewest points per game'],['pc_ptd','Most passing touchdowns'],['pc_std','Most scrimmage touchdowns'],['pc_pm','Best PAA'],['pc_pmlo','Worst PAA'],['pc_war','Most WAR'],['pc_warlo','Fewest WAR'],['pc_wi','Most Win Impact'],['pc_wilo','Least Win Impact'],['pc_wpa','Most win probability added'],['pc_cpa','Most championship probability added'],['pc_gmvp','Most game MVPs'],['pc_top','Most weeks as the #1 at his position'],['pc_wins','Most wins'],['pc_loss','Most losses'],['pc_wpct','Best win %'],['pc_wpctlo','Worst win %'],['pc_wstreak','Longest win streak'],['pc_lstreak','Longest losing streak'],['pc_unbeat','Longest perfect start'],['pc_winless','Longest winless start'],['pc_luck','Best supporting cast'],['pc_unluck','Worst supporting cast'],['pc_gs','Most starts'],['pc_noshow','Most no-show starts'],['pc_ss','Best start/sit decisions'],['pc_sslo','Worst start/sit decisions'],['pc_ben','Most points on the bench'],['pc_benppg','Most points per week on the bench']],0,1]],
     mgr:[['Single week or move',[['m_pick','Best pickup'],['m_drop','Worst drop'],['m_besttrade','Most wins gained in a trade'],['m_heist','Most lopsided trade'],['m_ssbest','Best start/sit decision'],['m_ssworst','Worst start/sit decision'],['g_ss','Best start/sit week'],['g_sslo','Worst start/sit week'],['g_bench','Most points short of the best lineup']]],
       ['Season',[['m_total','Most total wins added'],['m_gm','Best GM'],['m_eff','Most efficient GM'],['m_trader','Best trader'],['m_treff','Most efficient trader'],['m_trades','Most trades'],['m_waiver','Best waiver work'],['m_wveff','Most efficient waiver work'],['m_dropcost','Costliest drops'],['m_moves','Most waiver and free-agent moves'],['m_allmv','Most total moves'],['m_draft','Best draft'],['l_eff','Best lineup efficiency'],['l_bench','Most points short of the best lineup'],['m_ss','Best start/sit decisions'],['m_sslo','Worst start/sit decisions'],['l_over','Most points over projection'],['m_noshow','Most no-shows started'],['w_high','Most weekly high scores'],['w_low','Most weekly low scores'],['w_mvp','Most weekly MVPs']],1],
       ['All-time',[['f_pct','Best win %'],['c_m_total','Most total wins added'],['c_m_gm','Best GM'],['c_m_eff','Most efficient GM'],['c_m_trader','Best trader'],['c_m_treff','Most efficient trader'],['c_m_trades','Most trades'],['c_m_waiver','Best waiver work'],['c_m_wveff','Most efficient waiver work'],['c_m_dropcost','Costliest drops'],['c_m_moves','Most waiver and free-agent moves'],['c_m_allmv','Most total moves'],['c_m_draft','Best drafter'],['c_l_eff','Best lineup efficiency'],['c_l_bench','Most points short of the best lineup'],['c_m_ss','Best start/sit decisions'],['c_m_sslo','Worst start/sit decisions'],['c_l_over','Most points over projection'],['c_m_noshow','Most no-shows started'],['c_w_high','Most weekly high scores'],['c_w_low','Most weekly low scores'],['c_w_mvp','Most weekly MVPs']],1,1]]};
@@ -6354,7 +6374,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
             "Worst win %": "His fantasy team's record in weeks he started. No minimum; ties go to the player with more starts.",
             "Most weeks as the #1 at his position": "Weeks he outscored every other Super League starter at his position. Ties go to the player with fewer starts.",
             "Most wins": "Games his fantasy team won in weeks he started.",
-            "Most bench points per week": "Bench points divided by weeks on a Super League bench. At least 4 bench weeks.",
+            "Most points per week on the bench": "Points scored while on a Super League bench, divided by weeks on a bench.",
             "Most improbable win": "The winner's lowest chance to win at any point in the game, rebuilt play by play from every NFL game that week.",
             "Lowest win chance overcome": "The winner's lowest chance to win at any point in the game, rebuilt play by play from every NFL game that week.",
             "Biggest deficit overcome": "The most points the winner trailed by at any point in the game (play by play), and still won.",
