@@ -66,7 +66,8 @@ def load(D):
                 open(fp_rk, "w").write("# season|player ids who were NFL rookies that season (frozen: written while the season runs)\n"
                                        + "".join(f"{y}|{','.join(sorted(v, key=int))}\n" for y, v in sorted(RK.items())))
             except OSError: pass
-        for i, v in PL.items(): v["rook"] = i in RK.get(season_, set())
+        latest_ = RK.get(max(RK), set()) if RK else set()
+        for i, v in PL.items(): v["rook"] = i in RK.get(season_, set()); v["rook_now"] = i in latest_     # rook: a rookie that season (records); rook_now: today's rookies, the only ones with "(R)"
     # matchups
     W = defaultdict(dict); FUT = defaultdict(dict)
     def parse(s):
@@ -201,7 +202,7 @@ class Ctx:
         s.R = sorted(s.M)
         s.last = max(s.weeks); s.nxt = s.last + 1
         s.pos = lambda i: s.PL.get(i, {}).get("pos") or "DEF"
-        s.nm = lambda i: (i + " DEF") if not i.isdigit() else s.PL.get(i, {}).get("name", "#" + i) + (" (R)" if s.PL.get(i, {}).get("rook") else "")     # rookies that season: "Name (R)"
+        s.nm = lambda i: (i + " DEF") if not i.isdigit() else s.PL.get(i, {}).get("name", "#" + i) + (" (R)" if s.PL.get(i, {}).get("rook_now") else "")     # only the current rookies: "Name (R)"
         s.slots = [s.L["flex"] if x == "FLEX" else {x} for x in s.L["lineup"]]
         s.dpick = {d["id"]: d["pick"] for d in s.draft}
         s.dby = {d["id"]: d["r"] for d in s.draft}
