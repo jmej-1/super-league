@@ -534,7 +534,7 @@
 6105|Joe Giles-Harris|LB|CIN||7|
 6109|Alec Ingold|RB|LAC|IR|7|
 6111|Jake Browning|QB|LAC||7|
-6118|Quinnen Williams|DT|DAL|Questionable|7|
+6118|Quinnen Williams|DT|DAL||7|
 6119|Devin White|LB|DET||7|
 6121|Jawaan Taylor|OL|ATL||7|OL,OT
 6124|Montez Sweat|DE|CHI||7|
@@ -573,7 +573,7 @@
 6353|Troy Reeder|LB|NYJ||7|
 6386|Alex Bachman|WR|LAR||7|
 6416|Andrew Wingard|DB|ARI|IR|7|
-6419|P.J. Locke|DB|DAL|Questionable|7|
+6419|P.J. Locke|DB|DAL||7|
 6427|Ashton Dulin|WR|IND||7|
 6451|Stephen Carlson|TE|CHI||7|
 6453|D.J. Montgomery|WR|IND|IR|7|
@@ -835,7 +835,7 @@
 7673|Chazz Surratt|LB|SEA||5|
 7674|Patrick Jones II|DE|CAR||5|
 7676|Malcolm Koonce|DE|LV||5|
-7677|Divine Deablo|LB|ATL|Doubtful|5|
+7677|Divine Deablo|LB|ATL|IR|5|
 7678|Joseph Ossai|DE|NYJ||5|DL,LB
 7679|Alim McNeill|NT|DET||5|
 7680|Ifeatu Melifonwu|CB|TB||5|
@@ -940,7 +940,7 @@
 8081|Jake Curhan|T|CAR||5|
 8104|Dee Alford|DB|BUF||5|
 8107|Nikola Kalinic|TE|CHI|IR|4|
-8110|Jake Ferguson|TE|DAL|Questionable|4|
+8110|Jake Ferguson|TE|DAL|Out|4|
 8111|Cade Otton|TE|TB||4|
 8112|Drake London|WR|ATL||4|
 8114|Erik Ezukanma|WR|PHI||4|
@@ -1051,7 +1051,7 @@
 8331|Otito Ogbonnia|DL|DAL||4|
 8332|Matthew Butler|DL|MIA||4|
 8333|Alontae Taylor|DB|TEN|Questionable|4|
-8334|Malcolm Rodriguez|LB|DET|Out|4|
+8334|Malcolm Rodriguez|LB|DET|IR|4|
 8336|Tyreke Smith|DL|KC||4|
 8339|Kyle Hamilton|DB|BAL||4|
 8341|Cam Taylor-Britt|DB|IND||4|
@@ -1268,7 +1268,7 @@
 10222|Jayden Reed|WR|GB|IR|3|
 10223|Eric Gray|RB|IND||3|
 10224|Brayden Willis|TE|SF||3|
-10225|Jonathan Mingo|WR|DAL|Questionable|3|
+10225|Jonathan Mingo|WR|DAL|Out|3|
 10226|Andrei Iosivas|WR|CIN||3|
 10227|Payne Durham|TE|TB||3|
 10228|Charlie Jones|WR|NYG||3|
@@ -2480,7 +2480,7 @@
 13477|Colbie Young|WR|CIN||0|
 13478|Ephesians Prysock|CB|SF||0|
 13479|Kyle Louis|LB|MIA||0|
-13480|LT Overton|DE|DAL|Questionable|0|
+13480|LT Overton|DE|DAL|Out|0|
 13481|Bryce Boettcher|LB|IND||0|
 13482|Kendal Daniels|LB|ATL||0|
 13483|Jeremiah Wright|G|NO||0|
@@ -2651,7 +2651,7 @@
 13719|Corey Robinson II|OL|||0|
 13721|Jack Dingle|LB|||0|
 13722|Isaiah Nwokobia|DB|||0|
-13726|Camden Brown|WR|DAL|Questionable|0|
+13726|Camden Brown|WR|DAL||0|
 13727|Lardarius Webb Jr.|DB|BAL||0|
 13728|Nick Dawkins|OL|NYJ||0|
 13730|Diego Pounds|OT|KC||0|
