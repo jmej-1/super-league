@@ -50,6 +50,23 @@ def load(D):
     for p in rows(f"{D}/players.txt"):
         i, name, pos, team, inj, exp = p[:6]; pall = p[6].split(",") if len(p) > 6 and p[6] else []
         PL[i] = dict(name=name, pos=pos or "DEF", team=team or None, inj=inj or None, exp=int(exp) if exp else None, pall=pall)
+    # rookies, frozen per season: data/rookies.txt keeps "season|ids". Sleeper's years_exp ticks up every new league year, so a
+    # season's rookies are written down while it runs and stay that season's rookies for good. A new season takes this year's
+    # 0-years players, minus anyone already listed as an earlier season's rookie (in case Sleeper hasn't ticked over yet).
+    season_ = str(L.get("season", "")); RK = {}
+    fp_rk = f"{D}/rookies.txt"
+    if os.path.exists(fp_rk):
+        for x in rows(fp_rk): RK[x[0]] = {i for i in (x[1].split(",") if len(x) > 1 else []) if i}
+    if season_:
+        earlier = set().union(*[v for y, v in RK.items() if y < season_]) if any(y < season_ for y in RK) else set()
+        now_ = {i for i, v in PL.items() if v["exp"] == 0 and i not in earlier}
+        if not (now_ <= RK.get(season_, set())):
+            RK[season_] = RK.get(season_, set()) | now_
+            try:
+                open(fp_rk, "w").write("# season|player ids who were NFL rookies that season (frozen: written while the season runs)\n"
+                                       + "".join(f"{y}|{','.join(sorted(v, key=int))}\n" for y, v in sorted(RK.items())))
+            except OSError: pass
+        for i, v in PL.items(): v["rook"] = i in RK.get(season_, set())
     # matchups
     W = defaultdict(dict); FUT = defaultdict(dict)
     def parse(s):
@@ -184,7 +201,7 @@ class Ctx:
         s.R = sorted(s.M)
         s.last = max(s.weeks); s.nxt = s.last + 1
         s.pos = lambda i: s.PL.get(i, {}).get("pos") or "DEF"
-        s.nm = lambda i: (i + " DEF") if not i.isdigit() else s.PL.get(i, {}).get("name", "#" + i) + (" (R)" if s.PL.get(i, {}).get("exp") == 0 else "")     # rookies: "Name (R)"
+        s.nm = lambda i: (i + " DEF") if not i.isdigit() else s.PL.get(i, {}).get("name", "#" + i) + (" (R)" if s.PL.get(i, {}).get("rook") else "")     # rookies that season: "Name (R)"
         s.slots = [s.L["flex"] if x == "FLEX" else {x} for x in s.L["lineup"]]
         s.dpick = {d["id"]: d["pick"] for d in s.draft}
         s.dby = {d["id"]: d["r"] for d in s.draft}
@@ -748,7 +765,7 @@ def doc_season_mvp(s):
     return "\n".join(o)
 
 def doc_roty(s):
-    rook = {i for i, v in s.PL.items() if v.get("exp") == 0}; und = {i for i in s.PL if i not in s.dpick}
+    rook = {i for i, v in s.PL.items() if v.get("rook")}; und = {i for i in s.PL if i not in s.dpick}
     o = ["# Super League: ROTY & Undrafted Races", "", f"Through Week {s.last}. Same measure as the Season MVP (sum over starts of +/- vs weekly position median). Top 10 each.", ""]
     for pool, title, note in ((rook, "Rookie of the Year race", "2026 NFL rookies only (Sleeper years_exp = 0)."), (und, "Undrafted race", "Players nobody drafted in Super League (incl. DEF/K).")):
         tot, gs, pts, teams, _ = season_pm(s, pool)

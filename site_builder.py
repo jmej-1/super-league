@@ -1505,7 +1505,7 @@ class Site:
         s = s_.s; out = {}
         tot, gs, pts, teams, best = s_.season_pm(s, None, "par")
         out["MVP"] = sorted(tot, key=lambda i: -tot[i])
-        rook = {i for i, v in s.PL.items() if v.get("exp") == 0}; und = {i for i in s.PL if i not in s.dpick}
+        rook = {i for i, v in s.PL.items() if v.get("rook")}; und = {i for i in s.PL if i not in s.dpick}
         for t_, pool in (("Rookie of the Year", rook), ("Undrafted Player of the Year", und)):
             t2, g2, _, _, _ = s_.season_pm(s, pool, "par"); out[t_] = sorted((i for i in t2 if g2.get(i)), key=lambda i: -t2[i])
         bbp_ = s_.bench_by_player(); out["Benchwarmer of the Year"] = sorted(bbp_, key=lambda k: -bbp_[k]["pts"])
@@ -1871,7 +1871,7 @@ class Site:
         s = s_.s; yr = s_.yr; R = s.repl["val"]; wpp = s.wpp
         G_ = lambda w, a, b: f"game/w{w}-{min(a, b)}-{max(a, b)}.html"
         E_ = defaultdict(list)
-        ROOK_ = {k for k, v in s.PL.items() if v.get("exp") == 0}          # NFL rookies this season: their own filter in the player records
+        ROOK_ = {k for k, v in s.PL.items() if v.get("rook")}          # NFL rookies this season: their own filter in the player records
         PX_ = lambda i: ("ALL", s.pos(i)) + (("ROOK", "ROOK" + s.pos(i)) if i in ROOK_ else ())     # rookies: their own book, and one per position
         def add(k, v, t, r, rs, p="", o=0, w=0, u="", x="", only=None, nfl=None, tb=0.0):      # tb: order inside a tie, for show only (it stays a tie)
             # e[9]: the NFL team a player record belongs to (that week's team for one game; for a season or career, the team he did most of it with)
@@ -2067,6 +2067,9 @@ class Site:
         # career: the bar of the longest regular season so far (it only grows, and a new season's first weeks don't lower it)
         longest_ = max([nw_] + [int(x) for x in (getattr(s, "season_lengths", None) or [])])
         TH_ = {"py": max(1, int(0.4 * nw_ + 0.5)), "pc": max(1, int(0.4 * min(reg_, longest_) + 0.5))}
+        # rookies start far less than veterans: their rate bar is 40% of the most starts any rookie has (if that's lower)
+        rk_max_ = max([X_["g"] for i_, X_ in agg_p.items() if i_ in ROOK_] or [0])
+        TH_R = {k_: max(1, min(v_, int(0.4 * rk_max_ + 0.5))) for k_, v_ in TH_.items()}
         def tot(i, r, rs, X, n1, only):
             u = f"player/{i}.html"; g_ = X["g"]; pts_ = X["pts"]; gw_ = g_ - X.get("gl", 0)     # W-L only from finished weeks
             for P in PX_(i):
@@ -2088,11 +2091,12 @@ class Site:
                         if X.get("ptd"): A("ptd", X["ptd"], str(X["ptd"]), f"{g_} starts", tb=-g_)       # touchdowns in his Super League starts
                         if X.get("std"): A("std", X["std"], str(X["std"]), f"{g_} starts", tb=-g_)                                      # a tie stays a tie; listed by points in those starts
 
-                        if g_ >= TH_[pre_]:
+                        th_ = TH_R[pre_] if P.startswith("ROOK") else TH_[pre_]
+                        if g_ >= th_:
                             A("ppg", pts_ / g_ + gp * 1e-2, fp(pts_ / g_), f"{g_} starts"); A("ppglo", -pts_ / g_ + gp * 1e-2, fp(pts_ / g_), f"{g_} starts")
                             A("ptslo", -pts_, fp(pts_), f"{g_} starts", tb=-g_)      # fewest points: fewer starts is automatically fewer points, so it needs the bar
                         A("pmlo", -round(X["pm"], 1), f"{X['pm']:+.1f}", f"{g_} starts"); A("warlo", -round(X["war"], 2), f"{X['war']:+.2f}", f"{g_} starts")   # PAA and WAR lows are totals that pile up: no minimum
-                        if gw_ and gw_ >= TH_[pre_]:    # same 40% bar; ties go to more starts
+                        if gw_ and gw_ >= th_:    # same 40% bar; ties go to more starts
                             A("wpct", X["wins"] / gw_ + gw_ * 1e-6, pct(X["wins"] / gw_), f"{X['wins']}-{gw_ - X['wins']}")
                             A("wpctlo", -X["wins"] / gw_ + gw_ * 1e-6, pct(X["wins"] / gw_), f"{X['wins']}-{gw_ - X['wins']}")
                         def streak_(want):          # longest run of straight starts with this result (benched weeks don't break it): its weeks
@@ -2349,7 +2353,7 @@ class Site:
             t_, g_, p_, tm_, _ = s_.season_pm(s, pool, key)
             fmt_ = (lambda v: f"{v:+.1f}") if key in ("pm", "par") else (lambda v: f"{v:+.2f}") if key == "war" else fp
             return "".join(f'<tr><td class="rk">{j}</td><td><b>{s_.plink(i, pre, s.nm(i) if bare else None)}</b><small>{tlinks(tm_[i])}</small></td><td class="r big">{fmt_(t_[i])}</td></tr>' for j, i in enumerate(sorted(t_, key=lambda i: -t_[i])[:k], 1))
-        rook = {i for i, v in s.PL.items() if v.get("exp") == 0}; und = {i for i in s.PL if i not in s.dpick}
+        rook = {i for i, v in s.PL.items() if v.get("rook")}; und = {i for i in s.PL if i not in s.dpick}
         bbp_ = s_.bench_by_player()
         rlinks = lambda rs: f"{len(rs)} teams" if len(rs) > 2 else " / ".join(s_.tn(r_, pre) for r_ in rs)
         bench_rows = "".join(f'<tr><td class="rk">{j}</td><td><b>{s_.plink(i, pre)}</b><small>{rlinks([r_ for r_, _ in bbp_[i]["by"].most_common()])}</small></td><td class="r big">{v:+.2f}</td></tr>'
@@ -4930,7 +4934,7 @@ class Site:
             P_ = s.PL.get(i, {})
             ab = (P_.get("team") or "") if i.isdigit() else i
             out[i] = dict(ns=[[n["title"], n["slug"], n["week"], s_.tlabel(n)] for n in s_.stories_for(player=i)], n=s.nm(i), p=s.pos(i), pd=s_.posd(i, ", "), t=(P_.get("team") or "FA") if i.isdigit() else i, tf=(f"{NFL_CITY[ab]} {NFL_NICK[ab]}" if ab in NFL_NICK else ("Free agent" if i.isdigit() else "")),
-                          wr=sum(1 for x in wk if x[1]), j=P_.get("inj") or "", rk=1 if P_.get("exp") == 0 else 0, ag=s_.age_of(i), ex=s_.bio().get(i, ("", None))[1], no=(s_.bio().get(i, ("", None, ""))[2:] or [""])[0],
+                          wr=sum(1 for x in wk if x[1]), j=P_.get("inj") or "", rk=1 if P_.get("rook") else 0, ag=s_.age_of(i), ex=s_.bio().get(i, ("", None))[1], no=(s_.bio().get(i, ("", None, ""))[2:] or [""])[0],
                           o=owner.get(i, 0), ir=1 if i in set().union(*[set(v) for v in getattr(s, "reserve", {}).values()]) else 0,
                           sea={str(yr): dict(
                               d=[dx["rd"], dx["slot"], dx["r"], round(dx["gap"], 2), s_.now_str(dx)] if dx else None,
