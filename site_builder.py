@@ -515,7 +515,7 @@ a.nside b{font:800 21px/1.1 var(--disp)} a.nside:hover b{color:var(--flag)} a.ns
 .clipx{display:none!important}.clipbtn{display:block;margin:12px 0 4px;font:700 14px var(--body);padding:9px 16px;border-radius:999px;border:1px solid var(--turf);background:#fff;color:var(--turf);cursor:pointer}
 .explain details>summary{list-style:none;cursor:pointer}.explain details>summary::-webkit-details-marker{display:none}.explain summary h2{display:inline-block}.explain summary h2::after{content:' +';color:var(--mute)}.explain details[open] summary h2::after{content:' \2013'}
 .pgh2{font-size:clamp(30px,4vw,42px);margin:48px 0 0;padding-top:20px;border-top:3px solid var(--ink)}
-.pgh3{font-size:20px;margin:22px 0 10px}.stags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-top:4px}.stag{font:700 11px var(--body);color:#6B5100;background:#F8ECC4;border-radius:999px;padding:2px 8px;white-space:nowrap}.stag.bad{color:#8A2E1F;background:#F6E1DC}.pgh3:first-of-type{margin-top:4px}
+.pgh3{font-size:20px;margin:22px 0 10px}.sstot tfoot td{border-top:2px solid var(--ink);padding-top:12px;font-size:17px}.sstot tfoot td.big{font-size:26px}.stags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-top:4px}.stag{font:700 11px var(--body);color:#6B5100;background:#F8ECC4;border-radius:999px;padding:2px 8px;white-space:nowrap}.stag.bad{color:#8A2E1F;background:#F6E1DC}.pgh3:first-of-type{margin-top:4px}
 .ptable tr.pcutx{display:none}.pg[data-p="excitement"] table{min-width:0!important}.grid2>*{min-width:0}.posrt{margin:0 0 12px}
 a.ncard{display:flex;flex-direction:column;gap:6px;background:var(--paper);border-top:3px solid var(--flag);padding:14px 16px;text-decoration:none}
 a.ncard b{font:800 23px/1.05 var(--disp)} a.ncard .dek{color:var(--mute);font-size:14px} a.ncard:hover b{text-decoration:underline}
@@ -690,7 +690,7 @@ CSS += """
 .omd{margin-top:10px}.omd summary{cursor:pointer;font:700 14px var(--body);color:var(--turf)}
 .mvt tr.gmv td{background:#FCF7E8}.mvt tr.wmv td{background:#F8ECC4}.mvt .mvc{margin:0 6px 0 0}.mvt tr td:first-child{box-shadow:inset 3px 0 0 #C9A227}.mvt tr.wmv td:first-child{box-shadow:inset 5px 0 0 #A9851A}.glog tr.gmv td{background:#FCF7E8}.glog tr.gmv td:first-child{box-shadow:inset 3px 0 0 #C9A227}.glog tr.wmv td{background:#F8ECC4}.glog tr.wmv td:first-child{box-shadow:inset 5px 0 0 #A9851A}.glog tr.wmv td.big,.glog tr.gmv td.big{color:#7A5F0E}.zwmv{display:inline-flex;align-items:center;gap:6px}.zwmv i{font-style:normal;color:#8A6D12;display:inline-flex;align-items:baseline;gap:3px}.zwmv i em{font:italic 12px Georgia,'Times New Roman',serif}.zwmv i b{font:900 14px/1 var(--disp);letter-spacing:.04em}.mvcs{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin-top:4px}.mvcs .mvc{margin:0}.mvc{display:inline-block;font:800 10.5px/1 var(--body);letter-spacing:.02em;padding:4px 8px;border-radius:999px;margin:3px 0 0 6px;vertical-align:1px;white-space:nowrap}.mvc.g{color:#6F5710;border:1px solid #C9A227;background:#fff}.mvc.w{color:var(--turf);background:linear-gradient(135deg,#F6DE8A,#C9A227);border:1px solid #A9851A;box-shadow:0 1px 2px rgba(169,133,26,.35)}.zk.zmv::before{background:linear-gradient(#F2D46B,#B8901C)!important}.glog tr.dead td{background:#FBF0EE}.glog tr.dead td:first-child{box-shadow:inset 3px 0 0 var(--loss)}.dnpl{display:block;font:700 10px var(--body);letter-spacing:.04em;color:var(--loss);margin-top:1px}
 .gft{margin:0 0 10px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.wpstep{margin-left:auto;display:inline-flex;gap:6px}.wpstep .wps{font:600 13px var(--body);padding:6px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}.wpstep .wps:hover{border-color:var(--ink)}.gfh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:2px 0 8px}.gft1{display:flex;align-items:center;gap:10px}.gft1.r{justify-content:flex-end}.gfh b{display:block;font:800 28px/1 var(--disp)}.gfh small{color:var(--mute);font-size:12px;display:inline-flex;align-items:center;gap:5px}.gfh .r{text-align:right}.gfh .r small{justify-content:flex-end}
-.gfm{text-align:center}.gfm b{font-size:22px}.gfl{display:inline-block;width:16px;border-top:3px solid var(--turf)}.gfl.d{border-top:3px dashed #C9A21A}
+.gfm{text-align:center}.gfm b{font-size:22px}.gfl{display:inline-block;width:16px;border-top:3px solid var(--turf)}.gfl.d{border-top:3px solid #C9A21A}
 .xcap{display:flex;align-items:center;gap:8px;margin:10px 0 26px;padding:0 2px;font-size:12px;color:var(--mute)}.xcap b{font:800 15px var(--disp);color:var(--ink)}.xcap small{margin-left:-6px}
 .xcap .xbr{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:12px;color:var(--mute)}.xcap .xbr i{font-style:normal}.xcap .xbr small{margin-left:3px;font-size:11px}.xcap .xbr b{color:var(--ink)}.exm{width:72px;height:5px;border-radius:3px;background:var(--rule);overflow:hidden}.exm i{display:block;height:100%;background:var(--flag)}.xcap{display:block;margin:12px 0 26px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}.xcap .xhd{display:flex;align-items:center;gap:12px}.xcap .xl{font-weight:700;font-size:14px;color:var(--ink)}.xcap .xhd b{font:800 26px var(--disp);color:var(--ink);line-height:1}.xcap .exm{flex:1;width:auto;height:10px;border-radius:5px}.xcap .xft{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:13px}.xcap .xrk{color:var(--ink)}.xcap .xgo{margin-left:auto;color:var(--mute);text-decoration:underline}.xcap .xgo:hover{color:var(--turf)}.xcap .xdt{margin-top:8px}.xcap .xdt summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--mute)}.xcap .xdt[open] summary{color:var(--ink)}.xcap .xbr{margin-top:8px}.tat2x{display:inline-flex;align-items:center;gap:8px}
 .pbtab{margin-top:14px;border-top:1px solid var(--rule);padding-top:10px}.pbtab summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mute)}.pbtab[open] summary{color:var(--ink)}
@@ -1725,8 +1725,9 @@ class Site:
         row = lambda k, c: (f'<tr><td class="muted" style="width:1%;white-space:nowrap">{k}</td><td>{what(c)}</td><td class="r big {"pos" if c["v"] > 0 else "neg"}">{c["v"]:+.1f}</td></tr>' if c else "")
         best = max([c for c in cs if c["v"] > 0], key=lambda c: c["v"], default=None); worst = min([c for c in cs if c["v"] < 0], key=lambda c: c["v"], default=None)
         tm = s_.M[r]
-        return (f'<table class="pt"><thead><tr><th colspan="2">{E(tm)}</th><th class="r big {"pos" if tot > 0.05 else "neg" if tot < -0.05 else "muted"}">{tot:+.1f}</th></tr></thead><tbody>'
-                + (row("Best", best) + row("Worst", worst) or '<tr><td class="muted" colspan="3">Every decision went the way the projections said.</td></tr>') + '</tbody></table>')
+        return (f'<h3 class="pgh3" style="margin-top:0">{E(tm)}</h3><table class="pt sstot"><tbody>'
+                + (row("Best", best) + row("Worst", worst) or '<tr><td class="muted" colspan="3">Every decision went the way the projections said.</td></tr>')
+                + f'</tbody><tfoot><tr><td colspan="2"><b>Total</b> <small class="muted">all his decisions</small></td><td class="r big {"pos" if tot > 0.05 else "neg" if tot < -0.05 else "muted"}">{tot:+.1f}</td></tr></tfoot></table>')
     def ss_line(s_, c, n=2):
         """'Benched Rhamondre Stevenson (40.0) for DJ Moore (2.5, 25%)...' or 'Started Cam Skattebo (6.8) instead of ...'."""
         s = s_.s
@@ -4606,8 +4607,8 @@ class Site:
             fx = [XF[-1]] + [pxf(q) for q in QF]
             h2 += (f'<polyline points="{ln([sa_[-1]] + fa_, fx)}" fill="none" stroke="var(--turf)" stroke-width="2" stroke-dasharray="3 5" opacity=".55"/>'
                    f'<polyline points="{ln([sb_[-1]] + fb_, fx)}" fill="none" stroke="#C9A21A" stroke-width="2" stroke-dasharray="3 5" opacity=".7"/>')
-        h2 += (f'<polyline points="{ln(sb_, XF)}" fill="none" stroke="#C9A21A" stroke-width="3" stroke-dasharray="7 4" stroke-linejoin="round"/>'
-               f'<polyline points="{ln(sa_, XF)}" fill="none" stroke="var(--turf)" stroke-width="3.2" stroke-linejoin="round"/>')
+        h2 += (f'<polyline points="{ln(sb_, XF)}" fill="none" stroke="#C9A21A" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>'
+               f'<polyline points="{ln(sa_, XF)}" fill="none" stroke="var(--turf)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>')
         for k, (lab, p, _, (xa, xb), when, *ev_) in enumerate(pts):
             card = sb(when, xa, xb, p, prv=((pts[sh_[k]][3][0], pts[sh_[k]][3][1], pts[sh_[k]][1]) if sh_[k] is not None else None), mix=MX_[k], pm=PM_.get(k), ev=ev_[0] if ev_ else None, nev=("Pregame odds" if k == 0 else "Latest update" if lab == "·" else "Final" if "final" in str(when) else "Final whistle, no time left to score"))
             pl_ = lab == "·" and (w, a, b) in getattr(s_, "_wpos", {})
@@ -4729,6 +4730,7 @@ class Site:
                     + (f'<div class="pts pj">{fmt.format(p) if fmt else fp(p)}<small>proj</small></div></div>' if sub[0] == "projlive" else
                        f'<div class="pts">{fp(p) if fmt is None else fmt.format(p)}{pjd(i, p, sub)}</div></div>'))
         def pjd(i, p, sub):          # a played game: his pregame projection and how far he beat or missed it
+            return ""          # off for now
             if wk is None or fmt is not None or sub[0] in ("proj", "projlive"): return ""
             pj_ = (s.SP.get(wk) or {}).get(i)
             if not pj_: return ""
