@@ -546,7 +546,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .stg{display:inline-block;margin-left:6px;padding:2px 5px;border-radius:3px;font:700 10px/1.2 var(--body);letter-spacing:.02em;vertical-align:1px;white-space:nowrap}
 .stg.fin{background:#DDEEE3;color:var(--win)} .stg.inj{background:#F4DDD7;color:var(--loss)} .stg.pk{background:#FBEFC4;color:#7A5C00}
 .lu .pl .pts.pj{color:var(--mute);font-weight:600}
-.bpj{color:var(--mute);font-weight:600}.bpj small{font-size:11px;margin-left:3px;font-weight:500} .lu .pl .pts.pj small{font-style:normal}
+.bpj{color:var(--mute);font-weight:600}.bpj small{font-size:11px;margin-left:3px;font-weight:500} .lu .pl .pts.pj small{font-style:normal} .lu .pl .pts small.pjd{font:500 11px var(--body);color:var(--mute)} .lu .pl .pts small.pjd b{font-weight:700}
 .pfilt{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px} .pfilt .chips{margin:0}
 .pown{font:600 14px var(--body);padding:7px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--paper)}
 .ptable th.sortable{cursor:pointer;user-select:none;white-space:nowrap} .ptable th.sortable:hover,.ptable th[aria-sort]{color:var(--ink)}
@@ -1717,16 +1717,16 @@ class Site:
         if c["out"]: return f'Started {s_.s.nm(c["a"])} (no game or projection) over {s_.s.nm(c["b"])} ({fp(c["bp"])})'
         return f'Started {s_.s.nm(c["a"])} ({fp(c["ap"])}) over {s_.s.nm(c["b"])} ({fp(c["bp"])}): {(1 - c["p"]) * 100:.0f}% against the odds'
     def ss_game(s_, w, r):
-        """A finished game: one team's start/sit total and its best and worst decisions that week."""
+        """A finished game: one team's start/sit total, its best decision and its worst."""
         SS_ = s_.startsit(); tot = SS_["wk"].get((w, r))
         if tot is None: return ""
         cs = [c for c in SS_["calls"] if c["w"] == w and c["r"] == r and not c["dup"] and abs(c["v"]) >= 0.05]
-        good = sorted([c for c in cs if c["v"] > 0], key=lambda c: -c["v"])[:3]; bad = sorted([c for c in cs if c["v"] < 0], key=lambda c: c["v"])[:3]
-        row = lambda c: f'<tr><td><b>{s_.ss_line(c, 3)}</b></td><td class="r big {"pos" if c["v"] > 0 else "neg"}">{c["v"]:+.1f}</td></tr>'
-        body = "".join(row(c) for c in good + bad) or '<tr><td class="muted">Every decision went the way the projections said.</td></tr>'
-        tm = s_.M[r] + (chr(39) if s_.M[r].endswith("s") else chr(39) + "s")
-        return (f'<h3 class="pgh3" style="margin-top:0">{E(tm)} decisions <span class="{"pos" if tot > 0.05 else "neg" if tot < -0.05 else "muted"}">{tot:+.1f}</span></h3>'
-                f'<table class="pt"><tbody>{body}</tbody></table>')
+        what = lambda c: (f'Started {s_.pa(c["a"], s_.pn(c["a"]))} <small>{fp(c["ap"])} pts</small>' if c["kind"] == "start" else f'Benched {s_.pa(c["b"], s_.pn(c["b"]))} <small>{fp(c["bp"])} pts</small>')
+        row = lambda k, c: (f'<tr><td class="muted" style="width:1%;white-space:nowrap">{k}</td><td>{what(c)}</td><td class="r big {"pos" if c["v"] > 0 else "neg"}">{c["v"]:+.1f}</td></tr>' if c else "")
+        best = max([c for c in cs if c["v"] > 0], key=lambda c: c["v"], default=None); worst = min([c for c in cs if c["v"] < 0], key=lambda c: c["v"], default=None)
+        tm = s_.M[r]
+        return (f'<table class="pt"><thead><tr><th colspan="2">{E(tm)}</th><th class="r big {"pos" if tot > 0.05 else "neg" if tot < -0.05 else "muted"}">{tot:+.1f}</th></tr></thead><tbody>'
+                + (row("Best", best) + row("Worst", worst) or '<tr><td class="muted" colspan="3">Every decision went the way the projections said.</td></tr>') + '</tbody></table>')
     def ss_line(s_, c, n=2):
         """'Benched Rhamondre Stevenson (40.0) for DJ Moore (2.5, 25%)...' or 'Started Cam Skattebo (6.8) instead of ...'."""
         s = s_.s
@@ -4727,7 +4727,13 @@ class Site:
             small = (s_.nl_r(team) + (f'{dot}<span class="kt">{kt}</span>' if kt else "") + sub[1]) if right else (s_.nl(team) + (f'{dot}<span class="kt">{kt}</span>' if kt else "") + sub[1])   # same order both sides: team, then kickoff
             return (f'<div class="pl {"right" if right else ""} {"up" if up else ""}{" tap" if card else ""}"{card}><div class="who"><b>{s_.pa(i, s.nm(i))}</b>{badge}<small>{small}</small></div>'
                     + (f'<div class="pts pj">{fmt.format(p) if fmt else fp(p)}<small>proj</small></div></div>' if sub[0] == "projlive" else
-                       f'<div class="pts">{fp(p) if fmt is None else fmt.format(p)}</div></div>'))
+                       f'<div class="pts">{fp(p) if fmt is None else fmt.format(p)}{pjd(i, p, sub)}</div></div>'))
+        def pjd(i, p, sub):          # a played game: his pregame projection and how far he beat or missed it
+            if wk is None or fmt is not None or sub[0] in ("proj", "projlive"): return ""
+            pj_ = (s.SP.get(wk) or {}).get(i)
+            if not pj_: return ""
+            d_ = p - pj_
+            return f'<small class="pjd">proj {pj_:.1f} <b class="{"pos" if d_ > 0.05 else "neg" if d_ < -0.05 else "muted"}">{d_:+.1f}</b></small>'
         ok = lambda x, y: hl          # green only on finished games, never on projections or live games
         rows = "".join(f'<div class="ln">{cell(x, False, x[2] > y[2] and ok(x, y))}<div class="slot">{E(x[0])}</div>{cell(y, True, y[2] > x[2] and ok(x, y))}</div>' for x, y in zip(A, B))
         ta, tb = total
@@ -5090,7 +5096,7 @@ class Site:
 {s_.story_block(w, a, b, pre, "main")}
 <section><h2>Box score</h2>{lu}</section>
 <div class="grid2"><section>{bench(a)}</section><section>{bench(b)}</section></div>
-{(lambda x_, y_: f'<section><h2>Start/sit <small>points each lineup decision gained or lost, judged from the pregame projections</small></h2><div class="grid2"><div>{x_}</div><div>{y_}</div></div><p class="note">The best and worst three each way. The total adds up every starter once (his points minus who would likely have played instead, times the chance of that swap); a benching is the same swap seen from the bench. Percentages: the chance of each swap.</p></section>' if x_ or y_ else "")(s_.ss_game(w, a), s_.ss_game(w, b))}
+{(lambda x_, y_: f'<section><h2>Start/sit <small>points each lineup decision gained or lost, judged from the pregame projections</small></h2><div class="grid2"><div>{x_}</div><div>{y_}</div></div><p class="note">Total: for every starter, his points minus who would likely have played instead, times the pregame chance of that swap, added up. Best and worst: the single decision that gained or cost the most.</p></section>' if x_ or y_ else "")(s_.ss_game(w, a), s_.ss_game(w, b))}
 {s_.wp_chart(w, a, b, pre)}
 {(lambda x_, rk_: f'<div class="xcap"><div class="xhd"><span class="xl">Excitement</span><b>{x_:.1f}</b><span class="exm" aria-hidden="true"><i style="width:{s_.exc_bar(x_)}%"></i></span></div>'
                   + f'<div class="xft"><span class="xrk">{rk_[0]} most exciting of {rk_[1]} games this season</span><a class="xgo" href="#/excitement">All games ranked</a></div>'
