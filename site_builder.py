@@ -515,6 +515,7 @@ a.nside b{font:800 21px/1.1 var(--disp)} a.nside:hover b{color:var(--flag)} a.ns
 .clipx{display:none!important}.clipbtn{display:block;margin:12px 0 4px;font:700 14px var(--body);padding:9px 16px;border-radius:999px;border:1px solid var(--turf);background:#fff;color:var(--turf);cursor:pointer}
 .explain details>summary{list-style:none;cursor:pointer}.explain details>summary::-webkit-details-marker{display:none}.explain summary h2{display:inline-block}.explain summary h2::after{content:' +';color:var(--mute)}.explain details[open] summary h2::after{content:' \2013'}
 .pgh2{font-size:clamp(30px,4vw,42px);margin:48px 0 0;padding-top:20px;border-top:3px solid var(--ink)}
+.pgh3{font-size:20px;margin:22px 0 10px}.pgh3:first-of-type{margin-top:4px}
 .ptable tr.pcutx{display:none}.pg[data-p="excitement"] table{min-width:0!important}.grid2>*{min-width:0}.posrt{margin:0 0 12px}
 a.ncard{display:flex;flex-direction:column;gap:6px;background:var(--paper);border-top:3px solid var(--flag);padding:14px 16px;text-decoration:none}
 a.ncard b{font:800 23px/1.05 var(--disp)} a.ncard .dek{color:var(--mute);font-size:14px} a.ncard:hover b{text-decoration:underline}
@@ -1283,6 +1284,8 @@ class Site:
     def _season_awards(s_, pre=""):
         s = s_.s; nm = s_.pn; ppw = s.ppw; R = s.repl["val"]; wpp = s.wpp
         def block(title, what, rows, fmt, unit, sub_fn, link_fn):
+            if rows and all(k in s.R for k, _ in rows):          # races between teams: kept for each manager page
+                s_._races = getattr(s_, "_races", {}); s_._races[title.replace(" race", "")] = [k for k, _ in rows]
             li = "".join(f'<li class="{"lead" if j == 1 else ""}"><span class="rk">{j}</span>{sub_fn(k)[0]}<a href="{link_fn(k)}"><b>{sub_fn(k)[1]}</b><br><small>{sub_fn(k)[2]}</small></a><span class="v">{fmt(v)}</span></li>' for j, (k, v) in enumerate(rows, 1))
             return f'<div class="aw"><h2>{title}</h2><p class="what">{what}</p><ol>{li}</ol></div>'
         team_sub = lambda r: (s_.logo(r, pre, "lg"), E(s_.TN(r)), E(s_.M[r]))
@@ -1496,6 +1499,21 @@ class Site:
         lg = "".join(s_.logo(r, pre, "lgs") for r in n["teams"][:2])
         return (f'<a class="ncard{" lead" if big else ""}" href="{s_.nurl(n, pre)}"><span class="kick">{s_.tlabel(n)}, Week {n["week"]}</span>'
                 f'<b>{E(n["title"])}</b><span class="dek">{E(n.get("dek", ""))}</span><span class="nlg">{lg}</span></a>')
+    def week_team_awards(s_):
+        """Each finished week's team awards: high score, low score, biggest upset (winner), perfect lineups, most left on the bench."""
+        if hasattr(s_, "_wta"): return s_._wta
+        s = s_.s; out = {}
+        for w in s.weeks:
+            if w not in s.G: continue
+            sc = s.G[w]["scores"]; ups = []
+            for a, b in s.G[w]["pairs"]:
+                A, B = s_.pregame(w, a), s_.pregame(w, b)
+                if A and B:
+                    pa = s_.win_p(A, B); wi = a if sc[a] > sc[b] else b; ups.append(((pa if wi == a else 1 - pa), wi))
+            left = {r: s.best([(i, s.pos(i), p) for i, p in s.W[w][r]["S"] + s.W[w][r]["B"] if i != "0"])[0] - sc[r] for r in s.R}
+            out[w] = dict(hi=max(sc, key=sc.get), lo=min(sc, key=sc.get), up=(min(ups)[1] if ups else None),
+                          perfect=[r for r in s.R if left[r] < 0.005], bench=max(left, key=left.get))
+        s_._wta = out; return out
     def issue_numbers(s_, w, pre):
         s = s_.s
         if w not in s.G: return ""
@@ -2714,6 +2732,18 @@ class Site:
         alist = lambda L_, k: ", ".join(f'<a class="go" href="{s_.gurl_r(a["w"], r, pre)}">Wk {a["w"]}</a> {s_.pa(a[k][0], nm(a[k][0]))}' for a in L_) or "—"
         gmc = sorted(((i, c) for (i, r_), c in s_.mvp_counts()[3].items() if r_ == r and c), key=lambda ic: (-ic[1], s.nm(ic[0])))
         topc = gmc[0][1] if gmc else 0; lead = [i for i, c in gmc if c == topc]
+        if not hasattr(s_, "_races"): s_.season_awards(pre)
+        WTA_ = s_.week_team_awards()
+        wks_ = lambda key: [w for w, x in sorted(WTA_.items()) if (r in x[key] if key == "perfect" else x[key] == r)]
+        wlinks = lambda L_: " ".join(f'<a class="go" href="{s_.gurl_r(w, r, pre)}">Wk {w}</a>' for w in L_) or "—"
+        ordn_ = lambda n: f'{n}{"th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")}'
+        team_aw = "".join(f'<div class="rec"><span class="k">{k_}</span><span class="v">{len(L_)}</span><span class="w">{wlinks(L_)}</span></div>'
+                          for k_, L_ in (("Weekly high scores", wks_("hi")), ("Weekly low scores", wks_("lo")), ("Upset of the week", wks_("up")),
+                                         ("Perfect lineups", wks_("perfect")), ("Most left on the bench", wks_("bench"))))
+        races_ = "".join(f'<tr><td>{E(t_)}</td><td class="r big">{ordn_(L_.index(r) + 1)}</td></tr>' for t_, L_ in getattr(s_, "_races", {}).items() if r in L_)
+        team_aw = (f'<h3 class="pgh3">Team</h3><div class="recs">{team_aw}</div>'
+                   + (f'<table class="pt" style="margin-top:12px"><thead><tr><th>Season award races <small>where he stands now</small></th><th class="r">Rank</th></tr></thead><tbody>{races_}</tbody></table>' if races_ else "")
+                   + '<h3 class="pgh3">Players</h3>')
         aw = (f'<div class="recs"><div class="rec"><span class="k">League MVPs</span><span class="v">{len(mv)}</span><span class="w">{alist(mv, "mvp")}</span></div>'
               f'<div class="rec"><span class="k">Most game MVPs</span><span class="v">{topc}</span><span class="w">{", ".join(s_.pa(i, nm(i)) for i in lead) or "-"}{" (tied)" if len(lead) > 1 else ""}</span></div></div>'
               + (f'<table class="pt" style="margin-top:12px"><thead><tr><th>Game MVPs <small>best starter in each win, by PAA</small></th><th class="r">Wins</th></tr></thead><tbody>'
@@ -2974,7 +3004,7 @@ class Site:
 </div>
 <div class="tpanel" data-t="lineups">
 <section><h2>Lineup report</h2>{lineup}</section>
-<section><h2>Team awards</h2>{aw}</section>
+<section><h2>Awards</h2>{team_aw}{aw}</section>
 </div>
 </main>
 </div>{s_.footer(pre)}"""
