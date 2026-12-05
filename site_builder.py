@@ -515,7 +515,7 @@ a.nside b{font:800 21px/1.1 var(--disp)} a.nside:hover b{color:var(--flag)} a.ns
 .clipx{display:none!important}.clipbtn{display:block;margin:12px 0 4px;font:700 14px var(--body);padding:9px 16px;border-radius:999px;border:1px solid var(--turf);background:#fff;color:var(--turf);cursor:pointer}
 .explain details>summary{list-style:none;cursor:pointer}.explain details>summary::-webkit-details-marker{display:none}.explain summary h2{display:inline-block}.explain summary h2::after{content:' +';color:var(--mute)}.explain details[open] summary h2::after{content:' \2013'}
 .pgh2{font-size:clamp(30px,4vw,42px);margin:48px 0 0;padding-top:20px;border-top:3px solid var(--ink)}
-.pgh3{font-size:20px;margin:22px 0 10px}.pgh3:first-of-type{margin-top:4px}
+.pgh3{font-size:20px;margin:22px 0 10px}.stags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-top:4px}.stag{font:700 11px var(--body);color:#6B5100;background:#F8ECC4;border-radius:999px;padding:2px 8px;white-space:nowrap}.stag.bad{color:#8A2E1F;background:#F6E1DC}.pgh3:first-of-type{margin-top:4px}
 .ptable tr.pcutx{display:none}.pg[data-p="excitement"] table{min-width:0!important}.grid2>*{min-width:0}.posrt{margin:0 0 12px}
 a.ncard{display:flex;flex-direction:column;gap:6px;background:var(--paper);border-top:3px solid var(--flag);padding:14px 16px;text-decoration:none}
 a.ncard b{font:800 23px/1.05 var(--disp)} a.ncard .dek{color:var(--mute);font-size:14px} a.ncard:hover b{text-decoration:underline}
@@ -2681,18 +2681,24 @@ class Site:
             c = [x for x in allpm if x["w"] == w and x["r"] == r]
             if c: wml[w] = (max(c, key=lambda x: x["pm"]), min(c, key=lambda x: x["pm"]))
         pl = lambda x: f'<b class="nw">{s_.pa(x["i"], nm(x["i"]))}</b><small>{fp(x["p"])} pts, {x["pm"]:+.1f}</small>'
-        sched = []
+        sched = []; WT_ = s_.week_team_awards(); SSW_ = s_.startsit()["wk"]
+        def wtags(w):
+            t_ = WT_.get(w)
+            if not t_: return ""
+            L_ = [n_ for n_, ok_ in (("High score", t_["hi"] == r), ("Low score", t_["lo"] == r), ("Upset of the week", t_["up"] == r),
+                                     ("Perfect lineup", r in t_["perfect"]), ("Most left on bench", t_["bench"] == r)) if ok_]
+            return ('<span class="stags">' + "".join(f'<span class="stag{" bad" if n_ in ("Low score", "Most left on bench") else ""}">{n_}</span>' for n_ in L_) + '</span>') if L_ else ""
         for x in res:
-            mv_, lv_ = wml.get(x["w"], (None, None))
+            mv_, lv_ = wml.get(x["w"], (None, None)); ssv_ = SSW_.get((x["w"], r), 0.0)
             sched.append(f'<tr><td class="c">{x["w"]}</td><td>{s_.tl(x["op"], pre)}</td><td class="c"><b class="{"pos" if x["win"] else "neg"}">{"W" if x["win"] else "L"}</b></td>'
-                         f'<td class="r">{fp(x["me"])} - {fp(x["th"])}</td><td>{pl(mv_) if mv_ else ""}</td><td class="r">{x["ap"]} of {len(s.R) - 1}</td><td class="r"><a class="go gbt" href="{s_.gurl_r(x["w"], r, pre)}">Box score</a></td></tr>')
+                         f'<td class="r">{fp(x["me"])} - {fp(x["th"])}{wtags(x["w"])}</td><td>{pl(mv_) if mv_ else ""}</td><td class="r {"pos" if ssv_ > 0.05 else "neg" if ssv_ < -0.05 else "muted"}">{ssv_:+.1f}</td><td class="r">{x["ap"]} of {len(s.R) - 1}</td><td class="r"><a class="go gbt" href="{s_.gurl_r(x["w"], r, pre)}">Box score</a></td></tr>')
         for w in s_.weeks_left:
             x = s_.lev[(w, r)]; A, B = s_.upcoming(w, r), s_.upcoming(w, x["opp"])
             sched.append(f'<tr class="fut"><td class="c">{w}</td><td>{s_.tl(x["opp"], pre)}</td><td class="c">{pct(s_.win_p(A, B))}<small class="swg">{(x["po_w"] - x["po_l"]) * 100:.0f}% playoff swing</small></td>'
-                         f'<td class="r">proj {A[0]:.1f} - {B[0]:.1f}</td><td></td><td></td><td class="r"><a class="go gbt" href="{s_.gurl_r(w, r, pre)}">Preview</a></td></tr>')
-        sched_t = (f'<div class="scroll wide"><table><thead><tr><th class="c">Wk</th><th>Opponent</th><th class="c">Result / Win %</th><th class="r">Score</th><th>Team MVP</th>'
+                         f'<td class="r">proj {A[0]:.1f} - {B[0]:.1f}</td><td></td><td></td><td></td><td class="r"><a class="go gbt" href="{s_.gurl_r(w, r, pre)}">Preview</a></td></tr>')
+        sched_t = (f'<div class="scroll wide"><table><thead><tr><th class="c">Wk</th><th>Opponent</th><th class="c">Result / Win %</th><th class="r">Score</th><th>Team MVP</th><th class="r">Start/sit</th>'
                    f'<th class="r">Teams outscored</th><th></th></tr></thead><tbody>{"".join(sched)}</tbody></table></div>'
-                   f'<p class="note">Team MVP: best start that week vs the median starter at the position. Teams outscored: how many of the other {len(s.R) - 1} teams they beat on points that week. Playoff swing (upcoming games): playoff odds if they win minus if they lose.</p>')
+                   f'<p class="note">Team MVP: best start that week vs the median starter at the position. Start/sit: points his lineup decisions gained or lost that week (see Lineups). Teams outscored: how many of the other {len(s.R) - 1} teams they beat on points that week. Playoff swing (upcoming games): playoff odds if they win minus if they lose.</p>')
         # roster
         st = defaultdict(lambda: [0, 0.0, 0.0])
         for w in s.weeks:
@@ -2760,11 +2766,12 @@ class Site:
         wks_ = lambda key: [w for w, x in sorted(WTA_.items()) if (r in x[key] if key == "perfect" else x[key] == r)]
         wlinks = lambda L_: " ".join(f'<a class="go" href="{s_.gurl_r(w, r, pre)}">Wk {w}</a>' for w in L_) or "—"
         ordn_ = lambda n: f'{n}{"th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")}'
-        team_aw = "".join(f'<div class="rec"><span class="k">{k_}</span><span class="v">{len(L_)}</span><span class="w">{wlinks(L_)}</span></div>'
+        tcounts_ = "".join(f'<div class="rec"><span class="k">{k_}</span><span class="v">{len(L_)}</span><span class="w">{wlinks(L_)}</span></div>'
                           for k_, L_ in (("Weekly high scores", wks_("hi")), ("Weekly low scores", wks_("lo")), ("Upset of the week", wks_("up")),
                                          ("Perfect lineups", wks_("perfect")), ("Most left on the bench", wks_("bench"))))
         races_ = "".join(f'<tr><td>{E(t_)}</td><td class="r big">{ordn_(L_.index(r) + 1)}</td></tr>' for t_, L_ in getattr(s_, "_races", {}).items() if r in L_)
-        team_aw = (f'<h3 class="pgh3">Team</h3><div class="recs">{team_aw}</div>'
+        tcounts_ = f'<div class="recs">{tcounts_}</div>'
+        team_aw = ('<h3 class="pgh3">Team</h3>' + tcounts_
                    + (f'<table class="pt" style="margin-top:12px"><thead><tr><th>Season award races <small>where he stands now</small></th><th class="r">Rank</th></tr></thead><tbody>{races_}</tbody></table>' if races_ else "")
                    + '<h3 class="pgh3">Players</h3>')
         mine_now = set(s.rost.get(r, [])) | set(getattr(s, "reserve", {}).get(r, []))
@@ -2951,8 +2958,8 @@ class Site:
                       f'<div class="scroll"><table class="rost" data-m="pos" data-k="war" data-d="-1" style="min-width:0"><thead><tr><th class="pcol srt" data-k="pos" tabindex="0" role="button">Pos</th>{th_("n", "Player", "")}{th_("stint", "Stint", "")}{th_("gs", '<span class="tip" tabindex="0" data-tip="Weeks he started, of the weeks he could have: on this roster, not on bye.">Started</span>')}'
                       f'{th_("war", "WAR")}{th_("pts", "Pts")}{th_("avg", "Avg")}{th_("edge", "PAA", "r xd")}{th_("best", "High", "r xd")}{th_("bench", "Bench pts", "r xd")}{th_("lob", "Left on bench", "r xd")}{th_("wmvp", "Wk MVP", "r xd")}{th_("gmvp", "Gm MVP", "r xd")}</tr></thead><tbody>{"".join(ros_rows)}</tbody></table></div>'
                       f'<p class="note">Everyone on the team for at least one week\'s games in {yr} (started or on the bench). Players added and dropped between games are in Moves. Bold = on the roster now. Pts and Avg are from starts. High = his best single start. Left on bench = points the team missed by benching him in weeks he should have started. Wk MVP = Week MVP awards, Gm MVP = top player on the winning side of a game, both for this team. Started = weeks started of the weeks he was available (on the roster, not on bye or IR). Tap a column to sort.</p>')
-        tabs = [("overview", "Overview"), ("schedule", "Schedule"), ("roster", "Roster"), ("lineups", "Lineups"), ("moves", "Moves"), ("draft", "Draft"), ("awards", "Awards")]
-        ctabs = [("overview", "Overview"), ("lineups", "Lineups"), ("moves", "Moves"), ("records", "Records"), ("h2h", "Head to head"), ("history", "History")]
+        tabs = [("overview", "Overview"), ("schedule", "Schedule"), ("roster", "Roster"), ("lineups", "Lineups"), ("moves", "Moves"), ("draft", "Draft"), ("awards", "Awards & records")]
+        ctabs = [("overview", "Overview"), ("records", "Records & awards"), ("lineups", "Lineups"), ("moves", "Moves"), ("h2h", "Head to head"), ("history", "History")]
         tu = s_.turl(r, pre, True)
         def chips(cur):
             """One bar for both views: Career, each season, and (on a season) its sections. Same height either way, so switching doesn't jump."""
@@ -2994,6 +3001,7 @@ class Site:
 </div>
 <div class="tpanel" data-t="records" hidden>
 <section><h2>Team bests <small>this manager's best and worst games, all-time</small></h2>{trecs}</section>
+<section><h2>Awards <small>all-time</small></h2><h3 class="pgh3">Team</h3>{tcounts_}<h3 class="pgh3">Players</h3>{aw}</section>
 </div>
 <div class="tpanel" data-t="h2h" hidden>
 <section><h2>Head to head</h2><div class="scroll"><table>{h2h}</table></div></section>
@@ -3041,7 +3049,8 @@ class Site:
 <section><h2>Lineup report</h2>{lineup}</section>
 </div>
 <div class="tpanel" data-t="awards">
-<section><h2>Awards</h2>{team_aw}{aw}</section>
+<section><h2>{yr} awards</h2>{team_aw}{aw}</section>
+<section><h2>{yr} bests <small>his best and worst games this season</small></h2>{trecs}</section>
 </div>
 </main>
 </div>{s_.footer(pre)}"""
