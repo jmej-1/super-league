@@ -1163,7 +1163,7 @@
 8532|Mike Brown|DB|NE||4|
 8540|Sam Okuayinonu|DE|SF|IR|4|
 8542|Tristin McCollum|DB|LV||4|
-8569|Arron Mosby|LB|GB||4|
+8569|Arron Mosby|LB|||4|
 8578|Raheem Layne|DB|NYG||4|
 8583|Stone Smartt|TE|NO|Out|4|
 8618|Marcelino McCrary-Ball|LB|NYJ|IR|4|
@@ -2751,7 +2751,7 @@
 13918|Kahlil Benson|T|KC||0|
 13922|Sam Hagen|OL|HOU|IR|0|
 13923|Joshua Pitsenberger|RB|||0|
-13928|Geno VanDeMark|OL|NYG||0|
+13928|Geno VanDeMark|OL|||0|
 13934|Rodney McGraw|DL|MIA||0|
 13937|Jackson Acker|RB|||0|
 13944|Mason Murphy|OT|NO||0|
