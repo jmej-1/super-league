@@ -1183,7 +1183,7 @@
 8713|Josh Sills|OL|NYG||4|
 8714|Josh Blackwell|CB|CHI||4|
 8726|Brenden Schooler|DB|NE||4|
-8733|Jake Hummel|LB|HOU|Out|4|
+8733|Jake Hummel|LB|HOU|IR|4|
 8736|Elijah Garcia|DT|DAL||4|
 8739|Keir Thomas|DE|LAR|Questionable|4|
 8746|Benton Whitley|DE|NE||4|
@@ -1906,7 +1906,7 @@
 12503|Isaiah Bond|WR|CLE||1|
 12504|Kaleb Johnson|RB|GB||1|
 12505|Jalen Royals|WR|KC|IR|1|
-12506|Harold Fannin Jr.|TE|CLE|Questionable|1|
+12506|Harold Fannin Jr.|TE|CLE||1|
 12507|Omarion Hampton|RB|LAC||1|
 12508|Jaxson Dart|QB|NYG|IR|1|
 12509|Tre' Harris|WR|LAC|Questionable|1|
