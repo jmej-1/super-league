@@ -2078,9 +2078,8 @@ class Site:
         # career: the bar of the longest regular season so far (it only grows, and a new season's first weeks don't lower it)
         longest_ = max([nw_] + [int(x) for x in (getattr(s, "season_lengths", None) or [])])
         TH_ = {"py": max(1, int(0.4 * nw_ + 0.5)), "pc": max(1, int(0.4 * min(reg_, longest_) + 0.5))}
-        # rookies start far less than veterans: their rate bar is 40% of the most starts any rookie has (if that's lower)
-        rk_max_ = max([X_["g"] for i_, X_ in agg_p.items() if i_ in ROOK_] or [0])
-        TH_R = {k_: max(1, min(v_, int(0.4 * rk_max_ + 0.5))) for k_, v_ in TH_.items()}
+        # rookies start far less than veterans: their rate bar is 25% of the weeks played (3 or 4 starts over a full season)
+        TH_R = {k_: max(1, int(0.25 * nw_ + 0.5)) for k_ in TH_}
         def tot(i, r, rs, X, n1, only):
             u = f"player/{i}.html"; g_ = X["g"]; pts_ = X["pts"]; gw_ = g_ - X.get("gl", 0)     # W-L only from finished weeks
             for P in PX_(i):
