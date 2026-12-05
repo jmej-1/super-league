@@ -2135,8 +2135,8 @@ class Site:
             if c["v"] < 0: add("m_ssworst", -c["v"], f'{c["v"]:+.1f}', c["r"], [c["r"]], p=c["a"] if c["kind"] == "start" else c["b"], o=o_, w=c["w"], u=ug_, x=s_.ss_line(c, 2))
         for (w, r), v in SS_["adj"].items():
             a_, b_ = s_.game_of.get((w, r), (r, r)); o_ = b_ if r == a_ else a_
-            add("g_ss", v, f"{v:+.1f}", r, [r], o=o_, w=w, u=s_.gurl(w, a_, b_, ""), x="lineup calls that week")
-            add("g_sslo", -v, f"{v:+.1f}", r, [r], o=o_, w=w, u=s_.gurl(w, a_, b_, ""), x="lineup calls that week")
+            add("g_ss", v, f"{v:+.1f}", r, [r], o=o_, w=w, u=s_.gurl(w, a_, b_, ""))
+            add("g_sslo", -v, f"{v:+.1f}", r, [r], o=o_, w=w, u=s_.gurl(w, a_, b_, ""))
         for r, v in SS_["season"].items():
             u_ = s_.turl(r, "") + "#moves"; n_ = SS_["n"][r]
             add("m_ss", v, f"{v:+.1f}", r, [r], u=u_, x=f"{n_} calls")
