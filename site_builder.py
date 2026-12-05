@@ -2192,7 +2192,7 @@ class Site:
             add("g_ss", v, f"{v:+.1f}", r, [r], o=o_, w=w, u=s_.gurl(w, a_, b_, ""))
             add("g_sslo", -v, f"{v:+.1f}", r, [r], o=o_, w=w, u=s_.gurl(w, a_, b_, ""))
         for r, v in SS_["season"].items():
-            u_ = s_.turl(r, "") + "#moves"; n_ = SS_["n"][r]
+            u_ = s_.turl(r, "") + "#lineups"; n_ = SS_["n"][r]
             add("m_ss", v, f"{v:+.1f}", r, [r], u=u_, x=f"{n_} calls")
             add("m_sslo", -v, f"{v:+.1f}", r, [r], u=u_, x=f"{n_} calls")
         hi = Counter(); lo = Counter(); mvp = Counter(a["mvp"][1] for a in s.awards)
@@ -2744,8 +2744,8 @@ class Site:
         best_calls = call_rows(sorted([c for c in mine_ if c["v"] > 0 and not c["dup"]], key=lambda c: -c["v"])[:5], True) or '<tr><td class="muted">None yet.</td></tr>'
         worst_calls = call_rows(sorted([c for c in mine_ if c["v"] < 0 and not c["dup"]], key=lambda c: c["v"])[:5], False) or '<tr><td class="muted">None yet.</td></tr>'
         ss_stats = (f'<div class="stats"><div class="stat"><span class="k">Start/sit</span><span class="v">{SSd["season"][r]:+.1f}</span><span class="w">points from lineup calls, {ss_rk}{"st" if ss_rk == 1 else "nd" if ss_rk == 2 else "rd" if ss_rk == 3 else "th"} of {len(s.R)}</span></div>'
-                    f'<div class="stat"><span class="k">Calls</span><span class="v">{len(mine_)}</span><span class="w">starts and benchings judged</span></div>'
-                    f'<div class="stat"><span class="k">Paid off</span><span class="v">{sum(1 for c in mine_ if c["v"] > 0 and not c["dup"])}-{sum(1 for c in mine_ if c["v"] < 0 and not c["dup"])}</span><span class="w">calls that paid off vs. backfired</span></div></div>')
+                    f'<div class="stat"><span class="k">Decisions</span><span class="v">{len(mine_)}</span><span class="w">starts and benchings judged</span></div>'
+                    f'<div class="stat"><span class="k">Paid off</span><span class="v">{sum(1 for c in mine_ if c["v"] > 0 and not c["dup"])}-{sum(1 for c in mine_ if c["v"] < 0 and not c["dup"])}</span><span class="w">decisions that paid off vs. backfired</span></div></div>')
         trades_t = (f'<div class="scroll"><table><thead><tr><th class="c">Wk</th><th>With</th><th>Got</th><th>Gave</th><th class="r">Wins added</th></tr></thead><tbody>{"".join(tr)}</tbody></table></div>') if tr else '<p class="muted">No trades yet.</p>'
         mv = [a for a in s.awards if a["mvp"][1] == r]; lv = [a for a in s.awards if a["lvp"][1] == r]
         tm = Counter(); tlo = Counter()
@@ -2951,8 +2951,8 @@ class Site:
                       f'<div class="scroll"><table class="rost" data-m="pos" data-k="war" data-d="-1" style="min-width:0"><thead><tr><th class="pcol srt" data-k="pos" tabindex="0" role="button">Pos</th>{th_("n", "Player", "")}{th_("stint", "Stint", "")}{th_("gs", '<span class="tip" tabindex="0" data-tip="Weeks he started, of the weeks he could have: on this roster, not on bye.">Started</span>')}'
                       f'{th_("war", "WAR")}{th_("pts", "Pts")}{th_("avg", "Avg")}{th_("edge", "PAA", "r xd")}{th_("best", "High", "r xd")}{th_("bench", "Bench pts", "r xd")}{th_("lob", "Left on bench", "r xd")}{th_("wmvp", "Wk MVP", "r xd")}{th_("gmvp", "Gm MVP", "r xd")}</tr></thead><tbody>{"".join(ros_rows)}</tbody></table></div>'
                       f'<p class="note">Everyone on the team for at least one week\'s games in {yr} (started or on the bench). Players added and dropped between games are in Moves. Bold = on the roster now. Pts and Avg are from starts. High = his best single start. Left on bench = points the team missed by benching him in weeks he should have started. Wk MVP = Week MVP awards, Gm MVP = top player on the winning side of a game, both for this team. Started = weeks started of the weeks he was available (on the roster, not on bye or IR). Tap a column to sort.</p>')
-        tabs = [("overview", "Overview"), ("schedule", "Schedule"), ("roster", "Roster"), ("draft", "Draft"), ("moves", "Moves"), ("lineups", "Lineups")]
-        ctabs = [("overview", "Overview"), ("records", "Records"), ("h2h", "Head to head"), ("moves", "Moves"), ("history", "History")]
+        tabs = [("overview", "Overview"), ("schedule", "Schedule"), ("roster", "Roster"), ("lineups", "Lineups"), ("moves", "Moves"), ("draft", "Draft"), ("awards", "Awards")]
+        ctabs = [("overview", "Overview"), ("lineups", "Lineups"), ("moves", "Moves"), ("records", "Records"), ("h2h", "Head to head"), ("history", "History")]
         tu = s_.turl(r, pre, True)
         def chips(cur):
             """One bar for both views: Career, each season, and (on a season) its sections. Same height either way, so switching doesn't jump."""
@@ -2985,6 +2985,13 @@ class Site:
 <section><h2>Seasons</h2>{byseason}</section>
 {s_.story_list(s_.stories_for(team=r)[:3], "")}
 </div>
+<div class="tpanel" data-t="lineups" hidden>
+<section><h2>Start/sit <small>how well his lineup decisions turned out</small></h2>{ss_stats}</section>
+<div class="grid2"><section><h2>Best start/sit decisions</h2><table class="pt"><tbody>{best_calls}</tbody></table></section>
+<section><h2>Worst start/sit decisions</h2><table class="pt"><tbody>{worst_calls}</tbody></table></section></div>
+<p class="note">Start/sit: every start and every benching is a move, judged from the final pregame projections with no simulation. Each player's range of outcomes comes from how far every projected player at his position has actually landed from his projection this season. Benching a player counts each starter he could have legally replaced (same slot, or RB/WR/TE through the FLEX, with every slot still filled), times the exact chance the projections had him bumping that starter. Starting a player counts each bench player who could have taken his spot, times the chance that swap would have happened. The percentages are those chances; whatever is left is the chance the lineup stays as it was. So starting someone who was supposed to start counts for little, and starting someone who was supposed to sit counts for a lot. Starting a player with no game or projection over a healthy option counts in full. The totals count every starter once. Every season in this league counts here.</p>
+<section><h2>Lineup report</h2>{lineup}</section>
+</div>
 <div class="tpanel" data-t="records" hidden>
 <section><h2>Team bests <small>this manager's best and worst games, all-time</small></h2>{trecs}</section>
 </div>
@@ -2996,10 +3003,6 @@ class Site:
 <section><h2>Worst trades</h2><table class="pt"><tbody>{worst_tr}</tbody></table></section></div>
 <div class="grid2"><section><h2>Best pickups <small>wins added in his starts here</small></h2><table class="pt"><tbody>{picks_t}</tbody></table></section>
 <section><h2>Worst drops <small>wins given away: his WAR after the cut</small></h2><table class="pt"><tbody>{drops_t}</tbody></table></section></div>
-<section><h2>Start/sit <small>how well his lineup calls turned out</small></h2>{ss_stats}</section>
-<div class="grid2"><section><h2>Best start/sit calls</h2><table class="pt"><tbody>{best_calls}</tbody></table></section>
-<section><h2>Worst start/sit calls</h2><table class="pt"><tbody>{worst_calls}</tbody></table></section></div>
-<p class="note">Start/sit: every start and every benching is a move, judged from the final pregame projections with no simulation. Each player's range of outcomes comes from how far every projected player at his position has actually landed from his projection this season. Benching a player counts each starter he could have legally replaced (same slot, or RB/WR/TE through the FLEX, with every slot still filled), times the exact chance the projections had him bumping that starter. Starting a player counts each bench player who could have taken his spot, times the chance that swap would have happened. The percentages are those chances; whatever is left is the chance the lineup stays as it was. So starting someone who was supposed to start counts for little, and starting someone who was supposed to sit counts for a lot. Starting a player with no game or projection over a healthy option counts in full. The totals count every starter once. Every season in this league counts here.</p>
 </div>
 <div class="tpanel" data-t="history" hidden>
 <section><h2>Record vs. xRecord <small>wins and expected wins after every game, all-time</small></h2>{s_.luck_chart(luck_rows, f"{M[r]} all-time wins and xWins by game")}</section>
@@ -3031,7 +3034,13 @@ class Site:
 <section><h2>Waiver and free-agent log</h2>{moves_t}</section>
 </div>
 <div class="tpanel" data-t="lineups">
+<section><h2>Start/sit <small>how well his lineup decisions turned out</small></h2>{ss_stats}</section>
+<div class="grid2"><section><h2>Best start/sit decisions</h2><table class="pt"><tbody>{best_calls}</tbody></table></section>
+<section><h2>Worst start/sit decisions</h2><table class="pt"><tbody>{worst_calls}</tbody></table></section></div>
+<p class="note">Start/sit: every start and every benching is a move, judged from the final pregame projections with no simulation. Each player's range of outcomes comes from how far every projected player at his position has actually landed from his projection this season. Benching a player counts each starter he could have legally replaced (same slot, or RB/WR/TE through the FLEX, with every slot still filled), times the exact chance the projections had him bumping that starter. Starting a player counts each bench player who could have taken his spot, times the chance that swap would have happened. The percentages are those chances; whatever is left is the chance the lineup stays as it was. So starting someone who was supposed to start counts for little, and starting someone who was supposed to sit counts for a lot. Starting a player with no game or projection over a healthy option counts in full. The totals count every starter once. Every season in this league counts here.</p>
 <section><h2>Lineup report</h2>{lineup}</section>
+</div>
+<div class="tpanel" data-t="awards">
 <section><h2>Awards</h2>{team_aw}{aw}</section>
 </div>
 </main>
