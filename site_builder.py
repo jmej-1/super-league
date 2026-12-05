@@ -2077,20 +2077,20 @@ class Site:
                     if only == "T": rs_st = rs_bn = [r]
                     A = lambda k, v, t, x, tb=0.0, sq="seq": add(f"{pre_}_{k}_{P}", v, t, r, rs_bn if sq == "bseq" else rs_st, p=i, u=u, x=x, only=only, nfl=s_.nfl_seq(X, i, sq), tb=tb)
                     if g_:
-                        gp = g_ * 1e-6          # ties on totals go to fewer games played; ties on rates go to more games played
-                        A("pts", pts_ - gp, fp(pts_), f"{g_} starts"); A("pm", round(X["pm"], 1), f"{X['pm']:+.1f}", f"{g_} starts"); A("war", round(X["war"], 2), f"{X['war']:+.2f}", f"{g_} starts")   # equal as shown = a tie
+                        gp = g_ * 1e-6          # totals: a tie is a tie (listed fewer starts first). Rates: a tie goes to more games played
+                        A("pts", pts_, fp(pts_), f"{g_} starts", tb=-g_); A("pm", round(X["pm"], 1), f"{X['pm']:+.1f}", f"{g_} starts"); A("war", round(X["war"], 2), f"{X['war']:+.2f}", f"{g_} starts")   # equal as shown = a tie
                         wl_ = f"{X['wins']}-{gw_ - X['wins']}"; wp_ = X["wins"] / gw_ if gw_ else 0.0; ls_ = gw_ - X["wins"]
                         A("wins", X["wins"] + wp_ * 1e-4, str(X["wins"]), wl_)                 # ties on wins: the better win % holds it
                         A("loss", ls_ + (1 - wp_) * 1e-4, str(ls_), wl_)                       # ties on losses: the worse win % holds it
                         A("gs", g_, str(g_), "", tb=pts_)
                         if X.get("nos"): A("noshow", X["nos"], str(X["nos"]), f"{g_} starts")
                         if X.get("gmv"): A("gmvp", X["gmv"], str(X["gmv"]), f"{g_} starts", tb=X["pm"])      # a tie stays a tie; listed by PAA
-                        if X.get("ptd"): A("ptd", X["ptd"] - gp, str(X["ptd"]), f"{g_} starts")       # touchdowns in his Super League starts
-                        if X.get("std"): A("std", X["std"] - gp, str(X["std"]), f"{g_} starts")                                      # a tie stays a tie; listed by points in those starts
+                        if X.get("ptd"): A("ptd", X["ptd"], str(X["ptd"]), f"{g_} starts", tb=-g_)       # touchdowns in his Super League starts
+                        if X.get("std"): A("std", X["std"], str(X["std"]), f"{g_} starts", tb=-g_)                                      # a tie stays a tie; listed by points in those starts
 
                         if g_ >= TH_[pre_]:
                             A("ppg", pts_ / g_ + gp * 1e-2, fp(pts_ / g_), f"{g_} starts"); A("ppglo", -pts_ / g_ + gp * 1e-2, fp(pts_ / g_), f"{g_} starts")
-                            A("ptslo", -pts_ + gp, fp(pts_), f"{g_} starts")      # fewest points: fewer starts is automatically fewer points, so it needs the bar
+                            A("ptslo", -pts_, fp(pts_), f"{g_} starts", tb=-g_)      # fewest points: fewer starts is automatically fewer points, so it needs the bar
                         A("pmlo", -round(X["pm"], 1), f"{X['pm']:+.1f}", f"{g_} starts"); A("warlo", -round(X["war"], 2), f"{X['war']:+.2f}", f"{g_} starts")   # PAA and WAR lows are totals that pile up: no minimum
                         if gw_ and gw_ >= TH_[pre_]:    # same 40% bar; ties go to more starts
                             A("wpct", X["wins"] / gw_ + gw_ * 1e-6, pct(X["wins"] / gw_), f"{X['wins']}-{gw_ - X['wins']}")
@@ -2122,14 +2122,14 @@ class Site:
                             if len(ws_) >= 2: A(k_, len(ws_), str(len(ws_)), wk_span(ws_))
                         if gw_:                         # supporting cast is a total: no minimum
                             lk_ = X["wins"] - X["xw"]; lx_ = f"{wl_} in his starts, {X['xw']:.1f} from his own play"
-                            A("luck", lk_ - gp, f"{lk_:+.1f}", lx_); A("unluck", -lk_ - gp, f"{lk_:+.1f}", lx_)
+                            A("luck", lk_, f"{lk_:+.1f}", lx_, tb=-g_); A("unluck", -lk_, f"{lk_:+.1f}", lx_, tb=-g_)
                         wi_ = X["xw"] - 0.5 * gw_ if gw_ else 0.0
-                        if gw_: A("wi", wi_ - gp, f"{wi_:+.2f}", f"{gw_} starts"); A("wilo", -wi_ - gp, f"{wi_:+.2f}", f"{gw_} starts")
+                        if gw_: A("wi", wi_, f"{wi_:+.2f}", f"{gw_} starts", tb=-g_); A("wilo", -wi_, f"{wi_:+.2f}", f"{gw_} starts", tb=-g_)
                         n1_ = (sum(toprk[i].values()) if only == "L" else toprk[i][r]) if P == "ROOK" else n1
                         if n1_ and not (P.startswith("ROOK") and P != "ROOK"): A("top", n1_, str(n1_), f"of {g_} starts")          # ties stay ties (the #1 rookie at a position isn't tracked)
                         if X.get("hasp", 0):    # a total: no minimum. The wins his plays added beyond what his points alone are worth
-                            A("wpa", X["cw"] - gp, f"{X['cw'] * 100:+.1f}%", f"{g_} starts")      # win probability: a percent, like everywhere else
-                            A("cpa", X.get("cpa", 0.0) - gp, f"{X.get('cpa', 0.0) * 100:+.2f}%", f"{g_} starts")
+                            A("wpa", X["cw"], f"{X['cw'] * 100:+.1f}%", f"{g_} starts", tb=-g_)      # win probability: a percent, like everywhere else
+                            A("cpa", X.get("cpa", 0.0), f"{X.get('cpa', 0.0) * 100:+.2f}%", f"{g_} starts", tb=-g_)
                     bn_ = X.get("bn", 0)
                     if X["ben"] > 0: A("ben", X["ben"] - bn_ * 1e-6, fp(X["ben"]), f"{bn_} week{'' if bn_ == 1 else 's'} on the bench", sq="bseq")
                     if X.get("ssn"):
@@ -2233,6 +2233,32 @@ class Site:
                 tx_ = pct(v) if rate else (f"{v:+.2f}" if t0[:1] in "+-" else (fp(abs(v)) if "." in t0 else str(int(round(abs(v))))))
                 if k in ("m_ss", "m_sslo"): tx_ = f"{(-v if k == 'm_sslo' else v):+.1f}"
                 E_["c_" + k].append(dict(v=v, e=[tx_, r, "", 0, 0, yr, es[0]["e"][6], "", round(v, 9)], rs={r}, y="all", only=None))
+        # ---- decimals: two different values never show the same. Each record list gets as many decimals as it takes
+        # to tell apart the different values at the top of it (up to 3 more); values that really are equal stay a tie.
+        NUM_ = re.compile(r"^([+\-\u2212]?)([\d,]+(?:\.(\d+))?)(%?)$")
+        for k, es in E_.items():
+            ms_ = [(e, NUM_.match(str(e["e"][0]))) for e in es]
+            if not ms_ or not all(m for _, m in ms_): continue
+            dec0 = max(len(m.group(3) or "") for _, m in ms_)
+            if dec0 == 0 and all(float(m.group(2).replace(",", "")) == round(abs(e["v"])) for e, m in ms_ if abs(e["v"]) >= 1): continue    # whole-number counts
+            big = max(ms_, key=lambda x: abs(x[0]["v"]))
+            nb = float(big[1].group(2).replace(",", "")) * (-1 if big[1].group(1) in "-\u2212" and big[1].group(1) else 1)
+            if abs(big[0]["v"]) < 1e-9 or nb == 0: continue
+            ratio = nb / big[0]["v"]
+            if min(abs(abs(ratio) - 1), abs(abs(ratio) - 100)) > 0.06 * abs(ratio): continue     # not a plain number or percent of the value
+            ratio = (1 if abs(abs(ratio) - 1) < abs(abs(ratio) - 100) else 100) * (1 if ratio > 0 else -1)
+            if any(f"{abs(e['v'] * ratio):.{dec0}f}" != f"{abs(float(m.group(2).replace(',', ''))):.{dec0}f}" for e, m in ms_): continue   # text isn't the value itself
+            vals = sorted({round(e["v"], 6) for e in es}, reverse=True)[:12]        # the top of the list, where places are decided
+            need = dec0
+            for d_ in range(dec0, dec0 + 4):
+                need = d_
+                shown = [f"{v * ratio:.{d_}f}" for v in vals]
+                if all(shown[j] != shown[j + 1] for j in range(len(shown) - 1)): break
+            if need == dec0: continue
+            for e, m in ms_:
+                x_ = e["v"] * ratio; sg_ = m.group(1)
+                txt_ = f"{abs(x_):,.{need}f}" if "," in m.group(2) else f"{abs(x_):.{need}f}"
+                e["e"][0] = (("+" if x_ > 0 else "\u2212" if sg_ == "\u2212" else "-") if sg_ and abs(x_) > 0 else ("-" if x_ < 0 and not sg_ else "")) + txt_ + m.group(4)
         out = {}
         for sc_ in ["L"] + [str(r) for r in s.R]:
             out[sc_] = {}
@@ -3084,7 +3110,7 @@ class Site:
             OUT_ = {"IR", "Out", "PUP", "Sus", "NA", "COV", "DNR"}
             rank = {i: (4 if act.get(i) else 0) + (2 if lnp.get(i) else 0) + (0 if (v.get("inj") or "") in OUT_ else 1) for i, v in s.PL.items()}
             rank["_pos"] = {i: s.pos(i) for i in s.PL}            # and a passer is a QB, a kicker a K: the sentence says which one
-            s_._pbpP[w] = _pb.game_paths(s_._pbpG, w, act, tm, s.nm, s.pos, ex_, rank)
+            s_._pbpP[w] = _pb.game_paths(s_._pbpG, w, act, tm, lambda i: s.PL.get(i, {}).get("name", ""), s.pos, ex_, rank)
             s_._pbp_end[w] = {t: v[0][-1] for t, v in s_._pbpP[w].items() if v[3] and v[0]}
         P = s_._pbpP[w]
         if not P: return None
