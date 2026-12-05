@@ -261,9 +261,15 @@ def game_paths(G, w, actual, team_of, name_of, pos_of, extra=(), rank=None):
         last_f = fracs[-1] if g.get("final") else None
         for pid in ids:
             seq = [c.get(pid, 0.0) for c in cum]
-            if pid in actual and g.get("final"):          # anchor: the miss is spread over the game clock
+            if pid in actual and g.get("final"):          # anchor: what the plays miss of his real final goes onto his own plays
                 miss = actual[pid] - seq[-1] - (tier(pas[-1].get(pid, 0)) if not pid.isdigit() else 0)   # a defense's final bonus is added live, below
-                seq = [v + miss * (f / (last_f or 1.0)) for v, f in zip(seq, fracs)]
+                if abs(miss) > 1e-9:
+                    steps = [abs(seq[0])] + [abs(seq[k] - seq[k - 1]) for k in range(1, len(seq))]; tot_ = sum(steps)
+                    if tot_ > 1e-9:                       # in proportion to each of his plays, so the line only moves when he does something
+                        acc = 0.0; out_ = []
+                        for v, st_ in zip(seq, steps): acc += st_; out_.append(v + miss * acc / tot_)
+                        seq = out_
+                    else: seq = seq[:-1] + [seq[-1] + miss]          # no plays found for him: it all lands at the final whistle
             paths[pid] = seq
         for t_ in (g["away"], g["home"]): paths[("pa", t_)] = [x.get(t_, 0) for x in pas]
         paths[("opp", g["away"])] = g["home"]; paths[("opp", g["home"])] = g["away"]
