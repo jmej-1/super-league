@@ -1499,6 +1499,29 @@ class Site:
         lg = "".join(s_.logo(r, pre, "lgs") for r in n["teams"][:2])
         return (f'<a class="ncard{" lead" if big else ""}" href="{s_.nurl(n, pre)}"><span class="kick">{s_.tlabel(n)}, Week {n["week"]}</span>'
                 f'<b>{E(n["title"])}</b><span class="dek">{E(n.get("dek", ""))}</span><span class="nlg">{lg}</span></a>')
+    def player_races(s_):
+        """Every player award race in full order (title -> player ids), the same measures as the Awards page."""
+        if hasattr(s_, "_prace"): return s_._prace
+        s = s_.s; out = {}
+        tot, gs, pts, teams, best = s_.season_pm(s, None, "par")
+        out["MVP"] = sorted(tot, key=lambda i: -tot[i])
+        rook = {i for i, v in s.PL.items() if v.get("exp") == 0}; und = {i for i in s.PL if i not in s.dpick}
+        for t_, pool in (("Rookie of the Year", rook), ("Undrafted Player of the Year", und)):
+            t2, g2, _, _, _ = s_.season_pm(s, pool, "par"); out[t_] = sorted((i for i in t2 if g2.get(i)), key=lambda i: -t2[i])
+        bbp_ = s_.bench_by_player(); out["Benchwarmer of the Year"] = sorted(bbp_, key=lambda k: -bbp_[k]["pts"])
+        avail = Counter()
+        for w in s.weeks:
+            if w > s.L.get("regular_season_weeks", 14): continue
+            for r in s.R:
+                for x in s.W[w][r]["S"] + s.W[w][r]["B"]:
+                    i = x[0] if isinstance(x, (list, tuple)) else x
+                    if i and i != "0": avail[i] += 1
+        out["Sixth Man of the Year"] = sorted((i for i in tot if 0 < gs[i] and gs[i] * 2 <= avail.get(i, 0) and tot[i] > 0), key=lambda i: -tot[i])
+        out["Most Efficient Player"] = sorted((i for i in tot if gs[i] >= 1), key=lambda i: -tot[i] / gs[i])
+        tp, gp_, _, _, _ = s_.season_pm(s, None, "pm")
+        for P in ("QB", "RB", "WR", "TE", "K", "DEF"):
+            out[f"{P} of the Year"] = sorted((i for i in tp if s.pos(i) == P and gp_.get(i)), key=lambda i: -tp[i])
+        s_._prace = out; return out
     def week_team_awards(s_):
         """Each finished week's team awards: high score, low score, biggest upset (winner), perfect lineups, most left on the bench."""
         if hasattr(s_, "_wta"): return s_._wta
@@ -2744,6 +2767,11 @@ class Site:
         team_aw = (f'<h3 class="pgh3">Team</h3><div class="recs">{team_aw}</div>'
                    + (f'<table class="pt" style="margin-top:12px"><thead><tr><th>Season award races <small>where he stands now</small></th><th class="r">Rank</th></tr></thead><tbody>{races_}</tbody></table>' if races_ else "")
                    + '<h3 class="pgh3">Players</h3>')
+        mine_now = set(s.rost.get(r, [])) | set(getattr(s, "reserve", {}).get(r, []))
+        pr_ = sorted(((t_, L_.index(i) + 1, i) for t_, L_ in s_.player_races().items() for i in L_[:10] if i in mine_now), key=lambda x: (x[1], x[0]))
+        if pr_:
+            team_aw += ('<table class="pt" style="margin-bottom:12px"><thead><tr><th>Season award races <small>his players right now, top 10</small></th><th class="r">Rank</th></tr></thead><tbody>'
+                        + "".join(f'<tr><td>{s_.pa(i, nm(i))}<small>{E(t_)}</small></td><td class="r big">{ordn_(k_)}</td></tr>' for t_, k_, i in pr_) + '</tbody></table>')
         aw = (f'<div class="recs"><div class="rec"><span class="k">League MVPs</span><span class="v">{len(mv)}</span><span class="w">{alist(mv, "mvp")}</span></div>'
               f'<div class="rec"><span class="k">Most game MVPs</span><span class="v">{topc}</span><span class="w">{", ".join(s_.pa(i, nm(i)) for i in lead) or "-"}{" (tied)" if len(lead) > 1 else ""}</span></div></div>'
               + (f'<table class="pt" style="margin-top:12px"><thead><tr><th>Game MVPs <small>best starter in each win, by PAA</small></th><th class="r">Wins</th></tr></thead><tbody>'
