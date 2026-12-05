@@ -2127,7 +2127,7 @@ class Site:
                         if gw_: A("wi", wi_ - gp, f"{wi_:+.2f}", f"{gw_} starts"); A("wilo", -wi_ - gp, f"{wi_:+.2f}", f"{gw_} starts")
                         n1_ = (sum(toprk[i].values()) if only == "L" else toprk[i][r]) if P == "ROOK" else n1
                         if n1_ and not (P.startswith("ROOK") and P != "ROOK"): A("top", n1_, str(n1_), f"of {g_} starts")          # ties stay ties (the #1 rookie at a position isn't tracked)
-                        if X.get("hasp", 0) >= 4:    # clutch: the wins his plays added beyond what his points alone are worth
+                        if X.get("hasp", 0):    # a total: no minimum. The wins his plays added beyond what his points alone are worth
                             A("wpa", X["cw"] - gp, f"{X['cw'] * 100:+.1f}%", f"{g_} starts")      # win probability: a percent, like everywhere else
                             A("cpa", X.get("cpa", 0.0) - gp, f"{X.get('cpa', 0.0) * 100:+.2f}%", f"{g_} starts")
                     bn_ = X.get("bn", 0)
