@@ -2237,6 +2237,9 @@ class Site:
                 tx_ = pct(v) if rate else (f"{v:+.2f}" if t0[:1] in "+-" else (fp(abs(v)) if "." in t0 else str(int(round(abs(v))))))
                 if k in ("m_ss", "m_sslo"): tx_ = f"{(-v if k == 'm_sslo' else v):+.1f}"
                 E_["c_" + k].append(dict(v=v, e=[tx_, r, "", 0, 0, yr, es[0]["e"][6], "", round(v, 9)], rs={r}, y="all", only=None))
+        # ---- a "least" list with only one player in it is just the "most" list again: leave it out until there are two
+        for k in list(E_):
+            if k.startswith(("py_", "pc_")) and k.split("_")[1].endswith("lo") and len({e["e"][2] for e in E_[k]}) < 2: E_[k] = []
         # ---- decimals: two different values never show the same. Each record list gets as many decimals as it takes
         # to tell apart the different values at the top of it (up to 3 more); values that really are equal stay a tie.
         NUM_ = re.compile(r"^([+\-\u2212]?)([\d,]+(?:\.(\d+))?)(%?)$")
