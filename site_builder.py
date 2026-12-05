@@ -1288,7 +1288,7 @@ class Site:
         team_sub = lambda r: (s_.logo(r, pre, "lg"), E(s_.TN(r)), E(s_.M[r]))
         team_link = lambda r: s_.turl(r, pre)
         moy = sorted(((r, sum(s_.startsit()["adj"].get((w, r), 0.0) for w in s.weeks)) for r in s.R), key=lambda x: -x[1])
-        b1 = block("Manager of the Year race", "Start/sit: every start and benching judged against the pregame projections, in points over the league average.",
+        b1 = block("Manager of the Year race", "Start/sit: every start and benching judged against the pregame projections, in points.",
                    moy, lambda v: f"{v:+.1f}", "points", team_sub, team_link) if moy else ""
         trade = Counter()
         for t in s.trade_res:
@@ -1554,7 +1554,7 @@ class Site:
         P(a is lowest of that group), one exact integral. Starting a: the chance he gets benched for bench player b is P(b is the best
         bench option for his spot and a is lowest of b's group). Each call = sum of (chance of that swap) x (points gained), so expected
         calls barely count and long shots that hit count nearly in full. Starting a player with no game or projection over a legal
-        healthy option is a full miss. Totals count each starter once; weeks are measured against the league average."""
+        healthy option is a full miss. Totals count each starter once."""
         if getattr(s_, "_ss", None) is not None: return s_._ss
         import numpy as np, math
         from scipy.stats import norm
@@ -1663,7 +1663,7 @@ class Site:
         wk = defaultdict(float)
         for c in calls:
             if c["kind"] == "start": wk[(c["w"], c["r"])] += c["v"]   # exact points: every starter vs. who would likely have played instead, once each
-        mean = {w: sum(wk[(w, r)] for r in s.R) / len(s.R) for w in s.weeks}
+        mean = {w: 0.0 for w in s.weeks}       # raw: no league-average adjustment
         adj = {(w, r): wk[(w, r)] - mean[w] for w in s.weeks for r in s.R}
         season = {r: sum(adj[(w, r)] for w in s.weeks) for r in s.R}
         # (stc/sic/pr kept empty: start/sit is a manager stat only)
@@ -2135,8 +2135,8 @@ class Site:
             if c["v"] < 0: add("m_ssworst", -c["v"], f'{c["v"]:+.1f}', c["r"], [c["r"]], p=c["a"] if c["kind"] == "start" else c["b"], o=o_, w=c["w"], u=ug_, x=s_.ss_line(c, 2))
         for (w, r), v in SS_["adj"].items():
             a_, b_ = s_.game_of.get((w, r), (r, r)); o_ = b_ if r == a_ else a_
-            add("g_ss", v, f"{v:+.1f}", r, [r], o=o_, w=w, u=s_.gurl(w, a_, b_, ""), x="start/sit vs. the league average that week")
-            add("g_sslo", -v, f"{v:+.1f}", r, [r], o=o_, w=w, u=s_.gurl(w, a_, b_, ""), x="start/sit vs. the league average that week")
+            add("g_ss", v, f"{v:+.1f}", r, [r], o=o_, w=w, u=s_.gurl(w, a_, b_, ""), x="lineup calls that week")
+            add("g_sslo", -v, f"{v:+.1f}", r, [r], o=o_, w=w, u=s_.gurl(w, a_, b_, ""), x="lineup calls that week")
         for r, v in SS_["season"].items():
             u_ = s_.turl(r, "") + "#moves"; n_ = SS_["n"][r]
             add("m_ss", v, f"{v:+.1f}", r, [r], u=u_, x=f"{n_} calls")
@@ -2148,7 +2148,7 @@ class Site:
             u = s_.turl(r, "") + f"#{yr}"; um = s_.turl(r, "") + f"#{yr}-moves"; ul = s_.turl(r, "") + f"#{yr}-lineups"
             gm = trw[r] + pk[r] + gm_draft[r]
             add("m_gm", gm, f"{gm:+.2f}", r, [r], u=um, x=f"{gm_draft[r]:.2f} wins from the draft, {pk[r]:.2f} from pickups, {trw[r]:.2f} from trades")
-            la_ = SS_["season"].get(r, 0.0) / s.ppw          # start/sit points over the league average, in wins
+            la_ = SS_["season"].get(r, 0.0) / s.ppw          # start/sit points, in wins
             add("m_total", gm + la_, f"{gm + la_:+.2f}", r, [r], u=u, x=f"{gm:.2f} as GM, {la_:.2f} from start/sit")
             add("m_trader", trw[r], f"{trw[r]:+.2f}", r, [r], u=um, x=f"{ntr[r]} trade{'' if ntr[r] == 1 else 's'}")
             add("m_waiver", pk[r], f"{pk[r]:+.2f}", r, [r], u=um, x=f"{nmv[r]} moves")
@@ -2688,7 +2688,7 @@ class Site:
                            f'<td class="r big {"pos" if c["v"] > 0 else "neg"}">{c["v"]:+.1f}</td></tr>' for k, c in enumerate(L, 1))
         best_calls = call_rows(sorted([c for c in mine_ if c["v"] > 0 and not c["dup"]], key=lambda c: -c["v"])[:5], True) or '<tr><td class="muted">None yet.</td></tr>'
         worst_calls = call_rows(sorted([c for c in mine_ if c["v"] < 0 and not c["dup"]], key=lambda c: c["v"])[:5], False) or '<tr><td class="muted">None yet.</td></tr>'
-        ss_stats = (f'<div class="stats"><div class="stat"><span class="k">Start/sit</span><span class="v">{SSd["season"][r]:+.1f}</span><span class="w">vs. the league average, {ss_rk}{"st" if ss_rk == 1 else "nd" if ss_rk == 2 else "rd" if ss_rk == 3 else "th"} of {len(s.R)}</span></div>'
+        ss_stats = (f'<div class="stats"><div class="stat"><span class="k">Start/sit</span><span class="v">{SSd["season"][r]:+.1f}</span><span class="w">points from lineup calls, {ss_rk}{"st" if ss_rk == 1 else "nd" if ss_rk == 2 else "rd" if ss_rk == 3 else "th"} of {len(s.R)}</span></div>'
                     f'<div class="stat"><span class="k">Calls</span><span class="v">{len(mine_)}</span><span class="w">starts and benchings judged</span></div>'
                     f'<div class="stat"><span class="k">Paid off</span><span class="v">{sum(1 for c in mine_ if c["v"] > 0 and not c["dup"])}-{sum(1 for c in mine_ if c["v"] < 0 and not c["dup"])}</span><span class="w">calls that paid off vs. backfired</span></div></div>')
         trades_t = (f'<div class="scroll"><table><thead><tr><th class="c">Wk</th><th>With</th><th>Got</th><th>Gave</th><th class="r">Wins added</th></tr></thead><tbody>{"".join(tr)}</tbody></table></div>') if tr else '<p class="muted">No trades yet.</p>'
@@ -2927,7 +2927,7 @@ class Site:
 <section><h2>Start/sit <small>how well his lineup calls turned out</small></h2>{ss_stats}</section>
 <div class="grid2"><section><h2>Best start/sit calls</h2><table class="pt"><tbody>{best_calls}</tbody></table></section>
 <section><h2>Worst start/sit calls</h2><table class="pt"><tbody>{worst_calls}</tbody></table></section></div>
-<p class="note">Start/sit: every start and every benching is a move, judged from the final pregame projections with no simulation. Each player's range of outcomes comes from how far every projected player at his position has actually landed from his projection this season. Benching a player counts each starter he could have legally replaced (same slot, or RB/WR/TE through the FLEX, with every slot still filled), times the exact chance the projections had him bumping that starter. Starting a player counts each bench player who could have taken his spot, times the chance that swap would have happened. The percentages are those chances; whatever is left is the chance the lineup stays as it was. So starting someone who was supposed to start counts for little, and starting someone who was supposed to sit counts for a lot. Starting a player with no game or projection over a healthy option counts in full. The totals count every starter once, and each week is measured against the league average. Every season in this league counts here.</p>
+<p class="note">Start/sit: every start and every benching is a move, judged from the final pregame projections with no simulation. Each player's range of outcomes comes from how far every projected player at his position has actually landed from his projection this season. Benching a player counts each starter he could have legally replaced (same slot, or RB/WR/TE through the FLEX, with every slot still filled), times the exact chance the projections had him bumping that starter. Starting a player counts each bench player who could have taken his spot, times the chance that swap would have happened. The percentages are those chances; whatever is left is the chance the lineup stays as it was. So starting someone who was supposed to start counts for little, and starting someone who was supposed to sit counts for a lot. Starting a player with no game or projection over a healthy option counts in full. The totals count every starter once. Every season in this league counts here.</p>
 </div>
 <div class="tpanel" data-t="history" hidden>
 <section><h2>Record vs. xRecord <small>wins and expected wins after every game, all-time</small></h2>{s_.luck_chart(luck_rows, f"{M[r]} all-time wins and xWins by game")}</section>
@@ -6196,16 +6196,16 @@ def bundle(files, s, logo_dir, font_dir, site=None):
             "Most lopsided trade": "The biggest gap between the two sides of one trade: the winner's wins gained minus the loser's.",
             "Best start/sit call": "One move: starting a player or benching one. Each possible swap (same slot, or RB/WR/TE through the FLEX) counts its points gained times the exact chance the final pregame projections had that swap happening, so expected calls barely count and long shots that hit count nearly in full. Starting a player with no game or projection over a healthy option counts in full.",
             "Worst start/sit call": "One start or one benching, judged the same way. Negative: the decision cost points.",
-            "Best start/sit week": "A team's lineup calls that week: every starter's points minus what his likely replacements scored, times the chance the call went against the odds, added up, minus the league average that week.",
-            "Worst start/sit week": "A team's start/sit calls that week, added up, minus the league average that week.",
-            "Best start/sit season": "Lineup calls over the season (points gained times the chance each call went against the odds), each week measured against the league average. Odds come from the final pregame projections, with spreads fit to how often projected favorites really won.",
-            "Worst start/sit season": "Every start/sit call of the season, each week measured against the league average.",
+            "Best start/sit week": "A team's lineup calls that week: every starter's points minus what his likely replacements scored, times the chance the call went against the odds, added up.",
+            "Worst start/sit week": "A team's lineup calls that week, added up. Negative: the calls cost points.",
+            "Best start/sit season": "Lineup calls over the season (points gained times the chance each call went against the odds). Odds come from the final pregame projections, with each position's spread measured on every projected player this season.",
+            "Worst start/sit season": "Every start/sit call of the season, added up. Negative: the calls cost points.",
             "Best start calls": "Every time he was started over a bench player who could have taken his spot: (his points minus the bench player's) times the chance that call went against the projections, each swap weighted by how likely it was. Locks barely count; bold starts that paid off count most.",
             "Worst start calls": "Every time he was started over a bench player who could have taken his spot, scored on how bold the call was and how it turned out. Negative: the bench outscored him.",
             "Best sit calls": "Every time he was benched while healthy: (the starter's points minus his) times the chance the call went against the projections, each swap weighted by how likely it was. Benching a player nobody would start barely counts.",
             "Worst sit calls": "Every time he was benched while healthy, scored on how bold the call was and how it turned out. Negative: he outscored the lineup.",
             "Most points short of the best lineup": "What the best possible lineup from the same players would have scored, minus what the lineup did. Hindsight, not a judgment of the calls: see start/sit for that.",
-            "Most total wins added": "Everything a manager added: draft, trades and pickups (GM) plus start/sit (over the league average, turned into wins), in wins.",
+            "Most total wins added": "Everything a manager added: draft, trades and pickups (GM) plus start/sit (turned into wins), in wins.",
             "Most efficient GM": "Wins added by trades and waiver or free-agent pickups, divided by how many trades and moves it took. At least 5.",
             "Most efficient trader": "Wins added by trades, per trade. At least 2 trades.",
             "Most efficient waiver work": "Wins added by waiver and free-agent pickups, per move. At least 5 moves.",
