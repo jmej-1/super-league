@@ -2433,7 +2433,7 @@
 13424|Seth McGowan|RB|IND|Out|0|
 13425|Jalon Daniels|QB|TB||0|
 13428|Joey Aguilar|QB|ARI|Out|0|
-13429|Seydou Traore|TE|MIA||0|
+13429|Seydou Traore|TE|MIA|Questionable|0|
 13431|Miles Kitselman|TE|DET||0|
 13432|Khalil Dinkins|TE|SF||0|
 13433|Riley Nowakowski|RB|PIT||0|
