@@ -2038,7 +2038,7 @@
 12646|Barrett Carter|LB|CIN||1|
 12647|Billy Bowman Jr.|DB|ATL|Out|1|
 12648|Cody Simon|LB|ARI|Out|1|
-12649|C.J. West|DT|SF||1|
+12649|C.J. West|DT|SF|Questionable|1|
 12650|Danny Stutsman|LB|NO||1|
 12651|Ty Robinson|DT|PHI||1|
 12652|Deone Walker|DT|BUF||1|
@@ -2568,7 +2568,7 @@
 13566|Max Llewellyn|DE|MIA||0|
 13567|VJ Payne|DB|NYJ||0|
 13568|Tommy Doman Jr.|P|BUF||0|
-13569|Toriano Pride Jr.|CB|CLE||0|
+13569|Toriano Pride Jr.|CB|CLE|Questionable|0|
 13570|Ar'maj Reed-Adams|G|BUF||0|
 13571|Brandon Cleveland|DT|LV||0|
 13572|Aiden Fisher|LB|KC||0|
