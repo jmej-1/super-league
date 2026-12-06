@@ -515,7 +515,7 @@ a.nside b{font:800 21px/1.1 var(--disp)} a.nside:hover b{color:var(--flag)} a.ns
 .clipx{display:none!important}.clipbtn{display:block;margin:12px 0 4px;font:700 14px var(--body);padding:9px 16px;border-radius:999px;border:1px solid var(--turf);background:#fff;color:var(--turf);cursor:pointer}
 .explain details>summary{list-style:none;cursor:pointer}.explain details>summary::-webkit-details-marker{display:none}.explain summary h2{display:inline-block}.explain summary h2::after{content:' +';color:var(--mute)}.explain details[open] summary h2::after{content:' \2013'}
 .pgh2{font-size:clamp(30px,4vw,42px);margin:48px 0 0;padding-top:20px;border-top:3px solid var(--ink)}
-.pgh3{font-size:20px;margin:22px 0 10px}.gloss dt{font:800 17px var(--body);margin:18px 0 4px;color:var(--ink)}.gloss dd{margin:0;color:#3A4660;line-height:1.55;max-width:70ch}.flinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px}.flinks a{color:inherit;font-weight:600}.race .who b small.rmgr{display:block;font:500 12px var(--body);color:var(--mute)}.sstot tfoot td{border-top:2px solid var(--ink);padding-top:12px;font-size:17px}.sstot tfoot td.big{font-size:26px}.stags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-top:4px}.stag{font:700 11px var(--body);color:#6B5100;background:#F8ECC4;border-radius:999px;padding:2px 8px;white-space:nowrap}.stag.bad{color:#8A2E1F;background:#F6E1DC}.pgh3:first-of-type{margin-top:4px}
+.pgh3{font-size:20px;margin:22px 0 10px}.stk{width:100%;min-width:0;table-layout:auto}@media(max-width:560px){.stk td,.stk th{padding:9px 3px;font-size:13px}.stk .tl img,.stk .tl .lg{width:26px;height:26px}.stk .tl b{font-size:14px}.stk td small[style]{margin-left:0!important}}@media(min-width:561px){.todds .bar{width:52px}.todds td.tcol .bar{width:84px}.todds td.tcol{min-width:150px}}.gloss dt{font:800 17px var(--body);margin:18px 0 4px;color:var(--ink)}.gloss dd{margin:0;color:#3A4660;line-height:1.55;max-width:70ch}.flinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px}.flinks a{color:inherit;font-weight:600}.race .who b small.rmgr{display:block;font:500 12px var(--body);color:var(--mute)}.sstot tfoot td{border-top:2px solid var(--ink);padding-top:12px;font-size:17px}.sstot tfoot td.big{font-size:26px}.stags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-top:4px}.stag{font:700 11px var(--body);color:#6B5100;background:#F8ECC4;border-radius:999px;padding:2px 8px;white-space:nowrap}.stag.bad{color:#8A2E1F;background:#F6E1DC}.pgh3:first-of-type{margin-top:4px}
 .ptable tr.pcutx{display:none}.pg[data-p="excitement"] table{min-width:0!important}.grid2>*{min-width:0}.posrt{margin:0 0 12px}
 a.ncard{display:flex;flex-direction:column;gap:6px;background:var(--paper);border-top:3px solid var(--flag);padding:14px 16px;text-decoration:none}
 a.ncard b{font:800 23px/1.05 var(--disp)} a.ncard .dek{color:var(--mute);font-size:14px} a.ncard:hover b{text-decoration:underline}
@@ -1268,6 +1268,20 @@ class Site:
     def footer(s_, pre):
         return (f'<footer><div class="wrap"><nav class="flinks" aria-label="About the league"><a href="{pre}about.html">League info and rules</a><a href="{pre}glossary.html">What the stats mean</a>'
                 f'<a href="{pre}playoffs.html">Playoff picture</a><a href="{pre}records.html">Record book</a></nav>Super League {s_.yr}. {stamp()}</div></footer>')
+
+    def stakes_html(s_, pre):
+        """This week, for every team: its playoff, bye and title odds with a win and with a loss."""
+        s = s_.s; w = getattr(s, "nxt", None)
+        L_ = [s_.lev.get((w, r)) for r in s.R]; L_ = [x for x in L_ if x]
+        if not L_ or w is None or w > s.L.get("regular_season_weeks", 14): return ""
+        sw = lambda x: abs(x["po_w"] - x["po_l"]) + abs(x["by_w"] - x["by_l"]) + abs(x["ti_w"] - x["ti_l"])
+        def cell(a, b):
+            if abs(a - b) < 0.0005: return f'<td class="c muted">{pct(a)}</td>'
+            return f'<td class="c"><b>{pct(a)}</b><small class="muted" style="display:block">or {pct(b)}</small></td>'
+        rows = "".join(f'<tr><td>{s_.tl(x["r"], pre)}<small class="muted" style="display:block;margin-left:44px">vs {E(s_.M[x["opp"]])}</small></td>{cell(x["po_w"], x["po_l"])}{cell(x["by_w"], x["by_l"])}{cell(x["ti_w"], x["ti_l"])}</tr>'
+                       for x in sorted(L_, key=lambda x: -sw(x)))
+        return (f'<section><h2>Week {w} stakes <small>each team\'s odds with a win, or a loss</small></h2><table class="pt stk"><thead><tr><th>Team</th><th class="c">Playoffs</th><th class="c">Bye</th><th class="c">Title</th></tr></thead>'
+                f'<tbody>{rows}</tbody></table><p class="note">Top: with a win. Under it: with a loss. One number: this game cannot change it. Biggest stakes first.</p></section>')
 
     def about_page(s_, pre):
         """Who's in the league and how it's played, all from the league settings."""
@@ -2569,6 +2583,7 @@ class Site:
         P["standings.html"] = page(f"Standings, Super League {yr}", s_.head("Standings", f"Through Week {s.last}") +
                                    f'<main class="wrap"><section id="stand">{F["standings"]}</section>'
                                    f'<p class="more"><a class="go" href="playoffs.html">Playoff, bye and title odds, plus the odds tracker</a></p>'
+                                   + s_.stakes_html(pre) +
                                    f'<section id="power"><h2>Power rankings</h2><p class="intro">Who\'s best right now, regardless of record.</p>{F["power"]}</section>'
                                    f'</main>{s_.footer(pre)}', pre, "standings")
         # ---------- playoffs: picture now, bracket, history
@@ -3676,6 +3691,7 @@ class Site:
             pts, _, n = g_
             if not n: return '<span class="txg na" title="No finished games since this move">No games yet</span>'
             cls = "pos" if pts > 0.05 else "neg" if pts < -0.05 else "zero"
+            if cls == "zero": return '<span class="txg na" title="The move has not changed his best lineup yet">No change yet</span>'
             return (f'<span class="txg {cls}" title="Best lineup with this move minus without it, over {n} week{"s" if n != 1 else ""} since">'
                     f'<b>{pts:+.1f}</b><small>pts, {pts / s.ppw:+.2f} W</small></span>')
         TYP = {"trade": "Trade", "waiver": "Waiver", "free_agent": "Free agent", "commissioner": "Commissioner"}
