@@ -697,7 +697,7 @@
 7016|Jeremy Chinn|DB|LV||6|DB,LB
 7018|Malcolm Roach|DT|DEN||6|
 7021|Rico Dowdle|RB|PIT||6|
-7023|Willie Gay Jr.|LB|MIA|Questionable|6|
+7023|Willie Gay Jr.|LB|MIA|Out|6|
 7036|Terrell Burgess|DB|TEN|Out|6|
 7039|Cody White|WR|MIN||6|
 7041|Robert Hunt|OL|CAR||6|
@@ -748,7 +748,7 @@
 7402|Julian Good-Jones|G|WAS||6|
 7409|Isaac Alarcon|OT|SF||6|OL,OT
 7419|James Pierre|CB|MIN||6|
-7440|Aaron Brewer|OL|MIA|Questionable|6|
+7440|Aaron Brewer|OL|MIA||6|
 7443|Teair Tart|DT|LAC||6|
 7448|Nick Leverett|G|DAL||6|
 7451|Cam Gill|LB|||6|
@@ -1318,7 +1318,7 @@
 10903|Quan Martin|DB|WAS||3|
 10904|Keion White|DL|SF||3|
 10905|Brian Branch|DB|DET||3|
-10906|JuJu Brents|DB|MIA|Questionable|3|
+10906|JuJu Brents|DB|MIA|Out|3|
 10907|Joe Tippmann|OL|NYJ||3|
 10908|BJ Ojulari|DE|MIA||3|
 10909|Isaiah Foskey|DL|CIN||3|
@@ -1644,7 +1644,7 @@
 11701|Junior Colson|LB|LAC||2|
 11702|Brandon Coleman|OL|WAS||2|
 11703|Jalyx Hunt|DL|PHI||2|DL,LB
-11704|Christian Haynes|OL|MIA||2|
+11704|Christian Haynes|OL|MIA|Out|2|
 11705|Tykee Smith|DB|TB||2|
 11706|DeWayne Carter|DT|BUF||2|
 11707|Kiran Amegadjie|OL|PHI||2|
@@ -2410,7 +2410,7 @@
 13397|Keith Abney II|DB|DET|Out|0|
 13398|Treydan Stukes|DB|LV||0|
 13399|Genesis Smith|DB|LAC||0|
-13400|Justin Joly|TE|MIA||0|
+13400|Justin Joly|TE|MIA|Out|0|
 13401|Michael Trigg|TE|DAL||0|
 13402|Skyler Bell|WR|BUF||0|
 13403|Jam Miller|RB|ATL||0|
