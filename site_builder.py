@@ -1518,7 +1518,7 @@ class Site:
             wk, won, xf = rows[k - 1][:3]; ex_ = rows[k - 1][3] if len(rows[k - 1]) > 3 else None
             if ex_:
                 card = (f'<b>Game {k}, Week {wk}</b><span>vs {E(ex_["op"])}</span>'
-                        f'<span class="res {"pos" if won else "neg"}">{"W" if won else "L"} {ex_["me"]:.1f} to {ex_["th"]:.1f}</span>'
+                        f'<span class="res {"pos" if won else "neg"}">{"W" if won else "L"} {fp(ex_["me"])} to {fp(ex_["th"])}</span>'
                         f'<span>Outscored {ex_["ap"]} of {ex_["n"]} teams = <b>{xf:.2f} xWins</b></span>')
                 half = (Wd - L_ - R_) / max(n, 1) / 2
                 hz += (f'<rect class="hz" x="{px(k) - half:.1f}" y="{T_}" width="{2 * half:.1f}" height="{Hd - T_ - B_}" fill="transparent" '
@@ -5238,8 +5238,8 @@ class Site:
             if w2 == w: continue
             if w2 in s.G and s.G[w2].get("scores"):
                 sc = s.G[w2]["scores"]
-                cards.append(f'<a class="gm" href="{s_.gurl(w2, a, b, pre)}"><div class="row {"w" if sc[a] > sc[b] else "l"}">{s_.logo(a, pre, "lgs", w2)}<span class="t">{E(s_.TN(a, w2))}</span><span class="s">{sc[a]:.1f}</span></div>'
-                             f'<div class="row {"w" if sc[b] > sc[a] else "l"}">{s_.logo(b, pre, "lgs", w2)}<span class="t">{E(s_.TN(b, w2))}</span><span class="s">{sc[b]:.1f}</span></div><div class="foot">Week {w2}</div></a>')
+                cards.append(f'<a class="gm" href="{s_.gurl(w2, a, b, pre)}"><div class="row {"w" if sc[a] > sc[b] else "l"}">{s_.logo(a, pre, "lgs", w2)}<span class="t">{E(s_.TN(a, w2))}</span><span class="s">{fp(sc[a])}</span></div>'
+                             f'<div class="row {"w" if sc[b] > sc[a] else "l"}">{s_.logo(b, pre, "lgs", w2)}<span class="t">{E(s_.TN(b, w2))}</span><span class="s">{fp(sc[b])}</span></div><div class="foot">Week {w2}</div></a>')
             else:
                 tag = "Live" if (w2 == s.nxt and s_.wk_live(w2)) else "Upcoming"
                 cards.append(f'<a class="gm" href="{s_.gurl(w2, a, b, pre)}"><div class="row">{s_.logo(a, pre, "lgs")}<span class="t">{E(s_.TN(a))}</span></div>'
