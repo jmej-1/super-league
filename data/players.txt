@@ -481,7 +481,7 @@
 5875|Erik McCoy|OL|NO||7|
 5876|Julian Love|DB|SEA||7|
 5877|Elgton Jenkins|G|CLE||7|OG,OL
-5882|Taylor Rapp|DB|DEN||7|
+5882|Taylor Rapp|DB|DEN|Out|7|
 5888|Amani Oruwariye|CB|BAL||7|
 5892|David Montgomery|RB|HOU||7|
 5893|C.J. Gardner-Johnson|DB|||7|
@@ -499,7 +499,7 @@
 5917|Mecole Hardman Jr.|WR|IND||7|
 5927|Terry McLaurin|WR|WAS|IR|7|
 5934|Charles Omenihu|DE|WAS||7|
-5938|Lil'Jordan Humphrey|WR|DEN||7|
+5938|Lil'Jordan Humphrey|WR|DEN|Out|7|
 5944|Bobby Okereke|LB|CAR|Questionable|7|
 5946|Jamel Dean|CB|PIT||7|
 5947|Jakobi Meyers|WR|JAX||7|
@@ -615,7 +615,7 @@
 6799|Grant Delpit|DB|CLE||6|
 6800|K'Lavon Chaisson|LB|WAS||6|DL,LB
 6801|Tee Higgins|WR|CIN|Out|6|
-6802|A.J. Epenesa|DE|PHI||6|
+6802|A.J. Epenesa|DE|PHI|Out|6|
 6803|Brandon Aiyuk|WR|WAS||6|
 6804|Jordan Love|QB|GB||6|
 6806|J.K. Dobbins|RB|||6|
@@ -758,7 +758,7 @@
 7498|Rex Sunahara|LS|CLE||6|
 7521|Chris Blair|WR|ATL||5|
 7523|Trevor Lawrence|QB|JAX||5|
-7525|DeVonta Smith|WR|PHI|Questionable|5|
+7525|DeVonta Smith|WR|PHI||5|
 7526|Jaylen Waddle|WR|DEN||5|
 7527|Mac Jones|QB|SF||5|
 7528|Najee Harris|RB|||5|
@@ -802,7 +802,7 @@
 7631|Christian Darrisaw|T|MIN|Questionable|5|OL,OT
 7633|Kwity Paye|DE|LV||5|
 7635|Jaelan Phillips|LB|CAR||5|DL,LB
-7637|Zaven Collins|LB|ARI|Questionable|5|DL,LB
+7637|Zaven Collins|LB|ARI||5|DL,LB
 7638|Alijah Vera-Tucker|OL|NE|Questionable|5|OG,OL
 7639|Rashawn Slater|T|LAC|IR|5|OL,OT
 7640|Micah Parsons|LB|GB||5|DL,LB
@@ -1182,7 +1182,7 @@
 8709|Mike Caliendo|G|KC||4|
 8710|Jack Cochrane|LB|KC||4|
 8713|Josh Sills|OL|NYG||4|
-8714|Josh Blackwell|CB|CHI||4|
+8714|Josh Blackwell|CB|CHI|Questionable|4|
 8726|Brenden Schooler|DB|NE||4|
 8733|Jake Hummel|LB|HOU|IR|4|
 8736|Elijah Garcia|DT|DAL||4|
@@ -1353,7 +1353,7 @@
 10942|Viliami Fehoko Jr.|DL|SF||3|
 10943|Isaiah McGuire|DL|CLE||3|
 10944|Tavius Robinson|DE|BAL|IR|3|DL,LB
-10946|Jon Gaines II|OL|ARI|Questionable|3|
+10946|Jon Gaines II|OL|ARI|Out|3|
 10947|Ventrell Miller|LB|JAX||3|
 10949|Chamarri Conner|DB|KC||3|
 10952|Colby Wooden|DE|NO||3|
@@ -1486,7 +1486,7 @@
 11325|Reese Taylor|CB|||3|
 11328|Jalen Redmond|DE|MIN||4|
 11330|Rejzohn Wright|CB|NO|IR|3|
-11336|Eku Leota|LB|ARI|Questionable|3|
+11336|Eku Leota|LB|ARI|Out|3|
 11338|Cory Durden|DT|NE||3|
 11343|Starling Thomas V|CB|ARI||3|
 11345|Chris Smith|DL|MIA||3|
@@ -1540,7 +1540,7 @@
 11563|Bo Nix|QB|DEN||2|
 11564|Drake Maye|QB|NE|Out|2|
 11565|J.J. McCarthy|QB|NYG||2|
-11566|Jayden Daniels|QB|WAS|Questionable|2|
+11566|Jayden Daniels|QB|WAS|Out|2|
 11569|Jarquez Hunter|RB|||1|
 11570|Rasheen Ali|RB|BAL||2|
 11571|Isaiah Davis|RB|NYJ||2|
@@ -1634,7 +1634,7 @@
 11690|Zach Frazier|OL|PIT||2|
 11691|T'Vondre Sweat|DL|NYJ||2|
 11692|Mike Hall Jr.|DT|CLE||2|
-11693|Max Melton|DB|ARI|Questionable|2|
+11693|Max Melton|DB|ARI|Out|2|
 11695|Ruke Orhorhoro|DT|JAX||2|
 11696|Roger Rosengarten|OL|BAL||2|
 11697|Renardo Green|DB|SF||2|
@@ -1890,7 +1890,7 @@
 12485|Tez Johnson|WR|TB||1|
 12486|Dillon Gabriel|QB|CLE||1|
 12487|Terrance Ferguson|TE|LAR|IR|1|
-12489|RJ Harvey|RB|DEN|Questionable|1|
+12489|RJ Harvey|RB|DEN||1|
 12490|Bhayshul Tuten|RB|JAX|Out|1|
 12491|Corey Kiner|RB|NE||1|
 12492|Pat Bryant|WR|DEN||1|
@@ -2083,7 +2083,7 @@
 12694|RJ Mickens|DB|LAC||1|
 12695|Robert Longerbeam|DB|ATL|Out|1|
 12696|Aeneas Peebles|DT|BAL|Out|1|
-12698|Ajani Cornelius|OL|PHI||1|
+12698|Ajani Cornelius|OL|PHI|Out|1|
 12699|LaJohntay Wester|WR|NYG|Out|1|
 12700|Gavin Bartholomew|TE|MIN||1|
 12702|Rayuan Lane III|DB|JAX||1|
@@ -2352,7 +2352,7 @@
 13329|Malik Benson|WR|LV||0|
 13330|Kenyon Sadiq|TE|NYJ||0|
 13333|Deion Burks|WR|IND||0|
-13335|Cole Payton|QB|PHI||0|
+13335|Cole Payton|QB|PHI|Out|0|
 13336|Dane Key|WR|DEN||0|
 13337|Emmett Johnson|RB|KC||0|
 13338|Kevin Coleman Jr.|WR|MIA||0|
@@ -2432,7 +2432,7 @@
 13423|Eli Heidenreich|RB|PIT||0|
 13424|Seth McGowan|RB|IND|Out|0|
 13425|Jalon Daniels|QB|TB||0|
-13428|Joey Aguilar|QB|ARI||0|
+13428|Joey Aguilar|QB|ARI|Out|0|
 13429|Seydou Traore|TE|MIA||0|
 13431|Miles Kitselman|TE|DET||0|
 13432|Khalil Dinkins|TE|SF||0|
@@ -2574,7 +2574,7 @@
 13572|Aiden Fisher|LB|KC||0|
 13573|Quintayvious Hutchins|DE|NE|IR|0|
 13576|Robert Spears-Jennings|DB|PIT||0|
-13577|Dallen Bentley|TE|DEN||0|
+13577|Dallen Bentley|TE|DEN|Out|0|
 13578|Miles Scott|DB|DEN||0|
 13579|Red Murdock|LB|DEN||0|
 13580|Carsen Ryan|TE|CLE||0|
