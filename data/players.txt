@@ -150,7 +150,7 @@
 1428|David Quessenberry|OL|LAR||13|OG,OL
 1433|Brandon McManus|K|LAR||13|
 1466|Travis Kelce|TE|KC||13|
-1479|Keenan Allen|WR|SF||13|
+1479|Keenan Allen|WR|SF|Questionable|13|
 1506|Tress Way|P|WAS||13|
 1516|Sam Martin|P|CAR||13|
 1553|John Jenkins|DT|BAL||13|
