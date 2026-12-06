@@ -548,7 +548,7 @@
 6154|David Sills V|WR|TB||7|
 6173|Mitch Wishnowsky|P|NE||7|
 6179|Jahlani Tavai|LB|JAX||7|
-6183|Andrew Van Ginkel|LB|MIN||7|DL,LB
+6183|Andrew Van Ginkel|LB|MIN|Questionable|7|DL,LB
 6185|Easton Stick|QB|TB|Out|7|
 6213|Trey Pipkins III|T|LAC||7|OL,OT
 6214|Quincy Williams|LB|CLE||7|
@@ -2753,7 +2753,7 @@
 13922|Sam Hagen|OL|HOU|IR|0|
 13923|Joshua Pitsenberger|RB|||0|
 13928|Geno VanDeMark|OL|||0|
-13934|Rodney McGraw|DL|MIA||0|
+13934|Rodney McGraw|DL|MIA|Questionable|0|
 13937|Jackson Acker|RB|||0|
 13944|Mason Murphy|OT|NO||0|
 13945|Nolan Rucci|OT|IND||0|
