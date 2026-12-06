@@ -546,7 +546,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .stg{display:inline-block;margin-left:6px;padding:2px 5px;border-radius:3px;font:700 10px/1.2 var(--body);letter-spacing:.02em;vertical-align:1px;white-space:nowrap}
 .stg.fin{background:#DDEEE3;color:var(--win)} .stg.inj{background:#F4DDD7;color:var(--loss)} .stg.pk{background:#FBEFC4;color:#7A5C00}
 .lu .pl .pts.pj{color:var(--mute);font-weight:600}
-.bpj{color:var(--mute);font-weight:600}.bpj small{font-size:11px;margin-left:3px;font-weight:500} .lu .pl .pts.pj small{font-style:normal} .lu .pl .pts small.pjd{font:500 11px var(--body);color:var(--mute)} .lu .pl .pts small.pjd b{font-weight:700}
+.bpj{color:var(--mute);font-weight:600;white-space:nowrap}.bpj small{font-size:11px;margin-left:3px;font-weight:500} .lu .pl .pts.pj small{font-style:normal} .lu .pl .pts small.pjd{font:500 11px var(--body);color:var(--mute)} .lu .pl .pts small.pjd b{font-weight:700}
 .pfilt{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px} .pfilt .chips{margin:0}
 .pown{font:600 14px var(--body);padding:7px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--paper)}
 .ptable th.sortable{cursor:pointer;user-select:none;white-space:nowrap} .ptable th.sortable:hover,.ptable th[aria-sort]{color:var(--ink)}
@@ -5280,6 +5280,8 @@ class Site:
                 st_ = bstate(i); pj, why = s_.proj(i, w)
                 if st_: return (i, f'{fp(lp[i])}', stg("pk", "Live") if st_ == "live" else stg("fin", "Final"))
                 if why == "bye": return (i, '<span class="byec">BYE</span>', "")          # on bye: the chip, not a 0.0 projection
+                if not pj and (s.PL.get(i, {}).get("inj") or "") in ("Out", "O", "IR", "PUP", "Sus", "NA", "DNR"):
+                    return (i, '<span class="byec">OUT</span>', "")          # ruled out: a chip, same size as a bye
                 return (i, f'<span class="bpj">{pj:.1f}<small>proj</small></span>', (inj_tag(s.PL.get(i, {}).get("inj")) if s.PL.get(i, {}).get("inj") else ("" if why == "bye" else f'<span class="muted">{E(why)}</span>')))
             items = [item(i) for i in sorted(pool, key=lambda i: (s_.pos_key(i), -(lp[i] if i in lp else s_.proj(i, w)[0])))]
             return s_.bench_tbl(r, items, f"{s_.M[r]}{chr(39) if s_.M[r].endswith('s') else chr(39) + 's'} bench", s_.ir_set(r, None, pool), bw=w, lpts=lp)
