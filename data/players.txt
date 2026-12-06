@@ -808,7 +808,7 @@
 7640|Micah Parsons|LB|GB||5|DL,LB
 7641|Pat Surtain II|CB|DEN||5|
 7642|Jaycee Horn|CB|CAR|IR|5|
-7643|Penei Sewell|T|DET||5|OL,OT
+7643|Penei Sewell|T|DET|Questionable|5|OL,OT
 7644|Creed Humphrey|OL|KC||5|
 7645|Josh Myers|OL|NYJ||5|
 7647|Pete Werner|LB|NO||5|
@@ -1120,7 +1120,7 @@
 8457|Abraham Lucas|OL|SEA|Out|4|
 8458|Dylan Parham|OL|NYJ||4|
 8459|Bernhard Raimann|OL|IND||4|
-8460|Sean Rhyan|OL|GB||4|
+8460|Sean Rhyan|OL|GB|Questionable|4|
 8462|Luke Fortner|G|CAR||4|
 8463|Zach Bako-Bewele|OL|GB|IR|4|
 8464|Cordell Volson|T|SEA||4|
@@ -2532,7 +2532,7 @@
 13530|J.C. Davis|OT|NYG|Out|0|
 13531|Jack Kelly|LB|NYG||0|
 13532|Bobby Jamison-Travis|DL|NYG||0|
-13533|Barion Brown|WR|NO||0|
+13533|Barion Brown|WR|NO|Questionable|0|
 13534|Alex Harkey|OT|LAC||0|
 13535|Logan Taylor|G|LAC|Out|0|
 13536|Matt Gulbin|OL|WAS||0|
