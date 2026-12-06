@@ -2552,7 +2552,8 @@ class Site:
         P = {}
         upd = datetime.date.today().strftime("%B %-d")
         # ---------- home
-        faces = "".join(s_.faceoff(wk0, a, b, pre) for a, b in s_.game_order(wk0, s.fut.get(wk0, [])))
+        closest = lambda ab: abs(s_.win_p(s_.upcoming(wk0, ab[0]), s_.upcoming(wk0, ab[1])) - 0.5)      # closest game first, live or pregame
+        faces = "".join(s_.faceoff(wk0, a, b, pre) for a, b in sorted(s_.game_order(wk0, s.fut.get(wk0, [])), key=closest))
         hero = (f'<section class="field"><div class="wrap"><h1>Week {wk0}</h1>'
                 f'<p class="lede">{"<span class=livedot>LIVE</span> " if s_.wk_live(wk0) else ""}{stamp()}</p>'
                 f'<div class="faceoffs">{faces}</div></div></section>')
