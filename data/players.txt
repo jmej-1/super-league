@@ -1535,7 +1535,7 @@
 11557|Joe Milton|QB|PHI||2|
 11558|Sam Hartman|QB|WAS||2|
 11559|Michael Penix Jr.|QB|ATL|Out|2|
-11560|Caleb Williams|QB|CHI||2|
+11560|Caleb Williams|QB|CHI|Questionable|2|
 11562|Spencer Rattler|QB|NO||2|
 11563|Bo Nix|QB|DEN||2|
 11564|Drake Maye|QB|NE|Out|2|
