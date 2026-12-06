@@ -1690,7 +1690,7 @@
 11749|Cam Hart|CB|LAC||2|
 11750|Dominique Hampton|CB|||2|
 11751|Brennan Jackson|DE|LV|IR|2|
-11752|Jeremiah Trotter Jr.|LB|PHI||2|
+11752|Jeremiah Trotter Jr.|LB|PHI|Questionable|2|
 11753|Nehemiah Pritchett|CB|SEA||2|
 11754|Mohamed Kamara|DL||Questionable|2|
 11755|Qwan'tez Stiggers|CB|NYJ||2|
@@ -1896,7 +1896,7 @@
 12492|Pat Bryant|WR|DEN||1|
 12493|Oronde Gadsden|TE|LAC||1|
 12494|Kyle McCord|QB|MIA||1|
-12495|Ollie Gordon II|RB|MIA||1|
+12495|Ollie Gordon II|RB|MIA|Questionable|1|
 12496|Tai Felton|WR|MIN||1|
 12497|Tory Horton|WR|SEA||1|
 12498|Mason Taylor|TE|NYJ||1|
