@@ -264,7 +264,7 @@
 4033|David Njoku|TE|LAC||9|
 4034|Christian McCaffrey|RB|SF||9|
 4035|Alvin Kamara|RB|NO||9|
-4037|Chris Godwin Jr.|WR|TB||9|
+4037|Chris Godwin Jr.|WR|TB|Questionable|9|
 4039|Cooper Kupp|WR|SEA||9|
 4046|Patrick Mahomes|QB|KC||9|
 4053|Garett Bolles|OT|DEN||9|OL,OT
@@ -943,7 +943,7 @@
 8107|Nikola Kalinic|TE|CHI|IR|4|
 8110|Jake Ferguson|TE|DAL|Out|4|
 8111|Cade Otton|TE|TB||4|
-8112|Drake London|WR|ATL||4|
+8112|Drake London|WR|ATL|Questionable|4|
 8114|Erik Ezukanma|WR|PHI||4|
 8116|Pierre Strong Jr.|RB|GB||4|
 8117|Jalen Tolbert|WR|MIA||4|
@@ -1481,7 +1481,7 @@
 11309|Trey Dean|DB||Questionable|3|
 11311|Jason Brownlee|WR|||3|
 11315|Cam Jones|LB|||3|
-11319|Truman Jones|DE|TEN||3|
+11319|Truman Jones|DE|TEN|Questionable|3|
 11320|Nikko Remigio|WR|HOU|Out|3|
 11325|Reese Taylor|CB|||3|
 11328|Jalen Redmond|DE|MIN||4|
