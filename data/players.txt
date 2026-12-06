@@ -1330,7 +1330,7 @@
 10916|Kobie Turner|DT|LAR||3|
 10917|Byron Young|LB|LAR||3|DL,LB
 10918|Mekhi Blackmon|CB|CLE||3|
-10919|Sydney Brown|DB|ATL||3|
+10919|Sydney Brown|DB|ATL|Questionable|3|
 10920|Tyler Steen|OL|PHI||3|
 10921|Yaya Diaby|DL|TB||3|DL,LB
 10922|Wanya Morris|OL|IND||3|
@@ -1534,7 +1534,7 @@
 11539|Jake Bates|K|DET||3|
 11557|Joe Milton|QB|PHI||2|
 11558|Sam Hartman|QB|WAS||2|
-11559|Michael Penix Jr.|QB|ATL|Questionable|2|
+11559|Michael Penix Jr.|QB|ATL|Out|2|
 11560|Caleb Williams|QB|CHI||2|
 11562|Spencer Rattler|QB|NO||2|
 11563|Bo Nix|QB|DEN||2|
