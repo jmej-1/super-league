@@ -1671,7 +1671,7 @@
 11728|Jaden Hicks|DB|KC||2|
 11729|Sione Vaki|RB|DET||2|
 11730|T.J. Tampa Jr.|DB|BAL||2|
-11731|Malik Mustapha|DB|SF|Questionable|2|
+11731|Malik Mustapha|DB|SF|Out|2|
 11732|Tory Taylor|P|CHI||2|
 11733|Mason McCormick|OL|PIT|IR|2|
 11734|Tyrice Knight|LB|SEA||2|
