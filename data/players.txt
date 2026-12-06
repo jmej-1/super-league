@@ -818,7 +818,7 @@
 7651|Jeremiah Owusu-Koramoah|LB|CLE|PUP|5|
 7652|Sam Cosmi|OL|WAS||5|OL,OT
 7653|Azeez Ojulari|LB|LV||5|DL,LB
-7654|Aaron Banks|OL|GB||5|
+7654|Aaron Banks|OL|GB|Questionable|5|
 7655|Asante Samuel Jr.|CB|PIT||5|
 7657|Walker Little|T|JAX|IR|5|
 7659|Tre'von Moehrig|DB|CAR||5|
@@ -1217,7 +1217,7 @@
 8926|Xavier Newman-Johnson|OL|NE||4|
 8933|Tucker Addington|LS|MIA||4|
 9220|Evan Hull|RB|ARI||3|
-9221|Jahmyr Gibbs|RB|DET||3|
+9221|Jahmyr Gibbs|RB|DET|Questionable|3|
 9224|Chase Brown|RB|CIN||3|
 9225|Tank Bigsby|RB|PHI|IR|3|
 9226|De'Von Achane|RB|MIA|IR|3|
@@ -1969,7 +1969,7 @@
 12575|Seth McLaughlin|OL|DET||1|
 12576|Benjamin Morrison|DB|TB|IR|1|
 12577|Anthony Belton|OT|GB||1|
-12578|Carson Schwesinger|LB|CLE||1|
+12578|Carson Schwesinger|LB|CLE|Questionable|1|
 12579|Jordan Burch|DL|ARI|IR|1|
 12580|Landon Jackson|DL|BUF||1|
 12581|Darius Alexander|DL|NYG||1|
@@ -2379,7 +2379,7 @@
 13364|Cashius Howell|DL|CIN|IR|0|
 13365|Anthony Hill Jr.|LB|TEN||0|
 13366|Joshua Josephs|DL|WAS||0|
-13367|Colton Hood|DB|NYG||0|
+13367|Colton Hood|DB|NYG|Out|0|
 13368|Jermod McCoy|DB|LV|Questionable|0|
 13369|Brandon Cisse|DB|GB||0|
 13370|Chris Johnson|DB|MIA||0|
