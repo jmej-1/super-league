@@ -2361,19 +2361,7 @@ class Site:
             if min(abs(abs(ratio) - 1), abs(abs(ratio) - 100)) > 0.06 * abs(ratio): continue     # not a plain number or percent of the value
             ratio = (1 if abs(abs(ratio) - 1) < abs(abs(ratio) - 100) else 100) * (1 if ratio > 0 else -1)
             if any(f"{abs(e['v'] * ratio):.{dec0}f}" != f"{abs(float(m.group(2).replace(',', ''))):.{dec0}f}" for e, m in ms_): continue   # text isn't the value itself
-            # only the entries whose neighbours show the same number get more decimals, just enough to tell them apart
-            top_ = sorted(es, key=lambda e: -e["v"])[:12]
-            for j, e in enumerate(top_):
-                m = NUM_.match(str(e["e"][0])); d0 = len(m.group(3) or ""); need = d0
-                nb_ = [x for x in (top_[j - 1] if j else None, top_[j + 1] if j + 1 < len(top_) else None) if x is not None and abs(round(x["v"], 6) - round(e["v"], 6)) > 1e-6]
-                ok_ = False
-                for d_ in range(d0, d0 + 4):
-                    need = d_
-                    if all(f"{e['v'] * ratio:.{d_}f}" != f"{x['v'] * ratio:.{d_}f}" for x in nb_): ok_ = True; break
-                if need == d0 or not ok_: continue
-                x_ = e["v"] * ratio; sg_ = m.group(1)
-                txt_ = f"{abs(x_):,.{need}f}" if "," in m.group(2) else f"{abs(x_):.{need}f}"
-                e["e"][0] = (("+" if x_ > 0 else "\u2212" if sg_ == "\u2212" else "-") if sg_ and abs(x_) > 0 else ("-" if x_ < 0 and not sg_ else "")) + txt_ + m.group(4)
+            pass                   # the extra decimals are worked out in the page, on the list actually shown (see sharp())
         out = {}
         for sc_ in ["L"] + [str(r) for r in s.R]:
             out[sc_] = {}
@@ -6132,6 +6120,17 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     return '#/'+u.replace(/\\.html$/,''); }
   function recData(pg){ if(!pg._rd) pg._rd=JSON.parse(pg.querySelector('.rdata').textContent); return pg._rd; }
   var SYM={g_comb:1,g_close:1,g_flips:1}, RPER='all', RSC='L'; function tv(e){ return e.length>8?e[8]:e[0]; }
+  // two different values that show the same number get just enough extra decimals to tell them apart, judged on the list as shown
+  // (a team or season view has different neighbours than the league list). Only those entries change; real ties stay ties.
+  function sharp(L){ if(!L||L.length<2) return L; var re=/^([+\-\u2212]?)([\d,]+(?:\.(\d+))?)(%?)$/, R=L.slice(0,12).map(function(e){ return e.slice(); });
+    var val=function(e){ var m=re.exec(String(e[0])); return m?parseFloat(m[2].replace(/,/g,''))*(m[1]&&m[1]!=='+'?-1:1):null; };
+    R.forEach(function(e,i){ var m=re.exec(String(L[i][0])); if(!m||L[i].length<9||!L[i][8]) return; var n=val(L[i]), d0=(m[3]||'').length;
+      var q=n/L[i][8]; q=(Math.abs(Math.abs(q)-1)<Math.abs(Math.abs(q)-100)?1:100)*(q>0?1:-1);
+      if(Math.abs(L[i][8]*q).toFixed(d0)!==Math.abs(n).toFixed(d0)) return;
+      var nb=[L[i-1],L[i+1]].filter(function(x){ return x&&x[0]===L[i][0]&&x.length>8&&Math.abs(x[8]-L[i][8])>1e-6; }); if(!nb.length) return;
+      for(var d=d0+1; d<=d0+3; d++){ var me=(L[i][8]*q).toFixed(d);
+        if(nb.every(function(x){ return (x[8]*q).toFixed(d)!==me; })){ var y=L[i][8]*q; e[0]=(m[1]?(y>0?'+':m[1]==='+'?'-':m[1]):(y<0?'-':''))+Math.abs(y).toFixed(d)+m[4]; break; } } });
+    return R.concat(L.slice(12)); }
   // a season chip only where the record belongs to one season (a game, a season, a trade, a draft); never on all-time totals, and not inside a one-season view
   function yrOf(k){ return RPER==='all' && !/^(pc_|f_|c_)/.test(k); }
   function hold(k,e){ var r=e[1], p=e[2], o=e[3], d=p&&PD[p], tn=function(x){ var nm_=(e[5]==YR&&e[4])?tmAt(x,e[4])[0]:TM[x][0]; return RBOOK==='mgr'?TM[x][1]:nm_+' ('+TM[x][1]+')'; };          // manager records: just the manager
@@ -6185,19 +6184,19 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     BOOK[RBOOK].forEach(function(g){ var rows='';
       if(g[3]&&per!=='all') return;
       if(rk_&&g[0]==='Career') return;        // a rookie has one season: rookie seasons, never rookie careers
-      g[1].forEach(function(c){ var k=c[0]+(RBOOK==='player'?'_'+RPOS:''), L=X[k];
+      g[1].forEach(function(c){ var k=c[0]+(RBOOK==='player'?'_'+RPOS:''), L=sharp(X[k]);
         if(!L||!L.length){ if(sc!=='L'&&!/(^|_)m_(eff|treff|wveff)$/.test(c[0])) rows+='<div class="rrow rna"><span class="rlab">'+esc(c[1])+'</span><i class="rlg"></i><span class="rhold"><small>Not yet</small></span><span class="ryear"></span><span class="rval">N/A</span></div>'; return; }
         // one team picked: every category shows, even with one season (best and worst record are the same season for now)
         nreal++; rows+=trow(k,RBOOK==='player'&&RPOS!=='ALL'?c[1].replace('the #1 at his position','the #1 '+(RPOS==='ROOK'?'rookie':RPOS.replace('ROOK','rookie '))):c[1],L); });
       var anyYr=g[1].some(function(c){ return yrOf(c[0]+(RBOOK==='player'?'_'+RPOS:'')); });
-      if(rows) h+='<section class="rsec"><h2>'+g[0]+'</h2><div class="rcols"><span>Record</span><span>Holder</span><span>'+(anyYr?'Season':'')+'</span><span></span></div><div class="rlist">'+rows+'</div></section>'; });
+      if(rows) h+='<section class="rsec"><h2>'+g[0]+'</h2><div class="rcols"><span>Record</span><span>'+(sc!=='L'&&/^Single (game|play|week)/.test(g[0])?'Game':'Holder')+'</span><span>'+(anyYr?'Season':'')+'</span><span></span></div><div class="rlist">'+rows+'</div></section>'; });
     if(RBOOK==='player'&&rk_&&!nreal){ var SG_={ALL:'rookie',QB:'rookie quarterback',RB:'rookie running back',WR:'rookie receiver',TE:'rookie tight end',K:'rookie kicker'};
       h+='<p class="rnone"><i>No '+SG_[bp_]+' has started for anyone yet.</i></p>'; }
     pg.querySelector('.rgroups').innerHTML=h||'<p class="muted">No records yet.</p>'; pg._x=X;
     var rb_=pg.querySelector('.rbar'); if(rb_) pg.style.setProperty('--rbh',(rb_.getBoundingClientRect().height-1)+'px');   // section titles stick just under the controls bar
   }
   var rm=document.createElement('div'); rm.className='pcard rmod'; rm.hidden=true; rm.innerHTML='<div class="in" role="dialog" aria-modal="true"></div>'; document.body.appendChild(rm);
-  function openRec(pg,b){ var k=b.getAttribute('data-k'), L=pg._x[k], sc=pg.querySelector('.rscope'), per=pg.querySelector('.rper [aria-pressed="true"]').textContent;
+  function openRec(pg,b){ var k=b.getAttribute('data-k'), L=sharp(pg._x[k]), sc=pg.querySelector('.rscope'), per=pg.querySelector('.rper [aria-pressed="true"]').textContent;
     var gh_=b.closest('.rsec'), grp=gh_&&gh_.querySelector('h2')?gh_.querySelector('h2').textContent:'';      // which kind of record: the same name lives in several groups
     var h='<div class="rmh"><span class="rlab">'+(grp?esc(grp)+', ':'')+esc(sc.options[sc.selectedIndex].text)+', '+esc(per)+'</span><b>'+esc(b.getAttribute('data-t'))+'</b></div><ol class="rtop">';
     L.forEach(function(e,i){ var first=L.findIndex(function(x){return tv(x)===tv(e);}), n=L.filter(function(x){return tv(x)===tv(e);}).length;
