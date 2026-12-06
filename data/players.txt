@@ -970,7 +970,7 @@
 8145|Jeremy Ruckert|TE|NYJ||4|
 8146|Garrett Wilson|WR|NYJ||4|
 8147|John Metchie III|WR|CAR||4|
-8148|Jameson Williams|WR|DET||4|
+8148|Jameson Williams|WR|DET|Questionable|4|
 8150|Kyren Williams|RB|LAR||4|
 8151|Kenneth Walker III|RB|KC||4|
 8154|Brian Robinson Jr.|RB|ATL|IR|4|
@@ -1534,13 +1534,13 @@
 11539|Jake Bates|K|DET||3|
 11557|Joe Milton|QB|PHI||2|
 11558|Sam Hartman|QB|WAS||2|
-11559|Michael Penix Jr.|QB|ATL||2|
+11559|Michael Penix Jr.|QB|ATL|Questionable|2|
 11560|Caleb Williams|QB|CHI||2|
 11562|Spencer Rattler|QB|NO||2|
 11563|Bo Nix|QB|DEN||2|
 11564|Drake Maye|QB|NE|Out|2|
 11565|J.J. McCarthy|QB|NYG||2|
-11566|Jayden Daniels|QB|WAS||2|
+11566|Jayden Daniels|QB|WAS|Questionable|2|
 11569|Jarquez Hunter|RB|||1|
 11570|Rasheen Ali|RB|BAL||2|
 11571|Isaiah Davis|RB|NYJ||2|
@@ -1671,7 +1671,7 @@
 11728|Jaden Hicks|DB|KC||2|
 11729|Sione Vaki|RB|DET||2|
 11730|T.J. Tampa Jr.|DB|BAL||2|
-11731|Malik Mustapha|DB|SF||2|
+11731|Malik Mustapha|DB|SF|Questionable|2|
 11732|Tory Taylor|P|CHI||2|
 11733|Mason McCormick|OL|PIT|IR|2|
 11734|Tyrice Knight|LB|SEA||2|
