@@ -1969,7 +1969,7 @@
 12575|Seth McLaughlin|OL|DET||1|
 12576|Benjamin Morrison|DB|TB|IR|1|
 12577|Anthony Belton|OT|GB||1|
-12578|Carson Schwesinger|LB|CLE|Questionable|1|
+12578|Carson Schwesinger|LB|CLE|Out|1|
 12579|Jordan Burch|DL|ARI|IR|1|
 12580|Landon Jackson|DL|BUF||1|
 12581|Darius Alexander|DL|NYG||1|
