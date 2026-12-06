@@ -215,7 +215,7 @@
 3197|Emmanuel Ogbah|DE|KC||10|DL,LB
 3198|Derrick Henry|RB|BAL||10|
 3200|Sterling Shepard|WR|NYJ||10|
-3202|Austin Hooper|TE|ATL||10|
+3202|Austin Hooper|TE|ATL|Questionable|10|
 3207|Andrew Billings|DT|||10|
 3214|Hunter Henry|TE|NE||10|
 3217|Jihad Ward|DE|MIN||10|DL,LB
@@ -2022,7 +2022,7 @@
 12629|Emery Jones Jr.|OL|BAL||1|
 12630|Nick Martin|LB|SF|IR|1|
 12631|Upton Stout|CB|SF||1|
-12632|Caleb Ransaw|DB|JAX||1|
+12632|Caleb Ransaw|DB|JAX|Questionable|1|
 12633|Wyatt Milum|OL|JAX|Out|1|
 12634|Jordan Watkins|WR|SF||1|
 12635|Tonka Hemingway|DT|LV|Out|1|
