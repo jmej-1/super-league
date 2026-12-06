@@ -1902,7 +1902,7 @@
 12498|Mason Taylor|TE|NYJ||1|
 12499|Elic Ayomanor|WR|TEN||1|
 12500|Quinn Ewers|QB|JAX||1|
-12501|Matthew Golden|WR|GB||1|
+12501|Matthew Golden|WR|GB|Questionable|1|
 12502|Gunnar Helm|TE|TEN||1|
 12503|Isaiah Bond|WR|CLE||1|
 12504|Kaleb Johnson|RB|GB||1|
@@ -1912,7 +1912,7 @@
 12508|Jaxson Dart|QB|NYG|IR|1|
 12509|Tre' Harris|WR|LAC||1|
 12510|Jalen Milroe|QB|SEA||1|
-12512|Quinshon Judkins|RB|CLE||1|
+12512|Quinshon Judkins|RB|CLE|Questionable|1|
 12514|Emeka Egbuka|WR|TB||1|
 12516|Kalel Mullings|RB|TEN||1|
 12517|Colston Loveland|TE|CHI|Out|1|
