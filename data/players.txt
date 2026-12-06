@@ -2183,7 +2183,7 @@
 12884|Quincy Skinner Jr.|WR|GB||1|
 12887|Joshua Gray|OL|IND||1|
 12888|Dalen Cambre|WR|NYG||1|
-12889|Beaux Collins|WR|ATL||1|
+12889|Beaux Collins|WR|ATL|Questionable|1|
 12897|Nate Carter|RB|KC||1|
 12899|Doneiko Slaughter|DB|PIT||1|
 12900|Danny Striggow|DL|JAX||1|
@@ -2311,7 +2311,7 @@
 13273|Josh Cuevas|TE|BAL||0|
 13274|Germie Bernard|WR|PIT||0|
 13276|Omar Cooper Jr.|WR|NYJ|Out|0|
-13277|CJ Donaldson|RB|NO||0|
+13277|CJ Donaldson|RB|NO|Questionable|0|
 13278|Max Klare|TE|LAR||0|
 13279|Carnell Tate|WR|TEN||0|
 13281|Jordyn Tyson|WR|NO||0|
