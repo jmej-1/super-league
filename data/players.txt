@@ -255,7 +255,7 @@
 3634|Kalif Raymond|WR|CHI||10|
 3678|Wil Lutz|K|DEN||10|
 3882|Zach Wood|LS|NO||10|DL,LS
-3888|Lucas Patrick|G|WAS|Questionable|10|OG,OL
+3888|Lucas Patrick|G|WAS||10|OG,OL
 3973|Myles Garrett|DE|LAR|Questionable|9|
 3976|Mitchell Trubisky|QB|TEN||9|
 4017|Deshaun Watson|QB|CLE|IR|9|
@@ -338,7 +338,7 @@
 4663|Austin Ekeler|RB|WAS||9|
 4693|Andrew Wylie|G|WAS||9|OG,OL
 4718|Dare Ogunbowale|RB|HOU||9|
-4771|Greg Van Roten|OG|NE||14|OG,OL
+4771|Greg Van Roten|OG|||14|OG,OL
 4848|Christian Kuntz|LS|PIT||9|LB,LS
 4866|Saquon Barkley|RB|PHI||8|
 4881|Lamar Jackson|QB|BAL|IR|8|
@@ -1169,7 +1169,7 @@
 8583|Stone Smartt|TE|NO|Out|4|
 8618|Marcelino McCrary-Ball|LB|NYJ|IR|4|
 8620|Segun Olubi|LB|LV||4|
-8654|Timmy Horne|DT|TEN||4|
+8654|Timmy Horne|DT|||4|
 8659|Nate Landman|LB|LAR||4|
 8666|Darrell Baker Jr.|CB|MIA||4|
 8674|Daniel Whelan|P|GB||4|
@@ -1709,7 +1709,7 @@
 11770|JD Bertrand|LB|ATL|IR|2|
 11771|Chau Smith-Wade|DB|CAR||2|
 11772|Deantre Prince|CB|||2|
-11774|Trevor Keegan|OL|TB||2|
+11774|Trevor Keegan|OL|||2|
 11775|Jaylin Simpson|DB|MIA||2|
 11776|Jacob Monk|OL|GB|IR|2|
 11777|Jaylon Carlies|DB|IND|IR|2|DB,LB
@@ -1795,7 +1795,7 @@
 12015|Harrison Mevis|K|||2|
 12030|Braiden McGregor|DE|NYJ|IR|2|
 12031|Leonard Taylor III|DL|NE||2|
-12035|Jamree Kromah|DL|CLE||2|
+12035|Jamree Kromah|DL|||2|
 12036|Ian Wheeler|RB|LAC||2|
 12037|Reddy Steward|CB|||2|
 12041|Carl Jones Jr.|DL|BAL||2|
@@ -1863,7 +1863,7 @@
 12374|Brenden Bates|TE|JAX||2|
 12380|Te'Cory Couch|CB|BUF||2|
 12382|Jake Kubas|OG|DAL||2|
-12384|Kingsley Eguakun|OL|ARI||2|
+12384|Kingsley Eguakun|OL|||2|
 12389|Hayden Rucci|TE|PHI||2|
 12391|Kenny Dyson Jr.|LB|MIN||2|
 12397|Joe Andreessen|LB|BUF||2|
@@ -2163,7 +2163,7 @@
 12836|Trey Washington|DB|IND||1|
 12838|Nikko Reed|DB|NYG||1|
 12841|Garmon Randolph|LB|CIN||1|
-12844|Ricky Barber|DT|WAS||1|
+12844|Ricky Barber|DT|||1|
 12845|Car'lin Vigers|CB|PIT||1|
 12848|Josh Kelly|WR|HOU||1|
 12851|Rivaldo Fairweather|TE|||1|
