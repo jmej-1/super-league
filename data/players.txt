@@ -986,7 +986,7 @@
 8177|Grant Calcaterra|TE|PHI||4|
 8180|Jalen Nailor|WR|LV||4|
 8181|Connor Heyward|RB|LV||4|
-8183|Brock Purdy|QB|SF|Questionable|4|
+8183|Brock Purdy|QB|SF||4|
 8188|Tyquan Thornton|WR|KC|IR|4|
 8194|Jashaun Corbin|RB|DAL||4|
 8195|Ronnie Rivers|RB|LAR||4|
@@ -2471,7 +2471,7 @@
 13468|Chris McClellan|DT|GB||0|
 13469|Tacario Davis|CB|CIN||0|
 13470|Daylen Everette|CB|PIT||0|
-13471|Gennings Dunker|OT|PIT|Questionable|0|
+13471|Gennings Dunker|OT|PIT||0|
 13472|Tyler Onyedim|DT|DEN||0|
 13473|Austin Barber|OT|CLE||0|
 13474|Jalen Huskey|DB|JAX||0|
