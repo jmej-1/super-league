@@ -1640,7 +1640,7 @@
 11697|Renardo Green|DB|SF||2|
 11698|Maason Smith|DT|ATL||2|
 11699|Jer'Zhan Newton|DL|WAS||2|
-11700|Dru Phillips|DB|NYG||2|
+11700|Dru Phillips|DB|NYG|Questionable|2|
 11701|Junior Colson|LB|LAC||2|
 11702|Brandon Coleman|OL|WAS||2|
 11703|Jalyx Hunt|DL|PHI||2|DL,LB
