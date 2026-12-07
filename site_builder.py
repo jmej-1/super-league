@@ -1285,14 +1285,16 @@ class Site:
         s = s_.s; w = getattr(s, "nxt", None)
         L_ = [s_.lev.get((w, r)) for r in s.R]; L_ = [x for x in L_ if x]
         if not L_ or w is None or w > s.L.get("regular_season_weeks", 14): return ""
-        sw = lambda x: abs(x["po_w"] - x["po_l"]) + abs(x["by_w"] - x["by_l"]) + abs(x["ti_w"] - x["ti_l"])
+        ok_ = lambda v: v == v                 # a nan: that result no longer happens in any simulation (the game is all but decided)
+        sw = lambda x: sum(abs(x[k + "_w"] - x[k + "_l"]) for k in ("po", "by", "ti") if ok_(x[k + "_w"]) and ok_(x[k + "_l"]))
         def cell(a, b):
+            if not ok_(a) or not ok_(b): return f'<td class="c muted">{pct(b if ok_(b) else a)}</td>'      # only one result left: just its odds
             if abs(a - b) < 0.0005: return f'<td class="c muted">{pct(a)}</td>'
             return f'<td class="c"><b>{pct(a)}</b><small class="muted" style="display:block">or {pct(b)}</small></td>'
         rows = "".join(f'<tr><td>{s_.tl(x["r"], pre)}<small class="muted" style="display:block;margin-left:44px">vs {E(s_.M[x["opp"]])}</small></td>{cell(x["po_w"], x["po_l"])}{cell(x["by_w"], x["by_l"])}{cell(x["ti_w"], x["ti_l"])}</tr>'
                        for x in sorted(L_, key=lambda x: -sw(x)))
         return (f'<section><h2>Week {w} stakes <small>each team\'s odds with a win, or a loss</small></h2><table class="pt stk"><thead><tr><th>Team</th><th class="c">Playoffs</th><th class="c">Bye</th><th class="c">Title</th></tr></thead>'
-                f'<tbody>{rows}</tbody></table><p class="note">Top: with a win. Under it: with a loss. One number: this game cannot change it. Biggest stakes first.</p></section>')
+                f'<tbody>{rows}</tbody></table><p class="note">Top: with a win. Under it: with a loss. One number: this game cannot change it, or the game is already all but decided. Biggest stakes first.</p></section>')
 
     def about_page(s_, pre):
         """Who's in the league and how it's played, all from the league settings."""
