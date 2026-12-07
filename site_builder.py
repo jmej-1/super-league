@@ -2433,8 +2433,8 @@ class Site:
             pb_ = (f'<div class="pbar" aria-hidden="true"><i style="{"left:50%" if x["pw"] >= 0 else f"left:{50 - wd:.1f}%"};width:{wd:.1f}%" class="{"up" if x["pw"] >= 0 else "dn"}"></i></div>')
             prow.append(f'<tr><td class="rk">{k}{mvh}</td><td>{s_.tl(x["r"], pre)}</td><td class="pw"><b class="{"pos" if x["pw"] > 0 else "neg"}">{x["pw"]:+.1f}</b>{pb_}</td>'
                         f'<td class="r">{x["ppg"]:.1f}</td><td class="r">{x["l3"]:.1f}</td><td class="r">{x["ros"]:.1f}</td></tr>')
-        F["power"] = (f'<div class="scroll"><table class="pwr" style="min-width:0"><thead><tr><th></th><th>Team</th><th>Power</th><th class="r"><span class="lgl">Season avg</span><span class="sml">Avg</span></th><th class="r">Last 3</th><th class="r"><span class="lgl">Projected</span><span class="sml">Proj</span></th></tr></thead><tbody>{"".join(prow)}</tbody></table></div>'
-                      '<p class="note">Power = points per week above an average team: 30% season average, 20% last 3 weeks, 50% projected for the rest of the season. Arrows show the difference from the standings.</p>')
+        F["power"] = (f'<div class="scroll"><table class="pwr" style="min-width:0"><thead><tr><th></th><th>Team</th><th>Power <small class="muted">vs avg team</small></th><th class="r"><span class="lgl">Season avg</span><span class="sml">Avg</span><small class="muted" style="display:block">30%</small></th><th class="r"><span class="lgl">Last 3 weeks</span><span class="sml">Last 3</span><small class="muted" style="display:block">20%</small></th><th class="r"><span class="lgl">Projected</span><span class="sml">Proj</span><small class="muted" style="display:block">50%</small></th></tr></thead><tbody>{"".join(prow)}</tbody></table></div>'
+                      '<p class="note">All three columns are points per week. Season avg: every game so far. Last 3 weeks: the three most recent games. Projected: what this roster is projected to score in each game left. Power blends them (30%, 20% and 50%, the percent under each heading) and shows how many points a week that is above or below an average team, so +9.3 means about 9 points a week better than average. Arrows: places above or below where the team sits in the standings.</p>')
         allw = list(s.weeks) + [w for w in s_.weeks_left if w not in s.weeks]
         def gcard(w, a, b, done):
             if done:
@@ -2586,7 +2586,7 @@ class Site:
                                    f'<main class="wrap"><section id="stand">{F["standings"]}</section>'
                                    f'<p class="more"><a class="go" href="playoffs.html">Playoff, bye and title odds, plus the odds tracker</a></p>'
                                    + s_.stakes_html(pre) +
-                                   f'<section id="power"><h2>Power rankings</h2><p class="intro">Who\'s best right now, regardless of record.</p>{F["power"]}</section>'
+                                   f'<section id="power"><h2>Power rankings</h2><p class="intro">Who\'s best right now, regardless of record: points a week compared with an average team, weighted toward how each roster projects from here.</p>{F["power"]}</section>'
                                    f'</main>{s_.footer(pre)}', pre, "standings")
         # ---------- playoffs: picture now, bracket, history
         P_, B_ = s.L["playoff_teams"], s.L["playoff_byes"]; pw0 = s.L["playoff_week_start"]
@@ -2840,7 +2840,7 @@ class Site:
                          f'<td class="r">{fp(x["me"])} - {fp(x["th"])}{wtags(x["w"])}</td><td>{pl(mv_) if mv_ else ""}</td><td class="r {"pos" if ssv_ > 0.05 else "neg" if ssv_ < -0.05 else "muted"}">{ssv_:+.1f}</td><td class="r">{x["ap"]} of {len(s.R) - 1}</td><td class="r"><a class="go gbt" href="{s_.gurl_r(x["w"], r, pre)}">Box score</a></td></tr>')
         for w in s_.weeks_left:
             x = s_.lev[(w, r)]; A, B = s_.upcoming(w, r), s_.upcoming(w, x["opp"])
-            sched.append(f'<tr class="fut"><td class="c">{w}</td><td>{s_.tl(x["opp"], pre)}</td><td class="c">{pct(s_.win_p(A, B))}<small class="swg">{(x["po_w"] - x["po_l"]) * 100:.0f}% playoff swing</small></td>'
+            sched.append(f'<tr class="fut"><td class="c">{w}</td><td>{s_.tl(x["opp"], pre)}</td><td class="c">{pct(s_.win_p(A, B))}{(f'<small class="swg">{(x["po_w"] - x["po_l"]) * 100:.0f}% playoff swing</small>' if (x["po_w"] - x["po_l"]) == (x["po_w"] - x["po_l"]) else "")}</td>'
                          f'<td class="r">proj {A[0]:.1f} - {B[0]:.1f}</td><td></td><td></td><td></td><td class="r"><a class="go gbt" href="{s_.gurl_r(w, r, pre)}">Preview</a></td></tr>')
         sched_t = (f'<div class="scroll wide"><table><thead><tr><th class="c">Wk</th><th>Opponent</th><th class="c">Result / Win %</th><th class="r">Score</th><th>Team MVP</th><th class="r">Start/sit</th>'
                    f'<th class="r">Teams outscored</th><th></th></tr></thead><tbody>{"".join(sched)}</tbody></table></div>'
@@ -5288,7 +5288,8 @@ class Site:
             return s_.bench_tbl(r, items, f"{s_.M[r]}{chr(39) if s_.M[r].endswith('s') else chr(39) + 's'} bench", s_.ir_set(r, None, pool), bw=w, lpts=lp)
         la, lb = s_.lev[(w, a)], s_.lev[(w, b)]
         def stakes(r, x):
-            row = lambda k, wv, lv: f'<tr><td>{k}</td><td class="r">{pct(wv)}</td><td class="r">{pct(lv)}</td><td class="r {"pos" if wv - lv > 0.005 else "muted"}">{(wv - lv) * 100:+.0f}</td></tr>'
+            row = lambda k, wv, lv: (f'<tr><td>{k}</td><td class="r">{pct(wv) if wv == wv else "-"}</td><td class="r">{pct(lv) if lv == lv else "-"}</td><td class="r muted">-</td></tr>' if wv != wv or lv != lv else
+                                     f'<tr><td>{k}</td><td class="r">{pct(wv)}</td><td class="r">{pct(lv)}</td><td class="r {"pos" if wv - lv > 0.005 else "muted"}">{(wv - lv) * 100:+.0f}</td></tr>')
             return (f'<h3>{E(s_.TN(r))}</h3><table class="pt"><thead><tr><th></th><th class="r">If win</th><th class="r">If lose</th><th class="r">Swing</th></tr></thead><tbody>'
                     f'{row("Playoffs", x["po_w"], x["po_l"])}{row("Bye", x["by_w"], x["by_l"])}{row("Title", x["ti_w"], x["ti_l"])}</tbody></table>')
         pw = {r: s_.power[r][1] for r in (a, b)}
