@@ -515,7 +515,7 @@ a.nside b{font:800 21px/1.1 var(--disp)} a.nside:hover b{color:var(--flag)} a.ns
 .clipx{display:none!important}.clipbtn{display:block;margin:12px 0 4px;font:700 14px var(--body);padding:9px 16px;border-radius:999px;border:1px solid var(--turf);background:#fff;color:var(--turf);cursor:pointer}
 .explain details>summary{list-style:none;cursor:pointer}.explain details>summary::-webkit-details-marker{display:none}.explain summary h2{display:inline-block}.explain summary h2::after{content:' +';color:var(--mute)}.explain details[open] summary h2::after{content:' \2013'}
 .pgh2{font-size:clamp(30px,4vw,42px);margin:48px 0 0;padding-top:20px;border-top:3px solid var(--ink)}
-.pgh3{font-size:20px;margin:22px 0 10px}.ctz{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line,#E2E6EE);border-left:4px solid #1E7A46;border-radius:12px;padding:10px 14px;margin:0 0 14px;color:inherit;text-decoration:none}.ctz b{font:700 15px var(--body)}.ctz span{font:500 13px var(--body);color:var(--mute)}.ccard{display:block;border:1px solid var(--line,#E2E6EE);border-radius:14px;margin:0 0 8px;background:#fff}.ccard>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}.ccard>summary::-webkit-details-marker{display:none}.ccard>summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);flex:none;margin-left:4px}.ccard[open]>summary::after{transform:rotate(-135deg)}.ccard[open]{padding-bottom:12px}.ccard>p,.ccard>ul{margin-left:14px;margin-right:14px}.cchips{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-left:auto}.cchip{font:700 11.5px var(--body);border-radius:999px;padding:3px 9px;white-space:nowrap;background:#EEF1F5;color:#3A4660}.cchip.qy{background:#E3F3E9;color:#1E7A46}.cchip.qx{background:#F8ECC4;color:#6B5100}.cchip.qe{background:#F6E1DC;color:#8A2E1F}.cg{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font:600 14px var(--body);color:#3A4660}.cgp{margin-left:auto;font:700 13px var(--body);color:var(--ink)}.crs{list-style:none;margin:0;padding:0}.cr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;background:#F3F5F9;border-radius:10px;padding:8px 10px;font:600 14px var(--body)}.cr i{font-style:normal;color:var(--mute);font-weight:500}.cr .cc small{font-weight:500;color:var(--mute)}.cr em{margin-left:auto;font:700 12px var(--body);font-style:normal;color:var(--ink);padding-left:8px}.ctog{margin-bottom:12px}.cr.cmore{background:none;color:var(--mute);font-weight:500;justify-content:center}.crs .or{list-style:none;text-align:center;font:600 11px var(--body);color:var(--mute);margin:3px 0}.stk{width:100%;min-width:0;table-layout:auto}@media(max-width:560px){.stk td,.stk th{padding:9px 3px;font-size:13px}.stk .tl img,.stk .tl .lg{width:26px;height:26px}.stk .tl b{font-size:14px}.stk td small[style]{margin-left:0!important}}@media(min-width:561px){.todds .bar{width:52px}.todds td.tcol .bar{width:84px}.todds td.tcol{min-width:150px}}.gloss dt{font:800 17px var(--body);margin:18px 0 4px;color:var(--ink)}.gloss dd{margin:0;color:#3A4660;line-height:1.55;max-width:70ch}.flinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px}.flinks a{color:inherit;font-weight:600}.race .who b small.rmgr{display:block;font:500 12px var(--body);color:var(--mute)}.sstot tfoot td{border-top:2px solid var(--ink);padding-top:12px;font-size:17px}.sstot tfoot td.big{font-size:26px}.stags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-top:4px}.stag{font:700 11px var(--body);color:#6B5100;background:#F8ECC4;border-radius:999px;padding:2px 8px;white-space:nowrap}.stag.bad{color:#8A2E1F;background:#F6E1DC}.pgh3:first-of-type{margin-top:4px}
+.pgh3{font-size:20px;margin:22px 0 10px}.ctz{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line,#E2E6EE);border-left:4px solid #1E7A46;border-radius:12px;padding:10px 14px;margin:0 0 14px;color:inherit;text-decoration:none}.ctz b{font:700 15px var(--body)}.ctz span{font:500 13px var(--body);color:var(--mute)}.ccard{display:block;border:1px solid var(--line,#E2E6EE);border-radius:14px;margin:0 0 8px;background:#fff}.ccard>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}.ccard>summary::-webkit-details-marker{display:none}.ccard>summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);flex:none;margin-left:4px}.ccard[open]>summary::after{transform:rotate(-135deg)}.ccard[open]{padding-bottom:12px}.ccard>p,.ccard>ul{margin-left:14px;margin-right:14px}.cchips{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-left:auto}.cchip{font:700 11.5px var(--body);border-radius:999px;padding:3px 9px;white-space:nowrap;background:#EEF1F5;color:#3A4660}.cchip.qy{background:#E3F3E9;color:#1E7A46}.cchip.qx{background:#F8ECC4;color:#6B5100}.cchip.qe{background:#F6E1DC;color:#8A2E1F}.cg{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font:600 14px var(--body);color:#3A4660}.cgp{margin-left:auto;font:700 13px var(--body);color:var(--ink)}.crs{list-style:none;margin:0;padding:0}.cr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;background:#F3F5F9;border-radius:10px;padding:8px 10px;font:600 14px var(--body)}.cr i{font-style:normal;color:var(--mute);font-weight:500}.cr .cc small{font-weight:500;color:var(--mute)}.cr em{margin-left:auto;font:700 12px var(--body);font-style:normal;color:var(--ink);padding-left:8px}.ctog{margin-bottom:12px}.lk{display:inline-block;font:700 12px var(--body);border-radius:999px;padding:3px 10px}.lk.in{background:#E3F3E9;color:#1E7A46}.lk.no{color:var(--mute);padding-left:0}.cr.cmore{background:none;color:var(--mute);font-weight:500;justify-content:center}.crs .or{list-style:none;text-align:center;font:600 11px var(--body);color:var(--mute);margin:3px 0}.stk{width:100%;min-width:0;table-layout:auto}@media(max-width:560px){.stk td,.stk th{padding:9px 3px;font-size:13px}.stk .tl img,.stk .tl .lg{width:26px;height:26px}.stk .tl b{font-size:14px}.stk td small[style]{margin-left:0!important}}@media(min-width:561px){.todds .bar{width:52px}.todds td.tcol .bar{width:84px}.todds td.tcol{min-width:150px}}.gloss dt{font:800 17px var(--body);margin:18px 0 4px;color:var(--ink)}.gloss dd{margin:0;color:#3A4660;line-height:1.55;max-width:70ch}.flinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px}.flinks a{color:inherit;font-weight:600}.race .who b small.rmgr{display:block;font:500 12px var(--body);color:var(--mute)}.sstot tfoot td{border-top:2px solid var(--ink);padding-top:12px;font-size:17px}.sstot tfoot td.big{font-size:26px}.stags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-top:4px}.stag{font:700 11px var(--body);color:#6B5100;background:#F8ECC4;border-radius:999px;padding:2px 8px;white-space:nowrap}.stag.bad{color:#8A2E1F;background:#F6E1DC}.pgh3:first-of-type{margin-top:4px}
 .ptable tr.pcutx{display:none}.pg[data-p="excitement"] table{min-width:0!important}.grid2>*{min-width:0}.posrt{margin:0 0 12px}
 a.ncard{display:flex;flex-direction:column;gap:6px;background:var(--paper);border-top:3px solid var(--flag);padding:14px 16px;text-decoration:none}
 a.ncard b{font:800 23px/1.05 var(--disp)} a.ncard .dek{color:var(--mute);font-size:14px} a.ncard:hover b{text-decoration:underline}
@@ -1287,6 +1287,30 @@ class Site:
         return (f'<footer><div class="wrap"><nav class="flinks" aria-label="About the league"><a href="{pre}about.html">League info and rules</a><a href="{pre}glossary.html">What the stats mean</a>'
                 f'<a href="{pre}playoffs.html">Playoff picture</a><a href="{pre}records.html">Record book</a></nav>Super League {s_.yr}. {stamp()}</div></footer>')
 
+    def lock(s_, r):
+        """Mathematically settled odds: {po/bye/ti: True (locked in) or False (can't happen)}, from the seeds still possible
+        plus this week's finished games."""
+        s = s_.s; P0_, B0_ = s.L["playoff_teams"], s.L["playoff_byes"]
+        ok = (getattr(s, "seedok", None) or {}).get(r) or set(); L_ = {}
+        if ok:
+            if max(ok) <= P0_: L_["po"] = True
+            if min(ok) > P0_: L_["po"] = L_["bye"] = L_["ti"] = L_["fin"] = L_["semi"] = False
+            if max(ok) <= B0_: L_["bye"] = True; L_["semi"] = True
+            if min(ok) > B0_: L_["bye"] = False
+        cd = s_.clinch_data()
+        if cd:
+            v = cd[0][1].get(r, {})
+            if v.get("po", {}).get("p") == 1.0: L_["po"] = True
+            if v.get("bye", {}).get("p") == 1.0: L_["bye"] = L_["po"] = L_["semi"] = True
+            if v.get("out", {}).get("p") == 1.0: L_["po"] = L_["bye"] = L_["ti"] = L_["fin"] = L_["semi"] = False
+        return L_
+    def lbar(s_, r, key, p, cls=""):
+        """Odds bar, or a plain In / Out / Clinched once it's settled. Not settled never shows 100% or 0%."""
+        lk = s_.lock(r).get(key)
+        if lk is True: return f'<span class="lk in">{"In" if key == "po" else "Clinched" if key == "bye" else "Yes"}</span>'
+        if lk is False: return '<span class="lk no">Out</span>' if key == "po" else '<span class="lk no">No</span>'
+        return bar(min(max(p, 0.0001), 0.9999) if 0 <= p <= 1 else p, cls)
+
     def clinch_data(s_):
         """Live clinch scenarios. For the week being played (horizon = this week) and for the end of the regular season
         (horizon = final week): which results of the games still undecided lock in a bye or a playoff spot, or knock a team out,
@@ -1372,8 +1396,9 @@ class Site:
             items = []
             for r in order(C):
                 v = C[r]
-                v = {g: x for g, x in v.items() if not (g == "po" and "bye" in v and v["bye"]["p"] == 1.0)}   # a locked bye says it all
-                if all(x["p"] == 1.0 for x in v.values()) and j > 0: continue                            # already shown as locked
+                if v.get("out", {}).get("p") == 1.0: continue                                             # already eliminated: nothing left
+                v = {g: x for g, x in v.items() if x["p"] < 1.0}                                           # already locked: not a scenario
+                if not v: continue
                 chips = "".join(f'<span class="cchip q{lab[g][1]}">{"Clinched" if x["p"] == 1.0 and g != "out" else "Out" if x["p"] == 1.0 else lab[g][0].replace("Clinch a ", "").replace("Eliminated", "Out").capitalize() + " " + pct(x["p"])}</span>'
                                 for g, x in v.items())
                 body = []
@@ -2519,7 +2544,8 @@ class Site:
             d = PV["rank"][r] - k
             return f'<span class="mvu">&#9650;{d}</span>' if d > 0 else (f'<span class="mvd">&#9660;{-d}</span>' if d < 0 else "")
         def bmv(r, key, cls=""):
-            o = out[r]; h = bar(o[key], cls)
+            h = s_.lbar(r, key, out[r][key], cls)
+            if "lk" in h: return h
             if not PV: return h
             d = round((o[key] - PV["odds"][r][key]) * 100)
             return h + (f'<span class="dlt {"pos" if d > 0 else "neg"}">{d:+d}</span>' if d else '<span class="dlt"></span>')
@@ -2730,7 +2756,7 @@ class Site:
                    f'<div class="bgame mid" style="grid-area:s2">{seedbox(2, sd[2])}{slot("Winner 3/6")}</div>'
                    f'<div class="bgame mid fin" style="grid-area:f">{slot("Semifinal winner")}{slot("Semifinal winner")}</div></div>')
         orows = "".join(f'<tr><td class="rk">{k}</td><td>{s_.tl(r, pre)}</td><td class="c big">{s_.rec_str(r)}</td>'
-                        f'<td class="b tcol">{bar(out[r]["ti"], "b3")}</td><td class="b">{bar(out[r]["fin"], "b3")}</td><td class="b">{bar(out[r]["semi"], "b2")}</td><td class="b">{bar(out[r]["bye"], "b2")}</td><td class="b">{bar(out[r]["po"])}</td></tr>'
+                        f'<td class="b tcol">{s_.lbar(r, "ti", out[r]["ti"], "b3")}</td><td class="b">{s_.lbar(r, "fin", out[r]["fin"], "b3")}</td><td class="b">{s_.lbar(r, "semi", out[r]["semi"], "b2")}</td><td class="b">{s_.lbar(r, "bye", out[r]["bye"], "b2")}</td><td class="b">{s_.lbar(r, "po", out[r]["po"])}</td></tr>'
                         for k, r in enumerate(sorted(s.R, key=lambda r: (-out[r]["ti"], -out[r]["po"])), 1))
         heat = lambda v: f'background:rgba(226,174,42,{min(1, v * 1.6):.2f})'
         okS = getattr(s, "seedok", {}); avg = {r: sum((k + 1) * v for k, v in enumerate(out[r]["dist"])) for r in s.R}
