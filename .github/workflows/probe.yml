@@ -3,40 +3,59 @@ on: workflow_dispatch
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 60
     steps:
+      - uses: actions/checkout@v4
       - name: fetch
         run: |
           python3 - <<'PY'
           import json, time, urllib.request, urllib.error
-          from datetime import datetime
+          from datetime import datetime, timedelta, timezone
           B = "https://api.elections.kalshi.com/trade-api/v2"
           def g(u):
               for k in range(6):
                   try:
-                      time.sleep(0.25); return json.load(urllib.request.urlopen(urllib.request.Request(B+u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30))
+                      time.sleep(0.25); return json.load(urllib.request.urlopen(urllib.request.Request(B+u, headers={"User-Agent": "Mozilla/5.0"}), timeout=40))
                   except urllib.error.HTTPError as e:
                       if e.code == 429: time.sleep(2*(k+1)); continue
-                      return {"ERR": e.code, "body": e.read()[:300].decode('utf8','replace')}
-                  except Exception as e: time.sleep(2)
+                      return {"ERR": e.code}
+                  except Exception: time.sleep(2)
               return {}
-          games=[("26DEC06","DETATL","2026-12-06T18:00Z"),("26DEC06","JAXCHI","2026-12-06T18:00Z"),("26DEC06","CINCLE","2026-12-06T18:00Z"),("26DEC06","WASTEN","2026-12-06T18:00Z"),("26DEC06","GBNO","2026-12-06T18:00Z"),("26DEC06","SFNYG","2026-12-06T18:00Z"),("26DEC06","LACTB","2026-12-06T18:00Z"),("26DEC06","MIADEN","2026-12-06T21:05Z"),("26DEC06","PHIARI","2026-12-06T21:05Z"),("26DEC06","CARMIN","2026-12-06T21:25Z"),("26DEC06","BUFNE","2026-12-06T21:25Z"),("26DEC06","HOUPIT","2026-12-07T01:20Z")]
+          AL={"JAX":"JAC","LAR":"LA","WSH":"WAS"}
+          MON="JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
+          games=[]
+          for l in open("data/schedule.txt"):
+              if l.startswith("#"): continue
+              w,ko,a,h,stt,_=l.strip().split("|")
+              if not 6<=int(w)<=12: continue
+              k=datetime.fromisoformat(ko.replace("Z","+00:00"))
+              et=k-timedelta(hours=4 if k<datetime(2026,11,1,6,tzinfo=timezone.utc) else 5)
+              games.append((w,f"{et:%y}{MON[et.month-1]}{et:%d}",AL.get(a,a)+AL.get(h,h),int(k.timestamp())))
+          print("===GAMES",len(games))
           SER=["KXNFLTD","KXNFLREC","KXNFLRECYDS","KXNFLRSHYDS","KXNFLPASSYDS","KXNFLPASSTDS","KXNFLPASSINT"]
-          first=True
-          for d,gm,ko in games:
-              kt=int(datetime.fromisoformat(ko.replace("Z","+00:00")).timestamp())
+          def px(c):
+              try:
+                  b=float(c["yes_bid"]["close_dollars"]); a=float(c["yes_ask"]["close_dollars"])
+                  if a>0 and a-b<=0.15: return (a+b)/2
+              except Exception: pass
+              try: return float(c["price"]["close_dollars"] or c["price"]["previous_dollars"])
+              except Exception: return None
+          for w,d,gm,kt in games:
+              got=0
               for st in SER:
-                  ev=f"{st}-{d}{gm}"
-                  m=g(f"/markets?event_ticker={ev}&limit=1000"); ms=m.get("markets",[])
-                  if first and ms:
-                      print("===MKT",json.dumps(ms[0])[:2000])
-                  if not ms: print("===NONE",ev,json.dumps(m)[:200]); continue
-                  tk=[x["ticker"] for x in ms]
-                  if first:
-                      b=g(f"/markets/candlesticks?market_tickers={','.join(tk[:5])}&start_ts={kt-3*3600}&end_ts={kt}&period_interval=60")
-                      print("===BATCH",json.dumps(b)[:3000]); first=False
-                  for x in ms:
-                      c=g(f"/series/{st}/markets/{x['ticker']}/candlesticks?start_ts={kt-6*3600}&end_ts={kt}&period_interval=60").get("candlesticks",[])
-                      last=c[-1] if c else None
-                      print("R|"+st+"|"+gm+"|"+json.dumps({"t":x["ticker"],"sub":x.get("yes_sub_title"),"k":x.get("floor_strike"),"res":x.get("result"),"c":last}))
+                  ms=g(f"/markets?event_ticker={st}-{d}{gm}&limit=1000").get("markets",[])
+                  info={x["ticker"]:x for x in ms}
+                  tk=list(info)
+                  for i in range(0,len(tk),100):
+                      ch=tk[i:i+100]
+                      r=g(f"/markets/candlesticks?market_tickers={','.join(ch)}&start_ts={kt-6*3600}&end_ts={kt}&period_interval=60")
+                      for j,m in enumerate(r.get("markets",[])):
+                          t=m.get("market_ticker") or m.get("ticker") or ch[j]
+                          cs=m.get("candlesticks") or []
+                          p=px(cs[-1]) if cs else None
+                          x=info.get(t,{})
+                          if p is None: continue
+                          got+=1
+                          print(f"R|{w}|{st}|{gm}|{x.get('yes_sub_title')}|{x.get('floor_strike')}|{p:.4f}")
+              print("===G",w,d,gm,got)
           PY
