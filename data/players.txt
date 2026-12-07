@@ -1241,7 +1241,7 @@
 9497|Jalin Hyatt|WR|NYG||3|
 9500|Josh Downs|WR|KC||3|
 9501|DeMario Douglas|WR|NE||3|
-9502|Tank Dell|WR|HOU||3|
+9502|Tank Dell|WR|HOU|Questionable|3|
 9504|Kayshon Boutte|WR|HOU|Out|3|
 9505|Deuce Vaughn|RB|||3|
 9506|Sean Tucker|RB|TB||3|

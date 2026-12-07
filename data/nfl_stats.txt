@@ -2142,7 +2142,7 @@
 12|SF|sack=9;int=2;pts_allow=17;yds_allow=256
 12|TB|sack=2;pts_allow=38;yds_allow=494
 12|WAS|sack=1;int=4;fum_rec=1;def_td=1;pts_allow=17;yds_allow=315
-13|10218|rec_tgt=1
+13|10218|rec_tgt=2
 13|10219|rush_att=7;rush_yd=17;rec_tgt=1;rec=1;rec_yd=5
 13|10229|rec_tgt=7;rec=4;rec_yd=52
 13|10236|rec_tgt=7;rec=4;rec_yd=41;rec_td=1
@@ -2156,7 +2156,7 @@
 13|11586|rush_att=19;rush_yd=107;rec_tgt=2;rec=2;rec_yd=3
 13|11620|rec_tgt=7;rec=5;rec_yd=129;rec_td=2
 13|11624|rec_tgt=4;rec=3;rec_yd=55
-13|11628|rec_tgt=1;rec=1;rec_yd=11
+13|11628|rec_tgt=2;rec=2;rec_yd=33
 13|11631|rec_tgt=3
 13|11632|rec_tgt=6;rec=2;rec_yd=27
 13|11635|rec_tgt=9;rec=6;rec_yd=112
@@ -2164,6 +2164,7 @@
 13|1166|pass_att=42;pass_cmp=28;pass_yd=382;pass_td=2;pass_int=1;rush_att=6;rush_yd=4
 13|11786|fgm=1;fga=1;fgm_lng=33;xpa=1
 13|11792|fgm=3;fga=4;fgm_lng=45;xpm=3;xpa=3
+13|12474|rush_att=2;rush_yd=4
 13|12489|rush_att=4;rush_yd=17;rec_tgt=5;rec=5;rec_yd=49;rec_td=1
 13|12491|rush_att=6;rush_yd=16
 13|12495|rush_att=7;rush_yd=32;rec_tgt=2;rec=2;rec_yd=4
@@ -2224,7 +2225,7 @@
 13|6797|pass_att=28;pass_cmp=17;pass_yd=189;pass_int=2;rush_att=3;rush_yd=14
 13|6804|pass_att=31;pass_cmp=19;pass_yd=344;pass_td=3;pass_int=1
 13|7002|rec_tgt=2;rec=1;rec_yd=3
-13|7021|rush_att=2
+13|7021|rush_att=3;rush_yd=-2
 13|7042|fgm=1;fga=1;fgm_lng=49;xpm=3;xpa=3
 13|7523|pass_att=38;pass_cmp=18;pass_yd=149;pass_int=3;rush_att=5;rush_yd=46;rush_td=1
 13|7525|rec_tgt=8;rec=4;rec_yd=60;rec_td=1
@@ -2260,7 +2261,7 @@
 13|9509|rush_att=15;rush_yd=18;rec_tgt=11;rec=6;rec_yd=74
 13|9754|rec_tgt=4;rec=2;rec_yd=19
 13|9756|rec_tgt=5;rec=4;rec_yd=21
-13|9758|pass_att=3;pass_cmp=1;pass_yd=11
+13|9758|pass_att=5;pass_cmp=2;pass_yd=33
 13|BUF|sack=6;pts_allow=26;yds_allow=361
 13|CHI|sack=2;int=3;pts_allow=9;yds_allow=245
 13|CIN|sack=2;fum_rec=1;pts_allow=27;yds_allow=367
@@ -2268,7 +2269,7 @@
 13|DEN|sack=4;pts_allow=10;yds_allow=177
 13|DET|sack=1;int=2;pts_allow=10;yds_allow=282
 13|GB|sack=4;int=1;fum_rec=1;pts_allow=20;yds_allow=341
-13|HOU|yds_allow=20
+13|HOU|yds_allow=23
 13|JAX|sack=1;pts_allow=27;yds_allow=316
 13|KC|sack=3;pts_allow=10;yds_allow=238
 13|LAC|int=1;fum_rec=1;pts_allow=20;yds_allow=330
@@ -2276,7 +2277,7 @@
 13|MIN|sack=3;pts_allow=17;yds_allow=285
 13|NE|int=1;pts_allow=24;yds_allow=353
 13|PHI|sack=4;int=1;fum_rec=2;def_td=1;pts_allow=39;yds_allow=456
-13|PIT|yds_allow=10
+13|PIT|yds_allow=36
 13|SF|sack=1;int=2;pts_allow=23;yds_allow=287
 13|TB|sack=2;int=2;pts_allow=12;yds_allow=245
 13|WAS|sack=1;pts_allow=27;yds_allow=391
