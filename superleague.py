@@ -1473,8 +1473,6 @@ def main():
     s.mlog = match_history(s, T, TEAM, os.path.join(D, "match_log.txt"))
     s.livewp = live_history(s, T, TEAM, os.path.join(D, "live_wp.txt"))
     s.seedok = seed_possible(s, weeks_left)
-    try: s.clinch = clinch_scen(s, weeks_left)
-    except Exception as ex: print('clinch_scen', ex); s.clinch = {}
     docs = {
         "3-season-2026": doc_season(s), "5-transactions-2026": doc_transactions(s), "7-stats-book": doc_stats(s),
         "8-lineups-and-player-log": doc_lineups(s), "10-projections": doc_projections(s, T, TEAM, proj, weeks_left, IT, SIM),

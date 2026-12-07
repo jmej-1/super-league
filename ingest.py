@@ -168,7 +168,9 @@ for w in wk(r"kalshi_(\d+)\.json"):
     pulled = KJ.get("ts", "")
     merged = dict(old)
     for i, (v, k) in new.items():
-        if not (i in old and old[i][1] and old[i][1] <= pulled): merged[i] = (v, k)     # never replace once his game has started
+        if i in old and old[i][1] and old[i][1] <= pulled: continue                    # never replace once his game has started
+        if i in old and abs(v - old[i][0]) < 0.5: continue                             # ignore penny-level market wiggle: only real moves (news) count
+        merged[i] = (v, k)
     if merged:
         with open(fn_, "w") as f:
             f.write(f"# player_id|Kalshi-based projected league points|kickoff (Week {w}; Sleeper stat line with Kalshi prop expectations swapped in)\n" + "".join(f"{i}|{v}|{k}\n" for i, (v, k) in sorted(merged.items())))

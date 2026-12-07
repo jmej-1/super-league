@@ -9,6 +9,10 @@ w = last_done + 1
 src = f"{D}/sleeper_proj_{w}.txt"
 if not os.path.exists(src): sys.exit(0)
 cur = {r[0]: r[1] for r in rows(src)}
+ks = f"{D}/kalshi_proj_{w}.txt"          # from Week 14 the projection is 60% Kalshi + 40% Sleeper (same as superleague.py)
+if w >= 14 and os.path.exists(ks):
+    for r in rows(ks):
+        if r[0] in cur: cur[r[0]] = str(round(0.6 * float(r[1]) + 0.4 * float(cur[r[0]]), 2))
 H = f"{D}/proj_hist.txt"; prev = {}
 if os.path.exists(H):
     for r in rows(H):
