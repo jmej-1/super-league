@@ -1,0 +1,33 @@
+name: probe-props
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: fetch
+        run: |
+          mkdir out; cd out
+          python3 - <<'PY'
+          import json, urllib.request
+          B = "https://api.elections.kalshi.com/trade-api/v2"
+          g = lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"}), timeout=30))
+          ev = g(B + "/events?series_ticker=KXNFLTD&status=open&limit=200")
+          tick = [e["event_ticker"] for e in ev.get("events", [])]
+          open("events.txt", "w").write("\n".join(f'{e["event_ticker"]}|{e.get("title")}' for e in ev.get("events", [])))
+          out = []
+          for t in tick:
+              if "DAL" not in t and "SEA" not in t: continue
+              cur = ""
+              while True:
+                  m = g(B + f"/markets?event_ticker={t}&limit=500" + (f"&cursor={cur}" if cur else ""))
+                  for x in m.get("markets", []):
+                      out.append("|".join(str(x.get(k)) for k in ("ticker", "yes_sub_title", "subtitle", "yes_bid", "yes_ask", "last_price", "volume", "close_time")))
+                  cur = m.get("cursor")
+                  if not cur: break
+          open("kalshi_td.txt", "w").write("\n".join(out))
+          PY
+          wc -l events.txt kalshi_td.txt
+          git config --global user.email probe@local; git config --global user.name probe
+          git init -q; git checkout -q -b probe-out; git add -A; git commit -qm probe
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" probe-out
