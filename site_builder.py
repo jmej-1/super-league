@@ -835,6 +835,16 @@ def stg(kind, txt): return f'<span class="stg {kind}">{E(txt)}</span>'
 def inj_tag(inj): return stg("inj", INJ_SHORT.get(inj, inj)) if inj else ""
 
 
+def nxt_upd():
+    """While games are on the site rebuilds about every 10 minutes; the page counts down to the next one."""
+    import time
+    js_ = ("<script>(function(){function t(){document.querySelectorAll('.nxtu').forEach(function(x){"
+           "var m=Math.round((+x.getAttribute('data-b')+(+x.getAttribute('data-e'))-Date.now()/1000)/60);"
+           "x.textContent=m>1?'. Next update in about '+m+' min':m===1?'. Next update in about a minute':m>-6?'. Next update any minute, refresh to see it':'';});}"
+           "t();setInterval(t,20000);})();</script>")
+    return f'<span class="nxtu" data-b="{int(time.time())}" data-e="660">. Next update in about 11 min</span>' + js_
+
+
 def stamp():
     from zoneinfo import ZoneInfo
     t = datetime.datetime.now(ZoneInfo("America/New_York"))
@@ -2543,7 +2553,7 @@ class Site:
         closest = lambda ab: abs(s_.win_p(s_.upcoming(wk0, ab[0]), s_.upcoming(wk0, ab[1])) - 0.5)      # closest game first, live or pregame
         faces = "".join(s_.faceoff(wk0, a, b, pre) for a, b in sorted(s_.game_order(wk0, s.fut.get(wk0, [])), key=closest))
         hero = (f'<section class="field"><div class="wrap"><h1>Week {wk0}</h1>'
-                f'<p class="lede">{"<span class=livedot>LIVE</span> " if s_.wk_live(wk0) else ""}{stamp()}</p>'
+                f'<p class="lede">{"<span class=livedot>LIVE</span> " if s_.wk_live(wk0) else ""}{stamp()}{nxt_upd() if s_.wk_live(wk0) else ""}</p>'
                 f'<div class="faceoffs">{faces}</div></div></section>')
         P_ = s.L["playoff_teams"]; race = []
         for k, r in enumerate(sorted(s.R, key=lambda r: (-out[r]["po"], -out[r]["ti"])), 1):
