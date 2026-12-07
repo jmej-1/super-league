@@ -640,7 +640,7 @@
 6836|A.J. Terrell Jr.|CB|ATL||6|
 6839|Jaylon Johnson|DB|CHI||6|
 6841|Jordan Elliott|DT|||6|
-6847|Devin Duvernay|WR|||6|
+6847|Devin Duvernay|WR|BAL||6|
 6848|Anfernee Jennings|LB|NO||6|DL,LB
 6853|Van Jefferson|WR|WAS||6|
 6855|Ashtyn Davis|DB|SF||6|
@@ -808,7 +808,7 @@
 7640|Micah Parsons|LB|GB||5|DL,LB
 7641|Pat Surtain II|CB|DEN||5|
 7642|Jaycee Horn|CB|CAR|IR|5|
-7643|Penei Sewell|T|DET|Questionable|5|OL,OT
+7643|Penei Sewell|T|DET|Out|5|OL,OT
 7644|Creed Humphrey|OL|KC||5|
 7645|Josh Myers|OL|NYJ||5|
 7647|Pete Werner|LB|NO||5|
@@ -971,7 +971,7 @@
 8146|Garrett Wilson|WR|NYJ||4|
 8147|John Metchie III|WR|CAR||4|
 8148|Jameson Williams|WR|DET|Questionable|4|
-8150|Kyren Williams|RB|LAR||4|
+8150|Kyren Williams|RB|LAR|Questionable|4|
 8151|Kenneth Walker III|RB|KC||4|
 8154|Brian Robinson Jr.|RB|ATL|IR|4|
 8155|Breece Hall|RB|NYJ||4|
@@ -2433,7 +2433,7 @@
 13424|Seth McGowan|RB|IND|Out|0|
 13425|Jalon Daniels|QB|TB||0|
 13428|Joey Aguilar|QB|ARI|Out|0|
-13429|Seydou Traore|TE|MIA|Questionable|0|
+13429|Seydou Traore|TE|MIA|Out|0|
 13431|Miles Kitselman|TE|DET||0|
 13432|Khalil Dinkins|TE|SF||0|
 13433|Riley Nowakowski|RB|PIT||0|
@@ -2753,7 +2753,7 @@
 13922|Sam Hagen|OL|HOU|IR|0|
 13923|Joshua Pitsenberger|RB|||0|
 13928|Geno VanDeMark|OL|||0|
-13934|Rodney McGraw|DL|MIA|Questionable|0|
+13934|Rodney McGraw|DL|MIA|Out|0|
 13937|Jackson Acker|RB|||0|
 13944|Mason Murphy|OT|NO||0|
 13945|Nolan Rucci|OT|IND||0|
