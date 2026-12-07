@@ -835,9 +835,19 @@ def stg(kind, txt): return f'<span class="stg {kind}">{E(txt)}</span>'
 def inj_tag(inj): return stg("inj", INJ_SHORT.get(inj, inj)) if inj else ""
 
 
-def nxt_upd():
-    """While games are on the site rebuilds about every 10 minutes; the page counts down to the next one."""
-    import time
+def nxt_upd(sched=None):
+    """While games are on the site rebuilds about every 10 minutes; the page counts down to the next one. Between game windows
+    (the update loop runs from 75 minutes before a kickoff until 4h15 after it) there is no countdown: it says when live updates resume."""
+    import time, datetime as _dt
+    from zoneinfo import ZoneInfo
+    if sched:
+        now = _dt.datetime.utcnow(); kos = sorted(_dt.datetime.strptime(k, "%Y-%m-%dT%H:%MZ") for L in sched.values() for k, *_ in L)
+        on = any(k - _dt.timedelta(minutes=75) <= now <= k + _dt.timedelta(hours=4, minutes=15) for k in kos)
+        if not on:
+            nx = [k for k in kos if k - _dt.timedelta(minutes=75) > now]
+            if not nx: return ""
+            t_ = (nx[0] - _dt.timedelta(minutes=75)).replace(tzinfo=_dt.timezone.utc).astimezone(ZoneInfo("America/New_York"))
+            return f'<span class="lch">Live updates resume <b>{t_.strftime("%a")} {t_.strftime("%I:%M %p").lstrip("0")}</b></span>'
     js_ = ("<script>(function(){var z=function(n){return (n<10?'0':'')+n;};function t(){document.querySelectorAll('.nxtu').forEach(function(x){"
            "var r=Math.round(+x.getAttribute('data-b')+(+x.getAttribute('data-e'))-Date.now()/1000);"
            "if(r>0){x.classList.remove('due');x.innerHTML='Next update <b>'+Math.floor(r/3600)+':'+z(Math.floor(r%3600/60))+':'+z(r%60)+'</b>';}"
@@ -2556,7 +2566,7 @@ class Site:
         closest = lambda ab: abs(s_.win_p(s_.upcoming(wk0, ab[0]), s_.upcoming(wk0, ab[1])) - 0.5)      # closest game first, live or pregame
         faces = "".join(s_.faceoff(wk0, a, b, pre) for a, b in sorted(s_.game_order(wk0, s.fut.get(wk0, [])), key=closest))
         hero = (f'<section class="field"><div class="wrap"><h1>Week {wk0}</h1>'
-                + (f'<p class="lede ledr"><span class=livedot>LIVE</span><span class="lch">{stamp()}</span>{nxt_upd()}</p>' if s_.wk_live(wk0) else f'<p class="lede">{stamp()}</p>')
+                + (f'<p class="lede ledr"><span class=livedot>LIVE</span><span class="lch">{stamp()}</span>{nxt_upd(getattr(s, "sched", None))}</p>' if s_.wk_live(wk0) else f'<p class="lede">{stamp()}</p>')
                 + f'<div class="faceoffs">{faces}</div></div></section>')
         P_ = s.L["playoff_teams"]; race = []
         for k, r in enumerate(sorted(s.R, key=lambda r: (-out[r]["po"], -out[r]["ti"])), 1):
