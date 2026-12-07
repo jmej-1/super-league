@@ -696,7 +696,7 @@
 7014|Joe Bachie|LB|DET||6|
 7016|Jeremy Chinn|DB|LV||6|DB,LB
 7018|Malcolm Roach|DT|DEN||6|
-7021|Rico Dowdle|RB|PIT|Questionable|6|
+7021|Rico Dowdle|RB|PIT|Out|6|
 7023|Willie Gay Jr.|LB|MIA|Out|6|
 7036|Terrell Burgess|DB|TEN|Out|6|
 7039|Cody White|WR|MIN||6|
