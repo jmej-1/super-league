@@ -1399,8 +1399,7 @@ class Site:
                 if v.get("out", {}).get("p") == 1.0: continue                                             # already eliminated: nothing left
                 v = {g: x for g, x in v.items() if x["p"] < 1.0}                                           # already locked: not a scenario
                 if not v: continue
-                chips = "".join(f'<span class="cchip q{lab[g][1]}">{"Clinched" if x["p"] == 1.0 and g != "out" else "Out" if x["p"] == 1.0 else lab[g][0].replace("Clinch a ", "").replace("Eliminated", "Out").capitalize() + " " + pct(x["p"])}</span>'
-                                for g, x in v.items())
+                chips = "".join(f'<span class="cchip q{lab[g][1]}">{ {"bye": "Bye", "po": "Playoffs", "out": "Elimination"}[g]}</span>' for g in v)
                 body = []
                 for g, x in v.items():
                     if x["p"] == 1.0:
@@ -1408,10 +1407,10 @@ class Site:
                     rows = []; few = [cs for cs in x["rows"] if float(np.prod([c[2] for c in cs])) >= 0.005] or x["rows"][:1]
                     for cs in few[:6]:
                         parts = "<i>+</i>".join(f'<span class="cc">{("Win" if c[0] == r else "Loss") if r in c[:2] else E(s_.M[c[1]]) + " loses"}{" (Wk " + str(c[3]) + ")" if H != s_.s.nxt else ""} <small>{pct(c[2])}</small></span>' for c in cs)
-                        rows.append(f'<li class="cr">{parts}<em>{pct(float(np.prod([c[2] for c in cs])))}</em></li>')
+                        rows.append(f'<li class="cr">{parts}</li>')
                     more = len(x["rows"]) - len(few[:6])
                     if more: rows.append(f'<li class="cr cmore">plus {more} long-shot way{"s" if more != 1 else ""}</li>')
-                    body.append(f'<p class="cg"><span class="clz cl{lab[g][1]}">{lab[g][1]}</span>{lab[g][0]} with<span class="cgp">{pct(x["p"])} overall</span></p><ul class="crs">{"<li class=or>or</li>".join(rows)}</ul>')
+                    body.append(f'<p class="cg"><span class="clz cl{lab[g][1]}">{lab[g][1]}</span>{lab[g][0]} with</p><ul class="crs">{"<li class=or>or</li>".join(rows)}</ul>')
                 items.append(f'<details class="ccard"><summary>{s_.tl(r, pre)}<span class="cchips">{chips}</span></summary>{"".join(body)}</details>')
             if not items: continue
             nm = f"Week {H}" + (" (final week)" if H == RS and H != s_.s.nxt else "")
@@ -1422,7 +1421,7 @@ class Site:
         tg = f'<div class="rtog chips ctog" role="group" aria-label="Clinch week">{"".join(tabs)}</div>' if len(tabs) > 1 else ""
         js = ""
         return (f'<section id="clinch"><h2>Clinch scenarios <small>live: finished games drop out, odds update as games go</small></h2>{tg}{"".join(panes)}'
-                f'<p class="note">Each line is a set of results that locks it in; any one line is enough. Percent after a result: that game\'s live win chance. Right side: chance of the whole line. Overall: chance it gets locked in by these results alone. Ties on wins go to points for, which can still swing, so a line only counts if it holds even in the worst case. That makes the Week 14 numbers lower than the real playoff and bye odds: a team can still get in on points.</p></section>{js}')
+                f'<p class="note">Each line is a set of results that locks it in; any one line is enough. The percent next to a result is that game\'s live win chance. Ties on wins go to points for, which can still swing, so a line only counts if it holds even in the worst case.</p></section>{js}')
 
     def stakes_html(s_, pre):
         """This week, for every team: its playoff, bye and title odds with a win and with a loss."""
