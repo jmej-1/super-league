@@ -1,5 +1,6 @@
 name: probe-props
 on: workflow_dispatch
+permissions: {contents: write}
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -21,5 +22,7 @@ jobs:
           curl -s -A "$UA" "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusnj/v1/leagues/88808" -o dk_league.json; echo "dk $(wc -c < dk_league.json)"
           curl -s -A "$UA" "https://api.prizepicks.com/projections?league_id=9&per_page=250&single_stat=true" -o prizepicks.json; echo "pp $(wc -c < prizepicks.json)"
           curl -s -A "$UA" "https://api.underdogfantasy.com/beta/v5/over_under_lines" -o underdog.json; echo "ud $(wc -c < underdog.json)"
-      - uses: actions/upload-artifact@v4
-        with: {name: probe, path: out}
+          ls -la
+          git config --global user.email probe@local; git config --global user.name probe
+          git init -q; git checkout -q -b probe-out; git add -A; git commit -qm probe
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" probe-out
