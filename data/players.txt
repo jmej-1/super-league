@@ -1991,7 +1991,7 @@
 12597|Nick Emmanwori|DB|SEA||1|
 12598|Jonah Savaiinaea|OL|MIA||1|
 12599|Tyler Booker|OL|DAL|Questionable|1|
-12600|Aireontae Ersery|OL|HOU||1|
+12600|Aireontae Ersery|OL|HOU|Questionable|1|
 12601|Azareye'h Thomas|DB|NYJ||1|
 12602|Mykel Williams|DL|SF||1|
 12604|Andrew Mukuba|DB|PHI||1|

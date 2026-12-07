@@ -2274,7 +2274,7 @@
 13|DEN|sack=4;pts_allow=10;yds_allow=177
 13|DET|sack=1;int=2;pts_allow=10;yds_allow=282
 13|GB|sack=4;int=1;fum_rec=1;pts_allow=20;yds_allow=341
-13|HOU|int=1;pts_allow=10;yds_allow=343
+13|HOU|int=1;pts_allow=13;yds_allow=350
 13|JAX|sack=1;pts_allow=27;yds_allow=316
 13|KC|sack=3;pts_allow=10;yds_allow=238
 13|LAC|int=1;fum_rec=1;pts_allow=20;yds_allow=330
