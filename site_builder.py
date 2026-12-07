@@ -837,23 +837,20 @@ def inj_tag(inj): return stg("inj", INJ_SHORT.get(inj, inj)) if inj else ""
 
 def nxt_upd(sched=None):
     """While games are on the site rebuilds about every 10 minutes; the page counts down to the next one. Between game windows
-    (the update loop runs from 75 minutes before a kickoff until 4h15 after it) there is no countdown: it says when live updates resume."""
+    (the update loop runs from 75 minutes before a kickoff until 4h15 after it) the site still rebuilds once nothing has been pushed for 90 minutes, so the countdown is about 1h40."""
     import time, datetime as _dt
     from zoneinfo import ZoneInfo
+    every = 660                     # in a game window the loop rebuilds about every 10 minutes (plus a minute to publish)
     if sched:
         now = _dt.datetime.utcnow(); kos = sorted(_dt.datetime.strptime(k, "%Y-%m-%dT%H:%MZ") for L in sched.values() for k, *_ in L)
-        on = any(k - _dt.timedelta(minutes=75) <= now <= k + _dt.timedelta(hours=4, minutes=15) for k in kos)
-        if not on:
-            nx = [k for k in kos if k - _dt.timedelta(minutes=75) > now]
-            if not nx: return ""
-            t_ = (nx[0] - _dt.timedelta(minutes=75)).replace(tzinfo=_dt.timezone.utc).astimezone(ZoneInfo("America/New_York"))
-            return f'<span class="lch">Live updates resume <b>{t_.strftime("%a")} {t_.strftime("%I:%M %p").lstrip("0")}</b></span>'
+        if not any(k - _dt.timedelta(minutes=75) <= now <= k + _dt.timedelta(hours=4, minutes=15) for k in kos):
+            every = 6000            # between games: a rebuild once nothing has been pushed for 90 minutes (checked every 15)
     js_ = ("<script>(function(){var z=function(n){return (n<10?'0':'')+n;};function t(){document.querySelectorAll('.nxtu').forEach(function(x){"
            "var r=Math.round(+x.getAttribute('data-b')+(+x.getAttribute('data-e'))-Date.now()/1000);"
            "if(r>0){x.classList.remove('due');x.innerHTML='Next update <b>'+Math.floor(r/3600)+':'+z(Math.floor(r%3600/60))+':'+z(r%60)+'</b>';}"
            "else{x.classList.add('due');x.innerHTML='<b>Refresh</b> for the latest';x.onclick=function(){location.reload();};}});}"
            "t();setInterval(t,1000);})();</script>")
-    return f'<span class="lch nxtu" data-b="{int(time.time())}" data-e="660">Next update <b>0:11:00</b></span>' + js_
+    return f'<span class="lch nxtu" data-b="{int(time.time())}" data-e="{every}">Next update <b>{every // 3600}:{every % 3600 // 60:02d}:00</b></span>' + js_
 
 
 def stamp():
