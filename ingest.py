@@ -111,6 +111,69 @@ for w in wk(r"proj_(\d+)\.json"):
         with open(f"{D}/sleeper_proj_{w}.txt", "w") as f:
             f.write(f"# player_id|projected league points (Sleeper projected stats, rescored; Week {w})\n" + "\n".join(f"{i}|{p}" for i, p in sorted(out)) + "\n")
 
+# ---- Kalshi player props -> kalshi_proj_{w}.txt: Sleeper's projected stat line with every stat Kalshi prices swapped for
+# the market's expectation (pass yds/TD/INT, rush yds, receptions, rec yds, total TDs), rescored. Stats Kalshi doesn't
+# price (2-pt, fumbles, a WR's rushing) stay Sleeper's. Frozen per player once his game kicks off, like sleeper_proj.
+from statistics import NormalDist as _ND
+def _kfit(v):
+    v = [(k, q) for k, q in v if .02 < q < .98]
+    if len(v) < 2: return None
+    z = [_ND().inv_cdf(1 - q) for _, q in v]; x = [k for k, _ in v]; n = len(v)
+    mz, mx = sum(z) / n, sum(x) / n; vz = sum((a - mz) ** 2 for a in z)
+    if vz <= 0: return None
+    b = sum((a - mz) * (c - mx) for a, c in zip(z, x)) / vz
+    return mx - b * mz, max(b, 1e-3)                         # mean, sd of the normal through the ladder
+def _kcnt(v):                                                # E[X] = P(1+) + P(2+) + ... ; missing rungs from the fitted normal
+    d = dict(v); f = _kfit(v); top = max(d); e = 0.0; k = 0.5
+    while k <= top + 14:
+        if k in d: e += d[k]
+        elif f: e += 1 - _ND(f[0], f[1]).cdf(k)
+        elif k < min(d): e += 1.0
+        k += 1.0
+    return e
+def _kyds(v):
+    f = _kfit(v); return f[0] if f else None
+_norm = lambda n: re.sub(r"\b(jr|sr|ii|iii|iv|v)\b", "", re.sub(r"[^a-z ]", "", (n or "").lower().replace("-", " "))).split()
+for w in wk(r"kalshi_(\d+)\.json"):
+    if f"proj_{w}.json" not in files or "players.json" not in files: continue
+    try: KJ = json.load(open(files[f"kalshi_{w}.json"]))
+    except Exception: continue
+    PR = json.load(open(files[f"proj_{w}.json"]))
+    if "_PLJ" not in globals(): _PLJ = json.load(open(files["players.json"]))
+    ESPN2SL = {"WSH": "WAS"}
+    new = {}
+    for gm in KJ.get("games", {}).values():
+        tms = {ESPN2SL.get(t, t) for t in gm["teams"]}
+        byname = {}
+        for i, v in _PLJ.items():
+            if v.get("team") in tms and v.get("position") in ("QB", "RB", "WR", "TE"): byname[" ".join(_norm(v.get("full_name") or (v.get("first_name", "") + " " + v.get("last_name", ""))))] = i
+        L = defaultdict(lambda: defaultdict(list))
+        for ser, nm, k, p in gm["m"]: L[" ".join(_norm(nm))][ser].append((k, p))
+        for nm, d in L.items():
+            i = byname.get(nm); P = PR.get(i) if i else None
+            if not P or not P.get("gp") or "KXNFLTD" not in d: continue
+            h = dict(P)
+            for ser, key, fn in (("KXNFLPASSYDS", "pass_yd", _kyds), ("KXNFLPASSTDS", "pass_td", _kcnt), ("KXNFLPASSINT", "pass_int", _kcnt),
+                                 ("KXNFLRSHYDS", "rush_yd", _kyds), ("KXNFLREC", "rec", _kcnt), ("KXNFLRECYDS", "rec_yd", _kyds)):
+                if ser in d:
+                    x = fn(sorted(d[ser]))
+                    if x is not None: h[key] = x
+            td = _kcnt(sorted(d["KXNFLTD"])); s0 = P.get("rush_td", 0) + P.get("rec_td", 0)
+            if s0 > 0: h["rush_td"] = P.get("rush_td", 0) * td / s0; h["rec_td"] = P.get("rec_td", 0) * td / s0
+            else: h["rush_td" if _PLJ[i].get("position") in ("QB", "RB") else "rec_td"] = td
+            new[i] = (round(score(h), 2), gm["kick"])
+    fn_ = f"{D}/kalshi_proj_{w}.txt"; old = {}
+    if os.path.exists(fn_):
+        for r_ in rows(fn_): old[r_[0]] = (float(r_[1]), r_[2] if len(r_) > 2 else "")
+    pulled = KJ.get("ts", "")
+    merged = dict(old)
+    for i, (v, k) in new.items():
+        if not (i in old and old[i][1] and old[i][1] <= pulled): merged[i] = (v, k)     # never replace once his game has started
+    if merged:
+        with open(fn_, "w") as f:
+            f.write(f"# player_id|Kalshi-based projected league points|kickoff (Week {w}; Sleeper stat line with Kalshi prop expectations swapped in)\n" + "".join(f"{i}|{v}|{k}\n" for i, (v, k) in sorted(merged.items())))
+    print(f"kalshi_proj week {w}: {len(new)} players priced")
+
 # ---- league matchups -> matchups.txt (replace weeks present)
 mw = wk(r"matchups_(\d+)\.json")
 if mw:

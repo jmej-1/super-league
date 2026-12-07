@@ -14,6 +14,8 @@ for w in $(seq 1 18); do
 done
 printf '%s\n' "${urls[@]}" | xargs -P 12 -L 1 sh -c 'curl -sS -f -m 60 --retry 2 -o "$0" "$1"'
 ls | wc -l
+# Kalshi player props for games not yet started (optional: projections fall back to Sleeper alone)
+python3 -I "$HERE/kalshi_fetch.py" "$OUT" || true
 # play-by-play for every game that has started (finished games are cached in DATA/pbp and not pulled again)
 if [ -n "$DATA" ]; then python3 -I "$HERE/pbp_fetch.py" "$OUT" "$DATA"; fi
 # team logos: each manager's league avatar (or account avatar). Optional: skipped quietly where Sleeper's image server is blocked.

@@ -26,6 +26,9 @@ CONFIG = dict(
 POSLIST = ["QB", "RB", "WR", "TE", "K", "DEF"]
 
 # ----------------------------------------------------------------------------- load
+KALSHI_WT = 0.6           # weight on the Kalshi-based projection where one exists
+KALSHI_FROM = 14          # first week blended (earlier weeks stay pure Sleeper so past start/sit and grades don't move)
+
 def rows(path):
     for l in open(path):
         l = l.rstrip("\n")
@@ -131,6 +134,15 @@ def load(D):
     for fn in os.listdir(D):
         m = re.fullmatch(r"sleeper_proj_(\d+)\.txt", fn)
         if m: SP[int(m.group(1))] = {i: float(p) for i, p in rows(f"{D}/{fn}")}
+    # Kalshi blend: where a player has a Kalshi-based projection, use KALSHI_WT of it plus the rest of Sleeper's
+    # (backtest Weeks 6-13, 2,100 player-games: 60/40 beat either source alone). Sleeper alone stays in sleeper_proj_{w}.txt.
+    SP_SL = {w: dict(v) for w, v in SP.items()}
+    for fn in os.listdir(D):
+        m = re.fullmatch(r"kalshi_proj_(\d+)\.txt", fn)
+        if m and int(m.group(1)) in SP and int(m.group(1)) >= KALSHI_FROM:
+            w_ = int(m.group(1))
+            for r_ in rows(f"{D}/{fn}"):
+                if r_[0] in SP[w_]: SP[w_][r_[0]] = round(KALSHI_WT * float(r_[1]) + (1 - KALSHI_WT) * SP[w_][r_[0]], 2)
     phist = defaultdict(lambda: defaultdict(list))       # week -> player -> [(utc, projection)] in time order
     if os.path.exists(f"{D}/proj_hist.txt"):
         for ts, w, i, v in rows(f"{D}/proj_hist.txt"): phist[int(w)][i].append((ts, float(v)))
@@ -193,7 +205,7 @@ def load(D):
     if os.path.exists(f"{D}/reserve_live.txt"):
         for w, r, i in rows(f"{D}/reserve_live.txt"): reserve_live[int(w)][int(r)].add(i)
     LIVE["reserve_live"] = reserve_live
-    return dict(TW=TW, sched=sched, NEWS=NEWS, LIVE=LIVE, NS=NS, L=L, M=M, PL=PL, W=W, G=G, weeks=weeks, fut=fut, draft=draft, tx=tx, rost=rost, reserve=reserve, reserve_wk=reserve_wk, byes=byes, vegas=vegas, notes=notes, projlog=projlog, lineslog=lineslog, NP=NP, SP=SP, phist=phist)
+    return dict(TW=TW, sched=sched, NEWS=NEWS, LIVE=LIVE, NS=NS, L=L, M=M, PL=PL, W=W, G=G, weeks=weeks, fut=fut, draft=draft, tx=tx, rost=rost, reserve=reserve, reserve_wk=reserve_wk, byes=byes, vegas=vegas, notes=notes, projlog=projlog, lineslog=lineslog, NP=NP, SP=SP, SP_SL=SP_SL, phist=phist)
 
 # ----------------------------------------------------------------------------- helpers
 class Ctx:
@@ -1305,7 +1317,7 @@ def american(p):
 def doc_projections(s, T, TEAM, proj, weeks_left, IT, SIM):
     out, games, finals, _ = SIM; wk0 = s.nxt; W0, _, _ = s.record(); n = len(s.weeks)
     o = [f"# Super League: Projections (Week {wk0} edition)", "", f"Built after Week {s.last}. Rebuilt every week.", "", "## Model",
-         f"- **Player projection:** Sleeper's projected stats for the week, **rescored in this league's settings** (kicker FG distance from each kicker's own projected 30-39 / 40-49 / 50+ mix, with yards per bucket fit from 2026 actuals). Sleeper already builds in matchups, Vegas, depth charts and injuries; Out/IR/bye players get no projection. Weeks without a Sleeper file use each player's last 3 Sleeper projections.",
+         f"- **Player projection:** from Week 14, 60% Kalshi + 40% Sleeper (Kalshi = Sleeper's stat line with every stat Kalshi's player-prop markets price swapped for the market's expectation; backtest Weeks 6-13 beat either alone). Before that, and for K/DEF or anyone Kalshi doesn't price: Sleeper's projected stats for the week, **rescored in this league's settings** (kicker FG distance from each kicker's own projected 30-39 / 40-49 / 50+ mix, with yards per bucket fit from 2026 actuals). Sleeper already builds in matchups, Vegas, depth charts and injuries; Out/IR/bye players get no projection. Weeks without a Sleeper file use each player's last 3 Sleeper projections.",
          f"- **Why Sleeper alone:** walk-forward backtest, Weeks {T['weeks'][0]}-{T['weeks'][-1]}. A blend with each player's own 2026 average is only used if it beats Sleeper by >{CONFIG['blend_min_gain'] * 100:.0f}% RMSE (it doesn't yet; table below). Vegas isn't applied again on top, since Sleeper already uses it.",
          f"- **Extra injury discounts:** {CONFIG['injury_mult']}.",
          f"- **Waiver pickups:** free agents = every projected player not on a roster; model uses the 3rd-best at each position and adds only for a {CONFIG['pickup_min_gain']}+ pt lineup gain, max {CONFIG['pickup_max']}/week.",

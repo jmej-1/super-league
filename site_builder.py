@@ -1388,7 +1388,7 @@ class Site:
         """Plain-language definitions for every stat the site uses."""
         s = s_.s; R_ = s.repl["val"]
         G_ = [("Projections and odds", [
-                ("Projection", "What a player is expected to score that week, from Sleeper's final pregame projections."),
+                ("Projection", "What a player is expected to score that week, as of kickoff. Through Week 13: Sleeper's final pregame projection. From Week 14: 60% from Kalshi's player-prop markets (yards, catches, TDs and more, turned into league points) and 40% Sleeper, which tested better than either alone. Kickers, defenses and anyone without Kalshi markets stay pure Sleeper."),
                 ("Win chance", "How often a team wins the matchup, from both lineups' projections and how much players at each position usually swing. It updates play by play during games."),
                 ("Playoff, bye and title odds", "Each team's chances, from playing out the rest of the season thousands of times with every team's projections."),
                 ("y, x, e tags", "y: clinched a bye. x: clinched a playoff spot. e: eliminated."),
