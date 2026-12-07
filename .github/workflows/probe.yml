@@ -1,6 +1,5 @@
 name: probe-props
 on: workflow_dispatch
-permissions: {contents: write}
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -11,7 +10,16 @@ jobs:
           python3 - <<'PY'
           import json, urllib.request
           B = "https://api.elections.kalshi.com/trade-api/v2"
-          g = lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"}), timeout=30))
+          import time
+          def g(u):
+              for k in range(5):
+                  try:
+                      time.sleep(0.4); return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"}), timeout=30))
+                  except urllib.error.HTTPError as e:
+                      if e.code == 429: time.sleep(3 * (k + 1)); continue
+                      raise
+              return {}
+          import urllib.error
           sl = g(B + "/series?category=Sports")
           nfl = sorted(x["ticker"] for x in sl.get("series", []) if x["ticker"].startswith("KXNFL"))
           open("series.txt", "w").write("\n".join(f'{x["ticker"]}|{x.get("title")}' for x in sl.get("series", []) if x["ticker"].startswith("KXNFL")))
@@ -33,7 +41,4 @@ jobs:
           open("sample.json", "w").write(json.dumps(sample, indent=1))
           open("kalshi_all.txt", "w").write("\n".join(out))
           PY
-          wc -l series.txt kalshi_all.txt
-          git config --global user.email probe@local; git config --global user.name probe
-          git init -q; git checkout -q -b probe-out; git add -A; git commit -qm probe
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" probe-out
+          echo "===SERIES"; cat series.txt; echo; echo "===SAMPLE"; cat sample.json; echo "===ALL"; cat kalshi_all.txt
