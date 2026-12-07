@@ -12,22 +12,28 @@ jobs:
           import json, urllib.request
           B = "https://api.elections.kalshi.com/trade-api/v2"
           g = lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"}), timeout=30))
-          ev = g(B + "/events?series_ticker=KXNFLTD&status=open&limit=200")
-          tick = [e["event_ticker"] for e in ev.get("events", [])]
-          open("events.txt", "w").write("\n".join(f'{e["event_ticker"]}|{e.get("title")}' for e in ev.get("events", [])))
-          out = []
-          for t in tick:
-              if "DAL" not in t and "SEA" not in t: continue
-              cur = ""
-              while True:
-                  m = g(B + f"/markets?event_ticker={t}&limit=500" + (f"&cursor={cur}" if cur else ""))
-                  for x in m.get("markets", []):
-                      out.append("|".join(str(x.get(k)) for k in ("ticker", "yes_sub_title", "subtitle", "yes_bid", "yes_ask", "last_price", "volume", "close_time")))
-                  cur = m.get("cursor")
-                  if not cur: break
-          open("kalshi_td.txt", "w").write("\n".join(out))
+          sl = g(B + "/series?category=Sports")
+          nfl = sorted(x["ticker"] for x in sl.get("series", []) if x["ticker"].startswith("KXNFL"))
+          open("series.txt", "w").write("\n".join(f'{x["ticker"]}|{x.get("title")}' for x in sl.get("series", []) if x["ticker"].startswith("KXNFL")))
+          out = []; sample = None
+          for st in nfl:
+              try: ev = g(B + f"/events?series_ticker={st}&status=open&limit=200")
+              except Exception as e: continue
+              for e in ev.get("events", []):
+                  t = e["event_ticker"]
+                  if "DALSEA" not in t: continue
+                  cur = ""
+                  while True:
+                      m = g(B + f"/markets?event_ticker={t}&limit=1000" + (f"&cursor={cur}" if cur else ""))
+                      for x in m.get("markets", []):
+                          if sample is None: sample = x
+                          out.append(st + "|" + json.dumps({k: x.get(k) for k in x if any(w in k for w in ("ticker", "title", "bid", "ask", "price", "volume", "strike", "subtitle"))}))
+                      cur = m.get("cursor")
+                      if not cur: break
+          open("sample.json", "w").write(json.dumps(sample, indent=1))
+          open("kalshi_all.txt", "w").write("\n".join(out))
           PY
-          wc -l events.txt kalshi_td.txt
+          wc -l series.txt kalshi_all.txt
           git config --global user.email probe@local; git config --global user.name probe
           git init -q; git checkout -q -b probe-out; git add -A; git commit -qm probe
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" probe-out
