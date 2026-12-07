@@ -91,9 +91,9 @@ a{color:inherit} a:focus-visible{outline:3px solid var(--flag);outline-offset:2p
 .menu a:hover{color:#fff} .menu a[aria-current=page]{color:#fff;border-color:var(--flag)}
 /* the field (home hero + page heads) */
 .field{background:var(--turf);color:var(--chalk);padding:34px 0 40px;
-  background-image:repeating-linear-gradient(180deg,transparent 0 119px,rgba(255,255,255,.035) 119px 120px)}
+}
 .field h1{font:900 clamp(64px,14vw,148px)/.85 var(--disp);margin:0;letter-spacing:-.01em}
-.field .lede{color:#B8C2D6;margin:12px 0 0;max-width:52ch}
+.field .lede{color:#B8C2D6;margin:12px 0 0;max-width:52ch}.ledr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:none!important}.lch{display:inline-flex;align-items:center;gap:6px;font:600 14px/1 var(--body);color:#C9D1E1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:6px 10px;border-radius:999px}.lch b{font:800 15px/1 var(--disp);letter-spacing:.03em;color:#fff;font-variant-numeric:tabular-nums}.lch.due{border-color:rgba(214,170,60,.6);color:var(--flag);cursor:pointer}.lch.due:hover{background:rgba(214,170,60,.15)}.lch.due b{color:var(--flag)}
 .field .back{color:#B8C2D6;text-decoration:none;font-size:14px} .field .back:hover{color:#fff;text-decoration:underline}
 .pagehead h1{font-size:clamp(52px,10vw,96px)}
 /* face-offs on the field */
@@ -840,9 +840,10 @@ def nxt_upd():
     import time
     js_ = ("<script>(function(){var z=function(n){return (n<10?'0':'')+n;};function t(){document.querySelectorAll('.nxtu').forEach(function(x){"
            "var r=Math.round(+x.getAttribute('data-b')+(+x.getAttribute('data-e'))-Date.now()/1000);"
-           "x.textContent=r>0?'. Next update in '+Math.floor(r/3600)+':'+z(Math.floor(r%3600/60))+':'+z(r%60):r>-360?'. Next update any second, refresh to see it':'';});}"
+           "if(r>0){x.classList.remove('due');x.innerHTML='Next update <b>'+Math.floor(r/3600)+':'+z(Math.floor(r%3600/60))+':'+z(r%60)+'</b>';}"
+           "else{x.classList.add('due');x.innerHTML='<b>Refresh</b> for the latest';x.onclick=function(){location.reload();};}});}"
            "t();setInterval(t,1000);})();</script>")
-    return f'<span class="nxtu" data-b="{int(time.time())}" data-e="660">. Next update in 0:11:00</span>' + js_
+    return f'<span class="lch nxtu" data-b="{int(time.time())}" data-e="660">Next update <b>0:11:00</b></span>' + js_
 
 
 def stamp():
@@ -2553,8 +2554,8 @@ class Site:
         closest = lambda ab: abs(s_.win_p(s_.upcoming(wk0, ab[0]), s_.upcoming(wk0, ab[1])) - 0.5)      # closest game first, live or pregame
         faces = "".join(s_.faceoff(wk0, a, b, pre) for a, b in sorted(s_.game_order(wk0, s.fut.get(wk0, [])), key=closest))
         hero = (f'<section class="field"><div class="wrap"><h1>Week {wk0}</h1>'
-                f'<p class="lede">{"<span class=livedot>LIVE</span> " if s_.wk_live(wk0) else ""}{stamp()}{nxt_upd() if s_.wk_live(wk0) else ""}</p>'
-                f'<div class="faceoffs">{faces}</div></div></section>')
+                + (f'<p class="lede ledr"><span class=livedot>LIVE</span><span class="lch">{stamp()}</span>{nxt_upd()}</p>' if s_.wk_live(wk0) else f'<p class="lede">{stamp()}</p>')
+                + f'<div class="faceoffs">{faces}</div></div></section>')
         P_ = s.L["playoff_teams"]; race = []
         for k, r in enumerate(sorted(s.R, key=lambda r: (-out[r]["po"], -out[r]["ti"])), 1):
             o = out[r]
