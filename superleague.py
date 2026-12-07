@@ -79,6 +79,14 @@ def load(D):
         wk, r, mid = int(wk), int(r), int(mid)
         if S: W[wk][r] = dict(mid=mid, S=parse(S), B=parse(B))
         else: FUT[wk][r] = mid
+    # league-vote lineup changes (data/lineup_fix.txt: week|roster_id|player out|player in): the site scores the corrected lineup
+    LFIX = [(int(a), int(b), c, d) for a, b, c, d in rows(f"{D}/lineup_fix.txt")] if os.path.exists(f"{D}/lineup_fix.txt") else []
+    for wk, r, o_, i_ in LFIX:
+        d = W.get(wk, {}).get(r)
+        if not d or o_ not in [x for x, _ in d["S"]]: continue
+        bp = dict(d["B"]); op = dict(d["S"])[o_]
+        d["S"] = [(i_, bp.get(i_, 0.0)) if x == o_ else (x, p) for x, p in d["S"]]
+        d["B"] = [(o_, op) if x == i_ else (x, p) for x, p in d["B"]] + ([] if i_ in bp else [(o_, op)])
     weeks = sorted(W)
     G = {}
     for wk in weeks:
@@ -127,6 +135,9 @@ def load(D):
             if l.startswith("prog="): LIVE["prog"] = {k: float(v) for k, v in (x.split("=") for x in l[5:].split(",") if x)}; continue
             r, mid, st = l.split("|"); LIVE["mid"][int(r)] = mid
             LIVE["lu"][int(r)] = [(a, float(b)) for a, b in (x.split("=") for x in st.split(",") if x)]
+        for wk, r, o_, i_ in LFIX:
+            if wk == LIVE["week"] and r in LIVE["lu"]:
+                LIVE["lu"][r] = [(i_, (LIVE.get("np") or {}).get(i_, 0.0)) if x == o_ else (x, p) for x, p in LIVE["lu"][r]]
     NS = defaultdict(dict)
     if os.path.exists(f"{D}/nfl_stats.txt"):
         for w, i, kv in rows(f"{D}/nfl_stats.txt"): NS[int(w)][i] = {k: float(v) for k, v in (x.split("=") for x in kv.split(";") if x)}
