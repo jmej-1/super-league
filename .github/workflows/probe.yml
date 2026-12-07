@@ -1,0 +1,25 @@
+name: probe-props
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: fetch
+        run: |
+          mkdir out; cd out
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"
+          curl -s -A "$UA" "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261207" -o scoreboard.json
+          EV=$(python3 -c "import json;d=json.load(open('scoreboard.json'));print([e['id'] for e in d['events'] if 'DAL' in e['shortName']][0])")
+          echo "event $EV"
+          curl -s -A "$UA" "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/$EV/competitions/$EV/odds" -o espn_odds.json
+          python3 - <<'PY' > providers.txt
+          import json;d=json.load(open('espn_odds.json'))
+          for it in d.get('items',[]): print(it.get('provider',{}).get('id'), it.get('provider',{}).get('name'))
+          PY
+          cat providers.txt
+          for P in $(cut -d' ' -f1 providers.txt); do curl -s -A "$UA" "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/$EV/competitions/$EV/odds/$P/propBets?lang=en&region=us&limit=1000" -o props_$P.json; echo "$P $(wc -c < props_$P.json)"; done
+          curl -s -A "$UA" "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusnj/v1/leagues/88808" -o dk_league.json; echo "dk $(wc -c < dk_league.json)"
+          curl -s -A "$UA" "https://api.prizepicks.com/projections?league_id=9&per_page=250&single_stat=true" -o prizepicks.json; echo "pp $(wc -c < prizepicks.json)"
+          curl -s -A "$UA" "https://api.underdogfantasy.com/beta/v5/over_under_lines" -o underdog.json; echo "ud $(wc -c < underdog.json)"
+      - uses: actions/upload-artifact@v4
+        with: {name: probe, path: out}
