@@ -618,7 +618,7 @@
 6802|A.J. Epenesa|DE|PHI|Out|6|
 6803|Brandon Aiyuk|WR|WAS||6|
 6804|Jordan Love|QB|GB||6|
-6806|J.K. Dobbins|RB|||6|
+6806|J.K. Dobbins|RB|JAX||6|
 6807|Patrick Queen|LB|PIT||6|
 6808|Josh Jones|OL|SEA||6|
 6809|Trevon Diggs|CB|SEA||6|
@@ -1429,7 +1429,7 @@
 11045|Andrew Vorhees|OL|ATL||3|
 11049|Jovaughn Gwyn|OL|BAL|IR|3|
 11050|DeMarcco Hellams|DB|ATL||3|
-11051|Ethan Evans|P|LAR|Questionable|3|
+11051|Ethan Evans|P|LAR|Out|3|
 11052|Jaylon Jones|DB|TEN|Out|3|
 11056|Jared Wayne|WR|MIA|Out|3|
 11058|Blake Grupe|K|LAR|IR|3|
@@ -1827,7 +1827,7 @@
 12132|Josh Wallace|DB|LAR||2|
 12137|Charles Woods|CB|NE||2|
 12138|Anthony Goodlow|DE|LV||2|
-12140|Omar Speights|LB|LAR||2|
+12140|Omar Speights|LB|LAR|Doubtful|2|
 12141|Justin Dedich|OL|LAR||2|
 12142|Jaylen McCollough|DB|LAR||2|
 12145|Andrew Meyer|C|MIA||2|
