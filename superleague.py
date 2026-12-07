@@ -8,7 +8,7 @@ trades, replacement levels, points-per-win and model tuning all come from the da
 The CONFIG block holds the few *model assumptions* that can't be fit from one
 season of data (they are documented in the docs they affect).
 """
-import sys, os, json, math, re
+import itertools, sys, os, json, math, re
 from collections import defaultdict, Counter
 import numpy as np
 from scipy.stats import norm
@@ -1160,6 +1160,47 @@ def seed_possible(s, weeks_left):
         for h, l in pairs: ok[r] |= set(range(int(h), int(l) + 1))
     return ok
 
+def clinch_scen(s, weeks_left):
+    """Clinch scenarios for the week being played (Sleeper-style). For every team and goal (bye, playoffs, eliminated):
+    the smallest sets of this week's results that lock it in no matter how the rest of the season goes. Points-for can go
+    any way, so a tie on wins never counts as safe. {r: {goal: [[(a, b, winner), ...], ...]}}  (empty = no scenario)"""
+    RS = s.L.get("regular_season_weeks", 14); w0 = s.nxt
+    if w0 > RS: return {}
+    dd = lambda L: list(dict.fromkeys(tuple(sorted(g)) for g in L))
+    G0 = dd(s.fut.get(w0, [])); Gr = dd(g for w in weeks_left if w0 < w <= RS for g in s.fut.get(w, []))
+    if not G0 or len(G0) + len(Gr) > 18: return {}
+    R = s.R; idx = {r: n for n, r in enumerate(R)}; W0, _, _ = s.record(); P_, B_ = s.L["playoff_teams"], s.L["playoff_byes"]
+    n0, nr = len(G0), len(Gr); base = np.array([W0[r] for r in R], float)
+    o0 = np.arange(2 ** n0)[:, None]; orr = np.arange(2 ** nr)[None, :]
+    Wm = np.broadcast_to(base, (2 ** n0, 2 ** nr, len(R))).copy()
+    for k, (a, b) in enumerate(G0):
+        bit = ((o0 >> k) & 1).astype(float); Wm[:, :, idx[a]] += bit; Wm[:, :, idx[b]] += 1 - bit
+    for k, (a, b) in enumerate(Gr):
+        bit = ((orr >> k) & 1).astype(float); Wm[:, :, idx[a]] += bit; Wm[:, :, idx[b]] += 1 - bit
+    out = {}
+    for r in R:
+        me = Wm[:, :, idx[r]:idx[r] + 1]
+        hi = (Wm > me).sum(2) + 1; lo = (Wm >= me).sum(2)                  # best / worst seed in each full season
+        goals = {"bye": (lo <= B_).all(1), "po": (lo <= P_).all(1), "out": (hi > P_).all(1)}
+        res = {}
+        for gname, f in goals.items():
+            if f.all() or not f.any(): continue                             # already locked, or can't happen this week
+            imps = []
+            for code in itertools.product((None, 0, 1), repeat=n0):         # partial result sets (None = either way)
+                ks = [i for i in range(2 ** n0) if all(c is None or ((i >> k) & 1) == c for k, c in enumerate(code))]
+                if all(f[i] for i in ks): imps.append((code, set(ks)))
+            prime = [(c, ks) for c, ks in imps if not any(ks2 > ks for _, ks2 in imps)]
+            need = {i for i in range(2 ** n0) if f[i]}; cover = []
+            own = next(k for k, g in enumerate(G0) if r in g)
+            while need:                                                     # greedy cover: most outcomes first, fewest conditions
+                c, ks = max(prime, key=lambda t: (len(t[1] & need), c_own(t[0], own), -sum(x is not None for x in t[0])))
+                cover.append(c); need -= ks
+            res[gname] = sorted(([(G0[k][0], G0[k][1], G0[k][0] if v == 1 else G0[k][1]) for k, v in sorted(enumerate(c), key=lambda t: t[0] != own) if v is not None] for c in cover), key=len)
+        if res: out[r] = res
+    return out
+
+def c_own(code, own): return code[own] is not None
+
 def simulate(s, TEAM, weeks_left, sims=None, joint=False):
     R = s.R; idx = {r: n for n, r in enumerate(R)}; N = sims or CONFIG["sims"]; rng = np.random.default_rng(CONFIG["seed"]); jw = []
     W0, PF0, _ = s.record(); W = np.tile(np.array([W0[r] for r in R], float), (N, 1)); PF = np.tile(np.array([PF0[r] for r in R], float), (N, 1))
@@ -1420,6 +1461,8 @@ def main():
     s.mlog = match_history(s, T, TEAM, os.path.join(D, "match_log.txt"))
     s.livewp = live_history(s, T, TEAM, os.path.join(D, "live_wp.txt"))
     s.seedok = seed_possible(s, weeks_left)
+    try: s.clinch = clinch_scen(s, weeks_left)
+    except Exception as ex: print('clinch_scen', ex); s.clinch = {}
     docs = {
         "3-season-2026": doc_season(s), "5-transactions-2026": doc_transactions(s), "7-stats-book": doc_stats(s),
         "8-lineups-and-player-log": doc_lineups(s), "10-projections": doc_projections(s, T, TEAM, proj, weeks_left, IT, SIM),

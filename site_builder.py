@@ -515,7 +515,7 @@ a.nside b{font:800 21px/1.1 var(--disp)} a.nside:hover b{color:var(--flag)} a.ns
 .clipx{display:none!important}.clipbtn{display:block;margin:12px 0 4px;font:700 14px var(--body);padding:9px 16px;border-radius:999px;border:1px solid var(--turf);background:#fff;color:var(--turf);cursor:pointer}
 .explain details>summary{list-style:none;cursor:pointer}.explain details>summary::-webkit-details-marker{display:none}.explain summary h2{display:inline-block}.explain summary h2::after{content:' +';color:var(--mute)}.explain details[open] summary h2::after{content:' \2013'}
 .pgh2{font-size:clamp(30px,4vw,42px);margin:48px 0 0;padding-top:20px;border-top:3px solid var(--ink)}
-.pgh3{font-size:20px;margin:22px 0 10px}.stk{width:100%;min-width:0;table-layout:auto}@media(max-width:560px){.stk td,.stk th{padding:9px 3px;font-size:13px}.stk .tl img,.stk .tl .lg{width:26px;height:26px}.stk .tl b{font-size:14px}.stk td small[style]{margin-left:0!important}}@media(min-width:561px){.todds .bar{width:52px}.todds td.tcol .bar{width:84px}.todds td.tcol{min-width:150px}}.gloss dt{font:800 17px var(--body);margin:18px 0 4px;color:var(--ink)}.gloss dd{margin:0;color:#3A4660;line-height:1.55;max-width:70ch}.flinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px}.flinks a{color:inherit;font-weight:600}.race .who b small.rmgr{display:block;font:500 12px var(--body);color:var(--mute)}.sstot tfoot td{border-top:2px solid var(--ink);padding-top:12px;font-size:17px}.sstot tfoot td.big{font-size:26px}.stags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-top:4px}.stag{font:700 11px var(--body);color:#6B5100;background:#F8ECC4;border-radius:999px;padding:2px 8px;white-space:nowrap}.stag.bad{color:#8A2E1F;background:#F6E1DC}.pgh3:first-of-type{margin-top:4px}
+.pgh3{font-size:20px;margin:22px 0 10px}.ctz{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line,#E2E6EE);border-left:4px solid #1E7A46;border-radius:12px;padding:10px 14px;margin:0 0 14px;color:inherit;text-decoration:none}.ctz b{font:700 15px var(--body)}.ctz span{font:500 13px var(--body);color:var(--mute)}.ccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}.ccard{border:1px solid var(--line,#E2E6EE);border-radius:14px;padding:14px 16px;position:relative}.ccard .crec{position:absolute;top:16px;right:16px;font:700 14px var(--body);color:var(--mute)}.cg{display:flex;align-items:center;gap:8px;margin:14px 0 6px;font:600 14px var(--body);color:#3A4660}.crs{list-style:none;margin:0;padding:0}.cr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;background:#F3F5F9;border-radius:10px;padding:8px 10px;font:600 14px var(--body)}.cr i{font-style:normal;color:var(--mute);font-weight:500}.cr .cc.hit{color:#1E7A46}.cr .cc.hit::after{content:' \2713'}.cr .cc.miss{color:#8A2E1F;text-decoration:line-through}.cr.dead{opacity:.55}.cr.ok{background:#E3F3E9}.cr em{margin-left:auto;font:700 11px var(--body);font-style:normal;color:#1E7A46;text-transform:none}.crs .or{list-style:none;text-align:center;font:600 11px var(--body);color:var(--mute);margin:3px 0}.stk{width:100%;min-width:0;table-layout:auto}@media(max-width:560px){.stk td,.stk th{padding:9px 3px;font-size:13px}.stk .tl img,.stk .tl .lg{width:26px;height:26px}.stk .tl b{font-size:14px}.stk td small[style]{margin-left:0!important}}@media(min-width:561px){.todds .bar{width:52px}.todds td.tcol .bar{width:84px}.todds td.tcol{min-width:150px}}.gloss dt{font:800 17px var(--body);margin:18px 0 4px;color:var(--ink)}.gloss dd{margin:0;color:#3A4660;line-height:1.55;max-width:70ch}.flinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px}.flinks a{color:inherit;font-weight:600}.race .who b small.rmgr{display:block;font:500 12px var(--body);color:var(--mute)}.sstot tfoot td{border-top:2px solid var(--ink);padding-top:12px;font-size:17px}.sstot tfoot td.big{font-size:26px}.stags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-top:4px}.stag{font:700 11px var(--body);color:#6B5100;background:#F8ECC4;border-radius:999px;padding:2px 8px;white-space:nowrap}.stag.bad{color:#8A2E1F;background:#F6E1DC}.pgh3:first-of-type{margin-top:4px}
 .ptable tr.pcutx{display:none}.pg[data-p="excitement"] table{min-width:0!important}.grid2>*{min-width:0}.posrt{margin:0 0 12px}
 a.ncard{display:flex;flex-direction:column;gap:6px;background:var(--paper);border-top:3px solid var(--flag);padding:14px 16px;text-decoration:none}
 a.ncard b{font:800 23px/1.05 var(--disp)} a.ncard .dek{color:var(--mute);font-size:14px} a.ncard:hover b{text-decoration:underline}
@@ -1286,6 +1286,45 @@ class Site:
     def footer(s_, pre):
         return (f'<footer><div class="wrap"><nav class="flinks" aria-label="About the league"><a href="{pre}about.html">League info and rules</a><a href="{pre}glossary.html">What the stats mean</a>'
                 f'<a href="{pre}playoffs.html">Playoff picture</a><a href="{pre}records.html">Record book</a></nav>Super League {s_.yr}. {stamp()}</div></footer>')
+
+    def clinch_teaser(s_):
+        C = getattr(s_.s, "clinch", None) or {}
+        n = sum(1 for v in C.values() if "po" in v or "bye" in v); k = sum(1 for v in C.values() if "out" in v)
+        if not n and not k: return ""
+        t = (f"{n} team{'s' if n != 1 else ''} can clinch this week" if n else "") + (", " if n and k else "") + (f"{k} can be eliminated" if k else "")
+        return f'<a class="ctz" href="standings.html#clinch"><b>{t}</b><span>See the Week {s_.s.nxt} clinch scenarios</span></a>'
+
+    def clinch_html(s_, pre):
+        """Clinch scenarios for this week: what locks in a bye or playoff spot (or knocks a team out), live as games finish."""
+        s = s_.s; w = getattr(s, "nxt", None); C = getattr(s, "clinch", None) or {}
+        if not C or w is None: return ""
+        dec = {tuple(sorted(k)): (k[0] if v[k[0]] > v[k[1]] else k[1]) for k, v in s_.decided_live().items()}
+        lab = {"bye": ("Clinches a bye with", "y"), "po": ("Clinches a playoff spot with", "x"), "out": ("Eliminated with", "e")}
+        cards = []; n_can = 0
+        order = sorted(C, key=lambda r: s_.stand.index(r) if r in getattr(s_, "stand", []) else 99)
+        for r in order:
+            blocks = []; got = False
+            for g in ("bye", "po", "out"):
+                if g not in C[r]: continue
+                rows = []
+                for cond in C[r][g]:
+                    parts = []; st = "ok"
+                    for a, b, x in cond:
+                        lo = b if x == a else a
+                        txt = ("Win" if x == r else "Loss") if r in (a, b) else f"{E(s_.M[lo])} loses"
+                        d = dec.get(tuple(sorted((a, b))))
+                        cls = "" if d is None else (" hit" if d == x else " miss")
+                        if d is None: st = "wait" if st == "ok" else st
+                        elif d != x: st = "dead"
+                        parts.append(f'<span class="cc{cls}">{txt}</span>')
+                    if st == "ok": got = got or g != "out"
+                    rows.append(f'<li class="cr {st}">{"<i>+</i>".join(parts)}{"<em>done</em>" if st == "ok" else ""}</li>')
+                blocks.append(f'<p class="cg"><span class="clz cl{lab[g][1]}">{lab[g][1]}</span>{lab[g][0]}</p><ul class="crs">{"<li class=or>or</li>".join(rows)}</ul>')
+            if any(g != "out" for g in C[r]): n_can += 1
+            cards.append(f'<div class="ccard">{s_.tl(r, pre)}<span class="crec">{s_.rec_str(r, w - 1)}</span>{"".join(blocks)}</div>')
+        s_.n_clinch = n_can
+        return (f'<section id="clinch"><h2>Week {w} clinch scenarios <small>what locks it in this week, whatever happens after</small></h2><div class="ccards">{"".join(cards)}</div>'
+                f'<p class="note">Ties on wins go to points for, which can still swing either way, so a scenario only counts when it holds even in the worst case. Finished games light up as they end. Teams already locked in show their tag in the standings.</p></section>')
 
     def stakes_html(s_, pre):
         """This week, for every team: its playoff, bye and title odds with a win and with a loss."""
@@ -2583,7 +2622,7 @@ class Site:
         body = f"""{hero}{s_.front()}
 <main class="wrap">
 <div class="cols">
-<section><h2>Playoff race</h2><div class="race">{"".join(race)}</div><a class="more" href="standings.html">Full standings and title odds</a> <a class="more" href="playoffs.html">Playoff picture</a></section>
+<section><h2>Playoff race</h2>{s_.clinch_teaser()}<div class="race">{"".join(race)}</div><a class="more" href="standings.html">Full standings and title odds</a> <a class="more" href="playoffs.html">Playoff picture</a></section>
 <section><h2>Week {w} results</h2><p class="intro">Tap a game for the box score.</p>{potw}<div class="mini res1">{"".join(res)}</div></section>
 </div>
 </main>{s_.footer(pre)}"""
@@ -2592,7 +2631,7 @@ class Site:
         P["standings.html"] = page(f"Standings, Super League {yr}", s_.head("Standings", f"Through Week {s.last}") +
                                    f'<main class="wrap"><section id="stand">{F["standings"]}</section>'
                                    f'<p class="more"><a class="go" href="playoffs.html">Playoff, bye and title odds, plus the odds tracker</a></p>'
-                                   + s_.stakes_html(pre) +
+                                   + s_.clinch_html(pre) + s_.stakes_html(pre) +
                                    f'<section id="power"><h2>Power rankings</h2><p class="intro">Who\'s best right now, regardless of record: points a week compared with an average team, weighted toward how each roster projects from here.</p>{F["power"]}</section>'
                                    f'</main>{s_.footer(pre)}', pre, "standings")
         # ---------- playoffs: picture now, bracket, history
