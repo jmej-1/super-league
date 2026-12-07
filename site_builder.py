@@ -838,11 +838,11 @@ def inj_tag(inj): return stg("inj", INJ_SHORT.get(inj, inj)) if inj else ""
 def nxt_upd():
     """While games are on the site rebuilds about every 10 minutes; the page counts down to the next one."""
     import time
-    js_ = ("<script>(function(){function t(){document.querySelectorAll('.nxtu').forEach(function(x){"
-           "var m=Math.round((+x.getAttribute('data-b')+(+x.getAttribute('data-e'))-Date.now()/1000)/60);"
-           "x.textContent=m>1?'. Next update in about '+m+' min':m===1?'. Next update in about a minute':m>-6?'. Next update any minute, refresh to see it':'';});}"
-           "t();setInterval(t,20000);})();</script>")
-    return f'<span class="nxtu" data-b="{int(time.time())}" data-e="660">. Next update in about 11 min</span>' + js_
+    js_ = ("<script>(function(){var z=function(n){return (n<10?'0':'')+n;};function t(){document.querySelectorAll('.nxtu').forEach(function(x){"
+           "var r=Math.round(+x.getAttribute('data-b')+(+x.getAttribute('data-e'))-Date.now()/1000);"
+           "x.textContent=r>0?'. Next update in '+Math.floor(r/3600)+':'+z(Math.floor(r%3600/60))+':'+z(r%60):r>-360?'. Next update any second, refresh to see it':'';});}"
+           "t();setInterval(t,1000);})();</script>")
+    return f'<span class="nxtu" data-b="{int(time.time())}" data-e="660">. Next update in 0:11:00</span>' + js_
 
 
 def stamp():
