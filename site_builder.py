@@ -1283,7 +1283,8 @@ class Site:
     def stakes_html(s_, pre):
         """This week, for every team: its playoff, bye and title odds with a win and with a loss."""
         s = s_.s; w = getattr(s, "nxt", None)
-        L_ = [s_.lev.get((w, r)) for r in s.R]; L_ = [x for x in L_ if x]
+        SNP = getattr(s, "stake_snap", {}) or {}
+        L_ = [(dict(s_.lev.get((w, r)) or {}, **SNP[(w, r)]) if (w, r) in SNP else s_.lev.get((w, r))) for r in s.R]; L_ = [x for x in L_ if x]
         if not L_ or w is None or w > s.L.get("regular_season_weeks", 14): return ""
         ok_ = lambda v: v == v                 # a nan: that result no longer happens in any simulation (the game is all but decided)
         sw = lambda x: sum(abs(x[k + "_w"] - x[k + "_l"]) for k in ("po", "by", "ti") if ok_(x[k + "_w"]) and ok_(x[k + "_l"]))
@@ -1293,7 +1294,7 @@ class Site:
             return f'<td class="c"><b>{pct(a)}</b><small class="muted" style="display:block">or {pct(b)}</small></td>'
         rows = "".join(f'<tr><td>{s_.tl(x["r"], pre)}<small class="muted" style="display:block;margin-left:44px">vs {E(s_.M[x["opp"]])}</small></td>{cell(x["po_w"], x["po_l"])}{cell(x["by_w"], x["by_l"])}{cell(x["ti_w"], x["ti_l"])}</tr>'
                        for x in sorted(L_, key=lambda x: -sw(x)))
-        return (f'<section><h2>Week {w} stakes <small>each team\'s odds with a win, or a loss</small></h2><table class="pt stk"><thead><tr><th>Team</th><th class="c">Playoffs</th><th class="c">Bye</th><th class="c">Title</th></tr></thead>'
+        return (f'<section><h2>Week {w} stakes <small>each team\'s odds with a win, or a loss, as of kickoff</small></h2><table class="pt stk"><thead><tr><th>Team</th><th class="c">Playoffs</th><th class="c">Bye</th><th class="c">Title</th></tr></thead>'
                 f'<tbody>{rows}</tbody></table><p class="note">Top: with a win. Under it: with a loss. One number: this game cannot change it, or the game is already all but decided. Biggest stakes first.</p></section>')
 
     def about_page(s_, pre):

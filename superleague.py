@@ -1391,6 +1391,24 @@ def main():
             lv = (TEAM.get((s.nxt, r)) or {}).get("live")
             if lv: s.live_fin += [(r, i, p) for i, p in lv["played"].items() if i in lv["starters"] and i not in lv.get("inprog", ())]
     SIM = simulate(s, TEAM, weeks_left)
+    # stakes, frozen: each team's odds with a win or a loss, as they stood with the final lineups. Kept up to date until the main
+    # Sunday slate kicks off (lineups are set by then), then left alone for the rest of the week.
+    s.stake_snap = {}
+    try:
+        import datetime as _dt
+        fp_ss = os.path.join(D, "stakes_snap.txt"); SN = {}
+        if os.path.exists(fp_ss):
+            for x in rows(fp_ss): SN[(int(x[0]), int(x[1]))] = tuple(float(v) for v in x[2:8])
+        kos = sorted(_dt.datetime.strptime(k, "%Y-%m-%dT%H:%MZ") for k, *_ in s.sched.get(s.nxt, []))
+        sun = [k for k in kos if k.weekday() == 6] or kos
+        if sun and _dt.datetime.utcnow() < sun[0]:
+            for x in SIM[3]:
+                if x["w"] == s.nxt: SN[(x["w"], x["r"])] = (x["po_w"], x["po_l"], x["by_w"], x["by_l"], x["ti_w"], x["ti_l"])
+            with open(fp_ss, "w") as f:
+                f.write("# week|roster_id|playoffs with a win|with a loss|bye win|bye loss|title win|title loss   (frozen at the main Sunday kickoff)\n")
+                for (w_, r_), v in sorted(SN.items()): f.write(f"{w_}|{r_}|" + "|".join(f"{u:.4f}" for u in v) + "\n")
+        s.stake_snap = {k: dict(zip(("po_w", "po_l", "by_w", "by_l", "ti_w", "ti_l"), v)) for k, v in SN.items()}
+    except Exception as ex: print("stake_snap", ex)
     s.ohist = odds_history(s, T, SIM, os.path.join(D, "odds_log.txt"))
     s.ocond = {}                  # play-by-play odds tracker: each tracked week's conditional odds table
     for k in sorted({int(x[0][1:].split()[0].replace("-W", "")) for x in s.ohist if x[0].startswith("W")} | {s.nxt}):
