@@ -1,2 +1,1 @@
-# week|roster_id|player out|player in   (lineup changes decided by league vote; the site scores the corrected lineup)
-13|5|12490|2359
+# week|roster_id|player out|player in   (lineup changes decided by league vote, only needed if Sleeper itself isn't edited; the site scores the corrected lineup)
