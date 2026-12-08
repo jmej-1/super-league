@@ -2236,9 +2236,13 @@ class Site:
                 for pid_, v_ in who:
                     if v_ > 0:
                         for P in PX_(pid_): add(f"p_ppts_{P}", v_, fp(v_), r, [r], p=pid_, o=o, w=w, u=G_(w, a_, b_), x=tx_)
-                for P in PX_(pid):
-                    if wpa > 0: add(f"p_wpa_{P}", wpa, f"{wpa * 100:+.1f}%", r, [r], p=pid, o=o, w=w, u=G_(w, a_, b_), x=tx_)
-                    if cpa > 0: add(f"p_cpa_{P}", cpa, f"{cpa * 100:+.2f}%", r, [r], p=pid, o=o, w=w, u=G_(w, a_, b_), x=tx_)
+                tw_ = sum(abs(v) for _, v in who) or 1.0
+                for pid_, v_ in (who if any(v for _, v in who) else who[:1]):     # every player in on the play gets his share (by points,
+                    sh_ = abs(v_) / tw_ if any(v for _, v in who) else 1.0          # the same split as the per-game numbers), not just the first one named
+                    wp_, cp_ = wpa * sh_, cpa * sh_
+                    for P in PX_(pid_):
+                        if wp_ > 0: add(f"p_wpa_{P}", wp_, f"{wp_ * 100:+.1f}%", r, [r], p=pid_, o=o, w=w, u=G_(w, a_, b_), x=tx_)
+                        if cp_ > 0: add(f"p_cpa_{P}", cp_, f"{cp_ * 100:+.2f}%", r, [r], p=pid_, o=o, w=w, u=G_(w, a_, b_), x=tx_)
         new = lambda: dict(pts=0.0, war=0.0, g=0, pm=0.0, wins=0, xw=0.0, ben=0.0, by=Counter(), nfl=Counter(), seq=[])
         agg_t = defaultdict(new); agg_p = defaultdict(new); NSM_ = Counter(); GML_ = s_.mvp_counts()[4] if yr == s_.yr else {}
         if yr == s_.yr: s_.play_impacts()
