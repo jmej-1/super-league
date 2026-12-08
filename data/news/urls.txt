@@ -95,3 +95,9 @@ w13-board|board
 w13-vance-jesse-hamish|lazarus
 w13-vance-card|locks
 w13-clinch|clinch
+w13-recap-sammy-jason|biggest
+w13-recap-jesse-hamish|hamish
+w13-recap-zack-nick|bears
+w13-recap-ben-thomas|vote
+w13-recap-harrison-beck|emptyslot
+w13-recap|week13
