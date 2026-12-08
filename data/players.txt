@@ -485,7 +485,7 @@
 5888|Amani Oruwariye|CB|BAL||7|
 5892|David Montgomery|RB|HOU||7|
 5893|C.J. Gardner-Johnson|DB|||7|
-5894|Germaine Pratt|LB|||7|
+5894|Germaine Pratt|LB|CLE||7|
 5895|Chris Lindstrom|G|ATL||7|OG,OL
 5898|Michael Deiter|OL|DEN|IR|7|
 5901|Tytus Howard|OL|CLE||7|DL,OL,OT
@@ -1429,7 +1429,7 @@
 11045|Andrew Vorhees|OL|ATL||3|
 11049|Jovaughn Gwyn|OL|BAL|IR|3|
 11050|DeMarcco Hellams|DB|ATL||3|
-11051|Ethan Evans|P|LAR|Out|3|
+11051|Ethan Evans|P|LAR|IR|3|
 11052|Jaylon Jones|DB|TEN|Out|3|
 11056|Jared Wayne|WR|MIA|Out|3|
 11058|Blake Grupe|K|LAR|IR|3|
@@ -1969,7 +1969,7 @@
 12575|Seth McLaughlin|OL|DET||1|
 12576|Benjamin Morrison|DB|TB|IR|1|
 12577|Anthony Belton|OT|GB||1|
-12578|Carson Schwesinger|LB|CLE|Out|1|
+12578|Carson Schwesinger|LB|CLE|IR|1|
 12579|Jordan Burch|DL|ARI|IR|1|
 12580|Landon Jackson|DL|BUF||1|
 12581|Darius Alexander|DL|NYG||1|
@@ -2158,7 +2158,7 @@
 12816|Dalton Cooper|OT|GB||1|
 12817|Jake Briningstool|TE|KC||1|
 12819|Kevin Knowles|DB|TB||1|
-12826|Ulysses Bentley|RB|||1|
+12826|Ulysses Bentley IV|RB|CLE||1|
 12829|Coleman Owen|WR|GB||1|
 12835|Marlowe Wax|LB|LAC||1|
 12836|Trey Washington|DB|IND||1|
