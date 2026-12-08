@@ -1049,7 +1049,7 @@
 8328|Nephi Sewell|LB|CHI|IR|4|
 8329|Devin Lloyd|LB|CAR||4|
 8330|Quentin Lake|DB|LAR||4|
-8331|Otito Ogbonnia|DL|DAL||4|
+8331|Otito Ogbonnia|DL|DAL|Questionable|4|
 8332|Matthew Butler|DL|MIA||4|
 8333|Alontae Taylor|DB|TEN|Out|4|
 8334|Malcolm Rodriguez|LB|DET|IR|4|
