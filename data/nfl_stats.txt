@@ -2199,8 +2199,9 @@
 13|2359|rush_att=12;rush_yd=51;rec_tgt=2;rec=2;rec_yd=18
 13|2449|rec_tgt=5;rec=3;rec_yd=30
 13|2505|rec_tgt=3;rec=3;rec_yd=31;rec_td=1
+13|2747|xpm=1;xpa=1
 13|3163|pass_att=29;pass_cmp=19;pass_yd=258;pass_td=1;rush_att=6;rush_yd=10
-13|3294|pass_att=2;pass_cmp=2;pass_yd=72;pass_td=1
+13|3294|pass_att=1;pass_cmp=1;pass_yd=67;pass_td=1
 13|3451|fgm=1;fga=2;fgm_lng=37;xpm=1;xpa=1
 13|4034|rush_att=15;rush_yd=95;rec_tgt=8;rec=5;rec_yd=43;rec_td=1
 13|4037|rec_tgt=5;rec=4;rec_yd=34;fum_lost=1
@@ -2212,6 +2213,7 @@
 13|4217|rec_tgt=5;rec=3;rec_yd=58;rec_td=1
 13|4866|rush_att=13;rush_yd=100;rush_td=2;rec_tgt=1;rec=1;rec_yd=8
 13|4892|pass_att=27;pass_cmp=19;pass_yd=234;pass_td=1;pass_int=1;rush_att=7;rush_yd=20;rush_td=1
+13|4943|pass_att=2;pass_cmp=2;pass_yd=16
 13|4983|rec_tgt=5;rec=4;rec_yd=35
 13|4984|pass_att=31;pass_cmp=18;pass_yd=217;pass_td=2;pass_int=1;rush_att=8;rush_yd=70
 13|4993|rec_tgt=1;rec=1;rec_yd=12
@@ -2242,7 +2244,7 @@
 13|7553|rec_tgt=6;rec=3;rec_yd=44
 13|7564|rec_tgt=23;rec=12;rec_yd=172
 13|7569|rec_tgt=7;rec=3;rec_yd=15
-13|7588|rush_att=1;rush_yd=2;rec_tgt=1;rec=1;rec_yd=5
+13|7588|rush_att=2;rush_yd=7
 13|7594|rush_att=11;rush_yd=51;rec_tgt=6;rec=4;rec_yd=41
 13|7600|rec_tgt=6;rec=4;rec_yd=28;rec_td=1
 13|7611|rush_att=17;rush_yd=92;rec_tgt=5;rec=4;rec_yd=24
@@ -2266,8 +2268,10 @@
 13|9224|rush_att=4;rush_yd=26;rec_tgt=5;rec=4;rec_yd=37
 13|9228|pass_att=38;pass_cmp=23;pass_yd=255;pass_td=2;pass_2pt=1
 13|9484|rec_tgt=2;rec=2;rec_yd=17
+13|9488|rec_tgt=1;rec=1;rec_yd=8
 13|9500|rec_tgt=10;rec=8;rec_yd=86
 13|9509|rush_att=15;rush_yd=18;rec_tgt=11;rec=6;rec_yd=74
+13|9753|rush_att=3;rush_yd=7;rush_td=1
 13|9754|rec_tgt=4;rec=2;rec_yd=19
 13|9756|rec_tgt=5;rec=4;rec_yd=21
 13|9758|pass_att=39;pass_cmp=25;pass_yd=238;pass_td=1;pass_int=1;rush_att=2;rush_yd=3
@@ -2275,6 +2279,7 @@
 13|CHI|sack=2;int=3;pts_allow=9;yds_allow=245
 13|CIN|sack=2;fum_rec=1;pts_allow=27;yds_allow=367
 13|CLE|sack=5;int=1;fum_rec=1;pts_allow=10;yds_allow=358
+13|DAL|pts_allow=7;yds_allow=23
 13|DEN|sack=4;pts_allow=10;yds_allow=177
 13|DET|sack=1;int=2;pts_allow=10;yds_allow=282
 13|GB|sack=4;int=1;fum_rec=1;pts_allow=20;yds_allow=341
