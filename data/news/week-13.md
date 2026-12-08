@@ -460,7 +460,7 @@ slug: w13-recap-sammy-jason
 url: upset
 by: ortiz
 title: The Biggest Upset in League History Came Down to Two Receivers on Monday Night
-dek: Sammy was 92.3% to win with Smith-Njigba and Pickens still to play. They scored 8.0. Jason won with the lowest winning score this league has recorded.
+dek: Sammy was 92.3% to win on Sunday afternoon and still about 88% going into Monday night. Smith-Njigba and Pickens scored 8.0. Jason won with the lowest winning score this league has recorded.
 week: 13
 kind: recap
 game: 13-1-6
@@ -472,12 +472,12 @@ On Wednesday I gave {t:6} a 27.0% chance. By kickoff the model had moved to 23.7
 ## Sunday
 {t:1} projected for 128.4, the highest number of the week. He scored 50.3 fewer than that. {p:6770}, questionable all week, played and managed 10.24 in Cincinnati's 27-10 loss at Cleveland. Sammy's 78.04 beat exactly one other score in the league this week.
 
-Jason was not much better. His low point came at 4:42 p.m. Sunday: a **7.7%** chance to win, the third-lowest any winner has climbed out of. Then {p:4866} broke a 40-yard touchdown run at Arizona and Jason went from 16% to 28% on one play. Philadelphia lost that game 39-38. Barkley scored 23.3 anyway.
+Jason was not much better. His low point came at 4:42 p.m. Sunday, right after {p:8130} caught a 29-yard touchdown for Sammy: a **7.7%** chance to win, the third-lowest any winner has climbed out of. Sammy, at that moment, was at **92.3%**, the third-highest win chance a team has ever lost. Then {p:4866} broke a 40-yard touchdown run at Arizona and Jason went from 16% to 28% on one play. Philadelphia lost that game 39-38. Barkley scored 23.3 anyway.
 
 By Sunday night Jason led 84.76 to 70.04, with nothing left to play.
 
 ## Monday
-Sammy needed 14.73 from {p:9488} and {p:8137}. He entered Monday night a heavy favorite. At his best he was at **92.3%**, the third-highest win chance a team has ever lost. Seattle beat Dallas 36-10. Smith-Njigba caught enough to score 4.2. Pickens scored 3.8.
+Sammy needed 14.73 from {p:9488} and {p:8137}. He went into Monday night at about 88%. Seattle beat Dallas 36-10. Smith-Njigba caught enough to score 4.2. Pickens scored 3.8.
 
 Total from the two: 8.0.
 
