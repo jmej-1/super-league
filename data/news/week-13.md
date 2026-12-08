@@ -690,7 +690,7 @@ My guy. Hamish started Tee Higgins after Cincinnati made him inactive, and lost 
 1. **Jesse vs. Ben.** The bye game. Jesse gets the bye 83.9% of the time with a win and never with a loss. Ben is 57.2% with a win.
 2. **Sammy vs. Zack.** Sammy's bye: 82.4% with a win, 0% with a loss. Zack's playoffs: better than 99.9% with a win, 60.3% with a loss.
 3. **Jason vs. Hamish.** Jason is in with a win, 77.6% with a loss. Hamish needs a miracle and a lawyer.
-4. **Thomas vs. Harrison.** Thomas is 59.7% to get in with a win and done with a loss. Harrison locks the bye with a win.
+4. **Thomas vs. Harrison.** Thomas is 59.7% to get in with a win and next to nothing with a loss. Harrison locks the bye with a win.
 5. **Nick vs. Beck.** For pride. Beck is out, and Nick's odds round to zero.
 
 One more number. Sammy and Jesse have scored **1,531.60 and 1,531.16** this season. Thirteen weeks, and 0.44 points apart.
