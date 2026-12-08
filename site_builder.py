@@ -2705,7 +2705,7 @@ class Site:
         closest = lambda ab: abs(s_.win_p(s_.upcoming(wk0, ab[0]), s_.upcoming(wk0, ab[1])) - 0.5)      # closest game first, live or pregame
         faces = "".join(s_.faceoff(wk0, a, b, pre) for a, b in sorted(s_.game_order(wk0, s.fut.get(wk0, [])), key=closest))
         hero = (f'<section class="field"><div class="wrap"><h1>Week {wk0}</h1>'
-                + (f'<p class="lede ledr"><span class=livedot>LIVE</span><span class="lch">{stamp()}</span>{nxt_upd(getattr(s, "sched", None))}</p>' if s_.wk_live(wk0) else f'<p class="lede">{stamp()}</p>')
+                + (f'<p class="lede ledr"><span class=livedot>LIVE</span><span class="lch">{stamp()}</span>{nxt_upd(getattr(s, "sched", None))}</p>' if s_.wk_live(wk0) else f'<p class="lede ledr"><span class="lch">{stamp()}</span>{nxt_upd(getattr(s, "sched", None))}</p>')
                 + f'<div class="faceoffs">{faces}</div></div></section>')
         P_ = s.L["playoff_teams"]; race = []
         for k, r in enumerate(sorted(s.R, key=lambda r: (-out[r]["po"], -out[r]["ti"])), 1):

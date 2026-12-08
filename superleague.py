@@ -976,7 +976,7 @@ def projections(s, T, rost=None):
             for x in added:                                 # a pickup that fills a hole (nobody on the roster at that spot) only counts as
                 px_ = s.pos(x)                              # often as this manager actually fills that hole (Harrison and kickers)
                 if not any(s.pos(i) == px_ and proj(i, w)[0] > 0 for i in rost[r]):
-                    tot -= LEAVE.get((r, px_), CONFIG["leave_prior"]) * proj(x, w)[0]
+                    tot -= LEAVE.get(r, CONFIG["leave_prior"]) * proj(x, w)[0]
             sd = math.sqrt(sum((cv[s.pos(i)] * proj(i, w)[0]) ** 2 for i in ch)) * T["corr"]
             TEAM[(w, r)] = dict(mu=tot, sd=sd, base=base, lineup=ch, adds=added, all=rost[r])
     # full strength (for the playoffs, which have no byes): anyone on bye gets the average of his other remaining weeks
@@ -1230,22 +1230,25 @@ def clinch_scen(s, weeks_left):
 def c_own(code, own): return code[own] is not None
 
 def leave_rates(s):
-    """Manager tendency: when a starting spot has nobody to fill it, how often does this manager leave it empty instead of
-    picking someone up? Per manager and position: weeks the slot was empty at lock vs. weeks he filled the hole with a player
-    who wasn't on his roster the week before (recent weeks weigh more). Shrunk toward a small prior so one empty week doesn't define anyone."""
-    E = Counter(); F = Counter(); a = CONFIG["leave_prior"]; n0 = 2.0      # prior worth two weeks; recent weeks count more
+    """Manager tendency: when a starting spot has nobody healthy to fill it, how often does this manager leave it empty instead
+    of picking someone up? A hole = a single-position spot (QB, RB, WR, TE, K, DEF) where last week's roster had nobody available
+    this week. Pooled over positions per manager (it's a habit, not a kicker thing: one empty TE week says little on its own),
+    recent weeks weigh more, and shrunk toward a small prior worth three weeks. {roster: chance he leaves a hole empty}"""
+    E = Counter(); F = Counter(); a = CONFIG["leave_prior"]; n0 = 3.0
     for w in s.weeks:
-        wt = 0.85 ** (s.last - w)
+        wt = 0.85 ** (s.last - w); byes = set(s.byes.get(w, []))
         for r, d in s.W[w].items():
             prev = s.W.get(w - 1, {}).get(r)
-            had = {i for i, _ in prev["S"] + prev["B"]} if prev else None
+            if not prev: continue
+            had = [i for i, _ in prev["S"] + prev["B"] if i != "0"]
             for k, (i, _) in enumerate(d["S"]):
                 ok = s.slots[k] if k < len(s.slots) else set()
-                if len(ok) != 1: continue                                  # flex spots aren't a single-position hole
+                if len(ok) != 1: continue
                 p_ = next(iter(ok))
-                if i == "0": E[(r, p_)] += wt
-                elif had is not None and i not in had: F[(r, p_)] += wt    # picked up that week and started: a hole he filled
-    return {k: (E[k] + a * n0) / (E[k] + F[k] + n0) for k in set(E) | set(F)}
+                avail = [j for j in had if s.pos(j) == p_ and (s.PL.get(j, {}).get("team") if j.isdigit() else j) not in byes]
+                if i == "0": E[r] += wt
+                elif not avail and i not in had: F[r] += wt              # had nobody there, picked someone up and started him
+    return {r: (E[r] + a * n0) / (E[r] + F[r] + n0) for r in s.R}
 
 def simulate(s, TEAM, weeks_left, sims=None, joint=False):
     R = s.R; idx = {r: n for n, r in enumerate(R)}; N = sims or CONFIG["sims"]; rng = np.random.default_rng(CONFIG["seed"]); jw = []
@@ -1354,7 +1357,7 @@ def doc_projections(s, T, TEAM, proj, weeks_left, IT, SIM):
          f"- **Player projection:** from Week 14, 60% Kalshi + 40% Sleeper (Kalshi = Sleeper's stat line with every stat Kalshi's player-prop markets price swapped for the market's expectation; backtest Weeks 6-13 beat either alone). Before that, and for K/DEF or anyone Kalshi doesn't price: Sleeper's projected stats for the week, **rescored in this league's settings** (kicker FG distance from each kicker's own projected 30-39 / 40-49 / 50+ mix, with yards per bucket fit from 2026 actuals). Sleeper already builds in matchups, Vegas, depth charts and injuries; Out/IR/bye players get no projection. Weeks without a Sleeper file use each player's last 3 Sleeper projections.",
          f"- **Why Sleeper alone:** walk-forward backtest, Weeks {T['weeks'][0]}-{T['weeks'][-1]}. A blend with each player's own 2026 average is only used if it beats Sleeper by >{CONFIG['blend_min_gain'] * 100:.0f}% RMSE (it doesn't yet; table below). Vegas isn't applied again on top, since Sleeper already uses it.",
          f"- **Extra injury discounts:** {CONFIG['injury_mult']}.",
-         f"- **Waiver pickups:** free agents = every projected player not on a roster; model uses the 3rd-best at each position and adds only for a {CONFIG['pickup_min_gain']}+ pt lineup gain, max {CONFIG['pickup_max']}/week. A pickup that fills an empty starting spot counts only as often as that manager actually fills such holes (from his own history, recent weeks weighted more; e.g. Harrison and kickers).",
+         f"- **Waiver pickups:** free agents = every projected player not on a roster; model uses the 3rd-best at each position and adds only for a {CONFIG['pickup_min_gain']}+ pt lineup gain, max {CONFIG['pickup_max']}/week. A pickup that fills an empty starting spot counts only as often as that manager actually fills holes like that (his own history across all positions, recent weeks weighted more, shrunk toward a small prior; e.g. Harrison and kickers).",
          f"- **Uncertainty:** player SD = position error rate from the backtest (" + ", ".join(f"{p} {v:.2f}" for p, v in T["cv"].items()) + f" × projection) × {T['corr']:.2f} team factor (calibrated so backtest z-SD = 1).",
          f"- **Backtest, team level (actual starters):** RMSE {T['rmse']:.1f} vs naive team-average {T['naive']:.1f}; bias {T['bias']:+.1f}.",
          f"- **Sim:** {CONFIG['sims']:,} seasons, {s.L['playoff_teams']}-team playoffs, top {s.L['playoff_byes']} bye, {s.L['tiebreaker']} tiebreaker.", "",
