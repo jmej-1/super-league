@@ -18,7 +18,7 @@ CONFIG = dict(
     injury_mult={"Doubtful": 0.2, "Questionable": 0.85},   # Out/IR/bye players already have no Sleeper projection
     corr_inflation=None,          # None = calibrated from backtest each run
     pickup_min_gain=3.0, pickup_rank=2, pickup_max=2,   # waiver logic in projections
-    leave_prior=0.05,                                   # base chance a manager leaves an unfillable starting spot empty
+    leave_prior=0.02,                                   # base chance (the other nine managers: 1 hole left empty out of 30 faced)  a manager leaves an unfillable starting spot empty
     repl_group=5,
     trade_sims=100000,            # sims per trade in the forward trade analysis (common random numbers)                 # replacement = avg of the N players just below the starting line
     blend_min_gain=0.02,          # own-production blend only used if it beats Sleeper alone by >2% RMSE in the backtest
