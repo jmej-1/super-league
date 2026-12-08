@@ -548,7 +548,7 @@
 6154|David Sills V|WR|TB||7|
 6173|Mitch Wishnowsky|P|NE||7|
 6179|Jahlani Tavai|LB|JAX||7|
-6183|Andrew Van Ginkel|LB|MIN|Questionable|7|DL,LB
+6183|Andrew Van Ginkel|LB|MIN|Out|7|DL,LB
 6185|Easton Stick|QB|TB|Out|7|
 6213|Trey Pipkins III|T|LAC||7|OL,OT
 6214|Quincy Williams|LB|CLE||7|
@@ -1402,7 +1402,7 @@
 11001|Jarrick Bernard-Converse|CB|NYG|IR|3|
 11005|Jarrett Patterson|OL|SF||3|
 11006|Ameer Speed|CB|DAL||3|
-11007|Bryce Baringer|P|NYG||3|
+11007|Bryce Baringer|P|LAR||3|
 11009|Karl Brooks|DT|GB||3|
 11011|JL Skinner|DB|DEN||3|
 11013|Luke Wypler|OL|CLE||3|
@@ -1797,7 +1797,7 @@
 12031|Leonard Taylor III|DL|NE||2|
 12035|Jamree Kromah|DL|||2|
 12036|Ian Wheeler|RB|LAC||2|
-12037|Reddy Steward|CB|||2|
+12037|Reddy Steward|CB|NYJ||2|
 12041|Carl Jones Jr.|DL|BAL||2|
 12045|Jack Westover|TE|WAS||2|
 12048|George Holani|RB|SEA|IR|2|
