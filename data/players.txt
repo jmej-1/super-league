@@ -259,7 +259,7 @@
 3973|Myles Garrett|DE|LAR|Questionable|9|
 3976|Mitchell Trubisky|QB|TEN||9|
 4017|Deshaun Watson|QB|CLE|IR|9|
-4018|Joe Mixon|RB||Questionable|9|
+4018|Joe Mixon|RB|||9|
 4032|Jonathan Allen|DT|CIN||9|
 4033|David Njoku|TE|LAC||9|
 4034|Christian McCaffrey|RB|SF||9|
@@ -284,7 +284,7 @@
 4104|Taylor Moton|T|CAR|IR|9|OL,OT
 4107|Chidobe Awuzie|CB|BAL||9|
 4113|Dawuane Smoot|DE|NYG||9|
-4114|Tanoh Kpassagnon|DE||Questionable|9|DL,LB
+4114|Tanoh Kpassagnon|DE|||9|DL,LB
 4118|Alex Anzalone|LB|TB||9|
 4122|Dan Feeney|OL|TB||9|
 4123|Ethan Pocic|OL|BAL|IR|9|OG,OL
@@ -1671,7 +1671,7 @@
 11728|Jaden Hicks|DB|KC||2|
 11729|Sione Vaki|RB|DET||2|
 11730|T.J. Tampa Jr.|DB|BAL||2|
-11731|Malik Mustapha|DB|SF|Out|2|
+11731|Malik Mustapha|DB|SF|IR|2|
 11732|Tory Taylor|P|CHI||2|
 11733|Mason McCormick|OL|PIT|IR|2|
 11734|Tyrice Knight|LB|SEA||2|
@@ -1692,7 +1692,7 @@
 11751|Brennan Jackson|DE|LV|IR|2|
 11752|Jeremiah Trotter Jr.|LB|PHI|Questionable|2|
 11753|Nehemiah Pritchett|CB|SEA||2|
-11754|Mohamed Kamara|DL||Questionable|2|
+11754|Mohamed Kamara|DL|||2|
 11755|Qwan'tez Stiggers|CB|NYJ||2|
 11756|Hunter Nourzad|OL|KC||2|
 11758|Sedrick Van Pran-Granger|OL|IND||2|
@@ -2237,7 +2237,7 @@
 13020|Jayson Jones|DL|TB||1|
 13023|Gerad Lichtenhan|OT|BAL||1|
 13024|Jay Higgins IV|LB|BAL||1|
-13025|Easton Kilty|OL|||1|
+13025|Easton Kilty|OL|IND||1|
 13028|Elliott Davison|DB|NE||1|
 13030|Torricelli Simpkins III|OL|CAR||1|
 13035|Amari Kight|OT|LV||1|
@@ -2292,7 +2292,7 @@
 13196|Elijah Williams|DL|MIN||1|
 13199|Montorie Foster Jr.|WR|SEA||1|
 13200|Max Hurleman|WR|PIT||1|
-13208|Kyrese Rowan|WR|||1|
+13208|Kyrese Rowan|WR|NO||1|
 13209|Jordan Turner|LB|DEN||1|
 13210|Drake Dabney|TE|GB||1|
 13213|Lucas Scott|RB|BAL||1|
@@ -2605,7 +2605,7 @@
 13618|Jacob Thomas|DB|MIN||0|
 13620|Brett Thorson|P|MIN||0|
 13621|Dillon Bell|WR|CLE||0|
-13630|Evan Svoboda|TE|||0|
+13630|Evan Svoboda|TE|NO||0|
 13631|Terry Webb|DL|LAC||0|
 13633|Rodney Shelley|CB|LAC|IR|0|
 13635|Avery Smith|CB|LAC||0|
@@ -2616,7 +2616,7 @@
 13643|Michael Heldman|DE|KC||0|
 13645|Michael Wortham|WR|JAX||0|
 13650|Bryan Thomas Jr.|DE|JAX||0|
-13652|Jalen Hunt|DL|||0|
+13652|Jalen Hunt|DL|NO||0|
 13655|Jalen Stroman|DB|SF||0|
 13656|James Thompson Jr.|DT|SF||0|
 13659|Garrett DiGiorgio|G|JAX|IR|0|
@@ -2753,7 +2753,7 @@
 13918|Kahlil Benson|T|KC||0|
 13922|Sam Hagen|OL|HOU|IR|0|
 13923|Joshua Pitsenberger|RB|||0|
-13928|Geno VanDeMark|OL|||0|
+13928|Geno VanDeMark|OL|NYG||0|
 13934|Rodney McGraw|DL|MIA|IR|0|
 13937|Jackson Acker|RB|||0|
 13944|Mason Murphy|OT|NO||0|
