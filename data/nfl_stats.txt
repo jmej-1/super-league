@@ -2294,7 +2294,7 @@
 13|NE|int=1;pts_allow=24;yds_allow=353
 13|PHI|sack=4;int=1;fum_rec=2;def_td=1;pts_allow=39;yds_allow=456
 13|PIT|sack=1;int=1;pts_allow=10;yds_allow=287
-13|SEA|sack=2;int=2;fum_rec=1;pts_allow=10;yds_allow=265
+13|SEA|sack=2;int=2;fum_rec=1;pts_allow=10;yds_allow=276
 13|SF|sack=1;int=2;pts_allow=23;yds_allow=287
 13|TB|sack=2;int=2;pts_allow=12;yds_allow=245
 13|WAS|sack=1;pts_allow=27;yds_allow=391

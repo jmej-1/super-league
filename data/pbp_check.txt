@@ -92,8 +92,10 @@ plays don't add up|12|12495|Ollie Gordon II|plays 18.0|final 14.8
 plays don't add up|12|7523|Trevor Lawrence|plays 16.98|final 16.42
 plays don't add up|12|9997|Zay Flowers|plays 20.1|final 19.5
 plays don't add up|12|2020|Cairo Santos|plays 4.5|final 5.0
+plays don't add up|13|8130|Trey McBride|plays 13.9|final 11.9
+plays don't add up|13|8183|Brock Purdy|plays 28.76|final 29.32
+plays don't add up|13|2020|Cairo Santos|plays 4.9|final 6.9
 same short name, no way to tell|W12 ATL@MIN|A.Terrell|Avieon Terrell (R), A.J. Terrell Jr.
-same short name, no way to tell|W13 CAR@MIN|J.Ward|Jay Ward, Jihad Ward
 same short name, no way to tell|W13 DET@ATL|A.Terrell|Avieon Terrell (R), A.J. Terrell Jr.
 same short name, no way to tell|W5 MIN@NO|J.Ward|Jay Ward, Jihad Ward
 same short name, no way to tell|W8 ATL@TB|A.Terrell|Avieon Terrell (R), A.J. Terrell Jr.

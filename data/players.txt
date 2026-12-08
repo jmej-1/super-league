@@ -2141,6 +2141,7 @@
 12775|Max Brosmer|QB|MIN|Out|1|
 12780|Xavier Truss|OT|CLE||1|
 12781|Karene Reid|LB|DEN||1|
+12782|Brandon Crenshaw-Dickson|OT|TEN||1|
 12783|Donovan McMillon|DB|CLE||1|
 12787|Josh Williams|RB|TB||1|
 12788|Will Sheppard|WR|MIA||1|
