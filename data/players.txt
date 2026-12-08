@@ -786,7 +786,7 @@
 7595|Tylan Wallace|WR|CLE||5|
 7596|Elijah Moore|WR|PHI||5|
 7597|Kenny Yeboah|TE||Questionable|5|
-7599|Jermar Jefferson|RB|ARI||5|
+7599|Jermar Jefferson|RB|||5|
 7600|Pat Freiermuth|TE|PIT||5|
 7602|Kylen Granson|TE|TEN||5|
 7605|Kyle Trask|QB|DAL||5|
@@ -1872,7 +1872,7 @@
 12429|Kohl Levao|OL|NYJ||3|
 12436|Jamie Sheriff|LB|SEA||2|
 12455|Brashard Smith|RB|KC|IR|1|
-12457|Jaydon Blue|RB|PHI||1|
+12457|Jaydon Blue|RB|||1|
 12460|Antwane Wells Jr.|WR|ATL||1|
 12467|Jordan James|RB|SF||1|
 12469|Dylan Sampson|RB|CLE||1|
@@ -2237,7 +2237,7 @@
 13020|Jayson Jones|DL|TB||1|
 13023|Gerad Lichtenhan|OT|BAL||1|
 13024|Jay Higgins IV|LB|BAL||1|
-13025|Easton Kilty|OL|NO||1|
+13025|Easton Kilty|OL|||1|
 13028|Elliott Davison|DB|NE||1|
 13030|Torricelli Simpkins III|OL|CAR||1|
 13035|Amari Kight|OT|LV||1|
@@ -2271,7 +2271,7 @@
 13124|Jeremiah Webb|WR||Questionable|1|
 13130|Jackson Woodard|LB|MIA||1|
 13131|Isas Waxter|DB|LAC|Sus|1|
-13132|JJ Roberts|DB|TB|Out|1|
+13132|JJ Roberts|DB|||1|
 13137|Trace Ford|DL|NYG||1|
 13144|Laki Tasi|DL|TEN||1|
 13146|Jared Bartlett|LB|JAX|IR|1|
