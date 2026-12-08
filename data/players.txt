@@ -1204,7 +1204,7 @@
 8821|Adedayo Odeleye|DE|DAL||4|
 8822|Ryan Van Demark|OL|MIN||4|
 8838|Isaiah Pola-Mao|DB|LV||4|
-8849|Tanner Conner|TE|NE||4|
+8849|Tanner Conner|TE|NE|Out|4|
 8850|Ben Stille|DT|||4|
 8857|Kader Kohou|CB|BUF||4|
 8860|Tony Adams|DB|TEN||4|
@@ -2383,7 +2383,7 @@
 13367|Colton Hood|DB|NYG|Out|0|
 13368|Jermod McCoy|DB|LV|Questionable|0|
 13369|Brandon Cisse|DB|GB||0|
-13370|Chris Johnson|DB|MIA||0|
+13370|Chris Johnson|DB|MIA|Out|0|
 13371|Dillon Thieneman|DB|CHI||0|
 13372|R Mason Thomas|DL|KC|Questionable|0|
 13373|Caden Curry|DL|IND|IR|0|
