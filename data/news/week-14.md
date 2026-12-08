@@ -81,7 +81,7 @@ Your tight end and your second-best receiver are on bye. {p:8130} and {p:8137} a
 {p:6770} projects for 18.1 at home against Kansas City. {p:9488} gets the Giants. It's not nothing. It's just not 115.
 
 ## Zack's case
-Zack is first in the power rankings, 11.5 points a week better than an average team. His last three games: 120.9 a week. {p:7547}, {p:9758}, {p:6794}, {p:6813}, and the Bears defense he finally figured out he should start. He projects 12.3 from that defense this week. Last week it scored 15 on his bench.
+Zack is first in the power rankings, 12.2 points a week better than an average team. His last three games: 120.9 a week. {p:7547}, {p:9758}, {p:6794}, {p:6813}, and the Bears defense he finally figured out he should start. He projects 12.3 from that defense this week. Last week it scored 15 on his bench.
 
 Jefferson goes first, Thursday night at New England. If he's good, Zack's up before anybody else plays a snap.
 
