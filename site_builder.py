@@ -2271,7 +2271,8 @@ class Site:
                         add(f"p_startlo_{P}", -p, fp(p), r, [r], p=i, o=o, w=w, u=G_(w, a, b))
                         add(f"p_pmlo_{P}", -round(pm, 1), f"{pm:+.1f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b), x=f"{fp(p)} pts")
                         add(f"p_war1lo_{P}", -round(wv, 2), f"{wv:+.2f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b), x=f"{fp(p)} pts")
-                    cr_ = PC_.get((w, r, i)) if yr == s_.yr else None; cl_ = CL_.get((w, r, i)) if yr == s_.yr else None
+                    cl_ = CL_.get((w, r, i)) if yr == s_.yr else None
+                    cr_ = (PC_.get((w, r, i)) or (0.0, 0.0)) if yr == s_.yr else None     # a start with no plays (0 catches, inactive) added nothing: 0, not missing
                     if cr_:                            # single game, one player: every play he made that week, added up
                         for P in PX_(i):
                             add(f"p_gwpa_{P}", cr_[0], f"{cr_[0] * 100:+.1f}%", r, [r], p=i, o=o, w=w, u=G_(w, a, b), x=f"{fp(p)} pts")
