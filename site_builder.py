@@ -1440,6 +1440,28 @@ class Site:
         return (f'<section><h2>Week {w} stakes <small>each team\'s odds with a win, or a loss, as of kickoff</small></h2><table class="pt stk"><thead><tr><th>Team</th><th class="c">Playoffs</th><th class="c">Bye</th><th class="c">Title</th></tr></thead>'
                 f'<tbody>{rows}</tbody></table><p class="note">Top: with a win. Under it: with a loss. One number: this game cannot change it, or the game is already all but decided. Biggest stakes first.</p></section>')
 
+    def tend_html(s_):
+        """About page: the manager-tendency tracker. Every habit gets tested each update; only what isn't noise moves projections."""
+        T = getattr(s_.s, "tend", None)
+        if not T: return ""
+        M = s_.M; rows = []
+        for k in ("gap", "resid", "stream"):
+            x = T.get(k)
+            if not x: continue
+            real = []
+            if x["p_all"] < 0.05: real.append(f"league-wide ({x['mean']:+.2f} a week)")
+            if x["managers"]: real.append("differs by manager")
+            ap = ("Not applied (it's what the waiver logic already models)" if k == "stream" and real else
+                  ("Applied: " + ", ".join(real)) if real else "Noise. Not applied")
+            rows.append(f'<tr><td>{E(x["label"])}</td><td class="r">{x["mean"]:+.2f}</td><td class="r">{x["p_mgr"]:.2f}</td><td>{E(ap)}</td></tr>')
+        H = T.get("holes", {}); hb = [r for r, v in (H.get("per") or {}).items() if v["p"] < 0.05]
+        hole = (f'<tr><td>Leaves a starting spot empty when nobody\'s available</td><td class="r">{H.get("left", 0)} of {H.get("left", 0) + H.get("filled", 0)}</td><td class="r"></td><td>'
+                + (E("Applied for " + ", ".join(f"{M[r]} ({H['per'][r]['left']} of {H['per'][r]['left'] + H['per'][r]['filled']})" for r in hb)) if hb else "Noise. Not applied") + '</td></tr>') if H else ""
+        return ('<section><h2>Manager tendencies</h2><p class="intro">Every update re-tests each habit on every week played so far. A habit only touches the projections '
+                'if it isn\'t noise: either the whole league leans one way, or managers really differ (each one shrunk by how reliable his own track record is).</p>'
+                f'<div class="scroll"><table class="pt" style="min-width:0"><thead><tr><th>Habit</th><th class="r">League avg / week</th><th class="r">Managers differ? (p)</th><th>Result</th></tr></thead><tbody>{"".join(rows)}{hole}</tbody></table></div>'
+                '<p class="note">"Managers differ" is the chance the gaps between managers are just luck; under 0.05 counts as real.</p></section>')
+
     def about_page(s_, pre):
         """Who's in the league and how it's played, all from the league settings."""
         s = s_.s; L = s.L
@@ -1479,7 +1501,7 @@ class Site:
 <h3 class="pgh3">Kicking</h3><table class="pt"><tbody>{rows(kick)}</tbody></table></div>
 <div><h3 class="pgh3">Defense</h3><table class="pt"><tbody>{rows(dfn)}</tbody></table>
 <h3 class="pgh3">Points allowed (defense)</h3><table class="pt"><tbody>{pa_rows}</tbody></table></div></div></section>
-<section><h2>Around the site</h2><p class="intro"><a class="go" href="{pre}glossary.html">What the stats mean</a> explains WAR, xWins, luck, start/sit and the rest. The <a class="go" href="{pre}records.html">Record Book</a> keeps every record, and <a class="go" href="{pre}news.html">Stories</a> has the weekly coverage.</p></section>"""
+{s_.tend_html()}<section><h2>Around the site</h2><p class="intro"><a class="go" href="{pre}glossary.html">What the stats mean</a> explains WAR, xWins, luck, start/sit and the rest. The <a class="go" href="{pre}records.html">Record Book</a> keeps every record, and <a class="go" href="{pre}news.html">Stories</a> has the weekly coverage.</p></section>"""
 
     def glossary_page(s_, pre):
         """Plain-language definitions for every stat the site uses."""

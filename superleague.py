@@ -953,6 +953,8 @@ def projections(s, T, rost=None):
     rostered = {i for v in rost.values() for i in v}
     pool = set().union(*[set(v) for v in s.SP.values()]) if s.SP else set()
     FA = [i for i in pool if i not in rostered and s.pos(i) in POSLIST]
+    import tendencies as _TD
+    s.tend = _TD.analyze(s); TADJ = {r: _TD.mean_adjust(s.tend, r) for r in s.R}; s.tadj = TADJ
     TEAM = {}; LEAVE = leave_rates(s)
     for w in weeks_left:
         RP = {}
@@ -977,6 +979,7 @@ def projections(s, T, rost=None):
                 px_ = s.pos(x)                              # often as this manager actually fills that hole (Harrison and kickers)
                 if not any(s.pos(i) == px_ and proj(i, w)[0] > 0 for i in rost[r]):
                     tot -= LEAVE.get(r, CONFIG["leave_prior"]) * proj(x, w)[0]
+            tot += TADJ.get(r, 0.0)                         # tested manager tendencies (only what passed; see the model notes)
             sd = math.sqrt(sum((cv[s.pos(i)] * proj(i, w)[0]) ** 2 for i in ch)) * T["corr"]
             TEAM[(w, r)] = dict(mu=tot, sd=sd, base=base, lineup=ch, adds=added, all=rost[r])
     # full strength (for the playoffs, which have no byes): anyone on bye gets the average of his other remaining weeks
@@ -1046,6 +1049,7 @@ def apply_live(s, T, TEAM, proj):
             b = max(c, key=lambda x: x[2]); cand.remove(b); slots[k] = b[0]; pu += b[2]; var += (cv.get(b[1], 0.6) * b[2]) ** 2
         t["live"] = dict(locked=locked, played=played, inprog=inprog, starters=[i or "0" for i in slots], actual=[i for i, _ in lu if i != "0"])
         t["mu"] = (locked + f * pu) / f                    # site multiplies by f again: shows locked + f * projection still to play
+        t["mu"] += (getattr(s, "tadj", {}) or {}).get(r, 0.0) * len(open_) / len(s.slots)   # tendencies only for spots still to be played
         t["sd"] = math.sqrt(var) * T["corr"] * (script_sd() if (played or inprog) else 1.0)     # wider spread only once his games are under way
         t["lineup"] = [i for i in slots if i]
 
@@ -1248,7 +1252,8 @@ def leave_rates(s):
                 avail = [j for j in had if s.pos(j) == p_ and (s.PL.get(j, {}).get("team") if j.isdigit() else j) not in byes]
                 if i == "0": E[r] += wt
                 elif not avail and i not in had: F[r] += wt              # had nobody there, picked someone up and started him
-    return {r: (E[r] + a * n0) / (E[r] + F[r] + n0) for r in s.R}
+    H = ((getattr(s, "tend", None) or {}).get("holes") or {}).get("per", {})
+    return {r: ((E[r] + a * n0) / (E[r] + F[r] + n0) if H.get(r, {}).get("p", 1.0) < 0.05 else 0.0) for r in s.R}   # only a habit that passes its test
 
 def simulate(s, TEAM, weeks_left, sims=None, joint=False):
     R = s.R; idx = {r: n for n, r in enumerate(R)}; N = sims or CONFIG["sims"]; rng = np.random.default_rng(CONFIG["seed"]); jw = []
@@ -1357,11 +1362,13 @@ def doc_projections(s, T, TEAM, proj, weeks_left, IT, SIM):
          f"- **Player projection:** from Week 14, 60% Kalshi + 40% Sleeper (Kalshi = Sleeper's stat line with every stat Kalshi's player-prop markets price swapped for the market's expectation; backtest Weeks 6-13 beat either alone). Before that, and for K/DEF or anyone Kalshi doesn't price: Sleeper's projected stats for the week, **rescored in this league's settings** (kicker FG distance from each kicker's own projected 30-39 / 40-49 / 50+ mix, with yards per bucket fit from 2026 actuals). Sleeper already builds in matchups, Vegas, depth charts and injuries; Out/IR/bye players get no projection. Weeks without a Sleeper file use each player's last 3 Sleeper projections.",
          f"- **Why Sleeper alone:** walk-forward backtest, Weeks {T['weeks'][0]}-{T['weeks'][-1]}. A blend with each player's own 2026 average is only used if it beats Sleeper by >{CONFIG['blend_min_gain'] * 100:.0f}% RMSE (it doesn't yet; table below). Vegas isn't applied again on top, since Sleeper already uses it.",
          f"- **Extra injury discounts:** {CONFIG['injury_mult']}.",
-         f"- **Waiver pickups:** free agents = every projected player not on a roster; model uses the 3rd-best at each position and adds only for a {CONFIG['pickup_min_gain']}+ pt lineup gain, max {CONFIG['pickup_max']}/week. A pickup that fills an empty starting spot counts only as often as that manager actually fills holes like that (his own history across all positions, recent weeks weighted more, shrunk toward a small prior; e.g. Harrison and kickers).",
+         f"- **Waiver pickups:** free agents = every projected player not on a roster; model uses the 3rd-best at each position and adds only for a {CONFIG['pickup_min_gain']}+ pt lineup gain, max {CONFIG['pickup_max']}/week. A pickup that fills an empty starting spot counts only as often as that manager actually fills holes like that, and only for a manager whose habit passes its test (see Manager tendencies).",
          f"- **Uncertainty:** player SD = position error rate from the backtest (" + ", ".join(f"{p} {v:.2f}" for p, v in T["cv"].items()) + f" × projection) × {T['corr']:.2f} team factor (calibrated so backtest z-SD = 1).",
          f"- **Backtest, team level (actual starters):** RMSE {T['rmse']:.1f} vs naive team-average {T['naive']:.1f}; bias {T['bias']:+.1f}.",
          f"- **Sim:** {CONFIG['sims']:,} seasons, {s.L['playoff_teams']}-team playoffs, top {s.L['playoff_byes']} bye, {s.L['tiebreaker']} tiebreaker.", "",
          "### Backtest by position (RMSE, bias)", ""] + md_table(["Pos", "Player-weeks", "Sleeper", "Own 2026 avg", "Best blend (Sleeper wt)", "Used"], [(p, x["n"], f"{x['S']:.2f} ({x['Sb']:+.2f})", f"{x['O']:.2f} ({x['Ob']:+.2f})", f"{x['b']:.2f} ({x['bw']:.2f})", "Sleeper" if x["use"] >= 1 else f"blend {x['use']:.2f}") for p, x in T["table"].items()]) + ["", "## Rest-of-season odds", ""]
+    import tendencies as _TD
+    if getattr(s, "tend", None): o += _TD.report(s, s.tend) + [""]
     order = sorted(s.R, key=lambda r: (-out[r]["po"], -out[r]["ti"]))
     o += md_table(["Team", "Rec", "Proj W", "Playoffs", "Bye", "#1 seed", "Final", "Title"], [(s.M[r], s.rec(r), f"{out[r]['pw']:.1f}", f"{out[r]['po'] * 100:.1f}%", f"{out[r]['bye'] * 100:.1f}%", f"{out[r]['s1'] * 100:.1f}%", f"{out[r]['fin'] * 100:.1f}%", f"{out[r]['ti'] * 100:.1f}%") for r in order])
     o += ["", "## Fair betting odds (no vig)", ""] + md_table(["Team", "Make playoffs", "Bye", "Title"], [(s.M[r], american(out[r]["po"]), american(out[r]["bye"]), american(out[r]["ti"])) for r in order])
