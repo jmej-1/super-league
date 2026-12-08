@@ -455,3 +455,244 @@ The most likely bye pairs:
 Week 14's Jason vs. Hamish decides more playoff spots than any other game left. Week 14's Jesse vs. Ben decides more byes than any other.
 
 Teams whose seasons are fully decided: 4 of 10.
+=====
+slug: w13-recap-sammy-jason
+url: upset
+by: ortiz
+title: The Biggest Upset in League History Came Down to Two Receivers on Monday Night
+dek: Sammy was 92.3% to win with Smith-Njigba and Pickens still to play. They scored 8.0. Jason won with the lowest winning score this league has recorded.
+week: 13
+kind: recap
+game: 13-1-6
+teams: 1,6
+date: 2026-12-07 23:30
+---
+On Wednesday I gave {t:6} a 27.0% chance. By kickoff the model had moved to 23.7%. Jason won **84.76 to 78.04**. No team has ever won from further behind before the first snap.
+
+## Sunday
+{t:1} projected for 128.4, the highest number of the week. He scored 50.3 fewer than that. {p:6770}, questionable all week, played and managed 10.24 in Cincinnati's 27-10 loss at Cleveland. Sammy's 78.04 beat exactly one other score in the league this week.
+
+Jason was not much better. His low point came at 4:42 p.m. Sunday: a **7.7%** chance to win, the third-lowest any winner has climbed out of. Then {p:4866} broke a 40-yard touchdown run at Arizona and Jason went from 16% to 28% on one play. Philadelphia lost that game 39-38. Barkley scored 23.3 anyway.
+
+By Sunday night Jason led 84.76 to 70.04, with nothing left to play.
+
+## Monday
+Sammy needed 14.73 from {p:9488} and {p:8137}. He entered Monday night a heavy favorite. At his best he was at **92.3%**, the third-highest win chance a team has ever lost. Seattle beat Dallas 36-10. Smith-Njigba caught enough to score 4.2. Pickens scored 3.8.
+
+Total from the two: 8.0.
+
+## The records
+- Biggest upset in league history, by pregame odds: 23.7%.
+- Lowest winning score in league history: 84.76. The old mark was 88.2.
+- {p:13322} started at tight end for Jason with Goedert out and scored 0.0. That ties for the best start by a rookie tight end in league history. The sample is small.
+
+Neither manager set his lineup well. Jason left {p:9228}'s 20.2 on the bench (start/sit: -4.0). Sammy's total was -2.0.
+
+## What it moved
+Before the week, Sammy's bye odds were 84.5%. They are now 36.0%. Jason's playoff odds went from 67.1% to 93.6%. He clinches with a win over Hamish, or a loss by Thomas, or a loss by Zack.
+
+Sammy's bye odds with a win over Zack: 82.4%. With a loss: 0.
+=====
+slug: w13-recap-jesse-hamish
+url: perfect
+by: dunn
+title: Hamish Started a Receiver Who Didn't Play. Jesse Started Everyone Right.
+dek: Tee Higgins went inactive and stayed in the Winners of Oz lineup. Jesse posted a perfect lineup, won by 24.48 and clinched a playoff spot.
+week: 13
+kind: recap
+game: 13-2-9
+teams: 2,9
+date: 2026-12-07 23:32
+---
+**8:15 p.m. Thursday.** Kansas City at the Rams. The {t:9} front office had {p:4046} and {p:11586} in it. {t:2} had nobody.
+
+Chiefs, 17-10. Mahomes 13.2, Corum 12.0. Hamish was up 25.2 before Jesse's roster took a snap.
+
+It still never got close. The lowest Jesse's win chance went all week was **64.2%**, Thursday at 8:24 p.m.
+
+## Sunday morning
+{p:6801} was questionable all week with a hamstring. Sunday, Cincinnati made him inactive. He stayed in Hamish's lineup.
+
+Final: **0.0**. By the site's start/sit math, that one call cost Hamish 15.1 points, the third-worst single lineup decision in league history. His whole week came in at -14.6, the second-worst ever.
+
+{p:7526} sat on the bench with 8.1. Read between the lines: Higgins was the Week 8 MVP for this same front office.
+
+## 1:19 p.m.
+{p:12501} caught a 9-yard touchdown in Green Bay's 33-20 win at New Orleans. Jesse went from 76% to 83% on the play, his biggest swing of the game.
+
+Golden finished with 22.6, game MVP. {p:4984} added 21.68 in Buffalo's 26-24 loss at New England. {p:8131} chipped in 15.2.
+
+## The lineup
+Jesse's 106.58 was the best lineup his roster could have played. Every call landed. The site's start/sit math has him at +3.1 for the week.
+
+Final: **106.58 to 82.10.**
+
+## Where it leaves them
+Jesse is 8-5 and **clinched a playoff spot**. Bye odds: 62.8%. Week 14 is Ben, and it's the bye game: 83.9% with a win, 0% with a loss.
+
+Hamish is 5-8. His playoff odds round to zero, and a loss to Jason, or a loss by Sammy or Harrison, ends it. {p:13345} scored 15.8 and still leads the Rookie of the Year race.
+
+Phones are on.
+=====
+slug: w13-recap-zack-nick
+url: bears
+by: vance
+title: Zack Traded Away the Bears. The Bears Came Back for Him.
+dek: Six days after the deal, Caleb Williams and Rome Odunze put 48.56 on their old team. Justin Jefferson scored 34.4 and it didn't matter.
+week: 13
+kind: recap
+game: 13-3-4
+teams: 3,4
+date: 2026-12-07 23:34
+---
+Zack lost the trade this week, and he lost it twice.
+
+We all remember Thanksgiving. {p:11560} hit {p:11620} for 41 yards, ran in the two-pointer, and that one play was worth 18.24 points to {t:3}, the most ever. Four days later Zack {s:w12-monday-trade|shipped both of them to Nick} for {p:6794}.
+
+Sunday, Chicago beat Jacksonville 27-9. Williams scored 21.16. Odunze scored **27.4** and was the MVP of the week. And at 2:25 p.m. the two of them did it again: a 49-yard touchdown, **17.36 points on one play**, the second-most in league history.
+
+Same quarterback, same receiver. Different team.
+
+## Jefferson did his part
+I'll give Zack this. Jefferson put up **34.4** in Minnesota's 30-17 win over Carolina, more than Odunze. Zack still lost **110.66 to 80.52**. Nick's score was the highest of the week. He beat all nine teams.
+
+## Zack, buddy
+You had the Bears defense. You benched the Bears defense. They scored **15.0** on your bench, the most by a bench defense in league history, while the Bengals defense you started put up 4.0 in a 27-10 loss at Cleveland. That ties for the worst defense call this league has seen.
+
+{p:9758}, the quarterback Zack kept, scored 11.82 in Houston's 13-10 loss at Pittsburgh. Zack's lineup came in 18.6 under projection. Nick's came in 14.5 over.
+
+Marcus Ortiz, who does the numbers here, called this one {s:evenmoney|a coin flip}. The coin landed on Nick by 30.
+
+## What's left
+Zack is 6-7 and at **82.6%** to make the playoffs. Week 14 is Sammy. Beat him and he's in at better than 99.9%. Lose and it drops to 60.3%, and he's out if Thomas beats Harrison.
+
+Nick is 5-8, and his playoff odds round to zero. He has one consolation: the trade is 1-0 in his favor.
+
+**Vance's Verdict:** Zack beats Sammy, makes the playoffs, and never answers a text from Nick again.
+=====
+slug: w13-recap-ben-thomas
+url: vote
+by: dunn
+title: The League Voted Abdullah In. Thomas Won Anyway.
+dek: Six votes put 7.9 points back in Ben's lineup. Thomas won by 17.36, with Tyler Allgeier's 21.3 sitting on his bench.
+week: 13
+kind: recap
+game: 13-5-10
+teams: 5,10
+date: 2026-12-07 23:36
+---
+**9:23 p.m. Friday.** {p:12490} ruled out for Jacksonville's game at Chicago.
+
+**1:00 p.m. Sunday.** Kickoff. Tuten was still in {t:5}'s starting lineup. {p:2359} was on the bench.
+
+Abdullah played. He scored **7.9**.
+
+## The vote
+The question went to the league: should Ben's Week 13 lineup be changed to start Abdullah instead of Tuten? Monday, the result came back. Six votes to make the change.
+
+Monday night it went into Sleeper. Official. Abdullah starts, Tuten sits, and Ben's score is 89.82.
+
+Read between the lines: it didn't decide anything. With Tuten's zero, Ben finishes at 81.92. With Abdullah, 89.82. {t:10} scored 107.18.
+
+## How Thomas got there
+{p:7564} put up 23.2 in Cincinnati's loss at Cleveland. {p:9753} added **25.5** Monday night as Seattle ran past Dallas, 36-10.
+
+The swing came at 4:38 p.m. Sunday. {p:8134} caught a 61-yard touchdown in Buffalo's 26-24 loss at New England, and Thomas went from 68% to 86% on one play. Shakir finished with 17.5.
+
+It could have been bigger. {p:8132} scored 21.3 on Thomas's bench, a call that cost him 8.7 points.
+
+## Ben's side
+Ben started the best lineup his roster had. {p:8183} scored 29.32 in San Francisco's 33-23 win over the Giants. Nobody else reached 15.
+
+Ben trailed by as much as 27.9. The lowest Thomas's win chance ever went was 60.8%.
+
+## Where it leaves them
+Thomas is 6-7 and alive at **23.7%**. He clinches a playoff spot by beating Harrison while Zack loses to Sammy. A loss, plus a Zack win, ends it.
+
+Ben is 8-5, already in, with a 14.4% shot at a bye. He gets one by beating Jesse while Sammy loses.
+
+Phones are on.
+=====
+slug: w13-recap-harrison-beck
+url: emptyslot
+by: ortiz
+title: Harrison Played Without a Kicker and Won by 19.98
+dek: The empty slot cost him nothing. Dalton Kincaid swung 22.9% of the game on one catch, and Harrison is alone in first place.
+week: 13
+kind: recap
+game: 13-7-8
+teams: 7,8
+date: 2026-12-07 23:38
+---
+In {s:kicker|my preview} I pointed out that Harrison's projection assumed a kicker he did not have. He did not get one. His K slot finished at 0.0. {t:7} won **92.5 to 72.52**.
+
+The kicker was not the problem. The quarterback was.
+
+## Daniels
+{p:11566} was hurt on Washington's first series, came back briefly, and then watched Marcus Mariota play most of a 27-20 loss at Tennessee. Daniels finished with **0.4** points. That is tied for the fewest wins above replacement in any single game in league history, at any position.
+
+With that, Harrison went from a 72.1% pregame favorite to **18.4%** at 2:58 p.m. Sunday. He trailed by as much as 24.4.
+
+## Tate
+The other side of that Tennessee game belonged to {t:8}. {p:13279} scored **27.7**, the best game by a rookie receiver in league history, with the rookie receiver records for points over an average receiver (+19.9), wins above replacement (+0.24) and win probability added (+40.1%) to go with it.
+
+One of his catches was worth 14.8 points by itself. That is the most any receiver or any rookie has gotten on a single play, and second among everyone. It also added 17.8% of win probability, a rookie record.
+
+## Kincaid
+At 6:30 p.m., Josh Allen found {p:10236} for a 7-yard touchdown. Harrison went from 55% to 78% on the play. That **+22.9%** is the most win probability a tight end has added on one play in league history. It also added 1.26% to Harrison's title odds, another tight end record.
+
+{p:4034} scored 22.3 in San Francisco's win over the Giants and was the game MVP.
+
+## Beck's lineup
+Beck benched {p:8151}, who scored 17.5, and started {p:13281} at flex, who scored 4.8. The Tyson call (-3.6) is the worst by a rookie receiver in league history. Beck's lineup decisions cost him 7.4 in total. His 72.52 was the lowest score of the week, and it trailed all nine other teams.
+
+## The standings
+Harrison is 9-4 and alone in first. His bye odds are 86.8%. He clinches the bye by beating Thomas, or by Sammy losing to Zack. With a loss, it is 66.7%.
+
+His title odds are 21.7%, the highest in the league.
+=====
+slug: w13-recap
+url: week13
+type: weekly
+by: vance
+title: I Called Sammy. Harrison Took First Place.
+dek: The villain lost to a 23.7% underdog, Nick beat Zack with Zack's own Bears, a league vote changed a lineup, and Week 14 is four games that matter.
+week: 13
+kind: feature
+teams: 1,6,7,2,5,3,4,10,9,8
+date: 2026-12-07 23:40
+---
+Sammy lost, and I'd like that framed.
+
+Last Wednesday I put out {s:locks|four underdog bets}. Bet one was Jason over Sammy. Marcus Ortiz, who does the numbers here, had Jason at 27%. Jason won 84.76 to 78.04, and by kickoff odds it's the **biggest upset in league history**. Ortiz has the autopsy in {s:upset|his recap}, and he's right that it came down to two receivers on Monday night. Write that down, I won't say it again.
+
+The other three bets? Hamish lost. Beck lost. Ben didn't finish last. One for four. That's my one admission for the year.
+
+## The new first-place team
+Harrison. Nobody noticed because he spent the week without a kicker. {t:7} beat Beck 92.5 to 72.52 with a zero in the K slot and sits alone at 9-4. Bye odds: 86.8%. Title odds: 21.7%, best in the league. {s:emptyslot|Ortiz explains} how a Dalton Kincaid touchdown saved a day that Jayden Daniels nearly wrecked.
+
+## MVP of the week: Rome Odunze
+**27.4 points** for Nick, and a 49-yard touchdown with Caleb Williams worth 17.36 on one snap, the second-most ever. Six days earlier, both of them belonged to Zack. Nick won 110.66 to 80.52, the high score of the week. I've got {s:bears|the full revenge story}.
+
+## The rookie nobody's watching
+{p:13279} scored **27.7** for Beck in a loss, the best game a rookie receiver has ever had in this league. Beck is 3-10. Tate doesn't care.
+
+## Comeback of the week
+Jason, from 7.7% at 4:42 p.m. Sunday. Saquon's 40-yard touchdown in a 39-38 shootout at Arizona started it. Smith-Njigba and Pickens finished it, for Jason, by scoring 8.0 combined for Sammy on Monday night.
+
+## The vote
+Ben's lineup got changed by league vote, six votes to put Abdullah in for Tuten. Ricky Dunn, our transactions man, has {s:vote|the timeline}. It moved Ben from 81.92 to 89.82. Thomas scored 107.18. Ben, buddy, you could have started all of your bench and it was still Thomas's day.
+
+## Hamish
+My guy. Hamish started Tee Higgins after Cincinnati made him inactive, and lost to Jesse 106.58 to 82.1. That lineup call cost 15.1 points by the site's math, third-worst ever. Jesse started a perfect lineup and clinched. Dunn has {s:perfect|that one} too. Hamish's playoff odds now round to zero. I'm not ready to talk about it.
+
+## Week 14, ranked
+1. **Jesse vs. Ben.** The bye game. Jesse gets the bye 83.9% of the time with a win and never with a loss. Ben is 57.2% with a win.
+2. **Sammy vs. Zack.** Sammy's bye: 82.4% with a win, 0% with a loss. Zack's playoffs: better than 99.9% with a win, 60.3% with a loss.
+3. **Jason vs. Hamish.** Jason is in with a win, 77.6% with a loss. Hamish needs a miracle and a lawyer.
+4. **Thomas vs. Harrison.** Thomas is 59.7% to get in with a win and done with a loss. Harrison locks the bye with a win.
+5. **Nick vs. Beck.** For pride. Beck is out, and Nick's odds round to zero.
+
+One more number. Sammy and Jesse have scored **1,531.60 and 1,531.16** this season. Thirteen weeks, and 0.44 points apart.
+
+**Vance's Verdict:** Harrison takes the 1 seed, Jesse beats Ben for the other bye, and Sammy finds out what the 3 seed feels like.
