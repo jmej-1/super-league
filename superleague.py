@@ -15,7 +15,7 @@ from scipy.stats import norm
 
 CONFIG = dict(
     sims=1000000, seed=11,          # 95% sim error about ±0.1 pts on any displayed %, runs in ~3 s
-    injury_mult={"Doubtful": 0.2, "Questionable": 0.85},   # Out/IR/bye players already have no Sleeper projection
+    injury_mult={"Doubtful": 0.2, "Questionable": 0.85},   # Out/IR count as 0 this week even if Sleeper still projects them
     corr_inflation=None,          # None = calibrated from backtest each run
     pickup_min_gain=3.0, pickup_rank=2, pickup_max=2,   # waiver logic in projections
     leave_prior=0.02,                                   # base chance a manager leaves an unfillable starting spot empty (the other nine: 1 of 30 holes)
@@ -941,7 +941,7 @@ def projections(s, T, rost=None):
         if w in s.SP:
             base = s.SP[w].get(i, 0.0)
             if base == 0: return 0.0, (inj or "not projected")
-            m = CONFIG["injury_mult"].get(inj, 1.0) if inj in ("Questionable", "Doubtful") else 1.0
+            m = CONFIG["injury_mult"].get(inj, 1.0) if inj in ("Questionable", "Doubtful") else (0.0 if inj in ("Out", "IR", "PUP", "Sus") else 1.0)   # Sleeper sometimes still projects a player listed Out
         else:
             base = sleeper_base(s, i, w)
             m = 0 if inj in ("IR", "PUP", "DNR", "Sus") else (CONFIG["out_later_mult"] if inj == "Out" else 1.0)
@@ -955,7 +955,7 @@ def projections(s, T, rost=None):
     FA = [i for i in pool if i not in rostered and s.pos(i) in POSLIST]
     import tendencies as _TD
     s.tend = _TD.analyze(s); TADJ = {r: _TD.mean_adjust(s.tend, r) for r in s.R}; s.tadj = TADJ
-    TEAM = {}; LEAVE = leave_rates(s)
+    TEAM = {}; LEAVE = leave_rates(s); s.leave = LEAVE
     for w in weeks_left:
         RP = {}
         for p in POSLIST:
@@ -1047,6 +1047,10 @@ def apply_live(s, T, TEAM, proj):
             c = [x for x in cand if x[1] in s.slots[k]]
             if not c: continue
             b = max(c, key=lambda x: x[2]); cand.remove(b); slots[k] = b[0]; pu += b[2]; var += (cv.get(b[1], 0.6) * b[2]) ** 2
+        LV_ = getattr(s, "leave", {}) or {}
+        for x in t.get("adds", []):                     # same as the pregame model: a hole only gets filled as often as this manager fills holes
+            if x in slots and not any(s.pos(i) == s.pos(x) and proj(i, w)[0] > 0 for i in s.rost.get(r, [])):
+                pu -= LV_.get(r, 0.0) * proj(x, w)[0]
         t["live"] = dict(locked=locked, played=played, inprog=inprog, starters=[i or "0" for i in slots], actual=[i for i, _ in lu if i != "0"])
         t["mu"] = (locked + f * pu) / f                    # site multiplies by f again: shows locked + f * projection still to play
         t["mu"] += (getattr(s, "tadj", {}) or {}).get(r, 0.0) * len(open_) / len(s.slots)   # tendencies only for spots still to be played

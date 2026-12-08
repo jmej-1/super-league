@@ -101,3 +101,9 @@ w13-recap-zack-nick|bears
 w13-recap-ben-thomas|vote
 w13-recap-harrison-beck|emptyslot
 w13-recap|week13
+w14-scenarios|lastweek
+w14-preview-sammy-zack|villain
+w14-preview-jesse-ben|byegame
+w14-preview-harrison-thomas|kickerwatch
+w14-preview-jason-hamish|lastrites
+w14-preview-nick-beck|pride
