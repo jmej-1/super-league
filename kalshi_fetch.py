@@ -41,7 +41,7 @@ def et(dt):
 def main():
     try:
         st = json.load(open(os.path.join(RAW, "state.json")))
-        w = int(st.get("display_week") or st.get("week"))
+        w = int(st.get("week") or st.get("display_week"))   # "week" flips right after MNF; display_week waits until Wednesday
         ev = json.load(open(os.path.join(RAW, f"sched_{w}.json"))).get("events", [])
     except Exception as e:
         print("kalshi: no week/schedule", e); return
