@@ -18,6 +18,7 @@
 1|11583|rush_att=4;rush_yd=14;rec_tgt=2;rec=1;rec_yd=48
 1|11584|rush_att=8;rush_yd=45;rush_td=1;rec_tgt=7;rec=7;rec_yd=48;fum_lost=1
 1|11586|rush_att=10;rush_yd=54
+1|11603|rec_tgt=2;rec=2;rec_yd=13
 1|11620|rec_tgt=3;rec=2;rec_yd=52
 1|11624|rec_tgt=6;rec=3;rec_yd=18
 1|11625|rec_tgt=3;rec=3;rec_yd=60
@@ -229,6 +230,7 @@
 2|11583|rush_att=5;rush_yd=16;rec_tgt=1;rec=1;rec_yd=-5
 2|11584|rush_att=17;rush_yd=89;rec_tgt=4;rec=4;rec_yd=1
 2|11586|rush_att=12;rush_yd=79;rec_tgt=1;rec=1;rec_yd=13
+2|11603|rush_att=1;rush_yd=1;rush_td=1;rec_tgt=1;rec=1;rec_yd=8
 2|11620|rec_tgt=4;rec=3;rec_yd=43
 2|11624|rec_tgt=7;rec=5;rec_yd=25;rec_td=1
 2|11625|rec_tgt=12;rec=6;rec_yd=63
@@ -430,6 +432,7 @@
 3|11581|rush_att=4;rush_yd=11;rec_tgt=3;rec=2;rec_yd=7
 3|11584|rush_att=15;rush_yd=46;rec_tgt=4;rec=2;rec_yd=12
 3|11586|rush_att=6;rush_yd=15;rec_tgt=4;rec=2
+3|11603|rec_tgt=9;rec=5;rec_yd=69
 3|11604|rec_tgt=14;rec=10;rec_yd=116;rec_td=1
 3|11620|rec_tgt=6;rec=3;rec_yd=44
 3|11624|rec_tgt=2;rec=2;rec_yd=20
@@ -629,6 +632,7 @@
 4|11581|rush_att=7;rush_yd=13;rec_tgt=5;rec=5;rec_yd=36
 4|11584|rush_att=16;rush_yd=61
 4|11586|rush_att=5;rush_yd=14;rec_tgt=2;rec=1;rec_yd=7
+4|11603|rec_tgt=3;rec=1;rec_yd=12
 4|11604|rec_tgt=11;rec=6;rec_yd=86;rec_td=1
 4|11620|rec_tgt=7;rec=6;rec_yd=94
 4|11624|rec_tgt=7;rec=4;rec_yd=70
@@ -820,6 +824,7 @@
 5|11581|rush_att=10;rush_yd=31;rush_td=2;rec_tgt=2;rec=1;rec_yd=6
 5|11584|rush_att=21;rush_yd=165;rush_td=1;rec_tgt=3;rec=2;rec_yd=10;rec_td=1
 5|11586|rush_att=5;rush_yd=19;rush_td=1;rec_tgt=4;rec=3;rec_yd=53
+5|11603|rec_tgt=5;rec=3;rec_yd=20
 5|11604|rec_tgt=10;rec=8;rec_yd=110;rec_td=1;fum_lost=1
 5|11620|rec_tgt=9;rec=3;rec_yd=40;fum_lost=1
 5|11630|rec_tgt=1
@@ -994,6 +999,7 @@
 6|11581|rush_att=8;rush_yd=10;rec_tgt=1
 6|11584|rush_att=19;rush_yd=46;rec_tgt=3;rec=2;rec_yd=3
 6|11586|rush_att=9;rush_yd=42;rec_tgt=2;rec=2;rec_yd=18;rec_td=1
+6|11603|rec_tgt=4;rec=3;rec_yd=16
 6|11604|rec_tgt=9;rec=4;rec_yd=70
 6|11620|rec_tgt=4;rec=3;rec_yd=39
 6|11624|rec_tgt=7;rec=7;rec_yd=73
@@ -1156,6 +1162,7 @@
 7|11581|rush_att=6;rush_yd=20;rec_tgt=2;rec=2;rec_yd=15
 7|11584|rush_att=24;rush_yd=106;rush_td=2;rec_tgt=2;rec=1;rec_yd=4
 7|11586|rush_att=17;rush_yd=93;rush_td=1;rec_tgt=1;rec=1;rec_yd=8
+7|11603|rush_att=3;rush_yd=4;rec_tgt=5;rec=4;rec_yd=42
 7|11604|rec_tgt=8;rec=6;rec_yd=73
 7|11620|rec_tgt=5;rec=4;rec_yd=69
 7|11624|rec_tgt=6;rec=3;rec_yd=11
@@ -1320,6 +1327,7 @@
 8|11581|rush_att=3;rush_yd=7;rec_tgt=1;rec=1;rec_yd=9
 8|11584|rush_att=27;rush_yd=170;rush_td=1;fum_lost=1
 8|11586|rush_att=11;rush_yd=73;rush_td=1;rec_tgt=1
+8|11603|rec_tgt=5;rec=2;rec_yd=23
 8|11604|rec_tgt=10;rec=7;rec_yd=92;rec_td=2
 8|11620|rec_tgt=6;rec=4;rec_yd=87
 8|11624|rec_tgt=6;rec=3;rec_yd=13
@@ -1490,6 +1498,7 @@
 9|11576|rush_att=8;rush_yd=33;rec_tgt=2;rec=2;rec_yd=21;fum_lost=1
 9|11584|rush_att=20;rush_yd=97;rush_td=2;rec_tgt=5;rec=4;rec_yd=28
 9|11586|rush_att=11;rush_yd=58;rush_td=1;rec_tgt=2
+9|11603|rush_att=3;rush_yd=3;rush_td=1;rec_tgt=4;rec=2;rec_yd=7;rec_td=1
 9|11604|rush_att=1;rush_yd=2;rec_tgt=8;rec=7;rec_yd=111;rec_td=1;fum_lost=1
 9|11620|rec_tgt=7;rec=4;rec_yd=60;rec_td=1
 9|11624|rec_tgt=6;rec=6;rec_yd=48
@@ -1662,6 +1671,7 @@
 10|11576|rush_att=8;rush_yd=40;rec_tgt=1;rec=1;rec_yd=6
 10|11581|rush_att=4;rush_yd=13;rec_tgt=3;rec=3;rec_yd=26
 10|11586|rush_att=17;rush_yd=100;rush_td=1;rec_tgt=4;rec=3;rec_yd=19
+10|11603|rec_tgt=3;rec=3;rec_yd=19
 10|11604|rec_tgt=2;rec=2;rec_yd=18
 10|11624|rec_tgt=3
 10|11625|rec_tgt=8;rec=3;rec_yd=59
@@ -1975,6 +1985,7 @@
 12|11581|rush_att=1;rush_yd=10;rec_tgt=1;rec=1;rec_yd=6
 12|11584|rush_att=15;rush_yd=144;rush_td=2;rec_tgt=2;rec=2;rec_yd=13
 12|11586|rush_att=32;rush_yd=184;rush_td=1;rec_tgt=3;rec=2;rec_yd=21
+12|11603|rec_tgt=6;rec=4;rec_yd=16
 12|11620|rec_tgt=9;rec=6;rec_yd=87;rec_td=2
 12|11624|rec_tgt=3
 12|11625|rec_tgt=4;rec=3;rec_yd=65;rec_td=1
@@ -2156,6 +2167,7 @@
 13|11583|rush_att=2;rush_yd=4;rec_tgt=2;rec=2;rec_yd=4
 13|11584|rush_att=30;rush_yd=85;rec_tgt=3;rec=3;rec_yd=33;rec_td=1
 13|11586|rush_att=19;rush_yd=107;rec_tgt=2;rec=2;rec_yd=3
+13|11603|rush_att=3;rush_yd=2;rush_td=2;rec_tgt=2;rec=1;rec_yd=34
 13|11620|rec_tgt=7;rec=5;rec_yd=129;rec_td=2
 13|11624|rec_tgt=4;rec=3;rec_yd=55
 13|11628|rec_tgt=6;rec=4;rec_yd=48
