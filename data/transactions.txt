@@ -238,6 +238,10 @@
 12|free_agent|complete|4|4017:4|3163:4|2026-11-26T19:34Z
 12|free_agent|complete|9|5844:9|5846:9|2026-11-26T06:51Z
 12|free_agent|complete|9|TB:9|KC:9|2026-11-26T06:48Z
+13|waiver|failed|1|8210:1||2026-12-09T08:12Z
+13|waiver|complete|10|SEA:10|HOU:10|2026-12-09T08:12Z
+13|waiver|complete|10|3163:10|4943:10|2026-12-09T08:12Z
+13|waiver|complete|1|12512:1|13285:1|2026-12-09T08:12Z
 13|free_agent|complete|10|8134:10|12512:10|2026-12-06T16:38Z
 13|free_agent|complete|3|11435:3||2026-12-06T16:37Z
 13|free_agent|complete|4|6130:4|4017:4|2026-12-06T13:31Z
@@ -248,3 +252,4 @@
 13|free_agent|complete|6|13322:6|7600:6|2026-12-02T10:57Z
 13|free_agent|complete|9|5872:9|1373:9|2026-12-02T08:20Z
 13|free_agent|complete|2|BUF:2|NYJ:2|2026-12-02T08:20Z
+14|free_agent|complete|6|9480:6|13322:6|2026-12-09T08:18Z
