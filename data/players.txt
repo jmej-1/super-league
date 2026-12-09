@@ -1735,7 +1735,7 @@
 11802|Tejhaun Palmer|WR|LAC||2|
 11803|Dylan McMahon|OL|LAR|IR|2|
 11804|Mekhi Wingo|DT|DET||2|
-11805|Jamal Hill|LB|JAX||2|
+11805|Jamal Hill|LB|ATL||2|
 11806|Casey Washington|WR|CAR||2|
 11807|Darius Muasau|LB|NE||2|
 11809|Marcellas Dial Jr.|DB|MIA||2|
@@ -2769,7 +2769,7 @@
 13965|Kenneth Harris|CB|IND||0|
 13966|Jacob Rizy|OL|||0|
 13968|Drew Stevens|K|WAS||0|
-13970|Riley Wilson|LB|ARI||0|
+13970|Riley Wilson III|LB|ARI||0|
 13971|Caden Fordham|LB|TB||0|
 13974|Malcolm DeWalt IV|CB|CAR||0|
 13977|DeVonta Smith|CB|CAR||0|
