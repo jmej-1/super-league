@@ -1,6 +1,6 @@
 # live week|teams whose games are final: 
 week=14
-ts=2026-12-08T23:25Z
+ts=2026-12-09T00:01Z
 done=
 prog=
 np=

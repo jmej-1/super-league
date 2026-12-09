@@ -601,7 +601,7 @@
 6782|Chase Young|DE|NO||6|
 6783|Jerry Jeudy|WR|CLE||6|
 6784|Derrick Brown|DT|CAR||6|
-6786|CeeDee Lamb|WR|DAL||6|
+6786|CeeDee Lamb|WR|DAL|Questionable|6|
 6787|Jedrick Wills|OT|ARI||6|OL,OT
 6788|Xavier McKinney|DB|GB||6|
 6790|D'Andre Swift|RB|CHI||6|
@@ -779,7 +779,7 @@
 7571|Rashod Bateman|WR|BAL|Questionable|5|
 7585|Davis Mills|QB|HOU||5|
 7587|Dyami Brown|WR|WAS||5|
-7588|Javonte Williams|RB|DAL||5|
+7588|Javonte Williams|RB|DAL|Questionable|5|
 7591|Justin Fields|QB|KC||5|
 7593|Trey Sermon|RB|ATL|IR|5|
 7594|Chuba Hubbard|RB|CAR||5|
