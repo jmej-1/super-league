@@ -6154,7 +6154,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var one=(!Y&&yrs.length===1)||Y, rows=[], me;
     me=sum(d,3,1); if(me!==null) rows.push(['WAR',pool(3,1),me,function(v){ return (v>0?'+':'')+v.toFixed(1); },'#/players/'+P+'/war/'+id]);
     me=sum(d,1,1); if(me!==null) rows.push(['Points in his starts',pool(1,1),me,fpt,'#/players/'+P+'/pts/'+id]);
-    me=sum(d,7,0); if(me>0) rows.push(['Every point he scored',one&&AGV[P]?AGV[P].slice():pool(7,0),me,fpt,null]);
+    me=sum(d,7,0); if(me>0) rows.push(['Total points',one&&AGV[P]?AGV[P].slice():pool(7,0),me,fpt,null]);
     if(!rows.length) return '';
     var out=rows.map(function(r){
       var L=r[1], v=r[2], lo=Math.min.apply(null,L.concat([v])), hi=Math.max.apply(null,L.concat([v])), sx=function(x){ return hi>lo?(x-lo)/(hi-lo)*100:50; };
