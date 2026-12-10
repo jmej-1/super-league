@@ -2248,7 +2248,7 @@ class Site:
             add("g_choke", 1 - x["low"], pctf(1 - x["low"]), x["lo"], [x["lo"]], o=x["wi"], w=x["w"], u=G_(x["w"], x["wi"], x["lo"]), x=f'lost {fp(sc_[x["lo"]])} to {fp(sc_[x["wi"]])}')   # the same games from the other side
             if x["down"] > 0.05: add("g_blown", x["down"], fp(x["down"]), x["lo"], [x["lo"]], o=x["wi"], w=x["w"], u=G_(x["w"], x["wi"], x["lo"]), x=f'lost {fp(sc_[x["lo"]])} to {fp(sc_[x["wi"]])}')
         # ---- team: season
-        n = len(s.weeks)
+        n = len(s.weeks); TRES_ = defaultdict(list)       # every game result, oldest first: all-time streaks run across seasons
         for r in s.R:
             res = []
             for w in s.weeks:
@@ -2268,6 +2268,20 @@ class Site:
                 if g_ in ch_:
                     wk_ = ch_[g_]; left_ = RS_ - wk_
                     add(key_, -wk_, f"Week {wk_}", r, [r], u=u, x=f"{left_} week{'s' if left_ != 1 else ''} to play" if left_ else "final week")
+            add("s_xw", s_.xw[r], f"{s_.xw[r]:.1f}", r, [r], u=u, x=rec)
+            add("s_lucky", lk, f"{lk:+.1f}", r, [r], u=u, x=f"{rec}, {s_.xw[r]:.1f} xWins")
+            add("s_unlucky", -lk, f"{lk:+.1f}", r, [r], u=u, x=f"{rec}, {s_.xw[r]:.1f} xWins")
+            for key, want in (("s_wstreak", True), ("s_lstreak", False)):
+                best = c = 0; end = 0
+                for k_, x in enumerate(res):
+                    c = c + 1 if x == want else 0
+                    if c > best: best, end = c, k_
+                if best: add(key, best, str(best), r, [r], u=u, x=f"Weeks {s.weeks[end - best + 1]}-{s.weeks[end]}" if best > 1 else f"Week {s.weeks[end]}")
+            for key, want in (("s_unbeat", True), ("s_winless", False)):        # from the first game of the season until the first loss / first win
+                k0 = 0
+                while k0 < len(res) and res[k0] == want: k0 += 1
+                if k0: add(key, k0, f"{k0}-0" if want else f"0-{k0}", r, [r], u=u, x=(f"Weeks 1-{s.weeks[k0 - 1]}" if k0 > 1 else "Week 1") + (", still going" if k0 == len(res) else ""))
+            TRES_[r] += [(yr, w_, x_) for w_, x_ in zip(s.weeks, res)]
         RS_ = s.L.get("regular_season_weeks", 14)
         if s.last >= RS_ and getattr(s_, "stand", None):          # regular season done: the playoff field is set
             P0_ = s.L["playoff_teams"]; inn = s_.stand[:P0_]; outt = s_.stand[P0_:]
@@ -2279,15 +2293,6 @@ class Site:
                 else:
                     add("s_pfmake", -s_.PF[r], fp(s_.PF[r]), r, [r], u=u, x=rec)
                     add("s_pctmake", -s_.W0[r] / n, pct(s_.W0[r] / n), r, [r], u=u, x=rec)
-            add("s_xw", s_.xw[r], f"{s_.xw[r]:.1f}", r, [r], u=u, x=rec)
-            add("s_lucky", lk, f"{lk:+.1f}", r, [r], u=u, x=f"{rec}, {s_.xw[r]:.1f} xWins")
-            add("s_unlucky", -lk, f"{lk:+.1f}", r, [r], u=u, x=f"{rec}, {s_.xw[r]:.1f} xWins")
-            for key, want in (("s_wstreak", True), ("s_lstreak", False)):
-                best = c = 0; end = 0
-                for k_, x in enumerate(res):
-                    c = c + 1 if x == want else 0
-                    if c > best: best, end = c, k_
-                if best: add(key, best, str(best), r, [r], u=u, x=f"Weeks {s.weeks[end - best + 1]}-{s.weeks[end]}" if best > 1 else f"Week {s.weeks[end]}")
         # ---- players
         med = {w: s.pos_median(w) for w in s.weeks}
         # season and career totals: league-wide = the player's whole season (every team he started for);
@@ -2333,12 +2338,20 @@ class Site:
         PC_ = getattr(s_, "_pcred", None) or {}; CL_ = getattr(s_, "_clutch", None) or {}
         PSS_ = defaultdict(float)          # start/sit per player per week: starting him (as a starter) or benching him (on the bench)
         for c_ in s_.startsit()["calls"]:
-            PSS_[(c_["w"], c_["r"], c_["a"] if c_["kind"] == "start" else c_["b"])] += round(c_["v"], 4)     # the same swap seen from both players: an exact tie
+            PSS_[(c_["w"], c_["r"], c_["a"] if c_["kind"] == "start" else c_["b"])] += round(c_["v"], 4)
+        # a straight one-for-one swap is one decision, not two: the single-game record lists it once, under the player who was started
+        st1_ = {(c_["w"], c_["r"], c_["parts"][0]["a"], c_["parts"][0]["b"]) for c_ in s_.startsit()["calls"] if c_["kind"] == "start" and len(c_["parts"]) == 1 and "b" in c_["parts"][0]}
+        SS1_ = {}; SSX_ = set()
+        for c_ in s_.startsit()["calls"]:
+            if c_["kind"] == "sit" and len(c_["parts"]) == 1 and (c_["w"], c_["r"], c_["parts"][0]["a"], c_["b"]) in st1_:
+                SSX_.add((c_["w"], c_["r"], c_["b"])); SS1_[(c_["w"], c_["r"], c_["parts"][0]["a"])] = c_["b"]
         def ss_add(w, r, i, o, a, b):
             v_ = PSS_.get((w, r, i))
             if v_ is None: return
-            for P in PX_(i):
-                add(f"p_ss_{P}", v_, f"{v_:+.1f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b)); add(f"p_sslo_{P}", -v_, f"{v_:+.1f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b))
+            if (w, r, i) not in SSX_:
+                ov_ = SS1_.get((w, r, i)); xo_ = f"Started over {s_.pn(ov_)}" if ov_ else ""
+                for P in PX_(i):
+                    add(f"p_ss_{P}", v_, f"{v_:+.1f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b), x=xo_); add(f"p_sslo_{P}", -v_, f"{v_:+.1f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b), x=xo_)
             for X in (agg_t[(i, r)], agg_p[i]): X["ss"] = X.get("ss", 0.0) + v_; X["ssn"] = X.get("ssn", 0) + 1
         for w in s.weeks:
             scw = s.G[w]["scores"]
@@ -2578,6 +2591,31 @@ class Site:
             add("w_low", lo[r], str(lo[r]), r, [r], u=u)
             add("w_mvp", mvp[r], str(mvp[r]), r, [r], u=u)
             add("m_allmv", ntr[r] + nmv[r], str(ntr[r] + nmv[r]), r, [r], u=um if False else u)
+        # ---- team all-time: every season added up (rates and records over all games); streaks and starts run across seasons
+        for k in ("s_wins", "s_pf", "s_pflow", "s_pa", "s_xw", "s_lucky", "s_unlucky", "s_bentot"):
+            by = defaultdict(list)
+            for e in E_.get(k, []): by[e["e"][1]].append(e)
+            for r, es in by.items():
+                if len(es) == 1: x0 = dict(es[0]); x0["e"] = list(es[0]["e"]); x0["y"] = "all"; E_["c_" + k].append(x0); continue
+                v = sum(e["v"] for e in es); t0 = es[0]["e"][0]
+                tx_ = (f"{v:+.1f}" if t0[:1] in "+-" else fp(abs(v)) if "." in t0 else str(int(round(abs(v)))))
+                E_["c_" + k].append(dict(v=v, e=[tx_, r, "", 0, 0, yr, es[0]["e"][6], f"{len(es)} seasons", round(v, 9)], rs={r}, y="all", only=None))
+        for r, rs_ in TRES_.items():
+            u = s_.turl(r, ""); ng = len(rs_); nw = sum(1 for _, _, x_ in rs_ if x_); rec_ = f"{nw}-{ng - nw}"
+            if ng:
+                E_["c_s_pct"].append(dict(v=nw / ng + ng * 1e-6, e=[pct(nw / ng), r, "", 0, 0, yr, u, rec_, round(nw / ng, 9)], rs={r}, y="all", only=None))
+                E_["c_s_pctlo"].append(dict(v=-nw / ng + ng * 1e-6, e=[pct(nw / ng), r, "", 0, 0, yr, u, rec_, round(-nw / ng, 9)], rs={r}, y="all", only=None))
+            lab = lambda a, b: (f"Week {a[1]}" if a == b else f"Week {a[1]}, {a[0]} to Week {b[1]}, {b[0]}" if a[0] != b[0] else f"Weeks {a[1]}-{b[1]}") + ("" if a[0] != b[0] or a[0] == yr else f", {a[0]}")
+            for key, want in (("c_s_wstreak", True), ("c_s_lstreak", False)):
+                best = []; cur = []
+                for g_ in rs_:
+                    cur = cur + [g_] if g_[2] == want else []
+                    if len(cur) > len(best): best = cur
+                if best: E_[key].append(dict(v=len(best), e=[str(len(best)), r, "", 0, 0, yr, u, lab(best[0], best[-1]) + (", still going" if best[-1] == rs_[-1] else ""), len(best)], rs={r}, y="all", only=None))
+            for key, want in (("c_s_unbeat", True), ("c_s_winless", False)):      # from the franchise's first game
+                k0 = 0
+                while k0 < ng and rs_[k0][2] == want: k0 += 1
+                if k0: E_[key].append(dict(v=k0, e=[f"{k0}-0" if want else f"0-{k0}", r, "", 0, 0, yr, u, lab(rs_[0], rs_[k0 - 1]) + (", still going" if k0 == ng else ""), k0], rs={r}, y="all", only=None))
         # ---- manager all-time totals: each manager's seasons added up (rates averaged). Shown only in the All-time view.
         for k in ("m_gm", "m_trader", "m_draft", "m_waiver", "m_dropcost", "m_eff", "m_treff", "m_wveff", "m_total", "l_eff", "l_bench", "l_over", "w_high", "w_low", "w_mvp", "m_trades", "m_moves", "m_allmv", "m_noshow", "m_ss", "m_sslo"):
             by = defaultdict(list)
@@ -2669,6 +2707,23 @@ class Site:
         F["power"] = (f'<div class="scroll"><table class="pwr" style="min-width:0"><thead><tr><th></th><th>Team</th><th>Power <small class="muted">vs avg team</small></th><th class="r"><span class="lgl">Season avg</span><span class="sml">Avg</span><small class="muted" style="display:block">30%</small></th><th class="r"><span class="lgl">Last 3 weeks</span><span class="sml">Last 3</span><small class="muted" style="display:block">20%</small></th><th class="r"><span class="lgl">Projected</span><span class="sml">Proj</span><small class="muted" style="display:block">50%</small></th></tr></thead><tbody>{"".join(prow)}</tbody></table></div>'
                       '<p class="note">All three columns are points per week. Season avg: every game so far. Last 3 weeks: the three most recent games. Projected: what this roster is projected to score in each game left. Power blends them (30%, 20% and 50%, the percent under each heading) and shows how many points a week that is above or below an average team, so +9.3 means about 9 points a week better than average. Arrows: places above or below where the team sits in the standings.</p>')
         allw = list(s.weeks) + [w for w in s_.weeks_left if w not in s.weeks]
+        pw_ = s.L.get("playoff_week_start", 15); POW = [w for w in range(pw_, pw_ + 3) if w not in s.G]; allw = [w for w in allw if w not in POW]
+        allw += POW
+        def pocards(w):
+            """A playoff week Sleeper hasn't set yet: the bracket as it would be if the season ended today."""
+            sd = {k + 1: r for k, r in enumerate(s_.stand[:s.L["playoff_teams"]])}
+            team = lambda k: (f'<div class="gr">{s_.logo(sd[k], pre, "lg")}<span class="t"><b><span class="muted">{k}.</span> {E(s_.TN(sd[k]))}</b><small>{E(s_.M[sd[k]])}, {s_.rec_str(sd[k])}</small></span></div>')
+            tbd = lambda lab: f'<div class="gr"><span class="t"><b class="muted">{E(lab)}</b></span></div>'
+            card = lambda x, y, foot: f'<a class="gcard fut" href="{pre}playoffs.html">{x}{y}<div class="gf"><span class="tagf">{foot}</span><span>Playoff picture</span></div></a>'
+            if w == pw_:
+                cs = [card(team(3), team(6), "If it ended today"), card(team(4), team(5), "If it ended today"),
+                      card(team(1), tbd("Bye"), "Bye"), card(team(2), tbd("Bye"), "Bye")]
+            elif w == pw_ + 1:
+                cs = [card(team(1), tbd("Winner of 4 vs 5"), "If it ended today"), card(team(2), tbd("Winner of 3 vs 6"), "If it ended today")]
+            else:
+                cs = [card(tbd("Semifinal winner"), tbd("Semifinal winner"), "Championship")]
+            return (f'<p class="intro">{s_.wlab(w)}. Seeds as the standings sit now; the real matchups land here once the regular season ends. '
+                    f'Teams outside the bracket still play, and their games show up here once Sleeper sets them.</p><div class="gcards">{"".join(cs)}</div>')
         def gcard(w, a, b, done):
             if done:
                 sa, sb = s.G[w]["scores"][a], s.G[w]["scores"][b]
@@ -2678,9 +2733,9 @@ class Site:
             sc = lambda r, mu: f'{fp(s_.now_pts(w, r))}<small>Proj {mu:.1f}</small>' if live else f"{mu:.1f}"
             row = lambda r, mu: f'<div class="gr">{s_.logo(r, pre, "lg")}<span class="t"><b>{E(s_.TN(r))}</b><small>{E(s_.M[r])}, {s_.rec_str(r)}</small></span><span class="s p">{sc(r, mu)}</span></div>'
             return f'<a class="gcard fut" href="{s_.gurl(w, a, b, pre)}">{row(a, A[0])}{row(b, B[0])}<div class="gf">{s_.rope(a, b, pa)}</div>{s_.sline(w, a, b)}</a>'
-        opts = "".join(f'<option value="{w}"{" selected" if w == wk0 else ""}>Week {w}{"" if w in s.G else ((" (live)" if s_.wk_live(w) else " (up next)") if w == wk0 else " (upcoming)")}</option>' for w in allw)
-        panels = "".join(f'<div class="wkp" data-w="{w}"><div class="gcards">' +
-                         "".join(gcard(w, a, b, w in s.G) for a, b in s_.game_order(w, s.G[w]["pairs"] if w in s.G else s.fut.get(w, []))) + f"</div>{s_.week_extras(w, pre)}</div>" for w in allw)
+        opts = "".join(f'<option value="{w}"{" selected" if w == wk0 else ""}>{s_.wlab(w)}{"" if w in s.G else ((" (live)" if s_.wk_live(w) else " (up next)") if w == wk0 else " (upcoming)")}</option>' for w in allw)
+        panels = "".join((f'<div class="wkp" data-w="{w}">{pocards(w)}</div>') if w in POW else (f'<div class="wkp" data-w="{w}"><div class="gcards">' +
+                         "".join(gcard(w, a, b, w in s.G) for a, b in s_.sched_order(w, s.G[w]["pairs"] if w in s.G else s.fut.get(w, []))) + f"</div>{s_.week_extras(w, pre)}</div>") for w in allw)
         sched_ui = (f'<div class="wkbar"><button type="button" class="wstep" data-d="-1" aria-label="Previous week">&lsaquo;</button>'
                     f'<label class="wlab"><span class="sr">Week</span><select class="wsel" data-default="{wk0}">{opts}</select></label>'
                     f'<button type="button" class="wstep" data-d="1" aria-label="Next week">&rsaquo;</button></div>{panels}')
@@ -5185,6 +5240,17 @@ class Site:
     def now_str(s_, x):
         return "undrafted" if x["undrafted"] else f'{x["rrd"]}.{x["rslot"]:02d}'
 
+    def sched_order(s_, w, pairs):
+        """Schedule page order (not shown): finished weeks by excitement, live and upcoming weeks closest game first."""
+        s = s_.s
+        if w in s.G:
+            ex = lambda ab: s_.excitement(w, *ab)
+            return sorted(pairs, key=lambda ab: (ex(ab) is None, -(ex(ab) or 0)))
+        def gap(ab):
+            try: return abs(s_.win_p(s_.upcoming(w, ab[0]), s_.upcoming(w, ab[1])) - 0.5)
+            except Exception: return 1.0
+        return sorted(pairs, key=gap)
+
     def game_order(s_, w, pairs):
         """Most important / best game first (not shown on the page).
         Upcoming: what's at stake (playoff, bye and title swings for both teams), then how close it is, then how good both teams are.
@@ -6350,7 +6416,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   window.addEventListener('scroll',function(){tipEl.hidden=true;},{passive:true}); window.addEventListener('hashchange',function(){tipEl.hidden=true;});
   var BOOK={team:[['Single game',[['g_high','Highest score'],['g_low','Lowest score'],['g_hiloss','Highest score in a loss'],['g_lowin','Lowest score in a win'],['g_comb','Most combined points'],['g_bentot','Most bench points'],['g_blow','Biggest blowout'],['g_close','Closest game'],['g_upset','Biggest upset'],['g_down','Biggest deficit overcome'],['g_blown','Biggest lead blown'],['g_improb','Lowest win chance overcome'],['g_choke','Highest win chance lost'],['g_excite','Most exciting game'],['g_dull','Least exciting game'],['g_flips','Most lead changes']]],
       ['Single play',[['t_ppts','Most points'],['t_wpa','Most win probability added'],['t_cpa','Most championship probability added']]],
-      ['Season',[['s_pct','Best record'],['s_pctlo','Worst record'],['s_wins','Most wins'],['s_wstreak','Longest win streak'],['s_lstreak','Longest losing streak'],['s_pf','Most points'],['s_pflow','Fewest points'],['s_pa','Most points against'],['s_xw','Most xWins'],['s_clinch','Earliest playoff clinch'],['s_byecl','Earliest bye clinch'],['s_topcl','Earliest No. 1 seed clinch'],['s_elim','Earliest elimination'],['s_pfmiss','Most points to miss the playoffs'],['s_pfmake','Fewest points to make the playoffs'],['s_pctmiss','Best record to miss the playoffs'],['s_pctmake','Worst record to make the playoffs'],['s_lucky','Luckiest'],['s_unlucky','Unluckiest'],['s_bentot','Most bench points']],1]],
+      ['Season',[['s_pct','Best record'],['s_pctlo','Worst record'],['s_wins','Most wins'],['s_wstreak','Longest win streak'],['s_lstreak','Longest losing streak'],['s_unbeat','Longest perfect start'],['s_winless','Longest winless start'],['s_pf','Most points'],['s_pflow','Fewest points'],['s_pa','Most points against'],['s_xw','Most xWins'],['s_clinch','Earliest playoff clinch'],['s_byecl','Earliest bye clinch'],['s_topcl','Earliest No. 1 seed clinch'],['s_elim','Earliest elimination'],['s_pfmiss','Most points to miss the playoffs'],['s_pfmake','Fewest points to make the playoffs'],['s_pctmiss','Best record to miss the playoffs'],['s_pctmake','Worst record to make the playoffs'],['s_lucky','Luckiest'],['s_unlucky','Unluckiest'],['s_bentot','Most bench points']],1],
+      ['All-time',[['c_s_pct','Best win %'],['c_s_pctlo','Worst win %'],['c_s_wins','Most wins'],['c_s_wstreak','Longest win streak'],['c_s_lstreak','Longest losing streak'],['c_s_unbeat','Longest perfect start'],['c_s_winless','Longest winless start'],['c_s_pf','Most points'],['c_s_pflow','Fewest points'],['c_s_pa','Most points against'],['c_s_xw','Most xWins'],['c_s_lucky','Luckiest'],['c_s_unlucky','Unluckiest'],['c_s_bentot','Most bench points']],1,1]],
     player:[['Single game',[['p_start','Most points'],['p_startlo','Fewest points'],['p_pm','Best PAA'],['p_pmlo','Worst PAA'],['p_war1','Most WAR'],['p_war1lo','Fewest WAR'],['p_gwpa','Most win probability added'],['p_gcpa','Most championship probability added'],['p_ss','Best start/sit decision'],['p_sslo','Worst start/sit decision'],['p_bench','Most points on the bench']]],
       ['Single play',[['p_ppts','Most points'],['p_wpa','Most win probability added'],['p_cpa','Most championship probability added']]],
       ['Season',[['py_pts','Most points'],['py_ptslo','Fewest points'],['py_ppg','Most points per game'],['py_ppglo','Fewest points per game'],['py_ptd','Most passing touchdowns'],['py_std','Most scrimmage touchdowns'],['py_pm','Best PAA'],['py_pmlo','Worst PAA'],['py_war','Most WAR'],['py_warlo','Fewest WAR'],['py_wpa','Most win probability added'],['py_cpa','Most championship probability added'],['py_gmvp','Most game MVPs'],['py_top','Most weeks as the #1 at his position'],['py_wins','Most wins'],['py_loss','Most losses'],['py_wpct','Best win %'],['py_wpctlo','Worst win %'],['py_wstreak','Longest win streak'],['py_lstreak','Longest losing streak'],['py_unbeat','Longest perfect start'],['py_winless','Longest winless start'],['py_luck','Best supporting cast'],['py_unluck','Worst supporting cast'],['py_gs','Most starts'],['py_noshow','Most no-show starts'],['py_ss','Best start/sit decisions'],['py_sslo','Worst start/sit decisions'],['py_ben','Most points on the bench'],['py_benppg','Most points per week on the bench']]],
