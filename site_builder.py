@@ -1448,8 +1448,8 @@ class Site:
                         def cpart(c):
                             if c[0] == "PTS":           # the tiebreaker: points for, settled this week
                                 t, d = c[1], c[4]
-                                tx = ((f"Outscore {E(s_.M[t])} by more than {d:.2f}" if d >= 0 else f"Don't get outscored by {E(s_.M[t])} by {-d:.2f} or more") if c[5]
-                                      else (f"{E(s_.M[t])} outscores you by more than {-d:.2f}" if d <= 0 else f"Don't outscore {E(s_.M[t])} by {d:.2f} or more"))
+                                tx = ((f"Outscore {E(s_.M[t])} by more than {d:.2f}" if d >= 0 else f"Don't get outscored by {E(s_.M[t])} by {-d:.2f}") if c[5]
+                                      else (f"{E(s_.M[t])} outscores you by more than {-d:.2f}" if d <= 0 else f"Don't outscore {E(s_.M[t])} by {d:.2f}"))
                                 return f'<span class="cc ccp">{tx} <small>{pct(c[2])}</small></span>'
                             return f'<span class="cc">{("Win" if c[0] == r else "Loss") if r in c[:2] else E(s_.M[c[1]]) + " loses"}{" (Wk " + str(c[3]) + ")" if H != s_.s.nxt else ""} <small>{pct(c[2])}</small></span>'
                         parts = "<i>+</i>".join(cpart(c) for c in cs)
