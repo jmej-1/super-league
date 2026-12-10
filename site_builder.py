@@ -1402,7 +1402,7 @@ class Site:
                             rw_ = next((c[0] == r for c in cs if t in c[:2] and r in c[:2]), None)
                             if ahead: pp_ = margin_p(w0, r, t, d_, rw_)
                             else: pp_ = 1 - margin_p(w0, r, t, d_, rw_)
-                            if pp_ >= 0.001: rows.append(cs + [("PTS", t, pp_, w0, d_, ahead)])      # a margin no one can realistically reach (162 points) is left off
+                            if pp_ >= 0.001: rows.append(cs if pp_ > 0.999 else cs + [("PTS", t, pp_, w0, d_, ahead)])      # only a margin that's in doubt gets a line part
                         for i in L_:
                             Wv = Wm[i, 0]; rw_ = None
                             for k_, (_, (a, b)) in enumerate(V):
@@ -1443,7 +1443,7 @@ class Site:
                 for g, x in v.items():
                     if x["p"] == 1.0:
                         body.append(f'<p class="cg"><span class="clz cl{lab[g][1]}">{lab[g][1]}</span>{"Already locked in" if g != "out" else "Already eliminated"}</p>'); continue
-                    rows = []; few = x["rows"]                    # every line, each with its own chance of happening
+                    rows = []; few = [cs for cs in x["rows"] if float(np.prod([c[2] for c in cs])) >= 0.001]       # every line with a real chance, each with its own chance
                     for cs in few:
                         def cpart(c):
                             if c[0] == "PTS":           # the tiebreaker: points for, settled this week
