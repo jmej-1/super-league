@@ -107,3 +107,5 @@ w14-preview-jesse-ben|byegame
 w14-preview-harrison-thomas|kickerwatch
 w14-preview-jason-hamish|lastrites
 w14-preview-nick-beck|pride
+w14-waivers|goff
+w14-report-card|grades

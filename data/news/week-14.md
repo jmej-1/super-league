@@ -231,3 +231,113 @@ Beck has a quarterback problem. {p:3294} is on bye with Dallas. The projection a
 Week 5: Nick 109.7, Beck 87.54.
 
 Playoff odds for both teams after this game, whatever happens: rounds to 0.0%.
+=====
+slug: w14-waivers
+url: goff
+type: waivers
+by: dunn
+title: Thomas Dumps Darnold for Goff. Harrison Still Hasn't Called a Kicker.
+dek: Six moves since waivers cleared. Two bubble teams reshuffled, Sammy got turned away at tight end, and the team one win from a bye did nothing at all. Correction on Daniels inside.
+week: 14
+kind: feature
+teams: 10,1,6,5,7,2,8
+date: 2026-12-09 21:45
+---
+## 3:12 a.m. Wednesday
+Waivers clear. Three claims go through. One doesn't.
+
+**{t:10}** claims {p:3163} and cuts {p:4943}. Pull the paper trail. Thomas picked Darnold up on Dec. 2 to replace Kirk Cousins. One start. 6.28 points, on a Monday night when Seattle scored 36. Seven days later, gone. Goff gets Tennessee at home and projects for 18.9.
+
+Same front office, same minute: Seattle's defense in, Houston's out. Seattle gets the Giants.
+
+Read between the lines: Thomas is 6-7, needs to beat Harrison, and is done waiting on anything.
+
+**{t:1}** claims {p:12512} and cuts {p:13285}. Fields lasted one week in Sammy's building. He was a castoff when Sammy got him. Now he's a castoff twice.
+
+The one that didn't go through: Sammy put in a claim for {p:8210}. It failed. With {p:8130} on bye, Sammy needed a tight end.
+
+## 3:18 a.m.
+**{t:6}** grabs {p:9480} and cuts {p:13322}. Roush scored 0.0 last week.
+
+Pull this paper trail too. Strange came to Hamish in the CeeDee Lamb trade. Hamish cut him on Nov. 26 to make room for Geno Smith. Thirteen days later he's starting for the team Hamish has to beat.
+
+## 12:00 p.m.
+**{t:1}**, round two. {p:11603} in, {p:12533} out. Barner plays for Seattle and projects for 5.8. Read between the lines: when the waiver claim fails, you take what's left on the shelf.
+
+## 2:13 p.m.
+**{t:5}** picks up {p:11729} and cuts {p:13286}, a rookie on injured reserve. Roster spot, not a lineup move.
+
+## The phones that didn't ring
+- **{t:7}.** One win from clinching a first-round bye. Still no kicker on the roster, after five weeks without one in the last six. {p:2747} is the best one on the wire. As of 9:45 p.m., he's still there.
+- **{t:2}.** {p:11533} is on bye with Dallas. Jesse hasn't added a kicker either. Same Myers, same wire.
+- **{t:8}.** {p:3294} is on bye. Beck has no other quarterback. The model has him picking up {p:13269}.
+- {p:6804}, the quarterback three front offices could have used, went unclaimed.
+
+## Correction from the 5:15 desk
+Tuesday's preview said {p:11566} was listed as out. As of Wednesday night, he's listed as questionable. Harrison still only has the one quarterback, but he might have one. The model now has Thomas at 56% in that game, down from 57.1%.
+
+Phones are on.
+=====
+slug: w14-report-card
+url: grades
+type: feature
+by: vance
+title: Thirteen Weeks, Ten Managers, Ten Grades. Somebody's Getting an F.
+dek: One week left in the regular season, and it's time somebody said it out loud. Here's how every manager's year went, ranked, graded and ready to be argued about in the group chat.
+week: 14
+kind: feature
+teams: 7,2,1,5,6,3,10,9,4,8
+date: 2026-12-09 22:00
+---
+Thirteen weeks in. Four teams are in, one is out, five are fighting over the rest, and nobody's season is the one they planned in August. Grades are final. Appeals go to Marcus Ortiz, who does the numbers here, and who will tell you I'm wrong in a very calm voice.
+
+## 1. Jesse: A
+The best score of the season, **174.64** in Week 10. The second-most points in the league, 1,531.16, which is 0.44 behind Sammy and in the tiebreaker conversation this week. Zero trades. Twenty-four moves. Josh Allen at 259.9 points and a perfect lineup last week while Hamish was starting a guy in a hoodie.
+
+And here's the part that'll make the chat light up: after Wednesday's injury news, Jesse is now the **title favorite at 24.9%**. Two days ago it was 12.9%. Brock Bowers and Parker Washington went from out to questionable, and that's most of the difference.
+
+The only thing between him and an A-plus is Ben on Sunday. Win and the bye is his 89.5% of the time. Lose and it's zero.
+
+## 2. Harrison: A-minus
+First place. 9-4. One trade all year. {p:4034} with 245.1 points of the season's heavy lifting.
+
+The minus is earned. Six weeks out of seven without a kicker. I've never seen anything like it. He's also the luckiest team in the league: two more wins than an average schedule would've given him. He'll tell you that's skill. It's not. It's also a win, and they count.
+
+## 3. Sammy: B-plus
+The villain gets a B-plus and I'll defend it. Most points in the league. Eight trades, more than anyone. {p:6770} with 281.6. He built the scariest roster in the league by picking through everybody else's trash, and I respect a man with a system.
+
+But Week 13 happened. 92.3% to win and he lost to Jason. Bye odds went from 84.5% to 33.7% in a weekend. Now he needs Zack, the best roster by projection this week, and even a win doesn't guarantee anything. Sammy, buddy: the grade could still drop.
+
+## 4. Jason: B
+7-6, in the playoffs 87.8% of the time, with a points total that's eighth in the league. {p:9221}: **325.4 points**, the most by any player on any roster, and the reason this team exists. Jason also beat the 92.3% favorite last week with the lowest winning score in league history. Is that a good team? No. Is it a lucky one? Ask Sammy.
+
+## 5. Ben: B-minus
+8-5 and in. Also 8-5 with the fewest points of the four teams already in, 1,369.12, and an expected-wins number of 7.0. The league had to vote on his lineup last week. The vote changed his score by 7.9 and changed his result by nothing.
+
+He's also scored more than Jesse in two of the last three weeks. If he beats him Sunday, I'll bump him a letter. Out loud. On the radio.
+
+## 6. Zack: B-minus
+The most interesting team in the league and I hate saying it because Ortiz said it first. Third in points. 6-7. The unluckiest team in the league, 1.7 wins below expected. First in the power rankings. **Most likely to win the whole thing from outside the top four**: 19.1% for the title, and 25% if he beats Sammy.
+
+And then the trade. Caleb Williams and Rome Odunze to Nick for Justin Jefferson, and the Bears beat him with them six days later. If Zack misses the playoffs by one game, we will all remember why.
+
+## 7. Thomas: C
+6-7 and alive, 34.2%, and the favorite against Harrison on Sunday. He traded away Jaxon Smith-Njigba, who's still the top scorer this roster has ever had, 223.7 points. Goff will be his third starting quarterback in four weeks. Cousins, Darnold, now Goff. Thomas, buddy, if you win Sunday I'm taking back the C. I'm not saying what I'm giving you instead.
+
+## 8. Hamish: C-plus
+Higher than Thomas and lower in the standings. That's how grades work when you go from 1-6 to a play-in game. Four of five after Week 7. The comeback was the story of the year. Then he started Tee Higgins after Cincinnati made him inactive, lost to Jesse, and fell under 0.1%.
+
+My favorite team in the league. The grade's for the comeback. The minus is for the hoodie.
+
+## 9. Nick: D
+5-8. Expected wins 3.9, which means Nick has been lucky and still finished ninth. He did win the Zack trade and he did beat Zack with it. That's the D. Without it, there's a lower letter.
+
+## 10. Beck: F
+3-10, eliminated in Week 12, the earliest anybody has been knocked out. {p:3294} carried this team for 271.1 points and he's on bye in the final week. Beck's projection this week depends on picking up a rookie quarterback off the wire. Carnell Tate put up the best game a rookie receiver has ever had in this league, in a loss.
+
+Beck, buddy. It's an F. It's an F with one great Sunday from a rookie, which is the kind of F that turns into a C next year.
+
+## The ranking that matters
+1. Jesse. 2. Harrison. 3. Zack. 4. Sammy. 5. Jason. 6. Thomas. That's the six I'd want, in that order, and it's not the six the standings will give us. Sunday decides who I'm wrong about.
+
+**Vance's Verdict:** Jesse and Harrison get the byes, Zack gets in, Thomas doesn't, and the group chat spends the whole Wild Card round arguing about these grades.
