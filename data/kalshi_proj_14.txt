@@ -1,5 +1,5 @@
 # player_id|Kalshi-based projected league points|kickoff (Week 14; Sleeper stat line with Kalshi prop expectations swapped in)
-10213|-6.19|2026-12-13T21:05Z
+10213|6.0|2026-12-13T21:05Z
 10218|5.92|2026-12-13T18:00Z
 10226|4.0|2026-12-13T18:00Z
 10229|8.73|2026-12-13T18:00Z
