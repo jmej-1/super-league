@@ -301,7 +301,7 @@ The only thing between him and an A-plus is Ben on Sunday. Win and the bye is hi
 ## 2. Harrison: A-minus
 First place. 9-4. One trade all year. {p:4034} with 245.1 points of the season's heavy lifting.
 
-The minus is earned. Six weeks out of seven without a kicker. I've never seen anything like it. He's also the luckiest team in the league: two more wins than an average schedule would've given him. He'll tell you that's skill. It's not. It's also a win, and they count.
+The minus is earned. Five of the last six weeks without a kicker. I've never seen anything like it. He's also the luckiest team in the league: two more wins than an average schedule would've given him. He'll tell you that's skill. It's not. It's also a win, and they count.
 
 ## 3. Sammy: B-plus
 The villain gets a B-plus and I'll defend it. Most points in the league. Eight trades, more than anyone. {p:6770} with 281.6. He built the scariest roster in the league by picking through everybody else's trash, and I respect a man with a system.
@@ -327,7 +327,7 @@ And then the trade. Caleb Williams and Rome Odunze to Nick for Justin Jefferson,
 ## 8. Hamish: C-plus
 Higher than Thomas and lower in the standings. That's how grades work when you go from 1-6 to a play-in game. Four of five after Week 7. The comeback was the story of the year. Then he started Tee Higgins after Cincinnati made him inactive, lost to Jesse, and fell under 0.1%.
 
-My favorite team in the league. The grade's for the comeback. The minus is for the hoodie.
+My favorite team in the league. The plus is for the comeback. The hoodie cost him the B.
 
 ## 9. Nick: D
 5-8. Expected wins 3.9, which means Nick has been lucky and still finished ninth. He did win the Zack trade and he did beat Zack with it. That's the D. Without it, there's a lower letter.
