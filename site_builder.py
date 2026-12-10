@@ -3144,6 +3144,7 @@ class Site:
         pl = lambda x: f'<b class="nw">{s_.pa(x["i"], nm(x["i"]))}</b><small>{fp(x["p"])} pts, {x["pm"]:+.1f}</small>'
         sched = []; WT_ = s_.week_team_awards(); SSW_ = s_.startsit()["wk"]
         def wtags(w):
+            return ""          # no weekly chips on the schedule rows
             t_ = WT_.get(w)
             if not t_: return ""
             L_ = [n_ for n_, ok_ in (("High score", t_["hi"] == r), ("Low score", t_["lo"] == r), ("Upset of the week", t_["up"] == r),
@@ -3436,9 +3437,14 @@ class Site:
                     f'<div class="herostats"><span><b>{s_.rec_str(r)}</b>record</span>'
                     f'<span><b>{len(seasons)}</b>season{"" if len(seasons) == 1 else "s"}</span><span><b>{s_.xw[r]:.1f}</b>xWins</span><span><b>{lk:+.1f}</b>luck</span></div>'
                     f'</div></section>')
+        mvw_ = defaultdict(float); mvg_ = Counter()            # team MVP for the season: the most WAR in his starts for this team (WAR compares across positions)
+        for x in s_.starts_pm(s):
+            if x["r"] == r and x["w"] <= s.L.get("regular_season_weeks", 14): mvw_[x["i"]] += x["war"]; mvg_[x["i"]] += 1
+        tmvp_ = max(mvw_, key=lambda i: mvw_[i]) if mvw_ else None
+        mvchip_ = (f'<a class="hsl" href="{pre}player/{tmvp_}.html" title="Most WAR in his starts for this team: {mvg_[tmvp_]} starts"><b>{E(s.nm(tmvp_))}</b>team MVP, {mvw_[tmvp_]:+.2f} WAR</a>' if tmvp_ else "")
         hero_yr = (f'<section class="field"><div class="wrap"><a class="back" href="../teams.html">All teams</a>'
                    f'<div class="hero">{s_.logo(r, pre, "lgh")}<div><h1>{E(s_.TN(r))}</h1><div class="sub">{E(M[r])}, {yr}{(", formerly " + " / ".join(E(o) for o in dict.fromkeys(reversed([o for ts, rr, o, n_ in s_.name_hist() if rr == r and o and o != s_.TN(r)])))) if any(rr == r for _, rr, *__ in s_.name_hist()) else ""}</div></div></div>'
-                   f'<div class="herostats"><span><b>{s_.rec_str(r)}</b>record</span><a class="hsl" href="{pre}standings.html" data-goto="stand" data-sv="points"><b>{s_.xw[r]:.1f}</b>xWins</a><a class="hsl" href="{pre}standings.html"><b>{ordn(st_rk)}</b>standings</a><a class="hsl" href="{pre}standings.html" data-goto="power"><b>{ordn(pw_k)}</b>power</a><a class="hsl" href="{pre}playoffs.html"><b>{pct(o["po"])}</b>playoffs</a><a class="hsl" href="{pre}playoffs.html"><b>{pct(o["ti"])}</b>title</a></div>'
+                   f'<div class="herostats"><span><b>{s_.rec_str(r)}</b>record</span><a class="hsl" href="{pre}standings.html" data-goto="stand" data-sv="points"><b>{s_.xw[r]:.1f}</b>xWins</a><a class="hsl" href="{pre}standings.html"><b>{ordn(st_rk)}</b>standings</a><a class="hsl" href="{pre}standings.html" data-goto="power"><b>{ordn(pw_k)}</b>power</a><a class="hsl" href="{pre}standings.html"><b>{pct(o["po"])}</b>playoffs</a><a class="hsl" href="{pre}playoffs.html"><b>{pct(o["ti"])}</b>title</a>{mvchip_}</div>'
                    f'</div></section>')
         byseason = (f'<div class="scroll"><table><thead><tr><th>Season</th><th>Team</th><th class="c">Record</th><th class="r">Points</th><th class="r">xWins</th><th class="r">Luck</th><th class="c">Finish</th></tr></thead><tbody>'
                     + "".join(f'<tr><td><a class="go" href="{tu}#{y}">{y}</a></td><td><b>{E(s_.TN(r))}</b></td><td class="c big">{s_.rec_str(r)}</td><td class="r">{s_.PF[r]:.1f}</td>'
