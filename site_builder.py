@@ -1344,34 +1344,73 @@ class Site:
             prob = np.ones(2 ** n)
             for k in range(n): bit = (I >> k) & 1; prob *= np.where(bit == 1, pa[k], 1 - pa[k])
             out = {}
+            fin_ = H == RS and not Rg                          # the last week: a tie on wins goes to points for, so say what margin settles it
+            PF_ = {x: float(s_.PF.get(x, 0.0)) for x in R} if fin_ else {}
+            def margin_p(w, r, t, d, rwon):      # chance r's score this week beats t's by more than d (given who won, if they play each other)
+                try:
+                    (ma, sa), (mb, sb) = s_.upcoming(w, r), s_.upcoming(w, t); sd_ = math.hypot(sa, sb) or 1e-9; mu_ = ma - mb
+                    p_ = 1 - ncdf((d - mu_) / sd_)
+                    if rwon is None: return p_
+                    pw_ = 1 - ncdf(-mu_ / sd_) if rwon else ncdf(-mu_ / sd_)
+                    if rwon: return min(1.0, (1 - ncdf((max(d, 0) - mu_) / sd_)) / pw_) if pw_ > 0 else 0.0
+                    return max(0.0, ((1 - ncdf((d - mu_) / sd_)) - (1 - ncdf(-mu_ / sd_))) / pw_) if d < 0 and pw_ > 0 else 0.0
+                except Exception: return 0.5
+            def cover_rows(fok, needset, mine):
+                imps = []                                   # (mask, value): results fixed by mask, the rest either way
+                for m in range(1, 2 ** n):
+                    bad = set(((I & m)[~fok]).tolist()); good = set(((I & m)[fok]).tolist()) - bad
+                    imps += [(m, v) for v in good]
+                prime = [(m, v) for m, v in imps if not any(m2 != m and (m2 & m) == m2 and (v & m2) == v2 for m2, v2 in imps)]
+                need = set(needset); cover = []
+                while need and prime:
+                    m, v = max(prime, key=lambda t: (len([i for i in need if (i & t[0]) == t[1]]), -bin(t[0]).count("1"), mine is not None and bool(t[0] >> mine & 1)))
+                    if not [i for i in need if (i & m) == v]: break
+                    cover.append((m, v)); need -= {i for i in need if (i & m) == v}
+                rows = []
+                for m, v in cover:
+                    cs = []
+                    for k in range(n):
+                        if m >> k & 1:
+                            w, (a, b) = V[k]; win = a if v >> k & 1 else b
+                            cs.append((win, b if win == a else a, pa[k] if win == a else 1 - pa[k], w))
+                    cs.sort(key=lambda c: (c[3], r not in c[:2]))
+                    rows.append(cs)
+                return rows
             for r in R:
                 me = Wm[:, :, ix[r]:ix[r] + 1]; hi = (Wm > me).sum(2) + 1; lo = (Wm >= me).sum(2)
                 goals = {"bye": (lo <= B_).all(1), "po": (lo <= P_).all(1), "out": (hi > P_).all(1)}
+                mine = next((k for k, (_, g) in enumerate(V) if r in g), None)
                 res = {}
                 for gn, f in goals.items():
-                    if not f.any(): continue
+                    # outcomes where it comes down to points for against exactly one team tied on wins
+                    tie_ = defaultdict(list)
+                    if fin_:
+                        C_ = B_ if gn == "bye" else P_
+                        for i in I[~f]:
+                            Wv = Wm[i, 0]; mw = Wv[ix[r]]; A_ = int((Wv > mw).sum()); T_ = [x for x in R if x != r and Wv[ix[x]] == mw]
+                            if len(T_) != 1: continue
+                            if gn in ("bye", "po") and A_ + 1 <= C_ < A_ + 2: tie_[(T_[0], 1)].append(int(i))      # in if he finishes ahead of t on points
+                            if gn == "out" and A_ + 1 <= P_ < A_ + 2: tie_[(T_[0], 0)].append(int(i))              # out if t finishes ahead of him
+                    if not f.any() and not tie_: continue
                     if f.all(): res[gn] = {"p": 1.0, "rows": []}; continue
-                    imps = []                                   # (mask, value): results fixed by mask, the rest either way
-                    for m in range(1, 2 ** n):
-                        bad = set(((I & m)[~f]).tolist()); good = set(((I & m)[f]).tolist()) - bad
-                        imps += [(m, v) for v in good]
-                    prime = [(m, v) for m, v in imps if not any(m2 != m and (m2 & m) == m2 and (v & m2) == v2 for m2, v2 in imps)]
-                    need = set(I[f].tolist()); cover = []
-                    mine = next((k for k, (_, g) in enumerate(V) if r in g), None)
-                    while need:
-                        m, v = max(prime, key=lambda t: (len([i for i in need if (i & t[0]) == t[1]]), -bin(t[0]).count("1"), mine is not None and bool(t[0] >> mine & 1)))
-                        cover.append((m, v)); need -= {i for i in need if (i & m) == v}
-                    rows = []
-                    for m, v in cover:
-                        cs = []
-                        for k in range(n):
-                            if m >> k & 1:
-                                w, (a, b) = V[k]; win = a if v >> k & 1 else b
-                                cs.append((win, b if win == a else a, pa[k] if win == a else 1 - pa[k], w))
-                        cs.sort(key=lambda c: (c[3], r not in c[:2]))
-                        rows.append(cs)
+                    rows = cover_rows(f, I[f].tolist(), mine) if f.any() else []
+                    ptot = float(prob[f].sum())
+                    for (t, ahead), L_ in tie_.items():
+                        okm = f.copy(); okm[L_] = True
+                        d_ = PF_[t] - PF_[r]                     # he needs to outscore t this week by more than this (to be ahead), or t him (to be out)
+                        for cs in cover_rows(okm, L_, mine):
+                            rw_ = next((c[0] == r for c in cs if t in c[:2] and r in c[:2]), None)
+                            if ahead: pp_ = margin_p(w0, r, t, d_, rw_)
+                            else: pp_ = 1 - margin_p(w0, r, t, d_, rw_)
+                            if pp_ < 0.001: continue                      # a margin that won't happen: no line
+                            rows.append(cs if pp_ > 0.999 else cs + [("PTS", t, pp_, w0, d_, ahead)])    # a margin that can't realistically be missed isn't worth a line
+                        for i in L_:
+                            Wv = Wm[i, 0]; rw_ = None
+                            for k_, (_, (a, b)) in enumerate(V):
+                                if {a, b} == {r, t}: rw_ = (a == r) == bool(i >> k_ & 1)
+                            pp_ = margin_p(w0, r, t, d_, rw_); ptot += float(prob[i]) * (pp_ if ahead else 1 - pp_)
                     rows.sort(key=lambda cs: -float(np.prod([c[2] for c in cs])))
-                    res[gn] = {"p": float(prob[f].sum()), "rows": rows}
+                    res[gn] = {"p": ptot, "rows": rows}
                 if res: out[r] = res
             s_._cd.append((H, out))
         return s_._cd
@@ -1407,7 +1446,14 @@ class Site:
                         body.append(f'<p class="cg"><span class="clz cl{lab[g][1]}">{lab[g][1]}</span>{"Already locked in" if g != "out" else "Already eliminated"}</p>'); continue
                     rows = []; few = [cs for cs in x["rows"] if float(np.prod([c[2] for c in cs])) >= 0.005] or x["rows"][:1]
                     for cs in few[:6]:
-                        parts = "<i>+</i>".join(f'<span class="cc">{("Win" if c[0] == r else "Loss") if r in c[:2] else E(s_.M[c[1]]) + " loses"}{" (Wk " + str(c[3]) + ")" if H != s_.s.nxt else ""} <small>{pct(c[2])}</small></span>' for c in cs)
+                        def cpart(c):
+                            if c[0] == "PTS":           # the tiebreaker: points for, settled this week
+                                t, d = c[1], c[4]
+                                tx = ((f"Outscore {E(s_.M[t])} by more than {d:.2f}" if d >= 0 else f"Don't get outscored by {E(s_.M[t])} by {-d:.2f} or more") if c[5]
+                                      else (f"{E(s_.M[t])} outscores you by more than {-d:.2f}" if d <= 0 else f"Don't outscore {E(s_.M[t])} by {d:.2f} or more"))
+                                return f'<span class="cc ccp">{tx} <small>{pct(c[2])}</small></span>'
+                            return f'<span class="cc">{("Win" if c[0] == r else "Loss") if r in c[:2] else E(s_.M[c[1]]) + " loses"}{" (Wk " + str(c[3]) + ")" if H != s_.s.nxt else ""} <small>{pct(c[2])}</small></span>'
+                        parts = "<i>+</i>".join(cpart(c) for c in cs)
                         rows.append(f'<li class="cr">{parts}</li>')
                     more = len(x["rows"]) - len(few[:6])
                     if more: rows.append(f'<li class="cr cmore">plus {more} long-shot way{"s" if more != 1 else ""}</li>')
@@ -1422,7 +1468,7 @@ class Site:
         tg = f'<div class="rtog chips ctog" role="group" aria-label="Clinch week">{"".join(tabs)}</div>' if len(tabs) > 1 else ""
         js = ""
         return (f'<section id="clinch"><h2>Clinch scenarios <small>live: finished games drop out, odds update as games go</small></h2>{tg}{"".join(panes)}'
-                f'<p class="note">Each line is a set of results that locks it in; any one line is enough. The percent next to a result is that game\'s live win chance. Ties on wins go to points for, which can still swing, so a line only counts if it holds even in the worst case.</p></section>{js}')
+                f'<p class="note">Each line is a set of results that locks it in; any one line is enough. The percent next to a result is that game\'s live win chance. Ties on wins go to points for: when a tie is all that\'s left, the line says the margin needed this week. Otherwise a line only counts if it holds even in the worst case.</p></section>{js}')
 
     def stakes_html(s_, pre):
         """This week, for every team: its playoff, bye and title odds with a win and with a loss."""
