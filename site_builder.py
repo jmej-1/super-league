@@ -2443,6 +2443,7 @@ class Site:
         def fa_pts(i):          # points he scored in weeks he was on nobody's roster
             w_ = [w for w in s.weeks if i not in ROW_[w] and i in getattr(s, "NP", {}).get(w, {})]
             return sum(s.NP[w][i] for w in w_), len(w_)
+        STW_ = {(w, i): r for w in s.weeks for r, d in s.W[w].items() for i, _ in d["S"] if i != "0"}       # who started him each week
         def tot(i, r, rs, X, n1, only):
             u = f"player/{i}.html"; g_ = X["g"]; pts_ = X["pts"]; gw_ = g_ - X.get("gl", 0)     # W-L only from finished weeks
             for P in PX_(i):
@@ -2451,7 +2452,8 @@ class Site:
                     rs_st = [t_ for t_, c_ in X["by"].most_common() if c_ > 0] or [r]       # starting records: only the teams that started him
                     rs_bn = [t_ for t_, _ in X["by"].most_common()] or [r]                     # bench records: every team he sat on
                     if only == "T": rs_st = rs_bn = [r]
-                    A = lambda k, v, t, x, tb=0.0, sq="seq": add(f"{pre_}_{k}_{P}", v, t, r, rs_bn if sq == "bseq" else rs_st, p=i, u=u, x=x, only=only, nfl=s_.nfl_seq(X, i, sq), tb=tb)
+                    A = lambda k, v, t, x, tb=0.0, sq="seq", rs=None: add(f"{pre_}_{k}_{P}", v, t, (rs or [r])[0] if rs else r, rs or (rs_bn if sq == "bseq" else rs_st), p=i, u=u, x=x, only=only, nfl=s_.nfl_seq(X, i, sq), tb=tb)
+                    tms_ = lambda wks: list(dict.fromkeys(STW_[(w_, i)] for w_ in wks if (w_, i) in STW_)) if only != "T" else [r]     # only the teams that started him in those weeks
                     if g_:
                         gp = g_ * 1e-6          # totals: a tie is a tie (listed fewer starts first). Rates: a tie goes to more games played
                         A("pts", pts_, fp(pts_), f"{g_} starts", tb=-g_); A("pm", round(X["pm"], 1), f"{X['pm']:+.1f}", f"{g_} starts"); A("war", round(X["war"], 2), f"{X['war']:+.2f}", f"{g_} starts")   # equal as shown = a tie
@@ -2493,10 +2495,10 @@ class Site:
                                 run_.append((w_, rr_))
                             if run_:
                                 wn_ = sum(1 for _, v in run_ if v == 1); ls_ = sum(1 for _, v in run_ if v == 0); ti_ = len(run_) - wn_ - ls_
-                                A(k_, len(run_), f"{wn_}-{ls_}" + (f"-{ti_}" if ti_ else ""), wk_span([w_ for w_, _ in run_]) + ("" if len(run_) < len(rs_) else ", still going"))
+                                A(k_, len(run_), f"{wn_}-{ls_}" + (f"-{ti_}" if ti_ else ""), wk_span([w_ for w_, _ in run_]) + ("" if len(run_) < len(rs_) else ", still going"), rs=tms_([w_ for w_, _ in run_]))
                         for k_, want_ in (("wstreak", 1), ("lstreak", 0)):
                             ws_ = streak_(want_)
-                            if len(ws_) >= 2: A(k_, len(ws_), str(len(ws_)), wk_span(ws_))
+                            if len(ws_) >= 2: A(k_, len(ws_), str(len(ws_)), wk_span(ws_), rs=tms_(ws_))
                         if gw_:                         # supporting cast is a total: no minimum
                             lk_ = X["wins"] - X["xw"]; lx_ = f"{wl_} in his starts, {X['xw']:.1f} from his own play"
                             A("luck", lk_, f"{lk_:+.1f}", lx_, tb=-g_); A("unluck", -lk_, f"{lk_:+.1f}", lx_, tb=-g_)
@@ -6229,7 +6231,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var strip='<div class="hrstrip"><div><b>'+n1+'</b><span>Records set</span></div><div><b>'+c1('team')+'</b><span>Team</span></div><div><b>'+c1('mgr')+'</b><span>Manager</span></div><div><b>'+c1('player')+'</b><span>Player</span></div><div><b>'+(rows.length-n1)+'</b><span>Top 3</span></div></div>';
     var row=function(m,inG){ var sub=(inG?'':esc(m.who))+(m.sh?'<i class="hrtie">'+m.sh+'-way tie</i>':'');      // the medal says the rank; the line under says who
       var tags=m.also.map(function(t){ return '<a class="hrx" href="'+t.href+'">'+esc(t.lab)+'</a>'; }).join('');
-      return '<div class="hrr hrw '+rtone(m.lab)+'" data-rk="'+m.rk+'"><span class="hrn"><a class="hrm" href="'+m.href+'"><b>'+esc(m.lab)+'<span class="hrty">'+m.ty+'</span></b></a>'+(sub||tags?'<span class="hrsub">'+(sub?'<small>'+sub+'</small>':'')+tags+'</span>':'')+'</span><a class="hrv" href="'+m.href+'">'+esc(m.val)+'</a></div>'; };
+      return '<div class="hrr hrw '+rtone(m.lab,m.bk==='player')+'" data-rk="'+m.rk+'"><span class="hrn"><a class="hrm" href="'+m.href+'"><b>'+esc(m.lab)+'<span class="hrty">'+m.ty+'</span></b></a>'+(sub||tags?'<span class="hrsub">'+(sub?'<small>'+sub+'</small>':'')+tags+'</span>':'')+'</span><a class="hrv" href="'+m.href+'">'+esc(m.val)+'</a></div>'; };
     var units=function(R){ var byP={}, U=[];
       R.forEach(function(r){ var k=r.p?r.perf.split('|')[1]:null; if(k){ if(!byP[k]){ byP[k]={g:[]}; U.push(byP[k]); } byP[k].g.push(r); } else U.push({g:[r]}); });
       U.forEach(function(u){ u.g.sort(function(a,b){ return (a.rk-b.rk)||(a.o-b.o); }); u.rk=u.g[0].rk; u.o=u.g[0].o; });
@@ -6237,7 +6239,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       return U.map(function(u){ if(u.g.length===1) return row(u.g[0]);
         return '<details class="hrgp" open><summary><span class="hrn"><b>'+esc(u.g[0].who)+'</b></span><i class="hrchev" aria-hidden="true"></i></summary><div class="hrgl">'+u.g.map(function(r){ return row(r,1); }).join('')+'</div></details>'; }).join(''); };
     var box=function(bk,lab){ var R=rows.filter(function(r){return r.bk===bk;}); if(!R.length) return '';
-      return '<details class="hrbox" open><summary><span>'+lab+'</span><b>'+R.length+'</b><i class="hrchev" aria-hidden="true"></i></summary><div class="hrbi"><div class="hrl">'+units(R)+'</div></div></details>'; };
+      var inner=[['rg','Highs'],['rb','Lows'],['rn','Other']].map(function(t){ var K=R.filter(function(x){ return rtone(x.lab,bk==='player')===t[0]; });
+        return K.length?'<div class="hrtn '+t[0]+'"><span>'+t[1]+'</span><b>'+K.length+'</b></div>'+units(K):''; }).join('');       // the last split: highs, then lows
+      return '<details class="hrbox" open><summary><span>'+lab+'</span><b>'+R.length+'</b><i class="hrchev" aria-hidden="true"></i></summary><div class="hrbi"><div class="hrl">'+inner+'</div></div></details>'; };
     return '<section class="hrsec grec"><h2>'+title+'</h2>'+strip+toneStrip(rows.filter(function(r){return r.rk===1;}).map(function(r){ return rtone(r.lab); }))+box('team','Team records')+box('mgr','Manager records')+box('player','Player records')+'</section>';
   }
   // points, PAA and WAR for the same season or career are one feat on a player page: one row, the others as tags under it
