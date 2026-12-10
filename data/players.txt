@@ -196,7 +196,7 @@
 2471|Michael Burton|RB|CLE|IR|11|
 2505|Darren Waller|TE|CAR|Questionable|11|
 2525|Bobby Hart|T|SEA||11|OL,OT
-2543|Trent Brown|OL|HOU|Questionable|11|OL,OT
+2543|Trent Brown|OL|HOU|Doubtful|11|OL,OT
 2592|Grady Jarrett|DT|CHI||11|
 2617|Alex Singleton|LB|DEN||11|
 2747|Jason Myers|K|SEA||11|
