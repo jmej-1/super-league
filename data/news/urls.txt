@@ -109,3 +109,4 @@ w14-preview-jason-hamish|lastrites
 w14-preview-nick-beck|pride
 w14-waivers|goff
 w14-report-card|grades
+w14-award-races|races
