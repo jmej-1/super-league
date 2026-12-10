@@ -1,0 +1,35 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: list
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request
+          B = "https://api.elections.kalshi.com/trade-api/v2"
+          def g(u):
+              for k in range(5):
+                  try:
+                      time.sleep(0.3); return json.load(urllib.request.urlopen(urllib.request.Request(B+u, headers={"User-Agent": "Mozilla/5.0"}), timeout=40))
+                  except Exception as e: time.sleep(2*(k+1)); err=e
+              return {"ERR": str(err)}
+          d = g("/series?category=Sports")
+          ss = d.get("series") or []
+          print("===NSERIES", len(ss))
+          for x in ss:
+              t = x.get("ticker",""); ti = x.get("title","")
+              if "NFL" in t.upper() or "NFL" in ti.upper() or "football" in ti.lower():
+                  print("SER", t, "|", ti)
+          # one recent game's markets across every series that matches the event
+          for ser in ["KXNFLGAME","KXNFLTOTAL","KXNFLSPREAD","KXNFLTEAMTOTAL","KXNFLTURNOVERS","KXNFLSACKS","KXNFLDEFTD","KXNFLFIRSTTD"]:
+              e = g(f"/events?series_ticker={ser}&limit=3&status=settled")
+              evs = e.get("events") or []
+              print("===", ser, len(evs), (e.get("ERR") or ""))
+              for ev in evs[:1]:
+                  m = g(f"/markets?event_ticker={ev['event_ticker']}&limit=50")
+                  for mk in (m.get("markets") or [])[:12]:
+                      print("  ", mk.get("ticker"), "|", mk.get("title"), "|", mk.get("yes_sub_title"), "|", mk.get("result"))
+          PY

@@ -238,10 +238,10 @@ type: waivers
 by: dunn
 pin: yes
 title: Week 14 Waivers: Thomas Upgrades at Quarterback, Jesse Adds Woody Marks
-dek: Seven completed moves and one failed claim since Tuesday night, plus the release that put Quinshon Judkins on the wire. Most of the moves are about this Sunday. A couple are about the weeks after it.
+dek: Eight completed moves and one failed claim since Tuesday night, plus the release that put Quinshon Judkins on the wire. Most of the moves are about this Sunday. A couple are about the weeks after it.
 week: 14
 kind: feature
-teams: 10,1,6,9,5,2,7,8
+teams: 10,1,6,9,5,2,3,7,8
 date: 2026-12-09 22:30
 ---
 Waivers cleared at 3:12 a.m. Wednesday, and free agency stayed active through the evening. Here is every move, and the most likely reasoning behind each one.
@@ -268,6 +268,9 @@ Strange has been around. He went to Hamish in the CeeDee Lamb trade on Nov. 17, 
 
 ## Jesse: Woody Marks
 Late Wednesday, {t:2} added {p:12474} and released {p:11533}, whose Cowboys are on bye. With David Montgomery out for the season, Marks has the clearest path to a starting role in Houston. He projects for 10.5 this week and about 10.5 to 11 a week through Week 17. He was the most-projected running back available.
+
+## Zack: a running back swap
+At 10:39 p.m. Wednesday, {t:3} added {p:11579} and released {p:11435}. Wilson is listed as questionable. Estime projects for 8.2 this week, about three points more than Wilson. For a team that needs a win over Sammy to lock in a playoff spot, a healthier bench option is the safer bet.
 
 ## No moves
 - **{t:7}** has not added a player this week. Harrison clinches a bye with a win over Thomas. {p:11566} is listed as questionable, and Harrison may be waiting on that before he uses a roster spot.
