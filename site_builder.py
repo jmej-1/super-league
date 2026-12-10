@@ -6300,7 +6300,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   var RNEU=/in a win|to make the playoffs|in a loss|Luckiest|Closest|exciting|combined|lead changes|on the bench|as a free agent|total moves|Most trades|waiver and free-agent|Most starts/,
       RBAD=/^(Worst|Fewest|Lowest score|Longest losing|Longest winless|Most losses|Most no-show|Most points against|Most points short|Most weekly low|Unluckiest|Biggest lead blown|Highest win chance lost|Earliest elimination|Costliest|Most points to miss|Best record to miss|Most bench points)/;
   function rtone(t,pl){ t=String(t||'');      // pl: judged for the player. A best sit means he flopped on the bench, a worst sit means he went off there
-    if(pl&&/^Best sit\b/.test(t)) return 'rb'; if(pl&&/^Worst sit\b/.test(t)) return 'rg';
+    if(pl&&/^Best sit\\b/.test(t)) return 'rb'; if(pl&&/^Worst sit\\b/.test(t)) return 'rg';
     return RNEU.test(t)?'rn':RBAD.test(t)?'rb':'rg'; }
   function toneStrip(L){ var g=0,b=0; L.forEach(function(t){ if(t==='rg') g++; else if(t==='rb') b++; }); return '<div class="hrtone"><span><b>'+g+'</b> good</span><span><b>'+b+'</b> bad</span></div>'; }
   function heldRecords(id,d,yr){
