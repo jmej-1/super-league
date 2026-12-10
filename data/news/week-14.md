@@ -51,7 +51,7 @@ The most likely bracket, seed by seed:
 ## Title odds
 Harrison 30.7%. Zack 19.6%. Sammy 18.6%. Jesse 13.6%. Jason 11.5%. Thomas 4.3%. Ben 1.7%.
 
-Zack is second in title odds while sitting sixth in the standings. He also has the best roster in the league by projection, 115.5 points this week. If he gets in, he is the team nobody wants in Round 1.
+Zack is second in title odds while sitting sixth in the standings. He also has the best roster in the league by projection, 115.5 points this week. If he gets in, he is the team nobody wants in the Wild Card round.
 
 Two notes on the inputs. Players listed as out now count for zero, even when Sleeper still projects them. As of Tuesday that includes {p:11566}, {p:11604} and {p:6801}. And a team with an empty spot only gets credit for a pickup as often as its manager actually fills empty spots, which matters for exactly one team. Statuses change by Sunday, and so will these numbers.
 
@@ -91,7 +91,7 @@ Jefferson goes first, Thursday night at New England. If he's good, Zack's up bef
 
 We all remember Week 5, Sammy 151.8 to 120.62. Different season now. Zack has the better team and the bigger reason.
 
-**Vance's Verdict:** Zack by 10, and Sammy spends Round 1 of the playoffs actually playing in it.
+**Vance's Verdict:** Zack by 10, and Sammy spends Wild Card weekend actually playing in it.
 =====
 slug: w14-preview-jesse-ben
 url: byegame
