@@ -2887,18 +2887,12 @@ class Site:
         body = f"""{hero}{s_.front()}
 <main class="wrap">
 <div class="cols">
-<section><h2>Playoff race</h2>{s_.clinch_teaser()}<div class="race">{"".join(race)}</div><a class="more" href="standings.html">Full standings and title odds</a> <a class="more" href="playoffs.html">Playoff picture</a></section>
+<section><h2>Playoff race</h2>{s_.clinch_teaser()}<div class="race">{"".join(race)}</div><a class="more" href="standings.html">Full standings and odds</a> <a class="more" href="playoffs.html">Projected bracket</a></section>
 <section><h2>Week {w} results</h2><p class="intro">Tap a game for the box score.</p>{potw}<div class="mini res1">{"".join(res)}</div></section>
 </div>
 </main>{s_.footer(pre)}"""
         P["index.html"] = page(f"Super League {yr}", body, pre, "home")
         # ---------- inner pages
-        P["standings.html"] = page(f"Standings, Super League {yr}", s_.head("Standings", f"Through Week {s.last}") +
-                                   f'<main class="wrap"><section id="stand">{F["standings"]}</section>'
-                                   f'<p class="more"><a class="go" href="playoffs.html">Playoff, bye and title odds, plus the odds tracker</a></p>'
-                                   + s_.clinch_html(pre) + s_.stakes_html(pre) +
-                                   f'<section id="power"><h2>Power rankings</h2><p class="intro">Who\'s best right now, regardless of record: points a week compared with an average team, weighted toward how each roster projects from here.</p>{F["power"]}</section>'
-                                   f'</main>{s_.footer(pre)}', pre, "standings")
         # ---------- playoffs: picture now, bracket, history
         P_, B_ = s.L["playoff_teams"], s.L["playoff_byes"]; pw0 = s.L["playoff_week_start"]
         seeds = s_.stand[:P_]; left = [w for w in s_.weeks_left]; maxw = {r: s_.W0[r] + len(left) for r in s.R}
@@ -2943,16 +2937,25 @@ class Site:
                    f'<text x="{X(avg[r]):.1f}" y="{y - 11}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--turf)">{avg[r]:.1f}</text></g>')
         seedchart = (f'<svg viewBox="0 0 {Wd} {Hd}" width="100%" style="max-width:700px;display:block;margin:0 auto" role="img" aria-label="Average seed and possible range for every team">{sv}</svg>'
                      f'<p class="note">Dot = forecast seed. Gray bar = every seed still mathematically possible; gold = where the simulations land most. Gold dashed line = bye cut, navy = playoff cut. Tap a team to isolate it.</p>')
-        P["playoffs.html"] = page(f"Playoffs, Super League {yr}", s_.head("Playoffs", "") +
-            f'<main class="wrap"><section><h2>If the season ended today</h2><div class="zkey"><span>Top {B_} get a bye, top {P_} make it</span></div>{bracket}</section>'
-            f'<section><h2>Title odds</h2><div class="scroll wide"><table class="todds"><thead><tr><th></th><th>Team</th><th class="c">Record</th><th>Title</th><th>Final</th><th><span class="nmf">Semifinals</span><span class="nms">Semis</span></th><th>Bye</th><th><span class="nmf">Playoffs</span><span class="nms">PO</span></th></tr></thead><tbody>{orows}</tbody></table></div></section>'
-            f'<section><h2>Odds tracker</h2><p class="intro">Everyone\'s chances through the season, play by play during each week\'s games. Dots mark the end of each week. Tap a team or its line to isolate it, and tap a point for the number.</p><div class="ohk rtog chips" role="group" aria-label="Odds"><button type="button" data-k="0" aria-pressed="true">Playoffs</button><button type="button" data-k="1" aria-pressed="false">Bye</button><button type="button" data-k="2" aria-pressed="false">Title</button><button type="button" data-k="3" aria-pressed="false">Forecast seed</button></div><div class="panel"><div class="ohc"></div><div class="ohl"></div></div></section>'
+        RS_ = s.L.get("regular_season_weeks", 14); set_ = s.last >= RS_          # the field is set once the regular season is over
+        tracker = (f'<section id="tracker"><h2>Odds tracker <small>the whole season, saved for good</small></h2><p class="intro">Every team\'s chances through the season, play by play during each week\'s games. Dots mark the end of each week. Tap a team or its line to isolate it, and tap a point for the number.</p>'
+                   f'<div class="ohk rtog chips" role="group" aria-label="Odds"><button type="button" data-k="0" aria-pressed="true">Playoffs</button><button type="button" data-k="1" aria-pressed="false">Bye</button><button type="button" data-k="2" aria-pressed="false">Title</button><button type="button" data-k="3" aria-pressed="false">Forecast seed</button></div><div class="panel"><div class="ohc"></div><div class="ohl"></div></div></section>')
+        seedsec = ("" if set_ else
             f'<section class="seedsec"><h2>Seed chances</h2><div class="rtog chips sdt" role="group" aria-label="View"><button type="button" data-v="t" aria-pressed="true">Table</button><button type="button" data-v="c" aria-pressed="false">Chart</button></div>'
             f'<div class="sdv" data-v="t"><div class="scroll wide"><table class="seedgrid"><thead><tr><th>Team</th>' + "".join(f'<th class="c">{k}</th>' for k in range(1, len(s.R) + 1)) + f'<th class="c">Forecast</th></tr></thead><tbody>{grid}</tbody></table></div>'
             f'<p class="note"><span class="impk">×</span> = mathematically impossible, whatever happens in the games left. Forecast = each seed weighted by its chance, so 50% 1st and 50% 2nd is 1.5.</p></div>'
-            f'<div class="sdv panel" data-v="c" hidden>{seedchart}</div></section>'
-            f'<section><h2>Playoff history</h2><div class="recs"><div class="rec"><span class="k">Champions</span><span class="v">None yet</span><span class="w">First postseason: Weeks {pw0}-{pw0 + 2}, {yr}</span></div>'
-            f'<div class="rec"><span class="k">Playoff appearances</span><span class="v">None yet</span><span class="w">{yr} field set after Week {s.L["regular_season_weeks"]}</span></div></div></section>'
+            f'<div class="sdv panel" data-v="c" hidden>{seedchart}</div></section>')
+        # standings: the regular season, everything about the race, and the odds tracker (kept after the season ends)
+        P["standings.html"] = page(f"Standings, Super League {yr}", s_.head("Standings", f"Through Week {min(s.last, RS_)}" if not set_ else f"{yr} regular season, final") +
+                                   f'<main class="wrap"><section id="stand">{F["standings"]}</section>'
+                                   + s_.clinch_html(pre) + s_.stakes_html(pre) + seedsec + tracker +
+                                   f'<section id="power"><h2>Power rankings</h2><p class="intro">Who\'s best right now, regardless of record: points a week compared with an average team, weighted toward how each roster projects from here.</p>{F["power"]}</section>'
+                                   f'</main>{s_.footer(pre)}', pre, "standings")
+        # playoffs: only the postseason. The bracket (projected until the field is set) and each team's chances round by round
+        P["playoffs.html"] = page(f"Playoffs, Super League {yr}", s_.head("Playoffs", f"Weeks {pw0}-{pw0 + 2}") +
+            f'<main class="wrap"><section><h2>{"Bracket" if set_ else "Projected bracket"}</h2><div class="zkey"><span>{"" if set_ else "If the season ended today. "}Top {B_} get a bye, top {P_} make it</span></div>{bracket}</section>'
+            f'<section><h2>Title odds</h2><div class="scroll wide"><table class="todds"><thead><tr><th></th><th>Team</th><th class="c">Record</th><th>Title</th><th>Final</th><th><span class="nmf">Semifinals</span><span class="nms">Semis</span></th><th>Bye</th><th><span class="nmf">Playoffs</span><span class="nms">PO</span></th></tr></thead><tbody>{orows}</tbody></table></div>'
+            f'<p class="more"><a class="go" href="standings.html#tracker">How these odds moved all season</a></p></section>'
             f'</main>{s_.footer(pre)}', pre, "playoffs")
         P["schedule.html"] = page(f"Schedule, Super League {yr}", s_.head("Schedule", "Pick a week. Tap a game for the box score or preview.") +
                                   f'<main class="wrap"><section>{F["schedule"]}</section></main>{s_.footer(pre)}', pre, "schedule")
