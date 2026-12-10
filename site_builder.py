@@ -2037,29 +2037,15 @@ class Site:
         if c["out"]: return f'Started {s_.s.nm(c["a"])} (no game or projection) over {s_.s.nm(c["b"])} ({fp(c["bp"])})'
         return f'Started {s_.s.nm(c["a"])} ({fp(c["ap"])}) over {s_.s.nm(c["b"])} ({fp(c["bp"])}): {(1 - c["p"]) * 100:.0f}% against the odds'
     def ss_game(s_, w, r):
-        """A finished game: one team's best and worst start, best and worst sit, and the total. A one-for-one swap (QB, K, DEF with
-        one real option) is the same decision from both sides, so when the best start and best sit (or the two worsts) are that
-        one swap it shows once, as the swap."""
+        """A finished game: one team's best and worst start (a player he played), best and worst sit (a player he benched), and the total."""
         SS_ = s_.startsit(); tot = SS_["wk"].get((w, r))
         if tot is None: return ""
         cs = [c for c in SS_["calls"] if c["w"] == w and c["r"] == r and abs(c["v"]) >= 0.05]
         pk = lambda kind, sgn: (max if sgn > 0 else min)([c for c in cs if c["kind"] == kind and c["v"] * sgn > 0], key=lambda c: c["v"], default=None)
-        def pair(c):          # the one swap behind a call, if it only had one
-            if len(c["parts"]) != 1: return None
-            x = c["parts"][0]; return (x["a"], c["b"]) if c["kind"] == "sit" else (c["a"], x["b"])
         nm_ = lambda i, p: f'{s_.pa(i, s_.s.nm(i))} <span class="muted">({fp(p)})</span>'
-        def what(c, both=False):
-            if both or pair(c):
-                a_, b_ = pair(c); x = c["parts"][0]
-                return f'Started {nm_(a_, x.get("ap", c.get("ap")))} over {nm_(b_, x.get("bp", c.get("bp")))}'
-            if c["kind"] == "start": return f'Started {nm_(c["a"], c["ap"])}'
-            return f'Benched {nm_(c["b"], c["bp"])}'
-        row = lambda k, c, both=False: (f'<tr><td class="muted" style="width:1%;white-space:nowrap">{k}</td><td>{what(c, both)}</td><td class="r big {"pos" if c["v"] > 0 else "neg"}">{c["v"]:+.1f}</td></tr>')
-        body = ""
-        for sgn, lab in ((1, "Best"), (-1, "Worst")):
-            st_, si_ = pk("start", sgn), pk("sit", sgn)
-            if st_ and si_ and pair(st_) and pair(st_) == pair(si_): body += row(f"{lab} start &amp; sit", st_, True)
-            else: body += (row(f"{lab} start", st_) if st_ else "") + (row(f"{lab} sit", si_) if si_ else "")
+        what = lambda c: nm_(c["a"], c["ap"]) if c["kind"] == "start" else nm_(c["b"], c["bp"])
+        row = lambda k, c: (f'<tr><td class="muted" style="width:1%;white-space:nowrap">{k}</td><td>{what(c)}</td><td class="r big {"pos" if c["v"] > 0 else "neg"}">{c["v"]:+.1f}</td></tr>' if c else "")
+        body = "".join(row(f"{lab} {kind}", pk(kind, sgn)) for sgn, lab in ((1, "Best"), (-1, "Worst")) for kind in ("start", "sit"))
         tm = s_.M[r]
         return (f'<h3 class="pgh3" style="margin-top:0">{E(tm)}</h3><table class="pt sstot"><tbody>'
                 + (body or '<tr><td class="muted" colspan="3">Every decision went the way the projections said.</td></tr>')
@@ -2356,20 +2342,14 @@ class Site:
         PSS_ = defaultdict(float)          # start/sit per player per week: starting him (as a starter) or benching him (on the bench)
         for c_ in s_.startsit()["calls"]:
             PSS_[(c_["w"], c_["r"], c_["a"] if c_["kind"] == "start" else c_["b"])] += round(c_["v"], 4)
-        # a straight one-for-one swap is one decision, not two: the single-game record lists it once, under the player who was started
-        st1_ = {(c_["w"], c_["r"], c_["parts"][0]["a"], c_["parts"][0]["b"]) for c_ in s_.startsit()["calls"] if c_["kind"] == "start" and len(c_["parts"]) == 1 and "b" in c_["parts"][0]}
-        SS1_ = {}; SSX_ = set()
-        for c_ in s_.startsit()["calls"]:
-            if c_["kind"] == "sit" and len(c_["parts"]) == 1 and (c_["w"], c_["r"], c_["parts"][0]["a"], c_["b"]) in st1_:
-                SSX_.add((c_["w"], c_["r"], c_["b"])); SS1_[(c_["w"], c_["r"], c_["parts"][0]["a"])] = c_["b"]
-        def ss_add(w, r, i, o, a, b):
+        # starts and sits are separate records: starting him (a starter, against who'd likely have played) and benching him (against who he'd
+        # likely have replaced). Each player is one or the other in a given week, so nothing is counted twice within either list.
+        def ss_add(w, r, i, o, a, b, k_):
             v_ = PSS_.get((w, r, i))
             if v_ is None: return
-            if (w, r, i) not in SSX_:
-                ov_ = SS1_.get((w, r, i)); xo_ = f"Started over {s_.pn(ov_)}" if ov_ else ""
-                for P in PX_(i):
-                    add(f"p_ss_{P}", v_, f"{v_:+.1f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b), x=xo_); add(f"p_sslo_{P}", -v_, f"{v_:+.1f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b), x=xo_)
-            for X in (agg_t[(i, r)], agg_p[i]): X["ss"] = X.get("ss", 0.0) + v_; X["ssn"] = X.get("ssn", 0) + 1
+            for P in PX_(i):
+                add(f"p_{k_}_{P}", v_, f"{v_:+.1f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b)); add(f"p_{k_}lo_{P}", -v_, f"{v_:+.1f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b))
+            for X in (agg_t[(i, r)], agg_p[i]): X[k_] = X.get(k_, 0.0) + v_; X[k_ + "n"] = X.get(k_ + "n", 0) + 1
         for w in s.weeks:
             scw = s.G[w]["scores"]
             for r, d in s.W[w].items():
@@ -2380,7 +2360,7 @@ class Site:
                     gmv_ = [w, r] in GML_.get(i, [])
                     nos_ = s_.noshow(w, i)          # started and never played (inactive, hurt, on bye): not a bad game, so not in the fewest/worst books
                     if nos_: NSM_[r] += 1
-                    ss_add(w, r, i, o, a, b)
+                    ss_add(w, r, i, o, a, b, "st")
                     for P in PX_(i):
                         add(f"p_start_{P}", p, fp(p), r, [r], p=i, o=o, w=w, u=G_(w, a, b))
                         add(f"p_pm_{P}", round(pm, 1), f"{pm:+.1f}", r, [r], p=i, o=o, w=w, u=G_(w, a, b), x=f"{fp(p)} pts")
@@ -2407,7 +2387,7 @@ class Site:
                 for i, p in d["B"]:
                     if i == "0": continue
                     if i in irs_ and s_.dnp(w, i): continue          # on IR and didn't play: not a bench week at all
-                    ss_add(w, r, i, o, a, b)
+                    ss_add(w, r, i, o, a, b, "si")
                     if p > 0:
                         for P in PX_(i): add(f"p_bench_{P}", p, fp(p), r, [r], p=i, o=o, w=w, u=G_(w, a, b))
                     for X in (agg_t[(i, r)], agg_p[i]):
@@ -2517,8 +2497,10 @@ class Site:
                             A("cpa", X.get("cpa", 0.0), f"{X.get('cpa', 0.0) * 100:+.2f}%", f"{g_} starts", tb=-g_)
                     bn_ = X.get("bn", 0)
                     if X["ben"] > 0: A("ben", X["ben"], fp(X["ben"]), f"{bn_} week{'' if bn_ == 1 else 's'} on the bench", sq="bseq", tb=-bn_)
-                    if X.get("ssn"):
-                        n_ss = X["ssn"]; A("ss", X["ss"], f"{X['ss']:+.1f}", f"{n_ss} call{'' if n_ss == 1 else 's'}", sq="bseq"); A("sslo", -X["ss"], f"{X['ss']:+.1f}", f"{n_ss} call{'' if n_ss == 1 else 's'}", sq="bseq")
+                    for k_, lab_ in (("st", ("start", "starts")), ("si", ("week on the bench", "weeks on the bench"))):
+                        if X.get(k_ + "n"):
+                            n_ = X[k_ + "n"]; d_ = f"{n_} {lab_[n_ != 1]}"
+                            A(k_, X[k_], f"{X[k_]:+.1f}", d_, sq="bseq"); A(k_ + "lo", -X[k_], f"{X[k_]:+.1f}", d_, sq="bseq")
                     if bn_ >= 1: A("benppg", X["ben"] / bn_ + bn_ * 1e-8, fp(X["ben"] / bn_), f"{bn_} week{'' if bn_ == 1 else 's'} on the bench", sq="bseq")
         for i, X in agg_p.items():
             tot(i, X["by"].most_common(1)[0][0], [r for r in X["by"]], X, sum(top[i].values()), "L")
@@ -2567,11 +2549,11 @@ class Site:
             if sg_ == "-" and tot_ < 0: dr[r_] += -tot_ / s.ppw        # what the cuts cost: each drop on its own
         grd = getattr(s, "grades", {}); gw = getattr(s, "grade_weeks", [])
         SS_ = s_.startsit()             # start/sit calls: single calls, weeks, seasons, and players
-        for c in SS_["calls"]:
-            if c["dup"]: continue
+        for c in SS_["calls"]:            # starts and sits are separate lists, so a one-for-one swap counts once in each
             a_, b_ = s_.game_of.get((c["w"], c["r"]), (c["r"], c["r"])); o_ = b_ if c["r"] == a_ else a_; ug_ = s_.gurl(c["w"], a_, b_, "")
-            if c["v"] > 0: add("m_ssbest", c["v"], f'{c["v"]:+.1f}', c["r"], [c["r"]], p=c["a"] if c["kind"] == "start" else c["b"], o=o_, w=c["w"], u=ug_, x=s_.ss_line(c, 2))
-            if c["v"] < 0: add("m_ssworst", -c["v"], f'{c["v"]:+.1f}', c["r"], [c["r"]], p=c["a"] if c["kind"] == "start" else c["b"], o=o_, w=c["w"], u=ug_, x=s_.ss_line(c, 2))
+            k_ = "st" if c["kind"] == "start" else "si"
+            if c["v"] > 0: add(f"m_{k_}best", c["v"], f'{c["v"]:+.1f}', c["r"], [c["r"]], p=c["a"] if c["kind"] == "start" else c["b"], o=o_, w=c["w"], u=ug_, x=s_.ss_line(c, 2))
+            if c["v"] < 0: add(f"m_{k_}worst", -c["v"], f'{c["v"]:+.1f}', c["r"], [c["r"]], p=c["a"] if c["kind"] == "start" else c["b"], o=o_, w=c["w"], u=ug_, x=s_.ss_line(c, 2))
         for (w, r), v in SS_["adj"].items():
             a_, b_ = s_.game_of.get((w, r), (r, r)); o_ = b_ if r == a_ else a_
             add("g_ss", v, f"{v:+.1f}", r, [r], o=o_, w=w, u=s_.gurl(w, a_, b_, ""))
@@ -5523,7 +5505,7 @@ class Site:
 {s_.story_block(w, a, b, pre, "main")}
 <section><h2>Box score</h2>{lu}</section>
 <div class="grid2"><section>{bench(a)}</section><section>{bench(b)}</section></div>
-{(lambda x_, y_: f'<section><h2>Start/sit <small>points each lineup decision gained or lost, judged from the pregame projections</small></h2><div class="grid2"><div>{x_}</div><div>{y_}</div></div><p class="note">Total: for every starter, his points minus who would likely have played instead, times the pregame chance of that swap, added up. Start: a player he put in the lineup, against who would likely have played instead. Sit: a player he left on the bench, against who he would likely have replaced. When the same swap is both, it shows once.</p></section>' if x_ or y_ else "")(s_.ss_game(w, a), s_.ss_game(w, b))}
+{(lambda x_, y_: f'<section><h2>Start/sit <small>points each lineup decision gained or lost, judged from the pregame projections</small></h2><div class="grid2"><div>{x_}</div><div>{y_}</div></div><p class="note">Total: for every starter, his points minus who would likely have played instead, times the pregame chance of that swap, added up. Start: a player he put in the lineup, against who would likely have played instead. Sit: a player he left on the bench, against who he would likely have replaced.</p></section>' if x_ or y_ else "")(s_.ss_game(w, a), s_.ss_game(w, b))}
 {s_.wp_chart(w, a, b, pre)}
 {(lambda x_, rk_: f'<div class="xcap"><div class="xhd"><span class="xl">Excitement</span><b>{x_:.1f}</b><span class="exm" aria-hidden="true"><i style="width:{s_.exc_bar(x_)}%"></i></span></div>'
                   + f'<div class="xft"><span class="xrk">{rk_[0]} most exciting of {rk_[1]} games this season</span><a class="xgo" href="#/excitement">All games ranked</a></div>'
@@ -6442,11 +6424,11 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       ['Single play',[['t_ppts','Most points'],['t_wpa','Most win probability added'],['t_cpa','Most championship probability added']]],
       ['Season',[['s_pct','Best record'],['s_pctlo','Worst record'],['s_wins','Most wins'],['s_wstreak','Longest win streak'],['s_lstreak','Longest losing streak'],['s_unbeat','Longest perfect start'],['s_winless','Longest winless start'],['s_pf','Most points'],['s_pflow','Fewest points'],['s_pa','Most points against'],['s_xw','Most xWins'],['s_clinch','Earliest playoff clinch'],['s_byecl','Earliest bye clinch'],['s_topcl','Earliest No. 1 seed clinch'],['s_elim','Earliest elimination'],['s_pfmiss','Most points to miss the playoffs'],['s_pfmake','Fewest points to make the playoffs'],['s_pctmiss','Best record to miss the playoffs'],['s_pctmake','Worst record to make the playoffs'],['s_lucky','Luckiest'],['s_unlucky','Unluckiest'],['s_bentot','Most bench points']],1],
       ['All-time',[['c_s_pct','Best win %'],['c_s_pctlo','Worst win %'],['c_s_wins','Most wins'],['c_s_wstreak','Longest win streak'],['c_s_lstreak','Longest losing streak'],['c_s_unbeat','Longest perfect start'],['c_s_winless','Longest winless start'],['c_s_pf','Most points'],['c_s_pflow','Fewest points'],['c_s_pa','Most points against'],['c_s_xw','Most xWins'],['c_s_lucky','Luckiest'],['c_s_unlucky','Unluckiest'],['c_s_bentot','Most bench points']],1,1]],
-    player:[['Single game',[['p_start','Most points'],['p_startlo','Fewest points'],['p_pm','Best PAA'],['p_pmlo','Worst PAA'],['p_war1','Most WAR'],['p_war1lo','Fewest WAR'],['p_gwpa','Most win probability added'],['p_gcpa','Most championship probability added'],['p_ss','Best start/sit decision'],['p_sslo','Worst start/sit decision'],['p_bench','Most points on the bench']]],
+    player:[['Single game',[['p_start','Most points'],['p_startlo','Fewest points'],['p_pm','Best PAA'],['p_pmlo','Worst PAA'],['p_war1','Most WAR'],['p_war1lo','Fewest WAR'],['p_gwpa','Most win probability added'],['p_gcpa','Most championship probability added'],['p_st','Best start'],['p_stlo','Worst start'],['p_si','Best sit'],['p_silo','Worst sit'],['p_bench','Most points on the bench']]],
       ['Single play',[['p_ppts','Most points'],['p_wpa','Most win probability added'],['p_cpa','Most championship probability added']]],
-      ['Season',[['py_pts','Most points'],['py_ptslo','Fewest points'],['py_ppg','Most points per game'],['py_ppglo','Fewest points per game'],['py_ptd','Most passing touchdowns'],['py_std','Most scrimmage touchdowns'],['py_pm','Best PAA'],['py_pmlo','Worst PAA'],['py_war','Most WAR'],['py_warlo','Fewest WAR'],['py_wpa','Most win probability added'],['py_cpa','Most championship probability added'],['py_gmvp','Most game MVPs'],['py_top','Most weeks as the #1 at his position'],['py_wins','Most wins'],['py_loss','Most losses'],['py_wpct','Best win %'],['py_wpctlo','Worst win %'],['py_wstreak','Longest win streak'],['py_lstreak','Longest losing streak'],['py_unbeat','Longest perfect start'],['py_winless','Longest winless start'],['py_luck','Best supporting cast'],['py_unluck','Worst supporting cast'],['py_gs','Most starts'],['py_noshow','Most no-show starts'],['py_ss','Best start/sit decisions'],['py_sslo','Worst start/sit decisions'],['py_ben','Most points on the bench'],['py_benppg','Most points per week on the bench']]],
-      ['Career',[['pc_pts','Most points'],['pc_ptslo','Fewest points'],['pc_ppg','Most points per game'],['pc_ppglo','Fewest points per game'],['pc_ptd','Most passing touchdowns'],['pc_std','Most scrimmage touchdowns'],['pc_pm','Best PAA'],['pc_pmlo','Worst PAA'],['pc_war','Most WAR'],['pc_warlo','Fewest WAR'],['pc_wpa','Most win probability added'],['pc_cpa','Most championship probability added'],['pc_gmvp','Most game MVPs'],['pc_top','Most weeks as the #1 at his position'],['pc_wins','Most wins'],['pc_loss','Most losses'],['pc_wpct','Best win %'],['pc_wpctlo','Worst win %'],['pc_wstreak','Longest win streak'],['pc_lstreak','Longest losing streak'],['pc_unbeat','Longest perfect start'],['pc_winless','Longest winless start'],['pc_luck','Best supporting cast'],['pc_unluck','Worst supporting cast'],['pc_gs','Most starts'],['pc_noshow','Most no-show starts'],['pc_ss','Best start/sit decisions'],['pc_sslo','Worst start/sit decisions'],['pc_ben','Most points on the bench'],['pc_benppg','Most points per week on the bench']],0,1]],
-    mgr:[['Single week or move',[['m_pick','Best pickup'],['m_drop','Worst drop'],['m_besttrade','Most wins gained in a trade'],['m_heist','Most lopsided trade'],['m_ssbest','Best start/sit decision'],['m_ssworst','Worst start/sit decision'],['g_ss','Best start/sit week'],['g_sslo','Worst start/sit week'],['g_bench','Most points short of the best lineup']]],
+      ['Season',[['py_pts','Most points'],['py_ptslo','Fewest points'],['py_ppg','Most points per game'],['py_ppglo','Fewest points per game'],['py_ptd','Most passing touchdowns'],['py_std','Most scrimmage touchdowns'],['py_pm','Best PAA'],['py_pmlo','Worst PAA'],['py_war','Most WAR'],['py_warlo','Fewest WAR'],['py_wpa','Most win probability added'],['py_cpa','Most championship probability added'],['py_gmvp','Most game MVPs'],['py_top','Most weeks as the #1 at his position'],['py_wins','Most wins'],['py_loss','Most losses'],['py_wpct','Best win %'],['py_wpctlo','Worst win %'],['py_wstreak','Longest win streak'],['py_lstreak','Longest losing streak'],['py_unbeat','Longest perfect start'],['py_winless','Longest winless start'],['py_luck','Best supporting cast'],['py_unluck','Worst supporting cast'],['py_gs','Most starts'],['py_noshow','Most no-show starts'],['py_st','Best starts'],['py_stlo','Worst starts'],['py_si','Best sits'],['py_silo','Worst sits'],['py_ben','Most points on the bench'],['py_benppg','Most points per week on the bench']]],
+      ['Career',[['pc_pts','Most points'],['pc_ptslo','Fewest points'],['pc_ppg','Most points per game'],['pc_ppglo','Fewest points per game'],['pc_ptd','Most passing touchdowns'],['pc_std','Most scrimmage touchdowns'],['pc_pm','Best PAA'],['pc_pmlo','Worst PAA'],['pc_war','Most WAR'],['pc_warlo','Fewest WAR'],['pc_wpa','Most win probability added'],['pc_cpa','Most championship probability added'],['pc_gmvp','Most game MVPs'],['pc_top','Most weeks as the #1 at his position'],['pc_wins','Most wins'],['pc_loss','Most losses'],['pc_wpct','Best win %'],['pc_wpctlo','Worst win %'],['pc_wstreak','Longest win streak'],['pc_lstreak','Longest losing streak'],['pc_unbeat','Longest perfect start'],['pc_winless','Longest winless start'],['pc_luck','Best supporting cast'],['pc_unluck','Worst supporting cast'],['pc_gs','Most starts'],['pc_noshow','Most no-show starts'],['pc_st','Best starts'],['pc_stlo','Worst starts'],['pc_si','Best sits'],['pc_silo','Worst sits'],['pc_ben','Most points on the bench'],['pc_benppg','Most points per week on the bench']],0,1]],
+    mgr:[['Single week or move',[['m_pick','Best pickup'],['m_drop','Worst drop'],['m_besttrade','Most wins gained in a trade'],['m_heist','Most lopsided trade'],['m_stbest','Best start'],['m_stworst','Worst start'],['m_sibest','Best sit'],['m_siworst','Worst sit'],['g_ss','Best start/sit week'],['g_sslo','Worst start/sit week'],['g_bench','Most points short of the best lineup']]],
       ['Season',[['m_total','Most total wins added'],['m_gm','Best GM'],['m_eff','Most efficient GM'],['m_trader','Best trader'],['m_treff','Most efficient trader'],['m_trades','Most trades'],['m_waiver','Best waiver work'],['m_wveff','Most efficient waiver work'],['m_dropcost','Costliest drops'],['m_moves','Most waiver and free-agent moves'],['m_allmv','Most total moves'],['m_draft','Best draft'],['l_eff','Best lineup efficiency'],['l_bench','Most points short of the best lineup'],['m_ss','Best start/sit decisions'],['m_sslo','Worst start/sit decisions'],['l_over','Most points over projection'],['m_noshow','Most no-shows started'],['w_high','Most weekly high scores'],['w_low','Most weekly low scores'],['w_mvp','Most weekly MVPs']],1],
       ['All-time',[['f_pct','Best win %'],['c_m_total','Most total wins added'],['c_m_gm','Best GM'],['c_m_eff','Most efficient GM'],['c_m_trader','Best trader'],['c_m_treff','Most efficient trader'],['c_m_trades','Most trades'],['c_m_waiver','Best waiver work'],['c_m_wveff','Most efficient waiver work'],['c_m_dropcost','Costliest drops'],['c_m_moves','Most waiver and free-agent moves'],['c_m_allmv','Most total moves'],['c_m_draft','Best drafter'],['c_l_eff','Best lineup efficiency'],['c_l_bench','Most points short of the best lineup'],['c_m_ss','Best start/sit decisions'],['c_m_sslo','Worst start/sit decisions'],['c_l_over','Most points over projection'],['c_m_noshow','Most no-shows started'],['c_w_high','Most weekly high scores'],['c_w_low','Most weekly low scores'],['c_w_mvp','Most weekly MVPs']],1,1]]};
   var OVER={g_blow:1,g_close:1,g_comb:1,g_upset:1,g_improb:1,g_down:1,g_excite:1,g_dull:1,g_flips:1,m_heist:1}, RBOOK='team', RPOS='ALL';
