@@ -686,6 +686,19 @@ Ben's lineup got changed by league vote, six votes to put Abdullah in for Tuten.
 ## Hamish
 My guy. Hamish started Tee Higgins after Cincinnati made him inactive, and lost to Jesse 106.58 to 82.1. That lineup call cost 15.1 points by the site's math, third-worst ever. Jesse started a perfect lineup and clinched. Dunn has {s:perfect|that one} too. Hamish's playoff odds now round to zero. I'm not ready to talk about it.
 
+## The award races
+One regular-season week left, and these races moved.
+
+- **MVP:** {p:9221} is running away with it at +248.2. Behind him it's a scramble: {p:4034} jumped to 2nd, {p:7594} to 3rd, and {p:9488} slid from 2nd to 4th after a quiet Monday night. Four guys are within 27.4 of each other for runner-up.
+- **Rookie of the Year:** {p:13345} stretched his lead to 10.2 over {p:13337}, who didn't start. {p:13279} made the biggest jump, +13.6 to +33.0, in one game.
+- **Undrafted Player of the Year:** {p:12501} put up 22.6 and pulled 7.2 clear.
+- **Tight end:** a lead change. {p:8130} passed {p:11604}, who didn't play. 2.5 points in it.
+- **Kicker:** {p:11792} over {p:11786} by five hundredths of a point. I'm not making that up.
+- **Defense:** {p:MIN} still leads, but {p:PIT} is 0.5 back.
+- **Receiver:** {p:9488} still leads, but {p:6786} cut it from 34.2 to 20.0.
+
+MVP is a league vote among the top 10 after Week 14. Every other award is decided by the numbers.
+
 ## Week 14, ranked
 1. **Jesse vs. Ben.** The bye game. Jesse gets the bye 83.9% of the time with a win and never with a loss. Ben is 57.2% with a win.
 2. **Sammy vs. Zack.** Sammy's bye: 82.4% with a win, 0% with a loss. Zack's playoffs: better than 99.9% with a win, 60.3% with a loss.
