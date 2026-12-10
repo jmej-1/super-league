@@ -5370,11 +5370,22 @@ class Site:
             dx = dmap.get(i)
             P_ = s.PL.get(i, {})
             ab = (P_.get("team") or "") if i.isdigit() else i
+            if "AGR_" not in locals():          # every NFL point this season, started or not: rank at his position and overall, among every NFL player
+                from collections import Counter as _C
+                at_ = _C()
+                for w_, d_ in getattr(s, "NP", {}).items():
+                    for j_, p_ in d_.items(): at_[j_] += p_
+                at_ = {j_: round(v_, 2) for j_, v_ in at_.items() if v_ > 0}
+                byp_ = defaultdict(list)
+                for j_, v_ in at_.items(): byp_[s.pos(j_)].append(v_)
+                alv_ = sorted(at_.values(), reverse=True)
+                import bisect as _bs
+                AGR_ = {j_: [s.pos(j_) + str(1 + sum(1 for x in byp_[s.pos(j_)] if x > v_)), 1 + sum(1 for x in alv_ if x > v_)] for j_, v_ in at_.items()}
             out[i] = dict(ns=[[n["title"], n["slug"], n["week"], s_.tlabel(n)] for n in s_.stories_for(player=i)], n=s.nm(i), p=s.pos(i), pd=s_.posd(i, ", "), t=(P_.get("team") or "FA") if i.isdigit() else i, tf=(f"{NFL_CITY[ab]} {NFL_NICK[ab]}" if ab in NFL_NICK else ("Free agent" if i.isdigit() else "")),
                           wr=sum(1 for x in wk if x[1]), j=P_.get("inj") or "", rk=1 if P_.get("rook") else 0, ag=s_.age_of(i), ex=s_.bio().get(i, ("", None))[1], no=(s_.bio().get(i, ("", None, ""))[2:] or [""])[0],
                           o=owner.get(i, 0), ir=1 if i in set().union(*[set(v) for v in getattr(s, "reserve", {}).values()]) else 0,
                           sea={str(yr): dict(
-                              d=[dx["rd"], dx["slot"], dx["r"], round(dx["gap"], 2), s_.now_str(dx)] if dx else None,
+                              d=[dx["rd"], dx["slot"], dx["r"], round(dx["gap"], 2), s_.now_str(dx)] if dx else None, ar=AGR_.get(i),
                               w=wk, irw=[w for w in sorted(getattr(s, "reserve_wk", {})) if any(i in v for v in s.reserve_wk[w].values())], nt=[t for t in dict.fromkeys(s_.team_at(x[0], i) for x in wk) if t in NFL_NICK],
                               x=([[0, dx["r"], "+", "Draft", f'{dx["rd"]}.{dx["slot"]:02d}']] if dx else []) + tx.get(i, []), m=[[a["w"], a["mvp"][1]] for a in s.awards if a["mvp"][0] == i], g=s_.mvp_counts()[4].get(i, []),
                               td={str(w_): int(v_[i].get("pass_td", 0) + v_[i].get("rush_td", 0) + v_[i].get("rec_td", 0)) for w_, v_ in getattr(s, "NS", {}).items() if i in v_ and (v_[i].get("pass_td", 0) + v_[i].get("rush_td", 0) + v_[i].get("rec_td", 0))},
@@ -6317,7 +6328,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var SP=[0,0,0,0,0,0]; yrs.forEach(function(y){ if(Y&&y!==Y) return; var s_=d.sea[y].s; SP[0]+=s_[7]||0; SP[1]+=s_[1]||0; SP[2]+=s_[8]||0; SP[3]+=s_[9]||0; SP[4]+=s_[10]||0; SP[5]+=s_[11]||0; });
       var spl='';
       if(SP[0]>0){ var oth=Math.max(0,SP[0]-SP[1]-SP[2]-SP[3]), seg=function(v,c,l){ return v>0.05?'<i class="'+c+'" style="flex:'+v.toFixed(2)+'" title="'+l+' '+fpt(v)+'"></i>':''; };
-        spl='<div class="psplit"><div class="psh"><span><b>'+fpt(SP[0])+'</b> total pts</span>'+(SP[4]>0.05?'<span class="plob">'+fpt(SP[4])+' left on the bench<small>, should have started '+SP[5]+' time'+(SP[5]===1?'':'s')+'</small></span>':'')+'</div>'
+        var AR=null; if(Y) AR=(d.sea[Y]||{}).ar; else if(yrs.length===1) AR=(d.sea[yrs[0]]||{}).ar;     // career over more seasons: ranked among league players (no all-NFL totals kept for old seasons)
+        else { var cs=function(x){ var t=0; Object.keys(x.sea).forEach(function(y){ t+=x.sea[y].s[7]||0; }); return t; }, me_=cs(d), rp_=1, ro_=1; Object.keys(PD).forEach(function(k){ if(k===id) return; var v=cs(PD[k]); if(v>me_){ ro_++; if(PD[k].p===d.p) rp_++; } }); AR=[d.p+rp_, ro_]; }
+        spl='<div class="psplit"><div class="psh"><span><b>'+fpt(SP[0])+'</b> total pts'+(AR?' <small class="muted">started or not: '+AR[0]+', #'+AR[1]+' overall</small>':'')+'</span>'+(SP[4]>0.05?'<span class="plob">'+fpt(SP[4])+' left on the bench<small>, should have started '+SP[5]+' time'+(SP[5]===1?'':'s')+'</small></span>':'')+'</div>'
           +'<div class="pbar">'+seg(SP[1],'zs','Started')+seg(SP[2],'zn','Bench')+seg(SP[3],'zf','Free agent')+seg(oth,'zi','IR')+'</div>'
           +'<div class="pkey"><span class="zk zs">Started '+fpt(SP[1])+'</span><span class="zk zn">Bench '+fpt(SP[2])+'</span><span class="zk zf">Free agent '+fpt(SP[3])+'</span>'+(oth>0.05?'<span class="zk zi">IR '+fpt(oth)+'</span>':'')+'</div></div>'; }
       h+='<section><h2>'+(Y?Y+' at a glance':'Career at a glance')+'</h2><div class="ovm">'+(Y?meta:'')+'</div><div class="stats ovs">'+tiles+'</div>'+spl+'</section>';
