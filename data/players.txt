@@ -908,7 +908,7 @@
 7842|Luke Farrell|TE|SF||5|
 7844|Sam Kamara|LB|CLE||5|
 7846|Caleb Johnson|LB|HOU||5|
-7849|Charles Snowden|LB|||5|DL,LB
+7849|Charles Snowden|LB|ATL||5|DL,LB
 7853|Naquan Jones|DT|HOU||5|
 7865|Brandon Smith|WR|PIT||5|
 7872|Alaric Jackson|OL|LAR||5|
@@ -1397,7 +1397,7 @@
 10994|Scott Matlock|DT|LAC||3|
 10997|Jerrick Reed II|DB|ARI||3|
 10998|Jose Ramirez|DL|||3|
-10999|Josh Hayes|CB|||3|
+10999|Josh Hayes|CB|TB||3|
 11000|Zaire Barnes|LB|NYG||3|
 11001|Jarrick Bernard-Converse|CB|NYG|IR|3|
 11005|Jarrett Patterson|OL|SF||3|
@@ -1822,7 +1822,7 @@
 12111|Levelle Bailey|LB|DEN|IR|2|
 12113|Thomas Yassmin|TE|GB|IR|2|
 12115|Dell Pettus|DB|NE|IR|2|
-12125|Mark Perry|DB|SEA||2|
+12125|Mark Perry|DB|||2|
 12131|Bryan Hudson|OL|NYG||2|
 12132|Josh Wallace|DB|LAR||2|
 12137|Charles Woods|CB|NE||2|
@@ -1856,7 +1856,7 @@
 12252|Laekin Vakalahi|T|LAC||2|
 12255|Swayze Bozeman|LB|CIN||2|
 12267|Qadir Ismail|WR|CHI||2|
-12269|Brandon Codrington|DB|SF||2|
+12269|Brandon Codrington|DB|||2|
 12282|C.J. Ravenell|DL|CAR||2|
 12356|Jabari Small|RB|DET||2|
 12357|David Martin-Robinson|TE|TEN||2|
@@ -2178,11 +2178,11 @@
 12871|Eugene Asante|LB|||1|
 12872|John Saunders Jr.|DB|GB||1|
 12876|Maxen Hook|DB|SEA||1|
-12877|Brandon Johnson|DB|TB||1|
+12877|Brandon Johnson|DB|||1|
 12878|Logan Brown|OT|SEA||1|
 12879|Chaz Chambliss|DE|MIN||1|
 12884|Quincy Skinner Jr.|WR|GB||1|
-12887|Joshua Gray|OL|IND||1|
+12887|Joshua Gray|OL|||1|
 12888|Dalen Cambre|WR|NYG||1|
 12889|Beaux Collins|WR|ATL|Questionable|1|
 12897|Nate Carter|RB|KC||1|
