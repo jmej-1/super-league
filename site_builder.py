@@ -2044,7 +2044,8 @@ class Site:
         pk = lambda kind, sgn: (max if sgn > 0 else min)([c for c in cs if c["kind"] == kind and c["v"] * sgn > 0], key=lambda c: c["v"], default=None)
         nm_ = lambda i, p: f'{s_.pa(i, s_.s.nm(i))} <span class="muted">({fp(p)})</span>'
         what = lambda c: nm_(c["a"], c["ap"]) if c["kind"] == "start" else nm_(c["b"], c["bp"])
-        row = lambda k, c: (f'<tr><td class="muted" style="width:1%;white-space:nowrap">{k}</td><td>{what(c)}</td><td class="r big {"pos" if c["v"] > 0 else "neg"}">{c["v"]:+.1f}</td></tr>' if c else "")
+        row = lambda k, c: (f'<tr><td class="muted" style="width:1%;white-space:nowrap">{k}</td><td>{what(c)}</td><td class="r big {"pos" if c["v"] > 0 else "neg"}">{c["v"]:+.1f}</td></tr>' if c
+                            else f'<tr><td class="muted" style="width:1%;white-space:nowrap">{k}</td><td class="muted">None</td><td class="r big muted">N/A</td></tr>')
         body = "".join(row(f"{lab} {kind}", pk(kind, sgn)) for sgn, lab in ((1, "Best"), (-1, "Worst")) for kind in ("start", "sit"))
         tm = s_.M[r]
         return (f'<h3 class="pgh3" style="margin-top:0">{E(tm)}</h3><table class="pt sstot"><tbody>'
