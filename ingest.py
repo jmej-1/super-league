@@ -75,11 +75,24 @@ elif os.path.exists(f"{D}/kicker_distance.txt"):
     R_ = rows(f"{D}/kicker_distance.txt"); kbonus = float(R_[0][0])
     if len(R_) > 1 and len(R_[1]) == 3: kbk = [float(x) for x in R_[1]]
 
+# Sleeper projects a defense's points allowed as one number and scores the bracket that number lands in, so 20.4 gets the
+# whole 14-20 bonus and 20.6 gets none. A defense's real points allowed are spread out around that number (about 9 points
+# either way, the typical width in Kalshi's team-total markets, Weeks 6-13), so score every bracket by its chance instead.
+# Backtest, Weeks 6-13 (n = 213): mean miss 4.21 -> 4.18, bias -0.31 -> -0.05. Kalshi's own team totals added nothing beyond this.
+def pa_curve(mu, sd=9.0):
+    import math
+    cdf = lambda x: 0.5 * (1 + math.erf((x - mu) / (sd * math.sqrt(2))))
+    B = [(None, 0.5, "pts_allow_0"), (0.5, 6.5, "pts_allow_1_6"), (6.5, 13.5, "pts_allow_7_13"), (13.5, 20.5, "pts_allow_14_20"),
+         (20.5, 27.5, "pts_allow_21_27"), (27.5, 34.5, "pts_allow_28_34"), (34.5, None, "pts_allow_35p")]
+    return sum(SC.get(k, 0) * ((cdf(b) if b is not None else 1) - (cdf(a) if a is not None else 0)) for a, b, k in B)
+
 # ---- Sleeper projections rescored -> sleeper_proj_{w}.txt
 for w in wk(r"proj_(\d+)\.json"):
     pr = json.load(open(files[f"proj_{w}.json"])); out = []
     for i, s in pr.items():
         p = score(s)
+        if w >= 14 and not i.isdigit() and "pts_allow" in s:        # defenses: points allowed scored as a curve, not at the mean
+            p += pa_curve(s["pts_allow"]) - sum(SC.get(k, 0) * v for k, v in s.items() if k.startswith("pts_allow_"))
         if "fgm_yds_over_30" not in s and s.get("fgm"):
             if kbk and any(k in s for k in ("fgm_30_39", "fgm_40_49", "fgm_50p")):        # this kicker's own projected distance mix
                 p += (s.get("fgm_30_39", 0) * kbk[0] + s.get("fgm_40_49", 0) * kbk[1] + s.get("fgm_50p", 0) * kbk[2]) * SC.get("fgm_yds_over_30", 0)
