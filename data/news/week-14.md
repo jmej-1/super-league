@@ -241,7 +241,7 @@ title: Week 14 Waivers: Thomas Upgrades at Quarterback, Jesse Adds Woody Marks
 dek: Seven completed moves and one failed claim since Tuesday night, plus the release that put Quinshon Judkins on the wire. Most of the moves are about this Sunday. A couple are about the weeks after it.
 week: 14
 kind: feature
-teams: 10,1,6,5,2,7,8
+teams: 10,1,6,9,5,2,7,8
 date: 2026-12-09 22:30
 ---
 Waivers cleared at 3:12 a.m. Wednesday, and free agency stayed active through the evening. Here is every move, and the most likely reasoning behind each one.
@@ -258,8 +258,10 @@ Thomas added Darnold on Dec. 2 after losing Kirk Cousins. Darnold made one start
 
 Sammy's other claim was the bigger one: {p:12512}, the most notable name on the wire this week. Sammy released {p:13285} to make room. Judkins projects for 10.4 this week and 11.3 by Week 17. For a team that is already in the playoffs, that is depth for the rounds that matter.
 
-## Hamish: a tight end upgrade
-{t:6} added {p:9480} and released {p:13322}, who scored 0.0 last week. Strange projects for 7.1 against Pittsburgh on Monday night. Hamish needs a win and two other results to stay alive, and it's an upgrade at the position either way.
+## Jason: a tight end upgrade, and a familiar name
+{t:6} added {p:9480} and released {p:13322}, who scored 0.0 last week. Strange projects for 7.1 against Pittsburgh on Monday night.
+
+Strange has been around. He went to Hamish in the CeeDee Lamb trade on Nov. 17, and Hamish released him on Nov. 26. Now he is on the roster Hamish has to beat on Sunday. The likeliest read is simpler than revenge: Jason needed a tight end who would score, and Strange was the best one available. Jason clinches a playoff spot with a win.
 
 ## Ben: an open roster spot, used
 {t:5} released {p:13286}, a rookie on injured reserve, and added {p:11729}. Price was not going to help this season. Vaki is depth in Detroit's backfield, and depth matters this time of year: one injury makes him a starter.
@@ -270,7 +272,7 @@ Late Wednesday, {t:2} added {p:12474} and released {p:11533}, whose Cowboys are 
 ## No moves
 - **{t:7}** has not added a player this week. Harrison clinches a bye with a win over Thomas. {p:11566} is listed as questionable, and Harrison may be waiting on that before he uses a roster spot.
 - **{t:8}** has not added a quarterback. {p:3294} is on bye.
-- Jason, Zack and Nick have not made a move.
+- Hamish and Nick have not made a move.
 
 Free agency stays open until each player's game kicks off.
 =====

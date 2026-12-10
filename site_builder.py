@@ -257,7 +257,7 @@ a.gm:hover{background:var(--paper)}
 .wsel{appearance:none;-webkit-appearance:none;font:800 26px/1 var(--disp);color:var(--ink);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23141A17' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--rule);border-radius:999px;padding:9px 44px 9px 18px;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .wkh{font:800 30px/1 var(--disp);margin:0 0 14px} .wkh span{font:500 15px var(--body);color:var(--mute);margin-left:8px}
-.gcards{display:grid;grid-template-columns:1fr 1fr;gap:14px} .poh{margin:20px 0 10px;font-size:20px}.wkp .poh:first-of-type{margin-top:6px}
+.gcards{display:grid;grid-template-columns:1fr 1fr;gap:14px} .poh{margin:20px 0 10px;font-size:20px}a.stat.stl{color:inherit;text-decoration:none;cursor:pointer}.wkp .poh:first-of-type{margin-top:6px}
 a.gcard{display:block;background:var(--paper);border-top:3px solid var(--ink);padding:6px 16px 14px;text-decoration:none}
 a.gcard:hover{background:#fff} a.gcard:hover .t b{text-decoration:underline}
 .gr{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}
@@ -6308,7 +6308,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var meta=(Y?'<span><small>Draft</small>'+(dr?dr[0]+'.'+(dr[1]<10?'0':'')+dr[1]+', '+tnm(dr[2]):'Undrafted')+'</span>':'');
       var tile=function(k,v,c){ return '<div class="stat"><span class="k">'+k+'</span><span class="v'+(c?' '+c:'')+'">'+v+'</span></div>'; };
       var tiles=tile('Rostered',teams.reduce(function(a,r){return a+per[r].wk;},0)+'<small> wks</small>')+tile('Starts',T[0])+tile('Record',WW+LL?WW+'-'+LL:'-')+tile('Points',fpt(T[1]))+tile('PPG',T[0]?fpt(T[1]/T[0]):'-')
-        +tile('WAR',sgn(T[3].toFixed(2)),T[3]>0?'pos':T[3]<0?'neg':'')+tile('PAA',sgn(T[4].toFixed(1)),T[4]>0?'pos':T[4]<0?'neg':'')+tile('TDs',ntd)+tile('Game MVPs',ngm)+(nmv?tile('Weekly MVPs',nmv):'');
+        +tile('WAR',sgn(T[3].toFixed(2)),T[3]>0?'pos':T[3]<0?'neg':'')+tile('PAA',sgn(T[4].toFixed(1)),T[4]>0?'pos':T[4]<0?'neg':'')+tile('TDs',ntd)+tile('Game MVPs',ngm).replace('<div class="stat">','<a class="stat stl" href="#/mvp">').replace(/<\/div>$/,'</a>')+(nmv?tile('Weekly MVPs',nmv).replace('<div class="stat">','<a class="stat stl" href="#/mvp">').replace(/<\/div>$/,'</a>'):'');
       var SP=[0,0,0,0,0,0]; yrs.forEach(function(y){ if(Y&&y!==Y) return; var s_=d.sea[y].s; SP[0]+=s_[7]||0; SP[1]+=s_[1]||0; SP[2]+=s_[8]||0; SP[3]+=s_[9]||0; SP[4]+=s_[10]||0; SP[5]+=s_[11]||0; });
       var spl='';
       if(SP[0]>0){ var oth=Math.max(0,SP[0]-SP[1]-SP[2]-SP[3]), seg=function(v,c,l){ return v>0.05?'<i class="'+c+'" style="flex:'+v.toFixed(2)+'" title="'+l+' '+fpt(v)+'"></i>':''; };
