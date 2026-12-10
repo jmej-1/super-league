@@ -6184,7 +6184,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var lab='<b>'+P+rk+'</b><small> of '+n+'</small>';
       return '<div class="rkr'+(r[0]==='Total points'?' rka':'')+'"><div class="rkh"><span class="rkn">'+r[0]+'</span>'+(r[4]?'<a href="'+r[4]+'">'+lab+'</a>':'<span>'+lab+'</span>')+'</div>'
         +'<div class="rkt" aria-label="'+r[0]+': '+P+rk+' of '+n+'">'+band+dots+mine+'</div>'
-        +'<div class="rke"><span>Worst: '+r[3](lo)+'</span><span>Best: '+r[3](hi)+'</span></div></div>'; }).join('');
+        +'<div class="rke"><span>'+r[3](lo)+'</span><span>'+r[3](hi)+'</span></div></div>'; }).join('');
     return '<div class="rks">'+out+'<p class="note">Each dot is a player, from worst on the left to best on the right. The gold dot is him. Tap a dot to see who it is.</p></div>'; }
   (function(){        // rank strips: one tooltip for every dot, on hover, focus or tap
     var tip=null, show=function(el){ var t=el.getAttribute('data-t'); if(!t) return; if(!tip){ tip=document.createElement('div'); tip.className='rktip'; document.body.appendChild(tip); }
