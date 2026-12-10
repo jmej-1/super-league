@@ -2037,16 +2037,32 @@ class Site:
         if c["out"]: return f'Started {s_.s.nm(c["a"])} (no game or projection) over {s_.s.nm(c["b"])} ({fp(c["bp"])})'
         return f'Started {s_.s.nm(c["a"])} ({fp(c["ap"])}) over {s_.s.nm(c["b"])} ({fp(c["bp"])}): {(1 - c["p"]) * 100:.0f}% against the odds'
     def ss_game(s_, w, r):
-        """A finished game: one team's start/sit total, its best decision and its worst."""
+        """A finished game: one team's best and worst start, best and worst sit, and the total. A one-for-one swap (QB, K, DEF with
+        one real option) is the same decision from both sides, so when the best start and best sit (or the two worsts) are that
+        one swap it shows once, as the swap."""
         SS_ = s_.startsit(); tot = SS_["wk"].get((w, r))
         if tot is None: return ""
-        cs = [c for c in SS_["calls"] if c["w"] == w and c["r"] == r and not c["dup"] and abs(c["v"]) >= 0.05]
-        what = lambda c: (f'Started {s_.pa(c["a"], s_.pn(c["a"]))} <small>{fp(c["ap"])} pts</small>' if c["kind"] == "start" else f'Benched {s_.pa(c["b"], s_.pn(c["b"]))} <small>{fp(c["bp"])} pts</small>')
-        row = lambda k, c: (f'<tr><td class="muted" style="width:1%;white-space:nowrap">{k}</td><td>{what(c)}</td><td class="r big {"pos" if c["v"] > 0 else "neg"}">{c["v"]:+.1f}</td></tr>' if c else "")
-        best = max([c for c in cs if c["v"] > 0], key=lambda c: c["v"], default=None); worst = min([c for c in cs if c["v"] < 0], key=lambda c: c["v"], default=None)
+        cs = [c for c in SS_["calls"] if c["w"] == w and c["r"] == r and abs(c["v"]) >= 0.05]
+        pk = lambda kind, sgn: (max if sgn > 0 else min)([c for c in cs if c["kind"] == kind and c["v"] * sgn > 0], key=lambda c: c["v"], default=None)
+        def pair(c):          # the one swap behind a call, if it only had one
+            if len(c["parts"]) != 1: return None
+            x = c["parts"][0]; return (x["a"], c["b"]) if c["kind"] == "sit" else (c["a"], x["b"])
+        nm_ = lambda i, p: f'{s_.pa(i, s_.s.nm(i))} <span class="muted">({fp(p)})</span>'
+        def what(c, both=False):
+            if both or pair(c):
+                a_, b_ = pair(c); x = c["parts"][0]
+                return f'Started {nm_(a_, x.get("ap", c.get("ap")))} over {nm_(b_, x.get("bp", c.get("bp")))}'
+            if c["kind"] == "start": return f'Started {nm_(c["a"], c["ap"])}'
+            return f'Benched {nm_(c["b"], c["bp"])}'
+        row = lambda k, c, both=False: (f'<tr><td class="muted" style="width:1%;white-space:nowrap">{k}</td><td>{what(c, both)}</td><td class="r big {"pos" if c["v"] > 0 else "neg"}">{c["v"]:+.1f}</td></tr>')
+        body = ""
+        for sgn, lab in ((1, "Best"), (-1, "Worst")):
+            st_, si_ = pk("start", sgn), pk("sit", sgn)
+            if st_ and si_ and pair(st_) and pair(st_) == pair(si_): body += row(f"{lab} start &amp; sit", st_, True)
+            else: body += (row(f"{lab} start", st_) if st_ else "") + (row(f"{lab} sit", si_) if si_ else "")
         tm = s_.M[r]
         return (f'<h3 class="pgh3" style="margin-top:0">{E(tm)}</h3><table class="pt sstot"><tbody>'
-                + (row("Best", best) + row("Worst", worst) or '<tr><td class="muted" colspan="3">Every decision went the way the projections said.</td></tr>')
+                + (body or '<tr><td class="muted" colspan="3">Every decision went the way the projections said.</td></tr>')
                 + f'</tbody><tfoot><tr><td colspan="2"><b>Total</b> <small class="muted">all his decisions</small></td><td class="r big {"pos" if tot > 0.05 else "neg" if tot < -0.05 else "muted"}">{tot:+.1f}</td></tr></tfoot></table>')
     def ss_line(s_, c, n=2):
         """'Benched Rhamondre Stevenson (40.0) for DJ Moore (2.5, 25%)...' or 'Started Cam Skattebo (6.8) instead of ...'."""
@@ -5507,7 +5523,7 @@ class Site:
 {s_.story_block(w, a, b, pre, "main")}
 <section><h2>Box score</h2>{lu}</section>
 <div class="grid2"><section>{bench(a)}</section><section>{bench(b)}</section></div>
-{(lambda x_, y_: f'<section><h2>Start/sit <small>points each lineup decision gained or lost, judged from the pregame projections</small></h2><div class="grid2"><div>{x_}</div><div>{y_}</div></div><p class="note">Total: for every starter, his points minus who would likely have played instead, times the pregame chance of that swap, added up. Best and worst: the single decision that gained or cost the most.</p></section>' if x_ or y_ else "")(s_.ss_game(w, a), s_.ss_game(w, b))}
+{(lambda x_, y_: f'<section><h2>Start/sit <small>points each lineup decision gained or lost, judged from the pregame projections</small></h2><div class="grid2"><div>{x_}</div><div>{y_}</div></div><p class="note">Total: for every starter, his points minus who would likely have played instead, times the pregame chance of that swap, added up. Start: a player he put in the lineup, against who would likely have played instead. Sit: a player he left on the bench, against who he would likely have replaced. When the same swap is both, it shows once.</p></section>' if x_ or y_ else "")(s_.ss_game(w, a), s_.ss_game(w, b))}
 {s_.wp_chart(w, a, b, pre)}
 {(lambda x_, rk_: f'<div class="xcap"><div class="xhd"><span class="xl">Excitement</span><b>{x_:.1f}</b><span class="exm" aria-hidden="true"><i style="width:{s_.exc_bar(x_)}%"></i></span></div>'
                   + f'<div class="xft"><span class="xrk">{rk_[0]} most exciting of {rk_[1]} games this season</span><a class="xgo" href="#/excitement">All games ranked</a></div>'
