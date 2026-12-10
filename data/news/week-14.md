@@ -233,50 +233,46 @@ Week 5: Nick 109.7, Beck 87.54.
 Playoff odds for both teams after this game, whatever happens: rounds to 0.0%.
 =====
 slug: w14-waivers
-url: goff
+url: wire
 type: waivers
 by: dunn
-title: Thomas Dumps Darnold for Goff. Harrison Still Hasn't Called a Kicker.
-dek: Six moves since waivers cleared. Two bubble teams reshuffled, Sammy got turned away at tight end, and the team one win from a bye did nothing at all. Correction on Daniels inside.
+pin: yes
+title: Week 14 Waivers: Thomas Upgrades at Quarterback, Jesse Adds Woody Marks
+dek: Seven completed moves and one failed claim since Tuesday night, plus the release that put Quinshon Judkins on the wire. Most of the moves are about this Sunday. A couple are about the weeks after it.
 week: 14
 kind: feature
-teams: 10,1,6,5,7,2,8
-date: 2026-12-09 21:45
+teams: 10,1,6,5,2,7,8
+date: 2026-12-09 22:30
 ---
-## 3:12 a.m. Wednesday
-Waivers clear. Three claims go through. One doesn't.
+Waivers cleared at 3:12 a.m. Wednesday, and free agency stayed active through the evening. Here is every move, and the most likely reasoning behind each one.
 
-**{t:10}** claims {p:3163} and cuts {p:4943}. Pull the paper trail. Thomas picked Darnold up on Dec. 2 to replace Kirk Cousins. One start. 6.28 points, on a Monday night when Seattle scored 36. Seven days later, gone. Goff gets Tennessee at home and projects for 18.9.
+## Thomas: Goff in, Darnold out
+{t:10} claimed {p:3163} and released {p:4943}. He also swapped defenses, adding Seattle and releasing Houston.
 
-Same front office, same minute: Seattle's defense in, Houston's out. Seattle gets the Giants.
+Thomas is also the reason Judkins was available. He acquired Judkins from Nick in the Week 7 trade, then released him at 11:38 a.m. last Sunday, before kickoff, to add {p:8134}. Judkins was listed as questionable that weekend. Shakir was healthy, and Buffalo played late. The likeliest read: Thomas did not want a questionable player in his lineup with his season on the line, and he took the sure thing at receiver. It worked for a week. Shakir scored 17.5, and his 61-yard touchdown was the biggest swing in Thomas's win. Judkins played anyway and scored 9.4, and now he is on a playoff roster.
 
-Read between the lines: Thomas is 6-7, needs to beat Harrison, and is done waiting on anything.
+Thomas added Darnold on Dec. 2 after losing Kirk Cousins. Darnold made one start and scored 6.28. Goff projects for 19.1 at home against Tennessee, about five points more than Darnold's projection. Thomas is 6-7 and has to beat Harrison to stay alive, so it makes sense that both moves are about this week only. Seattle's defense gets the Giants.
 
-**{t:1}** claims {p:12512} and cuts {p:13285}. Fields lasted one week in Sammy's building. He was a castoff when Sammy got him. Now he's a castoff twice.
+## Sammy: covering the tight end bye
+{p:8130} is on bye, and {t:1} spent Wednesday finding a fill-in. His claim on {p:8210} failed. At noon he added {p:11603} and released {p:12533}. Barner projects for 5.6.
 
-The one that didn't go through: Sammy put in a claim for {p:8210}. It failed. With {p:8130} on bye, Sammy needed a tight end.
+Sammy's other claim was the bigger one: {p:12512}, the most notable name on the wire this week. Sammy released {p:13285} to make room. Judkins projects for 10.4 this week and 11.3 by Week 17. For a team that is already in the playoffs, that is depth for the rounds that matter.
 
-## 3:18 a.m.
-**{t:6}** grabs {p:9480} and cuts {p:13322}. Roush scored 0.0 last week.
+## Hamish: a tight end upgrade
+{t:6} added {p:9480} and released {p:13322}, who scored 0.0 last week. Strange projects for 7.1 against Pittsburgh on Monday night. Hamish needs a win and two other results to stay alive, and it's an upgrade at the position either way.
 
-Pull this paper trail too. Strange came to Hamish in the CeeDee Lamb trade. Hamish cut him on Nov. 26 to make room for Geno Smith. Thirteen days later he's starting for the team Hamish has to beat.
+## Ben: an open roster spot, used
+{t:5} released {p:13286}, a rookie on injured reserve, and added {p:11729}. Price was not going to help this season. Vaki is depth in Detroit's backfield, and depth matters this time of year: one injury makes him a starter.
 
-## 12:00 p.m.
-**{t:1}**, round two. {p:11603} in, {p:12533} out. Barner plays for Seattle and projects for 5.8. Read between the lines: when the waiver claim fails, you take what's left on the shelf.
+## Jesse: Woody Marks
+Late Wednesday, {t:2} added {p:12474} and released {p:11533}, whose Cowboys are on bye. With David Montgomery out for the season, Marks has the clearest path to a starting role in Houston. He projects for 10.5 this week and about 10.5 to 11 a week through Week 17. He was the most-projected running back available.
 
-## 2:13 p.m.
-**{t:5}** picks up {p:11729} and cuts {p:13286}, a rookie on injured reserve. Roster spot, not a lineup move.
+## No moves
+- **{t:7}** has not added a player this week. Harrison clinches a bye with a win over Thomas. {p:11566} is listed as questionable, and Harrison may be waiting on that before he uses a roster spot.
+- **{t:8}** has not added a quarterback. {p:3294} is on bye.
+- Jason, Zack and Nick have not made a move.
 
-## The phones that didn't ring
-- **{t:7}.** One win from clinching a first-round bye. Still no kicker on the roster, after five weeks without one in the last six. {p:2747} is the best one on the wire. As of 9:45 p.m., he's still there.
-- **{t:2}.** {p:11533} is on bye with Dallas. Jesse hasn't added a kicker either. Same Myers, same wire.
-- **{t:8}.** {p:3294} is on bye. Beck has no other quarterback. The model has him picking up {p:13269}.
-- {p:6804}, the quarterback three front offices could have used, went unclaimed.
-
-## Correction from the 5:15 desk
-Tuesday's preview said {p:11566} was listed as out. As of Wednesday night, he's listed as questionable. Harrison still only has the one quarterback, but he might have one. The model now has Thomas at 56% in that game, down from 57.1%.
-
-Phones are on.
+Free agency stays open until each player's game kicks off.
 =====
 slug: w14-report-card
 url: grades
