@@ -1259,6 +1259,41 @@ def leave_rates(s):
     H = ((getattr(s, "tend", None) or {}).get("holes") or {}).get("per", {})
     return {r: ((E[r] + a * n0) / (E[r] + F[r] + n0) if H.get(r, {}).get("p", 1.0) < 0.05 else 0.0) for r in s.R}   # only a habit that passes its test
 
+def clinch_history(s):
+    """When each team locked things up, replayed after every finished regular-season week: the first week after which
+    a playoff spot, a bye or the No. 1 seed was certain, or the playoffs were out of reach, however the rest went.
+    Ties on wins go to points, which can swing, so a tie never counts as safe (same rule as the clinch tags).
+    Exact (every outcome) once 20 or fewer games are left; before that a simple win-count bound, which can only be late,
+    never wrong. {roster: {"po"/"bye"/"top"/"out": week}}"""
+    RS = s.L.get("regular_season_weeks", 14); P_, B_ = s.L["playoff_teams"], s.L["playoff_byes"]; R = list(s.R); ix = {r: n for n, r in enumerate(R)}
+    pairs = {w: list(dict.fromkeys(tuple(sorted(g)) for g in (s.G[w]["pairs"] if w in s.G else s.fut.get(w, [])))) for w in range(1, RS + 1)}
+    out = {r: {} for r in R}
+    for k in [w for w in s.weeks if w <= RS]:
+        W = np.zeros(len(R))
+        for w in range(1, k + 1):
+            for a, b in s.G[w]["pairs"]:
+                sa, sb = s.G[w]["scores"][a], s.G[w]["scores"][b]
+                if sa > sb: W[ix[a]] += 1
+                elif sb > sa: W[ix[b]] += 1
+                else: W[ix[a]] += 0.5; W[ix[b]] += 0.5
+        rem = [g for w in range(k + 1, RS + 1) for g in pairs[w]]
+        if len(rem) <= 20:
+            n = len(rem); o = np.arange(2 ** n)[:, None]; M = np.broadcast_to(W, (2 ** n, len(R))).copy()
+            for j, (a, b) in enumerate(rem):
+                bit = ((o[:, 0] >> j) & 1).astype(float); M[:, ix[a]] += bit; M[:, ix[b]] += 1 - bit
+            hi = (M[:, :, None] < M[:, None, :]).sum(2) + 1; lo = (M[:, :, None] <= M[:, None, :]).sum(2)   # best / worst seed per outcome
+            best = hi.min(0); worst = lo.max(0)
+        else:
+            g_ = Counter(x for g in rem for x in g); mx = W + np.array([g_[r] for r in R])
+            worst = np.array([(mx >= W[i]).sum() for i in range(len(R))]); best = np.array([(W > mx[i]).sum() + 1 for i in range(len(R))])
+        for r in R:
+            i = ix[r]; d = out[r]
+            if worst[i] <= P_: d.setdefault("po", k)
+            if worst[i] <= B_: d.setdefault("bye", k)
+            if worst[i] <= 1: d.setdefault("top", k)
+            if best[i] > P_: d.setdefault("out", k)
+    return out
+
 def simulate(s, TEAM, weeks_left, sims=None, joint=False):
     R = s.R; idx = {r: n for n, r in enumerate(R)}; N = sims or CONFIG["sims"]; rng = np.random.default_rng(CONFIG["seed"]); jw = []
     W0, PF0, _ = s.record(); W = np.tile(np.array([W0[r] for r in R], float), (N, 1)); PF = np.tile(np.array([PF0[r] for r in R], float), (N, 1))
@@ -1521,6 +1556,8 @@ def main():
     s.mlog = match_history(s, T, TEAM, os.path.join(D, "match_log.txt"))
     s.livewp = live_history(s, T, TEAM, os.path.join(D, "live_wp.txt"))
     s.seedok = seed_possible(s, weeks_left)
+    try: s.chist = clinch_history(s)
+    except Exception as ex: print('clinch_history', ex); s.chist = {}
     docs = {
         "3-season-2026": doc_season(s), "5-transactions-2026": doc_transactions(s), "7-stats-book": doc_stats(s),
         "8-lineups-and-player-log": doc_lineups(s), "10-projections": doc_projections(s, T, TEAM, proj, weeks_left, IT, SIM),
