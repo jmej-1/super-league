@@ -333,7 +333,7 @@ footer{color:var(--mute);font-size:14px;padding:30px 0 50px;margin-top:40px;bord
 .ttabs .wrap{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
 .ttabs a{font-weight:600;font-size:15px;text-decoration:none;color:var(--mute);padding:14px 0 12px;border-bottom:3px solid transparent;white-space:nowrap}
 .ttabs a:hover{color:var(--ink)} .ttabs a[aria-current=true]{color:var(--ink);border-color:var(--turf)}
-.herostats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px}@media(max-width:560px){.herostats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}.hsep{grid-column:1/-1;width:auto;height:1px;align-self:auto}.herostats:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}.herostats:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}}
+.herostats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px}@media(max-width:560px){.herostats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}.herostats:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}.herostats:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}}
 .herostats span{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px} .herostats a.hsl{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px;text-decoration:none} .herostats a.hsl:hover b{color:var(--flag)} .herostats a.hsl b{font:900 30px/1 var(--disp);color:var(--chalk)} .herostats b{font:900 30px/1 var(--disp);color:var(--chalk)}
 tr.gone td{color:var(--mute)}
 .lchart{position:relative} .lchart .hz{cursor:pointer;outline:none}
@@ -382,7 +382,7 @@ main.book{background:var(--turf);color:var(--chalk);padding:6px 0 60px}
 .rrow{display:grid;grid-template-columns:200px 52px minmax(0,1fr) 150px 150px;align-items:center;gap:16px;width:100%;padding:16px 4px;border:0;border-bottom:1px solid var(--yard);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;text-decoration:none}
 .rrow:hover{background:rgba(255,255,255,.04)}
 .rrow.flash,.ptable tr.flash td{animation:rflash 2.2s ease-out}
-a.hrank{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px;text-decoration:none} a.hrank b{font:900 30px/1 var(--disp);color:var(--flag)} a.hrank:hover b{text-decoration:underline} .hrank.hall{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px} .hrank.hall b{font:900 30px/1 var(--disp);color:#fff} .hsep{width:1px;align-self:stretch;background:rgba(255,255,255,.22)} @keyframes rflash{0%,35%{background:rgba(226,174,42,.28)}100%{background:transparent}}
+a.hrank{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px;text-decoration:none} a.hrank b{font:900 30px/1 var(--disp);color:var(--flag)} a.hrank:hover b{text-decoration:underline} .rks{margin-top:18px;border:1px solid var(--line,#D9DEE7);background:#fff;padding:14px 16px 6px}.rks h3{margin:0 0 6px;font-size:18px}.rkr{display:grid;grid-template-columns:1fr auto;grid-template-areas:'h h' 's v';align-items:center;column-gap:12px;padding:8px 0;border-top:1px solid #EEF1F5}.rkr:first-of-type{border-top:0}.rkh{grid-area:h;display:flex;justify-content:space-between;align-items:baseline;font-size:14px}.rkh b{font:900 22px/1 var(--disp)}.rkh a{color:inherit;text-decoration:none}.rkh small{color:#7A8599}.rkt{grid-area:s;position:relative;height:22px;margin:0 7px}.rkt:before{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px solid #D9DEE7}.rkt i{position:absolute;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#9AA6BA;opacity:.5}.rkt i.me{width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--flag,#E2AE2A);opacity:1;border:2px solid #0B1A3A;z-index:1}.rkv{grid-area:v;font:700 15px/1 var(--disp);min-width:48px;text-align:right} @keyframes rflash{0%,35%{background:rgba(226,174,42,.28)}100%{background:transparent}}
 @media (prefers-reduced-motion:reduce){.rrow.flash{animation:none;background:rgba(226,174,42,.2)}} .rrow:hover .rval{color:#fff}
 .rlab{font:600 14px var(--body);color:#B8C2D6}.rhold small.rwho{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:3px}.rhold small.rwho span{white-space:nowrap}.rhold small.rwho b{color:#EEF2F8;font:700 12.5px var(--body);margin-left:2px}.rlab .rhelp{display:block;margin-top:4px;font:500 12px/1.35 var(--body);color:#8C99B3;max-width:220px}
 .rcols{display:grid;grid-template-columns:200px 52px minmax(0,1fr) 150px 150px;gap:16px;padding:12px 4px 6px;font:600 12px var(--body);color:#8792A8;border-bottom:1px solid var(--yard)}
@@ -5381,6 +5381,7 @@ class Site:
                 alv_ = sorted(at_.values(), reverse=True)
                 import bisect as _bs
                 AGR_ = {j_: [s.pos(j_) + str(1 + sum(1 for x in byp_[s.pos(j_)] if x > v_)), 1 + sum(1 for x in alv_ if x > v_)] for j_, v_ in at_.items()}
+                s_._agv = {p_: sorted(round(x, 1) for x in L_) for p_, L_ in byp_.items() if p_ in ("QB", "RB", "WR", "TE", "K", "DEF")}
             out[i] = dict(ns=[[n["title"], n["slug"], n["week"], s_.tlabel(n)] for n in s_.stories_for(player=i)], n=s.nm(i), p=s.pos(i), pd=s_.posd(i, ", "), t=(P_.get("team") or "FA") if i.isdigit() else i, tf=(f"{NFL_CITY[ab]} {NFL_NICK[ab]}" if ab in NFL_NICK else ("Free agent" if i.isdigit() else "")),
                           wr=sum(1 for x in wk if x[1]), j=P_.get("inj") or "", rk=1 if P_.get("rook") else 0, ag=s_.age_of(i), ex=s_.bio().get(i, ("", None))[1], no=(s_.bio().get(i, ("", None, ""))[2:] or [""])[0],
                           o=owner.get(i, 0), ir=1 if i in set().union(*[set(v) for v in getattr(s, "reserve", {}).values()]) else 0,
@@ -6147,6 +6148,22 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var cs=function(x){ var t=0; Object.keys(x.sea).forEach(function(y){ t+=x.sea[y].s[7]||0; }); return t; }, me=cs(d), rp=1, ro=1;
     Object.keys(PD).forEach(function(k){ if(k===id) return; var v=cs(PD[k]); if(v>me){ ro++; if(PD[k].p===d.p) rp++; } });
     return [d.p+rp, ro]; }
+  function rankStrips(id,d,Y,yrs){      // where he sits among every player at his position: WAR and points in his starts, then every point he scored
+    var P=d.p, sum=function(x,ix,needStart){ var t=0,g=0; Object.keys(x.sea).forEach(function(y){ if(Y&&y!==Y) return; t+=x.sea[y].s[ix]||0; g+=x.sea[y].s[0]||0; }); return needStart&&!g?null:t; };
+    var pool=function(ix,ns){ var L=[]; Object.keys(PD).forEach(function(k){ if(PD[k].p!==P) return; var v=sum(PD[k],ix,ns); if(v!==null) L.push(v); }); return L; };
+    var one=(!Y&&yrs.length===1)||Y, rows=[], me;
+    me=sum(d,3,1); if(me!==null) rows.push(['WAR',pool(3,1),me,function(v){ return (v>0?'+':'')+v.toFixed(1); },'#/players/'+P+'/war/'+id]);
+    me=sum(d,1,1); if(me!==null) rows.push(['Points in his starts',pool(1,1),me,fpt,'#/players/'+P+'/pts/'+id]);
+    me=sum(d,7,0); if(me>0) rows.push(['Every point he scored',one&&AGV[P]?AGV[P].slice():pool(7,0),me,fpt,null]);
+    if(!rows.length) return '';
+    var out=rows.map(function(r){
+      var L=r[1], v=r[2], lo=Math.min.apply(null,L.concat([v])), hi=Math.max.apply(null,L.concat([v])), sx=function(x){ return hi>lo?(x-lo)/(hi-lo)*100:50; };
+      var rk=1+L.filter(function(x){ return Math.round(x*100)>Math.round(v*100); }).length, n=Math.max(L.length,rk);
+      var dots=L.map(function(x){ return '<i style="left:'+sx(x).toFixed(1)+'%"></i>'; }).join('');
+      var lab='<b>'+P+rk+'</b><small> of '+n+'</small>';
+      return '<div class="rkr"><div class="rkh"><span>'+r[0]+'</span>'+(r[4]?'<a href="'+r[4]+'">'+lab+'</a>':'<span>'+lab+'</span>')+'</div>'
+        +'<div class="rkt" role="img" aria-label="'+r[0]+': '+P+rk+' of '+n+'">'+dots+'<i class="me" style="left:'+sx(v).toFixed(1)+'%"></i></div><div class="rkv">'+r[3](v)+'</div></div>'; }).join('');
+    return '<div class="rks"><h3>Among '+RLONG[P]+'s</h3>'+out+'</div>'; }
   function prank(id,yr,all,ix){ ix=ix==null?(all?3:1):ix; var d=PD[id], war=function(x){ var t=0,g=0; Object.keys(x.sea).forEach(function(y){ if(!yr||y===yr){ t+=x.sea[y].s[ix]; g+=x.sea[y].s[0]; } }); return g?t:null; };
     var me=war(d); if(me===null) return null; var r=1;
     Object.keys(PD).forEach(function(i){ var x=PD[i]; if(i===id||(!all&&x.p!==d.p)) return; var v=war(x); if(v!==null&&Math.round(v*100)>Math.round(me*100)) r++; });
@@ -6316,9 +6333,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var hs=(ag_!=null?'<span><b>'+ag_+'</b>age</span>':'')+(ex_!=null&&ex_>=0?'<span><b>'+(ex_===0?'R':(ex_+1))+'</b>NFL year</span>':'')
       +(function(){ var pp=prank(id,yr||null,0,1), po=prank(id,yr||null,1,1), wp=prank(id,yr||null,0,3), wo=prank(id,yr||null,1,3);    // points started and WAR, at his position and overall
         var c=function(v,lab,href){ return v?'<a class="hrank" href="'+href+'"><b>'+v+'</b>'+lab+'</a>':''; };
-        var ag=agrank(id,yr||null), g=function(v,lab){ return '<span class="hrank hall"><b>'+v+'</b>'+lab+'</span>'; };
-        return c(wp,'WAR','#/players/'+d.p+'/war/'+id)+c(wo?'#'+wo:0,'WAR overall','#/players/All/war/'+id)+c(pp,'points','#/players/'+d.p+'/pts/'+id)+c(po?'#'+po:0,'points overall','#/players/All/pts/'+id)
-          +(ag?'<span class="hsep" aria-hidden="true"></span>'+g(ag[0],'all games, started or not')+g('#'+ag[1],'all games overall'):''); })();
+        return c(wp,'WAR','#/players/'+d.p+'/war/'+id)+c(wo?'#'+wo:0,'WAR overall','#/players/All/war/'+id)+c(pp,'points','#/players/'+d.p+'/pts/'+id)+c(po?'#'+po:0,'points overall','#/players/All/pts/'+id); })();
     h+='<div class="herostats">'+hs+'</div></div></section>';
     h+='<nav class="subnav" aria-label="Seasons"><div class="wrap"><a href="#/player/'+id+'"'+(yr?'':' aria-current="page"')+'>Career</a>'+yrs.map(function(y){return '<a href="#/player/'+id+'/'+y+'"'+(y===yr?' aria-current="page"':'')+'>'+y+'</a>';}).join('')+'</div></nav>';
     h+='<main class="wrap">';
@@ -6340,7 +6355,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         spl='<div class="psplit"><div class="psh"><span><b>'+fpt(SP[0])+'</b> total pts</span>'+(SP[4]>0.05?'<span class="plob">'+fpt(SP[4])+' left on the bench<small>, should have started '+SP[5]+' time'+(SP[5]===1?'':'s')+'</small></span>':'')+'</div>'
           +'<div class="pbar">'+seg(SP[1],'zs','Started')+seg(SP[2],'zn','Bench')+seg(SP[3],'zf','Free agent')+seg(oth,'zi','IR')+'</div>'
           +'<div class="pkey"><span class="zk zs">Started '+fpt(SP[1])+'</span><span class="zk zn">Bench '+fpt(SP[2])+'</span><span class="zk zf">Free agent '+fpt(SP[3])+'</span>'+(oth>0.05?'<span class="zk zi">IR '+fpt(oth)+'</span>':'')+'</div></div>'; }
-      h+='<section><h2>'+(Y?Y+' at a glance':'Career at a glance')+'</h2><div class="ovm">'+(Y?meta:'')+'</div><div class="stats ovs">'+tiles+'</div>'+spl+'</section>';
+      h+='<section><h2>'+(Y?Y+' at a glance':'Career at a glance')+'</h2><div class="ovm">'+(Y?meta:'')+'</div><div class="stats ovs">'+tiles+'</div>'+spl+rankStrips(id,d,Y,yrs)+'</section>';
       if(!Y) h+=stintsHTML(d,yrs,id,1);       // a season page already has its game log; the table lives on Career
       if(!Y) h+=heldRecords(id,d);
     })();
@@ -6780,7 +6795,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if site is not None:
         import json as _json
         teams = {r: [site.TN(r), s.M[r]] for r in s.R}
-        pdata = ("<script>var TA=" + _json.dumps(site.ta_data(), separators=(",", ":")) + ";</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ta.js")).read() + "<script>var WKD=" + _json.dumps(site.week_data(), separators=(",", ":")) + ";var PD=" + _json.dumps(site.players_data(), separators=(",", ":")) + ";var TM=" + _json.dumps(teams, separators=(",", ":")) + ";var WKN=" + _json.dumps({w: site.wlab(w) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var TMW=" + _json.dumps(site.names_js(), separators=(",", ":")) +
+        pdata = ("<script>var TA=" + _json.dumps(site.ta_data(), separators=(",", ":")) + ";</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ta.js")).read() + "<script>var WKD=" + _json.dumps(site.week_data(), separators=(",", ":")) + ";var PD=" + _json.dumps(site.players_data(), separators=(",", ":")) + ";var AGV=" + _json.dumps(getattr(site, "_agv", {}), separators=(",", ":")) + ";var TM=" + _json.dumps(teams, separators=(",", ":")) + ";var WKN=" + _json.dumps({w: site.wlab(w) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var TMW=" + _json.dumps(site.names_js(), separators=(",", ":")) +
                  ";var NG=" + _json.dumps({n["slug"]: "game/w%s-%s-%s" % ((lambda w, a, b: (w, min(a, b), max(a, b)))(*(int(x) for x in n["game"].split("-")))) for n in site.news_list() if n.get("kind") not in ("feature", "cover") and n.get("game")}, separators=(",", ":")) + ";var SU=" + _json.dumps({**{n["url_old"]: n["slug"] for n in site.news_list() if n.get("url_old")}, **{n["url"]: n["slug"] for n in site.news_list() if n.get("url")}}, separators=(",", ":")) + ";var NFLN=" + _json.dumps({k: f"{NFL_CITY[k]} {NFL_NICK[k]}" for k in NFL_NICK if k in NFL_CITY}, separators=(",", ":")) + ";var NFLK=" + _json.dumps(NFL_NICK, separators=(",", ":")) + ";var OH=" + _json.dumps([[lab, ts, {str(r): [round(v[0], 4), round(v[1], 4), round(v[2], 4)] + ([round(v[3], 3)] if len(v) > 3 and v[3] is not None else []) for r, v in d.items()}] for lab, ts, d in site.oh_ext()], separators=(",", ":")) + ";var NWS=" + _json.dumps([[n["title"], n["slug"], n.get("week")] for n in site.news_list()], separators=(",", ":")) + ";var GOF=" + _json.dumps({str(w): {str(r): (g[1] if g[0] == r else g[0]) for (w_, r), g in site.game_of.items() if w_ == w} for w in sorted({k[0] for k in site.game_of})}, separators=(",", ":")) + ";var NSCH=" + _json.dumps(nfl_sched(s), separators=(",", ":")) + ";var YR=" + _json.dumps(str(site.yr)) + ";var BY=" + _json.dumps({t: 0 for t in NFL_NICK} | {t: w for w, ts in s.byes.items() for t in ts}) + ";</script>")
         chrome = first[first.index("<body>") + 6:first.index("</div></div></div>", first.index('class="top"')) + 18]
         chrome = re.sub(r' aria-current=page', '', chrome)
