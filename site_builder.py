@@ -257,7 +257,7 @@ a.gm:hover{background:var(--paper)}
 .wsel{appearance:none;-webkit-appearance:none;font:800 26px/1 var(--disp);color:var(--ink);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23141A17' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--rule);border-radius:999px;padding:9px 44px 9px 18px;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .wkh{font:800 30px/1 var(--disp);margin:0 0 14px} .wkh span{font:500 15px var(--body);color:var(--mute);margin-left:8px}
-.gcards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gcards{display:grid;grid-template-columns:1fr 1fr;gap:14px} .poh{margin:20px 0 10px;font-size:20px}.wkp .poh:first-of-type{margin-top:6px}
 a.gcard{display:block;background:var(--paper);border-top:3px solid var(--ink);padding:6px 16px 14px;text-decoration:none}
 a.gcard:hover{background:#fff} a.gcard:hover .t b{text-decoration:underline}
 .gr{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}
@@ -2711,20 +2711,27 @@ class Site:
         pw_ = s.L.get("playoff_week_start", 15); POW = [w for w in range(pw_, pw_ + 3) if w not in s.G]; allw = [w for w in allw if w not in POW]
         allw += POW
         def pocards(w):
-            """A playoff week Sleeper hasn't set yet: the bracket as it would be if the season ended today."""
-            sd = {k + 1: r for k, r in enumerate(s_.stand[:s.L["playoff_teams"]])}
+            """A playoff week whose games aren't set yet: Sleeper's bracket, filled in with the standings as they sit now.
+            Winners bracket: 1 and 2 on byes, 3 vs 6 and 4 vs 5, then the semifinals and the 5th-place game, then the final and the 3rd-place game.
+            Consolation (seeds 7-10): 7 vs 10 and 8 vs 9, then the 7th-place and 9th-place games. Week 17 has no consolation games."""
+            sd = {k + 1: r for k, r in enumerate(s_.stand)}
             team = lambda k: (f'<div class="gr">{s_.logo(sd[k], pre, "lg")}<span class="t"><b><span class="muted">{k}.</span> {E(s_.TN(sd[k]))}</b><small>{E(s_.M[sd[k]])}, {s_.rec_str(sd[k])}</small></span></div>')
             tbd = lambda lab: f'<div class="gr"><span class="t"><b class="muted">{E(lab)}</b></span></div>'
             card = lambda x, y, foot: f'<a class="gcard fut" href="{pre}playoffs.html">{x}{y}<div class="gf"><span class="tagf">{foot}</span><span>Playoff picture</span></div></a>'
             if w == pw_:
-                cs = [card(team(3), team(6), "If it ended today"), card(team(4), team(5), "If it ended today"),
-                      card(team(1), tbd("Bye"), "Bye"), card(team(2), tbd("Bye"), "Bye")]
+                po = [card(team(3), team(6), "Wild Card"), card(team(4), team(5), "Wild Card"), card(team(1), tbd("Bye"), "Bye"), card(team(2), tbd("Bye"), "Bye")]
+                co = [card(team(7), team(10), "Consolation"), card(team(8), team(9), "Consolation")]
             elif w == pw_ + 1:
-                cs = [card(team(1), tbd("Winner of 4 vs 5"), "If it ended today"), card(team(2), tbd("Winner of 3 vs 6"), "If it ended today")]
+                po = [card(team(1), tbd("Winner of 4 vs 5"), "Semifinal"), card(team(2), tbd("Winner of 3 vs 6"), "Semifinal"),
+                      card(tbd("Loser of 3 vs 6"), tbd("Loser of 4 vs 5"), "5th place")]
+                co = [card(tbd("Winner of 7 vs 10"), tbd("Winner of 8 vs 9"), "7th place"), card(tbd("Loser of 7 vs 10"), tbd("Loser of 8 vs 9"), "9th place")]
             else:
-                cs = [card(tbd("Semifinal winner"), tbd("Semifinal winner"), "Championship")]
-            return (f'<p class="intro">{s_.wlab(w)}. Seeds as the standings sit now; the real matchups land here once the regular season ends. '
-                    f'Teams outside the bracket still play, and their games show up here once Sleeper sets them.</p><div class="gcards">{"".join(cs)}</div>')
+                po = [card(tbd("Semifinal winner"), tbd("Semifinal winner"), "Championship"), card(tbd("Semifinal loser"), tbd("Semifinal loser"), "3rd place")]
+                co = []
+            sec = lambda h, cs: f'<h3 class="poh">{h}</h3><div class="gcards">{"".join(cs)}</div>' if cs else ""
+            return (f'<p class="intro">Seeded by the standings as they sit now. The real matchups are set when the regular season ends.</p>'
+                    + sec("Playoffs", po) + sec("Consolation", co)
+                    + ("" if co else '<p class="note">The consolation bracket finishes in Week 16.</p>'))
         def gcard(w, a, b, done):
             if done:
                 sa, sb = s.G[w]["scores"][a], s.G[w]["scores"][b]
