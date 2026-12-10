@@ -333,7 +333,7 @@ footer{color:var(--mute);font-size:14px;padding:30px 0 50px;margin-top:40px;bord
 .ttabs .wrap{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
 .ttabs a{font-weight:600;font-size:15px;text-decoration:none;color:var(--mute);padding:14px 0 12px;border-bottom:3px solid transparent;white-space:nowrap}
 .ttabs a:hover{color:var(--ink)} .ttabs a[aria-current=true]{color:var(--ink);border-color:var(--turf)}
-.herostats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px}@media(max-width:560px){.herostats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}.herostats:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}.herostats:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}}
+.herostats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px}@media(max-width:560px){.herostats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}.hsep{grid-column:1/-1;width:auto;height:1px;align-self:auto}.herostats:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}.herostats:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}}
 .herostats span{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px} .herostats a.hsl{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px;text-decoration:none} .herostats a.hsl:hover b{color:var(--flag)} .herostats a.hsl b{font:900 30px/1 var(--disp);color:var(--chalk)} .herostats b{font:900 30px/1 var(--disp);color:var(--chalk)}
 tr.gone td{color:var(--mute)}
 .lchart{position:relative} .lchart .hz{cursor:pointer;outline:none}
@@ -382,7 +382,7 @@ main.book{background:var(--turf);color:var(--chalk);padding:6px 0 60px}
 .rrow{display:grid;grid-template-columns:200px 52px minmax(0,1fr) 150px 150px;align-items:center;gap:16px;width:100%;padding:16px 4px;border:0;border-bottom:1px solid var(--yard);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;text-decoration:none}
 .rrow:hover{background:rgba(255,255,255,.04)}
 .rrow.flash,.ptable tr.flash td{animation:rflash 2.2s ease-out}
-a.hrank{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px;text-decoration:none} a.hrank b{font:900 30px/1 var(--disp);color:var(--flag)} a.hrank:hover b{text-decoration:underline} @keyframes rflash{0%,35%{background:rgba(226,174,42,.28)}100%{background:transparent}}
+a.hrank{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px;text-decoration:none} a.hrank b{font:900 30px/1 var(--disp);color:var(--flag)} a.hrank:hover b{text-decoration:underline} .hrank.hall{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px} .hrank.hall b{font:900 30px/1 var(--disp);color:#fff} .hsep{width:1px;align-self:stretch;background:rgba(255,255,255,.22)} @keyframes rflash{0%,35%{background:rgba(226,174,42,.28)}100%{background:transparent}}
 @media (prefers-reduced-motion:reduce){.rrow.flash{animation:none;background:rgba(226,174,42,.2)}} .rrow:hover .rval{color:#fff}
 .rlab{font:600 14px var(--body);color:#B8C2D6}.rhold small.rwho{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:3px}.rhold small.rwho span{white-space:nowrap}.rhold small.rwho b{color:#EEF2F8;font:700 12.5px var(--body);margin-left:2px}.rlab .rhelp{display:block;margin-top:4px;font:500 12px/1.35 var(--body);color:#8C99B3;max-width:220px}
 .rcols{display:grid;grid-template-columns:200px 52px minmax(0,1fr) 150px 150px;gap:16px;padding:12px 4px 6px;font:600 12px var(--body);color:#8792A8;border-bottom:1px solid var(--yard)}
@@ -6140,6 +6140,13 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if(v>0&&L.pos[pos]&&Math.abs(v-L.pos[pos][k])<1e-9){ flag.i=1; return '<i class="ldp">'+txt+'</i>'; }
     return txt; }
   // position rank: points in Super League starts (QB8 = 8th-most points started at QB); overall rank: WAR, the one measure across positions
+  function agrank(id,yr){         // every NFL point, started or not: [position rank, overall rank]. A season uses the all-NFL ranks built in;
+    var d=PD[id], ys=Object.keys(d.sea);   // a career over several seasons is ranked among league players (no all-NFL totals kept for old seasons)
+    if(yr) return (d.sea[yr]||{}).ar||null;
+    if(ys.length===1) return d.sea[ys[0]].ar||null;
+    var cs=function(x){ var t=0; Object.keys(x.sea).forEach(function(y){ t+=x.sea[y].s[7]||0; }); return t; }, me=cs(d), rp=1, ro=1;
+    Object.keys(PD).forEach(function(k){ if(k===id) return; var v=cs(PD[k]); if(v>me){ ro++; if(PD[k].p===d.p) rp++; } });
+    return [d.p+rp, ro]; }
   function prank(id,yr,all,ix){ ix=ix==null?(all?3:1):ix; var d=PD[id], war=function(x){ var t=0,g=0; Object.keys(x.sea).forEach(function(y){ if(!yr||y===yr){ t+=x.sea[y].s[ix]; g+=x.sea[y].s[0]; } }); return g?t:null; };
     var me=war(d); if(me===null) return null; var r=1;
     Object.keys(PD).forEach(function(i){ var x=PD[i]; if(i===id||(!all&&x.p!==d.p)) return; var v=war(x); if(v!==null&&Math.round(v*100)>Math.round(me*100)) r++; });
@@ -6309,7 +6316,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var hs=(ag_!=null?'<span><b>'+ag_+'</b>age</span>':'')+(ex_!=null&&ex_>=0?'<span><b>'+(ex_===0?'R':(ex_+1))+'</b>NFL year</span>':'')
       +(function(){ var pp=prank(id,yr||null,0,1), po=prank(id,yr||null,1,1), wp=prank(id,yr||null,0,3), wo=prank(id,yr||null,1,3);    // points started and WAR, at his position and overall
         var c=function(v,lab,href){ return v?'<a class="hrank" href="'+href+'"><b>'+v+'</b>'+lab+'</a>':''; };
-        return c(wp,'WAR','#/players/'+d.p+'/war/'+id)+c(wo?'#'+wo:0,'WAR overall','#/players/All/war/'+id)+c(pp,'points','#/players/'+d.p+'/pts/'+id)+c(po?'#'+po:0,'points overall','#/players/All/pts/'+id); })();
+        var ag=agrank(id,yr||null), g=function(v,lab){ return '<span class="hrank hall"><b>'+v+'</b>'+lab+'</span>'; };
+        return c(wp,'WAR','#/players/'+d.p+'/war/'+id)+c(wo?'#'+wo:0,'WAR overall','#/players/All/war/'+id)+c(pp,'points','#/players/'+d.p+'/pts/'+id)+c(po?'#'+po:0,'points overall','#/players/All/pts/'+id)
+          +(ag?'<span class="hsep" aria-hidden="true"></span>'+g(ag[0],'all games, started or not')+g('#'+ag[1],'all games overall'):''); })();
     h+='<div class="herostats">'+hs+'</div></div></section>';
     h+='<nav class="subnav" aria-label="Seasons"><div class="wrap"><a href="#/player/'+id+'"'+(yr?'':' aria-current="page"')+'>Career</a>'+yrs.map(function(y){return '<a href="#/player/'+id+'/'+y+'"'+(y===yr?' aria-current="page"':'')+'>'+y+'</a>';}).join('')+'</div></nav>';
     h+='<main class="wrap">';
@@ -6328,9 +6337,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var SP=[0,0,0,0,0,0]; yrs.forEach(function(y){ if(Y&&y!==Y) return; var s_=d.sea[y].s; SP[0]+=s_[7]||0; SP[1]+=s_[1]||0; SP[2]+=s_[8]||0; SP[3]+=s_[9]||0; SP[4]+=s_[10]||0; SP[5]+=s_[11]||0; });
       var spl='';
       if(SP[0]>0){ var oth=Math.max(0,SP[0]-SP[1]-SP[2]-SP[3]), seg=function(v,c,l){ return v>0.05?'<i class="'+c+'" style="flex:'+v.toFixed(2)+'" title="'+l+' '+fpt(v)+'"></i>':''; };
-        var AR=null; if(Y) AR=(d.sea[Y]||{}).ar; else if(yrs.length===1) AR=(d.sea[yrs[0]]||{}).ar;     // career over more seasons: ranked among league players (no all-NFL totals kept for old seasons)
-        else { var cs=function(x){ var t=0; Object.keys(x.sea).forEach(function(y){ t+=x.sea[y].s[7]||0; }); return t; }, me_=cs(d), rp_=1, ro_=1; Object.keys(PD).forEach(function(k){ if(k===id) return; var v=cs(PD[k]); if(v>me_){ ro_++; if(PD[k].p===d.p) rp_++; } }); AR=[d.p+rp_, ro_]; }
-        spl='<div class="psplit"><div class="psh"><span><b>'+fpt(SP[0])+'</b> total pts'+(AR?' <small class="muted">started or not: '+AR[0]+', #'+AR[1]+' overall</small>':'')+'</span>'+(SP[4]>0.05?'<span class="plob">'+fpt(SP[4])+' left on the bench<small>, should have started '+SP[5]+' time'+(SP[5]===1?'':'s')+'</small></span>':'')+'</div>'
+        spl='<div class="psplit"><div class="psh"><span><b>'+fpt(SP[0])+'</b> total pts</span>'+(SP[4]>0.05?'<span class="plob">'+fpt(SP[4])+' left on the bench<small>, should have started '+SP[5]+' time'+(SP[5]===1?'':'s')+'</small></span>':'')+'</div>'
           +'<div class="pbar">'+seg(SP[1],'zs','Started')+seg(SP[2],'zn','Bench')+seg(SP[3],'zf','Free agent')+seg(oth,'zi','IR')+'</div>'
           +'<div class="pkey"><span class="zk zs">Started '+fpt(SP[1])+'</span><span class="zk zn">Bench '+fpt(SP[2])+'</span><span class="zk zf">Free agent '+fpt(SP[3])+'</span>'+(oth>0.05?'<span class="zk zi">IR '+fpt(oth)+'</span>':'')+'</div></div>'; }
       h+='<section><h2>'+(Y?Y+' at a glance':'Career at a glance')+'</h2><div class="ovm">'+(Y?meta:'')+'</div><div class="stats ovs">'+tiles+'</div>'+spl+'</section>';
