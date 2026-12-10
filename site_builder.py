@@ -2050,8 +2050,11 @@ class Site:
         tm = s_.M[r]
         own = sorted((v for (w_, r_), v in SS_["adj"].items() if r_ == r), reverse=True); allv = sorted(SS_["adj"].values(), reverse=True)
         ord_ = lambda n: f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
-        def rk(v, L): k = L.index(v) + 1; return "Best" if k == 1 else "Worst" if k == len(L) else ord_(k)
-        ctx_ = (f"{rk(tot, own)} of his {len(own)} weeks<br>{rk(tot, allv)} of {len(allv)} in the league" if tot in own and tot in allv else "")
+        def rk(v, L, best_, worst_):        # share of the other weeks this one beat, as a percent
+            if v == L[0]: return best_
+            if v == L[-1]: return worst_
+            return f"Better than {round(100 * sum(1 for x in L if x < v) / (len(L) - 1))}% of {'his weeks' if L is own else 'all weeks'}"
+        ctx_ = (f"{rk(tot, own, 'His best week', 'His worst week')}<br>{rk(tot, allv, 'Best in the league', 'Worst in the league')}" if tot in own and tot in allv else "")
         return (f'<h3 class="pgh3" style="margin-top:0">{E(tm)}</h3><table class="pt sstot"><tbody>'
                 + (body or '<tr><td class="muted" colspan="3">Every decision went the way the projections said.</td></tr>')
                 + f'</tbody><tfoot><tr><td colspan="2"><b>Total</b><br><small class="muted">{ctx_}</small></td><td class="r big {"pos" if tot > 0.05 else "neg" if tot < -0.05 else "muted"}">{tot:+.1f}</td></tr></tfoot></table>')
