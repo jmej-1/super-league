@@ -2322,7 +2322,8 @@ class Site:
             for key_, g_ in (("s_clinch", "po"), ("s_byecl", "bye"), ("s_topcl", "top"), ("s_elim", "out")):      # earliest week it was locked up
                 if g_ in ch_:
                     wk_ = ch_[g_]; left_ = RS_ - wk_
-                    add(key_, -wk_, f"Week {wk_}", r, [r], u=u, x=f"{left_} week{'s' if left_ != 1 else ''} to play" if left_ else "final week")
+                    # ranked by weeks still to play, so it stays fair if the regular season ever changes length (then the label should switch to weeks to play)
+                    add(key_, left_, f"Week {wk_}", r, [r], u=u)
             add("s_xw", s_.xw[r], f"{s_.xw[r]:.1f}", r, [r], u=u, x=rec)
             add("s_lucky", lk, f"{lk:+.1f}", r, [r], u=u, x=f"{rec}, {s_.xw[r]:.1f} xWins")
             add("s_unlucky", -lk, f"{lk:+.1f}", r, [r], u=u, x=f"{rec}, {s_.xw[r]:.1f} xWins")
