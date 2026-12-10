@@ -2448,8 +2448,8 @@ class Site:
                         gp = g_ * 1e-6          # totals: a tie is a tie (listed fewer starts first). Rates: a tie goes to more games played
                         A("pts", pts_, fp(pts_), f"{g_} starts", tb=-g_); A("pm", round(X["pm"], 1), f"{X['pm']:+.1f}", f"{g_} starts"); A("war", round(X["war"], 2), f"{X['war']:+.2f}", f"{g_} starts")   # equal as shown = a tie
                         wl_ = f"{X['wins']}-{gw_ - X['wins']}"; wp_ = X["wins"] / gw_ if gw_ else 0.0; ls_ = gw_ - X["wins"]
-                        A("wins", X["wins"] + wp_ * 1e-4, str(X["wins"]), wl_)                 # ties on wins: the better win % holds it
-                        A("loss", ls_ + (1 - wp_) * 1e-4, str(ls_), wl_)                       # ties on losses: the worse win % holds it
+                        A("wins", X["wins"], str(X["wins"]), wl_, tb=wp_)                 # a count: equal wins are a tie (listed by win %, for show only)
+                        A("loss", ls_, str(ls_), wl_, tb=1 - wp_)                       # a count: equal losses are a tie
                         A("gs", g_, str(g_), "", tb=pts_)
                         if X.get("nos"): A("noshow", X["nos"], str(X["nos"]), f"{g_} starts")
                         if X.get("gmv"): A("gmvp", X["gmv"], str(X["gmv"]), f"{g_} starts", tb=X["pm"])      # a tie stays a tie; listed by PAA
@@ -2500,7 +2500,7 @@ class Site:
                             A("wpa", X["cw"], f"{X['cw'] * 100:+.1f}%", f"{g_} starts", tb=-g_)      # win probability: a percent, like everywhere else
                             A("cpa", X.get("cpa", 0.0), f"{X.get('cpa', 0.0) * 100:+.2f}%", f"{g_} starts", tb=-g_)
                     bn_ = X.get("bn", 0)
-                    if X["ben"] > 0: A("ben", X["ben"] - bn_ * 1e-6, fp(X["ben"]), f"{bn_} week{'' if bn_ == 1 else 's'} on the bench", sq="bseq")
+                    if X["ben"] > 0: A("ben", X["ben"], fp(X["ben"]), f"{bn_} week{'' if bn_ == 1 else 's'} on the bench", sq="bseq", tb=-bn_)
                     if X.get("ssn"):
                         n_ss = X["ssn"]; A("ss", X["ss"], f"{X['ss']:+.1f}", f"{n_ss} call{'' if n_ss == 1 else 's'}", sq="bseq"); A("sslo", -X["ss"], f"{X['ss']:+.1f}", f"{n_ss} call{'' if n_ss == 1 else 's'}", sq="bseq")
                     if bn_ >= 1: A("benppg", X["ben"] / bn_ + bn_ * 1e-8, fp(X["ben"] / bn_), f"{bn_} week{'' if bn_ == 1 else 's'} on the bench", sq="bseq")
@@ -2511,7 +2511,7 @@ class Site:
         # ---- managers
         for r in s.R:
             n_ = len(s.weeks); lk = s_.W0[r] - s_.xw[r]; u = s_.turl(r, "")
-            add("f_wins", s_.W0[r] - n_ * 1e-6, str(s_.W0[r]), r, [r], u=u, x=s_.rec_str(r))
+            add("f_wins", s_.W0[r], str(s_.W0[r]), r, [r], u=u, x=s_.rec_str(r))
             add("f_pct", s_.W0[r] / n_ + n_ * 1e-6, pct(s_.W0[r] / n_), r, [r], u=u, x=s_.rec_str(r))
             add("f_pf", s_.PF[r], fp(s_.PF[r]), r, [r], u=u, x=f"{n_} games")
             add("f_luck", s_.W0[r] - s_.xw[r], f"{lk:+.1f}", r, [r], u=u, x=f"{s_.W0[r]} wins, {s_.xw[r]:.1f} xWins")
