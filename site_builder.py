@@ -382,7 +382,7 @@ main.book{background:var(--turf);color:var(--chalk);padding:6px 0 60px}
 .rrow{display:grid;grid-template-columns:200px 52px minmax(0,1fr) 150px 150px;align-items:center;gap:16px;width:100%;padding:16px 4px;border:0;border-bottom:1px solid var(--yard);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;text-decoration:none}
 .rrow:hover{background:rgba(255,255,255,.04)}
 .rrow.flash,.ptable tr.flash td{animation:rflash 2.2s ease-out}
-a.hrank{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px;text-decoration:none} a.hrank b{font:900 30px/1 var(--disp);color:var(--flag)} a.hrank:hover b{text-decoration:underline} .hrank.hall{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px} .hrank.hall b{font:900 30px/1 var(--disp);color:#fff} .hsep{width:1px;align-self:stretch;background:rgba(255,255,255,.22)} .rks{border:1px solid var(--line,#D9DEE7);background:#fff;padding:14px 16px 8px}.rks h3{margin:0 0 4px;font-size:18px}.rkr{padding:12px 0 10px;border-top:1px solid #EEF1F5}.rkr:first-of-type{border-top:0}.rkr.rka{border-top:2px solid #0B1A3A;margin-top:8px;padding-top:16px}.rkh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:8px}.rkn{font-weight:700}.rkh b{font:900 24px/1 var(--disp)}.rkh a{color:inherit;text-decoration:none}.rkh small{color:#7A8599}.rkt{position:relative;height:30px;margin:22px 8px 0;border-radius:15px;background:rgba(11,26,58,.05)}.rkt .iqr{position:absolute;top:4px;bottom:4px;background:rgba(11,26,58,.1);border-radius:0 11px 11px 0}.rkt .med{position:absolute;top:3px;bottom:3px;width:2px;margin-left:-1px;background:#0B1A3A;opacity:.55}.rkt .dt{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#7F8CA3;opacity:.55;transition:transform .12s}.rkt .dt:hover,.rkt .dt:focus{opacity:1;transform:scale(1.7);z-index:2;outline:none}.rkt .dt.me{width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--flag,#E2AE2A);opacity:1;border:3px solid #0B1A3A;box-shadow:0 0 0 4px rgba(226,174,42,.3);z-index:3}.mev{position:absolute;top:-21px;white-space:nowrap;font:800 13px/1 var(--disp);color:#0B1A3A;background:var(--flag,#E2AE2A);padding:3px 6px;border-radius:4px}.rke{display:flex;justify-content:space-between;align-items:baseline;margin:6px 8px 0;font-size:12px;color:#7A8599}.rke .rkm{font:800 15px/1 var(--disp);color:#0B1A3A}.rks .note{white-space:normal;margin:10px 0 4px}.hrtd{margin:8px 0 0;border-left:3px solid #C9CFD9}.hrtd.rg{border-left-color:#3F7D5A}.hrtd.rb{border-left-color:#A84B3C}.hrtd>summary{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;list-style:none;font-size:14px;font-weight:800;background:rgba(11,26,58,.035)}.hrtd>summary::-webkit-details-marker{display:none}.hrtd.rg>summary{background:rgba(63,125,90,.08);color:#2F6448}.hrtd.rb>summary{background:rgba(168,75,60,.08);color:#8E3B2E}.hrtd>summary span{flex:1}.hrtd>summary b{color:#7A8599;font-weight:700}.hrtd>.hrr,.hrtd>.hrgp{margin-left:10px}.ctot{display:block;margin-top:4px;font-size:12px;font-weight:800;color:#0B1A3A}.hrtone{display:flex;gap:18px;margin:10px 0 4px;font-size:14px;color:#5E6A80}.hrtone b{color:#0B1A3A;font-weight:800}.hrtone span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}.hrtone .tg:before{background:#3F7D5A}.hrtone .tb:before{background:#A84B3C}.hrtn{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 0;padding:6px 0 4px;border-bottom:2px solid #C9CFD9;font-size:13px;font-weight:800;color:#0B1A3A}.hrtn:first-child{margin-top:2px}.hrtn b{font-weight:700;color:#7A8599}.hrtn.rg{border-bottom-color:#3F7D5A}.hrtn.rb{border-bottom-color:#A84B3C}.hrtn.rg span{color:#2F6448}.hrtn.rb span{color:#8E3B2E}.rktip{position:absolute;z-index:999;display:none;background:#0B1A3A;color:#fff;padding:7px 10px;border-radius:8px;font-size:13px;line-height:1.35;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}.rktip b{display:block}.rktip span{display:block;color:#C9D2E3} @keyframes rflash{0%,35%{background:rgba(226,174,42,.28)}100%{background:transparent}}
+a.hrank{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px;text-decoration:none} a.hrank b{font:900 30px/1 var(--disp);color:var(--flag)} a.hrank:hover b{text-decoration:underline} .hrank.hall{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px} .hrank.hall b{font:900 30px/1 var(--disp);color:#fff} .hsep{width:1px;align-self:stretch;background:rgba(255,255,255,.22)} .rks{border:1px solid var(--line,#D9DEE7);background:#fff;padding:14px 16px 8px}.rks h3{margin:0 0 4px;font-size:18px}.rkr{padding:12px 0 10px;border-top:1px solid #EEF1F5}.rkr:first-of-type{border-top:0}.rkr.rka{border-top:2px solid #0B1A3A;margin-top:8px;padding-top:16px}.rkh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:8px}.rkn{font-weight:700}.rkh b{font:900 24px/1 var(--disp)}.rkh a{color:inherit;text-decoration:none}.rkh small{color:#7A8599}.rkt{position:relative;height:30px;margin:22px 8px 0;border-radius:15px;background:rgba(11,26,58,.05)}.rkt .iqr{position:absolute;top:4px;bottom:4px;background:rgba(11,26,58,.1);border-radius:0 11px 11px 0}.rkt .med{position:absolute;top:3px;bottom:3px;width:2px;margin-left:-1px;background:#0B1A3A;opacity:.55}.rkt .dt{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#7F8CA3;opacity:.55;transition:transform .12s}.rkt .dt:hover,.rkt .dt:focus{opacity:1;transform:scale(1.7);z-index:2;outline:none}.rkt .dt.me{width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--flag,#E2AE2A);opacity:1;border:3px solid #0B1A3A;box-shadow:0 0 0 4px rgba(226,174,42,.3);z-index:3}.mev{position:absolute;top:-21px;white-space:nowrap;font:800 13px/1 var(--disp);color:#0B1A3A;background:var(--flag,#E2AE2A);padding:3px 6px;border-radius:4px}.rke{display:flex;justify-content:space-between;align-items:baseline;margin:6px 8px 0;font-size:12px;color:#7A8599}.rke .rkm{font:800 15px/1 var(--disp);color:#0B1A3A}.rks .note{white-space:normal;margin:10px 0 4px}.hrtd{margin:8px 0 0;border-left:3px solid #C9CFD9}.hrtd.rg{border-left-color:#3F7D5A}.hrtd.rb{border-left-color:#A84B3C}.hrtd>summary{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;list-style:none;font-size:14px;font-weight:800;background:rgba(11,26,58,.035)}.hrtd>summary::-webkit-details-marker{display:none}.hrtd.rg>summary{background:rgba(63,125,90,.08);color:#2F6448}.hrtd.rb>summary{background:rgba(168,75,60,.08);color:#8E3B2E}.hrtd>summary span{flex:1}.hrtd>summary b{color:#7A8599;font-weight:700}.hrtd>.hrr,.hrtd>.hrgp{margin-left:10px}.crw{list-style:none}.crp{display:block;margin:0 0 3px 4px;font-size:12px;font-weight:700;color:var(--mute)}.hrtone{display:flex;gap:18px;margin:10px 0 4px;font-size:14px;color:#5E6A80}.hrtone b{color:#0B1A3A;font-weight:800}.hrtone span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}.hrtone .tg:before{background:#3F7D5A}.hrtone .tb:before{background:#A84B3C}.hrtn{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 0;padding:6px 0 4px;border-bottom:2px solid #C9CFD9;font-size:13px;font-weight:800;color:#0B1A3A}.hrtn:first-child{margin-top:2px}.hrtn b{font-weight:700;color:#7A8599}.hrtn.rg{border-bottom-color:#3F7D5A}.hrtn.rb{border-bottom-color:#A84B3C}.hrtn.rg span{color:#2F6448}.hrtn.rb span{color:#8E3B2E}.rktip{position:absolute;z-index:999;display:none;background:#0B1A3A;color:#fff;padding:7px 10px;border-radius:8px;font-size:13px;line-height:1.35;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}.rktip b{display:block}.rktip span{display:block;color:#C9D2E3} @keyframes rflash{0%,35%{background:rgba(226,174,42,.28)}100%{background:transparent}}
 @media (prefers-reduced-motion:reduce){.rrow.flash{animation:none;background:rgba(226,174,42,.2)}} .rrow:hover .rval{color:#fff}
 .rlab{font:600 14px var(--body);color:#B8C2D6}.rhold small.rwho{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:3px}.rhold small.rwho span{white-space:nowrap}.rhold small.rwho b{color:#EEF2F8;font:700 12.5px var(--body);margin-left:2px}.rlab .rhelp{display:block;margin-top:4px;font:500 12px/1.35 var(--body);color:#8C99B3;max-width:220px}
 .rcols{display:grid;grid-template-columns:200px 52px minmax(0,1fr) 150px 150px;gap:16px;padding:12px 4px 6px;font:600 12px var(--body);color:#8792A8;border-bottom:1px solid var(--yard)}
@@ -1355,6 +1355,23 @@ class Site:
                     if rwon: return min(1.0, (1 - ncdf((max(d, 0) - mu_) / sd_)) / pw_) if pw_ > 0 else 0.0
                     return max(0.0, ((1 - ncdf((d - mu_) / sd_)) - (1 - ncdf(-mu_ / sd_))) / pw_) if d < 0 and pw_ > 0 else 0.0
                 except Exception: return 0.5
+            # the exact chance of a whole line: every team's score drawn together, so a margin and the games it rides on stay linked
+            SIMS_ = None
+            if all(w == w0 for w, _ in V):
+                try:
+                    rng_ = np.random.default_rng(7); mus_ = np.array([s_.upcoming(w0, x)[0] for x in R]); sds_ = np.array([s_.upcoming(w0, x)[1] for x in R])
+                    SIMS_ = rng_.normal(mus_, sds_, (60000, len(R)))
+                except Exception: SIMS_ = None
+            def line_p(cs):
+                if SIMS_ is None: return float(np.prod([c[2] for c in cs]))
+                ok = np.ones(len(SIMS_), bool)
+                for c in cs:
+                    if c[0] == "PTS":
+                        t, d, ahead = c[1], c[4], c[5]; diff = SIMS_[:, ix[r_cur[0]]] - SIMS_[:, ix[t]]
+                        ok &= (diff > d) if ahead else (diff <= d)
+                    else: ok &= SIMS_[:, ix[c[0]]] > SIMS_[:, ix[c[1]]]
+                return float(ok.mean())
+            r_cur = [None]
             def cover_rows(fok, needset, mine):
                 imps = []                                   # (mask, value): results fixed by mask, the rest either way
                 for m in range(1, 2 ** n):
@@ -1377,6 +1394,7 @@ class Site:
                     rows.append(cs)
                 return rows
             for r in R:
+                r_cur[0] = r
                 me = Wm[:, :, ix[r]:ix[r] + 1]; hi = (Wm > me).sum(2) + 1; lo = (Wm >= me).sum(2)
                 goals = {"bye": (lo <= B_).all(1), "po": (lo <= P_).all(1), "out": (hi > P_).all(1)}
                 mine = next((k for k, (_, g) in enumerate(V) if r in g), None)
@@ -1408,8 +1426,9 @@ class Site:
                             for k_, (_, (a, b)) in enumerate(V):
                                 if {a, b} == {r, t}: rw_ = (a == r) == bool(i >> k_ & 1)
                             pp_ = margin_p(w0, r, t, d_, rw_); ptot += float(prob[i]) * (pp_ if ahead else 1 - pp_)
-                    rows.sort(key=lambda cs: -float(np.prod([c[2] for c in cs])))
-                    res[gn] = {"p": ptot, "rows": rows}
+                    rp = [line_p(cs) for cs in rows]
+                    od = sorted(range(len(rows)), key=lambda k: -rp[k]); rows = [rows[k] for k in od]; rp = [rp[k] for k in od]
+                    res[gn] = {"p": ptot, "rows": rows, "rp": rp}
                 if res: out[r] = res
             s_._cd.append((H, out))
         return s_._cd
@@ -1443,8 +1462,9 @@ class Site:
                 for g, x in v.items():
                     if x["p"] == 1.0:
                         body.append(f'<p class="cg"><span class="clz cl{lab[g][1]}">{lab[g][1]}</span>{"Already locked in" if g != "out" else "Already eliminated"}</p>'); continue
-                    rows = []; few = [cs for cs in x["rows"] if float(np.prod([c[2] for c in cs])) >= 0.001]       # every line with a real chance, each with its own chance
-                    for cs in few:
+                    rows = []; rps = x.get("rp") or [float(np.prod([c[2] for c in cs])) for cs in x["rows"]]
+                    few = [(cs, q) for cs, q in zip(x["rows"], rps) if q >= 0.001]       # every line with a real chance
+                    for cs, q in few:
                         def cpart(c):
                             if c[0] == "PTS":           # the tiebreaker: points for, settled this week
                                 t, d = c[1], c[4]
@@ -1453,7 +1473,7 @@ class Site:
                                 return f'<span class="cc ccp">{tx} <small>{pct(c[2])}</small></span>'
                             return f'<span class="cc">{("Win" if c[0] == r else "Loss") if r in c[:2] else E(s_.M[c[1]]) + " loses"}{" (Wk " + str(c[3]) + ")" if H != s_.s.nxt else ""} <small>{pct(c[2])}</small></span>'
                         parts = "<i>+</i>".join(cpart(c) for c in cs)
-                        rows.append(f'<li class="cr">{parts}</li>')
+                        rows.append(f'<li class="crw"><span class="crp">{pct(q)} chance</span><div class="cr">{parts}</div></li>')
                     body.append(f'<p class="cg"><span class="clz cl{lab[g][1]}">{lab[g][1]}</span>{lab[g][0]} with</p><ul class="crs">{"<li class=or>or</li>".join(rows)}</ul>')
                 items.append(f'<details class="ccard"><summary>{s_.tl(r, pre)}<span class="cchips">{chips}</span></summary>{"".join(body)}</details>')
             if not items: continue
