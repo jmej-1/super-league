@@ -252,6 +252,7 @@
 13|free_agent|complete|6|13322:6|7600:6|2026-12-02T10:57Z
 13|free_agent|complete|9|5872:9|1373:9|2026-12-02T08:20Z
 13|free_agent|complete|2|BUF:2|NYJ:2|2026-12-02T08:20Z
+14|free_agent|complete|9||12518:9|2026-12-10T04:58Z
 14|free_agent|complete|3|11579:3|11435:3|2026-12-10T03:39Z
 14|free_agent|complete|2|12474:2|11533:2|2026-12-10T03:20Z
 14|free_agent|complete|5|11729:5|13286:5|2026-12-09T19:13Z
