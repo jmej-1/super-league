@@ -6179,7 +6179,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var dots=L.filter(function(x){ return x[0]!==id; }).map(function(x){ var t=esc(nm(x[0]))+'|'+P+rankOf(x[1])+' of '+n+'|'+r[3](x[1]);
         return '<i class="dt" style="left:'+sx(x[1]).toFixed(2)+'%" data-t="'+t+'" tabindex="0"></i>'; }).join('');
       var mx=sx(v), mine='<i class="dt me" style="left:'+mx.toFixed(2)+'%" data-t="'+esc(d.n)+'|'+P+rk+' of '+n+'|'+r[3](v)+'" tabindex="0"></i>'
-        +'<span class="mev" style="left:'+mx.toFixed(2)+'%;transform:translateX('+(mx>85?'-100%':mx<15?'0':'-50%')+')">'+esc(d.n.split(' ').slice(-1)[0])+' '+r[3](v)+'</span>';
+        +'<span class="mev" style="left:'+mx.toFixed(2)+'%;transform:translateX('+(mx>85?'-100%':mx<15?'0':'-50%')+')">'+esc(d.n.replace(/\s*\(.*?\)\s*/g,' ').trim().split(' ').filter(function(w){ return !/^(Jr\.?|Sr\.?|II|III|IV)$/.test(w); }).slice(-1)[0])+' '+r[3](v)+'</span>';
       var band=cut===null?'':'<span class="iqr" style="left:'+sx(cut).toFixed(2)+'%;right:0" data-t="Starter level|The top '+NS+' '+RLONG[P]+'s, as many as the league starts each week|'+r[3](cut)+' or more" tabindex="0"></span><span class="med" style="left:'+sx(cut).toFixed(2)+'%" data-t="Starter line|The '+NS+'th best '+RLONG[P]+'|'+r[3](cut)+'" tabindex="0"></span>';
       var lab='<b>'+P+rk+'</b><small> of '+n+'</small>';
       return '<div class="rkr'+(r[0]==='Total points'?' rka':'')+'"><div class="rkh"><span class="rkn">'+r[0]+'</span>'+(r[4]?'<a href="'+r[4]+'">'+lab+'</a>':'<span>'+lab+'</span>')+'</div>'
