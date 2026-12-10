@@ -1453,7 +1453,7 @@ class Site:
                                 return f'<span class="cc ccp">{tx} <small>{pct(c[2])}</small></span>'
                             return f'<span class="cc">{("Win" if c[0] == r else "Loss") if r in c[:2] else E(s_.M[c[1]]) + " loses"}{" (Wk " + str(c[3]) + ")" if H != s_.s.nxt else ""} <small>{pct(c[2])}</small></span>'
                         parts = "<i>+</i>".join(cpart(c) for c in cs)
-                        rows.append(f'<li class="cr">{parts}<span class="ctot">{pct(float(np.prod([c[2] for c in cs])))} chance</span></li>')
+                        rows.append(f'<li class="cr">{parts}</li>')
                     body.append(f'<p class="cg"><span class="clz cl{lab[g][1]}">{lab[g][1]}</span>{lab[g][0]} with</p><ul class="crs">{"<li class=or>or</li>".join(rows)}</ul>')
                 items.append(f'<details class="ccard"><summary>{s_.tl(r, pre)}<span class="cchips">{chips}</span></summary>{"".join(body)}</details>')
             if not items: continue
@@ -1465,7 +1465,7 @@ class Site:
         tg = f'<div class="rtog chips ctog" role="group" aria-label="Clinch week">{"".join(tabs)}</div>' if len(tabs) > 1 else ""
         js = ""
         return (f'<section id="clinch"><h2>Clinch scenarios <small>live: finished games drop out, odds update as games go</small></h2>{tg}{"".join(panes)}'
-                f'<p class="note">Each line is a set of results that locks it in; any one line is enough. The percent next to a result is that game\'s live win chance, and each line ends with the chance of the whole line happening. Ties on wins go to points for: when a tie is all that\'s left, the line says the margin needed this week. Otherwise a line only counts if it holds even in the worst case.</p></section>{js}')
+                f'<p class="note">Each line is a set of results that locks it in; any one line is enough. The percent next to a result is that game\'s live win chance. Ties on wins go to points for: when a tie is all that\'s left, the line says the margin needed this week. Otherwise a line only counts if it holds even in the worst case.</p></section>{js}')
 
     def stakes_html(s_, pre):
         """This week, for every team: its playoff, bye and title odds with a win and with a loss."""
