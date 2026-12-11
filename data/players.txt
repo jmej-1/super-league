@@ -2085,7 +2085,7 @@
 12696|Aeneas Peebles|DT|BAL||1|
 12698|Ajani Cornelius|OL|PHI||1|
 12699|LaJohntay Wester|WR|NYG|Out|1|
-12700|Gavin Bartholomew|TE|MIN||1|
+12700|Gavin Bartholomew|TE|MIN|Out|1|
 12702|Rayuan Lane III|DB|JAX||1|
 12703|Branson Taylor|OL|LAC|IR|1|
 12704|Warren Brinson|DL|GB|IR|1|
