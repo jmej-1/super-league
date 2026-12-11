@@ -2332,3 +2332,7 @@
 13|SF|sack=1;int=2;pts_allow=23;yds_allow=287
 13|TB|sack=2;int=2;pts_allow=12;yds_allow=245
 13|WAS|sack=1;pts_allow=27;yds_allow=391
+14|1166|pass_att=1
+14|4199|rush_att=1;rush_yd=-1
+14|6794|rec_tgt=1
+14|NE|yds_allow=-1
