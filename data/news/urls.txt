@@ -113,3 +113,4 @@ w14-award-races|races
 w14-tnf-preview|foxborough
 w14-board|board14
 w14-vance-card|lastcall
+w14-tnf-recap|tnfrecap

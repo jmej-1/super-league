@@ -1064,7 +1064,7 @@
 8349|Jake Hansen|LB|HOU|Questionable|4|
 8351|Drake Jackson|DL|||4|
 8355|Kayvon Thibodeaux|DL|NYG||4|DL,LB
-8359|Marcus Jones|DB|NE||4|
+8359|Marcus Jones|DB|NE|Questionable|4|
 8360|Logan Hall|DL|HOU||4|
 8361|Damarion Williams|DB|LAR||4|
 8362|Leo Chenal|LB|WAS|IR|4|
