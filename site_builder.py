@@ -1710,22 +1710,22 @@ class Site:
         heists = []
         for t in s.trade_res:
             sd = sorted(t["sides"], key=lambda x: -x["pts_rs"])
-            heists.append(((t, sd[0], sd[-1]), (sd[0]["pts_rs"] - sd[-1]["pts_rs"]) / ppw))
+            if sd[0]["pts_rs"] > 0: heists.append(((t, sd[0], sd[1:]), sd[0]["pts_rs"] / ppw))     # the wins the winner took; every other side is who he took them from
         heists.sort(key=lambda x: -x[1])
         def h_sub(k):
             t, wn, ls = k
-            return (s_.logo(wn["r"], pre, "lg", t["w"]), f'{E(s_.TN(wn["r"], t["w"]))} over {E(s_.TN(ls["r"], t["w"]))}',
+            return (s_.logo(wn["r"], pre, "lg", t["w"]), f'{E(s_.TN(wn["r"], t["w"]))} over {" and ".join(E(s_.TN(x["r"], t["w"])) for x in ls)}',
                     f'Week {t["w"]}: got {", ".join(s_.pa(i, nm(i)) for i in wn["got"])} for {", ".join(s_.pa(i, nm(i)) for i in wn["gave"])}')
         def h_li(j, k, v):
             t, wn, ls = k
             tm = lambda r: f'<a class="ht" href="{s_.turl(r, pre)}">{s_.logo(r, pre, "lg")}<b>{E(s_.TN(r))}</b></a>'
             got = lambda x: ", ".join(s_.pa(i, nm(i)) for i in x["got"]) or "nothing"
             return (f'<li class="hst{" lead" if j == 1 else ""}"><span class="rk">{j}</span><div class="hb">'
-                    f'<div class="hm">{tm(wn["r"])}<span class="ov">over</span>{tm(ls["r"])}<span class="hw">Week {t["w"]}</span></div>'
+                    f'<div class="hm">{tm(wn["r"])}<span class="ov">over</span>{"<span class=ov>and</span>".join(tm(x["r"]) for x in ls)}<span class="hw">Week {t["w"]}</span></div>'
                     f'<div class="hg"><span class="hl pos">{E(s_.M[wn["r"]])} got</span><span>{got(wn)}</span>'
-                    f'<span class="hl neg">{E(s_.M[ls["r"]])} got</span><span>{got(ls)}</span></div></div>'
+                    + "".join(f'<span class="hl neg">{E(s_.M[x["r"]])} got</span><span>{got(x)}</span>' for x in ls) + '</div></div>'
                     f'<span class="v">{v:.1f}<small>wins</small></span></li>')
-        b3 = (f'<div class="aw"><h2>Heist of the Year race</h2><p class="what">The win gap between the two sides of a trade.</p>'
+        b3 = (f'<div class="aw"><h2>Heist of the Year race</h2><p class="what">The wins the winning side of a trade added, with everyone he traded with.</p>'
               f'<ol>{"".join(h_li(j, k, v) for j, (k, v) in enumerate(heists[:5], 1))}</ol></div>') if heists else ""
         left = Counter()
         for w in s.weeks:
