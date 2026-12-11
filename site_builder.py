@@ -1695,9 +1695,9 @@ class Site:
         part_ = lambda D: sorted(((r, D[r]) for r in s.R), key=lambda x: -x[1])
         b2d = block("Drafter of the Year race", "Wins added by his draft, against an average draft.", part_(dteam_own), lambda v: f"{(round(v, 1) or 0.0):+.1f}", "wins added",
                     lambda r: (s_.logo(r, pre, "lg"), E(s_.TN(r)), E(s_.M[r])), team_link)
-        b2t = block("Dealmaker of the Year race", "Wins added by all of his trades, added up.", part_(trade), lambda v: f"{(round(v, 1) or 0.0):+.1f}", "wins added",
+        b2t = block("Executive of the Year race", "Wins added by all of his trades, added up.", part_(trade), lambda v: f"{(round(v, 1) or 0.0):+.1f}", "wins added",
                     lambda r: (s_.logo(r, pre, "lg"), E(s_.TN(r)), E(s_.M[r])), team_link)
-        b2p = block("Scout of the Year race", "Wins added by all of his waiver and free-agent pickups, added up.", part_(pick), lambda v: f"{(round(v, 1) or 0.0):+.1f}", "wins added",
+        b2p = block("Waiver King of the Year race", "Wins added by all of his waiver and free-agent pickups, added up.", part_(pick), lambda v: f"{(round(v, 1) or 0.0):+.1f}", "wins added",
                     lambda r: (s_.logo(r, pre, "lg"), E(s_.TN(r)), E(s_.M[r])), team_link)
         heists = []
         for t in s.trade_res:
@@ -2881,7 +2881,7 @@ class Site:
                                  for P in ("QB", "RB", "WR", "TE", "K", "DEF"))
                        + '</section>')
         F["races"] = races_extra + aw_html
-        season_list = [("MVP", "mvp"), ("Rookie of the Year", "roty"), ("Undrafted Player of the Year", "und"), ("Benchwarmer of the Year", "bench"), ("Most Efficient Player", "eff"), ("QB of the Year", "qb"), ("RB of the Year", "rb"), ("WR of the Year", "wr"), ("TE of the Year", "te"), ("K of the Year", "k"), ("DEF of the Year", "def"), ("Manager of the Year", "moy"), ("GM of the Year", "gm"), ("Drafter of the Year", "drafter"), ("Dealmaker of the Year", "dealmaker"), ("Scout of the Year", "scout"), ("Heist of the Year", "heist"), ("Pickup of the Year", "pickup"), ("Worst Drop of the Year", "drop"), ("Steal of the Draft", "steal"), ("Bust of the Draft", "bust"), ("Game of the Year", "classic"), ("Comeback of the Year", "improb")]
+        season_list = [("MVP", "mvp"), ("Rookie of the Year", "roty"), ("Undrafted Player of the Year", "und"), ("Benchwarmer of the Year", "bench"), ("Most Efficient Player", "eff"), ("QB of the Year", "qb"), ("RB of the Year", "rb"), ("WR of the Year", "wr"), ("TE of the Year", "te"), ("K of the Year", "k"), ("DEF of the Year", "def"), ("Manager of the Year", "moy"), ("GM of the Year", "gm"), ("Drafter of the Year", "drafter"), ("Executive of the Year", "executive"), ("Waiver King of the Year", "waiverking"), ("Heist of the Year", "heist"), ("Pickup of the Year", "pickup"), ("Worst Drop of the Year", "drop"), ("Steal of the Draft", "steal"), ("Bust of the Draft", "bust"), ("Game of the Year", "classic"), ("Comeback of the Year", "improb")]
         for t, k in season_list:          # each race is addressable: #/races/<key> lands on it
             F["races"] = F["races"].replace(f"<h2>{t} race</h2>", f'<h2 id="races-{k}" style="scroll-margin-top:70px">{t} race</h2>', 1)
         trophies = "".join(f'<a class="trophy" href="#/races/{k}"><b>{t}</b><span>{"League vote among the top 10, after Week 14." if k == "mvp" else "Regular season only. Final after Week 14."} </span><span class="go">See the race</span></a>' for t, k in season_list)
