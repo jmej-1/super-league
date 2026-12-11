@@ -1691,6 +1691,14 @@ class Site:
             return (s_.logo(r, pre, "lg"), E(s_.TN(r)), f'Draft {dteam_own[r]:+.1f}, trades {trade[r]:+.1f}, pickups {pick[r]:+.1f}')
         b2 = block("GM of the Year race", "Wins added by the draft, trades and pickups.",
                    gm, lambda v: f"{v:+.1f}", "wins added", gm_sub, team_link)
+        # the three parts of GM of the Year, each its own award: the draft, every trade added up, every pickup added up
+        part_ = lambda D: sorted(((r, D[r]) for r in s.R), key=lambda x: -x[1])
+        b2d = block("Drafter of the Year race", "Wins added by his draft, against an average draft.", part_(dteam_own), lambda v: f"{(round(v, 1) or 0.0):+.1f}", "wins added",
+                    lambda r: (s_.logo(r, pre, "lg"), E(s_.TN(r)), E(s_.M[r])), team_link)
+        b2t = block("Dealmaker of the Year race", "Wins added by all of his trades, added up.", part_(trade), lambda v: f"{(round(v, 1) or 0.0):+.1f}", "wins added",
+                    lambda r: (s_.logo(r, pre, "lg"), E(s_.TN(r)), E(s_.M[r])), team_link)
+        b2p = block("Scout of the Year race", "Wins added by all of his waiver and free-agent pickups, added up.", part_(pick), lambda v: f"{(round(v, 1) or 0.0):+.1f}", "wins added",
+                    lambda r: (s_.logo(r, pre, "lg"), E(s_.TN(r)), E(s_.M[r])), team_link)
         heists = []
         for t in s.trade_res:
             sd = sorted(t["sides"], key=lambda x: -x["pts_rs"])
@@ -1775,7 +1783,7 @@ class Site:
             return (s_.logo(wi, pre, "lg", w_), f'{E(s_.TN(wi, w_))} over {E(s_.TN(lo, w_))}', f'Week {w_}, {fp(s.G[w_]["scores"][wi])} to {fp(s.G[w_]["scores"][lo])}')
         b10 = block("Game of the Year race", "The most exciting games, by excitement score.", exl, lambda v: f"{v:.1f}", "excitement", ex_sub, lambda g: s_.gurl(g[0], g[1], g[2], pre)) if exl else ""
         grp = lambda h, *bs: f'<section><h3 class="wsub">{h}</h3><div class="awards4">{"".join(bs)}</div></section>' if any(bs) else ""
-        return grp("Managers", b1, b2) + grp("Moves", b3, b5p, b5, b7, b8) + grp("Games", b10, b9)
+        return grp("Managers", b1, b2, b2d, b2t, b2p) + grp("Moves", b3, b5p, b5, b7, b8) + grp("Games", b10, b9)
 
 
     def luck_chart(s_, rows, label):
@@ -2873,7 +2881,7 @@ class Site:
                                  for P in ("QB", "RB", "WR", "TE", "K", "DEF"))
                        + '</section>')
         F["races"] = races_extra + aw_html
-        season_list = [("MVP", "mvp"), ("Rookie of the Year", "roty"), ("Undrafted Player of the Year", "und"), ("Benchwarmer of the Year", "bench"), ("Most Efficient Player", "eff"), ("QB of the Year", "qb"), ("RB of the Year", "rb"), ("WR of the Year", "wr"), ("TE of the Year", "te"), ("K of the Year", "k"), ("DEF of the Year", "def"), ("Manager of the Year", "moy"), ("GM of the Year", "gm"), ("Heist of the Year", "heist"), ("Pickup of the Year", "pickup"), ("Worst Drop of the Year", "drop"), ("Steal of the Draft", "steal"), ("Bust of the Draft", "bust"), ("Game of the Year", "classic"), ("Comeback of the Year", "improb")]
+        season_list = [("MVP", "mvp"), ("Rookie of the Year", "roty"), ("Undrafted Player of the Year", "und"), ("Benchwarmer of the Year", "bench"), ("Most Efficient Player", "eff"), ("QB of the Year", "qb"), ("RB of the Year", "rb"), ("WR of the Year", "wr"), ("TE of the Year", "te"), ("K of the Year", "k"), ("DEF of the Year", "def"), ("Manager of the Year", "moy"), ("GM of the Year", "gm"), ("Drafter of the Year", "drafter"), ("Dealmaker of the Year", "dealmaker"), ("Scout of the Year", "scout"), ("Heist of the Year", "heist"), ("Pickup of the Year", "pickup"), ("Worst Drop of the Year", "drop"), ("Steal of the Draft", "steal"), ("Bust of the Draft", "bust"), ("Game of the Year", "classic"), ("Comeback of the Year", "improb")]
         for t, k in season_list:          # each race is addressable: #/races/<key> lands on it
             F["races"] = F["races"].replace(f"<h2>{t} race</h2>", f'<h2 id="races-{k}" style="scroll-margin-top:70px">{t} race</h2>', 1)
         trophies = "".join(f'<a class="trophy" href="#/races/{k}"><b>{t}</b><span>{"League vote among the top 10, after Week 14." if k == "mvp" else "Regular season only. Final after Week 14."} </span><span class="go">See the race</span></a>' for t, k in season_list)
