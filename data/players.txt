@@ -390,7 +390,7 @@
 5048|Isaac Yiadom|CB|CHI||8|
 5049|Harrison Phillips|DT|NYJ|Questionable|8|
 5051|Donte Jackson|CB|LAC||8|
-5054|Carlton Davis III|CB|NE||8|
+5054|Carlton Davis III|CB|NE|Questionable|8|
 5055|M.J. Stewart|DB|HOU||8|
 5060|Braden Smith|OL|HOU||8|OG,OL
 5061|Uchenna Nwosu|LB|SEA||8|DL,LB
