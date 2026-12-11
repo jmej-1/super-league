@@ -6330,8 +6330,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   function subBoxes(L){        // [{g,h}] -> one dropdown per kind (single game, single play, season, career), closed to start
     var tn=function(h){ var m=/class="hrr[^"]* (rg|rb|rn)"/.exec(h); return m?m[1]:'rg'; };       // the last split is always good, then bad, then neither
     var split=function(M){ return [['rg','Highs'],['rb','Lows'],['rn','Other']].map(function(t){ var K=M.filter(function(x){ return tn(x.h)===t[0]; });
-      return K.length?'<details class="hrtd '+t[0]+'"><summary><span>'+t[1]+'</span><b>'+K.length+'</b><i class="hrchev" aria-hidden="true"></i></summary>'+K.map(function(x){return x.h;}).join('')+'</details>':''; }).join(''); };
-    return RGO.map(function(g){ var M=L.filter(function(x){return x.g===g;}); return M.length?'<details class="hrsb"><summary><span>'+g+'</span><b>'+M.length+'</b><i class="hrchev" aria-hidden="true"></i></summary><div class="hrl">'+split(M)+'</div></details>':''; }).join('');
+      var nk=K.reduce(function(a,x){ return a+(x.n||1); },0);
+      return K.length?'<details class="hrtd '+t[0]+'"><summary><span>'+t[1]+'</span><b>'+nk+'</b><i class="hrchev" aria-hidden="true"></i></summary>'+K.map(function(x){return x.h;}).join('')+'</details>':''; }).join(''); };
+    return RGO.map(function(g){ var M=L.filter(function(x){return x.g===g;}); return M.length?'<details class="hrsb"><summary><span>'+g+'</span><b>'+M.reduce(function(a,x){ return a+(x.n||1); },0)+'</b><i class="hrchev" aria-hidden="true"></i></summary><div class="hrl">'+split(M)+'</div></details>':''; }).join('');
   }
   function teamRecords(r){        // a manager page: every Record Book record (all-time #1) this manager holds
     var rp=document.querySelector('.pg[data-p="records"]'); if(!rp||typeof BOOK==='undefined') return '';
@@ -6379,8 +6380,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   // good, bad or neither, for the person holding it: a green or red edge on every held record, so a page full of records reads at a glance
   var RNEU=/^$/,
       RBAD=/^(Worst|Fewest|Lowest score|Longest losing|Longest winless|Most losses|Most no-show|Most points against|Most points short|Most weekly low|Unluckiest|Biggest lead blown|Highest win chance lost|Earliest elimination|Costliest|Most points to miss|Best record to miss|Most bench points|Least exciting)/;
-  function rtone(t,pl){ t=String(t||'');      // pl: judged for the player. A best sit means he flopped on the bench, a worst sit means he went off there
-    if(pl&&/^Best sit\\b/.test(t)) return 'rb'; if(pl&&/^Worst sit\\b/.test(t)) return 'rg';
+  function rtone(t,pl){ t=String(t||'');      // best is a high and worst is a low, for everyone
     return RNEU.test(t)?'rn':RBAD.test(t)?'rb':'rg'; }
   function toneStrip(L){ var g=0,b=0; L.forEach(function(t){ if(t==='rg') g++; else if(t==='rb') b++; }); return '<div class="hrtone"><span class="tg"><b>'+g+'</b> highs</span><span class="tb"><b>'+b+'</b> lows</span></div>'; }
   function heldRecords(id,d,yr){
@@ -6418,7 +6418,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var cnt=function(k){ return cnt0[k]; };
     var strip='<div class="hrstrip"><div><b>'+nrec+'</b><span>Total</span></div>'+SC.map(function(pp){ return '<div><b>'+cnt(pp[0])+'</b><span>'+esc(pp[1])+' records</span></div>'; }).join('')+'</div>';
     // split like the Record Book: single game, single play, season, career
-    return '<section class="hrsec"><h2>Records held</h2>'+strip+toneStrip([].concat.apply([],rows.map(function(r){ return r.ks.map(function(){ return r.tone; }); })))+subBoxes(rows.map(function(r){ return {g:RGO[r.po]||'Season', h:r.h}; }))+'</section>';
+    return '<section class="hrsec"><h2>Records held</h2>'+strip+toneStrip([].concat.apply([],rows.map(function(r){ return r.ks.map(function(){ return r.tone; }); })))+subBoxes(rows.map(function(r){ return {g:RGO[r.po]||'Season', h:r.h, n:r.ks.length}; }))+'</section>';
   }
   // NFL colors for the jersey badge: [jersey, number, trim]
   var JCOL={ARI:['#97233F','#FFFFFF','#FFFFFF','#000000'],ATL:['#A71930','#FFFFFF','#000000'],BAL:['#241773','#FFFFFF','#9E7C0C'],BUF:['#00338D','#FFFFFF','#C60C30'],CAR:['#0085CA','#FFFFFF','#101820'],
