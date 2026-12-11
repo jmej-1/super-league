@@ -499,3 +499,67 @@ This is the bet for people who like drama. If Jesse, Sammy and Harrison all win,
 Ben, buddy. Everybody's betting on you to score the fewest points. Go put up 120 on Jesse. Make me look smart for once.
 
 **Vance's Verdict:** Sammy, Hamish and Harrison all win, and I spend Monday night explaining to Ortiz what an underdog is.
+=====
+slug: w14-tnf-recap
+url: tnfrecap
+type: feature
+by: ortiz
+title: Vikings 10, Patriots 9. The Odds After Thursday Night.
+dek: A low-scoring Thursday took points from three teams that needed them. Sammy's bye odds rose 7.3 points without a player in the game. Jesse's fell 10.1.
+week: 14
+kind: feature
+teams: 1,2,3,5,6,9,7,10
+date: 2026-12-10 23:35
+---
+The Vikings won 10-9 in Foxborough. Kirk Cousins threw two interceptions in the first half, the Patriots led 3-0 at halftime, and Minnesota scored all 10 of its points after the break. For fantasy purposes, a 19-point game is a bad night for almost everyone involved, and it was.
+
+Five league starters played. Four finished below their projections.
+
+| Player | Team | Points | Projected |
+|---|---|---|---|
+| {p:6794} | Zack | 11.8 | 15.5 |
+| Vikings DEF | Jason | 9.0 | 9.1 |
+| {p:5844} | Hamish | 7.3 | 8.7 |
+| {p:7611} | Jesse | 5.5 | 12.9 |
+| {p:11792} | Thomas | 5.2 | 7.1 |
+
+## The byes
+
+This is where Thursday mattered most.
+
+| | Before kickoff | Now |
+|---|---|---|
+| Harrison | 81.2% | 81.2% |
+| Jesse | 71.7% | 61.6% |
+| Sammy | 36.2% | 43.5% |
+| Ben | 10.9% | 13.7% |
+
+{t:2} lost 7.4 points to his projection on one player. Jesse is still a 73.6% favorite over Ben, down from 82.4%, and that is most of the drop.
+
+{t:1} did not have a player in the game and gained 7.3 points of bye odds. Two reasons. Jefferson's 11.8 was 3.7 below projection, so Sammy's game against Zack is now 51.3% Zack, close to even. And every point Jesse loses matters to Sammy twice: it makes a Jesse loss more likely, and it shrinks Jesse's chance of erasing the 0.44-point tiebreaker if both win.
+
+Harrison did not have a starter in the game. His odds did not move.
+
+## The last two playoff spots
+
+| | Before kickoff | Now |
+|---|---|---|
+| Jason | 88.8% | 90.3% |
+| Zack | 77.0% | 74.6% |
+| Thomas | 34.2% | 35.1% |
+
+{t:6} had the best night. The Vikings defense finished at its projection, and Hockenson finished 1.4 below his for Hamish. Jason is a 63.9% favorite and needs only that win to clinch.
+
+{t:3} leads Sammy 11.8 to 0, and his playoff odds went down. That is not a contradiction. The lead was already priced in. What changed is that Jefferson scored 3.7 fewer points than expected, so Zack's chance to win fell from 60.9% to 51.3%.
+
+{t:10} has Reichard's 5.2 on the board against nothing for Harrison, and the game is 52.0% Thomas, down from 56.3% before kickoff. His playoff odds still went up 0.9 points, because Zack's chances went down.
+
+## Title odds
+
+Sammy 16.9% to 20.7%. Jesse 23.2% to 22.1%. Zack 17.6% to 16.4%. Jason 14.1% to 12.2%. Harrison 22.4% to 22.7%. Thomas 4.9% to 5.0%.
+
+## What is left
+
+Everything. No spot or bye was decided tonight, and the clinch scenarios on the standings page still have every path open. Forty-nine starters play Sunday and Monday.
+
+Sammy's bye odds rose 7.3 points tonight. He did not play.
