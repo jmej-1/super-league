@@ -342,3 +342,160 @@ Beck, buddy. It's an F. It's an F with one great Sunday from a rookie, which is 
 1. Jesse. 2. Harrison. 3. Zack. 4. Sammy. 5. Jason. 6. Thomas. That's the six I'd want, in that order, and it's not the six the standings will give us. Sunday decides who I'm wrong about.
 
 **Vance's Verdict:** Jesse and Harrison get the byes, Zack gets in, Thomas doesn't, and the group chat spends the whole Wild Card round arguing about these grades.
+=====
+slug: w14-tnf-preview
+url: foxborough
+type: feature
+by: dunn
+title: Five League Starters in Foxborough, and Two Bye Races Start Tonight
+dek: Vikings at Patriots opens the last week of the regular season. Jefferson, Stevenson, Hockenson, Reichard and the Vikings defense are in league lineups, and three of the five games have someone playing tonight.
+week: 14
+kind: feature
+teams: 3,2,9,10,6
+date: 2026-12-10 18:15
+---
+Week 14 starts at 8:15 p.m. in Foxborough. The 9-3 Vikings visit the 7-5 Patriots, and five players in league lineups as of Thursday afternoon will be on the field.
+
+Both NFL teams come in on two-game winning streaks. Minnesota beat Carolina 30-17 on Sunday. New England held off Buffalo 26-24, with Tommy DeVito at quarterback. The Patriots are 4-1 at home. Kirk Cousins starts for Minnesota.
+
+## Who's playing tonight
+
+- **{p:6794}** for {t:3}. Projected 15.5. Zack plays Sammy and needs the win for a playoff spot. With one, he's in.
+- **{p:7611}** for {t:2}. Projected 12.9. Jesse plays Ben for a shot at the bye.
+- **{p:5844}** for {t:9}. Projected 8.7. Hamish needs a win over Jason, plus help.
+- **{p:11792}** for {t:10}. Projected 7.1. Reichard leads the kicker award race by 0.05 points.
+- **The Vikings defense** for {t:6}. Projected 9.1. Jason clinches a playoff spot with a win.
+
+## The matchup inside the game
+
+Jason vs. Hamish is the only league game with players on both sides tonight. Every point Hockenson scores helps Hamish. Every stop the Vikings defense makes helps Jason. Both come from the same NFL team, so a quiet night for Minnesota's offense helps Jason twice: Hockenson does less, and the game stays low-scoring, which usually means a better night for a defense too.
+
+Jason is a 64.7% favorite going in.
+
+## Head starts
+
+Zack is the only team with a top-five projected player in tonight's game. If Jefferson has a big night, Zack starts Sunday with a lead Sammy has to chase. Zack is a 60.9% favorite.
+
+Jesse is an 82.4% favorite over Ben, with only Stevenson playing tonight. Ben has nobody in this game.
+
+Thomas and Harrison: only Reichard is playing tonight, for Thomas. Thomas is a 56.3% favorite.
+
+Nick and Beck have no one in tonight's game.
+
+## What tonight can't settle
+
+No playoff spot or bye can be clinched tonight. Every scenario still depends on Sunday and Monday. The live odds and clinch scenarios on the standings page will update during the game.
+=====
+slug: w14-board
+url: board14
+type: lines
+by: ortiz
+title: Five Bets Before Thursday Night, and the Best One Is Ben
+dek: The last regular-season board. A million simulated weeks, five places the instinct and the math disagree, and what each is worth per $100.
+week: 14
+kind: feature
+teams: 5,3,2,1
+date: 2026-12-10 18:25
+---
+A fair line is worth nothing to bet. The value is in the gap between what the simulations say and what someone in the group chat will offer you. A standard bet at -110 has to win 52.4% of the time to break even.
+
+These are the fair lines, rounded to the half point.
+
+- Zack -8.5 over Sammy. Zack wins 60.9% (-156).
+- Jesse -24 over Ben. Jesse wins 82.4% (-468).
+- Thomas -4.5 over Harrison. Thomas wins 56.3% (-129).
+- Jason -10.5 over Hamish. Jason wins 64.7% (-183).
+- Beck -9.5 over Nick. Beck wins 64.2% (-179).
+
+At those numbers, every side covers about half the time. Nothing to bet. Here is where people will get it wrong.
+
+## 1. Someone scores under 75: Yes
+
+**Wins 70.1%. Fair price: -234.**
+
+Last week I wrote that someone scores under 80 more often than it feels. This week it is 84.8%. Under 75 is the better offer to look for, because it sounds unlikely and still happens seven times in ten. The median low score this week is 69.4. At even money, **$40.20 per $100.**
+
+## 2. Ben has the lowest score of the week
+
+**Wins 27.7%. Fair price: +261.**
+
+Ben projects for 83.9, the lowest in the league by 7.6 points. Ten teams, and he is the clear favorite to finish last. Anyone pricing it like a one-in-ten shot, +900, is offering **$177.00 per $100.** At +400 it is still **$38.50.**
+
+This is the best bet on the board. It is also the one Ben will like least.
+
+## 3. An upset somewhere: Yes
+
+**Wins 88.2%.**
+
+All five favorites win 11.8% of the time. Five games, none of them a lock, and the smallest favorite is 56.3%. If someone offers even money that "the chalk holds," take the other side. **$76.40 per $100.**
+
+## 4. The field over Zack for the high score
+
+**Field wins 77.1%.**
+
+Zack has the highest projection, 111.4, and a 22.9% chance at the week's high score. That makes him the favorite and still more than a 3-to-1 underdog. At even money, **$54.20 per $100.**
+
+## 5. Jesse outscores Sammy by more than 0.44
+
+**Wins 55.9%. Fair price: -127.**
+
+This only matters if both win, and Harrison wins too. Then the second seed goes to total points, and Jesse trails Sammy by 0.44. Jesse projects 4.7 points higher this week. Even money on Jesse is **$11.80 per $100.**
+
+## What I am not betting
+
+Ben +24 over Jesse. It sounds like a lot of points. It covers 50.0%.
+
+Total expected profit on the five at $100 each, at even money and +900 on Ben: $359.60, about half of it on Ben.
+=====
+slug: w14-vance-card
+url: lastcall
+type: lines
+by: vance
+title: Last Call: Four Bets for the Last Regular-Season Week
+dek: Ortiz says take the field. I say take the guys who need it. Four picks, three of them underdogs.
+week: 14
+kind: feature
+teams: 1,9,7,2,6
+date: 2026-12-10 18:35
+---
+Marcus Ortiz, who does the numbers here, ran a million weeks and posted {s:board14|five bets}. One of them is "Ben scores the fewest points." Marcus, buddy, it's the holidays.
+
+Here's mine. The odds are his. The picks are mine.
+
+Quick guide: +156 means a $10 bet wins $15.60. Three underdogs, one coin flip.
+
+## Bet 1: Sammy beats Zack
+
+**Odds: +156.** Ortiz has Sammy at 39.1%.
+
+Yes, Zack has the best projection in the league. Yes, Jefferson goes tonight. I picked Zack in my preview Tuesday. I'm a man who can change his mind.
+
+Here's why. Sammy is 8-5 with the most points in the league, and a win puts the bye right in front of him. A team that good doesn't need a miracle. It needs a normal Sunday. I think he gets one.
+
+## Bet 2: Hamish beats Jason
+
+**Odds: +183.** Ortiz has it at 35.3%.
+
+You know I'm in. Hamish was 1-6 and he's still breathing. Tonight he gets Hockenson, and Jason gets the Vikings defense, from the same team. If Minnesota's offense shows up, Hamish wins the night.
+
+Jason needs one win to clinch. Hamish needs a win and two other results. I'm taking the guy with nothing to lose.
+
+## Bet 3: Harrison beats Thomas
+
+**Odds: +129.** Ortiz has Harrison at 43.7%.
+
+Harrison is one win from a bye, and the model has him as an underdog. Somebody tell me Harrison won't fill every spot in the biggest week of his season. Actually, don't. I've watched this man go five of six weeks without a kicker.
+
+I'm betting on the first-place team anyway. H at plus money is a gift.
+
+## Bet 4: Jesse wins and outscores Sammy by more than 0.44
+
+**Odds: about even, -109.** Both things together happen 52.1% of the time by Ortiz's numbers, because a Jesse win usually means a big Jesse score.
+
+This is the bet for people who like drama. If Jesse, Sammy and Harrison all win, the 2-seed comes down to under half a point of total points. I want to be on the side that has to earn it.
+
+## The Vance Special
+
+Ben, buddy. Everybody's betting on you to score the fewest points. Go put up 120 on Jesse. Make me look smart for once.
+
+**Vance's Verdict:** Sammy, Hamish and Harrison all win, and I spend Monday night explaining to Ortiz what an underdog is.
