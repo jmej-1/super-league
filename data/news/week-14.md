@@ -560,6 +560,6 @@ Sammy 16.9% to 20.7%. Jesse 23.2% to 22.1%. Zack 17.6% to 16.4%. Jason 14.1% to 
 
 ## What is left
 
-Everything. No spot or bye was decided tonight, and the clinch scenarios on the standings page still have every path open. Forty-nine starters play Sunday and Monday.
+Everything. No spot or bye was decided tonight, and the clinch scenarios on the standings page still have every path open. Every other starter in the league plays Sunday or Monday.
 
 Sammy's bye odds rose 7.3 points tonight. He did not play.
