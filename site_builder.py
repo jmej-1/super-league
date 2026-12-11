@@ -1693,7 +1693,7 @@ class Site:
                    gm, lambda v: f"{v:+.1f}", "wins added", gm_sub, team_link)
         # the three parts of GM of the Year, each its own award: the draft, every trade added up, every pickup added up
         part_ = lambda D: sorted(((r, D[r]) for r in s.R), key=lambda x: -x[1])
-        b2d = block("Drafter of the Year race", "Wins added by his draft, against an average draft.", part_(dteam_own), lambda v: f"{(round(v, 1) or 0.0):+.1f}", "wins added",
+        b2d = block("Drafter of the Year race", "The draft grade: every pick against what the picks around his spot produced, for whoever used him, compared with the league's average draft. The same grade as the draft page.", part_(dteam), lambda v: f"{(round(v, 1) or 0.0):+.1f}", "wins added",
                     lambda r: (s_.logo(r, pre, "lg"), E(s_.TN(r)), E(s_.M[r])), team_link)
         b2t = block("Executive of the Year race", "Wins added by all of his trades, added up.", part_(trade), lambda v: f"{(round(v, 1) or 0.0):+.1f}", "wins added",
                     lambda r: (s_.logo(r, pre, "lg"), E(s_.TN(r)), E(s_.M[r])), team_link)
