@@ -916,7 +916,7 @@ class Site:
         """Redraft grades.
         val  = WAR from every week he played, started or not, rostered or not (a season below replacement counts as 0: nobody had to start him).
                Weeks he missed count as nothing, so an injured pick sinks.
-        Pick grade (gap) = val minus what the drafted picks around his spot (7 either side, busts included) actually produced.
+        Pick grade (gap) = val minus what a pick at that spot should produce: a smooth curve fit over the whole draft (busts included).
         pct = where he lands among those same picks (0-100), shown as a letter grade.
         redraft = his rank among every NFL player by val; everyone at 0 shares the spot right after the last player who produced.
         Team grade = sum of its pick grades. own = value only while starting for the team that drafted him (GM of the Year uses it)."""
@@ -943,10 +943,18 @@ class Site:
             if rv not in rank_of: rank_of[rv] = k if val[i] > 0 else npos + 1      # ties share the higher spot
         s_._pool = [(rank_of[round(val[i], 6)], i, val[i], gs[i]) for i in order if val[i] > 0 or i in s.dby]
         pk_ = np.array([d["pick"] for d in picks], dtype=float); pv_ = np.array([val[d["id"]] for d in picks]); K = 7
+        # what a pick at each spot should produce: one smooth curve over the whole draft (value falls off fast early, then levels out),
+        # so the first and last picks are judged the same way as the middle and one huge steal doesn't raise the bar for the picks around it
+        try:
+            from scipy.optimize import curve_fit as _cf
+            _f = lambda p, a, b, c: a * np.exp(-b * p) + c
+            _par, _ = _cf(_f, pk_, pv_, p0=[max(pv_.max(), 1e-6), 0.05, max(pv_.mean() / 3, 0.0)], maxfev=20000)
+            curve_ = lambda p: float(_f(p, *_par))
+        except Exception: curve_ = None
         rows = []
         for d in picks:
             i = d["id"]; rr = rank_of[round(val[i], 6)]; m = np.abs(pk_ - d["pick"]) <= K; peers = pv_[m]; v = val[i]
-            bar = float(peers.mean()); pct_ = float((np.sum(peers < v - 1e-9) + 0.5 * np.sum(np.abs(peers - v) <= 1e-9)) / len(peers))
+            bar = curve_(d["pick"]) if curve_ else float(peers.mean()); pct_ = float((np.sum(peers < v - 1e-9) + 0.5 * np.sum(np.abs(peers - v) <= 1e-9)) / len(peers))
             rows.append(dict(pick=d["pick"], rd=(d["pick"] - 1) // T + 1, slot=(d["pick"] - 1) % T + 1, r=d["r"], i=i, val=v, gs=gs[i], own=own[i],
                              redraft=rr, rrd=(rr - 1) // T + 1, rslot=(rr - 1) % T + 1, undrafted=rr > NP_, spots=d["pick"] - rr,
                              slotval=bar, gap=round(v - bar, 2) + 0.0, pct=round(pct_ * 100), grade=s_.letter(pct_)))
@@ -1693,7 +1701,7 @@ class Site:
                    gm, lambda v: f"{v:+.1f}", "wins added", gm_sub, team_link)
         # the three parts of GM of the Year, each its own award: the draft, every trade added up, every pickup added up
         part_ = lambda D: sorted(((r, D[r]) for r in s.R), key=lambda x: -x[1])
-        b2d = block("Drafter of the Year race", "The draft grade: every pick against what the picks around his spot produced, for whoever used him, compared with the league's average draft. The same grade as the draft page.", part_(dteam), lambda v: f"{(round(v, 1) or 0.0):+.1f}", "wins added",
+        b2d = block("Drafter of the Year race", "The draft grade: every pick against what a pick at that spot should produce, for whoever used him, compared with the league's average draft. The same grade as the draft page.", part_(dteam), lambda v: f"{(round(v, 1) or 0.0):+.1f}", "wins added",
                     lambda r: (s_.logo(r, pre, "lg"), E(s_.TN(r)), E(s_.M[r])), team_link)
         b2t = block("Executive of the Year race", "Wins added by all of his trades, added up.", part_(trade), lambda v: f"{(round(v, 1) or 0.0):+.1f}", "wins added",
                     lambda r: (s_.logo(r, pre, "lg"), E(s_.TN(r)), E(s_.M[r])), team_link)
@@ -3073,8 +3081,8 @@ class Site:
         P["draft.html"] = page(f"Draft, Super League {yr}", s_.head("Draft", f"Every {yr} pick, re-ranked by what the players have actually produced in our lineups.") +
                                f'<main class="wrap"><section><h2>Draft grades</h2>'
                                f'<div class="scroll"><table><thead><tr><th></th><th>Team</th><th class="r">Draft grade</th><th class="r">Total WAR</th><th>Best pick</th><th>Worst pick</th></tr></thead><tbody>{rank_rows}</tbody></table></div></section>'
-                               f'<div class="grid2"><section><h2>Biggest steals</h2><p class="intro">Pick grade: his WAR minus what picks around his spot produced. The letter is where he ranks among those picks.</p><table class="pt"><tbody>{pick_list(sorted(drows, key=lambda x: -x["gap"])[:10])}</tbody></table></section>'
-                               f'<section><h2>Biggest busts</h2><p class="intro">Pick grade: his WAR minus what picks around his spot produced. The letter is where he ranks among those picks.</p><table class="pt"><tbody>{pick_list(sorted(drows, key=lambda x: x["gap"])[:10])}</tbody></table></section></div>'
+                               f'<div class="grid2"><section><h2>Biggest steals</h2><p class="intro">Pick grade: his WAR minus what a pick at his spot should produce (one smooth curve over the whole draft). The letter is where he ranks among those picks.</p><table class="pt"><tbody>{pick_list(sorted(drows, key=lambda x: -x["gap"])[:10])}</tbody></table></section>'
+                               f'<section><h2>Biggest busts</h2><p class="intro">Pick grade: his WAR minus what a pick at his spot should produce (one smooth curve over the whole draft). The letter is where he ranks among those picks.</p><table class="pt"><tbody>{pick_list(sorted(drows, key=lambda x: x["gap"])[:10])}</tbody></table></section></div>'
                                f'<section><h2>Redraft top 30</h2><p class="intro">Every NFL player, drafted or not, rostered or not.</p><div class="scroll"><table class="rdraft"><thead><tr><th>Redraft</th><th>Player</th><th class="r">Starts</th><th class="r">WAR</th><th class="r">Pick grade</th></tr></thead><tbody>{redraft_rows}</tbody></table></div></section>'
                                f'<section class="dbwide"><h2>Draft board</h2><p class="intro">Pick grade, from deep red to white to deep green.</p><div class="scroll"><table class="grid dboard"><thead><tr><th>Rd</th>{bhead}</tr></thead><tbody>{board}</tbody></table></div></section>'
                                f'{explain}</main>{s_.footer(pre)}', pre, "draft")
