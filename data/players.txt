@@ -200,7 +200,7 @@
 2592|Grady Jarrett|DT|CHI||11|
 2617|Alex Singleton|LB|DEN||11|
 2747|Jason Myers|K|SEA||11|
-2750|DeAndre Carter|WR|DET||11|
+2750|DeAndre Carter|WR|DET|Questionable|11|
 2993|Rakeem Nunez-Roches|DT|TB||11|
 3048|Chris Manhertz|TE|NYG||11|
 3155|Laquon Treadwell|WR|IND||10|
@@ -1390,7 +1390,7 @@
 10985|Jordan Howden|DB|NO||3|
 10986|Jammie Robinson|DB|ATL||3|
 10987|Atonio Mafi|OL|TEN||3|
-10988|Cameron Mitchell|DB|IND|Questionable|3|
+10988|Cameron Mitchell|DB||Questionable|3|
 10990|Darius Rush|DB|PIT||3|
 10991|KJ Henry|DE|PIT||3|
 10992|Yasir Abdullah|LB|ATL||3|
@@ -1817,7 +1817,7 @@
 12089|Julius Wood|DB|MIA||2|
 12101|Marcellus Johnson|OL|DAL||2|
 12102|Andre' Sam|DB|PHI|IR|2|
-12103|Jordan Miller|DT|DEN||2|
+12103|Jordan Miller|DT|||2|
 12110|Frank Crum|OT|DEN|IR|2|
 12111|Levelle Bailey|LB|DEN|IR|2|
 12113|Thomas Yassmin|TE|GB|IR|2|
@@ -2252,7 +2252,7 @@
 13051|K.C. Ossai|LB|HOU|IR|1|
 13052|Eli Cox|C|JAX||1|
 13054|Junior Tafuna|DT|MIA||1|
-13058|Cam Horsley|DT|TEN||1|
+13058|Cam Horsley|DT|||1|
 13073|Sebastian Valdez|DL|SF||1|
 13074|Isaiah Neyor|WR|GB||1|
 13075|Myles Price|WR|MIN|Out|1|
@@ -2431,7 +2431,7 @@
 13421|Eli Raridon|TE|NE||0|
 13422|Jaren Kanak|TE|TEN|IR|0|
 13423|Eli Heidenreich|RB|PIT||0|
-13424|Seth McGowan|RB|IND|Questionable|0|
+13424|Seth McGowan|RB|IND|Out|0|
 13425|Jalon Daniels|QB|TB||0|
 13428|Joey Aguilar|QB|ARI|Out|0|
 13429|Seydou Traore|TE|MIA|IR|0|
