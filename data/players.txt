@@ -333,7 +333,7 @@
 4574|Cooper Rush|QB|||9|
 4592|Elijah Wilkinson|OL|ARI||9|
 4598|Storm Norton|T|ATL|PUP|9|OL,OT
-4602|Robert Tonyan|TE|PIT|Questionable|9|
+4602|Robert Tonyan|TE|PIT||9|
 4654|Cameron Johnston|P|PIT||9|
 4663|Austin Ekeler|RB|WAS||9|
 4693|Andrew Wylie|G|WAS||9|OG,OL
@@ -502,7 +502,7 @@
 5938|Lil'Jordan Humphrey|WR|||7|
 5944|Bobby Okereke|LB|CAR||7|
 5946|Jamel Dean|CB|PIT||7|
-5947|Jakobi Meyers|WR|JAX|Questionable|7|
+5947|Jakobi Meyers|WR|JAX||7|
 5960|T.J. Edwards|LB|CHI||7|
 5967|Tony Pollard|RB|TEN||7|
 5969|Chuma Edoga|OT|BAL||7|OL,OT
@@ -693,7 +693,7 @@
 7003|Damien Lewis|G|CAR||6|
 7010|Calvin Throckmorton|OL|DEN||6|
 7012|Mykal Walker|LB|||6|
-7014|Joe Bachie|LB|DET|Out|6|
+7014|Joe Bachie|LB|DET|IR|6|
 7016|Jeremy Chinn|DB|LV||6|DB,LB
 7018|Malcolm Roach|DT|DEN||6|
 7021|Rico Dowdle|RB|PIT|Questionable|6|
@@ -808,7 +808,7 @@
 7640|Micah Parsons|LB|GB||5|DL,LB
 7641|Pat Surtain II|CB|DEN||5|
 7642|Jaycee Horn|CB|CAR|IR|5|
-7643|Penei Sewell|T|DET|Out|5|OL,OT
+7643|Penei Sewell|T|DET|IR|5|OL,OT
 7644|Creed Humphrey|OL|KC||5|
 7645|Josh Myers|OL|NYJ||5|
 7647|Pete Werner|LB|NO||5|
@@ -880,7 +880,7 @@
 7785|Cole Van Lanen|OL|JAX|Questionable|5|OG,OL
 7787|Damar Hamlin|DB|BUF||5|
 7790|Stone Forsythe|T|CAR||5|OL,OT
-7796|Brandin Echols|CB|PIT|Questionable|5|
+7796|Brandin Echols|CB|PIT|Out|5|
 7798|William Sherman|T|NO||5|OL,OT
 7799|Roy Lopez|DT|ARI||5|
 7807|Nick Niemann|LB|GB||5|
@@ -993,7 +993,7 @@
 8195|Ronnie Rivers|RB|LAR||4|
 8200|Kevin Austin Jr.|WR|NO||4|
 8204|Bo Melton|WR|GB||4|
-8205|Isiah Pacheco|RB|DET|IR|4|
+8205|Isiah Pacheco|RB|DET|Questionable|4|
 8206|Skylar Thompson|QB|BAL|IR|4|
 8207|Tyler Goodson|RB|DAL|IR|4|
 8208|Tyler Badie|RB|DEN||4|
@@ -1219,7 +1219,7 @@
 9220|Evan Hull|RB|ARI||3|
 9221|Jahmyr Gibbs|RB|DET|Questionable|3|
 9224|Chase Brown|RB|CIN||3|
-9225|Tank Bigsby|RB|PHI|IR|3|
+9225|Tank Bigsby|RB|PHI|Questionable|3|
 9226|De'Von Achane|RB|MIA|IR|3|
 9227|Israel Abanikanda|RB|DAL||3|
 9228|Bryce Young|QB|CAR||3|
@@ -1231,7 +1231,7 @@
 9482|Michael Mayer|TE|LV||3|
 9484|Tucker Kraft|TE|GB||3|
 9486|Dontayvion Wicks|WR|PHI|IR|3|
-9487|Parker Washington|WR|JAX|Questionable|3|
+9487|Parker Washington|WR|JAX|Out|3|
 9488|Jaxon Smith-Njigba|WR|SEA||3|
 9489|Justin Shorter|WR|||3|
 9490|Tyler Scott|WR|LAR||3|
@@ -1593,7 +1593,7 @@
 11647|Kimani Vidal|RB|LAC|Out|2|
 11648|Kedon Slovis|QB|ARI||2|
 11649|Kendall Milton|RB|CIN||2|
-11650|Luke McCaffrey|WR|WAS|Out|2|
+11650|Luke McCaffrey|WR|WAS|IR|2|
 11651|Isaac Guerendo|RB|SF|PUP|2|
 11653|Charlie Smyth|K|NO|Questionable|2|
 11655|Tyrone Tracy Jr.|RB|NYG|IR|2|
@@ -1984,7 +1984,7 @@
 12590|Alfred Collins|DL|SF|IR|1|
 12591|Xavier Watts|DB|ATL||1|
 12592|Jared Wilson|OL|NE||1|
-12593|Jack Sawyer|DL|PIT|Questionable|1|
+12593|Jack Sawyer|DL|PIT|Out|1|
 12594|Jaylahn Tuimoloau|DL|IND||1|
 12595|Trey Amos|DB|WAS||1|
 12596|Maxwell Hairston|DB|BUF||1|
