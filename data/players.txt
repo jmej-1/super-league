@@ -2380,7 +2380,7 @@
 13364|Cashius Howell|DL|CIN|IR|0|
 13365|Anthony Hill Jr.|LB|TEN||0|
 13366|Joshua Josephs|DL|WAS||0|
-13367|Colton Hood|DB|NYG|Questionable|0|
+13367|Colton Hood|DB|NYG||0|
 13368|Jermod McCoy|DB|LV||0|
 13369|Brandon Cisse|DB|GB||0|
 13370|Chris Johnson|DB|MIA|IR|0|
