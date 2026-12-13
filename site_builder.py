@@ -4298,7 +4298,7 @@ class Site:
         seasons_ = [s_.yr]          # one table per season once past seasons are loaded; all-time adds them up
         tog = ('<div class="rtog chips wptog" role="group" aria-label="Season">' + "".join(f'<button type="button" data-v="{y}" aria-pressed="{"true" if k == 0 else "false"}">{y}</button>' for k, y in enumerate(seasons_))
                + '<button type="button" data-v="all" aria-pressed="false">All-time</button></div>')
-        return (f'<section><h2>WAR by position</h2><p class="intro">WAR from each team\'s starters. An empty starting spot counts as 0 points; an empty FLEX is split across positions by who was on the bench to fill it.</p>{tog}' + "".join(tbl(y, k > 0) for k, y in enumerate(seasons_)) + tbl("all", True) + '</section>')
+        return (f'<section><h2>WAR by position</h2><p class="intro">WAR from each team\'s starters.</p>{tog}' + "".join(tbl(y, k > 0) for k, y in enumerate(seasons_)) + tbl("all", True) + '</section>')
     def war_pos_strip(s_, r):
         s = s_.s; wp = s_.war_pos(); PO = ("QB", "RB", "WR", "TE", "K", "DEF")
         rk = lambda P: 1 + sum(1 for x in s.R if wp[x][P] > wp[r][P] + 1e-9)
