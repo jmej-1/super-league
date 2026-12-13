@@ -900,7 +900,7 @@
 7830|Shaun Wade|CB|PHI||5|
 7833|Isaiahh Loudermilk|DE|||5|
 7834|Jaylon Moore|OL|KC||5|OL,OT
-7835|Michael Carter II|CB|PHI||5|
+7835|Michael Carter II|CB|PHI|Questionable|5|
 7836|Tony Fields II|LB|CHI|IR|5|
 7838|Larry Borom|OL|DET||5|OG,OL
 7839|Evan McPherson|K|CIN||5|
@@ -1047,7 +1047,7 @@
 8323|Jaquan Brisker|DB|PIT||4|
 8325|Arnold Ebiketie|DL|PHI||4|
 8328|Nephi Sewell|LB|CHI|IR|4|
-8329|Devin Lloyd|LB|CAR||4|
+8329|Devin Lloyd|LB|CAR|Questionable|4|
 8330|Quentin Lake|DB|LAR||4|
 8331|Otito Ogbonnia|DL|DAL|Questionable|4|
 8332|Matthew Butler|DL|MIA||4|
@@ -2363,7 +2363,7 @@
 13342|John Michael Gyllenborg|TE|KC|IR|0|
 13343|Vinny Anthony II|WR|ATL||0|
 13345|Jonah Coleman|RB|DEN||0|
-13346|Denzel Boston|WR|CLE|Questionable|0|
+13346|Denzel Boston|WR|CLE|Out|0|
 13347|Demond Claiborne|RB|MIN|IR|0|
 13348|J'Mari Taylor|RB|JAX||0|
 13349|Eli Stowers|TE|PHI||0|
