@@ -4269,8 +4269,16 @@ class Site:
                         if s.pos(i) in R: out[r][s.pos(i)] += (p - R.at(w, s.pos(i))) * s.wpp
                     elif k < len(s.L["lineup"]):       # an empty starting spot scored 0: it costs what a replacement would have given
                         sl = s.L["lineup"][k]; ok_ = [x for x in (s.L["flex"] if sl == "FLEX" else {sl}) if x in R]
-                        if ok_:
-                            P_ = max(ok_, key=lambda x: R.at(w, x)); out[r][P_] += (0.0 - R.at(w, P_)) * s.wpp
+                        if not ok_: continue
+                        # a single-position spot is that position; an empty FLEX is split by who could have filled it: each position's
+                        # share of the eligible bench points that week (an even split if the bench had none)
+                        bp_ = Counter()
+                        for j, q in d["B"]:
+                            if j != "0" and s.pos(j) in ok_: bp_[s.pos(j)] += max(q or 0.0, 0.0)
+                        tb_ = sum(bp_.values())
+                        for P_ in ok_:
+                            wt_ = bp_[P_] / tb_ if tb_ > 0 else 1.0 / len(ok_)
+                            if wt_: out[r][P_] += wt_ * (0.0 - R.at(w, P_)) * s.wpp
         s_._wp = out; return out
     def war_pos_table(s_, pre):
         s = s_.s; wp = s_.war_pos(); PO = ("QB", "RB", "WR", "TE", "K", "DEF")
@@ -4290,7 +4298,7 @@ class Site:
         seasons_ = [s_.yr]          # one table per season once past seasons are loaded; all-time adds them up
         tog = ('<div class="rtog chips wptog" role="group" aria-label="Season">' + "".join(f'<button type="button" data-v="{y}" aria-pressed="{"true" if k == 0 else "false"}">{y}</button>' for k, y in enumerate(seasons_))
                + '<button type="button" data-v="all" aria-pressed="false">All-time</button></div>')
-        return (f'<section><h2>WAR by position</h2><p class="intro">WAR from each team\'s starters. An empty starting spot counts as 0 points.</p>{tog}' + "".join(tbl(y, k > 0) for k, y in enumerate(seasons_)) + tbl("all", True) + '</section>')
+        return (f'<section><h2>WAR by position</h2><p class="intro">WAR from each team\'s starters. An empty starting spot counts as 0 points; an empty FLEX is split across positions by who was on the bench to fill it.</p>{tog}' + "".join(tbl(y, k > 0) for k, y in enumerate(seasons_)) + tbl("all", True) + '</section>')
     def war_pos_strip(s_, r):
         s = s_.s; wp = s_.war_pos(); PO = ("QB", "RB", "WR", "TE", "K", "DEF")
         rk = lambda P: 1 + sum(1 for x in s.R if wp[x][P] > wp[r][P] + 1e-9)
