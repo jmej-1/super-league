@@ -1124,7 +1124,7 @@
 8462|Luke Fortner|G|CAR||4|
 8463|Zach Bako-Bewele|OL|GB|IR|4|
 8464|Cordell Volson|T|SEA||4|
-8465|Spencer Burford|OL|LV||4|
+8465|Spencer Burford|OL|LV|Questionable|4|
 8467|Jordan Stout|P|NYG||4|
 8468|Max Mitchell|T|NYJ|IR|4|
 8469|Daniel Faalele|T|JAX||4|
