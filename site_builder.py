@@ -4264,8 +4264,13 @@ class Site:
         s = s_.s; R = s.repl["val"]; out = {r: Counter() for r in s.R}
         for w in s.weeks:
             for r, d in s.W[w].items():
-                for i, p in d["S"]:
-                    if i != "0" and s.pos(i) in R: out[r][s.pos(i)] += (p - R.at(w, s.pos(i))) * s.wpp
+                for k, (i, p) in enumerate(d["S"]):
+                    if i != "0":
+                        if s.pos(i) in R: out[r][s.pos(i)] += (p - R.at(w, s.pos(i))) * s.wpp
+                    elif k < len(s.L["lineup"]):       # an empty starting spot scored 0: it costs what a replacement would have given
+                        sl = s.L["lineup"][k]; ok_ = [x for x in (s.L["flex"] if sl == "FLEX" else {sl}) if x in R]
+                        if ok_:
+                            P_ = max(ok_, key=lambda x: R.at(w, x)); out[r][P_] += (0.0 - R.at(w, P_)) * s.wpp
         s_._wp = out; return out
     def war_pos_table(s_, pre):
         s = s_.s; wp = s_.war_pos(); PO = ("QB", "RB", "WR", "TE", "K", "DEF")
@@ -4285,7 +4290,7 @@ class Site:
         seasons_ = [s_.yr]          # one table per season once past seasons are loaded; all-time adds them up
         tog = ('<div class="rtog chips wptog" role="group" aria-label="Season">' + "".join(f'<button type="button" data-v="{y}" aria-pressed="{"true" if k == 0 else "false"}">{y}</button>' for k, y in enumerate(seasons_))
                + '<button type="button" data-v="all" aria-pressed="false">All-time</button></div>')
-        return (f'<section><h2>WAR by position</h2><p class="intro">WAR from each team\'s starters.</p>{tog}' + "".join(tbl(y, k > 0) for k, y in enumerate(seasons_)) + tbl("all", True) + '</section>')
+        return (f'<section><h2>WAR by position</h2><p class="intro">WAR from each team\'s starters. An empty starting spot counts as 0 points.</p>{tog}' + "".join(tbl(y, k > 0) for k, y in enumerate(seasons_)) + tbl("all", True) + '</section>')
     def war_pos_strip(s_, r):
         s = s_.s; wp = s_.war_pos(); PO = ("QB", "RB", "WR", "TE", "K", "DEF")
         rk = lambda P: 1 + sum(1 for x in s.R if wp[x][P] > wp[r][P] + 1e-9)
