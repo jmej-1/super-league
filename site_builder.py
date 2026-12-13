@@ -1775,23 +1775,7 @@ class Site:
             return (s_.logo(k[1], pre, "lg"), f'{E(s_.TN(k[1]))} added {E(nm(k[2]))}', f'Picked up in Week {k[0]}')
         b5p = block("Pickup of the Year race", "Wins a pickup added: the team's best lineup with him minus with a replacement-level free agent instead, every week until he was let go.",
                     pu, lambda v: f"{v:+.2f}", "wins", p_sub, lambda k: f"player/{k[2]}.html") if pu else ""
-        # Sixth Man: most PAA from a player who started half his rostered weeks or fewer
-        sE, sN, sA, sR = Counter(), Counter(), Counter(), {}
-        for w in s.weeks:
-            if w > s.L.get("regular_season_weeks", 14): continue
-            med = s.pos_median(w)
-            for r, d in s.W[w].items():
-                for i, p in d["S"]:
-                    if i != "0": sE[i] += p - med[s.pos(i)]; sN[i] += 1
-                for i, _ in d["S"] + d["B"]:
-                    if i == "0": continue
-                    sR.setdefault(i, Counter())[r] += 1
-                    if s_.team_at(w, i) not in s.byes.get(w, []): sA[i] += 1   # weeks he could start: everything but byes
-        six = sorted(((i, v) for i, v in sE.items() if sN[i] and sN[i] * 2 <= sA[i] and v > 0), key=lambda kv: -kv[1])[:10]
-        b6 = block("Sixth Man of the Year race", "Most PAA from a player who started half his rostered weeks or fewer.",
-                   six, lambda v: f"{v:+.1f}", "PAA", lambda i: (s_.logo(sR[i].most_common(1)[0][0], pre, "lg"), E(nm(i)), f"Started {sN[i]} of {sA[i]}, " + (f"{len(sR[i])} teams" if len(sR[i]) > 2 else E(" / ".join(s_.TN(r) for r, _ in sR[i].most_common())))),
-                   lambda i: f"player/{i}.html") if six else ""
-        s_._bench_block = b4 + b6
+        s_._bench_block = b4
         dmap2 = {x["pick"]: x for x in drows}
         T_ = len(s.R)
         def pk_sub(k):
@@ -6098,7 +6082,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     return h+'</tbody></table></div></section>';
   }
   // a week he could have been started: on the roster and not on bye (IR counts like the bench). 'Started X of Y' counts these everywhere.
-  function canStart(S,x){ return x[1]&&!x[7]; }
+  function canStart(S,x){ return x[1]&&!x[7]&&!(x[8]===1&&!(x[2]&&x[3]!=null)); }      // this week counts once it's settled for him: a start once it's on, otherwise once his game is over
   function stintsHTML(d, ys, id, car){
     // reference-site style: one row per Super League team each season; a season with 2+ teams gets a total row on top
     var body='', any=false, FL={};
