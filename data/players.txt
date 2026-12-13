@@ -505,7 +505,7 @@
 5947|Jakobi Meyers|WR|JAX||7|
 5960|T.J. Edwards|LB|CHI||7|
 5967|Tony Pollard|RB|TEN||7|
-5969|Chuma Edoga|OT|BAL||7|OL,OT
+5969|Chuma Edoga|OT|BAL|Questionable|7|OL,OT
 5970|Greg Dortch|WR|BUF||7|
 5973|Josh Oliver|TE|MIN|IR|7|
 5981|Greg Gaines|DT|BUF||7|
@@ -1578,7 +1578,7 @@
 11626|Xavier Legette|WR|CAR|IR|2|
 11627|Troy Franklin|WR|DEN||2|
 11628|Marvin Harrison Jr.|WR|HOU||2|
-11629|Devontez Walker|WR|BAL||2|
+11629|Devontez Walker|WR|BAL|Questionable|2|
 11630|Roman Wilson|WR|PIT||2|
 11631|Brian Thomas Jr.|WR|JAX||2|
 11632|Malik Nabers|WR|NYG||2|
@@ -1613,7 +1613,7 @@
 11669|Laiatu Latu|DL|IND||2|
 11670|Taliese Fuaga|OL|NO||2|
 11671|Olu Fashanu|OL|NYJ||2|
-11672|JC Latham|OL|TEN||2|
+11672|JC Latham|OL|TEN|Questionable|2|
 11673|Joe Alt|OL|LAC||2|
 11674|Tyler Nubin|DB|NYG||2|
 11675|Kool-Aid McKinstry|DB|NO||2|
@@ -1710,7 +1710,7 @@
 11771|Chau Smith-Wade|DB|CAR||2|
 11772|Deantre Prince|CB|||2|
 11774|Trevor Keegan|OL|TB||2|
-11775|Jaylin Simpson|DB|MIA||2|
+11775|Jaylin Simpson|DB|MIA|Questionable|2|
 11776|Jacob Monk|OL|GB|Questionable|2|
 11777|Jaylon Carlies|DB|IND|IR|2|DB,LB
 11778|Jordan Magee|LB|WAS||2|
@@ -2325,7 +2325,7 @@
 13293|Ja'Kobi Lane|WR|BAL||0|
 13294|Makai Lemon|WR|PHI||0|
 13295|Behren Morton|QB|NE||0|
-13296|Caleb Douglas|WR|MIA||0|
+13296|Caleb Douglas|WR|MIA|Questionable|0|
 13297|Reggie Virgil|WR|ARI||0|
 13298|KC Concepcion Jr.|WR|CLE||0|
 13299|Nate Boerkircher|TE|JAX||0|
