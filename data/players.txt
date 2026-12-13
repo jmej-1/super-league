@@ -706,7 +706,7 @@
 7049|Jauan Jennings|WR|||6|
 7050|Josiah Deguara|TE|SF||6|
 7053|Daniel Thomas|DB|CLE||6|
-7058|Jaylinn Hawkins|SS|BAL||6|
+7058|Jaylinn Hawkins|SS|BAL|Questionable|6|
 7060|Ben Bartch|OL|DET|IR|6|
 7066|K.J. Osborn|WR|TEN||6|
 7069|Alohi Gilman|DB|KC||6|
@@ -778,7 +778,7 @@
 7569|Nico Collins|WR|HOU||5|
 7571|Rashod Bateman|WR|BAL|Out|5|
 7585|Davis Mills|QB|HOU||5|
-7587|Dyami Brown|WR|WAS||5|
+7587|Dyami Brown|WR|WAS|Questionable|5|
 7588|Javonte Williams|RB|DAL|Questionable|5|
 7591|Justin Fields|QB|KC||5|
 7593|Trey Sermon|RB|ATL|IR|5|
@@ -816,7 +816,7 @@
 7649|Dayo Odeyingbo|DE|CHI|IR|5|
 7650|Dillon Radunz|OL|NO|IR|5|
 7651|Jeremiah Owusu-Koramoah|LB|CLE|PUP|5|
-7652|Sam Cosmi|OL|WAS||5|OL,OT
+7652|Sam Cosmi|OL|WAS|Questionable|5|OL,OT
 7653|Azeez Ojulari|LB|LV||5|DL,LB
 7654|Aaron Banks|OL|GB|Questionable|5|
 7655|Asante Samuel Jr.|CB|PIT||5|
@@ -1643,7 +1643,7 @@
 11700|Dru Phillips|DB|NYG||2|
 11701|Junior Colson|LB|LAC||2|
 11702|Brandon Coleman|OL|WAS||2|
-11703|Jalyx Hunt|DL|PHI||2|DL,LB
+11703|Jalyx Hunt|DL|PHI|Questionable|2|DL,LB
 11704|Christian Haynes|OL|MIA|Out|2|
 11705|Tykee Smith|DB|TB||2|
 11706|DeWayne Carter|DT|BUF||2|
