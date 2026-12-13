@@ -816,7 +816,7 @@ def page(title, body, pre="", active=None):
     links = [x for x in NAV if x[2] in PRIMARY or x[2] == active]
     nav = "".join(f'<a href="{pre}{u}"{" aria-current=page" if k == active else ""}>{t}</a>' for u, t, k in links)
     return (f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>{E(title)}</title>{FONTS(pre)}<style>{CSS}</style></head><body>\n'
+            f'<title>{E(title)}</title>{FONTS(pre)}<style>{CSS}</style><style>.zl{{stroke-width:calc(var(--zw) / var(--vz,1))}}</style><script>(function(){{var v=window.visualViewport;if(!v)return;function f(){{document.documentElement.style.setProperty("--vz",Math.max(1,v.scale||1))}}v.addEventListener("resize",f);f();}})();</script></head><body>\n'
             f'<div class="top"><div class="wrap"><a class="mark" href="{pre}index.html"><i class="brandlogo" aria-hidden="true"></i>Super League</a><nav class="menu" aria-label="Site">{nav}</nav>'
             f'<div class="tact"><button type="button" class="tbtn tsrch" aria-label="Search">{ICON_S}<span>Search</span></button><button type="button" class="tbtn tmenu" aria-label="All pages">{ICON_M}<span>Menu</span></button></div></div></div>\n{body}\n</body></html>')
 
@@ -1815,7 +1815,7 @@ class Site:
             ahead = (a0 + a1) / 2 >= (x0 + x1) / 2
             g += (f'<polygon points="{px(k):.1f},{py(a0):.1f} {px(k + 1):.1f},{py(a1):.1f} {px(k + 1):.1f},{py(x1):.1f} {px(k):.1f},{py(x0):.1f}" '
                   f'fill="{"var(--win)" if ahead else "var(--loss)"}" opacity=".13"/>')
-        line = lambda arr, col, w: f'<polyline points="{" ".join(f"{px(k):.1f},{py(v):.1f}" for k, v in enumerate(arr))}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>'
+        line = lambda arr, col, w: f'<polyline points="{" ".join(f"{px(k):.1f},{py(v):.1f}" for k, v in enumerate(arr))}" fill="none" stroke="{col}" stroke-width="{w}" class="zl" style="--zw:{w}px" stroke-linejoin="round" stroke-linecap="round"/>'
         g += line(X, "#C9A21A", 3) + line(W, "var(--turf)", 3.5)
         hz = ""
         for k in range(1, n + 1):
@@ -5067,7 +5067,7 @@ class Site:
                 card = sb(f'After the {tl_} game{"s" if f[4] > 1 else ""}, {f[2].strftime("%a %b %-d")} (projected)', xa, xb, f[1], True)
                 g += (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="var(--paper)" stroke="#9AA3B2" stroke-width="1.5"/>'
                       f'<circle class="wpd" cx="{x:.1f}" cy="{y:.1f}" r="22" fill="transparent" data-x="{x / Wd * 100:.2f}" data-y="{y / Hd * 100:.2f}" data-card="{E(card)}" tabindex="0" role="button"/>')
-        g += f'<path d="{path}" fill="none" stroke="url(#{gid})" stroke-width="3.5" stroke-linecap="round"/>'
+        g += f'<path d="{path}" fill="none" stroke="url(#{gid})" stroke-width="3.5" class="zl" style="--zw:3.5px" stroke-linecap="round"/>'
         dk = s_._dec.get((w, a, b))
         if dk is not None and (w in s_.s.G or (w, a, b) in getattr(s_, "_wend", {})):     # the moment it was over: ring it; the line then rides 100% to the end of the week
             col = "var(--turf)" if pts[dk][1] == 1 else "#C9A21A"; yy = Y[dk]
@@ -5109,8 +5109,8 @@ class Site:
             fx = [XF[-1]] + [pxf(q) for q in QF]
             h2 += (f'<polyline points="{ln([sa_[-1]] + fa_, fx)}" fill="none" stroke="var(--turf)" stroke-width="2" stroke-dasharray="3 5" opacity=".55"/>'
                    f'<polyline points="{ln([sb_[-1]] + fb_, fx)}" fill="none" stroke="#C9A21A" stroke-width="2" stroke-dasharray="3 5" opacity=".7"/>')
-        h2 += (f'<polyline points="{ln(sb_, XF)}" fill="none" stroke="#C9A21A" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>'
-               f'<polyline points="{ln(sa_, XF)}" fill="none" stroke="var(--turf)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>')
+        h2 += (f'<polyline points="{ln(sb_, XF)}" fill="none" stroke="#C9A21A" stroke-width="3.2" class="zl" style="--zw:3.2px" stroke-linejoin="round" stroke-linecap="round"/>'
+               f'<polyline points="{ln(sa_, XF)}" fill="none" stroke="var(--turf)" stroke-width="3.2" class="zl" style="--zw:3.2px" stroke-linejoin="round" stroke-linecap="round"/>')
         for k, (lab, p, _, (xa, xb), when, *ev_) in enumerate(pts):
             card = sb(when, xa, xb, p, prv=((pts[sh_[k]][3][0], pts[sh_[k]][3][1], pts[sh_[k]][1]) if sh_[k] is not None else None), mix=MX_[k], pm=PM_.get(k), ev=ev_[0] if ev_ else None, nev=("Pregame odds" if k == 0 else "Latest update" if lab == "·" else "Final" if "final" in str(when) else "Final whistle, no time left to score"))
             pl_ = lab == "·" and (w, a, b) in getattr(s_, "_wpos", {})
