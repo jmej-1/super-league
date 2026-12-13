@@ -180,7 +180,7 @@
 2308|Dante Fowler Jr.|LB|SEA||11|DL,LB
 2311|Leonard Williams|DE|SEA||11|
 2322|Arik Armstead|DE|JAX||11|
-2327|Bud Dupree|LB|LAC||11|DL,LB
+2327|Bud Dupree|LB|LAC|Out|11|DL,LB
 2330|Shaq Thompson|LB|BUF||11|
 2333|Laken Tomlinson|OL|GB||11|OG,OL
 2334|Phillip Dorsett|WR|ARI||11|
@@ -533,7 +533,7 @@
 6094|Sam Mustipher|OL|JAX|IR|7|
 6105|Joe Giles-Harris|LB|CIN||7|
 6109|Alec Ingold|RB|LAC|IR|7|
-6111|Jake Browning|QB|LAC||7|
+6111|Jake Browning|QB|LAC|Out|7|
 6118|Quinnen Williams|DT|DAL||7|
 6119|Devin White|LB|DET||7|
 6121|Jawaan Taylor|OL|ATL||7|OL,OT
@@ -565,7 +565,7 @@
 6301|Nick Scott|DB|CAR||7|
 6302|Kaden Elliss|LB|NO||7|
 6306|Patrick Mekari|OL|JAX||7|LB,OL
-6314|Cam Lewis|CB|CHI||7|
+6314|Cam Lewis|CB|CHI|Questionable|7|
 6315|Tyrel Dodson|LB|CAR||7|
 6323|Andrew Beck|RB|NYJ||7|
 6333|Keisean Nixon|CB|GB||7|
@@ -1510,7 +1510,7 @@
 11433|Nate Adkins|TE|DEN||3|
 11435|Emanuel Wilson|RB|SEA||3|
 11436|PJ Mustipher|NT|NYG||3|
-11439|Jaleel McLaughlin|RB|LAC||3|
+11439|Jaleel McLaughlin|RB|LAC|Out|3|
 11440|Art Green|CB|NYG||3|
 11441|Thomas Incoom|LB|CAR||3|
 11443|Alex Palczewski|T|DEN||3|
@@ -1565,7 +1565,7 @@
 11599|Cade Stover|TE|HOU||2|
 11600|Ja'Tavion Sanders|TE|CAR||2|
 11603|AJ Barner|TE|SEA||2|
-11604|Brock Bowers|TE|LV|Questionable|2|
+11604|Brock Bowers|TE|LV||2|
 11608|Isaiah Williams|WR|NYJ||2|
 11610|Malik Washington|WR|MIA|IR|2|
 11616|Jacob Cowing|WR|SF||2|
@@ -1910,7 +1910,7 @@
 12506|Harold Fannin Jr.|TE|CLE||1|
 12507|Omarion Hampton|RB|LAC||1|
 12508|Jaxson Dart|QB|NYG|IR|1|
-12509|Tre' Harris|WR|LAC|Questionable|1|
+12509|Tre' Harris|WR|LAC|Out|1|
 12510|Jalen Milroe|QB|SEA||1|
 12512|Quinshon Judkins|RB|CLE|Out|1|
 12514|Emeka Egbuka|WR|TB||1|
@@ -2267,7 +2267,7 @@
 13116|Tre Watson|TE|MIA||1|
 13118|Melvin Smith Jr.|DB|KC||1|
 13121|Ben Yurosek|TE|MIN||1|
-13122|Carter Runyon|TE|LV||1|
+13122|Carter Runyon|TE|LV|Out|1|
 13124|Jeremiah Webb|WR||Questionable|1|
 13130|Jackson Woodard|LB|MIA||1|
 13131|Isas Waxter|DB|LAC|Sus|1|
@@ -2333,7 +2333,7 @@
 13302|Adam Randall|RB|BAL|Out|0|
 13303|Cade Klubnik|QB|NYJ||0|
 13305|Mike Washington Jr.|RB|LV||0|
-13307|Marlin Klein|TE|HOU||0|
+13307|Marlin Klein|TE|HOU|Questionable|0|
 13308|Bauer Sharp|TE|TB||0|
 13310|Miller Moss|QB|||0|
 13311|Chris Bell|WR|MIA||0|
@@ -2497,7 +2497,7 @@
 13492|Dani Dennis-Sutton|DE|GB||0|
 13493|Wesley Williams|DE|JAX||0|
 13494|Jimmy Rolder|LB|DET|IR|0|
-13495|Travis Burke|OT|LAC|Questionable|0|
+13495|Travis Burke|OT|LAC||0|
 13496|Devin Moore|CB|DAL|Out|0|
 13497|Jalen Farmer|G|IND||0|
 13498|Drew Shelton|OT|DAL||0|
@@ -2534,7 +2534,7 @@
 13531|Jack Kelly|LB|NYG||0|
 13532|Bobby Jamison-Travis|DL|NYG||0|
 13533|Barion Brown|WR|NO|Out|0|
-13534|Alex Harkey|OT|LAC||0|
+13534|Alex Harkey|OT|LAC|Out|0|
 13535|Logan Taylor|G|LAC||0|
 13536|Matt Gulbin|OL|WAS||0|
 13537|Micah Morris|G|PHI||0|
