@@ -2750,7 +2750,7 @@
 13912|Niklas Henning|T|LV||0|
 13913|Patrick Gurd|TE|LV||0|
 13915|Khalil Jacobs|LB|NE|IR|0|
-13918|Kahlil Benson|T|KC||0|
+13918|Kahlil Benson|T|KC|Out|0|
 13922|Sam Hagen|OL|HOU|IR|0|
 13923|Joshua Pitsenberger|RB|||0|
 13928|Geno VanDeMark|OL|NYG||0|
