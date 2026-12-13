@@ -778,7 +778,7 @@
 7569|Nico Collins|WR|HOU||5|
 7571|Rashod Bateman|WR|BAL|Out|5|
 7585|Davis Mills|QB|HOU||5|
-7587|Dyami Brown|WR|WAS|Questionable|5|
+7587|Dyami Brown|WR|WAS|Out|5|
 7588|Javonte Williams|RB|DAL|Questionable|5|
 7591|Justin Fields|QB|KC||5|
 7593|Trey Sermon|RB|ATL|IR|5|
@@ -1082,7 +1082,7 @@
 8375|Kalia Davis|DL|CLE|IR|4|
 8376|Alex Wright|DL|CLE|IR|4|
 8377|Tycen Anderson|DB|DEN||4|
-8380|Thomas Booker IV|DL|LV||4|
+8380|Thomas Booker IV|DL|LV|Out|4|
 8381|Cobie Durant|DB|DAL||4|
 8382|Kingsley Enagbare|DL|NYJ||4|
 8383|Cameron Thomas|DL|ATL||4|
@@ -1207,7 +1207,7 @@
 8849|Tanner Conner|TE|NE|Out|4|
 8850|Ben Stille|DT|||4|
 8857|Kader Kohou|CB|BUF||4|
-8860|Tony Adams|DB|TEN||4|
+8860|Tony Adams|DB|TEN|Questionable|4|
 8861|Irvin Charles|WR|SEA||4|
 8865|Dylan Cook|T|PIT||4|
 8901|Ja'Marcus Ingram|CB|HOU||4|
@@ -1522,7 +1522,7 @@
 11474|Dylan Drummond|WR|ATL||3|
 11481|Natrone Brooks|CB|||3|
 11489|Kahlef Hailassie|CB|||3|
-11506|Jalen Cropper|WR|NO||3|
+11506|Jalen Cropper|WR|NO|Out|3|
 11508|Princeton Fant|TE|DAL|IR|3|
 11510|Hunter Luepke|RB|DAL||3|
 11512|Tyrus Wheat|DE|DET||3|
@@ -1935,7 +1935,7 @@
 12538|Brady Cook|QB|MIA||1|
 12539|Arian Smith|WR|NYJ|IR|1|
 12540|Chimere Dike|WR|TEN|IR|1|
-12541|Dont'e Thornton Jr.|WR|LV||1|
+12541|Dont'e Thornton Jr.|WR|LV|Out|1|
 12542|Efton Chism III|WR|NE||1|
 12543|Tahj Brooks|RB|CIN||1|
 12544|LeQuint Allen Jr.|RB|JAX||1|
@@ -2350,7 +2350,7 @@
 13322|Sam Roush|TE|CHI||0|
 13324|Matt Hibner|TE|BAL||0|
 13325|Jordan Hudson|WR|DAL||0|
-13329|Malik Benson|WR|LV||0|
+13329|Malik Benson|WR|LV|Out|0|
 13330|Kenyon Sadiq|TE|NYJ||0|
 13333|Deion Burks|WR|IND||0|
 13335|Cole Payton|QB|PHI||0|
@@ -2523,7 +2523,7 @@
 13520|Jaden Dugger|LB|SF||0|
 13521|Jager Burton|C|GB||0|
 13522|Zakee Wheatley|DB|CAR||0|
-13523|Dalton Johnson|DB|LV||0|
+13523|Dalton Johnson|DB|LV|Out|0|
 13524|Justin Jefferson|LB|CLE|Out|0|
 13525|Beau Stephens|G|SEA||0|
 13526|Parker Brailsford|C|CLE|Out|0|
