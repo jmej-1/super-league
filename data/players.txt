@@ -266,7 +266,7 @@
 4035|Alvin Kamara|RB|NO||9|
 4037|Chris Godwin Jr.|WR|TB|Out|9|
 4039|Cooper Kupp|WR|SEA||9|
-4046|Patrick Mahomes|QB|KC||9|
+4046|Patrick Mahomes|QB|KC|Questionable|9|
 4053|Garett Bolles|OT|DEN||9|OL,OT
 4054|Mo Alie-Cox|TE|IND|IR|9|
 4058|Solomon Thomas|DT|TEN||9|
