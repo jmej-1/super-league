@@ -481,7 +481,7 @@
 5875|Erik McCoy|OL|NO||7|
 5876|Julian Love|DB|SEA||7|
 5877|Elgton Jenkins|G|CLE||7|OG,OL
-5882|Taylor Rapp|DB|DEN|Questionable|7|
+5882|Taylor Rapp|DB|DEN|Out|7|
 5888|Amani Oruwariye|CB|BAL||7|
 5892|David Montgomery|RB|HOU|IR|7|
 5893|C.J. Gardner-Johnson|DB|||7|
