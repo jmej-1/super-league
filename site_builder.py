@@ -1229,6 +1229,25 @@ class Site:
         return sum(mus), sd
     def upcoming(s_, w, r):
         t = s_.TEAM[(w, r)]; return t["mu"] * s_.f, t["sd"] * s_.f
+    def sixth_avail(s_):
+        """Sixth Man: every regular-season week each player sat on a Super League roster, and for whom."""
+        s = s_.s
+        avail = {}; availT = {}    # Sixth Man: every week he sat on a Super League roster, and for whom
+        for w in s.weeks:
+            if w > s.L.get("regular_season_weeks", 14): continue
+            for r in s.R:
+                for x in s.W[w][r]["S"] + s.W[w][r]["B"]:
+                    i = x[0] if isinstance(x, (list, tuple)) else x
+                    if i and i != "0": avail[i] = avail.get(i, 0) + 1; availT.setdefault(i, Counter())[r] += 1
+        if s_.wk_live(s.nxt) and s.nxt <= s.L.get("regular_season_weeks", 14):      # this week counts for a player once it's settled for him,
+            LVd_ = set((getattr(s, "LIVE", None) or {}).get("done") or ())               # the same moment a finished start counts toward his starts
+            for r in s.R:
+                lv_ = s_.live_of(s.nxt, r) or {}; fin_ = {i for i, _ in s_.live_final(r)}
+                for i in s_.locked_now(r):
+                    tm_ = s_.team_at(s.nxt, i) if i.isdigit() else i
+                    if i in fin_ or (i not in (lv_.get("starters") or ()) and (tm_ in LVd_ or ("TEAM_" + str(tm_)) in LVd_)):
+                        avail[i] = avail.get(i, 0) + 1; availT.setdefault(i, Counter())[r] += 1
+        return avail, availT
     def live_of(s_, w, r):
         t = s_.TEAM.get((w, r)); return t.get("live") if t else None
     def live_final(s_, r):
@@ -1913,13 +1932,7 @@ class Site:
         for t_, pool in (("Rookie of the Year", rook), ("Undrafted Player of the Year", und)):
             t2, g2, _, _, _ = s_.season_pm(s, pool, "par"); out[t_] = sorted((i for i in t2 if g2.get(i)), key=lambda i: -t2[i])
         bbp_ = s_.bench_by_player(); out["Benchwarmer of the Year"] = sorted(bbp_, key=lambda k: -bbp_[k]["pts"])
-        avail = Counter()
-        for w in s.weeks:
-            if w > s.L.get("regular_season_weeks", 14): continue
-            for r in s.R:
-                for x in s.W[w][r]["S"] + s.W[w][r]["B"]:
-                    i = x[0] if isinstance(x, (list, tuple)) else x
-                    if i and i != "0": avail[i] += 1
+        avail = s_.sixth_avail()[0]
         out["Sixth Man of the Year"] = sorted((i for i in tot if 0 < gs[i] and gs[i] * 2 <= avail.get(i, 0) and tot[i] > 0), key=lambda i: -tot[i])
         out["Most Efficient Player"] = sorted((i for i in tot if gs[i] >= 1), key=lambda i: -tot[i] / gs[i])
         tp, gp_, _, _, _ = s_.season_pm(s, None, "pm")
@@ -2866,21 +2879,7 @@ class Site:
         rlinks = lambda rs: f"{len(rs)} teams" if len(rs) > 2 else " / ".join(s_.tn(r_, pre) for r_ in rs)
         bench_rows = "".join(f'<tr><td class="rk">{j}</td><td><b>{s_.plink(i, pre)}</b><small>{rlinks([r_ for r_, _ in bbp_[i]["by"].most_common()])}</small></td><td class="r big">{v:+.2f}</td></tr>'
                              for j, (i, v) in enumerate(sorted(((k, x["pts"] * s.wpp) for k, x in bbp_.items()), key=lambda kv: -kv[1])[:10], 1))
-        avail = {}; availT = {}    # Sixth Man: every week he sat on a Super League roster, and for whom
-        for w in s.weeks:
-            if w > s.L.get("regular_season_weeks", 14): continue
-            for r in s.R:
-                for x in s.W[w][r]["S"] + s.W[w][r]["B"]:
-                    i = x[0] if isinstance(x, (list, tuple)) else x
-                    if i and i != "0": avail[i] = avail.get(i, 0) + 1; availT.setdefault(i, Counter())[r] += 1
-        if s_.wk_live(s.nxt) and s.nxt <= s.L.get("regular_season_weeks", 14):      # this week counts for a player once it's settled for him,
-            LVd_ = set((getattr(s, "LIVE", None) or {}).get("done") or ())               # the same moment a finished start counts toward his starts
-            for r in s.R:
-                lv_ = s_.live_of(s.nxt, r) or {}; fin_ = {i for i, _ in s_.live_final(r)}
-                for i in s_.locked_now(r):
-                    tm_ = s_.team_at(s.nxt, i) if i.isdigit() else i
-                    if i in fin_ or (i not in (lv_.get("starters") or ()) and (tm_ in LVd_ or ("TEAM_" + str(tm_)) in LVd_)):
-                        avail[i] = avail.get(i, 0) + 1; availT.setdefault(i, Counter())[r] += 1
+        avail, availT = s_.sixth_avail()
         eff = sorted((i for i in tot if 0 < gs[i] and gs[i] * 2 <= avail.get(i, 0) and tot[i] > 0), key=lambda i: -tot[i])[:10]
         six_rows = "".join(f'<tr><td class="rk">{j}</td><td><b>{s_.plink(i, pre)}</b><small>{rlinks([r_ for r_, _ in availT[i].most_common()])}</small></td><td class="r muted">{gs[i]}/{avail[i]}</td><td class="r big">{tot[i]:+.1f}</td></tr>' for j, i in enumerate(eff, 1))
         nrs = len([w for w in s.weeks if w <= s.L.get("regular_season_weeks", 14)]); emin = 1      # Most Efficient: PAA per start, no minimum
