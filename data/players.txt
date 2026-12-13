@@ -687,7 +687,7 @@
 6958|Mike Danna|DE|BUF||6|
 6960|Tyler Johnson|WR|||6|
 6972|DaVon Hamilton|DT|JAX|IR|6|
-6977|Justin Strnad|LB|DEN||6|
+6977|Justin Strnad|LB|DEN|Questionable|6|
 6980|Jon Runyan Jr.|G|NYG||6|
 7002|Juwan Johnson|TE|NO||6|
 7003|Damien Lewis|G|CAR||6|
