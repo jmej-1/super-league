@@ -1479,7 +1479,12 @@ class Site:
                                 tx = ((f"Outscore {E(s_.M[t])} by more than {d:.2f}" if d >= 0 else f"Don't get outscored by {E(s_.M[t])} by {-d:.2f}") if c[5]
                                       else (f"{E(s_.M[t])} outscores you by more than {-d:.2f}" if d <= 0 else f"Don't outscore {E(s_.M[t])} by {d:.2f}"))
                                 return f'<span class="cc ccp">{tx} <small>{pct(c[2])}</small></span>'
-                            return f'<span class="cc">{("Win" if c[0] == r else "Loss") if r in c[:2] else E(s_.M[c[1]]) + " loses"}{" (Wk " + str(c[3]) + ")" if H != s_.s.nxt else ""} <small>{pct(c[2])}</small></span>'
+                            if r not in c[:2]:      # someone else's game: name the side that's in this race (the bye race for a bye, the playoff race otherwise)
+                                k_ = "bye" if g == "bye" else "po"; od_ = (getattr(s_, "SIM", None) or [{}])[0]
+                                rel_ = lambda t: (lambda p_: p_ * (1 - p_))(float((od_.get(t) or {}).get(k_, 0)))
+                                tx_ = E(s_.M[c[0]]) + " wins" if rel_(c[0]) > rel_(c[1]) + 1e-9 else E(s_.M[c[1]]) + " loses"
+                            else: tx_ = "Win" if c[0] == r else "Loss"
+                            return f'<span class="cc">{tx_}{" (Wk " + str(c[3]) + ")" if H != s_.s.nxt else ""} <small>{pct(c[2])}</small></span>'
                         parts = "<i>+</i>".join(cpart(c) for c in cs)
                         rows.append(f'<li class="crw"><div class="cr">{parts}' + (f'<span class="crp" title="Chance all of this line happens">{pct(q)}<small>this line</small></span>' if len(few) > 1 else '') + '</div></li>')
                     body.append(f'<p class="cg"><span class="clz cl{lab[g][1]}">{lab[g][1]}</span>{lab[g][0]} with</p><ul class="crs">{"<li class=or>or</li>".join(rows)}</ul>')
