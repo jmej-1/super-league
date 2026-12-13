@@ -247,6 +247,9 @@ if THROUGH and f"matchups_{THROUGH + 1}.json" in files:
                    if valid(i) and (tof.get(i) if i.isdigit() else i) in done
                    and ((v.get("off_snp") or 0) + (v.get("def_snp") or 0) + (v.get("st_snp") or 0) >= 1 or score(v) or (not i.isdigit() and v.get("gp")))}
             f.write("np=" + ",".join(f"{i}={p}" for i, p in sorted(npl.items())) + "\n")
+        _lp = {}             # every rostered player's points so far, bench included (Sleeper keeps these live), for games still going
+        for m in json.load(open(files[f"matchups_{LW}.json"])) or []: _lp.update({k: v for k, v in (m.get("players_points") or {}).items() if v})
+        f.write("lp=" + ",".join(f"{i}={round(float(p), 2)}" for i, p in sorted(_lp.items())) + "\n")
         for m in json.load(open(files[f"matchups_{LW}.json"])) or []:
             pp = m.get("players_points") or {}; pl = set(m.get("players") or [])
             st = [i if (not pl or i in pl) else "0" for i in (m.get("starters") or [])]     # a traded player left in the old lineup is an empty slot

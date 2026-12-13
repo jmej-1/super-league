@@ -5703,7 +5703,7 @@ class Site:
         def bench(r):
             t = s_.TEAM[(w, r)]; ch = set(t["live"]["starters"]) if t.get("live") else set(t["lineup"])
             pool = [i for i in t["all"] if i not in ch]; np_ = LV_.get("np") or {}
-            lp = {i: np_.get(i, 0.0) for i in pool if bstate(i)}
+            lp_ = LV_.get("lp") or {}; lp = {i: np_.get(i, lp_.get(i, 0.0)) for i in pool if bstate(i)}       # final games from the stat feed, games in progress from Sleeper's running points
             def item(i):
                 st_ = bstate(i); pj, why = s_.proj(i, w)
                 if st_: return (i, f'{fp(lp[i])}', stg("pk", "Live") if st_ == "live" else stg("fin", "Final"))

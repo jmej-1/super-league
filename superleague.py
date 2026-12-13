@@ -133,6 +133,7 @@ def load(D):
             if l.startswith("done="): LIVE["done"] = set(x for x in l[5:].split(",") if x); continue
             if l.startswith("ts="): LIVE["ts"] = l[3:].strip(); continue
             if l.startswith("np="): LIVE["np"] = {k: float(v) for k, v in (x.split("=") for x in l[3:].split(",") if x)}; continue
+            if l.startswith("lp="): LIVE["lp"] = {k: float(v) for k, v in (x.split("=") for x in l[3:].split(",") if x)}; continue
             if l.startswith("prog="): LIVE["prog"] = {k: float(v) for k, v in (x.split("=") for x in l[5:].split(",") if x)}; continue
             r, mid, st = l.split("|"); LIVE["mid"][int(r)] = mid
             LIVE["lu"][int(r)] = [(a, float(b)) for a, b in (x.split("=") for x in st.split(",") if x)]
