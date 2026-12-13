@@ -5492,7 +5492,7 @@ class Site:
                               w=wk, irw=[w for w in sorted(getattr(s, "reserve_wk", {})) if any(i in v for v in s.reserve_wk[w].values())], nt=[t for t in dict.fromkeys(s_.team_at(x[0], i) for x in wk) if t in NFL_NICK],
                               x=([[0, dx["r"], "+", "Draft", f'{dx["rd"]}.{dx["slot"]:02d}']] if dx else []) + tx.get(i, []), m=[[a["w"], a["mvp"][1]] for a in s.awards if a["mvp"][0] == i], g=s_.mvp_counts()[4].get(i, []),
                               td={str(w_): int(v_[i].get("pass_td", 0) + v_[i].get("rush_td", 0) + v_[i].get("rec_td", 0)) for w_, v_ in getattr(s, "NS", {}).items() if i in v_ and (v_[i].get("pass_td", 0) + v_[i].get("rush_td", 0) + v_[i].get("rec_td", 0))},
-                              s=[len(st_), round(sum(x[3] or 0 for x in st_), 2), round(var), round(var * wpp, 2), round(tot.get(i, 0), 1), mvp_rank.get(i, 0), wk_mvps.get(i, 0)] + s_.split_pts(wk, i)
+                              s=[len(st_), round(sum(x[3] or 0 for x in st_), 2), round(var), round(var * wpp, 2) + 0.0, round(tot.get(i, 0), 1), mvp_rank.get(i, 0), wk_mvps.get(i, 0)] + s_.split_pts(wk, i)
                                 + [round(sum(x[17] or 0 for x in wk if x[2] and x[6] is not None), 3),
                                    round(sum((x[6] or 0) - 0.5 - (x[17] or 0) for x in wk if x[2] and x[6] is not None), 3)])})
         # jersey badge snapshot per season (NFL team + number), so an old season keeps the look it had even after a trade or rebrand
@@ -6446,6 +6446,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     TEN:['#4B92DB','#FFFFFF','#FFFFFF','#C8102E'],WAS:['#5A1414','#FFFFFF','#FFB612','#FFB612']};
   var NLA=(function(){ var m=/\/\*NLA:([^*]*)\*\//.exec(document.head.innerHTML)||/\/\*NLA:([^*]*)\*\//.exec(document.documentElement.innerHTML.slice(0,4e6)); return m&&m[1]?m[1].split(','):[]; })();      // seasons whose logo was archived and later changed
   var JCOLY={'2026':JCOL};      // team colors frozen by season; add a new season's map when a team changes its look
+  function themify(t){ return t.replace(/\\bWhere he ranks\\b/g,'Where they rank').replace(/\\bhe was\\b/g,'they were').replace(/\\bHe was\\b/g,'They were').replace(/\\bhe holds\\b/g,'they hold').replace(/\\bhe sits\\b/g,'they sit').replace(/\\bhe won\\b/g,'they won').replace(/\\bhe's\\b/g,"they're").replace(/\\bHe's\\b/g,"They're").replace(/\\bhimself\\b/g,'themselves').replace(/\\bhe\\b/g,'they').replace(/\\bHe\\b/g,'They').replace(/\\bhim\\b/g,'them').replace(/\\bhis\\b/g,'their').replace(/\\bHis\\b/g,'Their'); }
   function renderPlayer(id, yr){
     var d=PD[id], el=document.getElementById('pv'); if(!d){ el.innerHTML='<section class="field pagehead"><div class="wrap"><h1>Not found</h1></div></section>'; return; }
     var yrs=Object.keys(d.sea).sort().reverse(); if(yr&&!d.sea[yr]) yr=null;
@@ -6540,6 +6541,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       if((d.ns||[]).length) h+='<section><h2>Stories</h2><div class="ngrid">'+d.ns.map(function(n){ return '<a class="ncard" href="#/news/'+n[1]+'"><span class="kick">'+esc(n[3])+', Week '+n[2]+'</span><b>'+esc(n[0])+'</b></a>'; }).join('')+'</div></section>';
     }
     h+='</main><footer><div class="wrap">Super League '+YR+'.</div></footer>';
+    if(d.p==='DEF') h=h.split(/(<[^>]*>)/).map(function(x){ if(x.charAt(0)==='<'){ return x.replace(/(data-tip|title|aria-label)="([^"]*)"/g,function(m,k,v){return k+'="'+themify(v)+'"';}); } return themify(x); }).join('');   // a defense is a they
     el.innerHTML=h; document.querySelector('.pg[data-p="player"]').setAttribute('data-t', d.n+(yr?' '+yr:'')+', Super League');
   }
   function pfilter(sec){
