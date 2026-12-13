@@ -172,7 +172,7 @@
 2130|Kyle Van Noy|LB|MIN||12|DL,LB
 2133|Davante Adams|WR|LAR|IR|12|
 2172|Jake Matthews|T|ATL||12|OL,OT
-2197|Brandin Cooks|WR|SF||12|
+2197|Brandin Cooks|WR|SF|Out|12|
 2216|Mike Evans|WR|SF||12|
 2227|Aaron Donald|DT|LAR||12|
 2306|Jameis Winston|QB|NYG||11|
@@ -647,7 +647,7 @@
 6858|James Lynch|DT|CHI||6|
 6860|Akeem Davis-Gaither|LB|IND|IR|6|
 6862|Saahdiq Charles|T|CAR||6|OL,OT
-6864|Khalid Kareem|DE|SF||6|
+6864|Khalid Kareem|DE|SF|Out|6|
 6865|Colby Parkinson|TE|LAR||6|
 6867|Malik Harrison|LB|NYG||6|
 6868|DJ Wonnum|DE|DET||6|DL,LB
@@ -1568,7 +1568,7 @@
 11604|Brock Bowers|TE|LV||2|
 11608|Isaiah Williams|WR|NYJ||2|
 11610|Malik Washington|WR|MIA|IR|2|
-11616|Jacob Cowing|WR|SF||2|
+11616|Jacob Cowing|WR|SF|Out|2|
 11617|Malachi Corley|WR|CLE||2|
 11618|Jalen McMillan|WR|TB||2|
 11620|Rome Odunze|WR|CHI||2|
@@ -1663,7 +1663,7 @@
 11720|Marist Liufau|LB|DAL||2|
 11721|Bralen Trice|DE|||2|
 11722|Adisa Isaac|DE|BAL|Questionable|2|
-11723|Dominick Puni|OL|SF|Questionable|2|
+11723|Dominick Puni|OL|SF||2|
 11724|Trevin Wallace|LB|NYJ|Out|2|
 11725|Jarrian Jones|DB|JAX|IR|2|
 11726|Kamren Kinchens|DB|LAR||2|
@@ -2021,7 +2021,7 @@
 12628|Sai'vion Jones|DE|DEN|IR|1|
 12629|Emery Jones Jr.|OL|BAL||1|
 12630|Nick Martin|LB|SF|IR|1|
-12631|Upton Stout|CB|SF|Questionable|1|
+12631|Upton Stout|CB|SF||1|
 12632|Caleb Ransaw|DB|JAX|Questionable|1|
 12633|Wyatt Milum|OL|JAX||1|
 12634|Jordan Watkins|WR|SF||1|
@@ -2480,7 +2480,7 @@
 13475|Emmanuel Pregnon|G|JAX||0|
 13476|Albert Regis|DT|JAX||0|
 13477|Colbie Young|WR|CIN||0|
-13478|Ephesians Prysock|CB|SF||0|
+13478|Ephesians Prysock|CB|SF|Out|0|
 13479|Kyle Louis|LB|MIA||0|
 13480|LT Overton|DE|DAL|IR|0|
 13481|Bryce Boettcher|LB|IND||0|
@@ -2508,7 +2508,7 @@
 13504|Darrell Jackson Jr.|DT|NYJ||0|
 13505|Jude Bowry|OT|BUF||0|
 13506|Zane Durant|DT|BUF|IR|0|
-13507|Enrique Cruz Jr.|OL|SF||0|
+13507|Enrique Cruz Jr.|OL|SF|Out|0|
 13508|Hezekiah Masses|CB|LV||0|
 13509|Lorenzo Styles|DB|NO||0|
 13510|Karon Prunty|DB|NE||0|
