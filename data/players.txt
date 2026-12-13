@@ -575,7 +575,7 @@
 6416|Andrew Wingard|DB|ARI|IR|7|
 6419|P.J. Locke|DB|DAL||7|
 6427|Ashton Dulin|WR|IND||7|
-6451|Stephen Carlson|TE|CHI||7|
+6451|Stephen Carlson|TE|CHI|Doubtful|7|
 6453|D.J. Montgomery|WR|IND|IR|7|
 6461|Matt Orzech|LS|GB||7|
 6467|Jonathan Harris|DT|||7|
@@ -1131,7 +1131,7 @@
 8470|Joshua Williams|CB|TEN||4|
 8472|Darian Kinnard|T|||4|
 8473|Eric Johnson|DT|||4|
-8474|Luke Wattenberg|OL|DEN||4|
+8474|Luke Wattenberg|OL|DEN|Questionable|4|
 8476|DaRon Bland|DB|DAL|IR|4|
 8478|Samuel Womack III|CB|NYJ||4|
 8479|Braxton Jones|OL|CHI|IR|4|
@@ -2448,7 +2448,7 @@
 13443|Max Iheanachor|OT|PIT||0|
 13444|Monroe Freeling|OT|CAR||0|
 13445|Caleb Banks|DT|MIN||0|
-13446|Blake Miller|OT|DET||0|
+13446|Blake Miller|OT|DET|Questionable|0|
 13447|Vega Ioane|OG|BAL|Out|0|
 13448|Kadyn Proctor|OT|MIA||0|
 13449|Francis Mauigoa|OT|NYG||0|
