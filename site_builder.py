@@ -6583,8 +6583,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     pnark(th.closest('table'),k,num); prk_(th.closest('table'));
   }
   // players with nothing in the sorted column (no value, or 0 of a counting stat) get "NA" instead of a rank, under everyone ranked
-  function pnark(tbl,k,num){ [].forEach.call(tbl.tBodies[0].rows,function(r){ var c=r.cells[k], v=c.getAttribute('data-v');
-      var na=c.hasAttribute('data-na')||(num&&parseFloat(v)===0); r.classList.toggle('nark',!!na); });
+  function pnark(tbl,k,num){ var sgn=num&&[].some.call(tbl.tBodies[0].rows,function(r){return parseFloat(r.cells[k].getAttribute('data-v'))<0;});   // a column that goes negative (WAR, PAA, WPA...): 0 is a real value, not "nothing"
+    [].forEach.call(tbl.tBodies[0].rows,function(r){ var c=r.cells[k], v=c.getAttribute('data-v');
+      var na=c.hasAttribute('data-na')||(num&&!sgn&&parseFloat(v)===0); r.classList.toggle('nark',!!na); });
     if(!num) return; var tb=tbl.tBodies[0], na=[].filter.call(tb.rows,function(r){return r.classList.contains('nark');}); na.forEach(function(r){tb.appendChild(r);}); }
   (function(){ var t=document.querySelector('.ptable'), th=t&&t.querySelector('th[aria-sort]'); if(th) pnark(t,+th.getAttribute('data-k'),th.getAttribute('data-t')==='n'); prk_(t); })();
   document.addEventListener('click',function(e){
