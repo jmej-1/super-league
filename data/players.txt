@@ -1462,7 +1462,7 @@
 11233|Ty Okada|DB|SEA||3|
 11237|Jacob Saylors|RB|DET||3|
 11240|C.J. Okoye|DL|NYG||3|
-11242|Chukwuebuka Godrick|OL|MIA||3|
+11242|Chukwuebuka Godrick|OL|MIA|Questionable|3|
 11243|David Agoha|DL|DEN||3|
 11248|Chris Stoll|LS|SEA|IR|3|
 11251|Shaka Heyward|LB|NE||3|
