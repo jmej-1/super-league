@@ -574,7 +574,7 @@
 6386|Alex Bachman|WR|LAR||7|
 6416|Andrew Wingard|DB|ARI|IR|7|
 6419|P.J. Locke|DB|DAL||7|
-6427|Ashton Dulin|WR|IND||7|
+6427|Ashton Dulin|WR|IND|Questionable|7|
 6451|Stephen Carlson|TE|CHI|Doubtful|7|
 6453|D.J. Montgomery|WR|IND|IR|7|
 6461|Matt Orzech|LS|GB||7|
@@ -872,7 +872,7 @@
 7756|Khyiris Tonga|DT|KC||5|
 7757|Ben Skowronek|WR|PIT|IR|5|
 7758|Will Fries|G|MIN||5|OG,OL
-7765|Jonathon Cooper|DL|DEN||5|DL,LB
+7765|Jonathon Cooper|DL|DEN|Questionable|5|DL,LB
 7770|Patrick Johnson|LB|LV||5|
 7774|Jimmy Morrissey|OL|DET||5|
 7777|Trey Smith|OL|KC||5|OG,OL
@@ -1113,7 +1113,7 @@
 8449|Tyler Smith|OL|DAL||4|
 8450|Tyler Linderbaum|OL|LV||4|
 8451|Ikem Ekwonu|T|CAR|PUP|4|
-8452|Ed Ingram|G|HOU||4|
+8452|Ed Ingram|G|HOU|Questionable|4|
 8453|Cam Jurgens|OL|BAL||4|
 8454|Luke Goedeke|OL|TB||4|
 8455|Joshua Ezeudu|OL|KC||4|
