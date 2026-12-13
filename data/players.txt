@@ -1208,7 +1208,7 @@
 8850|Ben Stille|DT|||4|
 8857|Kader Kohou|CB|BUF||4|
 8860|Tony Adams|DB|TEN|Questionable|4|
-8861|Irvin Charles|WR|SEA||4|
+8861|Irvin Charles|WR|SEA|Questionable|4|
 8865|Dylan Cook|T|PIT||4|
 8901|Ja'Marcus Ingram|CB|HOU||4|
 8914|Jeremiah Pharms Jr.|DT|NE||4|
