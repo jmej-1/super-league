@@ -1473,7 +1473,7 @@
 11273|Ben VanSumeren|RB|KC|IR|3|
 11280|Brady Russell|RB|SEA||3|
 11281|Liam Anderson|LB|MIA||3|
-11292|Tommy DeVito|QB|NE||3|
+11292|Tommy DeVito|QB|NE|Questionable|3|
 11299|Zavier Scott|RB|CHI|IR|3|
 11304|E.J. Jenkins|TE|ATL||3|
 11305|Claudin Cherelus|LB|CAR|Out|3|
@@ -2214,7 +2214,7 @@
 12939|Anthony Tyus III|RB|CAR||1|
 12941|Bryson Nesbit|TE|||1|
 12942|Zemaiah Vaughn|CB|MIN||1|
-12944|Dorian Mausi|LB|TEN||1|
+12944|Dorian Mausi|LB|TEN|Questionable|1|
 12946|Dontae Fleming|WR|NYG||1|
 12948|Austin Keys|LB|WAS||1|
 12955|Sebastian Castro|DB|PIT||1|
