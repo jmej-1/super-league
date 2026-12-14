@@ -1403,7 +1403,7 @@
 11005|Jarrett Patterson|OL|SF||3|
 11006|Ameer Speed|CB|DAL||3|
 11007|Bryce Baringer|P|LAR||3|
-11009|Karl Brooks|DT|GB|Questionable|3|
+11009|Karl Brooks|DT|GB|Out|3|
 11011|JL Skinner|DB|DEN||3|
 11013|Luke Wypler|OL|CLE||3|
 11014|Kei'Trel Clark|DB|ARI||3|
@@ -2382,7 +2382,7 @@
 13366|Joshua Josephs|DL|WAS||0|
 13367|Colton Hood|DB|NYG||0|
 13368|Jermod McCoy|DB|LV||0|
-13369|Brandon Cisse|DB|GB|Questionable|0|
+13369|Brandon Cisse|DB|GB|Out|0|
 13370|Chris Johnson|DB|MIA|IR|0|
 13371|Dillon Thieneman|DB|CHI||0|
 13372|R Mason Thomas|DL|KC||0|
