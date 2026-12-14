@@ -186,7 +186,7 @@
 2334|Phillip Dorsett|WR|ARI||11|
 2340|Mario Edwards Jr.|DE|HOU|IR|11|
 2350|Eric Kendricks|LB|LAR||11|
-2353|Denzel Perryman|LB|LAC||11|
+2353|Denzel Perryman|LB|LAC|IR|11|
 2359|Ameer Abdullah|RB|JAX||11|
 2393|Danielle Hunter|DE|HOU||11|DL,LB
 2427|Za'Darius Smith|LB|ATL||11|DL,LB
@@ -261,7 +261,7 @@
 4017|Deshaun Watson|QB|CLE|IR|9|
 4018|Joe Mixon|RB|SEA||9|
 4032|Jonathan Allen|DT|CIN||9|
-4033|David Njoku|TE|LAC||9|
+4033|David Njoku|TE|LAC|Questionable|9|
 4034|Christian McCaffrey|RB|SF||9|
 4035|Alvin Kamara|RB|NO||9|
 4037|Chris Godwin Jr.|WR|TB|Out|9|
@@ -309,7 +309,7 @@
 4207|Davon Godchaux|DT|JAX||9|
 4217|George Kittle|TE|SF||9|
 4219|Jeremy McNichols|RB|WAS|IR|9|
-4224|Chuck Clark|DB|DET||9|
+4224|Chuck Clark|DB|DET|Sus|9|
 4227|Harrison Butker|K|KC|Out|9|
 4233|Zane Gonzalez|K|||9|
 4238|Xavier Woods|DB|||9|
@@ -1030,7 +1030,7 @@
 8286|Dax Hill|DB|CIN||4|
 8287|David Ojabo|DL|NO||4|DL,LB
 8289|Aidan Hutchinson|DL|DET|IR|4|
-8290|Sauce Gardner|DB|IND|Questionable|4|
+8290|Sauce Gardner|DB|IND|Out|4|
 8293|Coby Bryant|DB|CHI|IR|4|
 8294|Bryan Cook|DB|CIN||4|
 8295|Zach Carter|DL|ARI||4|
@@ -1463,7 +1463,7 @@
 11233|Ty Okada|DB|SEA|Questionable|3|
 11237|Jacob Saylors|RB|DET||3|
 11240|C.J. Okoye|DL|NYG|Out|3|
-11242|Chukwuebuka Godrick|OL|MIA|Out|3|
+11242|Chukwuebuka Godrick|OL|MIA|IR|3|
 11243|David Agoha|DL|DEN||3|
 11248|Chris Stoll|LS|SEA|IR|3|
 11251|Shaka Heyward|LB|NE||3|
@@ -2023,7 +2023,7 @@
 12629|Emery Jones Jr.|OL|BAL||1|
 12630|Nick Martin|LB|SF|IR|1|
 12631|Upton Stout|CB|SF||1|
-12632|Caleb Ransaw|DB|JAX|Questionable|1|
+12632|Caleb Ransaw|DB|JAX||1|
 12633|Wyatt Milum|OL|JAX||1|
 12634|Jordan Watkins|WR|SF||1|
 12635|Tonka Hemingway|DT|LV||1|
@@ -2093,7 +2093,7 @@
 12705|Graham Mertz|QB|HOU|IR|1|
 12706|Ahmed Hassanein|DE|DET||1|
 12707|Luke Newman|OG|CHI||1|
-12708|Jalen McLeod|DE|JAX|Questionable|1|
+12708|Jalen McLeod|DE|JAX||1|
 12710|Jaylen Reed|DB|NE||1|
 12711|Tyler Loop|K|BAL|IR|1|
 12712|Marcus Harris|DB|TEN||1|
@@ -2168,7 +2168,7 @@
 12844|Ricky Barber|DT|WAS||1|
 12845|Car'lin Vigers|CB|PIT||1|
 12848|Josh Kelly|WR|HOU|Out|1|
-12851|Rivaldo Fairweather|TE|||1|
+12851|Rivaldo Fairweather|TE|CHI||1|
 12853|Justin Barron|LB|DAL||1|
 12855|Alijah Clark|DB|DAL||1|
 12856|Zion Childress|DB|LAC||1|
@@ -2498,7 +2498,7 @@
 13492|Dani Dennis-Sutton|DE|GB||0|
 13493|Wesley Williams|DE|JAX||0|
 13494|Jimmy Rolder|LB|DET|IR|0|
-13495|Travis Burke|OT|LAC||0|
+13495|Travis Burke|OT|LAC|Questionable|0|
 13496|Devin Moore|CB|DAL|Out|0|
 13497|Jalen Farmer|G|IND||0|
 13498|Drew Shelton|OT|DAL||0|
