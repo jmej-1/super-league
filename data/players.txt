@@ -826,7 +826,7 @@
 7663|Teven Jenkins|OL|CLE|IR|5|OL,OT
 7664|Christian Barmore|DT|NE||5|
 7665|Landon Dickerson|OL|PHI||5|
-7666|Jevón Holland|DB|NYG||5|
+7666|Jevón Holland|DB|NYG|Questionable|5|
 7667|Tyson Campbell|CB|CLE||5|
 7669|Paulson Adebo|CB|NYG||5|
 7670|Joshua Palmer|WR|BUF|IR|5|
@@ -891,7 +891,7 @@
 7816|Jason Pinnock|CB|GB||5|
 7817|Earnest Brown IV|DE|CHI||5|
 7818|T.J. Slaton Jr.|DT|CIN||5|
-7819|Deommodore Lenoir|DB|SF||5|
+7819|Deommodore Lenoir|DB|SF|Questionable|5|
 7821|Garret Wallow|LB|SF||5|
 7823|Nate Hobbs|CB|SF||5|
 7826|Jamar Johnson|DB|||1|
