@@ -6082,7 +6082,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     return h+'</tbody></table></div></section>';
   }
   // a week he could have been started: on the roster and not on bye (IR counts like the bench). 'Started X of Y' counts these everywhere.
-  function canStart(S,x){ return x[1]&&!x[7]&&!(x[8]===1&&!(x[2]&&x[3]!=null)); }      // this week counts once it's settled for him: a start once it's on, otherwise once his game is over
+  function canStart(S,x){ return x[1]&&!(x[8]===1&&!(x[2]&&x[3]!=null)); }      // this week counts once it's settled for him: a start once it's on, otherwise once his game is over
   function stintsHTML(d, ys, id, car){
     // reference-site style: one row per Super League team each season; a season with 2+ teams gets a total row on top
     var body='', any=false, FL={};
