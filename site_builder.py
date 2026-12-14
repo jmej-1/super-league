@@ -6854,9 +6854,13 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var span=Math.max(1,XU[n-1]);
       var R=Object.keys(D(n-1)).map(Number), sm=window.innerWidth<600, Wd=sm?400:720, Hd=sm?330:300, L=38, Rm=14, T=12, B=28,
           X=function(k){ return L+(n>1?XU[k]/span:0.5)*(Wd-L-Rm); }, NR=Object.keys(D(n-1)).length, SD=st.k===3,
-          Y=function(v){ return SD?T+(v-1)/(NR-1)*(Hd-T-B):T+(1-v)*(Hd-T-B); }, VAL=function(o){ return o&&o.length>st.k?o[st.k]:null; }, FMT=function(v){ return SD?v.toFixed(1):pc1(v); };
+          VAL=function(o){ return o&&o.length>st.k?o[st.k]:null; }, FMT=function(v){ return SD?v.toFixed(1):pc1(v); };
+      // the % axis fits the data: its top is the highest line shown (the isolated teams when some are picked), rounded up to a clean step
+      var vmx=0; for(var k=0;k<n;k++){ var dk=D(k); for(var rr in dk){ if(isoOn()&&!st.iso[rr]) continue; var vv0=VAL(dk[rr]); if(vv0!=null&&vv0>vmx) vmx=vv0; } }
+      var stp=vmx>0.5?0.25:vmx>0.2?0.1:0.05, top=Math.min(1,Math.max(stp,Math.ceil((vmx+1e-9)/stp)*stp)), tks=[]; for(var t_=0;t_<=top+1e-9;t_+=stp) tks.push(+t_.toFixed(2));
+      var Y=function(v){ return SD?T+(v-1)/(NR-1)*(Hd-T-B):T+(1-v/top)*(Hd-T-B); };
       var g='';
-      (SD?[1,2,4,6,8,NR]:[0,.25,.5,.75,1]).forEach(function(v){ g+='<line x1="'+L+'" x2="'+(Wd-Rm)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#E3E7EE"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+(SD?v:(v*100)+'%')+'</text>'; });
+      (SD?[1,2,4,6,8,NR]:tks).forEach(function(v){ g+='<line x1="'+L+'" x2="'+(Wd-Rm)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#E3E7EE"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+(SD?v:Math.round(v*100)+'%')+'</text>'; });
       anc.forEach(function(k){ if(wkEnd(OH[k][0])) g+='<line x1="'+X(k)+'" x2="'+X(k)+'" y1="'+T+'" y2="'+(Hd-B)+'" stroke="#EEF1F6"/><text x="'+X(k)+'" y="'+(Hd-8)+'" text-anchor="middle" font-size="11" fill="var(--mute)">'+esc(OH[k][0])+'</text>'; });
       if(!wkEnd(OH[n-1][0])) g+='<text x="'+X(n-1)+'" y="'+(Hd-8)+'" text-anchor="end" font-size="11" fill="var(--mute)">Now</text>';
       var order=R.slice().sort(function(a,b){ return SD?(VAL(D(n-1)[a])-VAL(D(n-1)[b])):(D(n-1)[b][st.k]-D(n-1)[a][st.k]); }), hit='', lnh='';
