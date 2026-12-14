@@ -563,3 +563,87 @@ Sammy 16.9% to 20.7%. Jesse 23.2% to 22.1%. Zack 17.6% to 16.4%. Jason 14.1% to 
 Everything. No spot or bye was decided tonight, and the clinch scenarios on the standings page still have every path open. Every other starter in the league plays Sunday or Monday.
 
 Sammy's bye odds rose 7.3 points tonight. He did not play.
+=====
+slug: w14-sunday-recap
+url: sundayrecap
+type: feature
+by: ortiz
+title: Jesse Clinches a Bye. Sammy Loses His. The Last Spot Comes Down to One Jaguars Tight End.
+dek: Sunday settled five of the six playoff spots and both byes. Jason or Thomas gets the last one, and it depends on whether Brenton Strange scores 8.65 points Monday night.
+week: 14
+kind: feature
+teams: 2,7,1,3,6,10,5
+date: 2026-12-14 00:05
+---
+Thirteen NFL games were played on Sunday. Three league games are still open going into Monday night, and two of them still matter: one decides the No. 1 seed, the other the last playoff spot. Here is where everything stands with Steelers at Jaguars left to play.
+
+| Game | Score | Still to play | Chance to win |
+|---|---|---|---|
+| {t:2} vs {t:5} | 116.24 to 61.38 | Ben: Tuten, Steelers DEF | Jesse, done |
+| {t:3} vs {t:1} | 126.26 to 105.28 | Zack: Cam Little | Zack, done |
+| {t:10} vs {t:7} | 99.14 to 81.46 | Harrison: Jaguars DEF | Thomas 90.7% |
+| {t:9} vs {t:6} | 112.12 to 103.48 | Jason: {p:9480} | Hamish 60.6% |
+| {t:4} vs {t:8} | 96.08 to 91.70 | Beck: {p:8228} | Beck 81.5% |
+
+## The byes
+
+Both are decided.
+
+**{t:2} clinched one.** He needed to beat Ben, and the game was over before the late window. {p:4984} scored 35.14 on Sunday night, the third-best total in the league this week, and Matthew Golden added 23.4. Jesse's bye odds were 57.2% at kickoff Sunday. They are 100%.
+
+**{t:7} has the other.** Harrison trails Thomas by 17.68, but it does not matter for the bye. Even with a loss he finishes 9-5, and nobody but Jesse can finish better than 8-6.
+
+The No. 1 seed is the open part. If Thomas holds on, Harrison and Jesse both finish 9-5, and Jesse has more than 130 more points even if the Jaguars defense has a big night. That makes Jesse the top seed. Harrison needs the Jaguars defense to score 17.69 points to win the game, finish 10-4 and take the No. 1 seed. It is projected for 9.41.
+
+**{t:1} lost his.** Sammy was 37.8% for a bye at kickoff and needed to beat Zack. {p:9488} scored 38.6, the most of any player in the league this week, and Sammy still lost by 20.98. He finishes 8-6 and has the No. 3 seed locked.
+
+## The playoff field
+
+**{t:3} is in.** He was 79.4% at kickoff and needed a win. {p:7594} scored 38.5, one tenth of a point behind Smith-Njigba, and Zack's starters had 126.26 with a kicker still to play. Wooster finishes 7-7 and is in either way. His title odds went from 18.7% to 24.4%, second in the league.
+
+**{t:5} is in** and finished 8-6. His 61.38 with two players to go is on pace for his second-lowest score of the season. He will be the No. 4 or No. 5 seed depending on Monday.
+
+## The last spot
+
+It belongs to Jason or Thomas, and only one player decides it.
+
+**If {p:9480} scores 8.65 or more,** {t:6} beats Hamish, finishes 8-6 and is in. A total of exactly 8.64 is a tie.
+
+**If Strange scores less,** Jason finishes 7-7 and three teams are tied at that record: Zack (1,615.62 points), Thomas (1,504.50) and Jason (1,452.92 plus whatever Strange scores). Zack and Thomas get the last two spots on points.
+
+Strange is projected for 7.65 in Sleeper. Our model has Jason at 39.4% to clear the line. Jason was 87.0% to make the playoffs at kickoff Sunday.
+
+{t:10} did his part. He needed to beat Harrison, and {p:3163} scored 25.84 to make it close to certain. Korona went from 33.6% to 60.6% on Sunday. Now he is rooting for a Jaguars tight end to have a quiet night, and he has no player of his own in the game.
+
+{t:9}'s season ends Monday whatever happens. His playoff chances were under 0.1% before kickoff, and his 112.12 is the reason Jason needs anything at all from Strange.
+
+## The bracket if Strange stays under
+
+| Seed | Team | Record |
+|---|---|---|
+| 1 | Jesse | 9-5 |
+| 2 | Harrison | 9-5 |
+| 3 | Sammy | 8-6 |
+| 4 | Ben | 8-6 |
+| 5 | Zack | 7-7 |
+| 6 | Thomas | 7-7 |
+
+If Strange clears it, Jason is 8-6 and takes Zack's spot at No. 5 or Ben's at No. 4, depending on how many points Ben's last two players add. Zack drops to No. 6 and Thomas is out.
+
+## Title odds
+
+| | Sunday kickoff | Now |
+|---|---|---|
+| Jesse | 29.8% | 35.7% |
+| Zack | 18.7% | 24.4% |
+| Harrison | 23.6% | 20.7% |
+| Sammy | 18.0% | 13.3% |
+| Thomas | 3.0% | 3.9% |
+| Jason | 2.4% | 1.2% |
+| Ben | 4.4% | 0.8% |
+
+Jesse is the favorite with a bye and the most points in the league. Zack is second without a bye because his roster has projected as the league's best for weeks. He has to win one more game than Jesse or Harrison to get there.
+
+## Monday
+
+Steelers at Jaguars, 8:15 p.m. Six league starters are in it. One of them decides a playoff spot, and he plays tight end for Jacksonville.
