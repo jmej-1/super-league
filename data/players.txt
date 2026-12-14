@@ -714,7 +714,7 @@
 7077|Jacob Bobenmoyer|LS|SEA||6|
 7083|Tyler Huntley|QB|BAL|IR|6|
 7087|Jonathan Ward|RB|||6|
-7090|Darnell Mooney|WR|NYG||6|
+7090|Darnell Mooney|WR|NYG|Questionable|6|
 7113|Alex Highsmith|LB|PIT||6|DL,LB
 7115|Charlie Heck|T|||6|OL,OT
 7116|Kevin Dotson|OL|LAR||6|
@@ -1885,7 +1885,7 @@
 12480|Moliki Matavao|TE|NO|IR|1|
 12481|Cam Skattebo|RB|NYG||1|
 12482|Savion Williams|WR|GB||1|
-12483|Jack Bech|WR|LV||1|
+12483|Jack Bech|WR|LV|Questionable|1|
 12484|Jayden Higgins|WR|HOU|IR|1|
 12485|Tez Johnson|WR|TB||1|
 12486|Dillon Gabriel|QB|CLE||1|
