@@ -494,7 +494,7 @@
 5908|Amani Hooker|DB|BUF||7|
 5910|Ben Powers|G|DEN||7|OG,OL
 5912|Carl Granderson|DE|NO||7|DL,LB
-5913|Connor McGovern|G|BUF||7|OG,OL
+5913|Connor McGovern|G|BUF|Questionable|7|OG,OL
 5914|David Long Jr.|CB|LAR||7|
 5917|Mecole Hardman Jr.|WR|IND||7|
 5927|Terry McLaurin|WR|WAS|IR|7|
