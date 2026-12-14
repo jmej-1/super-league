@@ -642,6 +642,7 @@
 6841|Jordan Elliott|DT|||6|
 6847|Devin Duvernay|WR|BAL||6|
 6848|Anfernee Jennings|LB|NO||6|DL,LB
+6850|Harrison Bryant|TE|IND||6|
 6853|Van Jefferson|WR|WAS||6|
 6855|Ashtyn Davis|DB|SF||6|
 6858|James Lynch|DT|CHI||6|
@@ -1047,7 +1048,7 @@
 8323|Jaquan Brisker|DB|PIT||4|
 8325|Arnold Ebiketie|DL|PHI||4|
 8328|Nephi Sewell|LB|CHI|IR|4|
-8329|Devin Lloyd|LB|CAR|Questionable|4|
+8329|Devin Lloyd|LB|CAR|Out|4|
 8330|Quentin Lake|DB|LAR||4|
 8331|Otito Ogbonnia|DL|DAL|Questionable|4|
 8332|Matthew Butler|DL|MIA||4|
@@ -1193,7 +1194,7 @@
 8756|Brandon Johnson|WR|PIT||4|
 8774|Alec Anderson|OL|BUF||4|
 8776|Kingsley Jonathan|DT|NYJ|IR|4|
-8784|Devin Cochran|OL|DET||4|
+8784|Devin Cochran|OL|DET|Questionable|4|
 8785|Cal Adomitis|LS|||4|
 8787|Ben Brown|OG|NE||4|
 8790|Brock Hoffman|C|PIT||4|
@@ -2448,7 +2449,7 @@
 13443|Max Iheanachor|OT|PIT||0|
 13444|Monroe Freeling|OT|CAR||0|
 13445|Caleb Banks|DT|MIN||0|
-13446|Blake Miller|OT|DET|Questionable|0|
+13446|Blake Miller|OT|DET|Out|0|
 13447|Vega Ioane|OG|BAL|Out|0|
 13448|Kadyn Proctor|OT|MIA||0|
 13449|Francis Mauigoa|OT|NYG||0|
