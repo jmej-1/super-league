@@ -1229,7 +1229,7 @@
 9480|Brenton Strange|TE|JAX||3|
 9481|Luke Musgrave|TE|GB|PUP|3|
 9482|Michael Mayer|TE|LV||3|
-9484|Tucker Kraft|TE|GB||3|
+9484|Tucker Kraft|TE|GB|Questionable|3|
 9486|Dontayvion Wicks|WR|PHI|IR|3|
 9487|Parker Washington|WR|JAX|Out|3|
 9488|Jaxon Smith-Njigba|WR|SEA||3|
