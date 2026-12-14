@@ -1459,7 +1459,7 @@
 11199|Emari Demercado|RB|HOU||3|
 11201|Blake Whiteheart|TE|CLE||3|
 11230|Patrick O'Connell|LB|SEA||3|
-11233|Ty Okada|DB|SEA||3|
+11233|Ty Okada|DB|SEA|Questionable|3|
 11237|Jacob Saylors|RB|DET||3|
 11240|C.J. Okoye|DL|NYG|Out|3|
 11242|Chukwuebuka Godrick|OL|MIA|Questionable|3|
