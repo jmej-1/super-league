@@ -939,7 +939,7 @@
 8071|Mitchell Fraboni|LS|DEN||4|
 8076|Michael Bandy|WR|DEN||5|
 8081|Jake Curhan|T|CAR||5|
-8104|Dee Alford|DB|BUF||5|
+8104|Dee Alford|DB|BUF|Out|5|
 8107|Nikola Kalinic|TE|CHI|IR|4|
 8110|Jake Ferguson|TE|DAL|Out|4|
 8111|Cade Otton|TE|TB||4|

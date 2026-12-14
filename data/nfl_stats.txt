@@ -2388,7 +2388,7 @@
 14|13337|rush_att=1;rush_yd=4
 14|13345|rush_att=14;rush_yd=39;rush_td=1;rec_tgt=1;rec=1
 14|13346|rec_tgt=2;rec=2;rec_yd=12
-14|13545|fgm=1;fga=1;fgm_lng=33;xpm=3;xpa=4
+14|13545|fgm=1;fga=2;fgm_lng=33;xpm=3;xpa=4
 14|1373|pass_att=39;pass_cmp=20;pass_yd=171;pass_td=1;rush_att=3;rush_yd=26
 14|1466|rec_tgt=10;rec=7;rec_yd=100;rec_td=1
 14|2020|fgm=3;fga=3;fgm_lng=43;xpm=2;xpa=3
@@ -2427,10 +2427,10 @@
 14|6794|rec_tgt=14;rec=7;rec_yd=83
 14|6797|pass_att=26;pass_cmp=18;pass_yd=272;pass_td=3;pass_int=1;rush_att=9;rush_yd=57;rush_td=1
 14|6801|rec_tgt=6;rec=3;rec_yd=46
-14|6804|pass_att=23;pass_cmp=16;pass_yd=179;pass_td=2;rush_att=2;rush_td=1
+14|6804|pass_att=24;pass_cmp=17;pass_yd=178;pass_td=2;rush_att=2;rush_td=1
 14|6813|rush_att=31;rush_yd=107;rec_tgt=4;rec=4;rec_yd=28;rec_td=1
 14|7002|rec_tgt=8;rec=6;rec_yd=70
-14|7042|xpm=2;xpa=3
+14|7042|xpm=3;xpa=4
 14|7525|rec_tgt=4
 14|7526|rec_tgt=4;rec=4;rec_yd=57
 14|7543|rush_att=10;rush_yd=22;rush_td=1;rec_tgt=3;rec=3;rec_yd=37
@@ -2445,7 +2445,7 @@
 14|8131|rec_tgt=12;rec=7;rec_yd=66;rec_td=1
 14|8134|rush_att=1;rush_yd=-5;rec_tgt=8;rec=8;rec_yd=62;rec_td=1
 14|8136|rush_att=5;rush_yd=21;rec_tgt=1;rec=1;rec_yd=4
-14|8138|rush_att=8;rush_yd=39;rec_tgt=1;rec=1;rec_yd=13;rec_td=1
+14|8138|rush_att=12;rush_yd=90;rush_td=1;rec_tgt=1;rec=1;rec_yd=13;rec_td=1
 14|8144|rec_tgt=11;rec=7;rec_yd=146;rec_td=1
 14|8146|rec_tgt=8;rec=5;rec_yd=46
 14|8148|rush_att=1;rush_yd=3;rush_td=1;rec_tgt=10;rec=6;rec_yd=132;rec_td=1
@@ -2469,13 +2469,13 @@
 14|9758|pass_att=50;pass_cmp=32;pass_yd=254;pass_td=1;pass_int=1;rush_att=2;rush_yd=11
 14|9997|rush_att=1;rush_yd=4;rec_tgt=9;rec=4;rec_yd=104;rec_td=1;fum_lost=1
 14|BAL|sack=6;pts_allow=27;yds_allow=340;blk_kick=1
-14|BUF|pts_allow=30;yds_allow=301
+14|BUF|pts_allow=30;yds_allow=300
 14|CHI|sack=2;pts_allow=23;yds_allow=405
 14|CIN|sack=2;int=2;fum_rec=1;def_td=1;pts_allow=20;yds_allow=319
 14|CLE|sack=1;pts_allow=13;yds_allow=271;blk_kick=1
 14|DEN|sack=1;pts_allow=22;yds_allow=299
 14|DET|sack=4;pts_allow=24;yds_allow=323
-14|GB|int=1;fum_rec=1;pts_allow=20;yds_allow=233
+14|GB|int=1;fum_rec=1;pts_allow=27;yds_allow=284
 14|HOU|sack=3;pts_allow=22;yds_allow=317;blk_kick=1
 14|IND|sack=4;int=1;fum_rec=1;yds_allow=168
 14|KC|sack=2;fum_rec=1;pts_allow=24;yds_allow=330
