@@ -285,7 +285,7 @@
 4107|Chidobe Awuzie|CB|BAL||9|
 4113|Dawuane Smoot|DE|NYG||9|
 4114|Tanoh Kpassagnon|DE|||9|DL,LB
-4118|Alex Anzalone|LB|TB||9|
+4118|Alex Anzalone|LB|TB|Questionable|9|
 4122|Dan Feeney|OL|TB||9|
 4123|Ethan Pocic|OL|BAL|IR|9|OG,OL
 4126|Fabian Moreau|CB|WAS|Out|9|
@@ -458,7 +458,7 @@
 5840|Josh Hines-Allen|DE|JAX||7|DL,LB
 5841|Ed Oliver|DT|BUF||7|
 5842|Clelin Ferrell|DE|||7|
-5843|Devin Bush|LB|CHI|Questionable|7|
+5843|Devin Bush|LB|CHI|Out|7|
 5844|T.J. Hockenson|TE|MIN||7|
 5846|DK Metcalf|WR|PIT||7|
 5847|Dexter Lawrence II|DT|CIN||7|
@@ -575,7 +575,7 @@
 6416|Andrew Wingard|DB|ARI|IR|7|
 6419|P.J. Locke|DB|DAL||7|
 6427|Ashton Dulin|WR|IND|Questionable|7|
-6451|Stephen Carlson|TE|CHI|Doubtful|7|
+6451|Stephen Carlson|TE|CHI|Out|7|
 6453|D.J. Montgomery|WR|IND|IR|7|
 6461|Matt Orzech|LS|GB||7|
 6467|Jonathan Harris|DT|||7|
@@ -1462,7 +1462,7 @@
 11233|Ty Okada|DB|SEA|Questionable|3|
 11237|Jacob Saylors|RB|DET||3|
 11240|C.J. Okoye|DL|NYG|Out|3|
-11242|Chukwuebuka Godrick|OL|MIA|Questionable|3|
+11242|Chukwuebuka Godrick|OL|MIA|Out|3|
 11243|David Agoha|DL|DEN||3|
 11248|Chris Stoll|LS|SEA|IR|3|
 11251|Shaka Heyward|LB|NE||3|
