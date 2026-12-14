@@ -2977,10 +2977,20 @@ class Site:
             if others_can < P_: return "Clinched"
             if sum(1 for x in s.R if x != r and s_.W0[x] > maxw[r]) >= P_: return "Eliminated"
             return ""
+        RS0_ = s.L.get("regular_season_weeks", 14); set0_ = s.last >= RS0_
+        # projected: each seed goes to the team most likely to finish there (simulated), taking the single likeliest team-seed pair first
+        pairs_ = sorted(((out[r]["dist"][k], r, k + 1) for r in s.R for k in range(P_) if k < len(out[r].get("dist") or [])), reverse=True)
+        sd, used_ = {}, set()
+        if not set0_:
+            for v_, r, k in pairs_:
+                if k in sd or r in used_ or v_ <= 0: continue
+                sd[k] = r; used_.add(r)
+        for k, r in enumerate(seeds):                        # the field is set (or a seed nobody reaches): the standings
+            if k + 1 not in sd and r not in used_: sd[k + 1] = r; used_.add(r)
         def seedbox(k, r, sub=""):
-            st = status(r)
-            return (f'<a class="bseed" href="{s_.turl(r, pre)}"><span class="bn">{k}</span>{s_.logo(r, pre, "lgs")}<span class="bt"><b>{E(s_.TN(r))}</b><small>{E(s_.M[r])}, {s_.rec_str(r)}{(", " + st) if st else ""}</small></span>{sub}</a>')
-        sd = {k + 1: r for k, r in enumerate(seeds)}
+            st = status(r); ch_ = out[r]["dist"][k - 1] if not set0_ and k - 1 < len(out[r].get("dist") or []) else None
+            ch_ = "" if ch_ is None or ch_ >= 0.9995 else f", {pct(ch_)} to be No. {k}"
+            return (f'<a class="bseed" href="{s_.turl(r, pre)}"><span class="bn">{k}</span>{s_.logo(r, pre, "lgs")}<span class="bt"><b>{E(s_.TN(r))}</b><small>{E(s_.M[r])}, {s_.rec_str(r)}{(", " + st) if st else ""}{ch_}</small></span>{sub}</a>')
         def slot(lab): return f'<div class="bseed tbd"><span class="bt"><b>{lab}</b></span></div>'
         bracket = (f'<div class="bracket">'
                    f'<h3 style="grid-area:h1">Wild Card <small>Week {pw0}</small></h3><h3 style="grid-area:h2">Semifinals <small>Week {pw0 + 1}</small></h3><h3 style="grid-area:h3">Championship <small>Week {pw0 + 2}</small></h3>'
@@ -3029,7 +3039,7 @@ class Site:
                                    f'</main>{s_.footer(pre)}', pre, "standings")
         # playoffs: only the postseason. The bracket (projected until the field is set) and each team's chances round by round
         P["playoffs.html"] = page(f"Playoffs, Super League {yr}", s_.head("Playoffs", f"Weeks {pw0}-{pw0 + 2}") +
-            f'<main class="wrap"><section><h2>{"Bracket" if set_ else "Projected bracket"}</h2><div class="zkey"><span>{"" if set_ else "If the season ended today. "}Top {B_} get a bye, top {P_} make it</span></div>{bracket}</section>'
+            f'<main class="wrap"><section><h2>{"Bracket" if set_ else "Projected bracket"}</h2><div class="zkey"><span>{"" if set_ else "Each seed goes to the team most likely to finish there. "}Top {B_} get a bye, top {P_} make it</span></div>{bracket}</section>'
             f'<section><h2>Title odds</h2><div class="scroll wide"><table class="todds"><thead><tr><th></th><th>Team</th><th class="c">Record</th><th>Title</th><th>Final</th><th><span class="nmf">Semifinals</span><span class="nms">Semis</span></th><th>Bye</th><th><span class="nmf">Playoffs</span><span class="nms">PO</span></th></tr></thead><tbody>{orows}</tbody></table></div>'
             f'<p class="more"><a class="go" href="standings.html#tracker">How these odds moved all season</a></p></section>'
             f'</main>{s_.footer(pre)}', pre, "playoffs")

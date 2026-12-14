@@ -236,7 +236,6 @@ slug: w14-waivers
 url: wire
 type: waivers
 by: dunn
-pin: yes
 title: Week 14 Waivers: Thomas Upgrades at Quarterback, Jesse Adds Woody Marks
 dek: Eight completed moves and one failed claim since Tuesday night, plus the release that put Quinshon Judkins on the wire. Most of the moves are about this Sunday. A couple are about the weeks after it.
 week: 14
@@ -568,7 +567,8 @@ slug: w14-sunday-recap
 url: sundayrecap
 type: feature
 by: ortiz
-title: Jesse Clinches a Bye. Sammy Loses His. The Last Spot Comes Down to One Jaguars Tight End.
+title: The Byes Are Set. One Spot Is Left.
+pin: yes
 dek: Sunday settled five of the six playoff spots and both byes. Jason or Thomas gets the last one, and it depends on whether Brenton Strange scores 8.65 points Monday night.
 week: 14
 kind: feature
