@@ -569,7 +569,7 @@ type: feature
 by: ortiz
 title: The Byes Are Set. One Spot Is Left.
 pin: yes
-dek: Sunday settled five of the six playoff spots and both byes. Jason or Thomas gets the last one, and it depends on whether Brenton Strange scores 8.65 points Monday night.
+dek: Sunday all but settled five of the six playoff spots and both byes. Jason or Thomas gets the last one, and it depends on whether Brenton Strange scores 8.7 points Monday night.
 week: 14
 kind: feature
 teams: 2,7,1,3,6,10,5
@@ -587,27 +587,25 @@ Thirteen NFL games were played on Sunday. Three league games are still open goin
 
 ## The byes
 
-Both are decided.
+**{t:7} has clinched one.** Harrison trails Thomas by 17.68, but it does not matter for the bye. Even with a loss he finishes 9-5. Only Jesse and Ben can also get to nine wins, and they play each other, so at most one of them can.
 
-**{t:2} clinched one.** He needed to beat Ben, and the game was over before the late window. {p:4984} scored 35.14 on Sunday night, the third-best total in the league this week, and Matthew Golden added 23.4. Jesse's bye odds were 57.2% at kickoff Sunday. They are 100%.
+**{t:2} has the other, short of a miracle.** He needs to beat Ben, and he leads 116.24 to 61.38. {p:4984} scored 35.14 on Sunday night, the third-best total in the league this week, and Matthew Golden added 23.4. Ben needs 54.9 points from {p:12490} and the Steelers defense to win. If he gets them, Ben takes the bye and Jesse falls to the No. 3 seed. Jesse's bye odds were 57.2% at kickoff Sunday. They are above 99.9%.
 
-**{t:7} has the other.** Harrison trails Thomas by 17.68, but it does not matter for the bye. Even with a loss he finishes 9-5, and nobody but Jesse can finish better than 8-6.
+The No. 1 seed is the open part. If Thomas holds on, Harrison and Jesse both finish 9-5, and Jesse has more than 130 more points even if the Jaguars defense has a big night. That makes Jesse the top seed. Harrison needs the Jaguars defense to score 18 points to win the game, finish 10-4 and take the No. 1 seed. Defenses score in whole points here, so 17 is not enough. It is projected for 9.41.
 
-The No. 1 seed is the open part. If Thomas holds on, Harrison and Jesse both finish 9-5, and Jesse has more than 130 more points even if the Jaguars defense has a big night. That makes Jesse the top seed. Harrison needs the Jaguars defense to score 17.69 points to win the game, finish 10-4 and take the No. 1 seed. It is projected for 9.41.
-
-**{t:1} lost his.** Sammy was 37.8% for a bye at kickoff and needed to beat Zack. {p:9488} scored 38.6, the most of any player in the league this week, and Sammy still lost by 20.98. He finishes 8-6 and has the No. 3 seed locked.
+**{t:1} lost his.** Sammy was 37.8% for a bye at kickoff and needed to beat Zack. {p:9488} scored 38.6, the most of any player in the league this week, and Sammy still lost by 20.98. He finishes 8-6 and is the No. 3 seed unless Ben comes back on Jesse.
 
 ## The playoff field
 
-**{t:3} is in.** He was 79.4% at kickoff and needed a win. {p:7594} scored 38.5, one tenth of a point behind Smith-Njigba, and Zack's starters had 126.26 with a kicker still to play. Wooster finishes 7-7 and is in either way. His title odds went from 18.7% to 24.4%, second in the league.
+**{t:3} is in.** He was 79.4% at kickoff and needed a win. His kicker would need to lose 21 points to give it back. {p:7594} scored 38.5, one tenth of a point behind Smith-Njigba, and Zack's starters had 126.26 with a kicker still to play. Wooster finishes 7-7 and is in either way. His title odds went from 18.7% to 24.4%, second in the league.
 
-**{t:5} is in** and finished 8-6. His 61.38 with two players to go is on pace for his second-lowest score of the season. He will be the No. 4 or No. 5 seed depending on Monday.
+**{t:5} is in.** He finishes 8-6 unless he comes back on Jesse. His 61.38 with two players to go is on pace for his second-lowest score of the season. He will be the No. 4 or No. 5 seed depending on Monday.
 
 ## The last spot
 
 It belongs to Jason or Thomas, and only one player decides it.
 
-**If {p:9480} scores 8.65 or more,** {t:6} beats Hamish, finishes 8-6 and is in. A total of exactly 8.64 is a tie.
+**If {p:9480} scores 8.7 or more,** {t:6} beats Hamish, finishes 8-6 and is in. Tight ends score in tenths, so 8.6 is not enough, and a tie is not possible.
 
 **If Strange scores less,** Jason finishes 7-7 and three teams are tied at that record: Zack (1,615.62 points), Thomas (1,504.50) and Jason (1,452.92 plus whatever Strange scores). Zack and Thomas get the last two spots on points.
 
