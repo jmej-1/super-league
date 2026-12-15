@@ -1027,7 +1027,7 @@
 8280|Nik Bonitto|LB|DEN||4|DL,LB
 8282|Delarrin Turner-Yell|DB|ATL|IR|4|
 8283|Brian Asamoah II|LB|ATL||4|
-8285|Josh Ross|LB|||4|
+8285|Josh Ross|LB|MIN||4|
 8286|Dax Hill|DB|CIN||4|
 8287|David Ojabo|DL|NO||4|DL,LB
 8289|Aidan Hutchinson|DL|DET|IR|4|
@@ -1208,7 +1208,7 @@
 8838|Isaiah Pola-Mao|DB|LV||4|
 8849|Tanner Conner|TE|NE|Out|4|
 8850|Ben Stille|DT|||4|
-8857|Kader Kohou|CB|BUF||4|
+8857|Kader Kohou|CB|||4|
 8860|Tony Adams|DB|TEN|Questionable|4|
 8861|Irvin Charles|WR|SEA|Questionable|4|
 8865|Dylan Cook|T|PIT||4|
@@ -1461,7 +1461,7 @@
 11199|Emari Demercado|RB|HOU||3|
 11201|Blake Whiteheart|TE|CLE||3|
 11230|Patrick O'Connell|LB|SEA||3|
-11233|Ty Okada|DB|SEA|Questionable|3|
+11233|Ty Okada|DB|SEA|Out|3|
 11237|Jacob Saylors|RB|DET||3|
 11240|C.J. Okoye|DL|NYG|Out|3|
 11242|Chukwuebuka Godrick|OL|MIA|IR|3|
@@ -1808,7 +1808,7 @@
 12057|Maema Njongmeta|LB|JAX||2|
 12058|PJ Jules|DB|CIN||2|
 12062|Cam Grandy|TE|CIN||2|
-12069|Gottlieb Ayedze|T|||2|
+12069|Gottlieb Ayedze|T|MIA||2|
 12071|Gabe Hall|DT|PHI||2|
 12072|Jacob Roberts|LB|||2|
 12076|Austin McNamara|P|NYJ||2|
