@@ -1,0 +1,73 @@
+# year|award|place|id|name|detail|value|link   (frozen when the season's awards were final; edit by hand only to fix an error)
+2026|Rookie of the Year|1|13345|Jonah Coleman (R)|RB, Hamish|+66.5 PAR|player/13345.html
+2026|Rookie of the Year|2|13337|Emmett Johnson (R)|RB, Jesse|+52.5 PAR|player/13337.html
+2026|Rookie of the Year|3|13279|Carnell Tate (R)|WR, Beck|+43.2 PAR|player/13279.html
+2026|Undrafted Player of the Year|1|12501|Matthew Golden|WR, Jesse|+82.6 PAR|player/12501.html
+2026|Undrafted Player of the Year|2|13345|Jonah Coleman (R)|RB, Hamish|+66.5 PAR|player/13345.html
+2026|Undrafted Player of the Year|3|8183|Brock Purdy|QB, Ben|+43.0 PAR|player/8183.html
+2026|Most Efficient Player|1|9221|Jahmyr Gibbs|RB, Jason|+20.6 per start|player/9221.html
+2026|Most Efficient Player|2|13337|Emmett Johnson (R)|RB, Jesse|+17.5 per start|player/13337.html
+2026|Most Efficient Player|3|7594|Chuba Hubbard|RB, Nick / Zack|+15.2 per start|player/7594.html
+2026|Sixth Man of the Year|1|5967|Tony Pollard|RB, 7 of 14 weeks started|+92.8 PAA|player/5967.html
+2026|Sixth Man of the Year|2|13337|Emmett Johnson (R)|RB, 3 of 9 weeks started|+52.5 PAA|player/13337.html
+2026|Sixth Man of the Year|3|8155|Breece Hall|RB, 6 of 14 weeks started|+35.9 PAA|player/8155.html
+2026|QB of the Year|1|6770|Joe Burrow|QB, Sammy|+65.2 PAA|player/6770.html
+2026|QB of the Year|2|4984|Josh Allen|QB, Jesse|+63.3 PAA|player/4984.html
+2026|QB of the Year|3|8183|Brock Purdy|QB, Ben|+46.9 PAA|player/8183.html
+2026|RB of the Year|1|9221|Jahmyr Gibbs|RB, Jason|+169.1 PAA|player/9221.html
+2026|RB of the Year|2|7594|Chuba Hubbard|RB, Nick / Zack|+109.2 PAA|player/7594.html
+2026|RB of the Year|3|4034|Christian McCaffrey|RB, Harrison|+90.3 PAA|player/4034.html
+2026|WR of the Year|1|9488|Jaxon Smith-Njigba|WR, Sammy / Thomas|+151.6 PAA|player/9488.html
+2026|WR of the Year|2|6786|CeeDee Lamb|WR, Ben / Hamish|+104.8 PAA|player/6786.html
+2026|WR of the Year|3|7547|Amon-Ra St. Brown|WR, Beck / Zack|+70.9 PAA|player/7547.html
+2026|TE of the Year|1|8130|Trey McBride|TE, Sammy|+73.2 PAA|player/8130.html
+2026|TE of the Year|2|11604|Brock Bowers|TE, Jesse|+71.0 PAA|player/11604.html
+2026|TE of the Year|3|4217|George Kittle|TE, Nick / Thomas|+44.9 PAA|player/4217.html
+2026|K of the Year|1|3451|Ka'imi Fairbairn|K, Beck / Harrison|+31.3 PAA|player/3451.html
+2026|K of the Year|2|11786|Cam Little|K, Zack|+28.4 PAA|player/11786.html
+2026|K of the Year|3|11792|Will Reichard|K, Jesse / Thomas|+28.1 PAA|player/11792.html
+2026|DEF of the Year|1|MIN|Vikings DEF|DEF, Jason|+47.0 PAA|player/MIN.html
+2026|DEF of the Year|2|PIT|Steelers DEF|DEF, Ben|+40.5 PAA|player/PIT.html
+2026|DEF of the Year|3|SEA|Seahawks DEF|DEF, Thomas / Zack|+26.0 PAA|player/SEA.html
+2026|Manager of the Year|1|7|HC13|Harrison|+53.7 points|team/Harrison.html#2026
+2026|Manager of the Year|2|6|Baby Back Gibbs|Jason|+53.2 points|team/Jason.html#2026
+2026|Manager of the Year|3|10|Chase That Bag|Thomas|+44.0 points|team/Thomas.html#2026
+2026|GM of the Year|1|2|JesseMej|Draft +2.1, trades +0.0, pickups -0.1|+2.1 wins added|team/Jesse.html#2026
+2026|GM of the Year|2|7|HC13|Draft +0.5, trades +0.8, pickups -0.5|+0.8 wins added|team/Harrison.html#2026
+2026|GM of the Year|3|10|Chase That Bag|Draft +0.6, trades -0.7, pickups +0.8|+0.7 wins added|team/Thomas.html#2026
+2026|Drafter of the Year|1|4|Lamar-a-Lago Files|Nick|+1.8 wins added|team/Nick.html#2026
+2026|Drafter of the Year|2|7|HC13|Harrison|+0.6 wins added|team/Harrison.html#2026
+2026|Drafter of the Year|3|2|JesseMej|Jesse|+0.5 wins added|team/Jesse.html#2026
+2026|Executive of the Year|1|1|Katz & Kriminal|Sammy|+1.0 wins added|team/Sammy.html#2026
+2026|Executive of the Year|2|7|HC13|Harrison|+0.8 wins added|team/Harrison.html#2026
+2026|Executive of the Year|3|5|benbalshi|Ben|+0.4 wins added|team/Ben.html#2026
+2026|Waiver King of the Year|1|9|Winners of Oz|Hamish|+2.0 wins added|team/Hamish.html#2026
+2026|Waiver King of the Year|2|3|Wooh sheisty|Zack|+0.8 wins added|team/Zack.html#2026
+2026|Waiver King of the Year|3|10|Chase That Bag|Thomas|+0.8 wins added|team/Thomas.html#2026
+2026|Heist of the Year|1|3|Wooh sheisty over Lamar-a-Lago Files|Week 4: got RB Chuba Hubbard, WR Terry McLaurin for WR Josh Downs|1.8 wins|team/Zack.html#2026
+2026|Heist of the Year|2|1|Katz & Kriminal over Wooh sheisty and Winners of Oz|Week 1: got RB Bucky Irving, WR Tetairoa McMillan for WR Jaylen Waddle|1.5 wins|team/Sammy.html#2026
+2026|Heist of the Year|3|7|HC13 over Katz & Kriminal|Week 1: got RB Christian McCaffrey, WR Mike Evans, WR Ladd McConkey for WR Ja'Marr Chase, RB Josh Jacobs|0.8 wins|team/Harrison.html#2026
+2026|Benchwarmer of the Year|1|8131|Isaiah Likely|JesseMej|+0.63 wins|player/8131.html
+2026|Benchwarmer of the Year|2|11435|Emanuel Wilson|benbalshi / Wooh sheisty|+0.62 wins|player/11435.html
+2026|Benchwarmer of the Year|3|7611|Rhamondre Stevenson|JesseMej|+0.62 wins|player/7611.html
+2026|Worst Drop of the Year|1|5:8:13337|Brew & Bussy cut RB Emmett Johnson (R)|Cut in Week 5|-0.92 wins|player/13337.html
+2026|Worst Drop of the Year|2|4:6:11586|Baby Back Gibbs cut RB Blake Corum|Cut in Week 4|-0.87 wins|player/11586.html
+2026|Worst Drop of the Year|3|2:5:13279|benbalshi cut WR Carnell Tate (R)|Cut in Week 2|-0.63 wins|player/13279.html
+2026|Pickup of the Year|1|2:2:12501|JesseMej added WR Matthew Golden|Picked up in Week 2|+1.06 wins|player/12501.html
+2026|Pickup of the Year|2|8:9:13345|Winners of Oz added RB Jonah Coleman (R)|Picked up in Week 8|+0.78 wins|player/13345.html
+2026|Pickup of the Year|3|1:5:PIT|benbalshi added Steelers DEF|Picked up in Week 1|+0.69 wins|player/PIT.html
+2026|Best Draft|1|4|Lamar-a-Lago Files|Nick|+1.83 draft grade|draft.html
+2026|Best Draft|2|7|HC13|Harrison|+0.64 draft grade|draft.html
+2026|Best Draft|3|2|JesseMej|Jesse|+0.51 draft grade|draft.html
+2026|Steal of the Draft|1|112|Chuba Hubbard|Taken 12.02, now 1.02. Lamar-a-Lago Files|+2.21|player/7594.html
+2026|Steal of the Draft|2|57|Bucky Irving|Taken 6.07, now 1.08. Wooh sheisty|+1.41|player/11584.html
+2026|Steal of the Draft|3|35|Javonte Williams|Taken 4.05, now 1.10. Brew & Bussy|+1.22|player/7588.html
+2026|Bust of the Draft|1|13|De'Von Achane|Taken 2.03, now undrafted. Winners of Oz|-1.04|player/9226.html
+2026|Bust of the Draft|2|11|Saquon Barkley|Taken 2.01, now 8.04. benbalshi|-0.84|player/4866.html
+2026|Bust of the Draft|3|4|Puka Nacua|Taken 1.04, now 3.05. Wooh sheisty|-0.81|player/9493.html
+2026|Comeback of the Year|1|0|Baby Back Gibbs over Katz & Kriminal|Week 13: down to 2.9% at Sun 2:31 PM, trailed by as much as 11.8, won 84.76 to 78.04|2.9% lowest win chance|game/w13-1-6.html
+2026|Comeback of the Year|2|1|JesseMej over Chase That Bag|Week 11: down to 3.3% at Sun 9:18 PM, trailed by as much as 14.0, won 92.86 to 86.1|3.3% lowest win chance|game/w11-2-10.html
+2026|Comeback of the Year|3|2|Winners of Oz over Baby Back Gibbs|Week 14: down to 6.3% at Sun 3:10 PM, trailed by as much as 37.5, won 112.12 to 103.48|6.3% lowest win chance|game/w14-6-9.html
+2026|Game of the Year|1|11:1:7|HC13 over Katz & Kriminal|Week 11, 107.86 to 107.6|98.0|game/w11-1-7.html
+2026|Game of the Year|2|8:6:8|Baby Back Gibbs over Brew & Bussy|Week 8, 91.5 to 86.3|88.7|game/w8-6-8.html
+2026|Game of the Year|3|7:1:10|Katz & Kriminal over Njigba's in Paris|Week 7, 133.48 to 128.74|87.1|game/w7-1-10.html

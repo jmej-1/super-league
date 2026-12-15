@@ -579,7 +579,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .aw ol{list-style:none;margin:0;padding:0;background:var(--paper)}
 .aw li{display:grid;grid-template-columns:24px 36px 1fr auto;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--rule)}
 .aw li .rk{font-size:15px} .aw li .v{font:800 19px var(--disp);white-space:nowrap} .aw li small{color:var(--mute);font-size:13px}
-.aw li a{text-decoration:none;min-width:0} .aw li.lead{box-shadow:inset 4px 0 0 var(--flag);background:#fff}.hwar i{display:block;font-style:normal;font:700 12px var(--body);color:#B8C2D6;margin-top:3px}.hwar.hw1 b{color:#F2CF5B;text-shadow:0 0 18px rgba(242,207,91,.45)}.hwar.hw1 i{color:#F2CF5B}.hwar.hw2 i{color:#E8C55A}.hwar.hw0 b{color:#E08A7A}.hwar.hw0 i{color:#E08A7A}.awm{border-color:rgba(255,255,255,.35);color:#E6EAF2;background:rgba(255,255,255,.05)}.awm b{color:#fff}.phero.ptier1{background:radial-gradient(120% 90% at 12% 0%,rgba(201,162,39,.22),transparent 55%),var(--field,#0b1a3a);box-shadow:inset 0 -3px 0 #C9A227}.phero.ptier1 .jers{box-shadow:0 0 0 3px #C9A227,0 10px 30px rgba(201,162,39,.35)}.phero.ptier2{box-shadow:inset 0 -2px 0 rgba(201,162,39,.55)}.phero.ptier0 .jers{filter:saturate(.55)}.awl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.awc{display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;border:1.5px solid #C9A227;border-radius:999px;color:#E8C55A;font:700 14px/1.1 var(--body);text-decoration:none;background:rgba(201,162,39,.08)}.awc svg{width:15px;height:15px;flex:none}.awc:hover,.awc:focus-visible{background:rgba(201,162,39,.2)}@media(max-width:600px){.awc{font-size:13px;padding:5px 10px 5px 8px}}.wtag{margin-left:8px;font:700 11px/1 var(--ui,inherit);padding:3px 6px;border-radius:4px;background:#C9A227;color:#0B1A3A;vertical-align:2px}.aw li.won>a>b:after{content:'Winner';margin-left:8px;font:700 11px/1 var(--ui,inherit);letter-spacing:.02em;padding:3px 6px;border-radius:4px;background:#C9A227;color:#0B1A3A;vertical-align:2px} .aw .unit{color:var(--ink)}
+.aw li a{text-decoration:none;min-width:0} .aw li.lead{box-shadow:inset 4px 0 0 var(--flag);background:#fff}.hwar i{display:block;font-style:normal;font:700 12px var(--body);color:#B8C2D6;margin-top:3px}.hwar.hw1 b{color:#F2CF5B;text-shadow:0 0 18px rgba(242,207,91,.45)}.hwar.hw1 i{color:#F2CF5B}.hwar.hw2 i{color:#E8C55A}.hwar.hw0 b{color:#E08A7A}.hwar.hw0 i{color:#E08A7A}.awm{border-color:rgba(255,255,255,.35);color:#E6EAF2;background:rgba(255,255,255,.05)}.awm b{color:#fff}.phero.ptier1{background:radial-gradient(120% 90% at 12% 0%,rgba(201,162,39,.22),transparent 55%),var(--field,#0b1a3a);box-shadow:inset 0 -3px 0 #C9A227}.phero.ptier1 .jers{box-shadow:0 0 0 3px #C9A227,0 10px 30px rgba(201,162,39,.35)}.phero.ptier2{box-shadow:inset 0 -2px 0 rgba(201,162,39,.55)}.phero.ptier0 .jers{filter:saturate(.55)}.awl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.awc{display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;border:1.5px solid #C9A227;border-radius:999px;color:#E8C55A;font:700 14px/1.1 var(--body);text-decoration:none;background:rgba(201,162,39,.08)}.awc svg{width:15px;height:15px;flex:none}.awc:hover,.awc:focus-visible{background:rgba(201,162,39,.2)}@media(max-width:600px){.awc{font-size:13px;padding:5px 10px 5px 8px}}.aw-g{margin:36px 0}.aw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}.aw-s{background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:18px 18px 12px;display:flex;flex-direction:column}.aw-s.won{border-top:4px solid #C9A227}.aw-s header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.aw-s h3{margin:0;font:800 24px/1.1 var(--disp)}.aw-in{font:700 11px var(--body);color:#7A5E00;background:#FBF1CF;border:1px solid #E8D48A;border-radius:999px;padding:3px 8px}.aw-w{margin:6px 0 10px;color:var(--mute);font-size:14px;line-height:1.4}.aw-lab{margin:0 0 6px;font:700 12px var(--body);color:var(--mute)}.pod{list-style:none;margin:0;padding:0}.pod li{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #EEF0F4}.pod .pk{font:800 16px var(--disp);color:var(--mute);text-align:center}.pod .pn{color:var(--ink);text-decoration:none;min-width:0}.pod .pn b{display:block;font-size:15px}.pod .pn small{display:block;color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pod .pv{font:700 15px var(--body);font-variant-numeric:tabular-nums;white-space:nowrap}.pod .pd1{padding:12px 0}.pod .pd1 .pk{background:#C9A227;color:#0B1A3A;border-radius:6px;padding:3px 0}.pod .pd1 .pn b{font-size:18px}.pod .pd1 .pv{color:#8A6A00;font-size:17px}.pod .pd2 .pk{color:#8A94A6}.pod .pd3 .pk{color:#A9744A}.aw-last{margin:8px 0 0;font-size:13px;color:var(--mute)}.aw-h{margin-top:auto;padding-top:10px}.aw-h summary{cursor:pointer;font:700 13px var(--body);color:var(--ink)}.aw-h table{width:100%;margin-top:8px;font-size:13px;border-collapse:collapse}.aw-h th{text-align:left;color:var(--mute);font-weight:600;padding:4px}.aw-h td{padding:5px 4px;border-top:1px solid #EEF0F4}.aw-h .hy{font-weight:700}.wtag{margin-left:8px;font:700 11px/1 var(--ui,inherit);padding:3px 6px;border-radius:4px;background:#C9A227;color:#0B1A3A;vertical-align:2px}.aw li.won>a>b:after{content:'Winner';margin-left:8px;font:700 11px/1 var(--ui,inherit);letter-spacing:.02em;padding:3px 6px;border-radius:4px;background:#C9A227;color:#0B1A3A;vertical-align:2px} .aw .unit{color:var(--ink)}
 .aw ol{border-top:2px solid var(--ink)}
 .wplg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 0;font-size:12px;color:var(--mute)} .wplg span{display:inline-flex;align-items:center;gap:6px}
 .wplg .sw{width:16px;height:4px;border-radius:2px;display:inline-block} .wplg .swd{width:18px;height:0;border-top:2px dashed #9AA3B2;display:inline-block}
@@ -1190,6 +1190,91 @@ class Site:
                 o = b if r == a else a
                 return (1.0 if sc[r] > sc[o] else 0.0 if sc[r] < sc[o] else 0.5, sc[r], sc[o])
         return None
+    AW_GROUPS = [("Player awards", ["MVP", "Rookie of the Year", "Undrafted Player of the Year", "Most Efficient Player", "Sixth Man of the Year", "Benchwarmer of the Year"]),
+                 ("Position awards", ["QB of the Year", "RB of the Year", "WR of the Year", "TE of the Year", "K of the Year", "DEF of the Year"]),
+                 ("Manager awards", ["Manager of the Year", "GM of the Year", "Drafter of the Year", "Executive of the Year", "Waiver King of the Year"]),
+                 ("Moves", ["Heist of the Year", "Pickup of the Year", "Worst Drop of the Year"]),
+                 ("Draft", ["Best Draft", "Steal of the Draft", "Bust of the Draft"]),
+                 ("Games", ["Game of the Year", "Comeback of the Year"])]
+
+    def aw_add(s_, title, what, rows):
+        """Every season award's standings this year (top 5), whatever page builds them: the awards page reads these."""
+        s_._AWD = getattr(s_, "_AWD", {}); s_._AWD[title] = dict(what=what, rows=rows)
+
+    def aw_hist(s_):
+        """Frozen results: data/awards_hist.txt, one line per finisher: year|award|place|id|name|sub|value|link.
+        Written once when a season's awards are final, never recomputed (the code that made them stays, so an error can be found and the line fixed by hand)."""
+        if getattr(s_, "_AWH", None) is not None: return s_._AWH
+        H = {}; path = os.path.join(os.path.dirname(s_.logo_dir), "awards_hist.txt")
+        if os.path.exists(path):
+            for l in open(path):
+                if l.startswith("#") or "|" not in l: continue
+                y, aw, pl, i, nm_, sub, val, link = (l.rstrip("\n").split("|") + [""] * 8)[:8]
+                H.setdefault(aw, {}).setdefault(y, []).append(dict(place=int(pl), id=i, name=nm_, sub=sub, val=val, link=link))
+        for aw in H:
+            for y in H[aw]: H[aw][y].sort(key=lambda x: x["place"])
+        s_._AWH = H; return H
+
+    def aw_freeze(s_):
+        """Season over: save this year's top 3 of every decided award (MVP only once the vote is in)."""
+        s = s_.s
+        if s.last < s.L.get("regular_season_weeks", 14): return
+        H = s_.aw_hist(); y = str(s_.yr); path = os.path.join(os.path.dirname(s_.logo_dir), "awards_hist.txt"); new = []
+        vote_p = os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")
+        for aw, d in (getattr(s_, "_AWD", {}) or {}).items():
+            if y in H.get(aw, {}): continue
+            rows = d["rows"]
+            if aw == "MVP":
+                if not os.path.exists(vote_p): continue
+                order = [x for x in open(vote_p).read().split() if x]       # the vote's final order, player ids, 1st first
+                byid = {r["id"]: r for r in rows}
+                rows = [byid[i] for i in order if i in byid]
+            for k, r in enumerate(rows[:3], 1):
+                new.append("|".join([y, aw, str(k), r["id"], r["name"], r["sub"], r["val"], r["link"]]).replace("\n", " "))
+        if new:
+            hdr = "" if os.path.exists(path) else "# year|award|place|id|name|detail|value|link   (frozen when the season's awards were final; edit by hand only to fix an error)\n"
+            with open(path, "a") as fh: fh.write(hdr + "\n".join(new) + "\n")
+            s_._AWH = None; s_.aw_hist()
+
+    def awards_page(s_, pre=""):
+        """One slot per award: this season's podium (frozen once final) or live race, and its history, wiki style."""
+        s = s_.s; y = str(s_.yr); H = s_.aw_hist(); D = getattr(s_, "_AWD", {}) or {}
+        final = s.last >= s.L.get("regular_season_weeks", 14)
+        def ent(r, k, big=False):
+            return (f'<li class="pd{k}"><span class="pk">{k}</span><a href="{pre}{r["link"]}" class="pn"><b>{E(r["name"])}</b><small>{E(r["sub"])}</small></a>'
+                    f'<span class="pv">{E(r["val"])}</span></li>')
+        def slot(aw):
+            d = D.get(aw, {}); hy = H.get(aw, {}); yrs = sorted(hy, reverse=True)
+            first = min([int(x) for x in hy] + ([int(y)] if d else []), default=int(y))
+            lg0 = min([int(x) for d_ in H.values() for x in d_] + [int(y)])      # the league's first season: every award then is "inaugural", so only later additions get the tag
+            inaug = f'<span class="aw-in">Inaugural {first}</span>' if str(first) == y and first > lg0 else ""
+            if y in hy:
+                rows, lab = hy[y][:3], f"{y} winner"
+            elif aw == "MVP" and final:
+                rows, lab = d.get("rows", [])[:3], "Finalists, league vote in progress"
+            else:
+                rows, lab = d.get("rows", [])[:3], (f"{y} race, through Week {s.last}" if not final else f"{y}")
+            if not rows and not yrs: return ""
+            pod = "".join(ent(r, k) for k, r in enumerate(rows, 1))
+            won = y in hy
+            past = [x for x in yrs if x != y]
+            last_ = (f'<p class="aw-last">Last winner: <b>{E(hy[past[0]][0]["name"])}</b> ({past[0]})</p>' if past and not won else "")
+            hist = ""
+            if len(yrs) > 1 or (yrs and yrs[0] != y):      # history only once there's more than this season's podium to show
+                trs = "".join(f'<tr><td class="hy">{x}</td><td><a href="{pre}{hy[x][0]["link"]}">{E(hy[x][0]["name"])}</a> <span class="muted">{E(hy[x][0]["val"])}</span></td>'
+                              f'<td>{(E(hy[x][1]["name"])) if len(hy[x]) > 1 else ""}</td><td>{(E(hy[x][2]["name"])) if len(hy[x]) > 2 else ""}</td></tr>' for x in yrs)
+                hist = (f'<details class="aw-h"><summary>History</summary><table><thead><tr><th>Year</th><th>Winner</th><th>2nd</th><th>3rd</th></tr></thead><tbody>{trs}</tbody></table></details>')
+            return (f'<article class="aw-s{" won" if won else ""}" id="aw-{re.sub(r"[^a-z0-9]+", "-", aw.lower()).strip("-")}"><header><h3>{E(aw)}</h3>{inaug}</header>'
+                    f'<p class="aw-w">{E(d.get("what", ""))}</p><p class="aw-lab">{E(lab)}</p><ol class="pod">{pod}</ol>{last_}{hist}</article>')
+        out = ""
+        seen = set()
+        for g, L in s_.AW_GROUPS:
+            cards = "".join(slot(a) for a in L); seen |= set(L)
+            if cards: out += f'<section class="aw-g"><h2>{g}</h2><div class="aw-grid">{cards}</div></section>'
+        rest = [a for a in list(D) + list(H) if a not in seen]
+        if rest: out += f'<section class="aw-g"><h2>More awards</h2><div class="aw-grid">{"".join(slot(a) for a in dict.fromkeys(rest))}</div></section>'
+        return out
+
     def post_book(s_, pre=""):
         """Record Book, postseason: the playoff bracket and the consolation bracket each keep their own records, apart from the
         regular season. Single game (team and player) and all-time totals."""
@@ -1765,6 +1850,9 @@ class Site:
     def _season_awards(s_, pre=""):
         s = s_.s; nm = s_.pn; ppw = s.ppw; R = s.repl["val"]; wpp = s.wpp
         def block(title, what, rows, fmt, unit, sub_fn, link_fn):
+            cl_ = lambda t: html.unescape(re.sub(r"<[^>]+>", "", str(t))).replace("|", "/")
+            s_.aw_add(title.replace(" race", ""), what, [dict(id=(str(k) if not isinstance(k, (tuple, list)) else ":".join(map(str, k))), name=re.sub(r"^(QB|RB|WR|TE|K|DEF) ", "", cl_(sub_fn(k)[1])), sub=cl_(sub_fn(k)[2]),
+                                                          val=fmt(v) + (f" {unit}" if unit and unit not in ("excitement", "pick grade") else ""), link=link_fn(k)) for k, v in rows[:5]])
             if rows and all(k in s.R for k, _ in rows):          # races between teams: kept for each manager page
                 s_._races = getattr(s_, "_races", {}); s_._races[title.replace(" race", "")] = [k for k, _ in rows]
             li = "".join(f'<li class="{"lead" if j == 1 else ""}"><span class="rk">{j}</span>{sub_fn(k)[0]}<a href="{link_fn(k)}"><b>{sub_fn(k)[1]}</b><br><small>{sub_fn(k)[2]}</small></a><span class="v">{fmt(v)}</span></li>' for j, (k, v) in enumerate(rows, 1))
@@ -1815,6 +1903,8 @@ class Site:
                     f'<div class="hg"><span class="hl pos">{E(s_.M[wn["r"]])} got</span><span>{got(wn)}</span>'
                     + "".join(f'<span class="hl neg">{E(s_.M[x["r"]])} got</span><span>{got(x)}</span>' for x in ls) + '</div></div>'
                     f'<span class="v">{v:.1f}<small>wins</small></span></li>')
+        s_.aw_add("Heist of the Year", "The wins the winning side of a trade added, with everyone he traded with.",
+                  [dict(id=str(k[1]["r"]), name=html.unescape(re.sub(r"<[^>]+>", "", h_sub(k)[1])), sub=html.unescape(re.sub(r"<[^>]+>", "", h_sub(k)[2])), val=f"{v:.1f} wins", link=s_.turl(k[1]["r"], pre)) for k, v in heists[:5]])
         b3 = (f'<div class="aw"><h2>Heist of the Year race</h2><p class="what">The wins the winning side of a trade added, with everyone he traded with.</p>'
               f'<ol>{"".join(h_li(j, k, v) for j, (k, v) in enumerate(heists[:5], 1))}</ol></div>') if heists else ""
         left = Counter()
@@ -2958,6 +3048,17 @@ class Site:
         six_rows = "".join(f'<tr><td class="rk">{j}</td><td><b>{s_.plink(i, pre)}</b><small>{rlinks([r_ for r_, _ in availT[i].most_common()])}</small></td><td class="r muted">{gs[i]}/{avail[i]}</td><td class="r big">{tot[i]:+.1f}</td></tr>' for j, i in enumerate(eff, 1))
         nrs = len([w for w in s.weeks if w <= s.L.get("regular_season_weeks", 14)]); emin = 1      # Most Efficient: PAA per start, no minimum
         effp = sorted((i for i in tot if gs[i] >= emin), key=lambda i: -tot[i] / gs[i])[:10]
+        def prow_(i, val, sub=None): return dict(id=i, name=s.nm(i), sub=sub if sub is not None else f"{s.pos(i)}, " + (f"{len(teams[i])} teams" if len(teams[i]) > 2 else " / ".join(sorted(teams[i]))), val=val, link=f"player/{i}.html")
+        def top_rows(pool, key, k=5, fmt_=None):
+            t_, g_, p_, tm_, _ = s_.season_pm(s, pool, key); fmt_ = fmt_ or (lambda v: f"{v:+.1f}")
+            return [dict(id=i, name=s.nm(i), sub=f"{s.pos(i)}, " + (f"{len(tm_[i])} teams" if len(tm_[i]) > 2 else " / ".join(sorted(tm_[i]))), val=fmt_(t_[i]) + (" PAR" if key == "par" else " PAA"), link=f"player/{i}.html") for i in sorted(t_, key=lambda i: -t_[i])[:k]]
+        s_.aw_add("MVP", "League vote of the regular season's top 10 in PAR (points above replacement). Ranked ballots, 3-2-1.", top_rows(None, "par", 10))
+        s_.aw_add("Rookie of the Year", "PAR, NFL rookies only.", top_rows(rook, "par"))
+        s_.aw_add("Undrafted Player of the Year", "PAR, players nobody drafted.", top_rows(und, "par"))
+        s_.aw_add("Most Efficient Player", "PAA per start.", [prow_(i, f"{tot[i] / gs[i]:+.1f} per start", None) for i in effp[:5]])
+        s_.aw_add("Sixth Man of the Year", "PAA, players who started half their rostered weeks or fewer.", [prow_(i, f"{tot[i]:+.1f} PAA", f"{s.pos(i)}, {gs[i]} of {avail[i]} weeks started") for i in eff[:5]])
+        for P in ("QB", "RB", "WR", "TE", "K", "DEF"):
+            s_.aw_add(f"{P} of the Year", f"PAA, {P}s only.", top_rows({i for i in s.PL if s.pos(i) == P} | ({i for i in tot if not i.isdigit()} if P == "DEF" else set()), "pm"))
         s_._paw = {}
         if s.last >= s.L.get("regular_season_weeks", 14):      # regular season over: the player awards are decided (MVP is a vote)
             def top_(pool, key):
@@ -2967,12 +3068,19 @@ class Site:
                     (max(bbp_, key=lambda k: bbp_[k]["pts"]) if bbp_ else None, "Benchwarmer of the Year"),
                     (eff[0] if eff else None, "Sixth Man of the Year"), (effp[0] if effp else None, "Most Efficient Player")]
             won_ += [(top_({i for i in s.PL if s.pos(i) == P} | ({i for i in tot if not i.isdigit()} if P == "DEF" else set()), "pm"), f"{P} of the Year") for P in ("QB", "RB", "WR", "TE", "K", "DEF")]
-            vote_w = open(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")).read().strip().split("\n")[-1] if os.path.exists(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")) else ""
+            vote_w = open(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")).read().split()[0] if os.path.exists(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")) else ""
             if vote_w in s.PL: won_.insert(0, (vote_w, "MVP"))
             for i, lab in won_:
                 if i: s_._paw.setdefault(i, []).append([s_.yr, lab])
+        HH_ = s_.aw_hist()
+        if HH_:          # frozen results win: every season's player awards, as saved
+            s_._paw = {}
+            for aw_, yy_ in HH_.items():
+                for y_, rr_ in yy_.items():
+                    if rr_ and rr_[0]["link"].startswith("player/") and (aw_.endswith("of the Year") or aw_ in ("MVP", "Most Efficient Player")) and aw_ not in ("Pickup of the Year", "Worst Drop of the Year", "Benchwarmer of the Year") or (rr_ and aw_ == "Benchwarmer of the Year"):
+                        s_._paw.setdefault(rr_[0]["id"], []).append([y_, aw_])
         eff_rows = "".join(f'<tr><td class="rk">{j}</td><td><b>{s_.plink(i, pre)}</b><small>{tlinks(teams[i])}</small></td><td class="r muted">{gs[i]}</td><td class="r big">{tot[i] / gs[i]:+.1f}</td></tr>' for j, i in enumerate(effp, 1))
-        vote_ = open(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")).read().strip().split("\n")[-1] if os.path.exists(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")) else ""
+        vote_ = open(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")).read().split()[0] if os.path.exists(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")) else ""
         aw_html = s_.season_awards(pre)
         races_extra = (f'<section><h2>MVP race</h2><p class="intro">Points above replacement (PAR): points scored minus what a free agent at his position would have scored. It compares players across positions. The top 10 go to a league vote after Week 14.'
                        + (f' <b>MVP: {s_.plink(vote_, pre)}</b>' if vote_ in s.PL else "") + f'</p><div class="scroll"><table style="min-width:0"><thead><tr><th></th><th>Player</th><th class="r">PAR</th><th class="r">Starts</th><th class="r">Avg</th></tr></thead><tbody>{mvp_rows}</tbody></table></div></section>'
@@ -3256,10 +3364,11 @@ class Site:
             races_ = races_.replace('<li class="lead">', '<li class="lead won">')
             cut_ = races_.find("</section>", races_.find("MVP finalists")) + 10 if "MVP finalists" in races_ else 0     # MVP is still a vote: no winner tag there
             races_ = races_[:cut_] + re.sub(r'(<td class="rk">1</td><td><b>.*?</b>)', r'\1<span class="wtag">Winner</span>', races_[cut_:])
-        P["races.html"] = page(f"Awards, Super League {yr}", s_.head("Awards", "The regular season is over. Every award is final except MVP, which goes to a league vote of the top 10." if fin_aw else f"Every season award race through Week {s.last}, then the awards already handed out.") +
-                               f'<main class="wrap">{races_}<h2 class="pgh2">Awards handed out</h2>{F["awards"]}</main>{s_.footer(pre)}', pre, "races")
-        P["awards.html"] = page(f"Awards, Super League {yr}", s_.head("Awards", "Awards that have actually been handed out.") +
-                                f'<main class="wrap">{F["awards"]}</main>{s_.footer(pre)}', pre, "awards")
+        s_.aw_freeze()
+        awp_ = s_.awards_page(pre)
+        sub_ = (f"The {yr} winners. Every award is final except MVP, which goes to a league vote of the top 10." if fin_aw else f"This season's races through Week {s.last}, and every past winner.")
+        P["races.html"] = page(f"Awards, Super League {yr}", s_.head("Awards", sub_) + f'<main class="wrap awp">{awp_}</main>{s_.footer(pre)}', pre, "races")
+        P["awards.html"] = page(f"Awards, Super League {yr}", s_.head("Awards", sub_) + f'<main class="wrap awp">{awp_}</main>{s_.footer(pre)}', pre, "awards")
         P["trades.html"] = page(f"Trades, Super League {yr}", s_.head("Trades", "Who has come out ahead on every deal so far.") +
                                 f'<main class="wrap">{F["trades"]}</main>{s_.footer(pre)}', pre, "trades")
         P["about.html"] = page(f"League info, Super League {yr}", s_.head("League info", "") + f'<main class="wrap">{s_.about_page(pre)}</main>{s_.footer(pre)}', pre, "about")
