@@ -2530,7 +2530,7 @@ class Site:
             for key, want in (("s_unbeat", True), ("s_winless", False)):        # from the first game of the season until the first loss / first win
                 k0 = 0
                 while k0 < len(res) and res[k0] == want: k0 += 1
-                if k0: add(key, k0, str(k0), r, [r], u=u, x=(f"Weeks 1-{s.weeks[k0 - 1]}" if k0 > 1 else "Week 1") + (", still going" if k0 == len(res) else ""))
+                if k0: add(key, k0, f"{k0}-0" if want else f"0-{k0}", r, [r], u=u, x=(f"Weeks 1-{s.weeks[k0 - 1]}" if k0 > 1 else "Week 1") + (", still going" if k0 == len(res) else ""))
             TRES_[r] += [(yr, w_, x_) for w_, x_ in zip(s.weeks, res)]
         RS_ = s.L.get("regular_season_weeks", 14)
         if s.last >= RS_ and getattr(s_, "stand", None):          # regular season done: the playoff field is set
