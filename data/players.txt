@@ -697,7 +697,7 @@
 7014|Joe Bachie|LB|DET|IR|6|
 7016|Jeremy Chinn|DB|LV||6|DB,LB
 7018|Malcolm Roach|DT|DEN||6|
-7021|Rico Dowdle|RB|PIT|Questionable|6|
+7021|Rico Dowdle|RB|PIT||6|
 7023|Willie Gay Jr.|LB|MIA||6|
 7036|Terrell Burgess|DB|TEN||6|
 7039|Cody White|WR|MIN||6|
@@ -1264,7 +1264,7 @@
 10214|Davis Allen|TE|LAR|IR|3|
 10215|Jake Haener|QB|NYG||3|
 10218|Xavier Hutchinson|WR|HOU||3|
-10219|Chris Rodriguez Jr.|RB|JAX||3|
+10219|Chris Rodriguez Jr.|RB|JAX|Out|3|
 10220|Will Mallory|TE|IND|Out|3|
 10221|Ronnie Bell|WR|ARI||3|
 10222|Jayden Reed|WR|GB|IR|3|
@@ -1507,7 +1507,7 @@
 11421|Ryan Miller|WR|NE||3|
 11426|Evan Deckers|LS|TB||3|
 11427|Christian Izien|DB|DET||3|
-11429|Kaevon Merriweather|DB|JAX||3|
+11429|Kaevon Merriweather|DB|JAX|Out|3|
 11433|Nate Adkins|TE|DEN||3|
 11435|Emanuel Wilson|RB|SEA||3|
 11436|PJ Mustipher|NT|NYG||3|
@@ -1824,7 +1824,7 @@
 12113|Thomas Yassmin|TE|GB|IR|2|
 12115|Dell Pettus|DB|NE|IR|2|
 12125|Mark Perry|DB|||2|
-12131|Bryan Hudson|OL|NYG||2|
+12131|Bryan Hudson|OL|NYG|Questionable|2|
 12132|Josh Wallace|DB|LAR|Out|2|
 12137|Charles Woods|CB|NE||2|
 12138|Anthony Goodlow|DE|LV||2|
@@ -1892,7 +1892,7 @@
 12486|Dillon Gabriel|QB|CLE||1|
 12487|Terrance Ferguson|TE|LAR|IR|1|
 12489|RJ Harvey|RB|DEN||1|
-12490|Bhayshul Tuten|RB|JAX|Questionable|1|
+12490|Bhayshul Tuten|RB|JAX||1|
 12491|Corey Kiner|RB|NE||1|
 12492|Pat Bryant|WR|DEN||1|
 12493|Oronde Gadsden|TE|LAC||1|
@@ -2431,7 +2431,7 @@
 13420|Bryce Lance|WR|NO|Out|0|
 13421|Eli Raridon|TE|NE||0|
 13422|Jaren Kanak|TE|TEN|IR|0|
-13423|Eli Heidenreich|RB|PIT||0|
+13423|Eli Heidenreich|RB|PIT|Out|0|
 13424|Seth McGowan|RB|IND|Out|0|
 13425|Jalon Daniels|QB|TB||0|
 13428|Joey Aguilar|QB|ARI|Out|0|
@@ -2477,9 +2477,9 @@
 13471|Gennings Dunker|OT|PIT||0|
 13472|Tyler Onyedim|DT|DEN|Out|0|
 13473|Austin Barber|OT|CLE||0|
-13474|Jalen Huskey|DB|JAX||0|
+13474|Jalen Huskey|DB|JAX|Out|0|
 13475|Emmanuel Pregnon|G|JAX||0|
-13476|Albert Regis|DT|JAX||0|
+13476|Albert Regis|DT|JAX|Out|0|
 13477|Colbie Young|WR|CIN||0|
 13478|Ephesians Prysock|CB|SF|Out|0|
 13479|Kyle Louis|LB|MIA||0|
@@ -2494,7 +2494,7 @@
 13488|Kaleb Elarms-Orr|LB|BUF||0|
 13489|Malik Muhammad II|CB|CHI||0|
 13490|Wade Woodaz|LB|HOU||0|
-13491|Kaden Wetjen|WR|PIT||0|
+13491|Kaden Wetjen|WR|PIT|Out|0|
 13492|Dani Dennis-Sutton|DE|GB||0|
 13493|Wesley Williams|DE|JAX||0|
 13494|Jimmy Rolder|LB|DET|IR|0|
@@ -2549,13 +2549,13 @@
 13545|Trey Smack|K|GB||0|
 13546|Brian Parker II|OT|CIN||0|
 13547|Skyler Gill-Howard|DT|DET|IR|0|
-13548|Gabriel Rubio|DL|PIT||0|
+13548|Gabriel Rubio|DL|PIT|Out|0|
 13549|Jackie Marshall|DE|TEN||0|
 13550|Pat Coogan|C|TEN||0|
 13551|Karson Sharar|LB|ARI||0|
 13552|Anterio Thompson|DT|ATL|PUP|0|
 13553|Ryan Eckley|P|BAL||0|
-13554|CJ Williams|WR|JAX||0|
+13554|CJ Williams|WR|JAX|Out|0|
 13555|Harold Perkins Jr.|LB|ATL||0|
 13556|TJ Hall Jr.|CB|NO||0|
 13557|Athan Kaliakmanis|QB|WAS|Out|0|
@@ -2616,7 +2616,7 @@
 13640|Alan Herron|OT|NO||0|
 13643|Michael Heldman|DE|KC||0|
 13645|Michael Wortham|WR|JAX||0|
-13650|Bryan Thomas Jr.|DE|JAX||0|
+13650|Bryan Thomas Jr.|DE|JAX|Out|0|
 13652|Jalen Hunt|DL|NO||0|
 13655|Jalen Stroman|DB|SF||0|
 13656|James Thompson Jr.|DT|SF||0|
