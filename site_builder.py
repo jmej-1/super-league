@@ -1190,6 +1190,60 @@ class Site:
                 o = b if r == a else a
                 return (1.0 if sc[r] > sc[o] else 0.0 if sc[r] < sc[o] else 0.5, sc[r], sc[o])
         return None
+    def post_book(s_, pre=""):
+        """Record Book, postseason: the playoff bracket and the consolation bracket each keep their own records, apart from the
+        regular season. Single game (team and player) and all-time totals."""
+        s = s_.s; PS = s.L.get("playoff_week_start", 15); plab = getattr(s_, "plab", None)
+        CONS = ("Consolation", "7th place", "9th place")
+        gms = {"po": [], "co": []}
+        for w in getattr(s, "pweeks", []):
+            for a, b in s.G[w]["pairs"]:
+                lab = plab(w, a, b) if plab else ""
+                gms["co" if lab in CONS else "po"].append((w, a, b, lab))
+        def sec(key, title, note):
+            G = gms[key]
+            if not G:
+                return (f'<section class="pbsec"><h2>{title}</h2><p class="intro">{note} No games yet. The first ones are the Wild Card week, Week {PS}.</p></section>')
+            sc = lambda w, r: s.G[w]["scores"][r]
+            rows = []
+            def rec(lab, val, who, when, u): rows.append(f'<a class="rec" href="{u}"><span class="k">{E(lab)}</span><span class="v">{E(val)}</span><span class="w">{E(who)}, {E(when)}</span></a>')
+            wk = lambda w, lab: f"{lab or s_.wlab(w)}, {s_.yr}"
+            team_g = [(sc(w, r), w, r, o, lab) for w, a, b, lab in G for r, o in ((a, b), (b, a))]
+            hi = max(team_g); lo = min(team_g)
+            rec("Highest score", fp(hi[0]), f"{s_.M[hi[2]]} vs {s_.M[hi[3]]}", wk(hi[1], hi[4]), s_.gurl(hi[1], hi[2], hi[3], pre))
+            rec("Lowest score", fp(lo[0]), f"{s_.M[lo[2]]} vs {s_.M[lo[3]]}", wk(lo[1], lo[4]), s_.gurl(lo[1], lo[2], lo[3], pre))
+            mg = [(abs(sc(w, a) - sc(w, b)), w, (a, b) if sc(w, a) >= sc(w, b) else (b, a), lab) for w, a, b, lab in G]
+            bl = max(mg); cl = min(mg)
+            rec("Biggest win", f"by {fp(bl[0])}", f"{s_.M[bl[2][0]]} over {s_.M[bl[2][1]]}", wk(bl[1], bl[3]), s_.gurl(bl[1], *bl[2], pre))
+            rec("Closest game", f"by {fp(cl[0])}", f"{s_.M[cl[2][0]]} over {s_.M[cl[2][1]]}", wk(cl[1], cl[3]), s_.gurl(cl[1], *cl[2], pre))
+            cb = max((sc(w, a) + sc(w, b), w, a, b, lab) for w, a, b, lab in G)
+            rec("Most combined points", fp(cb[0]), f"{s_.M[cb[2]]} and {s_.M[cb[3]]}", wk(cb[1], cb[4]), s_.gurl(cb[1], cb[2], cb[3], pre))
+            pl = [(p_, w, r, i, lab) for w, a, b, lab in G for r in (a, b) for i, p_ in s.W[w][r]["S"] if i != "0"]
+            bp = max(pl)
+            rec("Best player game", fp(bp[0]), f"{s.nm(bp[3])}, {s_.M[bp[2]]}", wk(bp[1], bp[4]), s_.gurl_r(bp[1], bp[2], pre))
+            W_ = Counter(); GP = Counter(); PF = Counter()
+            for w, a, b, lab in G:
+                win = a if sc(w, a) > sc(w, b) else b if sc(w, b) > sc(w, a) else None
+                for r in (a, b): GP[r] += 1; PF[r] += sc(w, r)
+                if win: W_[win] += 1
+            if W_:
+                mw = max(W_.values()); hold = [r for r in W_ if W_[r] == mw]
+                rec("Most wins", str(mw), ", ".join(s_.M[r] for r in hold), "all time", s_.turl(hold[0], pre))
+            mg_ = max(GP.values()); hold = [r for r in GP if GP[r] == mg_]
+            rec("Most games played", str(mg_), ", ".join(s_.M[r] for r in hold), "all time", s_.turl(hold[0], pre))
+            pp = max((PF[r] / GP[r], r) for r in GP)
+            rec("Best points per game", fp(pp[0]), s_.M[pp[1]], f"{GP[pp[1]]} game{'s' if GP[pp[1]] > 1 else ''}, all time", s_.turl(pp[1], pre))
+            if key == "po":
+                ch = [(w, a, b) for w, a, b, lab in G if lab == "Championship"]
+                if ch:
+                    T_ = Counter(a if sc(w, a) > sc(w, b) else b for w, a, b in ch); mt = max(T_.values()); hold = [r for r in T_ if T_[r] == mt]
+                    rec("Most championships", str(mt), ", ".join(s_.M[r] for r in hold), "all time", s_.turl(hold[0], pre))
+            return f'<section class="pbsec"><h2>{title}</h2><p class="intro">{note}</p><div class="recs">{"".join(rows)}</div></section>'
+        return ('<div class="pobook" hidden>'
+                + sec("po", "Playoffs", "The bracket: Wild Card, semifinals, the final, and the 3rd and 5th place games. Kept apart from the regular season.")
+                + sec("co", "Consolation", "Seeds 7 to 10: the first round and the 7th and 9th place games.")
+                + '</div>')
+
     def seed_of(s_, r, w):
         """Playoff seed shown next to a team in a playoff week (None in the regular season)."""
         return s_.stand.index(r) + 1 if w > s_.s.L.get("regular_season_weeks", 14) and s_.s.last >= s_.s.L.get("regular_season_weeks", 14) else None
@@ -1335,6 +1389,8 @@ class Site:
             if min(ok) > P0_: L_["po"] = L_["bye"] = L_["ti"] = L_["fin"] = L_["semi"] = False
             if max(ok) <= B0_: L_["bye"] = True; L_["semi"] = True
             if min(ok) > B0_: L_["bye"] = False
+        if s.last >= s.L.get("regular_season_weeks", 14) and s_.SIM[0][r]["ti"] <= 0: L_["ti"] = L_["fin"] = False      # knocked out in the playoffs
+        if s.last >= s.L.get("regular_season_weeks", 14) and s_.SIM[0][r]["semi"] <= 0: L_["semi"] = False
         cd = s_.clinch_data()
         if cd:
             v = cd[0][1].get(r, {})
@@ -3219,13 +3275,13 @@ class Site:
         RD = s_.rd()
         opts = '<option value="L">Whole league</option>' + "".join(f'<option value="{r}">{E(s_.M[r])}</option>' for r in sorted(s.R, key=lambda r: s_.M[r].lower()))
         ctrl = (f'<div class="rbar"><div class="wrap"><nav class="rbooks" aria-label="Record book">'
-                f'<button type="button" data-b="team" aria-pressed="true">Team</button><button type="button" data-b="player" aria-pressed="false">Players</button><button type="button" data-b="mgr" aria-pressed="false">Managers</button></nav>'
+                f'<button type="button" data-b="team" aria-pressed="true">Team</button><button type="button" data-b="player" aria-pressed="false">Players</button><button type="button" data-b="mgr" aria-pressed="false">Managers</button><button type="button" data-b="po" aria-pressed="false">Playoffs</button></nav>'
                 f'<div class="rfilt"><label><span class="sr">Whose records</span><select class="rscope">{opts}</select></label>'
                 f'<div class="rper" role="group" aria-label="Period"><button type="button" data-v="all" aria-pressed="true">All-time</button><button type="button" data-v="{yr}" aria-pressed="false">{yr}</button></div></div></div></div>')
         hero = (f'<section class="field rhero"><div class="wrap"><i class="brandlogo rbig" aria-hidden="true"></i><div><h1>Record Book</h1>'
                 f'<p class="lede">Super League, since {yr}</p></div></div></section>')
         P["records.html"] = page(f"Record Book, Super League", hero + ctrl +
-                                 f'<main class="book"><div class="wrap"><div class="rgroups"></div></div></main>'
+                                 f'<main class="book"><div class="wrap"><div class="rgroups"></div>{s_.post_book(pre)}</div></main>'
                                  f'<script type="application/json" class="rdata">{_j.dumps(RD, separators=(",", ":")).replace("</", "<\\/")}</script>{s_.footer(pre)}', pre, "records")
         dir_rows = "".join(f'<a href="{s_.turl(r, pre, True)}">{s_.logo(r, pre, "")}<b>{E(s_.M[r])}</b><small>{E(s_.TN(r))}</small></a>'
                            for r in sorted(s.R, key=lambda r: s_.M[r].lower()))
@@ -6780,6 +6836,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     T.forEach(function(e){ var h=hold(k,e); hs+='<span class="rtie">'+rlogo(k,e,h)+'<span class="rhold"><b>'+hname(h)+'</b>'+nflc(h)+rsm(h)+'</span><span class="ryear">'+ychip(k,e,h)+'</span></span>'; });
     return '<button type="button" class="rrow rties" data-k="'+k+'" data-t="'+esc(t)+'"><span class="rlab">'+esc(t)+'</span><span class="rholds">'+hs+'<span class="tiepill">'+nT+more+'-way tie'+(nT>4?', tap for all':'')+'</span></span><span class="rval">'+esc(L[0][0])+'</span></button>'; }
   function renderRec(pg){
+    var pb=pg.querySelector('.pobook'), rg=pg.querySelector('.rgroups'), rf=pg.querySelector('.rfilt');
+    if(pb){ pb.hidden=RBOOK!=='po'; if(rg) rg.hidden=RBOOK==='po'; if(rf) rf.style.visibility=RBOOK==='po'?'hidden':''; }
+    if(RBOOK==='po') return;      // the postseason book is plain HTML, built with the page
     var D=recData(pg), sc=pg.querySelector('.rscope').value, per=pg.querySelector('.rper [aria-pressed="true"]').getAttribute('data-v'); RPER=per; RSC=sc;
     var X=D[sc][per]; if(X==='=') X=D[sc][Object.keys(D[sc]).filter(function(k){return k!=='all';})[0]];
     if(RPOS==='ROOKDEF') RPOS='ROOK';       // there are no rookie defenses

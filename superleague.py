@@ -1354,8 +1354,18 @@ def simulate(s, TEAM, weeks_left, sims=None, joint=False):
     P_, B_ = s.L["playoff_teams"], s.L["playoff_byes"]
     sd_ = [order[:, k] for k in range(P_)]
     # bracket: top B_ seeds bye; remaining seeds play high vs low; bye seeds meet the lowest remaining
+    PSw = int(s.L.get("playoff_week_start", s.L["regular_season_weeks"] + 1))
+    def done_(w, x, y):          # a playoff game already played: its real winner in every sim (seeds are final by then, so x and y are fixed)
+        g_ = s.G.get(w) if w in getattr(s, "pweeks", []) else None
+        if g_ is None: return None
+        a_, b_ = R[x[0]], R[y[0]]
+        if a_ not in g_["scores"] or b_ not in g_["scores"]: return None
+        return np.full(N, x[0] if g_["scores"][a_] >= g_["scores"][b_] else y[0])
+    def play2(w, x, y):
+        f_ = done_(w, x, y) if (len(set(x)) == 1 and len(set(y)) == 1) else None
+        return f_ if f_ is not None else play(x, y)
     if P_ == 6 and B_ == 2:
-        q1 = play(sd_[3], sd_[4]); q2 = play(sd_[2], sd_[5]); f1 = play(sd_[0], q1); f2 = play(sd_[1], q2); ch = play(f1, f2)
+        q1 = play2(PSw, sd_[3], sd_[4]); q2 = play2(PSw, sd_[2], sd_[5]); f1 = play2(PSw + 1, sd_[0], q1); f2 = play2(PSw + 1, sd_[1], q2); ch = play2(PSw + 2, f1, f2)
     else:
         raise NotImplementedError("bracket for this playoff format")
     out = {}
