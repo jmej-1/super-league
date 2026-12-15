@@ -140,6 +140,7 @@
 1166|Kirk Cousins|QB|MIN||14|
 1202|Johnny Hekker|P|||14|
 1213|Harrison Smith|DB|MIN||14|
+1233|Bobby Wagner|LB|DET||14|
 1238|Josh Harris|LS|LAC||14|
 1264|Justin Tucker|K|KC||14|
 1339|Zach Ertz|TE|PHI||13|
@@ -2647,6 +2648,7 @@
 13705|Ty Pezza|TE|BAL||0|
 13706|Aaron Hall|DT|CAR||0|
 13709|Isaia Glass|OL|||0|
+13711|Jayden Loving|DT|CHI||0|
 13712|Hayden Large|TE|CHI|IR|0|
 13713|KC Eziomume|DB|CHI||0|
 13714|Caden Barnett|OG|CHI||0|
