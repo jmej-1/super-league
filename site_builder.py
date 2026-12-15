@@ -579,7 +579,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .aw ol{list-style:none;margin:0;padding:0;background:var(--paper)}
 .aw li{display:grid;grid-template-columns:24px 36px 1fr auto;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--rule)}
 .aw li .rk{font-size:15px} .aw li .v{font:800 19px var(--disp);white-space:nowrap} .aw li small{color:var(--mute);font-size:13px}
-.aw li a{text-decoration:none;min-width:0} .aw li.lead{box-shadow:inset 4px 0 0 var(--flag);background:#fff} .aw .unit{color:var(--ink)}
+.aw li a{text-decoration:none;min-width:0} .aw li.lead{box-shadow:inset 4px 0 0 var(--flag);background:#fff}.wtag{margin-left:8px;font:700 11px/1 var(--ui,inherit);padding:3px 6px;border-radius:4px;background:#C9A227;color:#0B1A3A;vertical-align:2px}.aw li.won>a>b:after{content:'Winner';margin-left:8px;font:700 11px/1 var(--ui,inherit);letter-spacing:.02em;padding:3px 6px;border-radius:4px;background:#C9A227;color:#0B1A3A;vertical-align:2px} .aw .unit{color:var(--ink)}
 .aw ol{border-top:2px solid var(--ink)}
 .wplg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 0;font-size:12px;color:var(--mute)} .wplg span{display:inline-flex;align-items:center;gap:6px}
 .wplg .sw{width:16px;height:4px;border-radius:2px;display:inline-block} .wplg .swd{width:18px;height:0;border-top:2px dashed #9AA3B2;display:inline-block}
@@ -905,6 +905,9 @@ class Site:
         # every game this season: (w, a, b, done)
         s_.games = [(w, a, b, True) for w in s.weeks for a, b in s.G[w]["pairs"]]
         s_.games += [(w, a, b, False) for w in weeks_left for a, b in s.fut.get(w, [])]
+        s_.pweeks = list(getattr(s, "pweeks", [])); s_.pfut = sorted(w for w in s.fut if w > s.L["regular_season_weeks"])   # playoffs: played, and set but not played
+        s_.games += [(w, a, b, True) for w in s_.pweeks for a, b in s.G[w]["pairs"]]
+        s_.games += [(w, a, b, False) for w in s_.pfut for a, b in s.fut.get(w, [])]
         s_.game_of = {(w, r): (a, b) for w, a, b, _ in s_.games for r in (a, b)}
 
     # ---- draft value: each pick vs what that slot is expected to produce
@@ -2805,7 +2808,8 @@ class Site:
         F["power"] = (f'<div class="scroll"><table class="pwr" style="min-width:0"><thead><tr><th></th><th>Team</th><th>Power <small class="muted">vs avg team</small></th><th class="r"><span class="lgl">Season avg</span><span class="sml">Avg</span><small class="muted" style="display:block">30%</small></th><th class="r"><span class="lgl">Last 3 weeks</span><span class="sml">Last 3</span><small class="muted" style="display:block">20%</small></th><th class="r"><span class="lgl">Projected</span><span class="sml">Proj</span><small class="muted" style="display:block">50%</small></th></tr></thead><tbody>{"".join(prow)}</tbody></table></div>'
                       '<p class="note">All three columns are points per week. Season avg: every game so far. Last 3 weeks: the three most recent games. Projected: what this roster is projected to score in each game left. Power blends them (30%, 20% and 50%, the percent under each heading) and shows how many points a week that is above or below an average team, so +9.3 means about 9 points a week better than average. Arrows: places above or below where the team sits in the standings.</p>')
         allw = list(s.weeks) + [w for w in s_.weeks_left if w not in s.weeks]
-        pw_ = s.L.get("playoff_week_start", 15); POW = [w for w in range(pw_, pw_ + 3) if w not in s.G]; allw = [w for w in allw if w not in POW]
+        pw_ = s.L.get("playoff_week_start", 15); POW = [w for w in range(pw_, pw_ + 3) if w not in s.G and w not in s.fut]; allw = [w for w in allw if w not in POW]
+        allw += [w for w in s_.pweeks + s_.pfut if w not in allw]
         allw += POW
         def pocards(w):
             """A playoff week whose games aren't set yet: Sleeper's bracket, filled in with the standings as they sit now.
@@ -2839,7 +2843,29 @@ class Site:
             row = lambda r, mu: f'<div class="gr">{s_.logo(r, pre, "lg")}<span class="t"><b>{E(s_.TN(r))}</b><small>{E(s_.M[r])}, {s_.rec_str(r)}</small></span><span class="s p">{sc(r, mu)}</span></div>'
             return f'<a class="gcard fut" href="{s_.gurl(w, a, b, pre)}">{row(a, A[0])}{row(b, B[0])}<div class="gf">{s_.rope(a, b, pa)}</div>{s_.sline(w, a, b)}</a>'
         opts = "".join(f'<option value="{w}"{" selected" if w == wk0 else ""}>{s_.wlab(w)}{"" if w in s.G else ((" (live)" if s_.wk_live(w) else " (up next)") if w == wk0 else " (upcoming)")}</option>' for w in allw)
-        panels = "".join((f'<div class="wkp" data-w="{w}">{pocards(w)}</div>') if w in POW else (f'<div class="wkp" data-w="{w}"><div class="gcards">' +
+        RSw_ = s.L["regular_season_weeks"]
+        def plab(w, a, b):
+            for k, (x, y) in enumerate((getattr(s, "bracket", {}) or {}).get(w, [])):
+                if {x, y} == {a, b}:
+                    return {0: ["Wild Card", "Wild Card", "Consolation", "Consolation"], 1: ["Semifinal", "Semifinal", "5th place", "7th place", "9th place"],
+                            2: ["Championship", "3rd place"]}.get(w - pw_, [""] * 5)[k]
+            return ""
+        s_.plab = plab
+        def pweek(w):
+            # a playoff week whose games are set: the real games, playoffs then consolation
+            ps_ = s.G[w]["pairs"] if w in s.G else s.fut.get(w, [])
+            po, co = [], []
+            for a, b in ps_:
+                lab = plab(w, a, b); c_ = gcard(w, a, b, w in s.G)
+                if lab: c_ = c_.replace('<div class="gf">', f'<div class="gf"><span class="tagf">{E(lab)}</span>', 1)
+                (co if lab in ("Consolation", "7th place", "9th place") else po).append(c_)
+            if w == pw_:
+                for k_ in (0, 1):
+                    r_ = s_.stand[k_]
+                    po.append(f'<a class="gcard fut" href="{s_.turl(r_, pre)}"><div class="gr">{s_.logo(r_, pre, "lg")}<span class="t"><b><span class="muted">{k_ + 1}.</span> {E(s_.TN(r_))}</b><small>{E(s_.M[r_])}, {s_.rec_str(r_)}</small></span></div><div class="gr"><span class="t"><b class="muted">Bye</b></span></div><div class="gf"><span class="tagf">Bye</span><span>Straight to the semifinals</span></div></a>')
+            sec = lambda h, cs: f'<h3 class="poh">{h}</h3><div class="gcards">{"".join(cs)}</div>' if cs else ""
+            return sec("Playoffs", po) + sec("Consolation", co) + ('<p class="note">The consolation bracket finished in Week 16.</p>' if w > pw_ + 1 else "")
+        panels = "".join((f'<div class="wkp" data-w="{w}">{pocards(w)}</div>') if w in POW else (f'<div class="wkp" data-w="{w}">{pweek(w)}</div>') if w > RSw_ else (f'<div class="wkp" data-w="{w}"><div class="gcards">' +
                          "".join(gcard(w, a, b, w in s.G) for a, b in s_.sched_order(w, s.G[w]["pairs"] if w in s.G else s.fut.get(w, []))) + f"</div>{s_.week_extras(w, pre)}</div>") for w in allw)
         sched_ui = (f'<div class="wkbar"><button type="button" class="wstep" data-d="-1" aria-label="Previous week">&lsaquo;</button>'
                     f'<label class="wlab"><span class="sr">Week</span><select class="wsel" data-default="{wk0}">{opts}</select></label>'
@@ -2963,7 +2989,7 @@ class Site:
         body = f"""{hero}{s_.front()}
 <main class="wrap">
 <div class="cols">
-<section><h2>Playoff race</h2>{s_.clinch_teaser()}<div class="race">{"".join(race)}</div><a class="more" href="standings.html">Full standings and odds</a> <a class="more" href="playoffs.html">Projected bracket</a></section>
+{('<section><h2>Playoff bracket</h2>@@HOMEBRACKET@@<a class="more" href="playoffs.html">Title odds and the full bracket</a></section>') if s.last >= s.L.get("regular_season_weeks", 14) else ('<section><h2>Playoff race</h2>' + s_.clinch_teaser() + '<div class="race">' + "".join(race) + '</div><a class="more" href="standings.html">Full standings and odds</a> <a class="more" href="playoffs.html">Projected bracket</a></section>')}
 <section><h2>Week {w} results</h2><p class="intro">Tap a game for the box score.</p>{potw}<div class="mini res1">{"".join(res)}</div></section>
 </div>
 </main>{s_.footer(pre)}"""
@@ -2990,17 +3016,26 @@ class Site:
         def seedbox(k, r, sub=""):
             st = status(r); ch_ = out[r]["dist"][k - 1] if not set0_ and k - 1 < len(out[r].get("dist") or []) else None
             ch_ = "" if ch_ is None or ch_ >= 0.9995 else f", {pct(ch_)} to be No. {k}"
+            if set0_: st = ""; ch_ = f", {pct(out[r]['ti'])} title" if out[r]["ti"] > 0 else ", out"      # the field is set: what's left to say is the title chance
             return (f'<a class="bseed" href="{s_.turl(r, pre)}"><span class="bn">{k}</span>{s_.logo(r, pre, "lgs")}<span class="bt"><b>{E(s_.TN(r))}</b><small>{E(s_.M[r])}, {s_.rec_str(r)}{(", " + st) if st else ""}{ch_}</small></span>{sub}</a>')
         def slot(lab): return f'<div class="bseed tbd"><span class="bt"><b>{lab}</b></span></div>'
+        BR_ = getattr(s, "bracket", {}) or {}; SK_ = {r: k for k, r in sd.items()}
+        def semi_(k):          # the Wild Card winner once it's known (No. 1 gets the lower seed left)
+            g_ = BR_.get(pw0 + 1)
+            return seedbox(SK_[g_[k][1]], g_[k][1]) if g_ and g_[k][1] in SK_ else slot("Winner 4/5" if k == 0 else "Winner 3/6")
+        def fin_(k):
+            g_ = BR_.get(pw0 + 2)
+            return seedbox(SK_[g_[0][k]], g_[0][k]) if g_ and g_[0][k] in SK_ else slot("Semifinal winner")
         bracket = (f'<div class="bracket">'
                    f'<h3 style="grid-area:h1">Wild Card <small>Week {pw0}</small></h3><h3 style="grid-area:h2">Semifinals <small>Week {pw0 + 1}</small></h3><h3 style="grid-area:h3">Championship <small>Week {pw0 + 2}</small></h3>'
                    f'<div class="bgame" style="grid-area:a1">{seedbox(1, sd[1])}<div class="bseed byer"><span class="bn"></span><span class="byc">Bye</span><span class="bt"><small>Straight to the semifinals</small></span></div></div>'
                    f'<div class="bgame" style="grid-area:a2">{seedbox(4, sd[4])}{seedbox(5, sd[5])}</div>'
                    f'<div class="bgame" style="grid-area:a3">{seedbox(3, sd[3])}{seedbox(6, sd[6])}</div>'
                    f'<div class="bgame" style="grid-area:a4">{seedbox(2, sd[2])}<div class="bseed byer"><span class="bn"></span><span class="byc">Bye</span><span class="bt"><small>Straight to the semifinals</small></span></div></div>'
-                   f'<div class="bgame mid" style="grid-area:s1">{seedbox(1, sd[1])}{slot("Winner 4/5")}</div>'
-                   f'<div class="bgame mid" style="grid-area:s2">{seedbox(2, sd[2])}{slot("Winner 3/6")}</div>'
-                   f'<div class="bgame mid fin" style="grid-area:f">{slot("Semifinal winner")}{slot("Semifinal winner")}</div></div>')
+                   f'<div class="bgame mid" style="grid-area:s1">{seedbox(1, sd[1])}{semi_(0)}</div>'
+                   f'<div class="bgame mid" style="grid-area:s2">{seedbox(2, sd[2])}{semi_(1)}</div>'
+                   f'<div class="bgame mid fin" style="grid-area:f">{fin_(0)}{fin_(1)}</div></div>')
+        P["index.html"] = P["index.html"].replace("@@HOMEBRACKET@@", bracket)
         orows = "".join(f'<tr><td class="rk">{k}</td><td>{s_.tl(r, pre)}</td><td class="c big">{s_.rec_str(r)}</td>'
                         f'<td class="b tcol">{s_.lbar(r, "ti", out[r]["ti"], "b3")}</td><td class="b">{s_.lbar(r, "fin", out[r]["fin"], "b3")}</td><td class="b">{s_.lbar(r, "semi", out[r]["semi"], "b2")}</td><td class="b">{s_.lbar(r, "bye", out[r]["bye"], "b2")}</td><td class="b">{s_.lbar(r, "po", out[r]["po"])}</td></tr>'
                         for k, r in enumerate(sorted(s.R, key=lambda r: (-out[r]["ti"], -out[r]["po"])), 1))
@@ -3128,8 +3163,15 @@ class Site:
                              f'<main class="wrap">{cmp_}<section><h2>Regular season</h2><div class="scroll"><table class="grid h2hg"><colgroup><col class="h2n">{"<col>" * len(order_)}<col class="h2t"></colgroup><thead><tr><th></th>{head_}<th class="r">Total</th></tr></thead><tbody>{grid}</tbody></table></div>'
                              f'<p class="note">Green means they lead the series, red means they trail.</p></section>'
                              f'<section><h2>Playoffs</h2><p class="intro">No playoff games yet. The first postseason starts with the Wild Card round in Week {s.L["playoff_week_start"]}, and every playoff meeting will show up here and on each team page.</p></section></main>{s_.footer(pre)}', pre, "h2h")
-        P["races.html"] = page(f"Awards, Super League {yr}", s_.head("Awards", f"Every season award race through Week {s.last}, then the awards already handed out.") +
-                               f'<main class="wrap">{F["races"]}<h2 class="pgh2">Awards handed out</h2>{F["awards"]}</main>{s_.footer(pre)}', pre, "races")
+        fin_aw = s.last >= s.L.get("regular_season_weeks", 14)      # regular season over: every award is decided except MVP (league vote)
+        races_ = F["races"]
+        if fin_aw:
+            races_ = races_.replace("MVP race</h2>", "MVP finalists</h2>").replace("Position of the Year races</h2>", "Position of the Year</h2>").replace(" race</h2>", "</h2>").replace(" race<", "<")
+            races_ = races_.replace('<li class="lead">', '<li class="lead won">')
+            cut_ = races_.find("</section>", races_.find("MVP finalists")) + 10 if "MVP finalists" in races_ else 0     # MVP is still a vote: no winner tag there
+            races_ = races_[:cut_] + re.sub(r'(<td class="rk">1</td><td><b>.*?</b>)', r'\1<span class="wtag">Winner</span>', races_[cut_:])
+        P["races.html"] = page(f"Awards, Super League {yr}", s_.head("Awards", "The regular season is over. Every award is final except MVP, which goes to a league vote of the top 10." if fin_aw else f"Every season award race through Week {s.last}, then the awards already handed out.") +
+                               f'<main class="wrap">{races_}<h2 class="pgh2">Awards handed out</h2>{F["awards"]}</main>{s_.footer(pre)}', pre, "races")
         P["awards.html"] = page(f"Awards, Super League {yr}", s_.head("Awards", "Awards that have actually been handed out.") +
                                 f'<main class="wrap">{F["awards"]}</main>{s_.footer(pre)}', pre, "awards")
         P["trades.html"] = page(f"Trades, Super League {yr}", s_.head("Trades", "Who has come out ahead on every deal so far.") +
@@ -5732,7 +5774,12 @@ class Site:
                 return (i, f'<span class="bpj">{pj:.1f}<small>proj</small></span>', (inj_tag(s.PL.get(i, {}).get("inj")) if s.PL.get(i, {}).get("inj") else ("" if why == "bye" else f'<span class="muted">{E(why)}</span>')))
             items = [item(i) for i in sorted(pool, key=lambda i: (s_.pos_key(i), -(lp[i] if i in lp else s_.proj(i, w)[0])))]
             return s_.bench_tbl(r, items, f"{s_.M[r]}{chr(39) if s_.M[r].endswith('s') else chr(39) + 's'} bench", s_.ir_set(r, None, pool), bw=w, lpts=lp)
-        la, lb = s_.lev[(w, a)], s_.lev[(w, b)]
+        if (w, a) in s_.lev and (w, b) in s_.lev: la, lb = s_.lev[(w, a)], s_.lev[(w, b)]
+        else:          # a playoff game: lose and you're done; win and your title odds are what they'd be with this game behind you
+            pa_ = s_.win_p(s_.upcoming(w, a), s_.upcoming(w, b)); nan_ = float("nan")
+            alive_ = lambda r: s_.SIM[0][r]["ti"] > 0
+            mk_ = lambda r, p_: dict(po_w=nan_, po_l=nan_, by_w=nan_, by_l=nan_, ti_w=(s_.SIM[0][r]["ti"] / p_ if p_ > 0 and alive_(r) else nan_), ti_l=(0.0 if alive_(r) else nan_))
+            la, lb = mk_(a, pa_), mk_(b, 1 - pa_)
         def stakes(r, x):
             row = lambda k, wv, lv: (f'<tr><td>{k}</td><td class="r">{pct(wv) if wv == wv else "-"}</td><td class="r">{pct(lv) if lv == lv else "-"}</td><td class="r muted">-</td></tr>' if wv != wv or lv != lv else
                                      f'<tr><td>{k}</td><td class="r">{pct(wv)}</td><td class="r">{pct(lv)}</td><td class="r {"pos" if wv - lv > 0.005 else "muted"}">{(wv - lv) * 100:+.0f}</td></tr>')

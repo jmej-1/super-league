@@ -77,7 +77,7 @@ def load(D):
     def parse(s):
         return [(a, float(b)) for a, b in (x.split("=") for x in s.split(",") if x)] if s else []
     for wk, r, mid, S, B in rows(f"{D}/matchups.txt"):
-        wk, r, mid = int(wk), int(r), int(mid)
+        wk, r = int(wk), int(r); mid = int(mid) if str(mid).lstrip("-").isdigit() else None     # None: a playoff bye (Sleeper gives no matchup)
         if S: W[wk][r] = dict(mid=mid, S=parse(S), B=parse(B))
         else: FUT[wk][r] = mid
     # league-vote lineup changes (data/lineup_fix.txt: week|roster_id|player out|player in): the site scores the corrected lineup
@@ -88,19 +88,23 @@ def load(D):
         bp = dict(d["B"]); op = dict(d["S"])[o_]
         d["S"] = [(i_, bp.get(i_, 0.0)) if x == o_ else (x, p) for x, p in d["S"]]
         d["B"] = [(o_, op) if x == i_ else (x, p) for x, p in d["B"]] + ([] if i_ in bp else [(o_, op)])
-    weeks = sorted(W)
+    RSW = int(L.get("regular_season_weeks", 14))
+    weeks = [w for w in sorted(W) if w <= RSW]        # the regular season: every season stat, record and award counts only these
+    pweeks = [w for w in sorted(W) if w > RSW]        # playoff weeks played: their own games and their own records
     G = {}
-    for wk in weeks:
+    for wk in weeks + pweeks:
         sc = {r: round(sum(p for _, p in d["S"]), 2) for r, d in W[wk].items()}
         byid = defaultdict(list)
-        for r, d in W[wk].items(): byid[d["mid"]].append(r)
-        G[wk] = dict(scores=sc, pairs=[tuple(v) for v in byid.values()])
+        for r, d in W[wk].items():
+            if d["mid"] is not None: byid[d["mid"]].append(r)
+        G[wk] = dict(scores=sc, pairs=[tuple(v) for v in byid.values() if len(v) == 2])
     fut = {}
     for wk in sorted(FUT):
         if wk > int(L.get("regular_season_weeks", 14)): continue     # playoff pairings come from the bracket, not Sleeper's placeholder matchups
         byid = defaultdict(list)
-        for r, m in FUT[wk].items(): byid[m].append(r)
-        fut[wk] = [tuple(v) for v in byid.values()]
+        for r, m in FUT[wk].items():
+            if m is not None: byid[m].append(r)
+        fut[wk] = [tuple(v) for v in byid.values() if len(v) == 2]
     draft = [dict(pick=int(p), r=int(r), id=i, name=n, pos=pos) for p, r, i, n, pos in rows(f"{D}/draft.txt")]
     for d in draft:
         PL.setdefault(d["id"], dict(name=d["name"], pos=d["pos"], team=None, inj=None, exp=None))
@@ -219,14 +223,14 @@ def load(D):
     if os.path.exists(f"{D}/reserve_live.txt"):
         for w, r, i in rows(f"{D}/reserve_live.txt"): reserve_live[int(w)][int(r)].add(i)
     LIVE["reserve_live"] = reserve_live
-    return dict(TW=TW, sched=sched, NEWS=NEWS, LIVE=LIVE, NS=NS, L=L, M=M, PL=PL, W=W, G=G, weeks=weeks, fut=fut, draft=draft, tx=tx, rost=rost, reserve=reserve, reserve_wk=reserve_wk, byes=byes, vegas=vegas, notes=notes, projlog=projlog, lineslog=lineslog, NP=NP, SP=SP, SP_SL=SP_SL, phist=phist)
+    return dict(TW=TW, sched=sched, NEWS=NEWS, LIVE=LIVE, NS=NS, L=L, M=M, PL=PL, W=W, G=G, weeks=weeks, pweeks=pweeks, fut=fut, draft=draft, tx=tx, rost=rost, reserve=reserve, reserve_wk=reserve_wk, byes=byes, vegas=vegas, notes=notes, projlog=projlog, lineslog=lineslog, NP=NP, SP=SP, SP_SL=SP_SL, phist=phist)
 
 # ----------------------------------------------------------------------------- helpers
 class Ctx:
     def __init__(s, d):
         s.__dict__.update(d)
         s.R = sorted(s.M)
-        s.last = max(s.weeks); s.nxt = s.last + 1
+        s.last = max(s.weeks); s.nxt = max(list(s.weeks) + list(getattr(s, "pweeks", []))) + 1     # last: regular season; nxt: the next week to play, playoffs included
         s.pos = lambda i: s.PL.get(i, {}).get("pos") or "DEF"
         s.nm = lambda i: (i + " DEF") if not i.isdigit() else s.PL.get(i, {}).get("name", "#" + i) + (" (R)" if s.PL.get(i, {}).get("rook_now") else "")     # only the current rookies: "Name (R)"
         s.slots = [s.L["flex"] if x == "FLEX" else {x} for x in s.L["lineup"]]
@@ -1084,6 +1088,36 @@ def live_history(s, T, TEAM, path):
                 for r in rows_: fh.write("|".join(r) + "\n")
     return rows_
 
+def seeds(s):
+    """Final regular-season order: wins (ties a half), then points for."""
+    RS = s.L["regular_season_weeks"]; W, PF, _ = s.record(upto=RS)
+    return sorted(s.R, key=lambda r: (-W[r], -PF[r]))
+
+def playoff_pairs(s):
+    """The next playoff week's games, from the bracket (Sleeper's own pairings for a playoff week are placeholders until it
+    sets them). Winners: 1 and 2 bye, 3 v 6 and 4 v 5; then 1 v the 4/5 winner, 2 v the 3/6 winner, 5th place between the Wild
+    Card losers; then the final and 3rd place. Consolation: 7 v 10 and 8 v 9, then 7th and 9th place. Week 17: no consolation."""
+    RS = s.L["regular_season_weeks"]; PS = int(s.L.get("playoff_week_start", RS + 1))
+    if s.last < RS: return
+    sd = seeds(s); S = {r: k + 1 for k, r in enumerate(sd)}; at = lambda k: sd[k - 1]
+    def res(w, a, b):
+        g = s.G.get(w)
+        if not g or (a not in g["scores"]) or (b not in g["scores"]): return None
+        sa, sb = g["scores"][a], g["scores"][b]
+        return (a, b) if sa >= sb else (b, a)          # (winner, loser); a tie goes to the higher seed (listed first)
+    pairs = {}
+    pairs[PS] = [(at(3), at(6)), (at(4), at(5)), (at(7), at(10)), (at(8), at(9))]
+    r1 = [res(PS, a, b) for a, b in pairs[PS]]
+    if all(r1):
+        (w36, l36), (w45, l45), (w710, l710), (w89, l89) = r1
+        # Sleeper's bracket is fixed (no reseeding): 1 gets the 4/5 winner, 2 the 3/6 winner
+        pairs[PS + 1] = [(at(1), w45), (at(2), w36), (l36, l45) if S[l36] < S[l45] else (l45, l36), (w710, w89), (l710, l89)]
+        r2 = [res(PS + 1, a, b) for a, b in pairs[PS + 1][:2]]
+        if all(r2): pairs[PS + 2] = [(r2[0][0], r2[1][0]), (r2[0][1], r2[1][1])]
+    s.bracket = pairs
+    for w, ps in pairs.items():
+        if w not in s.W and w not in s.fut: s.fut[w] = ps
+
 def match_history(s, T, TEAM, path, now=None):
     """Next week's head-to-head odds, saved on every update until the week's first kickoff.
     Line format: utc_time|week|roster_a|roster_b|win_prob_a|proj_a|proj_b"""
@@ -1521,6 +1555,7 @@ def main():
     globals()["DATA_DIR"] = D
     os.makedirs(O, exist_ok=True)
     s = Ctx(load(D)); s.ddir = D
+    playoff_pairs(s)
     # sanity: starter sums are the scores by construction; flag duplicate pairings
     for w in s.weeks:
         assert all(len(p) == 2 for p in s.G[w]["pairs"]), f"bad pairing week {w}"
