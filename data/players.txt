@@ -518,7 +518,7 @@
 6005|Kevin Givens|DT|IND||7|
 6006|Byron Cowart|DT|WAS||7|
 6011|Gardner Minshew II|QB|ARI|IR|7|
-6012|Travis Homer|RB|PIT|Questionable|7|
+6012|Travis Homer|RB|PIT|Out|7|
 6024|Fred Johnson|T|KC||7|OL,OT
 6025|Mike Jackson|CB|CAR||7|
 6037|Brett Rypien|QB|LV||7|
