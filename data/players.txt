@@ -2597,7 +2597,7 @@
 13600|Tyren Montgomery|WR|TEN||0|
 13601|Logan Fano|DE|CLE||0|
 13602|Jack Strand|QB|ATL|Out|0|
-13603|Gregory Desrosiers Jr.|RB|||0|
+13603|Gregory Desrosiers Jr.|RB|LAC||0|
 13607|Lander Barton|LB|LAC||0|
 13609|Tristan Leigh|OL|MIN||0|
 13611|Marcus Allen|CB|||0|
