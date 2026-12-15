@@ -2504,7 +2504,7 @@ class Site:
                 a, b = s_.game_of[(w, r)]; o = b if r == a else a; res.append(s.G[w]["scores"][r] > s.G[w]["scores"][o])
             pa_ = sum(s.G[w]["scores"][(lambda g: g[0] if g[1] == r else g[1])(s_.game_of[(w, r)])] for w in s.weeks)
             lk = s_.W0[r] - s_.xw[r]; u = s_.turl(r, "") + f"#{yr}"; rec = s_.rec_str(r)
-            add("s_wins", s_.W0[r], rec, r, [r], u=u)
+            add("s_wins", s_.W0[r], str(s_.W0[r]), r, [r], u=u, x=rec)          # the stat is the count; the record is the detail
             add("s_pct", s_.W0[r] / n, pct(s_.W0[r] / n), r, [r], u=u, x=rec)            # same record = a shared record
             add("s_pctlo", -s_.W0[r] / n, pct(s_.W0[r] / n), r, [r], u=u, x=rec)
             add("s_pf", s_.PF[r], fp(s_.PF[r]), r, [r], u=u, x=f"{s_.PF[r] / n:.1f} a week")
@@ -2530,7 +2530,7 @@ class Site:
             for key, want in (("s_unbeat", True), ("s_winless", False)):        # from the first game of the season until the first loss / first win
                 k0 = 0
                 while k0 < len(res) and res[k0] == want: k0 += 1
-                if k0: add(key, k0, f"{k0}-0" if want else f"0-{k0}", r, [r], u=u, x=(f"Weeks 1-{s.weeks[k0 - 1]}" if k0 > 1 else "Week 1") + (", still going" if k0 == len(res) else ""))
+                if k0: add(key, k0, str(k0), r, [r], u=u, x=(f"Weeks 1-{s.weeks[k0 - 1]}" if k0 > 1 else "Week 1") + (", still going" if k0 == len(res) else ""))
             TRES_[r] += [(yr, w_, x_) for w_, x_ in zip(s.weeks, res)]
         RS_ = s.L.get("regular_season_weeks", 14)
         if s.last >= RS_ and getattr(s_, "stand", None):          # regular season done: the playoff field is set
