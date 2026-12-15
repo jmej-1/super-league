@@ -958,7 +958,9 @@ def projections(s, T, rost=None):
     import tendencies as _TD
     s.tend = _TD.analyze(s); TADJ = {r: _TD.mean_adjust(s.tend, r) for r in s.R}; s.tadj = TADJ
     TEAM = {}; LEAVE = leave_rates(s); s.leave = LEAVE
-    for w in weeks_left:
+    PS_ = int(s.L.get("playoff_week_start", s.L["regular_season_weeks"] + 1))
+    tw_ = weeks_left or [w for w in range(max(s.nxt, PS_), PS_ + 3)]      # regular season over: project the playoff weeks still to come
+    for w in tw_:
         RP = {}
         for p in POSLIST:
             c = sorted([(proj(i, w)[0], i) for i in FA if s.pos(i) == p], reverse=True)
@@ -988,9 +990,9 @@ def projections(s, T, rost=None):
     def nb(i, w):
         v, why = proj(i, w)
         if why != "bye": return v
-        o = [proj(i, w2)[0] for w2 in weeks_left if proj(i, w2)[1] != "bye"]
+        o = [proj(i, w2)[0] for w2 in tw_ if proj(i, w2)[1] != "bye"]
         return sum(o) / len(o) if o else 0.0
-    for w in weeks_left:
+    for w in tw_:
         for r in s.R:
             t = TEAM[(w, r)]; pl = [(i, s.pos(i), nb(i, w)) for i in rost[r] + t["adds"]]
             tot, ch = s.best(pl)
@@ -1312,7 +1314,8 @@ def simulate(s, TEAM, weeks_left, sims=None, joint=False):
     order = np.argsort(-(W * 1e5 + PF), axis=1); seed = np.empty_like(order); seed[np.arange(N)[:, None], order] = np.arange(len(R))
     # playoff strength: each remaining week's best lineup with byes filled in (a bye player counts at his average from his other
     # weeks), averaged over all of them. Built before any live scoring, so a week in progress uses its pre-game projection.
-    mu = np.array([np.mean([TEAM[(w, r)]["full"] for w in weeks_left]) for r in R]); sd = np.array([np.mean([TEAM[(w, r)]["fsd"] for w in weeks_left]) for r in R])
+    pw_ = weeks_left or sorted({w for (w, _r) in TEAM if (w, R[0]) in TEAM and all((w, r) in TEAM for r in R)})   # after the regular season: the playoff weeks' own projections
+    mu = np.array([np.mean([TEAM[(w, r)]["full"] for w in pw_]) for r in R]); sd = np.array([np.mean([TEAM[(w, r)]["fsd"] for w in pw_]) for r in R])
     g = lambda t: mu[t] + rng.normal(size=N) * sd[t]; play = lambda a, b: np.where(g(a) > g(b), a, b)
     P_, B_ = s.L["playoff_teams"], s.L["playoff_byes"]
     sd_ = [order[:, k] for k in range(P_)]

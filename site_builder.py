@@ -2946,7 +2946,7 @@ class Site:
                 + (f'<p class="lede ledr"><span class=livedot>LIVE</span><span class="lch">{stamp()}</span>{nxt_upd(getattr(s, "sched", None))}</p>' if s_.wk_live(wk0) else f'<p class="lede ledr"><span class="lch">{stamp()}</span>{nxt_upd(getattr(s, "sched", None))}</p>')
                 + f'<div class="faceoffs">{faces}</div></div></section>')
         P_ = s.L["playoff_teams"]; race = []
-        for k, r in enumerate(sorted(s.R, key=lambda r: (-out[r]["po"], -out[r]["ti"])), 1):
+        for k, r in enumerate(sorted(s.R, key=lambda r: (-round(out[r]["po"], 3), sum(k_ * v_ for k_, v_ in enumerate(out[r]["dist"])))), 1):      # in the field first, then by where they'll be seeded
             o = out[r]
             race.append(f'<a href="{s_.turl(r, pre)}" class="{"out" if k > P_ else ""}"><span class="rk">{k}</span><span class="who">{s_.logo(r, pre, "lgs")}<b>{E(s_.TN(r))}<small class="rmgr">{E(s_.M[r])}</small></b>{s_.clinch(r)}</span>'
                         f'<span class="wl">{s_.rec_str(r)}</span><span class="po"><i style="width:{o["po"] * 100:.1f}%"></i></span><span class="pv">{pct(o["po"])}</span></a>')
