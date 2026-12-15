@@ -97,6 +97,7 @@ def load(D):
         G[wk] = dict(scores=sc, pairs=[tuple(v) for v in byid.values()])
     fut = {}
     for wk in sorted(FUT):
+        if wk > int(L.get("regular_season_weeks", 14)): continue     # playoff pairings come from the bracket, not Sleeper's placeholder matchups
         byid = defaultdict(list)
         for r, m in FUT[wk].items(): byid[m].append(r)
         fut[wk] = [tuple(v) for v in byid.values()]
@@ -903,7 +904,7 @@ def undo_trade(s, t, T, proj, weeks_left):
 def doc_trades_forward(s, T, TEAM, proj, weeks_left, SIM):
     sims = CONFIG["trade_sims"]; f = T["line_factor"]
     base = simulate(s, TEAM, weeks_left, sims)[0]
-    o = ["", "# Part 2: Projected rest of season (Weeks " + f"{weeks_left[0]}-{weeks_left[-1]} + playoffs)", "",
+    o = ["", "# Part 2: Projected rest of season (" + (f"Weeks {weeks_left[0]}-{weeks_left[-1]} + playoffs" if weeks_left else "playoffs only") + ")", "",
          "For each trade: rerun the projections and the full season sim with that trade **undone**, and compare with today.",
          "- **Proj pts** = each team's projected optimal lineup with vs without the trade over the remaining regular season (× line factor " + f"{f:.3f}" + "), including modeled waiver pickups both ways.",
          "- **Playoff / Title** = change in odds vs the no-trade world (same random draws both ways, " + f"{sims:,} sims).",
@@ -1092,6 +1093,7 @@ def match_history(s, T, TEAM, path, now=None):
     if w in s.fut and ko and now < min(ko):
         f = T["line_factor"]; ts = now.strftime("%Y-%m-%dT%H:%MZ"); new = []
         for a, b in s.fut[w]:
+            if (w, a) not in TEAM or (w, b) not in TEAM: continue      # a playoff bye or a pairing with no projection: no head-to-head line
             A, B = TEAM[(w, a)], TEAM[(w, b)]
             p = float(norm.cdf((A["mu"] - B["mu"]) / (math.hypot(A["sd"], B["sd"]) or 1)))
             last = [r for r in rows_ if int(r[1]) == w and {int(r[2]), int(r[3])} == {a, b}]
@@ -1417,6 +1419,7 @@ def doc_projections(s, T, TEAM, proj, weeks_left, IT, SIM):
     o += ["", f"## Week {wk0} matchups", ""] + md_table(["Matchup", "Proj", "Win %"], [(f"{s.M[a]} vs {s.M[b]}", f"{ma:.1f} - {mb:.1f}", f"{p * 100:.0f}% / {100 - p * 100:.0f}%") for w, a, ma, b, mb, p in games if w == wk0])
     o += ["", f"## Week {wk0} optimal lineups (start/sit)", "", "(pickup) = free agent the model assumes you add.", ""]
     for r in s.R:
+        if (wk0, r) not in TEAM: continue          # regular season over: no week-by-week lineup projection
         t = TEAM[(wk0, r)]; ch = set(t["lineup"])
         o.append(f"**{s.M[r]}** ({t['mu']:.1f}): " + ", ".join(f"{s.nm(i)} {proj(i, wk0)[0]:.1f}" + (" (pickup)" if i in t["adds"] else "") for i in t["lineup"]))
         o.append("- Bench: " + ", ".join(f"{s.nm(i)} {proj(i, wk0)[0]:.1f}" + (f" ({s.PL[i]['inj']})" if s.PL.get(i, {}).get("inj") else "") + (f" ({proj(i, wk0)[1]})" if proj(i, wk0)[1] and proj(i, wk0)[1] != s.PL.get(i, {}).get("inj") else "") for i in sorted(t["all"], key=lambda i: -proj(i, wk0)[0]) if i not in ch))
@@ -1581,7 +1584,7 @@ def main():
         pass
     open(f"{O}/lines_{s.nxt}.txt", "w").write(f"# favorite_roster|underdog_roster|spread|total  (Week {s.nxt})\n" + "\n".join(f"{x['fav']}|{x['dog']}|{x['spread']}|{x['total']}" for x in L) + "\n")
     # store this week's team projections so next week's run can grade them (save to data/ with the other files)
-    open(f"{O}/teamproj_{s.nxt}.txt", "w").write(f"# roster_id|projected|sd  (Week {s.nxt}, made after Week {s.last})\n" + "\n".join(f"{r}|{TEAM[(s.nxt, r)]['mu']:.2f}|{TEAM[(s.nxt, r)]['sd']:.2f}" for r in s.R) + "\n")
+    if all((s.nxt, r) in TEAM for r in s.R): open(f"{O}/teamproj_{s.nxt}.txt", "w").write(f"# roster_id|projected|sd  (Week {s.nxt}, made after Week {s.last})\n" + "\n".join(f"{r}|{TEAM[(s.nxt, r)]['mu']:.2f}|{TEAM[(s.nxt, r)]['sd']:.2f}" for r in s.R) + "\n")
     print(f"weeks {s.weeks[0]}-{s.last}, next {s.nxt}; trades {len(s.trades)} ({sum(t['vetoed'] for t in s.trades)} vetoed); repl {({k: round(v, 1) for k, v in s.repl['val'].items()})}; ppw {s.ppw:.1f}; model {({k: (round(v, 3) if isinstance(v, float) else v) for k, v in T.items() if k in ('rmse', 'bias', 'zsd', 'naive', 'corr', 'line_factor', 'line_n', 'wts')})}")
 
 if __name__ == "__main__":
