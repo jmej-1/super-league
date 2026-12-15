@@ -525,7 +525,7 @@
 6039|Ty Johnson|RB|BUF||7|
 6045|Gary Jennings|WR|||7|
 6056|Dre Greenlaw|LB|SF|Questionable|7|
-6060|Sean Murphy-Bunting|CB|PIT||7|
+6060|Sean Murphy-Bunting|CB|PIT|Questionable|7|
 6065|Cody Barton|LB|TEN||7|
 6083|Matt Gay|K|LV||7|
 6084|Hjalte Froholdt|G|ARI||7|OG,OL
