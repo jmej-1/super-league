@@ -181,7 +181,7 @@
 2308|Dante Fowler Jr.|LB|SEA||11|DL,LB
 2311|Leonard Williams|DE|SEA||11|
 2322|Arik Armstead|DE|JAX||11|
-2327|Bud Dupree|LB|LAC|Out|11|DL,LB
+2327|Bud Dupree|LB|||11|DL,LB
 2330|Shaq Thompson|LB|BUF||11|
 2333|Laken Tomlinson|OL|GB||11|OG,OL
 2334|Phillip Dorsett|WR|ARI||11|
@@ -771,7 +771,7 @@
 7543|Travis Etienne Jr.|RB|NO||5|
 7547|Amon-Ra St. Brown|WR|DET||5|
 7553|Kyle Pitts Sr.|TE|ATL||5|
-7559|Ihmir Smith-Marsette|WR|BAL||5|
+7559|Ihmir Smith-Marsette|WR|||5|
 7561|Elijah Mitchell|RB|||5|
 7562|Tutu Atwell|WR|LAR||5|
 7564|Ja'Marr Chase|WR|CIN||5|
@@ -826,7 +826,7 @@
 7659|Tre'von Moehrig|DB|CAR||5|
 7661|Levi Onwuzurike|DE|DET||5|
 7663|Teven Jenkins|OL|CLE|IR|5|OL,OT
-7664|Christian Barmore|DT|NE||5|
+7664|Christian Barmore|DT|||5|
 7665|Landon Dickerson|OL|PHI||5|
 7666|Jevón Holland|DB|NYG|Questionable|5|
 7667|Tyson Campbell|CB|CLE||5|
@@ -941,7 +941,7 @@
 8071|Mitchell Fraboni|LS|DEN||4|
 8076|Michael Bandy|WR|DEN||5|
 8081|Jake Curhan|T|CAR||5|
-8104|Dee Alford|DB|BUF|Out|5|
+8104|Dee Alford|DB|BUF|IR|5|
 8107|Nikola Kalinic|TE|CHI|IR|4|
 8110|Jake Ferguson|TE|DAL|Out|4|
 8111|Cade Otton|TE|TB||4|
@@ -1485,7 +1485,7 @@
 11315|Cam Jones|LB|||3|
 11319|Truman Jones|DE|TEN|Out|3|
 11320|Nikko Remigio|WR|HOU||3|
-11325|Reese Taylor|CB|||3|
+11325|Reese Taylor|CB|BUF||3|
 11328|Jalen Redmond|DE|MIN||4|
 11330|Rejzohn Wright|CB|NO|IR|3|
 11336|Eku Leota|LB|ARI|Out|3|
@@ -1766,7 +1766,7 @@
 11846|Jowon Briggs|DE|NYJ||2|
 11847|James Williams Sr.|DB|TEN|IR|2|DB,LB
 11854|Andrew Coker|OL|||2|
-11855|Amari Gainer|LB|MIA||2|
+11855|Amari Gainer|LB|||2|
 11858|Julius Welschof|DL|PIT||2|
 11861|Jacoby Windmon|LB|PIT||2|
 11872|Thomas Harper|DB|DET|IR|2|
@@ -2094,7 +2094,7 @@
 12705|Graham Mertz|QB|HOU|IR|1|
 12706|Ahmed Hassanein|DE|DET||1|
 12707|Luke Newman|OG|CHI||1|
-12708|Jalen McLeod|DE|JAX||1|
+12708|Jalen McLeod|DE|JAX|Questionable|1|
 12710|Jaylen Reed|DB|NE||1|
 12711|Tyler Loop|K|BAL|IR|1|
 12712|Marcus Harris|DB|TEN||1|
@@ -2521,7 +2521,7 @@
 13516|Max Bredeson|RB|MIN||0|
 13517|Michael Taaffe|DB|MIA||0|
 13518|George Gumbs Jr.|DE|IND||0|
-13519|DeMonte Capehart|DT|TB|Out|0|
+13519|DeMonte Capehart|DT|||0|
 13520|Jaden Dugger|LB|SF||0|
 13521|Jager Burton|C|GB|Out|0|
 13522|Zakee Wheatley|DB|CAR||0|
