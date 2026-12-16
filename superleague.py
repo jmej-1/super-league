@@ -1335,7 +1335,7 @@ def clinch_history(s):
             if best[i] > P_: d.setdefault("out", k)
     return out
 
-def simulate(s, TEAM, weeks_left, sims=None, joint=False):
+def simulate(s, TEAM, weeks_left, sims=None, joint=False, ps=None):
     R = s.R; idx = {r: n for n, r in enumerate(R)}; N = sims or CONFIG["sims"]; rng = np.random.default_rng(CONFIG["seed"]); jw = []
     W0, PF0, _ = s.record(); W = np.tile(np.array([W0[r] for r in R], float), (N, 1)); PF = np.tile(np.array([PF0[r] for r in R], float), (N, 1))
     res = {}; games = []
@@ -1352,6 +1352,7 @@ def simulate(s, TEAM, weeks_left, sims=None, joint=False):
     # weeks), averaged over all of them. Built before any live scoring, so a week in progress uses its pre-game projection.
     pw_ = weeks_left or sorted({w for (w, _r) in TEAM if (w, R[0]) in TEAM and all((w, r) in TEAM for r in R)})   # after the regular season: the playoff weeks' own projections
     mu = np.array([np.mean([TEAM[(w, r)]["full"] for w in pw_]) for r in R]); sd = np.array([np.mean([TEAM[(w, r)]["fsd"] for w in pw_]) for r in R])
+    if ps is not None: mu = np.array([ps[r] for r in R])          # playoff strength given from outside (experiments / a different method)
     g = lambda t: mu[t] + rng.normal(size=N) * sd[t]; play = lambda a, b: np.where(g(a) > g(b), a, b)
     P_, B_ = s.L["playoff_teams"], s.L["playoff_byes"]
     sd_ = [order[:, k] for k in range(P_)]
