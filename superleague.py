@@ -1143,6 +1143,14 @@ def match_history(s, T, TEAM, path, now=None):
                 for r in rows_: fh.write("|".join(r) + "\n")
     return rows_
 
+def asof(d, k):
+    """A rebuilt past state only sees what was known then: Sleeper projections up to week k (that week's pregame numbers)
+    and NFL results before week k. Without this, a rebuilt week would know later injuries and roles (hindsight)."""
+    d["SP"] = {w: v for w, v in (d.get("SP") or {}).items() if w <= k}
+    np_ = d.get("NP") or {}; d["NP"] = type(np_)(np_.default_factory) if isinstance(np_, defaultdict) else {}
+    d["NP"].update({w: v for w, v in np_.items() if w < k})
+    return d
+
 def prev_week(s, T):
     """Standings rank and playoff odds as they stood one week earlier, so the site can show movement."""
     if len(s.weeks) < 2: return None
@@ -1171,7 +1179,7 @@ def odds_at(s, T, k, sims=200000):
     nw = k + 1
     d["rost"] = ({r: [i for i, _ in s.W[nw][r]["S"] + s.W[nw][r]["B"] if i != "0"] for r in s.R} if nw in s.W else dict(s.rost))
     d["tx"] = [t for t in s.tx if t["w"] <= k]
-    s0 = Ctx(d)
+    s0 = Ctx(asof(d, k + 1))
     TEAM0, _, wl0, _ = projections(s0, T)
     return simulate(s0, TEAM0, wl0, sims=sims)[0]
 
@@ -1335,6 +1343,31 @@ def clinch_history(s):
             if best[i] > P_: d.setdefault("out", k)
     return out
 
+LONG_OUT = ("IR", "PUP", "Sus", "NA", "DNR")
+
+def playoff_strength(s, w=None):
+    """How good each team is for a playoff game that isn't this week's (simulate gives this week's game its own projected
+    lineup, like any regular-season game), measured the same way all season: each player's average
+    Sleeper pregame projection over the last three weeks plus the coming one (weeks he was projected to play), then the
+    team's best legal lineup: no single week's matchups or one-week absence can swing it, and the method never changes
+    when the regular season ends. Players on IR / PUP / suspended right now count as zero in live builds (a rebuilt
+    past week can't know who was on IR then, so it goes by the projections alone)."""
+    SP = getattr(s, "SP", None) or {}
+    if not SP: return None
+    nxt = getattr(s, "nxt", None) or ((max(s.weeks) + 1) if s.weeks else 1)
+    win = [x for x in range(nxt - 3, nxt + 1) if x in SP]
+    if not win: return None
+    live = getattr(s, "LIVE", None) is not None
+    out = {}
+    for r in s.R:
+        pl = []
+        for i in s.rost.get(r, []):
+            if live and (s.PL.get(i, {}).get("inj") or "") in LONG_OUT: continue
+            v = [SP[x][i] for x in win if SP[x].get(i, 0) > 0]
+            if v: pl.append((i, s.pos(i), sum(v) / len(v)))
+        out[r] = s.best(pl)[0]
+    return out
+
 def simulate(s, TEAM, weeks_left, sims=None, joint=False, ps=None):
     R = s.R; idx = {r: n for n, r in enumerate(R)}; N = sims or CONFIG["sims"]; rng = np.random.default_rng(CONFIG["seed"]); jw = []
     W0, PF0, _ = s.record(); W = np.tile(np.array([W0[r] for r in R], float), (N, 1)); PF = np.tile(np.array([PF0[r] for r in R], float), (N, 1))
@@ -1352,12 +1385,19 @@ def simulate(s, TEAM, weeks_left, sims=None, joint=False, ps=None):
     # weeks), averaged over all of them. Built before any live scoring, so a week in progress uses its pre-game projection.
     pw_ = weeks_left or sorted({w for (w, _r) in TEAM if (w, R[0]) in TEAM and all((w, r) in TEAM for r in R)})   # after the regular season: the playoff weeks' own projections
     mu = np.array([np.mean([TEAM[(w, r)]["full"] for w in pw_]) for r in R]); sd = np.array([np.mean([TEAM[(w, r)]["fsd"] for w in pw_]) for r in R])
-    if ps is not None: mu = np.array([ps[r] for r in R])          # playoff strength given from outside (experiments / a different method)
-    g = lambda t: mu[t] + rng.normal(size=N) * sd[t]; play = lambda a, b: np.where(g(a) > g(b), a, b)
     P_, B_ = s.L["playoff_teams"], s.L["playoff_byes"]
+    PSw = int(s.L.get("playoff_week_start", s.L["regular_season_weeks"] + 1))
+    MU = {}
+    for w_ in (PSw, PSw + 1, PSw + 2):          # each round's strength (see playoff_strength); the old one-number method only as a fallback
+        nxt_ = getattr(s, "nxt", None)
+        if ps == "new" and w_ == nxt_ and all((w_, r) in TEAM for r in R):          # this week's game: its own projected lineup, exactly like a regular-season game
+            MU[w_] = np.array([TEAM[(w_, r)]["mu"] for r in R]); continue
+        p_ = None if ps in (None, "old") else (playoff_strength(s, w_) if ps == "new" else ps)      # None/"old": the current method; "new": the all-season form method (not switched on yet)
+        MU[w_] = np.array([p_[r] for r in R]) if p_ else mu
+    g = lambda t, w_: MU[w_][t] + rng.normal(size=N) * sd[t]
+    def play(a, b, w_=PSw): return np.where(g(a, w_) > g(b, w_), a, b)
     sd_ = [order[:, k] for k in range(P_)]
     # bracket: top B_ seeds bye; remaining seeds play high vs low; bye seeds meet the lowest remaining
-    PSw = int(s.L.get("playoff_week_start", s.L["regular_season_weeks"] + 1))
     def done_(w, x, y):          # a playoff game already played: its real winner in every sim (seeds are final by then, so x and y are fixed)
         g_ = s.G.get(w) if w in getattr(s, "pweeks", []) else None
         if g_ is None: return None
@@ -1366,7 +1406,7 @@ def simulate(s, TEAM, weeks_left, sims=None, joint=False, ps=None):
         return np.full(N, x[0] if g_["scores"][a_] >= g_["scores"][b_] else y[0])
     def play2(w, x, y):
         f_ = done_(w, x, y) if (len(set(x)) == 1 and len(set(y)) == 1) else None
-        return f_ if f_ is not None else play(x, y)
+        return f_ if f_ is not None else play(x, y, w)
     if P_ == 6 and B_ == 2:
         q1 = play2(PSw, sd_[3], sd_[4]); q2 = play2(PSw, sd_[2], sd_[5]); f1 = play2(PSw + 1, sd_[0], q1); f2 = play2(PSw + 1, sd_[1], q2); ch = play2(PSw + 2, f1, f2)
     else:
@@ -1403,7 +1443,7 @@ def odds_cond(s, T, k, sims=120000):
         if w >= k: d["fut"][w] = [tuple(p) for p in s.G[w]["pairs"]]
     d["rost"] = ({r: [i for i, _ in s.W[k][r]["S"] + s.W[k][r]["B"] if i != "0"] for r in s.R} if k in s.W else dict(s.rost))
     d["tx"] = [t_ for t_ in s.tx if t_["w"] < k]
-    s0 = Ctx(d)
+    s0 = Ctx(asof(d, k))
     TEAM0, _, wl0, _ = projections(s0, T)
     if not wl0 or wl0[0] != k: return None
     return simulate(s0, TEAM0, wl0, sims=sims, joint=True)[4]
@@ -1429,7 +1469,7 @@ def title_leverage(s, T, path, sims=40000):
         d["rost"] = {r: [i for i, _ in s.W[k][r]["S"] + s.W[k][r]["B"] if i != "0"] for r in s.R}
         d["tx"] = [t_ for t_ in s.tx if t_["w"] < k]
         try:
-            s0 = Ctx(d); TEAM0, _, wl0, _ = projections(s0, T)
+            s0 = Ctx(asof(d, k)); TEAM0, _, wl0, _ = projections(s0, T)
             if not wl0 or wl0[0] != k: continue
             for x in simulate(s0, TEAM0, wl0, sims=sims)[3]:
                 if x["w"] == k: have[(k, x["r"])] = (x["ti_w"], x["ti_l"], x["po_w"], x["po_l"]); new = True

@@ -69,6 +69,7 @@ def analyze(s):
     for key, D in S.items():
         R = [r for r in s.R if len(D[r]) >= 3]
         groups = [np.asarray(D[r], float) for r in R]
+        if not groups: continue          # too early in the season for any manager to have 3 weeks: nothing to test yet
         allv = np.concatenate(groups); gm = float(allv.mean())
         p_all = float(stats.ttest_1samp(allv, 0.0).pvalue) if allv.std() > 0 else 1.0
         p_mgr = float(stats.f_oneway(*groups).pvalue) if len(groups) > 1 else 1.0
