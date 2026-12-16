@@ -5158,12 +5158,42 @@ class Site:
 
     def play_impacts(s_):
         """Every scoring play of every finished game, with what it did: WPA, the change in the team's chance to win that matchup, and
-        CPA, the title odds it added (WPA times what the game was worth: title odds with a win minus with a loss, as of that week's start).
+        CPA, the title odds it added (WPA times what the game was worth at that moment: title odds with a win minus with a loss, given
+        where every other game that week stood right then).
         The clock running and projection changes between plays are left out; nobody gets credit for those.
         One row per team per play: (w, team, opp, game_url, when, quarter/clock text, play text, [(pid, pts)], wpa, cpa)."""
         if getattr(s_, "_pimp", None) is not None: return s_._pimp
         s = s_.s; out = []; TL = getattr(s, "tlev", None) or {}; cred = {}
         reg = s.L.get("regular_season_weeks", 14)
+        OC = getattr(s, "ocond", None) or {}; SER = {}
+        def ser_(w, x, y):          # a game's win chance over time: [(time, chance first team wins)], pregame first
+            if (w, x, y) not in SER:
+                pts_ = s_.wp_series(w, x, y) or []; SER[(w, x, y)] = [(q[2], q[1]) for q in pts_ if len(q) > 2 and q[0] == "·" and hasattr(q[2], "year")]
+                pre_ = next((q[1] for q in pts_ if isinstance(q[1], float)), 0.5); SER[(w, x, y)].insert(0, (None, pre_))
+            return SER[(w, x, y)]
+        def p_at(w, x, y, t):
+            v = None
+            for tt, pp in ser_(w, x, y):
+                if tt is None or (t is not None and tt <= t): v = pp
+                else: break
+            return 0.5 if v is None else v
+        def live_lev(w, r, t):
+            """What this game was worth to r's title odds at that moment: title odds if r wins minus if r loses, with every other
+            game that week weighted by where it stood right then (finished ones count as decided)."""
+            c = OC.get(w)
+            if not c or not c.get("O"): return None
+            gl = c["games"]; me = next((j for j, (x, y) in enumerate(gl) if r in (x, y)), None)
+            if me is None: return None
+            oth = {j: p_at(w, x, y, t) for j, (x, y) in enumerate(gl) if j != me}
+            tw = tl_ = 0.0; ww = wl = 0.0
+            for code, O in c["O"].items():
+                pr = 1.0
+                for j, pj in oth.items(): pr *= pj if (code >> j) & 1 else 1 - pj
+                if pr < 1e-12: continue
+                won = bool((code >> me) & 1) == (gl[me][0] == r)
+                if won: tw += pr * O[r][2]; ww += pr
+                else: tl_ += pr * O[r][2]; wl += pr
+            return (tw / ww if ww else 0.0) - (tl_ / wl if wl else 0.0)
         e_txt = lambda ev: max(ev, key=lambda e: max(abs(q[2]) for q in e["who"]))["txt"] or ""
         for w, a, b, _ in s_.games:
             if (w > s.last and (w != s.nxt or (min(a, b), max(a, b)) not in {(min(k), max(k)) for k in s_.decided_live()})) or w > reg: continue   # finished games only
@@ -5183,8 +5213,10 @@ class Site:
                             if q[1] == sd: who[q[0]] = who.get(q[0], 0.0) + q[2]
                     if not who: continue
                     g = dp if sd == 0 else -dp
-                    lv = TL.get((w, r)) or TL.get((w + 1, r)) or TL.get((2, r))     # Week 1 has no earlier state to start from: Week 2's stands in
-                    lev = (lv[0] - lv[1]) if lv else 0.0
+                    lev = live_lev(w, r, x[2] if hasattr(x[2], "year") else None)
+                    if lev is None:
+                        lv = TL.get((w, r)) or TL.get((w + 1, r)) or TL.get((2, r))
+                        lev = (lv[0] - lv[1]) if lv else 0.0
                     tw = sum(abs(v) for v in who.values()) or 1.0
                     for pid, v in who.items():                                # each player's share of the swing, by his share of the points
                         c = cred.setdefault((w, r, pid), [0.0, 0.0]); c[0] += g * abs(v) / tw; c[1] += g * lev * abs(v) / tw

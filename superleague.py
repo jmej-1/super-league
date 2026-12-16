@@ -1650,10 +1650,17 @@ def main():
     except Exception as ex: print("stake_snap", ex)
     s.ohist = odds_history(s, T, SIM, os.path.join(D, "odds_log.txt"))
     s.ocond = {}                  # play-by-play odds tracker: each tracked week's conditional odds table
+    occ_p = os.path.join(D, "odds_cond.json"); occ_new = False
+    try: OCC = {int(k): dict(games=[tuple(g) for g in v["games"]], O={int(c): {int(r): tuple(x) for r, x in o.items()} for c, o in v["O"].items()}) for k, v in json.load(open(occ_p)).items()} if os.path.exists(occ_p) else {}
+    except Exception: OCC = {}
     for k in sorted({int(x[0][1:].split()[0].replace("-W", "")) for x in s.ohist if x[0].startswith("W")} | {s.nxt}):
         if k in s.weeks or k == s.nxt:
+            if k in OCC and k < s.nxt: s.ocond[k] = OCC[k]; continue          # a finished week's table never changes: computed once, then read
             try: s.ocond[k] = odds_cond(s, T, k)
-            except Exception as ex: print("odds_cond", k, ex)
+            except Exception as ex: print("odds_cond", k, ex); continue
+            if s.ocond[k] and k < s.nxt: OCC[k] = s.ocond[k]; occ_new = True
+    if occ_new:
+        with open(occ_p, "w") as f: json.dump({str(k): dict(games=v["games"], O={str(c): {str(r): [round(float(z), 5) for z in x] for r, x in o.items()} for c, o in v["O"].items()}) for k, v in sorted(OCC.items())}, f, separators=(",", ":"))
     s.tlev = title_leverage(s, T, os.path.join(D, "title_lev.txt"))
     s.mlog = match_history(s, T, TEAM, os.path.join(D, "match_log.txt"))
     s.livewp = live_history(s, T, TEAM, os.path.join(D, "live_wp.txt"))
