@@ -230,7 +230,7 @@ class Ctx:
     def __init__(s, d):
         s.__dict__.update(d)
         s.R = sorted(s.M)
-        s.last = max(s.weeks); s.nxt = max(list(s.weeks) + list(getattr(s, "pweeks", []))) + 1     # last: regular season; nxt: the next week to play, playoffs included
+        s.last = max(s.weeks, default=0); s.nxt = max(list(s.weeks) + list(getattr(s, "pweeks", [])), default=0) + 1     # last: regular season; nxt: the next week to play, playoffs included
         s.pos = lambda i: s.PL.get(i, {}).get("pos") or "DEF"
         s.nm = lambda i: (i + " DEF") if not i.isdigit() else s.PL.get(i, {}).get("name", "#" + i) + (" (R)" if s.PL.get(i, {}).get("rook_now") else "")     # only the current rookies: "Name (R)"
         s.slots = [s.L["flex"] if x == "FLEX" else {x} for x in s.L["lineup"]]
@@ -1186,8 +1186,7 @@ def odds_at(s, T, k, sims=200000):
     d["fut"] = dict(s.fut)
     for w in s.weeks:
         if w > k: d["fut"][w] = [tuple(p) for p in s.G[w]["pairs"]]
-    nw = k + 1
-    d["rost"] = ({r: [i for i, _ in s.W[nw][r]["S"] + s.W[nw][r]["B"] if i != "0"] for r in s.R} if nw in s.W else dict(s.rost))
+    d["rost"] = {r: [i for i, _ in s.W[k][r]["S"] + s.W[k][r]["B"] if i != "0"] for r in s.R}      # the rosters as that week's games ended: no later pickups or trades
     d["tx"] = [t for t in s.tx if t["w"] <= k]
     s0 = Ctx(asof(d, k + 1))
     TEAM0, _, wl0, _ = projections(s0, tune_asof(s0, T))
