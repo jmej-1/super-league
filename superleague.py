@@ -963,7 +963,7 @@ def projections(s, T, rost=None):
     s.tend = _TD.analyze(s); TADJ = {r: _TD.mean_adjust(s.tend, r) for r in s.R}; s.tadj = TADJ
     TEAM = {}; LEAVE = leave_rates(s); s.leave = LEAVE
     PS_ = int(s.L.get("playoff_week_start", s.L["regular_season_weeks"] + 1))
-    tw_ = weeks_left or [w for w in range(max(s.nxt, PS_), PS_ + 3)]      # regular season over: project the playoff weeks still to come
+    tw_ = list(weeks_left) + [w for w in range(max(s.nxt, PS_), PS_ + 3)]      # every week still to come, playoff weeks included, projected the same way
     for w in tw_:
         RP = {}
         for p in POSLIST:
@@ -1387,13 +1387,13 @@ def simulate(s, TEAM, weeks_left, sims=None, joint=False, ps=None):
     mu = np.array([np.mean([TEAM[(w, r)]["full"] for w in pw_]) for r in R]); sd = np.array([np.mean([TEAM[(w, r)]["fsd"] for w in pw_]) for r in R])
     P_, B_ = s.L["playoff_teams"], s.L["playoff_byes"]
     PSw = int(s.L.get("playoff_week_start", s.L["regular_season_weeks"] + 1))
-    MU = {}
+    MU = {}; SDw = {}
     for w_ in (PSw, PSw + 1, PSw + 2):          # each round's strength (see playoff_strength); the old one-number method only as a fallback
-        if ps in (None, "new") and not weeks_left and all((w_, r) in TEAM for r in R):
-            MU[w_] = np.array([TEAM[(w_, r)]["mu"] for r in R]); continue          # the field is set: every round uses that week's own projected lineups (the real path)
-        p_ = None if ps == "old" else (playoff_strength(s, w_) if ps in (None, "new") else ps)      # default: the one all-season method; "old": the pre-fix method, kept for comparison
+        if ps is None and all((w_, r) in TEAM for r in R):          # a playoff week is projected exactly like any regular-season week still to come
+            MU[w_] = np.array([TEAM[(w_, r)]["mu"] for r in R]); SDw[w_] = np.array([TEAM[(w_, r)]["sd"] for r in R]); continue
+        p_ = None if ps == "old" else (playoff_strength(s, w_) if ps == "new" else ps)
         MU[w_] = np.array([p_[r] for r in R]) if p_ else mu
-    g = lambda t, w_: MU[w_][t] + rng.normal(size=N) * sd[t]
+    g = lambda t, w_: MU[w_][t] + rng.normal(size=N) * SDw.get(w_, sd)[t]
     def play(a, b, w_=PSw): return np.where(g(a, w_) > g(b, w_), a, b)
     sd_ = [order[:, k] for k in range(P_)]
     # bracket: top B_ seeds bye; remaining seeds play high vs low; bye seeds meet the lowest remaining
