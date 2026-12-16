@@ -584,7 +584,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .aw ol{list-style:none;margin:0;padding:0;background:var(--paper)}
 .aw li{display:grid;grid-template-columns:24px 36px 1fr auto;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--rule)}
 .aw li .rk{font-size:15px} .aw li .v{font:800 19px var(--disp);white-space:nowrap} .aw li small{color:var(--mute);font-size:13px}
-.aw li a{text-decoration:none;min-width:0} .aw li.lead{box-shadow:inset 4px 0 0 var(--flag);background:#fff}.hwar i{display:block;font-style:normal;font:700 12px var(--body);color:#B8C2D6;margin-top:3px}.hwar.hw1 b{color:#F2CF5B;text-shadow:0 0 18px rgba(242,207,91,.45)}.hwar.hw1 i{color:#F2CF5B}.hwar.hw2 i{color:#E8C55A}.hwar.hw0 b{color:#E08A7A}.hwar.hw0 i{color:#E08A7A}.awm{border-color:rgba(255,255,255,.35);color:#E6EAF2;background:rgba(255,255,255,.05)}.awm b{color:#fff}.phero.ptier1{background:radial-gradient(120% 90% at 12% 0%,rgba(201,162,39,.22),transparent 55%),var(--field,#0b1a3a);box-shadow:inset 0 -3px 0 #C9A227}.phero.ptier1 .jers{box-shadow:0 0 0 3px #C9A227,0 10px 30px rgba(201,162,39,.35)}.phero.ptier2{box-shadow:inset 0 -2px 0 rgba(201,162,39,.55)}.phero.ptier0 .jers{filter:saturate(.55)}.awl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.awc{display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;border:1.5px solid #C9A227;border-radius:999px;color:#E8C55A;font:700 14px/1.1 var(--body);text-decoration:none;background:rgba(201,162,39,.08)}.awc svg{width:15px;height:15px;flex:none}.awc:hover,.awc:focus-visible{background:rgba(201,162,39,.2)}@media(max-width:600px){.awc{font-size:13px;padding:5px 10px 5px 8px}}.aw-g{margin:36px 0}.aw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}.aw-s{background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:18px 18px 12px;display:flex;flex-direction:column}.aw-s.won{border-top:4px solid #C9A227}.aw-s header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.aw-s h3{margin:0;font:800 24px/1.1 var(--disp)}.aw-in{font:700 11px var(--body);color:#7A5E00;background:#FBF1CF;border:1px solid #E8D48A;border-radius:999px;padding:3px 8px}.aw-w{margin:6px 0 10px;color:var(--mute);font-size:14px;line-height:1.4}.aw-lab{margin:0 0 6px;font:700 12px var(--body);color:var(--mute)}.pod{list-style:none;margin:0;padding:0}.pod li{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #EEF0F4}.pod .pk{font:800 16px var(--disp);color:var(--mute);text-align:center}.pod .pn{color:var(--ink);text-decoration:none;min-width:0}.pod .pn b{display:block;font-size:15px}.pod .pn small{display:block;color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pod .pv{font:700 15px var(--body);font-variant-numeric:tabular-nums;white-space:nowrap}.pod .pd1{padding:12px 0}.pod .pd1 .pk{background:#C9A227;color:#0B1A3A;border-radius:6px;padding:3px 0}.pod .pd1 .pn b{font-size:18px}.pod .pd1 .pv{color:#8A6A00;font-size:17px}.pod .pd2 .pk{color:#8A94A6}.pod .pd3 .pk{color:#A9744A}.aw-last{margin:8px 0 0;font-size:13px;color:var(--mute)}.aw-h{margin-top:auto;padding-top:10px}.aw-h summary{cursor:pointer;font:700 13px var(--body);color:var(--ink)}.aw-h table{width:100%;margin-top:8px;font-size:13px;border-collapse:collapse}.aw-h th{text-align:left;color:var(--mute);font-weight:600;padding:4px}.aw-h td{padding:5px 4px;border-top:1px solid #EEF0F4}.aw-h .hy{font-weight:700}.wtag{margin-left:8px;font:700 11px/1 var(--ui,inherit);padding:3px 6px;border-radius:4px;background:#C9A227;color:#0B1A3A;vertical-align:2px}.aw li.won>a>b:after{content:'Winner';margin-left:8px;font:700 11px/1 var(--ui,inherit);letter-spacing:.02em;padding:3px 6px;border-radius:4px;background:#C9A227;color:#0B1A3A;vertical-align:2px} .aw .unit{color:var(--ink)}
+.aw li a{text-decoration:none;min-width:0} .aw li.lead{box-shadow:inset 4px 0 0 var(--flag);background:#fff}.hwl{align-self:flex-end;font:600 12px var(--body);color:#8E9AB3;padding-bottom:4px}.hwar i{display:block;font-style:normal;font:700 12px var(--body);color:#B8C2D6;margin-top:3px}.hwar.hw1 b{color:#F2CF5B;text-shadow:0 0 18px rgba(242,207,91,.45)}.hwar.hw1 i{color:#F2CF5B}.hwar.hw2 i{color:#E8C55A}.hwar.hw0 b{color:#E08A7A}.hwar.hw0 i{color:#E08A7A}.awm{border-color:rgba(255,255,255,.35);color:#E6EAF2;background:rgba(255,255,255,.05)}.awm b{color:#fff}.phero.ptier1{background:radial-gradient(120% 90% at 12% 0%,rgba(201,162,39,.22),transparent 55%),var(--field,#0b1a3a);box-shadow:inset 0 -3px 0 #C9A227}.phero.ptier1 .jers{box-shadow:0 0 0 3px #C9A227,0 10px 30px rgba(201,162,39,.35)}.phero.ptier2{box-shadow:inset 0 -2px 0 rgba(201,162,39,.55)}.phero.ptier0 .jers{filter:saturate(.55)}.awl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.awc{display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;border:1.5px solid #C9A227;border-radius:999px;color:#E8C55A;font:700 14px/1.1 var(--body);text-decoration:none;background:rgba(201,162,39,.08)}.awc svg{width:15px;height:15px;flex:none}.awc:hover,.awc:focus-visible{background:rgba(201,162,39,.2)}@media(max-width:600px){.awc{font-size:13px;padding:5px 10px 5px 8px}}.aw-g{margin:36px 0}.aw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}.aw-s{background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:18px 18px 12px;display:flex;flex-direction:column}.aw-s.won{border-top:4px solid #C9A227}.aw-s header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.aw-s h3{margin:0;font:800 24px/1.1 var(--disp)}.aw-in{font:700 11px var(--body);color:#7A5E00;background:#FBF1CF;border:1px solid #E8D48A;border-radius:999px;padding:3px 8px}.aw-w{margin:6px 0 10px;color:var(--mute);font-size:14px;line-height:1.4}.aw-lab{margin:0 0 6px;font:700 12px var(--body);color:var(--mute)}.pod{list-style:none;margin:0;padding:0}.pod li{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #EEF0F4}.pod .pk{font:800 16px var(--disp);color:var(--mute);text-align:center}.pod .pn{color:var(--ink);text-decoration:none;min-width:0}.pod .pn b{display:block;font-size:15px}.pod .pn small{display:block;color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pod .pv{font:700 15px var(--body);font-variant-numeric:tabular-nums;white-space:nowrap}.pod .pd1{padding:12px 0}.pod .pd1 .pk{background:#C9A227;color:#0B1A3A;border-radius:6px;padding:3px 0}.pod .pd1 .pn b{font-size:18px}.pod .pd1 .pv{color:#8A6A00;font-size:17px}.pod .pd2 .pk{color:#8A94A6}.pod .pd3 .pk{color:#A9744A}.aw-last{margin:8px 0 0;font-size:13px;color:var(--mute)}.aw-h{margin-top:auto;padding-top:10px}.aw-h summary{cursor:pointer;font:700 13px var(--body);color:var(--ink)}.aw-h table{width:100%;margin-top:8px;font-size:13px;border-collapse:collapse}.aw-h th{text-align:left;color:var(--mute);font-weight:600;padding:4px}.aw-h td{padding:5px 4px;border-top:1px solid #EEF0F4}.aw-h .hy{font-weight:700}.brk{display:grid;grid-template-columns:repeat(3,minmax(250px,1fr));gap:22px;align-items:start;margin-top:10px}.brk.con{grid-template-columns:repeat(2,minmax(250px,1fr));max-width:720px}.bcol{display:flex;flex-direction:column;gap:14px;justify-content:space-around}.bch{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:6px}.bch b{font:800 22px var(--disp)}.bch small{color:var(--mute);font-size:13px}.pbbx{display:block;text-align:left;background:#fff;border:1px solid #E3E7EE;border-left:4px solid #C9A227;border-radius:10px;text-decoration:none;color:var(--ink);overflow:hidden}a.pbbx:hover{box-shadow:0 4px 16px rgba(11,26,58,.1)}.pbbyebx{border-left-color:#0B1A3A;background:#F7F8FA}.pbbxh{display:flex;justify-content:space-between;align-items:center;font:700 11.5px var(--body);color:var(--mute);padding:7px 12px 2px}.pbbxlive{color:#B03A2E}.pbbxfin{color:var(--mute)}.pbbxr{display:grid;grid-template-columns:24px 26px 1fr auto;align-items:center;gap:8px;padding:8px 12px}.pbbxr+.pbbxr{border-top:1px solid #EEF0F4}.pbbxs{font:800 15px var(--disp);color:#8A6A00;text-align:center}.pbbxn{min-width:0;text-align:left;display:block;justify-self:stretch;align-items:flex-start}.pbbxn b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-family:var(--body)}.pbbxn small{display:block;color:var(--mute);font-size:12px}.pbbxv{font:800 18px var(--disp);font-variant-numeric:tabular-nums}.pbbxp{font:700 13px var(--body);color:var(--mute)}.pbbxr.w .pbbxn b,.pbbxr.w .pbbxv{color:#1E7B4A}.pbbxr.l{opacity:.55}.pbbxr.tbd .pbbxn{color:var(--mute);font-style:italic}.brh{margin:30px 0 2px;font:800 24px var(--disp)}@media(max-width:760px){.brk,.brk.con{grid-template-columns:1fr}}.wtag{margin-left:8px;font:700 11px/1 var(--ui,inherit);padding:3px 6px;border-radius:4px;background:#C9A227;color:#0B1A3A;vertical-align:2px}.aw li.won>a>b:after{content:'Winner';margin-left:8px;font:700 11px/1 var(--ui,inherit);letter-spacing:.02em;padding:3px 6px;border-radius:4px;background:#C9A227;color:#0B1A3A;vertical-align:2px} .aw .unit{color:var(--ink)}
 .aw ol{border-top:2px solid var(--ink)}
 .wplg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 0;font-size:12px;color:var(--mute)} .wplg span{display:inline-flex;align-items:center;gap:6px}
 .wplg .sw{width:16px;height:4px;border-radius:2px;display:inline-block} .wplg .swd{width:18px;height:0;border-top:2px dashed #9AA3B2;display:inline-block}
@@ -1279,6 +1279,50 @@ class Site:
         rest = [a for a in list(D) + list(H) if a not in seen]
         if rest: out += f'<section class="aw-g"><h2>More awards</h2><div class="aw-grid">{"".join(slot(a) for a in dict.fromkeys(rest))}</div></section>'
         return out
+
+    def bracket_full(s_, pre=""):
+        """The playoffs once the field is set: every round as real games (final scores, live scores, or each side's win chance),
+        the winners bracket and its placement games, then the consolation bracket."""
+        s = s_.s; RS = s.L["regular_season_weeks"]; PS = int(s.L.get("playoff_week_start", RS + 1))
+        BR = getattr(s, "bracket", {}) or {}; sd = s_.stand; SN = {r: k + 1 for k, r in enumerate(sd)}
+        def score(w, r):
+            if w in s.G and r in s.G[w]["scores"]: return s.G[w]["scores"][r], "final"
+            lv = s_.live_of(w, r) if s_.wk_live(w) else None
+            if lv: return round(sum(lv["played"].get(i, 0.0) for i in lv["starters"] if i != "0"), 2), "live"
+            return None, ""
+        def side(w, r, other, win_):
+            if r is None: return f'<div class="pbbxr tbd"><span class="pbbxs"></span><span></span><span class="pbbxn">{E(other or "To be decided")}</span></div>'
+            sc, st = score(w, r) if other is not None else (None, "")
+            if sc is not None: right = f'<span class="pbbxv">{fp(sc)}</span>'
+            elif other is not None:
+                try: pw = s_.win_p(s_.upcoming(w, r), s_.upcoming(w, other)); right = f'<span class="pbbxp">{pct(pw)}</span>'
+                except Exception: right = ""
+            else: right = '<span class="pbbxp">Bye</span>'
+            cls = " w" if win_ == r else (" l" if win_ is not None else "")
+            return (f'<div class="pbbxr{cls}"><span class="pbbxs">{SN[r]}</span>{s_.logo(r, pre, "lgs")}<span class="pbbxn"><b>{E(s_.TN(r))}</b><small>{E(s_.M[r])}</small></span>{right}</div>')
+        def box(w, a, b, lab, ta="", tb=""):
+            if a is not None and b is not None:
+                sa, st = score(w, a); sb, _ = score(w, b)
+                win_ = (a if sa >= sb else b) if st == "final" and sa is not None else None
+                tag = '<span class="pbbxlive">Live</span>' if st == "live" else ('<span class="pbbxfin">Final</span>' if st == "final" else "")
+                inner = side(w, a, b, win_) + side(w, b, a, win_)
+                return f'<a class="pbbx" href="{s_.gurl(w, a, b, pre)}"><div class="pbbxh">{E(lab)}{tag}</div>{inner}</a>'
+            return f'<div class="pbbx"><div class="pbbxh">{E(lab)}</div>{side(w, a, None, None) if a is not None else side(w, None, ta, None)}{side(w, b, None, None) if b is not None else side(w, None, tb, None)}</div>'
+        def bye(r): return f'<div class="pbbx pbbyebx"><div class="pbbxh">Bye</div>{side(PS, r, None, None)}</div>'
+        g = lambda w, k: (BR.get(w) or [None] * 6)[k] if len(BR.get(w) or []) > k else None
+        at = lambda k: sd[k - 1]
+        wc1, wc2 = g(PS, 1) or (at(4), at(5)), g(PS, 0) or (at(3), at(6))          # 4/5 feeds No. 1, 3/6 feeds No. 2
+        sf1, sf2, p5 = g(PS + 1, 0) or (at(1), None), g(PS + 1, 1) or (at(2), None), g(PS + 1, 2) or (None, None)
+        fin, p3 = g(PS + 2, 0) or (None, None), g(PS + 2, 1) or (None, None)
+        c1, c2 = g(PS, 2) or (at(7), at(10)), g(PS, 3) or (at(8), at(9))
+        p7, p9 = g(PS + 1, 3) or (None, None), g(PS + 1, 4) or (None, None)
+        col = lambda h, wk, body: f'<div class="bcol"><div class="bch"><b>{h}</b><small>Week {wk}</small></div>{body}</div>'
+        win = (col("Wild Card", PS, bye(at(1)) + box(PS, *wc1, "4 vs 5") + box(PS, *wc2, "3 vs 6") + bye(at(2)))
+               + col("Semifinals", PS + 1, box(PS + 1, *sf1, "Semifinal", "", "Winner of 4 vs 5") + box(PS + 1, *sf2, "Semifinal", "", "Winner of 3 vs 6") + box(PS + 1, *p5, "5th place", "Loser of 4 vs 5", "Loser of 3 vs 6"))
+               + col("Championship", PS + 2, box(PS + 2, *fin, "Championship", "Semifinal winner", "Semifinal winner") + box(PS + 2, *p3, "3rd place", "Semifinal loser", "Semifinal loser")))
+        con = (col("First round", PS, box(PS, *c1, "7 vs 10") + box(PS, *c2, "8 vs 9"))
+               + col("Placement", PS + 1, box(PS + 1, *p7, "7th place", "Winner of 7 vs 10", "Winner of 8 vs 9") + box(PS + 1, *p9, "9th place", "Loser of 7 vs 10", "Loser of 8 vs 9")))
+        return (f'<div class="brk">{win}</div><h3 class="brh">Consolation</h3><p class="note">Seeds 7 to 10. Wild Card week, then the 7th and 9th place games in Week {PS + 1}.</p><div class="brk con">{con}</div>')
 
     def post_book(s_, pre=""):
         """Record Book, postseason: the playoff bracket and the consolation bracket each keep their own records, apart from the
@@ -2548,6 +2592,27 @@ class Site:
                 else:
                     add("s_pfmake", -s_.PF[r], fp(s_.PF[r]), r, [r], u=u, x=rec)
                     add("s_pctmake", -s_.W0[r] / n, pct(s_.W0[r] / n), r, [r], u=u, x=rec)
+            # the odds tracker's extremes: the highest chance a team let go of, and the lowest one a team came back from
+            OL_ = os.path.join(os.path.dirname(s_.logo_dir), "odds_log.txt"); hi_ = {}; lo_ = {}
+            if os.path.exists(OL_):
+                for l_ in open(OL_):
+                    f_ = l_.rstrip("\n").split("|")
+                    if len(f_) < 7 or not f_[2].isdigit(): continue
+                    m_ = re.search(r"W(\d+)", f_[1])
+                    if not m_ or int(m_.group(1)) > RS_ or (f_[1].startswith("Pre-W") and int(m_.group(1)) > RS_): continue
+                    r_ = int(f_[2]); lab_ = f_[1]
+                    if f_[1].startswith("Pre-W") and int(m_.group(1)) > RS_: continue
+                    for j_, g_ in ((3, "po"), (4, "bye")):
+                        v_ = float(f_[j_])
+                        if v_ > hi_.get((r_, g_), (-1, ""))[0]: hi_[(r_, g_)] = (v_, lab_)
+                        if v_ < lo_.get((r_, g_), (2, ""))[0]: lo_[(r_, g_)] = (v_, lab_)
+            whn_ = lambda lb: ("during Week " + lb[1:].split(" ")[0]) if " " in lb else ("before Week " + lb[5:]) if lb.startswith("Pre-W") else ("after Week " + lb[1:])
+            B0_ = s.L["playoff_byes"]; byin = s_.stand[:B0_]
+            for r in s.R:
+                u = s_.turl(r, "") + f"#{yr}"
+                for g_, ins_, km_, kk_ in (("po", inn, "s_pomake", "s_pomiss"), ("bye", byin, "s_byemake", "s_byemiss")):
+                    if r in ins_ and (r, g_) in lo_: add(km_, -lo_[(r, g_)][0], pct(lo_[(r, g_)][0]), r, [r], u=u, x=whn_(lo_[(r, g_)][1]))
+                    if r not in ins_ and (r, g_) in hi_: add(kk_, hi_[(r, g_)][0], pct(hi_[(r, g_)][0]), r, [r], u=u, x=whn_(hi_[(r, g_)][1]))
         # ---- players
         med = {w: s.pos_median(w) for w in s.weeks}
         # season and career totals: league-wide = the player's whole season (every team he started for);
@@ -3152,6 +3217,8 @@ class Site:
         return F
 
     def site_pages(s_):
+        s = s_.s
+        if s.last >= s.L.get("regular_season_weeks", 14) and "playoffs" not in PRIMARY: globals()["PRIMARY"] = PRIMARY + ("playoffs",)     # playoff time: Playoffs joins the top row
         s = s_.s; F = s_.build_frags(); wk0 = s.nxt; pre = ""; out = s_.SIM[0]; nm = s_.pn; yr = s_.yr
         P = {}
         upd = datetime.date.today().strftime("%B %-d")
@@ -3273,7 +3340,7 @@ class Site:
                                    f'</main>{s_.footer(pre)}', pre, "standings")
         # playoffs: only the postseason. The bracket (projected until the field is set) and each team's chances round by round
         P["playoffs.html"] = page(f"Playoffs, Super League {yr}", s_.head("Playoffs", f"Weeks {pw0}-{pw0 + 2}") +
-            f'<main class="wrap"><section><h2>{"Bracket" if set_ else "Projected bracket"}</h2><div class="zkey"><span>{"" if set_ else "Each seed goes to the team most likely to finish there. "}Top {B_} get a bye, top {P_} make it</span></div>{bracket}</section>'
+            (f'<main class="wrap"><section><h2>Bracket</h2>{s_.bracket_full(pre)}</section>' if set_ else f'<main class="wrap"><section><h2>Projected bracket</h2><div class="zkey"><span>Each seed goes to the team most likely to finish there. Top {B_} get a bye, top {P_} make it</span></div>{bracket}</section>') +
             f'<section><h2>Title odds</h2><div class="scroll wide"><table class="todds"><thead><tr><th></th><th>Team</th><th class="c">Record</th><th>Title</th><th>Final</th><th><span class="nmf">Semifinals</span><span class="nms">Semis</span></th><th>Bye</th><th><span class="nmf">Playoffs</span><span class="nms">PO</span></th></tr></thead><tbody>{orows}</tbody></table></div>'
             f'<p class="more"><a class="go" href="standings.html#tracker">How these odds moved all season</a></p></section>'
             f'</main>{s_.footer(pre)}', pre, "playoffs")
@@ -6666,7 +6733,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   window.addEventListener('hashchange',function(){ setTimeout(addGameRecords,30); }); setTimeout(addGameRecords,80);
   // good, bad or neither, for the person holding it: a green or red edge on every held record, so a page full of records reads at a glance
   var RNEU=/^$/,
-      RBAD=/^(Worst|Fewest|Lowest score|Longest losing|Longest winless|Most losses|Most no-show|Most points against|Most points short|Most weekly low|Unluckiest|Biggest lead blown|Highest win chance lost|Earliest elimination|Costliest|Most points to miss|Best record to miss|Most bench points|Least exciting)/;
+      RBAD=/^(Worst|Fewest|Lowest score|Longest losing|Longest winless|Most losses|Most no-show|Most points against|Most points short|Most weekly low|Unluckiest|Biggest lead blown|Highest win chance lost|Earliest elimination|Costliest|Most points to miss|Best record to miss|Highest playoff odds to miss|Highest bye odds to miss|Most bench points|Least exciting)/;
   function rtone(t,pl){ t=String(t||'');      // best is a high and worst is a low, for everyone
     if(/^(Best|Worst) (call to|start\/sit calls on)/.test(t)) return 'rc';      // a lineup call on a player is the manager's decision, not his play: its own group
     return RNEU.test(t)?'rn':RBAD.test(t)?'rb':'rg'; }
@@ -6740,11 +6807,12 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var yrl=function(ex){ return ex===0?'Rookie':ord(ex+1)+' year'; };
     var off_=0, ag_=d.ag!=null?d.ag-off_:null, ex_=d.ex!=null?d.ex-off_:null, rkp=prank(id,yr||null), rko=prank(id,yr||null,1), rlk='#/players/'+d.p+'/pts/'+id;
     var hs=(ag_!=null?'<span><b>'+ag_+'</b>age</span>':'')+(ex_!=null&&ex_>=0?'<span><b>'+(ex_===0?'R':(ex_+1))+'</b>NFL year</span>':'')
-      +(function(){ var wo=prank(id,yr||null,1,3);    // the one rank up top: WAR against every player (position ranks live in the strips below)
+      +(function(){ var wo=prank(id,yr||null,1,3), wp=prank(id,yr||null,0,3);    // two ranks up top, both by WAR: among every player, and at his position
         if(!wo) return '';
         var tw=T[3], tag=wo<=5?'Top 5 player':wo<=10?'Top 10 player':wo<=25?'Top 25 player':tw<0?'Below replacement':'';
         WO_=wo; WT_=tw;
-        return '<a class="hrank hwar'+(wo<=10?' hw1':wo<=25?' hw2':tw<0?' hw0':'')+'" href="#/players/All/war/'+id+'"><b>#'+wo+'</b>WAR overall'+(tag?'<i>'+tag+'</i>':'')+'</a>'; })();
+        return '<a class="hrank hwar'+(wo<=10?' hw1':wo<=25?' hw2':tw<0?' hw0':'')+'" href="#/players/All/war/'+id+'"><b>#'+wo+'</b>overall WAR'+(tag?'<i>'+tag+'</i>':'')+'</a>'
+          +(wp?'<a class="hrank hwar" href="#/players/'+d.p+'/war/'+id+'"><b>'+wp+'</b>'+d.p+' WAR</a>':''); })();
     // honors: awards, then MVP counts. A decorated player shows it before anything else
     var AW=awl(id,yr), hon=AW?AW.replace('</div>',''):'<div class="awl">';
     if(nmv) hon+='<span class="awc awm"><b>'+nmv+'x</b> Weekly MVP</span>';
@@ -6885,7 +6953,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   window.addEventListener('scroll',function(){tipEl.hidden=true;},{passive:true}); window.addEventListener('hashchange',function(){tipEl.hidden=true;});
   var BOOK={team:[['Single game',[['g_high','Highest score'],['g_low','Lowest score'],['g_hiloss','Highest score in a loss'],['g_lowin','Lowest score in a win'],['g_comb','Most combined points'],['g_comblo','Fewest combined points'],['g_bentot','Most bench points'],['g_blow','Biggest blowout'],['g_close','Closest game'],['g_upset','Biggest upset'],['g_down','Biggest deficit overcome'],['g_blown','Biggest lead blown'],['g_improb','Lowest win chance overcome'],['g_choke','Highest win chance lost'],['g_excite','Most exciting game'],['g_dull','Least exciting game'],['g_flips','Most lead changes']]],
       ['Single play',[['t_ppts','Most points'],['t_wpa','Most win probability added'],['t_cpa','Most championship probability added']]],
-      ['Season',[['s_pct','Best record'],['s_pctlo','Worst record'],['s_wins','Most wins'],['s_wstreak','Longest win streak'],['s_lstreak','Longest losing streak'],['s_unbeat','Longest perfect start'],['s_winless','Longest winless start'],['s_pf','Most points'],['s_pflow','Fewest points'],['s_pa','Most points against'],['s_xw','Most xWins'],['s_clinch','Earliest playoff clinch'],['s_byecl','Earliest bye clinch'],['s_topcl','Earliest No. 1 seed clinch'],['s_elim','Earliest elimination'],['s_pfmiss','Most points to miss the playoffs'],['s_pfmake','Fewest points to make the playoffs'],['s_pctmiss','Best record to miss the playoffs'],['s_pctmake','Worst record to make the playoffs'],['s_lucky','Luckiest'],['s_unlucky','Unluckiest'],['s_bentot','Most bench points']],1],
+      ['Season',[['s_pct','Best record'],['s_pctlo','Worst record'],['s_wins','Most wins'],['s_wstreak','Longest win streak'],['s_lstreak','Longest losing streak'],['s_unbeat','Longest perfect start'],['s_winless','Longest winless start'],['s_pf','Most points'],['s_pflow','Fewest points'],['s_pa','Most points against'],['s_xw','Most xWins'],['s_clinch','Earliest playoff clinch'],['s_byecl','Earliest bye clinch'],['s_topcl','Earliest No. 1 seed clinch'],['s_elim','Earliest elimination'],['s_pfmiss','Most points to miss the playoffs'],['s_pfmake','Fewest points to make the playoffs'],['s_pctmiss','Best record to miss the playoffs'],['s_pctmake','Worst record to make the playoffs'],['s_pomiss','Highest playoff odds to miss the playoffs'],['s_pomake','Lowest playoff odds to make the playoffs'],['s_byemiss','Highest bye odds to miss a bye'],['s_byemake','Lowest bye odds to get a bye'],['s_lucky','Luckiest'],['s_unlucky','Unluckiest'],['s_bentot','Most bench points']],1],
       ['All-time',[['c_s_pct','Best win %'],['c_s_pctlo','Worst win %'],['c_s_wins','Most wins'],['c_s_wstreak','Longest win streak'],['c_s_lstreak','Longest losing streak'],['c_s_unbeat','Longest perfect start'],['c_s_winless','Longest winless start'],['c_s_pf','Most points'],['c_s_pflow','Fewest points'],['c_s_pa','Most points against'],['c_s_xw','Most xWins'],['c_s_lucky','Luckiest'],['c_s_unlucky','Unluckiest'],['c_s_bentot','Most bench points']],1,1]],
     player:[['Single game',[['p_start','Most points'],['p_startlo','Fewest points'],['p_pm','Best PAA'],['p_pmlo','Worst PAA'],['p_war1','Most WAR'],['p_war1lo','Fewest WAR'],['p_gwpa','Most win probability added'],['p_gcpa','Most championship probability added'],['p_bench','Most points on the bench']]],
       ['Single play',[['p_ppts','Most points'],['p_wpa','Most win probability added'],['p_cpa','Most championship probability added']]],
@@ -7111,6 +7179,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     function nice(ts){ var m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(ts); if(!m) return ts; var h=+m[4], ap=h<12?'AM':'PM'; h=h%12||12;
       return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+' '+(+m[3])+', '+h+':'+m[5]+' '+ap; }
     function draw(sec){ if(!window.OH||!OH.length) return; var n=OH.length, D=function(k){ return OH[k][2]; };
+      if(st.k!==2&&window.OHRS){ for(var q=0;q<OH.length;q++) if(OH[q][0]==='W'+OHRS) n=q+1; }     // the field is set: playoffs, bye and seed end with the regular season; title keeps going
       // x: each finished week is one step; every update in between sits evenly inside its step
       var anc=[]; for(var k=0;k<n;k++) if(wkEnd(OH[k][0])) anc.push(k); if(!anc.length||anc[0]!==0) anc.unshift(0);
       // inside a week: play-by-play points sit by time across the games; plain updates around them keep their order
@@ -7223,7 +7292,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if site is not None:
         import json as _json
         teams = {r: [site.TN(r), s.M[r]] for r in s.R}
-        pdata = ("<script>var TA=" + _json.dumps(site.ta_data(), separators=(",", ":")) + ";</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ta.js")).read() + "<script>var WKD=" + _json.dumps(site.week_data(), separators=(",", ":")) + ";var PD=" + _json.dumps(site.players_data(), separators=(",", ":")) + ";var AGV=" + _json.dumps(getattr(site, "_agv", {}), separators=(",", ":")) + ";var AGN=" + _json.dumps(getattr(site, "_agn", {}), separators=(",", ":")) + ";var PAW=" + _json.dumps(getattr(site, "_paw", {}), separators=(",", ":")) + ";var TM=" + _json.dumps(teams, separators=(",", ":")) + ";var WKN=" + _json.dumps({w: site.wlab(w) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var TMW=" + _json.dumps(site.names_js(), separators=(",", ":")) +
+        pdata = ("<script>var TA=" + _json.dumps(site.ta_data(), separators=(",", ":")) + ";</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ta.js")).read() + "<script>var WKD=" + _json.dumps(site.week_data(), separators=(",", ":")) + ";var PD=" + _json.dumps(site.players_data(), separators=(",", ":")) + ";var AGV=" + _json.dumps(getattr(site, "_agv", {}), separators=(",", ":")) + ";var AGN=" + _json.dumps(getattr(site, "_agn", {}), separators=(",", ":")) + ";var PAW=" + _json.dumps(getattr(site, "_paw", {}), separators=(",", ":")) + (";var OHRS=" + str(site.s.L.get("regular_season_weeks", 14)) if site.s.last >= site.s.L.get("regular_season_weeks", 14) else "") + ";var TM=" + _json.dumps(teams, separators=(",", ":")) + ";var WKN=" + _json.dumps({w: site.wlab(w) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var TMW=" + _json.dumps(site.names_js(), separators=(",", ":")) +
                  ";var NG=" + _json.dumps({n["slug"]: "game/w%s-%s-%s" % ((lambda w, a, b: (w, min(a, b), max(a, b)))(*(int(x) for x in n["game"].split("-")))) for n in site.news_list() if n.get("kind") not in ("feature", "cover") and n.get("game")}, separators=(",", ":")) + ";var SU=" + _json.dumps({**{n["url_old"]: n["slug"] for n in site.news_list() if n.get("url_old")}, **{n["url"]: n["slug"] for n in site.news_list() if n.get("url")}}, separators=(",", ":")) + ";var NFLN=" + _json.dumps({k: f"{NFL_CITY[k]} {NFL_NICK[k]}" for k in NFL_NICK if k in NFL_CITY}, separators=(",", ":")) + ";var NFLK=" + _json.dumps(NFL_NICK, separators=(",", ":")) + ";var OH=" + _json.dumps([[lab, ts, {str(r): [round(v[0], 4), round(v[1], 4), round(v[2], 4)] + ([round(v[3], 3)] if len(v) > 3 and v[3] is not None else []) for r, v in d.items()}] for lab, ts, d in site.oh_ext()], separators=(",", ":")) + ";var NWS=" + _json.dumps([[n["title"], n["slug"], n.get("week")] for n in site.news_list()], separators=(",", ":")) + ";var GOF=" + _json.dumps({str(w): {str(r): (g[1] if g[0] == r else g[0]) for (w_, r), g in site.game_of.items() if w_ == w} for w in sorted({k[0] for k in site.game_of})}, separators=(",", ":")) + ";var NSCH=" + _json.dumps(nfl_sched(s), separators=(",", ":")) + ";var YR=" + _json.dumps(str(site.yr)) + ";var BY=" + _json.dumps({t: 0 for t in NFL_NICK} | {t: w for w, ts in s.byes.items() for t in ts}) + ";</script>")
         chrome = first[first.index("<body>") + 6:first.index("</div></div></div>", first.index('class="top"')) + 18]
         chrome = re.sub(r' aria-current=page', '', chrome)
@@ -7276,6 +7345,10 @@ def bundle(files, s, logo_dir, font_dir, site=None):
             "Worst win %": "His fantasy team's record in weeks he started. No minimum; ties go to the player with more starts.",
             "Most weeks as the #1 at his position": "Weeks he outscored every other Super League starter at his position. Ties go to the player with fewer starts.",
             "Most wins": "Games his fantasy team won in weeks he started.",
+            "Highest playoff odds to miss the playoffs": "The best playoff chance a team had at any point in the regular season, for teams that missed. From the odds tracker.",
+            "Lowest playoff odds to make the playoffs": "The worst playoff chance a team had at any point in the regular season, for teams that made it. From the odds tracker.",
+            "Highest bye odds to miss a bye": "The best chance at a bye a team had at any point, for teams that didn't get one.",
+            "Lowest bye odds to get a bye": "The worst chance at a bye a team had at any point, for teams that got one.",
             "Most points per week on the bench": "Points scored while on a Super League bench, divided by weeks on a bench.",
             "Most improbable win": "The winner's lowest chance to win at any point in the game, rebuilt play by play from every NFL game that week.",
             "Lowest win chance overcome": "The winner's lowest chance to win at any point in the game, rebuilt play by play from every NFL game that week.",
