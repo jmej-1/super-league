@@ -7377,9 +7377,10 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       h+=heldRecords(id,d,yr);
       if((d.ns||[]).length) h+='<section><h2>Stories</h2><div class="ngrid">'+d.ns.map(function(n){ return '<a class="ncard" href="#/news/'+n[1]+'"><span class="kick">'+esc(n[3])+', Week '+n[2]+'</span><b>'+esc(n[0])+'</b></a>'; }).join('')+'</div></section>';
     }
-    h+='<section class="sladv" data-id="'+id+'" data-y="'+(yr||'')+'" data-pos="'+d.p+'"></section>';      // Advanced stats: tucked away at the bottom, closed until someone opens it
     h+='</main><footer><div class="wrap">Super League '+YR+'.</div></footer>';
     if(d.p==='DEF') h=h.split(/(<[^>]*>)/).map(function(x){ if(x.charAt(0)==='<'){ return x.replace(/(data-tip|title|aria-label)="([^"]*)"/g,function(m,k,v){return k+'="'+themify(v)+'"';}); } return themify(x); }).join('');   // a defense is a they
+    var adv_='<section class="sladv" data-id="'+id+'" data-y="'+(yr||'')+'" data-pos="'+d.p+'"></section>', si_=h.indexOf('<section><h2>Stories</h2>');     // Advanced stats: near the bottom, above Stories
+    h=si_>=0?h.slice(0,si_)+adv_+h.slice(si_):h.replace('</main><footer>',adv_+'</main><footer>');
     el.innerHTML=h; document.querySelector('.pg[data-p="player"]').setAttribute('data-t', d.n+(yr?' '+yr:'')+', Super League');
     if(window.SLadv) SLadv(el);
   }

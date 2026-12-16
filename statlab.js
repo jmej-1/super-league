@@ -98,7 +98,7 @@
 .sltb td.r,.sltb th.r{text-align:right}
 .sltb tr.hl td{background:#FFF6DC}
 .slnote{font:500 13px/1.5 var(--body);color:var(--mute);margin:8px 2px 0}
-.sladv{padding-top:28px}
+.sladvh{font:700 15px var(--body);color:var(--ink);margin:18px 0 8px}
 .sladvd>summary{cursor:pointer;list-style:none;font:600 14px var(--body);color:var(--mute);padding:10px 0;border-top:1px solid var(--rule);display:flex;align-items:center;gap:8px}
 .sladvd>summary::-webkit-details-marker{display:none}
 .sladvd>summary::before{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
@@ -531,30 +531,35 @@
     render(); }
 
   // ---------------------------------------------------------------- Advanced stats on a player page
+  // Only the league's own numbers (points, ranks, WAR, WPA...). Box scores are a search away anywhere else; they live in the Stat Lab.
+  var ADV=[['Fantasy',['fp','ppg','st','sfp','spg','bn','fa','mx','sd','rk','t1','t5','t12','t12r','pj','pjd']],['Value',['par','war','paa','wpa','cpa','clu','won','lost','wpct']]];
+  var ALLONLY=['st','sfp','spg','bn','fa'];
   window.SLadv=function(el){ var sec=el.querySelector('section.sladv'); if(!sec) return;
-    var id=sec.getAttribute('data-id'), y0=sec.getAttribute('data-y')||null, pos=sec.getAttribute('data-pos');
-    sec.innerHTML='<details class="sladvd"><summary>Advanced stats</summary><div class="sladvb"><p class="muted">Loading...</p></div></details>';
-    var dt=sec.querySelector('details'); dt.addEventListener('toggle',function(){ if(dt.open&&!dt._on){ dt._on=1; fill(); } });
+    var id=sec.getAttribute('data-id'), y0=sec.getAttribute('data-y')||null;
+    sec.innerHTML='<h2>Advanced stats</h2><div class="sladvb"><p class="muted">Loading...</p></div>';
+    var go=function(){ if(sec._on) return; sec._on=1; fill(); };
+    if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ if(es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); go(); } },{rootMargin:'400px'}); io.observe(sec); } else go();
     function fill(){ var box=sec.querySelector('.sladvb');
-    load(function(d){ if(!d||!sec.isConnected){ box.innerHTML='<p class="muted">Couldn\'t load these.</p>'; dt._on=0; return; } var ys=yrsOf(d).filter(function(y){ return d.y[y].r[id]&&(!y0||y===y0); }); if(!ys.length){ box.innerHTML='<p class="muted">No advanced stats for him yet.</p>'; return; }
-      var gs=(POSG[pos]||['Fantasy','Value']).filter(function(gr){ return gr==='Fantasy'||gr==='Value'||ys.some(function(y){ var A=agg(rowsFor(d,id,y,null,'all','all','')); return S.some(function(s){ return s[2]===gr&&s[6]==='g'&&(s[3](A)||0)!==0; }); }); });
-      var st={g:gs[0],scope:'st',per:0};
+    load(function(d){ if(!d||!sec.isConnected){ box.innerHTML='<p class="muted">Couldn\'t load these.</p>'; sec._on=0; return; }
+      var ys=yrsOf(d).filter(function(y){ return d.y[y].r[id]&&(!y0||y===y0); }); if(!ys.length){ sec.hidden=true; return; }
+      var st={scope:'st',per:0};
       function lines(){ var L=[];      // [label, rows, class]
         ys.slice().reverse().forEach(function(y){ var reg=d.y[y].reg||14, all=rowsFor(d,id,y,null,'all',st.scope,''), po=all.filter(function(x){return x[0]>reg;});
-          L.push([y0?y+' season':y, all, '']);
+          L.push([y0?'Season':y, all, '']);
           if(po.length){ L.push(['Regular season', all.filter(function(x){return x[0]<=reg;}), 'slsub']); L.push(['Playoffs', po, 'slsub']); } });
         if(!y0&&ys.length>1) L.push(['Career', rowsFor(d,id,null,null,'all',st.scope,''), 'sltot']);
         return L; }
-      function render(){ var cols=S.filter(function(s){ return s[2]===st.g; });
-        cols=cols.filter(function(s){ return s[0]!=='gp'&&!(st.g==='Fantasy'&&st.scope==='st'&&['st','sfp','spg','bn','fa'].indexOf(s[0])>=0); });
-        var head='<tr><th></th><th class="r">'+(st.scope==='st'?'Starts':'G')+'</th>'+cols.map(function(s){ return '<th class="r">'+(s[7]?'<span class="tip" tabindex="0" data-tip="'+esc(s[7])+'">'+esc(s[1])+'</span>':esc(s[1]))+'</th>'; }).join('')+'</tr>';
-        var body=lines().map(function(l){ var A=agg(l[1]); return '<tr class="'+l[2]+'"><td>'+esc(l[0])+'</td><td class="r">'+(st.scope==='st'?A.st:A.gp)+'</td>'+cols.map(function(s){ var v=val(s[0],A,st.per,st.scope); return '<td class="r'+((['par','war','paa','wpa','cpa','clu','pjd'].indexOf(s[0])>=0&&v)?(v>0?' pos':' neg'):'')+'">'+sgn(s[0],v,st.per)+'</td>'; }).join('')+'</tr>'; }).join('');
-        box.querySelector('table').innerHTML='<thead>'+head+'</thead><tbody>'+body+'</tbody>';
+      function render(){ var LN=lines();
+        var tb=ADV.map(function(g){ var cols=g[1].filter(function(k){ return !(st.scope==='st'&&ALLONLY.indexOf(k)>=0); }).map(function(k){ return SK[k]; });
+          var head='<tr><th></th><th class="r">'+(st.scope==='st'?'Starts':'Games')+'</th>'+cols.map(function(s){ return '<th class="r">'+(s[7]?'<span class="tip" tabindex="0" data-tip="'+esc(s[7])+'">'+esc(s[1])+'</span>':esc(s[1]))+'</th>'; }).join('')+'</tr>';
+          var body=LN.map(function(l){ var A=agg(l[1]); return '<tr class="'+l[2]+'"><td>'+esc(l[0])+'</td><td class="r">'+(st.scope==='st'?A.st:A.gp)+'</td>'+cols.map(function(s){ var v=val(s[0],A,st.per,st.scope); return '<td class="r'+((SIGNED.indexOf(s[0])>=0&&v)?(v>0?' pos':' neg'):'')+'">'+sgn(s[0],v,st.per)+'</td>'; }).join('')+'</tr>'; }).join('');
+          return '<h3 class="sladvh">'+(g[0]==='Fantasy'?'Fantasy production':'Value to his team')+'</h3><div class="scroll"><table style="min-width:0"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'; }).join('');
+        box.querySelector('.sladvt').innerHTML=tb;
         [].forEach.call(box.querySelectorAll('.slseg'),function(s){ var k=s.getAttribute('data-k'); [].forEach.call(s.children,function(b){ b.setAttribute('aria-pressed',String(st[k])===b.getAttribute('data-v')?'true':'false'); }); }); }
-      box.innerHTML='<div class="slbar"><div class="slseg" data-k="g">'+gs.map(function(gr){ return '<button type="button" data-v="'+gr+'">'+gr+'</button>'; }).join('')+'</div>'
-        +'<div class="slseg" data-k="scope"><button type="button" data-v="st">His starts</button><button type="button" data-v="all">Every game</button></div>'
+      box.innerHTML='<div class="slbar"><div class="slseg" data-k="scope"><button type="button" data-v="st">His starts</button><button type="button" data-v="all">Every game</button></div>'
         +'<div class="slseg" data-k="per"><button type="button" data-v="0">Totals</button><button type="button" data-v="1">Per game</button></div>'
-        +'<a href="#/statlab" class="slq" style="margin-left:auto">Compare anyone in the Stat Lab</a></div><div class="scroll"><table style="min-width:0"></table></div>';
+        +'<a href="#/statlab" class="slq" style="margin-left:auto">Compare him with anyone in the Stat Lab</a></div><div class="sladvt"></div>'
+        +'<p class="slnote">Hover a column name for what it means. WAR, WPA, CPA and Clutch only count weeks he was started.</p>';
       box.addEventListener('click',function(e){ var b=e.target.closest('.slseg button'); if(!b) return; var k=b.parentNode.getAttribute('data-k'), v=b.getAttribute('data-v'); st[k]=k==='per'?+v:v; render(); });
       render(); }); } };
 })();
