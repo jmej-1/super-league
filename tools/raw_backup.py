@@ -6,7 +6,7 @@ Writes DATA_DIR/raw/<season>/:
   league.json, users.json, rosters.json, drafts.json, draft_picks_<id>.json, traded_picks.json,
   winners_bracket.json, losers_bracket.json                       (rewritten only when they really change)
   matchups_<w>.json.gz, tx_<w>.json.gz, stats_<w>.json.gz,
-  proj_<w>.json.gz, sched_<w>.json.gz                             (written once, after the week is over, then never touched)
+  proj_<w>.json.gz, sched_<w>.json.gz                             (written once, a week after it ends so stat corrections are in, then never touched)
 Storage: live weeks are never saved (their scores change every few minutes), every week is written exactly once and
 compressed, and nothing is rewritten unless Sleeper's data itself changed, so the repo grows by a few MB a season, once.
 """
@@ -55,7 +55,7 @@ for fn in sorted(os.listdir(RAW)):
         x = load(fn)
         if x is not None: n += put(os.path.join(OUT, fn), x)
 for w in range(1, 19):
-    if w >= cur: break          # only finished weeks: their numbers are final, so each is saved once
+    if w >= cur - 1: break          # a week is saved once, a full week after it ends, so the NFL's stat corrections (Tue-Thu) are already in
     for k in ("matchups", "tx", "stats", "proj", "sched"):
         x = load(f"{k}_{w}.json")
         if x: n += put(os.path.join(OUT, f"{k}_{w}.json.gz"), x, gz=True)
