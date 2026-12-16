@@ -1594,7 +1594,7 @@ def doc_leverage(s, SIM):
 def doc_power(s, TEAM, weeks_left, SIM):
     out = SIM[0]; n = len(s.weeks); W0, PF, _ = s.record()
     sc = {r: [s.G[w]["scores"][r] for w in s.weeks] for r in s.R}
-    ppg = {r: np.mean(sc[r]) for r in s.R}; l3 = {r: np.mean(sc[r][-3:]) for r in s.R}; ros = {r: np.mean([TEAM[(w, r)]["mu"] for w in weeks_left]) for r in s.R}
+    ppg = {r: np.mean(sc[r]) for r in s.R}; l3 = {r: np.mean(sc[r][-3:]) for r in s.R}; fw_ = sorted({w for (w, _r) in TEAM if w >= s.nxt}) or list(weeks_left); ros = {r: np.mean([TEAM[(w, r)]["mu"] for w in fw_]) for r in s.R}      # every week still to come, playoffs included
     opp = len(s.R) - 1; ap = {r: sum(sum(s.G[w]["scores"][r] > s.G[w]["scores"][o_] for o_ in s.R if o_ != r) for w in s.weeks) / (opp * n) for r in s.R}
     c = lambda d: {k: v - np.mean(list(d.values())) for k, v in d.items()}
     cp, cl, cr = c(ppg), c(l3), c(ros); pw = {r: 0.5 * cr[r] + 0.3 * cp[r] + 0.2 * cl[r] for r in s.R}

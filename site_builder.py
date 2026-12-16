@@ -1195,10 +1195,10 @@ class Site:
                 o = b if r == a else a
                 return (1.0 if sc[r] > sc[o] else 0.0 if sc[r] < sc[o] else 0.5, sc[r], sc[o])
         return None
-    AW_RANK = ['Champion', 'Championship MVP', 'MVP', 'Runner-up', '3rd place', '#1 seed', 'Rookie of the Year', 'QB of the Year', 'RB of the Year', 'WR of the Year', 'TE of the Year', 'K of the Year', 'DEF of the Year', 'Manager of the Year', 'GM of the Year', 'Most Efficient Player', 'Undrafted Player of the Year', 'Sixth Man of the Year', 'Executive of the Year', 'Drafter of the Year', 'Waiver King of the Year', 'Best Draft', 'Heist of the Year', 'Pickup of the Year', 'Steal of the Draft', 'Benchwarmer of the Year', 'Luckiest Manager', 'Unluckiest Manager']      # hero honors order: placement first, then how big the award is, then how many, then newest
+    AW_RANK = ['Champion', 'Championship MVP', 'MVP', 'Runner-up', '3rd place', '#1 seed', 'Rookie of the Year', 'QB of the Year', 'RB of the Year', 'WR of the Year', 'TE of the Year', 'K of the Year', 'DEF of the Year', 'Manager of the Year', 'GM of the Year', 'Most Efficient Player', 'Undrafted Player of the Year', 'Sixth Man of the Year', 'Executive of the Year', 'Waiver King of the Year', 'Best Draft', 'Heist of the Year', 'Pickup of the Year', 'Steal of the Draft', 'Benchwarmer of the Year', 'Luckiest Manager', 'Unluckiest Manager']      # hero honors order: placement first, then how big the award is, then how many, then newest
     AW_GROUPS = [("Player awards", ["MVP", "Rookie of the Year", "Undrafted Player of the Year", "Most Efficient Player", "Sixth Man of the Year", "Benchwarmer of the Year"]),
                  ("Position awards", ["QB of the Year", "RB of the Year", "WR of the Year", "TE of the Year", "K of the Year", "DEF of the Year"]),
-                 ("Manager awards", ["Manager of the Year", "GM of the Year", "Drafter of the Year", "Executive of the Year", "Waiver King of the Year", "Luckiest Manager", "Unluckiest Manager"]),
+                 ("Manager awards", ["Manager of the Year", "GM of the Year", "Executive of the Year", "Waiver King of the Year", "Luckiest Manager", "Unluckiest Manager"]),
                  ("Moves", ["Heist of the Year", "Pickup of the Year", "Worst Drop of the Year"]),
                  ("Draft", ["Best Draft", "Steal of the Draft", "Bust of the Draft"]),
                  ("Games", ["Game of the Year", "Comeback of the Year"]),
@@ -1206,6 +1206,7 @@ class Site:
 
     def aw_add(s_, title, what, rows):
         """Every season award's standings this year (top 10), whatever page builds them: the awards page reads these."""
+        if title == "Drafter of the Year": return          # the same draft grade as Best Draft: one award, not two
         s_._AWD = getattr(s_, "_AWD", {}); s_._AWD[title] = dict(what=what, rows=rows)
 
     def aw_hist(s_):
@@ -2212,7 +2213,7 @@ class Site:
             return (s_.logo(wi, pre, "lg", w_), f'{E(s_.TN(wi, w_))} over {E(s_.TN(lo, w_))}', f'Week {w_}, {fp(s.G[w_]["scores"][wi])} to {fp(s.G[w_]["scores"][lo])}')
         b10 = block("Game of the Year race", "The most exciting games, by excitement score.", exl, lambda v: f"{v:.1f}", "excitement", ex_sub, lambda g: s_.gurl(g[0], g[1], g[2], pre)) if exl else ""
         grp = lambda h, *bs: f'<section><h3 class="wsub">{h}</h3><div class="awards4">{"".join(bs)}</div></section>' if any(bs) else ""
-        return grp("Managers", b1, b2, b2d, b2t, b2p) + grp("Moves", b3, b5p, b5, b7, b8) + grp("Games", b10, b9)
+        return grp("Managers", b1, b2, b2t, b2p) + grp("Moves", b3, b5p, b5, b7, b8) + grp("Games", b10, b9)
 
 
     def luck_chart(s_, rows, label):
@@ -3391,7 +3392,7 @@ class Site:
                                  for P in ("QB", "RB", "WR", "TE", "K", "DEF"))
                        + '</section>')
         F["races"] = races_extra + aw_html
-        season_list = [("MVP", "mvp"), ("Rookie of the Year", "roty"), ("Undrafted Player of the Year", "und"), ("Benchwarmer of the Year", "bench"), ("Most Efficient Player", "eff"), ("QB of the Year", "qb"), ("RB of the Year", "rb"), ("WR of the Year", "wr"), ("TE of the Year", "te"), ("K of the Year", "k"), ("DEF of the Year", "def"), ("Manager of the Year", "moy"), ("GM of the Year", "gm"), ("Drafter of the Year", "drafter"), ("Executive of the Year", "executive"), ("Waiver King of the Year", "waiverking"), ("Heist of the Year", "heist"), ("Pickup of the Year", "pickup"), ("Worst Drop of the Year", "drop"), ("Steal of the Draft", "steal"), ("Bust of the Draft", "bust"), ("Game of the Year", "classic"), ("Comeback of the Year", "improb")]
+        season_list = [("MVP", "mvp"), ("Rookie of the Year", "roty"), ("Undrafted Player of the Year", "und"), ("Benchwarmer of the Year", "bench"), ("Most Efficient Player", "eff"), ("QB of the Year", "qb"), ("RB of the Year", "rb"), ("WR of the Year", "wr"), ("TE of the Year", "te"), ("K of the Year", "k"), ("DEF of the Year", "def"), ("Manager of the Year", "moy"), ("GM of the Year", "gm"), ("Executive of the Year", "executive"), ("Waiver King of the Year", "waiverking"), ("Heist of the Year", "heist"), ("Pickup of the Year", "pickup"), ("Worst Drop of the Year", "drop"), ("Steal of the Draft", "steal"), ("Bust of the Draft", "bust"), ("Game of the Year", "classic"), ("Comeback of the Year", "improb")]
         for t, k in season_list:          # each race is addressable: #/races/<key> lands on it
             F["races"] = F["races"].replace(f"<h2>{t} race</h2>", f'<h2 id="races-{k}" style="scroll-margin-top:70px">{t} race</h2>', 1)
         trophies = "".join(f'<a class="trophy" href="#/races/{k}"><b>{t}</b><span>{"League vote among the top 10, after Week 14." if k == "mvp" else "Regular season only. Final after Week 14."} </span><span class="go">See the race</span></a>' for t, k in season_list)
@@ -6742,7 +6743,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   function awl(id,yr){ var L0=(PAW[id]||[]).filter(function(x){ return !yr||String(x[0])===String(yr); });      // awards he won: one quiet gold line under the team
     if(!L0.length) return '';
     var by={}, L=[]; L0.forEach(function(x){ if(!by[x[1]]){ by[x[1]]=[]; L.push(x[1]); } by[x[1]].push(x[0]); });
-    var AR=["Champion", "Championship MVP", "MVP", "Runner-up", "3rd place", "#1 seed", "Rookie of the Year", "QB of the Year", "RB of the Year", "WR of the Year", "TE of the Year", "K of the Year", "DEF of the Year", "Manager of the Year", "GM of the Year", "Most Efficient Player", "Undrafted Player of the Year", "Sixth Man of the Year", "Executive of the Year", "Drafter of the Year", "Waiver King of the Year", "Best Draft", "Heist of the Year", "Pickup of the Year", "Steal of the Draft", "Benchwarmer of the Year", "Luckiest Manager", "Unluckiest Manager"], ar=function(k){ var i=AR.indexOf(k); return i<0?99:i; };
+    var AR=["Champion", "Championship MVP", "MVP", "Runner-up", "3rd place", "#1 seed", "Rookie of the Year", "QB of the Year", "RB of the Year", "WR of the Year", "TE of the Year", "K of the Year", "DEF of the Year", "Manager of the Year", "GM of the Year", "Most Efficient Player", "Undrafted Player of the Year", "Sixth Man of the Year", "Executive of the Year", "Waiver King of the Year", "Best Draft", "Heist of the Year", "Pickup of the Year", "Steal of the Draft", "Benchwarmer of the Year", "Luckiest Manager", "Unluckiest Manager"], ar=function(k){ var i=AR.indexOf(k); return i<0?99:i; };
     L.sort(function(a,b){ return ar(a)-ar(b)||by[b].length-by[a].length||(Math.max.apply(null,by[b])-Math.max.apply(null,by[a])); });      // biggest award first, then most won, then newest
     L=L.map(function(k){ return [by[k].length>1?by[k].length+'x':by[k][0], k]; });      // won once: the year; more than once: 2x, 3x
     return '<div class="awl">'+L.map(function(x){ return '<a href="'+(x[1]==='Champion'?'#/playoffs':'#/award/'+x[1].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))+'" class="awc"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v2h2v2a3 3 0 0 1-3 3h-.2A3.5 3.5 0 0 1 9 10.9V12h2v2H5v-2h2v-1.1A3.5 3.5 0 0 1 5.2 9H5a3 3 0 0 1-3-3V4h2zm0 3H3v1a1.5 1.5 0 0 0 1 1.4zm8 0v2.4A1.5 1.5 0 0 0 13 6V5z" fill="currentColor"/></svg>'+esc(x[0]+' '+x[1])+'</a>'; }).join('')+'</div>'; }
@@ -7155,7 +7156,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         return '<div class="hrk2'+(wo<=10?' hw1':wo<=25?' hw2':tw<0?' hw0':'')+'" title="Ranked by WAR"><div class="hrkl">Player rank</div><div class="hrkv">'+'<a href="#/players/All/war/'+id+'"><b>#'+wo+'</b><small>overall</small></a>'+(wp?'<a href="#/players/'+d.p+'/war/'+id+'"><b>'+wp+'</b><small>'+d.p+'</small></a>':'')+'</div></div>'; })();
     // honors: awards, then MVP counts. A decorated player shows it before anything else
     var AW=awl(id,yr), hon=AW?AW.replace('</div>',''):'<div class="awl">';
-    var AR2=["Champion", "Championship MVP", "MVP", "Runner-up", "3rd place", "#1 seed", "Rookie of the Year", "QB of the Year", "RB of the Year", "WR of the Year", "TE of the Year", "K of the Year", "DEF of the Year", "Manager of the Year", "GM of the Year", "Most Efficient Player", "Undrafted Player of the Year", "Sixth Man of the Year", "Executive of the Year", "Drafter of the Year", "Waiver King of the Year", "Best Draft", "Heist of the Year", "Pickup of the Year", "Steal of the Draft", "Benchwarmer of the Year", "Luckiest Manager", "Unluckiest Manager"], ar2=function(k){ var i=AR2.indexOf(k); return i<0?99:i; };
+    var AR2=["Champion", "Championship MVP", "MVP", "Runner-up", "3rd place", "#1 seed", "Rookie of the Year", "QB of the Year", "RB of the Year", "WR of the Year", "TE of the Year", "K of the Year", "DEF of the Year", "Manager of the Year", "GM of the Year", "Most Efficient Player", "Undrafted Player of the Year", "Sixth Man of the Year", "Executive of the Year", "Waiver King of the Year", "Best Draft", "Heist of the Year", "Pickup of the Year", "Steal of the Draft", "Benchwarmer of the Year", "Luckiest Manager", "Unluckiest Manager"], ar2=function(k){ var i=AR2.indexOf(k); return i<0?99:i; };
     var RU=(PRU[id]||[]).filter(function(x){ return !yr||String(x[0])===String(yr); }).sort(function(a,b){ return a[2]-b[2]||ar2(a[1])-ar2(b[1])||(b[0]-a[0]); });      // 2nds before 3rds, bigger awards first
     RU.forEach(function(x){ if(x[1]==='Runner-up'){ hon+='<a href="#/playoffs" class="awc awr awr2" title="'+esc(x[3])+'">'+esc(x[0]+' Runner-up')+'</a>'; return; } hon+='<a href="#/award/'+x[1].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'" class="awc awr awr'+x[2]+'" title="'+esc(x[3])+'"><i>'+(x[2]===2?'2nd':'3rd')+'</i>'+esc(x[0]+' '+x[1])+'</a>'; });
     if(nmv) hon+='<span class="awc awm"><b>'+nmv+'x</b> Weekly MVP</span>';

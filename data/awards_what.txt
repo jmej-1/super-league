@@ -11,7 +11,6 @@ K of the Year|PAA, Ks only.
 DEF of the Year|PAA, DEFs only.
 Manager of the Year|Start/sit: every start and benching judged against the pregame projections, in points.
 GM of the Year|Wins added by the draft, trades and pickups.
-Drafter of the Year|The draft grade: every pick against what a pick at that spot should produce, for whoever used him, compared with the league's average draft. The same grade as the draft page.
 Executive of the Year|Wins added by all of his trades, added up.
 Waiver King of the Year|Wins added by all of his waiver and free-agent pickups, added up.
 Heist of the Year|The wins the winning side of a trade added, with everyone he traded with.
