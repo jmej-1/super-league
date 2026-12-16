@@ -20,6 +20,24 @@
 .slin{font:600 15px var(--body);border:1px solid var(--rule);border-radius:8px;padding:9px 12px;background:#fff;color:var(--ink);min-width:0;width:100%}
 .slmin{width:76px}
 .slq{font:600 13px var(--body);color:var(--turf);background:none;border:0;padding:4px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.slacts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:-4px 0 6px}
+.slact{border:1px solid var(--rule);background:#fff;color:var(--turf);font:700 14px var(--body);padding:8px 14px;border-radius:999px;cursor:pointer}
+.slact[data-act=new]{background:var(--turf);color:#fff;border-color:var(--turf)}
+.slact:hover{border-color:var(--turf)}
+.slact:focus-visible,.slp:focus-visible,.slp2:focus-visible{outline:2px solid var(--flag);outline-offset:2px}
+.slsent{font:800 clamp(24px,3.4vw,36px)/1.35 var(--disp);color:var(--ink);margin:6px 0 2px;max-width:30em}
+.slp{font:inherit;color:var(--turf);background:none;border:0;padding:0 2px;margin:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--flag);text-decoration-thickness:3px;text-underline-offset:6px;border-radius:4px}
+.slp:hover,.slp.on{background:#FFF1C9}
+.slp2{font:600 14px var(--body);color:var(--mute);background:none;border:1px dashed var(--rule);border-radius:999px;padding:5px 12px;cursor:pointer;vertical-align:middle}
+.slhint{font:500 13px var(--body);color:var(--mute);margin:4px 0 12px}
+.slpanel{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--flag);border-radius:0 0 12px 12px;padding:14px 16px 12px;margin:0 0 14px;box-shadow:0 10px 28px rgba(11,26,54,.08)}
+.slpanel h4{font:700 13px var(--body);color:var(--mute);margin:12px 0 8px;display:flex;gap:10px;align-items:center}
+.slpanel h4:first-child{margin-top:2px}
+.slpanel .sldesc{font:500 13.5px/1.45 var(--body);color:var(--mute);margin:10px 0 0;min-height:20px}
+.slpdone{display:flex;justify-content:flex-end;margin-top:10px}.slpdone .slbig{font-size:17px;padding:9px 18px}
+.slmore2{margin:6px 0 0}
+.slideas .slh3{margin-top:30px}
+.slmin{width:70px;display:inline-block;margin:0 4px}
 .slhome .slstart{background:var(--turf);color:#fff;padding:26px 24px 24px;border-top:4px solid var(--flag)}
 .slhome .slstart h2{color:#fff;font-size:clamp(34px,5vw,46px)}
 .slhome .slstart p{color:#C9D1E0;max-width:56ch;margin:4px 0 18px}
@@ -259,7 +277,7 @@
   var TCOL=['#0B1F44','#C9A227','#1E7B4A','#B03A2E','#3A6EA5','#8E44AD','#E67E22','#16A085','#7F8C8D','#D35480'];
 
   var DEF_={a:'ppg',b:'war',mode:'yr',yr:null,wk:{},part:'all',scope:'st',pace:0,teams:{},split:0,pos:{},min:null,col:'pos',low:0};
-  var ST=JSON.parse(JSON.stringify(DEF_)), find='', srt={k:'y',d:-1};
+  var ST=JSON.parse(JSON.stringify(DEF_)), find='';
   var ENC=[['a','a'],['b','b'],['m','mode'],['yr','yr'],['p','part'],['s','scope'],['pc','pace'],['sp','split'],['mn','min'],['c','col'],['lo','low']];
   function enc(){ var a=[]; ENC.forEach(function(e){ var v=ST[e[1]]; if(v!=null&&String(v)!==String(DEF_[e[1]])) a.push(e[0]+'.'+v); });
     if(ST.mode==='wks') a.push('w.'+Object.keys(ST.wk).join('-'));
@@ -272,9 +290,11 @@
       ST[e[1]]=(['pace','split','low'].indexOf(e[1])>=0)?+v:(e[1]==='min'?(v===''?null:+v):v); });
     if(!SD(ST.a)) ST.a=DEF_.a; if(ST.b&&!SD(ST.b)) ST.b=''; }
   function urlState(){ var p=location.pathname.replace(/\/+$/,''), m=/^\/statlab\/(.+)$/.exec(p)||/^#\/statlab\/(.+)$/.exec(location.hash); return m?decodeURIComponent(m[1]):null; }
-  window.SLgo=function(pg){ if(pg.getAttribute('data-p')!=='statlab') return; var box=pg.querySelector('#sl'); if(!box||box._on) return; box._on=1;
+  // opened from the menu: a fresh chart. Opened from a shared link (or Back): that chart.
+  window.SLgo=function(pg){ if(pg.getAttribute('data-p')!=='statlab') return; var box=pg.querySelector('#sl'); if(!box) return;
+    if(box._lab){ box._lab.open(urlState()); return; } if(box._on) return; box._on=1;
     load(function(d){ if(!d){ box._on=0; box.innerHTML='<p class="muted">Couldn\'t load the stats. <a href="">Try again</a></p>'; return; }
-      ST.yr=d.cur; DEF_.yr=d.cur; var u=urlState(); if(u) dec(u); if(!d.y[ST.yr]) ST.yr=d.cur; lab(box,d,u!=null); }); };
+      ST.yr=d.cur; DEF_.yr=d.cur; box._lab=lab(box,d); box._lab.open(urlState()); }); };
 
   function yrsOf(d){ return Object.keys(d.y).sort(); }
   function weeksOf(d,y){ var s={}; var R=d.y[y].r; for(var i in R) R[i].forEach(function(x){ s[x[0]]=1; }); return Object.keys(s).map(Number).sort(function(a,b){return a-b;}); }
@@ -284,77 +304,59 @@
         if(scope==='st'&&!x[2]) return; if(tm&&(typeof tm==='object'?!tm[x[1]]:String(x[1])!==String(tm))) return; out.push(x); }); });
     return out; }
 
-  function lab(box,d,direct){
-    var ys=yrsOf(d), multi=ys.length>1, step=0, view=direct?'res':'home';
+  function lab(box,d){
+    var ys=yrsOf(d), multi=ys.length>1, OPEN=null, PTS=[], PACED=0, BARN=0, LAST=null, tapped=null, lastW=null;
     var sel=function(q){ return box.querySelector(q); };
     function teamsFor(){ var o={}; ys.forEach(function(y){ if(ST.mode==='yr'||ST.mode==='wks'){ if(y!==ST.yr) return; } for(var r in d.y[y].tm) o[r]=d.y[y].tm[r]; }); return o; }
     function paceG(y){ return Math.max(1,(d.y[y||d.cur].reg||14)-1); }        // a regular season less his bye week
     function paceOK(){ return (ST.mode==='one'||ST.mode==='yr')&&ST.part!=='po'; }
-    function tfText(){ return ST.mode==='car'?'Careers':ST.mode==='one'?'Every single season':ST.mode==='wks'?(Object.keys(ST.wk).length+' week'+(Object.keys(ST.wk).length===1?'':'s')+' of '+ST.yr):ST.yr+(ST.part==='reg'?' regular season':ST.part==='po'?' playoffs':''); }
-    function whoText(){ var t=Object.keys(ST.teams), p=Object.keys(ST.pos), tm=teamsFor();
-      return (p.length?p.join(', '):'All players')+(t.length?' on '+(t.length>2?t.length+' teams':t.map(function(r){ return tm[r]?tm[r][1]:r; }).join(' and ')):'')+(ST.split?', split by team':''); }
-    function recipe(){ return [[0,ST.a?SD(ST.a).label:'Pick a stat'],[1,ST.b?SD(ST.b).label:(step>1||view==='res'?'Ranked on its own':'Pick a second stat')],[2,tfText()+(ST.pace&&paceOK()?', on pace':'')],[3,ST.scope==='st'?'Super League starts':'Every NFL game'],[4,whoText()]]; }
+    function lc(l){ return /^[A-Z]{2}/.test(l)?l:l.charAt(0).toLowerCase()+l.slice(1); }
+    function wkText(){ var w=Object.keys(ST.wk).map(Number).sort(function(a,b){return a-b;}); if(!w.length) return 'no weeks of '+ST.yr;
+      var run=w.every(function(x,i){ return !i||x===w[i-1]+1; }); return (w.length===1?wshort(w[0]):run?'Weeks '+w[0]+' to '+w[w.length-1]:w.length+' picked weeks')+' of '+ST.yr; }
+    function tf(){ var p=ST.part==='reg'?' regular season':ST.part==='po'?' playoffs':'';
+      return ST.mode==='car'?['over','their careers'+p.replace(' regular season',' (regular season)').replace(' playoffs',' (playoffs)')]:ST.mode==='one'?['across','every single season'+(p?' ('+p.trim()+')':'')]:ST.mode==='wks'?['in',wkText()]:['in',ST.yr+p]; }
+    function who(){ var t=Object.keys(ST.teams), p=Object.keys(ST.pos), tm=teamsFor(); var ps=p.length?p.map(function(x){ return x==='DEF'?'defenses':x+'s'; }).join(' and ').replace(/ and (?=[^,]* and )/g,', '):'all players';
+      return ps+(t.length?' on '+(t.length>2?t.length+' teams':t.map(function(r){ return tm[r]?tm[r][1]:r; }).join(' or ')):'')+(ST.split?', split by team':''); }
+    function games(){ return (ST.scope==='st'?'Super League starts':'every NFL game')+(ST.min?', '+ST.min+' or more':''); }
+    function pill(k,l){ return '<button type="button" class="slp'+(OPEN===k?' on':'')+'" data-pop="'+k+'" aria-expanded="'+(OPEN===k)+'">'+esc(l)+'</button>'; }
+    function sentence(){ var A_=SD(ST.a), B_=ST.b?SD(ST.b):null, t=tf();
+      sel('.slsent').innerHTML=(B_?'Compare '+pill('a',A_.label)+' with '+pill('b',B_.label):'Rank everyone by '+pill('a',A_.label))
+        +' '+t[0]+' '+pill('t',t[1]+(ST.pace&&paceOK()?', on pace':''))+', counting '+pill('g',games())+', for '+pill('w',who())+'.'
+        +(B_?'':' <button type="button" class="slp2" data-pop="b">Compare with a second stat</button>'); }
 
-    // ---------- the landing page: start a build, or open a question
-    function home(){ var pick=QS.slice(); for(var i=pick.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=pick[i]; pick[i]=pick[j]; pick[j]=t; }
-      box.innerHTML='<div class="slhome"><div class="slstart"><h2>Build a chart</h2><p>Pick a stat or two, a stretch of time, the games that count and whose numbers you want. Every dot is a player.</p>'
-        +'<div class="slrow"><button type="button" class="slbig" data-go="build">Start building</button><button type="button" class="slbig ghost" data-go="surprise">Surprise me</button></div></div>'
-        +'<h3 class="slh3">Or start from a question</h3><div class="slqs">'+pick.slice(0,6).map(function(q){ var i=QS.indexOf(q); return '<button type="button" class="slqc" data-q="'+i+'"><b>'+esc(q[0])+'</b><span>'+esc(q[1])+'</span></button>'; }).join('')+'</div></div>'; }
-    function useQ(q){ ST=JSON.parse(JSON.stringify(DEF_)); ST.a=q[2]; ST.b=q[3]; if(q[4]) q[4].split(',').forEach(function(p){ ST.pos[p]=1; }); if(q[5]) ST.scope=q[5]; srt={k:ST.b?'y':'x',d:-1}; view='res'; render(); }
-
-    // ---------- the builder, one question at a time
-    var STEPS=['First stat','Second stat','Time frame','Games','Players'];
-    function picker(slot){ var cur=slot===0?ST.a:ST.b, other=slot===0?ST.b:ST.a, g0=(SD(cur||other||'fp')||{group:'Fantasy'}).group, h='';
+    // ---------- the little panels that open under the sentence: one question each
+    function chipsFor(slot){ var cur=slot==='a'?ST.a:ST.b, other=slot==='a'?ST.b:ST.a, g0=(SD(cur||other||'fp')||{group:'Fantasy'}).group, h='';
+      if(slot==='b') h+='<div class="slchips" style="margin-bottom:10px"><button type="button" class="slchip" data-k=""'+(ST.b?'':' aria-pressed="true"')+'>No second stat: rank by '+esc(SD(ST.a).label)+'</button></div>';
       h+='<div class="slseg slgt" data-k="grp">'+GROUPS.map(function(gr){ return '<button type="button" data-v="'+gr+'"'+(gr===g0?' aria-pressed="true"':'')+'>'+gr+'</button>'; }).join('')+'</div>';
       GROUPS.forEach(function(gr){ var L=S.filter(function(s){ return s[2]===gr; }), tot=L.filter(function(s){ return s[6]!==''||CNT.indexOf(s[0])>=0; }), per=L.filter(function(s){ return s[6]!==''&&['fp','sfp'].indexOf(s[0])<0; }), rate=L.filter(function(s){ return s[6]===''&&CNT.indexOf(s[0])<0; });
-        var chips=function(arr,pg){ return arr.map(function(s){ var k=s[0]+(pg?'-pg':''), on=k===cur, dis=k===other; return '<button type="button" class="slchip" data-k="'+k+'"'+(on?' aria-pressed="true"':'')+(dis?' disabled title="Already your other stat"':'')+(s[7]?' data-t="'+esc(s[7])+'"':'')+'>'+esc(s[1])+(dis?' <small>'+(slot===0?'2':'1')+'</small>':'')+'</button>'; }).join(''); };
-        h+='<div class="slgp" data-g="'+gr+'"'+(gr===g0?'':' hidden')+'>'
-          +(tot.length?'<h4>Totals</h4><div class="slchips">'+chips(tot)+'</div>':'')
-          +(per.length?'<h4>Per game</h4><div class="slchips">'+chips(per,1)+'</div>':'')
-          +(rate.length?'<h4>Rates and averages</h4><div class="slchips">'+chips(rate)+'</div>':'')+'</div>'; });
-      return h+'<p class="slnote sldesc"></p>'; }
-    function stepBody(){ var tm=teamsFor();
-      if(step===0) return '<h2>What do you want to look at?</h2><p class="slsub">Pick your first stat. It goes across the bottom.</p>'+picker(0);
-      if(step===1){ var la=ST.a?esc(SD(ST.a).label):'it'; return '<h2>Compare it with...</h2><p class="slsub">Your second stat goes up the side. Or skip it and rank everyone by <b>'+la+'</b> alone.</p>'
-        +'<button type="button" class="slq" data-solo="1">Just rank '+la+'</button>'+picker(1); }
-      if(step===2) return '<h2>Over what stretch?</h2><p class="slsub">'+(multi?'A single season puts every player-season on the chart, so a great year from any season can stand next to this one.':'Career covers every season there is. Single seasons gives each player-season its own dot.')+'</p>'
-        +'<div class="slopts">'+[['car','Career','Everything he has done, all seasons added up'],['one','Single seasons','One dot per player per season']].concat(ys.slice().reverse().map(function(y){ return ['yr:'+y,y,'Just the '+y+' season']; })).concat([['wks','Pick weeks','Any weeks you want from one season']]).map(function(o){
-          var on=o[0]===ST.mode||(o[0]==='yr:'+ST.yr&&ST.mode==='yr'); return '<button type="button" class="slopt" data-mode="'+o[0]+'"'+(on?' aria-pressed="true"':'')+'><b>'+esc(o[1])+'</b><span>'+esc(o[2])+'</span></button>'; }).join('')+'</div>'
-        +'<div class="slwkbox"'+(ST.mode==='wks'?'':' hidden')+'>'+(multi?'<select class="slsel slyr" style="width:auto;margin-bottom:8px">'+ys.slice().reverse().map(function(y){return '<option'+(y===ST.yr?' selected':'')+'>'+y+'</option>';}).join('')+'</select>':'')+'<div class="slwk"></div><div class="slrow" style="margin-top:6px"><button type="button" class="slq" data-wq="all">All</button><button type="button" class="slq" data-wq="none">None</button><button type="button" class="slq" data-wq="l4">Last 4</button><button type="button" class="slq" data-wq="h1">First half</button><button type="button" class="slq" data-wq="h2">Second half</button><span class="slnote" style="margin:0">Shift-click fills a range.</span></div></div>'
-        +'<div class="slpart"'+(ST.mode==='wks'?' hidden':'')+'><h4>Which part of the season</h4>'+segH('part',[['all','Whole season'],['reg','Regular season'],['po','Playoffs']])+'</div>'
-        +'<label class="slpace"'+(paceOK()?'':' hidden')+'><input type="checkbox"'+(ST.pace?' checked':'')+'> <span>Put everyone on a '+paceG(ST.mode==='yr'?ST.yr:d.cur)+'-game pace. Players with fewer games get their numbers scaled up to a full regular season (less a bye) and show as hollow dots.</span></label>';
-      if(step===3) return '<h2>Which games count?</h2><p class="slsub">Most of the league\'s own stats (WAR, WPA, CPA) only exist when he was started.</p><div class="slopts">'
-        +[['st','Super League starts','Only weeks a manager put him in the lineup'],['all','Every NFL game','Every game he played, started, benched or unrostered']].map(function(o){ var dis=o[0]==='st'&&(onlyAll(ST.a)||onlyAll(ST.b)); return '<button type="button" class="slopt" data-scope="'+o[0]+'"'+(ST.scope===o[0]?' aria-pressed="true"':'')+(dis?' disabled':'')+'><b>'+o[1]+'</b><span>'+(dis?'Bench and free agent points only exist outside starts':o[2])+'</span></button>'; }).join('')+'</div>';
-      if(step===4){ var rs=Object.keys(tm);
-        return '<h2>Whose numbers?</h2><p class="slsub">Everyone, or only the weeks players spent on the teams you pick.</p>'
-          +'<h4>Teams <button type="button" class="slq" data-tall="1">Select all</button> <button type="button" class="slq" data-tnone="1">Clear</button></h4><div class="slchips">'
-          +rs.map(function(r){ return '<button type="button" class="slchip sltc" data-r="'+r+'"'+(ST.teams[r]?' aria-pressed="true"':'')+'><i style="background:'+TCOL[(+r-1)%10]+'"></i>'+esc(tm[r][0])+' <small>'+esc(tm[r][1])+'</small></button>'; }).join('')+'</div>'
-          +'<p class="slnote">No teams picked means every player, whoever had him.</p>'
-          +'<label class="slpace"><input type="checkbox" class="slsplit"'+(ST.split?' checked':'')+'> <span>Split players who changed teams: a separate dot for each team he played for.</span></label>'
-          +'<h4>Positions</h4><div class="slchips">'+['QB','RB','WR','TE','K','DEF'].map(function(p){ return '<button type="button" class="slchip slpc" data-p="'+p+'"'+(ST.pos[p]?' aria-pressed="true"':'')+'><i style="background:'+PCOL[p]+'"></i>'+p+'</button>'; }).join('')+'</div><p class="slnote">None picked means every position.</p>'; }
-      return ''; }
-    function segH(k,opts){ return '<div class="slseg" data-k="'+k+'">'+opts.map(function(o){ return '<button type="button" data-v="'+o[0]+'"'+(String(ST[k])===o[0]?' aria-pressed="true"':'')+'>'+esc(o[1])+'</button>'; }).join('')+'</div>'; }
-    function wkChips(){ var w=sel('.slwk'); if(!w) return; var reg=d.y[ST.yr].reg||14; w.innerHTML=weeksOf(d,ST.yr).map(function(x){ return '<button type="button" data-w="'+x+'" class="'+(x>reg?'po':'')+'" aria-pressed="'+(ST.wk[x]?'true':'false')+'" title="'+esc(wlab(x))+'">'+esc(wshort(x))+'</button>'; }).join(''); }
-    function builder(){ var R=recipe();
-      box.innerHTML='<div class="slbld"><div class="slprog">'+STEPS.map(function(s,i){ return '<button type="button" data-step="'+i+'" class="'+(i===step?'on':(i<step?'done':''))+'"'+(i===1&&!ST.a?' disabled':'')+'><i>'+(i+1)+'</i><span>'+s+'</span></button>'; }).join('')+'</div>'
-        +'<p class="slrec">'+R.slice(0,step+1).map(function(x,i){ return '<span'+(i===step?' class="now"':'')+'>'+esc(x[1])+'</span>'; }).join('')+'</p>'
-        +'<div class="slstep">'+stepBody()+'</div>'
-        +'<div class="slnav"><button type="button" class="slq" data-back="1">'+(step?'Back':'Cancel')+'</button><span style="flex:1"></span>'
-        +(step>=1?'<button type="button" class="slbig ghost" data-show="1">Show chart</button>':'')+(step<4?'<button type="button" class="slbig" data-next="1"'+(step===0&&!ST.a?' disabled':'')+'>Next</button>':'<button type="button" class="slbig" data-show="1">Build it</button>')+'</div></div>';
-      wkChips(); }
+        var chips=function(arr,pg){ return arr.map(function(s){ var k=s[0]+(pg?'-pg':''); return '<button type="button" class="slchip" data-k="'+k+'"'+(k===cur?' aria-pressed="true"':'')+(k===other?' disabled':'')+(s[7]?' data-t="'+esc(s[7])+'"':'')+'>'+esc(s[1])+'</button>'; }).join(''); };
+        h+='<div class="slgp" data-g="'+gr+'"'+(gr===g0?'':' hidden')+'>'+(tot.length?'<h4>Totals</h4><div class="slchips">'+chips(tot)+'</div>':'')+(per.length?'<h4>Per game</h4><div class="slchips">'+chips(per,1)+'</div>':'')+(rate.length?'<h4>Rates and averages</h4><div class="slchips">'+chips(rate)+'</div>':'')+'</div>'; });
+      return h+'<p class="sldesc">Point at a stat to see what it means.</p>'; }
+    function seg2(k,opts,cur){ return '<div class="slseg" data-k="'+k+'">'+opts.map(function(o){ return '<button type="button" data-v="'+o[0]+'"'+(String(cur)===o[0]?' aria-pressed="true"':'')+'>'+esc(o[1])+'</button>'; }).join('')+'</div>'; }
+    function panel(){ var P=sel('.slpanel'); if(!OPEN){ P.hidden=true; P.innerHTML=''; return; } var h='', tm=teamsFor();
+      if(OPEN==='a'||OPEN==='b') h=chipsFor(OPEN);
+      if(OPEN==='t'){ var m=ST.mode==='yr'?'yr:'+ST.yr:ST.mode;
+        h='<div class="slchips">'+[['car','Career'],['one','Single seasons']].concat(ys.slice().reverse().map(function(y){ return ['yr:'+y,y]; })).concat([['wks','Pick weeks']]).map(function(o){ return '<button type="button" class="slchip" data-mode="'+o[0]+'"'+(o[0]===m?' aria-pressed="true"':'')+'>'+o[1]+'</button>'; }).join('')+'</div>'
+          +'<p class="sldesc">'+(ST.mode==='car'?'Every season added up, one dot per player.':ST.mode==='one'?'Every player-season is its own dot, so a big year from any season can stand next to this one.':ST.mode==='wks'?'Any weeks you want from one season. Shift-click fills a range.':'Just this season.')+'</p>';
+        if(ST.mode==='wks'){ var reg=d.y[ST.yr].reg||14;
+          h+=(multi?'<select class="slsel slyr" style="width:auto;margin-bottom:8px">'+ys.slice().reverse().map(function(y){return '<option'+(y===ST.yr?' selected':'')+'>'+y+'</option>';}).join('')+'</select>':'')
+            +'<div class="slwk">'+weeksOf(d,ST.yr).map(function(x){ return '<button type="button" data-w="'+x+'" class="'+(x>reg?'po':'')+'" aria-pressed="'+(ST.wk[x]?'true':'false')+'" title="'+esc(wlab(x))+'">'+esc(wshort(x))+'</button>'; }).join('')+'</div>'
+            +'<div class="slrow" style="margin-top:6px"><button type="button" class="slq" data-wq="all">All</button><button type="button" class="slq" data-wq="none">None</button><button type="button" class="slq" data-wq="l4">Last 4</button><button type="button" class="slq" data-wq="h1">First half</button><button type="button" class="slq" data-wq="h2">Second half</button></div>'; }
+        else h+=seg2('part',[['all','Whole season'],['reg','Regular season'],['po','Playoffs']],ST.part);
+        if(paceOK()) h+='<label class="slpace"><input type="checkbox" class="slpc2"'+(ST.pace?' checked':'')+'> <span>Put everyone on a '+paceG(ST.mode==='yr'?ST.yr:d.cur)+'-game pace (a regular season less a bye). Players with fewer games show as hollow dots.</span></label>'; }
+      if(OPEN==='g'){ var dis=onlyAll(ST.a)||onlyAll(ST.b);
+        h='<div class="slchips"><button type="button" class="slchip" data-scope="st"'+(ST.scope==='st'?' aria-pressed="true"':'')+(dis?' disabled':'')+'>Super League starts</button><button type="button" class="slchip" data-scope="all"'+(ST.scope==='all'?' aria-pressed="true"':'')+'>Every NFL game</button></div>'
+          +'<p class="sldesc">'+(dis?'Bench and free agent points only exist outside starts, so this chart counts every game.':ST.scope==='st'?'Only weeks a manager put him in the lineup. WAR, WPA, CPA and Clutch only exist here.':'Every game he played: started, benched or unrostered.')+'</p>'
+          +'<label class="slmut">Only players with at least <input class="slin slmin" type="number" min="1" step="1" placeholder="any" value="'+(ST.min||'')+'"> '+(ST.scope==='st'?'starts':'games')+'</label>'; }
+      if(OPEN==='w'){ var rs=Object.keys(tm);
+        h='<h4>Positions</h4><div class="slchips">'+['QB','RB','WR','TE','K','DEF'].map(function(p){ return '<button type="button" class="slchip slpc" data-p="'+p+'"'+(ST.pos[p]?' aria-pressed="true"':'')+'><i style="background:'+PCOL[p]+'"></i>'+p+'</button>'; }).join('')+'</div>'
+          +'<h4>Teams <button type="button" class="slq" data-tall="1">All</button><button type="button" class="slq" data-tnone="1">None</button></h4><div class="slchips">'
+          +rs.map(function(r){ return '<button type="button" class="slchip sltc" data-r="'+r+'"'+(ST.teams[r]?' aria-pressed="true"':'')+'><i style="background:'+TCOL[(+r-1)%10]+'"></i>'+esc(tm[r][1])+'</button>'; }).join('')+'</div>'
+          +'<p class="sldesc">Nothing picked means everyone. Picking teams counts only the weeks a player spent on them.</p>'
+          +'<label class="slpace"><input type="checkbox" class="slsplit"'+(ST.split?' checked':'')+'> <span>Give a player who changed teams a separate dot for each team.</span></label>'; }
+      P.innerHTML=h+'<div class="slpdone"><button type="button" class="slbig" data-done="1">Done</button></div>'; P.hidden=false; }
 
-    // ---------- the result
-    var PTS=[], PACED=0, LAST=null;
-    function results(){ var R=recipe();
-      box.innerHTML='<div class="slres"><div class="slrecipe">'+R.map(function(x){ return '<button type="button" class="slrc" data-edit="'+x[0]+'" title="Change this">'+esc(x[1])+'</button>'; }).join('')+'</div>'
-        +'<div class="slchart"><h3 class="slh"></h3><p class="sldef"></p><svg class="slsvg" viewBox="0 0 760 470" role="img"></svg><div class="sltip" hidden></div></div>'
-        +'<div class="sltools"><div class="slrow">'+(ST.b?'<button type="button" class="slq" data-swap="1">Swap the axes</button>':'<button type="button" class="slq" data-flip="1">'+(ST.low?'Show the top':'Show the bottom')+'</button>')
-        +'<span class="slmut">Color by</span>'+segH('col',[['pos','Position'],['team','Team']])+'</div>'
-        +'<div class="slrow"><input class="slin slfind" type="search" placeholder="Find a player" autocomplete="off" value="'+esc(find)+'" style="max-width:220px"><label class="slmut">Fewest '+(ST.scope==='st'?'starts':'games')+' <input class="slin slmin" type="number" min="0" step="1" placeholder="auto" value="'+(ST.min==null?'':ST.min)+'"></label></div></div>'
-        +'<div class="slkey"></div><div class="slnotes"></div>'
-        +'<section style="padding-top:18px"><div class="scroll"><table class="sltb" style="min-width:0"><thead></thead><tbody></tbody></table></div><p class="slnote slpn"></p></section>'
-        +'<div class="slnav" style="margin-top:18px"><button type="button" class="slbig" data-go="build">Build a new chart</button><button type="button" class="slbig ghost" data-go="surprise">Surprise me</button><button type="button" class="slq" data-copy="1">Copy a link to this chart</button></div></div>';
-      draw(); }
+    // ---------- chart
     function ents(){ var out=[], wk=ST.mode==='wks'?ST.wk:null, part=ST.mode==='wks'?'all':ST.part, tsel=Object.keys(ST.teams).length?ST.teams:null;
       var yl=ST.mode==='car'?[null]:ST.mode==='one'?ys:[ST.yr];
       yl.forEach(function(y){ var ids={}; ys.forEach(function(z){ if(y&&z!==y) return; for(var i in d.y[z].r) ids[i]=1; });
@@ -363,15 +365,13 @@
           if(ST.split){ var by={}; rows.forEach(function(x){ (by[x[1]]=by[x[1]]||[]).push(x); }); Object.keys(by).forEach(function(r){ if(r!=='0'||!tsel) out.push({id:id,yr:y,tm:r,rows:by[r],nm:nm}); }); }
           else { var tc={}; rows.forEach(function(x){ if(x[1]) tc[x[1]]=(tc[x[1]]||0)+1; }); var top=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a];})[0]; out.push({id:id,yr:y,tm:top||'0',rows:rows,nm:nm,ntm:Object.keys(tc).length}); } }); });
       return out; }
-    function draw(){ box._all=0;
-      try{ if(/^\/statlab/.test(location.pathname)){ var e_=enc(); history.replaceState(history.state,'','/statlab/'+(e_||'go')); } }catch(_){}
-      var A_=SD(ST.a), B_=ST.b?SD(ST.b):null, tm=teamsFor();
-      var nW=ST.mode==='wks'?Object.keys(ST.wk).length:(ST.mode==='car'?99:weeksOf(d,ST.mode==='yr'?ST.yr:d.cur).filter(function(w){ var reg=d.y[ST.mode==='yr'?ST.yr:d.cur].reg||14; return ST.part==='all'||(ST.part==='reg'?w<=reg:w>reg); }).length);
-      var mn=ST.min!=null?ST.min:Math.max(1,Math.min(4,Math.ceil(nW/3))); LAST={mn:mn};
+    function draw(){ var u=enc(); try{ if(/^\/statlab/.test(location.pathname)) history.replaceState(history.state,'','/statlab'+(u?'/'+u:'')); }catch(_){} LAST_U=u;
+      sentence();
+      var A_=SD(ST.a), B_=ST.b?SD(ST.b):null, tm=teamsFor(), mn=ST.min||1; LAST={mn:mn};
       var pace=ST.pace&&paceOK(); PTS=[]; PACED=0;
       ents().forEach(function(e){ var A=agg(e.rows), n=ST.scope==='st'?A.st:A.gp; if(!n||n<mn) return;
         var xv=A_.v(A,ST.scope), yv=B_?B_.v(A,ST.scope):0; if(xv==null||!isFinite(xv)||(B_&&(yv==null||!isFinite(yv)))) return;
-        if(xv===0&&(!B_||yv===0)&&(A_.den==='g'||(B_&&B_.den==='g'))) return;        // a receiver's passing line: nothing there
+        if(xv===0&&(!B_||yv===0)&&(A_.den==='g'||(B_&&B_.den==='g'))) return;        // a kicker's rushing touchdowns: nothing there
         var pd=0, G=paceG(e.yr);
         if(pace&&n<G){ var f=G/n; if(A_.count){ xv*=f; pd=1; } if(B_&&B_.count){ yv*=f; pd=1; } }
         if(pd) PACED++;
@@ -379,15 +379,19 @@
         PTS.push({id:e.id,yr:e.yr,tm:e.tm,ntm:e.ntm||1,n:e.nm[0],lb:lb,p:e.nm[1],x:xv,y:yv,g:n,pd:pd}); });
       PTS.forEach(function(p){ p.hl=!!(find&&p.n.toLowerCase().indexOf(find)>=0); });
       var col=function(p){ return ST.col==='team'?(p.tm&&p.tm!=='0'?TCOL[(+p.tm-1)%10]:'#B8C2D6'):(PCOL[p.p]||'#888'); };
-      sel('.slh').textContent=B_?B_.label+' vs '+A_.label:A_.label+(ST.low?', lowest':', highest')+' first';
       sel('.sldef').innerHTML=[A_,B_].filter(function(x){ return x&&x.tip; }).map(function(x){ return '<span><b>'+esc(x.label)+':</b> '+esc(x.tip)+(x.pg?' Per game here.':'')+'</span>'; }).join('');
       var keys=ST.col==='team'?Object.keys(tm).map(function(r){ return '<span><i style="background:'+TCOL[(+r-1)%10]+'"></i>'+esc(tm[r][1])+'</span>'; }).join('')+(ST.scope==='all'?'<span><i style="background:#B8C2D6"></i>Free agent</span>':'')
         :Object.keys(PCOL).filter(function(p){ return !Object.keys(ST.pos).length||ST.pos[p]; }).map(function(p){return '<span><i style="background:'+PCOL[p]+'"></i>'+p+'</span>';}).join('');
       sel('.slkey').innerHTML=keys+(PACED?'<span><i style="background:#fff;box-shadow:inset 0 0 0 2px var(--mute)"></i>Hollow: on pace</span>':'')+(B_?'<span>Dashed lines: the middle player. Gold line: best fit.</span>':'');
+      sel('.sltools').innerHTML='<div class="slrow"><span class="slmut">Color by</span>'+seg2('col',[['pos','Position'],['team','Team']],ST.col)
+        +(B_?'<button type="button" class="slq" data-swap="1">Swap the axes</button>':'<button type="button" class="slq" data-flip="1">'+(ST.low?'Show the top':'Show the bottom')+'</button>')+'</div>'
+        +'<input class="slin slfind" type="search" placeholder="Find a player" autocomplete="off" value="'+esc(find)+'" style="max-width:220px">';
       var svg=sel('.slsvg'), sm=sel('.slchart').clientWidth<600;
-      if(!PTS.length){ svg.setAttribute('viewBox','0 0 600 200'); svg.innerHTML='<text x="300" y="100" text-anchor="middle" font-size="15" fill="var(--mute)">Nobody fits. Try fewer games, more teams or a wider time frame.</text>'; sel('.slnotes').innerHTML=''; table(); return; }
+      if(!PTS.length){ svg.setAttribute('viewBox','0 0 600 200'); svg.innerHTML='<text x="300" y="100" text-anchor="middle" font-size="15" fill="var(--mute)">Nobody fits. Try more teams, positions or weeks.</text>'; sel('.slnotes').innerHTML=''; sel('.slmore2').innerHTML=''; return; }
       if(B_) scatter(svg,sm,col,A_,B_); else bars(svg,sm,col,A_);
-      table(); }
+      sel('.slmore2').innerHTML=(!B_&&BARN>(sm?15:25))?'<button type="button" class="slq" data-all="1">'+(box._all?'Show the top '+(sm?15:25)+' only':'Show all '+BARN)+'</button>':'';
+      fixFind(); }
+    function fixFind(){ var f=sel('.slfind'); if(f&&document.activeElement!==f&&f._wasFocused){ f.focus(); f.setSelectionRange(f.value.length,f.value.length); } }
     function scatter(svg,sm,col,A_,B_){
       var W=sm?400:760, H=sm?440:480, L=sm?50:64, R=sm?12:20, T=16, B=52; svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('aria-label',B_.label+' against '+A_.label);
       function ext(k){ var a=PTS.map(function(p){return p[k];}), lo=Math.min.apply(null,a), hi=Math.max.apply(null,a); if(lo===hi){ lo-=1; hi+=1; } var pad=(hi-lo)*0.07; return [lo-pad,hi+pad]; }
@@ -421,7 +425,7 @@
       notes2(A_,B_,r,n); }
     function bars(svg,sm,col,A_){
       var sorted=PTS.slice().sort(function(p,q){ return (A_.low?p.x-q.x:q.x-p.x); }); if(ST.low) sorted.reverse();
-      var top=sorted.slice(0,sm?15:25); PTS.forEach(function(p,k){ p.k=k; });
+      var top=box._all?sorted:sorted.slice(0,sm?15:25); BARN=sorted.length; PTS.forEach(function(p,k){ p.k=k; });
       var W=sm?400:760, rh=sm?22:20, T=8, H=T+top.length*rh+8, Lb=sm?150:190, R=sm?44:60; svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('aria-label',A_.label+' ranked');
       var lo=Math.min(0,Math.min.apply(null,top.map(function(p){return p.x;}))), hi=Math.max(0,Math.max.apply(null,top.map(function(p){return p.x;}))); if(lo===hi) hi=lo+1;
       var X=function(v){ return Lb+(W-Lb-R)*(v-lo)/(hi-lo); }, o='';
@@ -462,86 +466,74 @@
       sel('.slnotes').innerHTML='<h3 class="slh3">What jumps out</h3><ul>'+N.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'; }
     function teamNote(N,arr,where){ var tm=teamsFor(), c={}; arr.forEach(function(p){ if(p.tm&&p.tm!=='0') c[p.tm]=(c[p.tm]||0)+1; }); var k=Object.keys(c).sort(function(a,b){return c[b]-c[a];});
       if(k.length&&c[k[0]]>=3&&tm[k[0]]) N.push('<b>'+esc(tm[k[0]][1])+'</b> has the most '+where+': '+c[k[0]]+' of '+arr.length+'.'); }
-    function table(){ var B_=ST.b?SD(ST.b):null, A_=SD(ST.a), th=function(k,l,c){ return '<th data-s="'+k+'"'+(c?' class="'+c+'"':'')+(srt.k===k?' aria-sort="'+(srt.d>0?'ascending':'descending')+'"':'')+'>'+l+'</th>'; }, tm=teamsFor();
-      sel('thead').innerHTML='<tr><th></th>'+th('n','Player')+th('p','Pos')+(B_?th('y',esc(B_.label),'r'):'')+th('x',esc(A_.label),'r')+th('g',ST.scope==='st'?'Starts':'Games','r')+'</tr>';
-      var key=srt.k==='y'&&!B_?'x':srt.k, a=PTS.slice().sort(function(p,q){ var u=p[key], v=q[key]; return (typeof u==='string'?u.localeCompare(v):u-v)*srt.d; });
-      var pm='<sup class="muted" title="On pace">*</sup>', lim=box._all?1e9:25;
-      sel('tbody').innerHTML=a.slice(0,lim).map(function(p,i){ var t=p.tm&&p.tm!=='0'&&tm[p.tm]?tm[p.tm][1]+(p.ntm>1&&!ST.split?' +'+(p.ntm-1):''):'';
-        return '<tr'+(p.hl?' class="hl"':'')+'><td class="muted">'+(i+1)+'</td><td><a href="#/player/'+esc(p.id)+(p.yr?'/'+p.yr:'')+'"><b>'+esc(p.n)+'</b></a>'+(ST.mode==='one'&&multi?' <small class="muted">'+p.yr+'</small>':'')+(t?' <small class="muted">'+esc(t)+'</small>':'')+'</td><td><span style="color:'+(PCOL[p.p]||'inherit')+';font-weight:700">'+p.p+'</span></td>'
-          +(B_?'<td class="r">'+F(ST.b,p.y)+(p.pd&&B_.count?pm:'')+'</td>':'')+'<td class="r">'+F(ST.a,p.x)+(p.pd&&A_.count?pm:'')+'</td><td class="r">'+p.g+'</td></tr>'; }).join('');
-      if(a.length>lim) sel('tbody').innerHTML+='<tr><td colspan="6" style="text-align:center"><button type="button" class="slq" data-all="1">Show all '+a.length+'</button></td></tr>';
-      sel('.slpn').textContent=(PACED?'* On pace: his rate stretched over a full regular season, less a bye. ':'')+'At least '+(LAST?LAST.mn:1)+' '+(ST.scope==='st'?'start':'game')+((LAST&&LAST.mn===1)?'':'s')+' to make the chart. Touchdowns count every week of anyone who has been on a Super League roster, free-agent weeks included.'; }
-
-    function render(){ if(view==='home') home(); else if(view==='build') builder(); else results(); }
-    var lastW=null, tip=null, tapped=null;
     function showTip(c){ var p=PTS[+c.getAttribute('data-k')]; if(!p) return; var tp=sel('.sltip'), A_=SD(ST.a), B_=ST.b?SD(ST.b):null, tm=teamsFor();
       tp.innerHTML='<b>'+esc(p.n)+'</b><small>'+p.p+(p.yr&&ST.mode!=='yr'?', '+p.yr:'')+(p.tm&&p.tm!=='0'&&tm[p.tm]?', '+esc(tm[p.tm][1]):'')+', '+p.g+' '+(ST.scope==='st'?'start':'game')+(p.g===1?'':'s')+(p.pd?', on pace':'')+'</small><br>'+(B_?esc(B_.label)+': '+F(ST.b,p.y)+'<br>':'')+esc(A_.label)+': '+F(ST.a,p.x);
       tp.hidden=false; var bb=sel('.slchart').getBoundingClientRect(), cb=c.getBoundingClientRect(), x=cb.left-bb.left+(B_?cb.width/2:Math.min(cb.width,200)), y=cb.top-bb.top;
       tp.style.left=Math.max(4,Math.min(bb.width-236,x-115))+'px'; tp.style.top=Math.max(4,y-(B_?92:86))+'px'; }
-    box.addEventListener('mousemove',function(e){ if(view!=='res') return; var c=e.target.closest&&e.target.closest('.slsvg .pt'); var tp=sel('.sltip'); if(!tp) return; if(!c){ tp.hidden=true; return; } showTip(c); });
-    box.addEventListener('mouseleave',function(){ var tp=sel('.sltip'); if(tp) tp.hidden=true; });
+
+    function ideas(){ var pick=QS.slice(); for(var i=pick.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=pick[i]; pick[i]=pick[j]; pick[j]=t; }
+      sel('.slideas').innerHTML='<h3 class="slh3">Ideas to try</h3><div class="slqs">'+pick.slice(0,6).map(function(q){ return '<button type="button" class="slqc" data-q="'+QS.indexOf(q)+'"><b>'+esc(q[0])+'</b><span>'+esc(q[1])+'</span></button>'; }).join('')+'</div>'; }
+    function useQ(q){ ST=JSON.parse(JSON.stringify(DEF_)); ST.a=q[2]; ST.b=q[3]; if(q[4]) q[4].split(',').forEach(function(p){ ST.pos[p]=1; }); if(q[5]) ST.scope=q[5]; OPEN=null; box._all=0; panel(); draw(); window.scrollTo({top:box.getBoundingClientRect().top+scrollY-90,behavior:'smooth'}); }
+    function fresh(){ ST=JSON.parse(JSON.stringify(DEF_)); find=''; OPEN=null; box._all=0; panel(); draw(); ideas(); }
+
+    box.innerHTML='<div class="slacts"><button type="button" class="slact" data-act="new">New chart</button><button type="button" class="slact" data-act="dice">Surprise me</button><button type="button" class="slact" data-act="copy">Copy link</button></div>'
+      +'<p class="slsent"></p><p class="slhint">Tap any underlined part to change it.</p><div class="slpanel" hidden></div>'
+      +'<div class="slchart"><p class="sldef"></p><svg class="slsvg" viewBox="0 0 760 470" role="img"></svg><div class="sltip" hidden></div></div>'
+      +'<div class="slmore2"></div><div class="sltools"></div><div class="slkey"></div><div class="slnotes"></div><div class="slideas"></div>';
+    var LAST_U=null;
+    box.addEventListener('mousemove',function(e){ var c=e.target.closest&&e.target.closest('.slsvg .pt'), tp=sel('.sltip'); if(!c){ tp.hidden=true; return; } showTip(c); });
+    box.addEventListener('mouseleave',function(){ sel('.sltip').hidden=true; });
     box.addEventListener('focusin',function(e){ var c=e.target.closest&&e.target.closest('.slsvg .pt'); if(c) showTip(c); });
-    box.addEventListener('keydown',function(e){ var c=e.target.closest&&e.target.closest('.slsvg .pt'); if(c&&e.key==='Enter'){ var p=PTS[+c.getAttribute('data-k')]; if(p) location.hash='#/player/'+p.id+(p.yr?'/'+p.yr:''); } });
+    box.addEventListener('keydown',function(e){ var c=e.target.closest&&e.target.closest('.slsvg .pt'); if(c&&e.key==='Enter'){ var p=PTS[+c.getAttribute('data-k')]; if(p) location.hash='#/player/'+p.id+(p.yr?'/'+p.yr:''); }
+      if(e.key==='Escape'&&OPEN){ OPEN=null; panel(); sentence(); } });
+    box.addEventListener('mouseover',function(e){ var c=e.target.closest&&e.target.closest('.slchip[data-k]'), dsc=sel('.slpanel .sldesc'); if(dsc&&c&&(OPEN==='a'||OPEN==='b')) dsc.textContent=c.getAttribute('data-t')||c.textContent; });
     box.addEventListener('click',function(e){ var b=e.target.closest('button'), c=e.target.closest&&e.target.closest('.slsvg .pt');
       if(c){ var p=PTS[+c.getAttribute('data-k')]; if(!p) return; if(matchMedia('(hover: none)').matches&&tapped!==c){ tapped=c; showTip(c); return; } location.hash='#/player/'+p.id+(p.yr?'/'+p.yr:''); return; }
-      if(!b) return; tapped=null;
-      var go=b.getAttribute('data-go');
-      if(go==='build'){ ST=JSON.parse(JSON.stringify(DEF_)); ST.a=''; ST.b=''; step=0; view='build'; render(); window.scrollTo({top:box.getBoundingClientRect().top+scrollY-80,behavior:'smooth'}); return; }
-      if(go==='surprise'){ var cur=ST.a+'|'+ST.b, q; do{ q=QS[Math.floor(Math.random()*QS.length)]; } while(q[2]+'|'+q[3]===cur&&QS.length>1); useQ(q); return; }
-      if(b.hasAttribute('data-q')&&b.classList.contains('slqc')){ useQ(QS[+b.getAttribute('data-q')]); return; }
-      if(b.hasAttribute('data-edit')){ step=+b.getAttribute('data-edit'); view='build'; render(); return; }
-      if(b.hasAttribute('data-step')){ step=+b.getAttribute('data-step'); render(); return; }
-      if(b.hasAttribute('data-back')){ if(step) { step--; render(); } else { view=ST.a&&enc()?'res':'home'; if(!ST.a){ ST=JSON.parse(JSON.stringify(DEF_)); } render(); } return; }
-      if(b.hasAttribute('data-next')){ step++; render(); return; }
-      if(b.hasAttribute('data-show')){ if(onlyAll(ST.a)||onlyAll(ST.b)) ST.scope='all'; srt={k:ST.b?'y':'x',d:-1}; view='res'; render(); return; }
-      if(b.hasAttribute('data-solo')){ ST.b=''; step=2; render(); return; }
-      if(b.hasAttribute('data-all')){ box._all=1; table(); return; }
-      if(b.hasAttribute('data-swap')){ var t=ST.a; ST.a=ST.b; ST.b=t; render(); return; }
-      if(b.hasAttribute('data-flip')){ ST.low=ST.low?0:1; render(); return; }
-      if(b.hasAttribute('data-copy')){ var u=location.origin+'/statlab/'+(enc()||'go'); try{ navigator.clipboard.writeText(u).then(function(){ b.textContent='Link copied'; setTimeout(function(){ b.textContent='Copy a link to this chart'; },1800); }); }catch(_){ prompt('Copy this link',u); } return; }
-      if(b.classList.contains('slchip')&&b.hasAttribute('data-k')){ var k=b.getAttribute('data-k');
-        if(step===0){ ST.a=k; if(ST.b===k) ST.b=''; } else ST.b=k;
-        var gp=AUTOPOS[SD(k).group]; if(gp&&!Object.keys(ST.pos).length) { ST.pos={}; ST.pos[gp]=1; }
-        if(onlyAll(k)) ST.scope='all';
-        step++; render(); return; }
-      if(b.classList.contains('sltc')){ var r=b.getAttribute('data-r'); if(ST.teams[r]) delete ST.teams[r]; else ST.teams[r]=1; b.setAttribute('aria-pressed',ST.teams[r]?'true':'false'); recUpd(); return; }
-      if(b.hasAttribute('data-tall')){ ST.teams={}; Object.keys(teamsFor()).forEach(function(r){ ST.teams[r]=1; }); render(); return; }
-      if(b.hasAttribute('data-tnone')){ ST.teams={}; render(); return; }
-      if(b.classList.contains('slpc')){ var p_=b.getAttribute('data-p'); if(ST.pos[p_]) delete ST.pos[p_]; else ST.pos[p_]=1; b.setAttribute('aria-pressed',ST.pos[p_]?'true':'false'); recUpd(); return; }
-      if(b.classList.contains('slopt')&&b.hasAttribute('data-mode')){ var m=b.getAttribute('data-mode'); if(m.indexOf('yr:')===0){ ST.mode='yr'; ST.yr=m.slice(3); } else ST.mode=m;
-        if(m==='wks'&&!Object.keys(ST.wk).length) weeksOf(d,ST.yr).forEach(function(w){ ST.wk[w]=1; }); if(!paceOK()) ST.pace=0; ST.teams={}; render(); return; }
-      if(b.classList.contains('slopt')&&b.hasAttribute('data-scope')){ ST.scope=b.getAttribute('data-scope'); render(); return; }
+      if(!b) return; tapped=null; var A=b.getAttribute('data-act');
+      if(A==='new'){ fresh(); return; }
+      if(A==='dice'){ var cur=ST.a+'|'+ST.b, q; do{ q=QS[Math.floor(Math.random()*QS.length)]; } while(q[2]+'|'+q[3]===cur); useQ(q); return; }
+      if(A==='copy'){ var u=location.origin+'/statlab'+(enc()?'/'+enc():''); try{ navigator.clipboard.writeText(u).then(function(){ b.textContent='Copied'; setTimeout(function(){ b.textContent='Copy link'; },1600); }); }catch(_){ prompt('Copy this link',u); } return; }
+      if(b.hasAttribute('data-pop')){ var k=b.getAttribute('data-pop'); OPEN=OPEN===k?null:k; panel(); sentence(); return; }
+      if(b.hasAttribute('data-done')){ OPEN=null; panel(); sentence(); return; }
+      if(b.classList.contains('slqc')){ useQ(QS[+b.getAttribute('data-q')]); return; }
+      if(b.hasAttribute('data-all')){ box._all=box._all?0:1; draw(); return; }
+      if(b.hasAttribute('data-swap')){ var t=ST.a; ST.a=ST.b; ST.b=t; draw(); return; }
+      if(b.hasAttribute('data-flip')){ ST.low=ST.low?0:1; draw(); return; }
+      if(b.classList.contains('slchip')&&b.hasAttribute('data-k')){ var k2=b.getAttribute('data-k');
+        if(OPEN==='a'){ ST.a=k2; if(ST.b===k2) ST.b=''; } else ST.b=k2;
+        if(onlyAll(k2)) ST.scope='all'; OPEN=null; box._all=0; panel(); draw(); return; }
+      if(b.hasAttribute('data-mode')){ var m=b.getAttribute('data-mode'); if(m.indexOf('yr:')===0){ ST.mode='yr'; ST.yr=m.slice(3); } else ST.mode=m;
+        if(m==='wks'&&!Object.keys(ST.wk).length) weeksOf(d,ST.yr).forEach(function(w){ ST.wk[w]=1; }); if(!paceOK()) ST.pace=0;
+        var tm2=teamsFor(); Object.keys(ST.teams).forEach(function(r){ if(!tm2[r]) delete ST.teams[r]; }); panel(); draw(); return; }
+      if(b.hasAttribute('data-scope')){ ST.scope=b.getAttribute('data-scope'); panel(); draw(); return; }
+      if(b.classList.contains('sltc')){ var r=b.getAttribute('data-r'); if(ST.teams[r]) delete ST.teams[r]; else ST.teams[r]=1; panel(); draw(); return; }
+      if(b.hasAttribute('data-tall')){ ST.teams={}; Object.keys(teamsFor()).forEach(function(r){ ST.teams[r]=1; }); panel(); draw(); return; }
+      if(b.hasAttribute('data-tnone')){ ST.teams={}; panel(); draw(); return; }
+      if(b.classList.contains('slpc')){ var p_=b.getAttribute('data-p'); if(ST.pos[p_]) delete ST.pos[p_]; else ST.pos[p_]=1; panel(); draw(); return; }
       if(b.hasAttribute('data-w')){ var w=+b.getAttribute('data-w');
         if(e.shiftKey&&lastW!=null){ var lo=Math.min(lastW,w), hi=Math.max(lastW,w); weeksOf(d,ST.yr).forEach(function(x){ if(x>=lo&&x<=hi) ST.wk[x]=1; }); }
-        else if(ST.wk[w]) delete ST.wk[w]; else ST.wk[w]=1; lastW=w; wkChips(); recUpd(); return; }
+        else if(ST.wk[w]) delete ST.wk[w]; else ST.wk[w]=1; lastW=w; panel(); draw(); return; }
       if(b.hasAttribute('data-wq')){ var q2=b.getAttribute('data-wq'), Wk=weeksOf(d,ST.yr), reg=d.y[ST.yr].reg||14, Rg=Wk.filter(function(w){return w<=reg;}); ST.wk={};
-        (q2==='all'?Wk:q2==='none'?[]:q2==='l4'?Wk.slice(-4):q2==='h1'?Rg.slice(0,Math.ceil(Rg.length/2)):Rg.slice(Math.ceil(Rg.length/2))).forEach(function(w){ ST.wk[w]=1; }); wkChips(); recUpd(); return; }
+        (q2==='all'?Wk:q2==='none'?[]:q2==='l4'?Wk.slice(-4):q2==='h1'?Rg.slice(0,Math.ceil(Rg.length/2)):Rg.slice(Math.ceil(Rg.length/2))).forEach(function(w){ ST.wk[w]=1; }); panel(); draw(); return; }
       var sg=b.closest('.slseg');
-      if(sg){ var k2=sg.getAttribute('data-k'), v=b.getAttribute('data-v');
-        if(k2==='grp'){ [].forEach.call(sg.children,function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); }); [].forEach.call(box.querySelectorAll('.slgp'),function(g){ g.hidden=g.getAttribute('data-g')!==v; }); return; }
-        ST[k2]=v; if(k2==='part'&&!paceOK()) ST.pace=0; render(); return; } });
-    box.addEventListener('mouseover',function(e){ var c=e.target.closest&&e.target.closest('.slchip[data-t]'), dsc=sel('.sldesc'); if(dsc) dsc.textContent=c?c.getAttribute('data-t'):''; });
-    function recUpd(){ var p=sel('.slrec'); if(!p) return; var R=recipe(); p.innerHTML=R.slice(0,step+1).map(function(x,i){ return '<span'+(i===step?' class="now"':'')+'>'+esc(x[1])+'</span>'; }).join(''); }
+      if(sg){ var k3=sg.getAttribute('data-k'), v=b.getAttribute('data-v');
+        if(k3==='grp'){ [].forEach.call(sg.children,function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); }); [].forEach.call(box.querySelectorAll('.slgp'),function(g){ g.hidden=g.getAttribute('data-g')!==v; }); return; }
+        ST[k3]=v; if(k3==='part'&&!paceOK()) ST.pace=0; if(OPEN) panel(); draw(); } });
     box.addEventListener('change',function(e){ var t=e.target;
-      if(t.matches('.slpace input:not(.slsplit)')){ ST.pace=t.checked?1:0; recUpd(); }
-      else if(t.matches('.slsplit')){ ST.split=t.checked?1:0; recUpd(); }
-      else if(t.matches('.slyr')){ ST.yr=t.value; ST.wk={}; weeksOf(d,ST.yr).forEach(function(w){ ST.wk[w]=1; }); wkChips(); recUpd(); } });
+      if(t.matches('.slpc2')){ ST.pace=t.checked?1:0; draw(); }
+      else if(t.matches('.slsplit')){ ST.split=t.checked?1:0; draw(); }
+      else if(t.matches('.slyr')){ ST.yr=t.value; ST.wk={}; weeksOf(d,ST.yr).forEach(function(w){ ST.wk[w]=1; }); panel(); draw(); } });
     box.addEventListener('input',function(e){ var t=e.target;
-      if(t.matches('.slmin')){ ST.min=t.value===''?null:Math.max(0,+t.value); draw(); }
-      if(t.matches('.slfind')){ find=t.value.toLowerCase().trim(); draw(); } });
-    box.addEventListener('click',function(e){ var th=e.target.closest&&e.target.closest('.sltb th[data-s]'); if(!th) return; var k=th.getAttribute('data-s'); if(srt.k===k) srt.d=-srt.d; else { srt.k=k; srt.d=(k==='n'||k==='p')?1:-1; } table(); });
-    var rz=null; window.addEventListener('resize',function(){ clearTimeout(rz); rz=setTimeout(function(){ if(box.offsetParent&&view==='res') draw(); },200); });
-    render(); }
+      if(t.matches('.slmin')){ ST.min=t.value===''||+t.value<=1?null:Math.round(+t.value); draw(); }
+      if(t.matches('.slfind')){ find=t.value.toLowerCase().trim(); t._wasFocused=1; var pos=t.selectionStart; draw(); var f=sel('.slfind'); f.focus(); try{ f.setSelectionRange(pos,pos); }catch(_){} } });
+    var rz=null; window.addEventListener('resize',function(){ clearTimeout(rz); rz=setTimeout(function(){ if(box.offsetParent) draw(); },200); });
+    return {open:function(u){ if(u&&u!=='go'){ if(u===LAST_U) return; ST=JSON.parse(JSON.stringify(DEF_)); dec(u); if(!d.y[ST.yr]) ST.yr=d.cur; OPEN=null; panel(); draw(); if(!sel('.slqc')) ideas(); } else fresh(); }}; }
 
-  // ---------------------------------------------------------------- honors chips: repeats fold into "2x", and a long list stays one tidy row
+  // ---------------------------------------------------------------- honors chips: a long list stays one tidy row
   // Order is already biggest honor first (titles, MVP, awards, then 2nd/3rd places, then Weekly/Game MVP counts).
   // The first 6 always show; past that, "+N more" opens the rest in place. 7 total just shows all 7.
   var CHIP_SHOW=6;
   window.chipFold=function(root){ [].forEach.call((root||document).querySelectorAll('.awl'),function(L){ if(L._folded) return; L._folded=1;
-      var seen={};
-      [].forEach.call(L.querySelectorAll('.awc.awr'),function(c){ var t=c.lastChild&&c.lastChild.nodeType===3?c.lastChild:null; if(!t) return; var m=/^(\d{4}) (.+)$/.exec(t.nodeValue); if(!m) return;
-        var k=c.className+'|'+m[2]; if(!seen[k]){ seen[k]={c:c,t:t,ys:[m[1]],name:m[2]}; return; } seen[k].ys.push(m[1]); c.remove(); });
-      Object.keys(seen).forEach(function(k){ var o=seen[k]; if(o.ys.length>1){ o.t.nodeValue=o.ys.length+'x '+o.name; o.c.title=o.ys.sort().join(', '); } });
       var cs=[].filter.call(L.children,function(c){ return c.classList.contains('awc'); });
       if(cs.length<=CHIP_SHOW+1) return;
       cs.slice(CHIP_SHOW).forEach(function(c){ c.hidden=true; });
