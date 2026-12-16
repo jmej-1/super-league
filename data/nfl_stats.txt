@@ -40,6 +40,7 @@
 1|12489|rush_att=3;rush_yd=18;rec_tgt=4;rec=4;rec_yd=23
 1|12490|rush_att=15;rush_yd=66;rec_tgt=1;rec=1;rec_yd=22
 1|12491|rush_att=6;rush_yd=11
+1|12492|rec_tgt=6;rec=4;rec_yd=42
 1|12501|rec_tgt=12;rec=6;rec_yd=95
 1|12506|rec_tgt=3;rec=2;rec_yd=21
 1|12507|rush_att=12;rush_yd=43;rush_td=1;fum_lost=1
@@ -253,6 +254,7 @@
 2|12481|rush_att=12;rush_yd=36;rec_tgt=4;rec=4;rec_yd=19
 2|12490|rush_att=13;rush_yd=65;rush_td=1;rec_tgt=2;rec=2;rec_yd=-3
 2|12491|rush_att=2
+2|12492|rush_att=1;rush_yd=16;rec_tgt=1
 2|12495|rush_att=3;rush_yd=7
 2|12501|rec_tgt=6;rec=4;rec_yd=58
 2|12506|rec_tgt=6;rec=5;rec_yd=54
@@ -459,6 +461,7 @@
 3|12489|rush_att=2;rush_yd=6;rec_tgt=7;rec=6;rec_yd=41
 3|12490|rush_att=15;rush_yd=73;rush_td=1;rec_tgt=2;rec=2;rec_yd=17
 3|12491|rush_att=6;rush_yd=18;rec_tgt=1;rec=1;rec_yd=9
+3|12492|rec_tgt=2;rec=2;rec_yd=44;rec_td=1;rec_2pt=1
 3|12495|rush_att=17;rush_yd=41;rush_td=1;rec_tgt=3;rec=3;rec_yd=14
 3|12501|rec_tgt=12;rec=5;rec_yd=100;rec_td=1
 3|12506|rec_tgt=9;rec=7;rec_yd=51;rec_td=2
@@ -660,6 +663,7 @@
 4|12481|rush_att=18;rush_yd=58;rec_tgt=1;rec=1;rec_yd=8
 4|12489|rush_att=7;rush_yd=25;rec_tgt=10;rec=10;rec_yd=68
 4|12490|rush_att=17;rush_yd=73;rec_tgt=2;rec=2;rec_yd=18
+4|12492|rec_tgt=3;rec=3;rec_yd=47
 4|12495|rush_att=9;rush_yd=100;rush_td=1;rec_tgt=2;rec=2
 4|12501|rush_att=1;rush_yd=6;rec_tgt=7;rec=3;rec_yd=21;rec_td=1
 4|12506|rec_tgt=5;rec=3;rec_yd=27;rec_td=1
@@ -1535,6 +1539,7 @@
 9|12474|rush_att=18;rush_yd=70;rec_tgt=4;rec=1;rec_yd=4
 9|12490|rush_att=12;rush_yd=29;rush_td=1
 9|12491|rush_att=8;rush_yd=55;rush_td=1
+9|12492|rec_tgt=5;rec=4;rec_yd=56;rec_td=1
 9|12495|rush_att=16;rush_yd=55;rec_tgt=1;rec=1;rec_yd=9
 9|12501|rec_tgt=10;rec=10;rec_yd=164;rec_td=1
 9|12506|rec_tgt=2;rec=2;rec_yd=42;rec_td=1
@@ -1866,6 +1871,7 @@
 11|12185|fgm=1;fga=3;fgm_lng=34
 11|12481|rush_att=14;rush_yd=34;rec_tgt=6;rec=3;rec_yd=14;fum_lost=1
 11|12490|rush_att=10;rush_yd=33;rec_tgt=3;rec=3;rec_yd=20
+11|12492|rec_tgt=4;rec=3;rec_yd=32
 11|12495|rush_att=11;rush_yd=69;rec_tgt=3;rec=2;rec_yd=-2
 11|12507|rush_att=14;rush_yd=89;rec_tgt=1;rec=1;rec_yd=4
 11|12514|rec_tgt=5;rec=2;rec_yd=18
@@ -2030,6 +2036,7 @@
 12|12474|rush_att=7;rush_yd=13;rec_tgt=7;rec=4;rec_yd=35
 12|12481|rush_att=13;rush_yd=53;rec_tgt=1;rec=1;rec_yd=10
 12|12491|rush_att=7;rush_yd=28
+12|12492|rec_tgt=7;rec=4;rec_yd=42
 12|12495|rush_att=16;rush_yd=65;rec_tgt=7;rec=7;rec_yd=48
 12|12501|rec_tgt=5;rec=1;rec_yd=39
 12|12506|rush_att=1;rush_yd=-3;rec_tgt=7;rec=6;rec_yd=52
@@ -2213,6 +2220,7 @@
 13|12474|rush_att=10;rush_yd=45;rec_tgt=3;rec=2;rec_yd=14
 13|12489|rush_att=4;rush_yd=17;rec_tgt=5;rec=5;rec_yd=49;rec_td=1
 13|12491|rush_att=6;rush_yd=16
+13|12492|rec_tgt=8;rec=8;rec_yd=115;rec_td=2
 13|12495|rush_att=7;rush_yd=32;rec_tgt=2;rec=2;rec_yd=4
 13|12501|rec_tgt=9;rec=6;rec_yd=136;rec_td=1
 13|12506|rec_tgt=9;rec=5;rec_yd=61
@@ -2379,6 +2387,7 @@
 14|12489|rush_att=2;rush_yd=15;rec_tgt=7;rec=7;rec_yd=66
 14|12490|rush_att=20;rush_yd=79;rush_td=1;rec_tgt=1
 14|12491|rush_att=5;rush_yd=11
+14|12492|rec_tgt=6;rec=4;rec_yd=79;rec_td=1
 14|12501|rec_tgt=6;rec=4;rec_yd=94;rec_td=2
 14|12506|rec_tgt=7;rec=6;rec_yd=45;rec_td=1
 14|12507|rush_att=16;rush_yd=52;rush_td=1;rec_tgt=1;rec=1;rec_yd=7

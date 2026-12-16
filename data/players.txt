@@ -1555,7 +1555,7 @@
 11581|MarShawn Lloyd|RB|GB||2|
 11582|Carson Steele|RB|PHI||2|
 11583|Jonathon Brooks|RB|CAR||2|
-11584|Bucky Irving|RB|TB||2|
+11584|Bucky Irving|RB|TB|Questionable|2|
 11586|Blake Corum|RB|LAR||2|
 11588|Jawhar Jordan|RB|HOU||2|
 11589|Trey Benson|RB|ARI|IR|2|
@@ -1857,7 +1857,7 @@
 12238|Eric Watts|DL|MIA||2|
 12252|Laekin Vakalahi|T|LAC||2|
 12255|Swayze Bozeman|LB|CIN||2|
-12267|Qadir Ismail|WR|CHI||2|
+12267|Qadir Ismail|TE|CHI||2|
 12269|Brandon Codrington|DB|SF||2|
 12282|C.J. Ravenell|DL|CAR||2|
 12356|Jabari Small|RB|DET||2|
@@ -1874,7 +1874,7 @@
 12429|Kohl Levao|OL|NYJ||3|
 12436|Jamie Sheriff|LB|SEA||2|
 12455|Brashard Smith|RB|KC|IR|1|
-12457|Jaydon Blue|RB|||1|
+12457|Jaydon Blue|RB|NO||1|
 12460|Antwane Wells Jr.|WR|ATL||1|
 12467|Jordan James|RB|SF||1|
 12469|Dylan Sampson|RB|CLE||1|
