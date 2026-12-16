@@ -7,6 +7,11 @@ Output (all relative links, so it works on Netlify, a Claude artifact, or a loca
   logos/{Manager}.png              copied by superleague.py
 """
 import html, datetime, os, math, re, sys
+
+def andj(xs):
+    """A list in plain English: "A", "A and B", "A, B, and C"."""
+    xs = list(xs)
+    return xs[0] if len(xs) == 1 else " and ".join(xs) if len(xs) == 2 else ", ".join(xs[:-1]) + ", and " + xs[-1] if xs else ""
 from collections import defaultdict, Counter
 import numpy as np
 from scipy.stats import norm
@@ -1892,7 +1897,7 @@ class Site:
         heists.sort(key=lambda x: -x[1])
         def h_sub(k):
             t, wn, ls = k
-            return (s_.logo(wn["r"], pre, "lg", t["w"]), f'{E(s_.TN(wn["r"], t["w"]))} over {" and ".join(E(s_.TN(x["r"], t["w"])) for x in ls)}',
+            return (s_.logo(wn["r"], pre, "lg", t["w"]), f'{E(s_.TN(wn["r"], t["w"]))} over {andj([E(s_.TN(x["r"], t["w"])) for x in ls])}',
                     f'Week {t["w"]}: got {", ".join(s_.pa(i, nm(i)) for i in wn["got"])} for {", ".join(s_.pa(i, nm(i)) for i in wn["gave"])}')
         def h_li(j, k, v):
             t, wn, ls = k
@@ -4357,7 +4362,7 @@ class Site:
                 body = '<div class="txsides">' + "".join(
                     f'<div class="txside"><div class="txt">{s_.logo(r, pre, "lgs", x["w"])}<a href="{s_.turl(r, pre)}"><b>{E_(s_.TN(r, x["w"]))}</b></a> gets{grade(x, r)}</div><ul>'
                     + "".join(prow(i, "+", since_add(x, i, r)) for i in sorted((i for i, rr in x["adds"] if rr == r), key=lambda i: (-pts_for(x, i, r), -sum(s.NP[w_].get(i, 0) for w_ in s.weeks)))) + '</ul></div>' for r in rs) + '</div>'
-                head = " and ".join(E_(s_.M[r]) for r in rs)
+                head = andj([E_(s_.M[r]) for r in rs])
             else:
                 r = rs[0] if rs else None
                 body = '<ul>' + "".join(prow(i, "+", since_add(x, i, r) if not failed else "Claim lost") for i, _ in x["adds"]) + "".join(prow(i, "−", since_drop(x, i, r)) for i, _ in x["drops"] if not failed) + '</ul>'
