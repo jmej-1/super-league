@@ -265,7 +265,7 @@
 4033|David Njoku|TE|LAC|Questionable|9|
 4034|Christian McCaffrey|RB|SF||9|
 4035|Alvin Kamara|RB|NO||9|
-4037|Chris Godwin Jr.|WR|TB|Questionable|9|
+4037|Chris Godwin Jr.|WR|TB||9|
 4039|Cooper Kupp|WR|SEA||9|
 4046|Patrick Mahomes|QB|KC|Questionable|9|
 4053|Garett Bolles|OT|DEN||9|OL,OT
@@ -460,7 +460,7 @@
 5841|Ed Oliver|DT|BUF||7|
 5842|Clelin Ferrell|DE|||7|
 5843|Devin Bush|LB|CHI|IR|7|
-5844|T.J. Hockenson|TE|MIN||7|
+5844|T.J. Hockenson|TE|MIN|Questionable|7|
 5846|DK Metcalf|WR|PIT||7|
 5847|Dexter Lawrence II|DT|CIN||7|
 5848|Marquise Brown|WR|||7|
@@ -2339,7 +2339,7 @@
 13308|Bauer Sharp|TE|TB||0|
 13310|Miller Moss|QB|||0|
 13311|Chris Bell|WR|MIA||0|
-13312|Josh Kattus|TE|||0|
+13312|Josh Kattus|TE|MIN||0|
 13313|Emmanuel Henderson Jr.|WR|SEA||0|
 13314|Luke Altmyer|QB|DET||0|
 13315|Dean Connors|RB|LAR|IR|0|
