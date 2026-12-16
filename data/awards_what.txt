@@ -1,14 +1,9 @@
 MVP|League vote of the regular season's top 10 in PAR (points above replacement). Ranked ballots, 3-2-1.
+All-Super League|The best player at every lineup spot by PAA, flex included. A first team and a second team.
 Rookie of the Year|PAR, NFL rookies only.
 Undrafted Player of the Year|PAR, players nobody drafted.
 Most Efficient Player|PAA per start.
 Sixth Man of the Year|PAA, players who started half their rostered weeks or fewer.
-QB of the Year|PAA, QBs only.
-RB of the Year|PAA, RBs only.
-WR of the Year|PAA, WRs only.
-TE of the Year|PAA, TEs only.
-K of the Year|PAA, Ks only.
-DEF of the Year|PAA, DEFs only.
 Manager of the Year|Start/sit: every start and benching judged against the pregame projections, in points.
 GM of the Year|Wins added by the draft, trades and pickups.
 Executive of the Year|Wins added by all of his trades, added up.
