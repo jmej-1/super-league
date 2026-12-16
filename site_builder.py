@@ -6256,6 +6256,9 @@ class Site:
         ids = {i for i in ids if s.pos(i) in R}
         opp_of = {(w, r): (b if a == r else a) for w, a, b, _ in s_.games for r in (a, b)}
         wks = [w for w in s.weeks if w <= s.last and w in s.G]
+        # how many of each position the league started that week: a week inside that many at his position is a starter-level week;
+        # the top quarter of that is an elite week (QB: started 10, so top 10 and top 3; RB with flex maybe 24 and top 6)
+        NST = {w: Counter(s.pos(i) for d in s.W[w].values() for i, _ in d["S"] if i != "0") for w in wks}
         out = {}
         for i in sorted(ids):
             P = s.pos(i); rows = []
@@ -6272,7 +6275,10 @@ class Site:
                 if np_ is not None:
                     v["gp"] = 1; v["fp"] = round(np_, 2)
                     rk = s_.wk_rank(w, i)
-                    if rk is not None: v["rk"] = int(str(rk).replace("T-", ""))
+                    if rk is not None:
+                        v["rk"] = int(str(rk).replace("T-", "")); n_ = NST[w].get(P, 0)
+                        if n_ and v["rk"] <= n_: v["sw"] = 1
+                        if n_ and v["rk"] <= math.ceil(n_ / 4): v["el"] = 1
                 elif st: v["fp"] = round(pts or 0, 2)        # started, never played: a 0 that counts against his starts
                 pj = s.SP.get(w, {}).get(i)
                 if pj and pj > 0 and np_ is not None: v["pj"] = round(pj, 2)
@@ -7382,6 +7388,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var adv_='<section class="sladv" data-id="'+id+'" data-y="'+(yr||'')+'" data-pos="'+d.p+'"></section>', si_=h.indexOf('<section><h2>Stories</h2>');     // Advanced stats: near the bottom, above Stories
     h=si_>=0?h.slice(0,si_)+adv_+h.slice(si_):h.replace('</main><footer>',adv_+'</main><footer>');
     el.innerHTML=h; document.querySelector('.pg[data-p="player"]').setAttribute('data-t', d.n+(yr?' '+yr:'')+', Super League');
+    if(window.chipFold) chipFold(el);
     if(window.SLadv) SLadv(el);
   }
   function pfilter(sec){

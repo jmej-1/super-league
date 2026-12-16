@@ -82,6 +82,7 @@
 .slpace{display:flex;gap:8px;align-items:center;font:600 14px var(--body);color:var(--ink);margin-top:10px;cursor:pointer}
 .slpace input{width:18px;height:18px;accent-color:var(--turf)}
 .slpace input:disabled+span{color:var(--mute)}
+.sldef{margin:0 10px 6px;font:500 13.5px/1.45 var(--body);color:var(--mute);display:flex;flex-direction:column;gap:2px}.sldef b{color:var(--ink);font-weight:700}
 .slh{font:800 26px/1.1 var(--disp);margin:8px 10px 2px;color:var(--turf)}
 .slchart{position:relative;background:#fff;border-top:2px solid var(--ink);margin-top:14px;padding:6px 6px 0}
 .slchart svg{display:block;width:100%;height:auto}
@@ -98,6 +99,7 @@
 .sltb td.r,.sltb th.r{text-align:right}
 .sltb tr.hl td{background:#FFF6DC}
 .slnote{font:500 13px/1.5 var(--body);color:var(--mute);margin:8px 2px 0}
+.awc.awxtra{cursor:pointer;font:inherit;font-weight:700;background:transparent;border:1px dashed rgba(184,194,214,.7);color:inherit}
 .sladvh{font:700 15px var(--body);color:var(--ink);margin:18px 0 8px}
 .sladvd>summary{cursor:pointer;list-style:none;font:600 14px var(--body);color:var(--mute);padding:10px 0;border-top:1px solid var(--rule);display:flex;align-items:center;gap:8px}
 .sladvd>summary::-webkit-details-marker{display:none}
@@ -139,10 +141,10 @@
     ['mx','Best game','Fantasy',function(A){return A.mx;},'n',1,'','His highest single-game score.'],
     ['sd','Week-to-week swing','Fantasy',function(A){ if(A.gp<2) return null; var m=g(A,'fp')/A.gp; return Math.sqrt(Math.max(0,A.fp2/A.gp-m*m)); },'n',1,'','Standard deviation of his weekly points. Higher means boom or bust.'],
     ['rk','Average weekly rank','Fantasy',function(A){return dv(A.rks,A.rkn);},'n',1,'','Average finish at his position each week, among every NFL player. Lower is better.'],
-    ['t1','Weeks as the #1','Fantasy',function(A){return A.t1;},'i',0,'','Weeks he scored the most at his position.'],
-    ['t5','Top-5 weeks','Fantasy',function(A){return A.t5;},'i',0,'','Weeks in the top 5 at his position.'],
-    ['t12','Top-12 weeks','Fantasy',function(A){return A.t12;},'i',0,'','Weeks in the top 12 at his position.'],
-    ['t12r','Top-12 rate','Fantasy',function(A){return dv(A.t12,A.rkn);},'p',0,'','Share of his games in the top 12 at his position.'],
+    ['t1','Weeks as the #1','Fantasy',function(A){return A.t1;},'i',0,'','Weeks he scored the most at his position, among every NFL player.'],
+    ['el','Elite weeks','Fantasy',function(A){return g(A,'el');},'i',0,'','Weeks in the top quarter of the league\'s starters at his position (QB: top 3 of the 10 started).'],
+    ['sw','Starter-level weeks','Fantasy',function(A){return g(A,'sw');},'i',0,'','Weeks he finished inside however many players at his position the league started that week (10 QBs, around 24 RBs with flex).'],
+    ['swr','Starter-level rate','Fantasy',function(A){return dv(g(A,'sw'),A.rkn);},'p',0,'','Share of his games at a starter level for this league.'],
     ['par','PAR','Value',function(A){return g(A,'par');},'n',1,'s','Points above replacement in his starts.'],
     ['war','WAR','Value',function(A){return g(A,'war');},'n',2,'s','Wins above replacement in his starts.'],
     ['paa','PAA','Value',function(A){return g(A,'paa');},'n',1,'s','Points above the average starter at his position, in his starts.'],
@@ -156,7 +158,7 @@
     ['pass_att','Pass attempts','Passing',function(A){return g(A,'pass_att');},'i',0,'g'],
     ['cmpp','Completion %','Passing',function(A){return dv(g(A,'pass_cmp'),g(A,'pass_att'));},'p',1,''],
     ['pass_yd','Passing yards','Passing',function(A){return g(A,'pass_yd');},'i',0,'g'],
-    ['pass_td','Passing TD','Passing',function(A){return g(A,'pass_td');},'i',0,'g'],
+    ['pass_td','Passing TD','Touchdowns',function(A){return g(A,'pass_td');},'i',0,'g'],
     ['pass_int','Interceptions thrown','Passing',function(A){return g(A,'pass_int');},'i',0,'g'],
     ['ypa','Yards per attempt','Passing',function(A){return dv(g(A,'pass_yd'),g(A,'pass_att'));},'n',1,''],
     ['tdp','TD rate','Passing',function(A){return dv(g(A,'pass_td'),g(A,'pass_att'));},'p',1,'','Touchdown passes per attempt.'],
@@ -165,7 +167,7 @@
     ['rush_att','Carries','Rushing',function(A){return g(A,'rush_att');},'i',0,'g'],
     ['rush_yd','Rushing yards','Rushing',function(A){return g(A,'rush_yd');},'i',0,'g'],
     ['ypc','Yards per carry','Rushing',function(A){return dv(g(A,'rush_yd'),g(A,'rush_att'));},'n',1,''],
-    ['rush_td','Rushing TD','Rushing',function(A){return g(A,'rush_td');},'i',0,'g'],
+    ['rush_td','Rushing TD','Touchdowns',function(A){return g(A,'rush_td');},'i',0,'g'],
     ['rush_2pt','Rushing 2-pt','Rushing',function(A){return g(A,'rush_2pt');},'i',0,'g'],
     ['rec_tgt','Targets','Receiving',function(A){return g(A,'rec_tgt');},'i',0,'g'],
     ['rec','Catches','Receiving',function(A){return g(A,'rec');},'i',0,'g'],
@@ -173,12 +175,13 @@
     ['rec_yd','Receiving yards','Receiving',function(A){return g(A,'rec_yd');},'i',0,'g'],
     ['ypr','Yards per catch','Receiving',function(A){return dv(g(A,'rec_yd'),g(A,'rec'));},'n',1,''],
     ['ypt','Yards per target','Receiving',function(A){return dv(g(A,'rec_yd'),g(A,'rec_tgt'));},'n',1,''],
-    ['rec_td','Receiving TD','Receiving',function(A){return g(A,'rec_td');},'i',0,'g'],
+    ['rec_td','Receiving TD','Touchdowns',function(A){return g(A,'rec_td');},'i',0,'g'],
     ['rec_2pt','Receiving 2-pt','Receiving',function(A){return g(A,'rec_2pt');},'i',0,'g'],
+    ['ttd','Total TD','Touchdowns',function(A){return g(A,'pass_td')+g(A,'rush_td')+g(A,'rec_td');},'i',0,'g','Passing, rushing and receiving touchdowns together.'],
     ['tch','Touches','Scrimmage',function(A){return g(A,'rush_att')+g(A,'rec');},'i',0,'g','Carries plus catches.'],
     ['scy','Scrimmage yards','Scrimmage',function(A){return g(A,'rush_yd')+g(A,'rec_yd');},'i',0,'g','Rushing plus receiving yards.'],
     ['ypto','Yards per touch','Scrimmage',function(A){return dv(g(A,'rush_yd')+g(A,'rec_yd'),g(A,'rush_att')+g(A,'rec'));},'n',1,''],
-    ['std','Scrimmage TD','Scrimmage',function(A){return g(A,'rush_td')+g(A,'rec_td');},'i',0,'g','Rushing plus receiving touchdowns.'],
+    ['std','Scrimmage TD','Touchdowns',function(A){return g(A,'rush_td')+g(A,'rec_td');},'i',0,'g','Rushing plus receiving touchdowns.'],
     ['fum_lost','Fumbles lost','Scrimmage',function(A){return g(A,'fum_lost');},'i',0,'g'],
     ['fgm','Field goals made','Kicking',function(A){return g(A,'fgm');},'i',0,'g'],
     ['fga','Field goal tries','Kicking',function(A){return g(A,'fga');},'i',0,'g'],
@@ -190,23 +193,23 @@
     ['sack','Sacks','Defense',function(A){return g(A,'sack');},'n',1,'g'],
     ['int','Interceptions','Defense',function(A){return g(A,'int');},'i',0,'g'],
     ['fum_rec','Fumble recoveries','Defense',function(A){return g(A,'fum_rec');},'i',0,'g'],
-    ['dtd','Defensive and return TD','Defense',function(A){return g(A,'def_td')+g(A,'def_st_td')+g(A,'st_td');},'i',0,'g'],
+    ['dtd','Defense and return TD','Touchdowns',function(A){return g(A,'def_td')+g(A,'def_st_td')+g(A,'st_td');},'i',0,'g'],
     ['safe','Safeties','Defense',function(A){return g(A,'safe');},'i',0,'g'],
     ['blk_kick','Blocked kicks','Defense',function(A){return g(A,'blk_kick');},'i',0,'g'],
     ['pag','Points allowed per game','Defense',function(A){return dv(g(A,'pts_allow'),A.gp);},'n',1,''],
     ['yag','Yards allowed per game','Defense',function(A){return dv(g(A,'yds_allow'),A.gp);},'n',1,'']
   ];
   var SK={}; S.forEach(function(x){ SK[x[0]]=x; });
-  var GROUPS=['Fantasy','Value','Passing','Rushing','Receiving','Scrimmage','Kicking','Defense'];
+  var GROUPS=['Fantasy','Value','Touchdowns'];      // box-score yards and catches stay out: they're a search away anywhere; touchdowns stay in
   var PCOL={QB:'#B6412E',RB:'#1F7A52',WR:'#2F6DB5',TE:'#C98A12',K:'#7A5AA6',DEF:'#5D6576'};
   var POSG={QB:['Fantasy','Value','Passing','Rushing'],RB:['Fantasy','Value','Rushing','Receiving','Scrimmage'],WR:['Fantasy','Value','Receiving','Rushing','Scrimmage'],TE:['Fantasy','Value','Receiving','Scrimmage'],K:['Fantasy','Value','Kicking'],DEF:['Fantasy','Value','Defense']};
 
   function agg(rows){
-    var A={gp:0,st:0,n:0,fp2:0,mx:null,rkn:0,rks:0,t1:0,t5:0,t12:0,lng:0,pjn:0,pjd:0,sfp:0};
+    var A={gp:0,st:0,n:0,fp2:0,mx:null,rkn:0,rks:0,t1:0,lng:0,pjn:0,pjd:0,sfp:0};
     rows.forEach(function(x){ var v=x[3]; A.n++; if(x[2]){ A.st++; A.sfp+=v.fp||0; }
       for(var k in v){ if(k==='fgm_lng'){ A.lng=Math.max(A.lng,v[k]); continue; } if(k==='rk'||k==='gp') continue; A[k]=(A[k]||0)+v[k]; }
       if(v.gp){ A.gp++; var f=v.fp||0; A.fp2+=f*f; A.mx=A.mx==null?f:Math.max(A.mx,f); }
-      if(v.rk){ A.rkn++; A.rks+=v.rk; if(v.rk===1) A.t1++; if(v.rk<=5) A.t5++; if(v.rk<=12) A.t12++; }
+      if(v.rk){ A.rkn++; A.rks+=v.rk; if(v.rk===1) A.t1++; }
       if(v.pj!=null&&v.gp){ A.pjn++; A.pjd+=(v.fp||0)-v.pj; } });
     return A; }
   // a stat's value for a set of sums; per game divides counting stats by games (or starts, for start-only stats)
@@ -225,7 +228,7 @@
 
   // ---------------------------------------------------------------- Stat Lab page
   // A stat key is a stat, or a stat with "-pg" on the end for its per-game version.
-  var CNT=['gp','st','t1','t5','t12','won','lost'];
+  var CNT=['gp','st','t1','el','sw','won','lost'];
   var LOWGOOD=['rk','pag','yag','intp','pass_int','fum_lost','lost','sd'];
   var SIGNED=['par','war','paa','wpa','cpa','clu','pjd'];
   function SD(key){ var pg=/-pg$/.test(key), b=SK[key.replace(/-pg$/,'')]; if(!b) return null;
@@ -241,18 +244,17 @@
     ['Who got lucky?','Points above average against Clutch: did his points land when they mattered?','paa','clu','',''],
     ['Did the projections know?','Projected points against what actually happened.','pj','fp','','all'],
     ['Boom or bust','Points per game against how much they swing week to week.','ppg','sd','',''],
-    ['Volume or efficiency','Targets against yards per target.','rec_tgt','ypt','WR,TE',''],
-    ['Workhorse backs','Carries against yards per carry.','rush_att','ypc','RB',''],
-    ['Gunslingers','Touchdown rate against interception rate.','tdp','intp','QB',''],
     ['Who moved the title race?','Championship odds added, ranked.','cpa','','',''],
     ['Bench regrets','Points left on benches, ranked.','bn','','','all'],
     ['Free agent gold','Points scored while nobody had him, ranked.','fa','','','all'],
-    ['Yards or touchdowns?','Scrimmage yards against scrimmage touchdowns.','scy','std','RB,WR,TE',''],
     ['Right place, right time','Win probability added against title odds added.','wpa','cpa','',''],
-    ['Top-12 machines','Share of weeks in the top 12 at his position, ranked.','t12r','','',''],
-    ['Kicker trust','Field goal tries against field goal percentage.','fga','fgp','K',''],
-    ['Sacks and scoreboards','Sacks per game against points allowed per game.','sack-pg','pag','DEF',''],
-    ['Winning player','Points per start against his team\'s win rate when he starts.','spg','wpct','','']];
+    ['Starter-level machines','Share of his weeks good enough to start in this league, ranked.','swr','','',''],
+    ['Living on touchdowns','Points per game against touchdowns per game: who needs the end zone?','ppg','ttd-pg','',''],
+    ['Elite or just steady?','Elite weeks against starter-level rate.','swr','el','',''],
+    ['Beating the projections','Points over projection, ranked.','pjd','','','all'],
+    ['Rank against value','Average weekly rank against WAR. Lower rank is better.','rk','war','',''],
+    ['Winning player','Points per start against his team\'s win rate when he starts.','spg','wpct','',''],
+    ['Week-winners','Weeks as the #1 at his position against PAR.','t1','par','','']];
   var AUTOPOS={Passing:'QB',Kicking:'K',Defense:'DEF'};
   var TCOL=['#0B1F44','#C9A227','#1E7B4A','#B03A2E','#3A6EA5','#8E44AD','#E67E22','#16A085','#7F8C8D','#D35480'];
 
@@ -345,7 +347,7 @@
     var PTS=[], PACED=0, LAST=null;
     function results(){ var R=recipe();
       box.innerHTML='<div class="slres"><div class="slrecipe">'+R.map(function(x){ return '<button type="button" class="slrc" data-edit="'+x[0]+'" title="Change this">'+esc(x[1])+'</button>'; }).join('')+'</div>'
-        +'<div class="slchart"><h3 class="slh"></h3><svg class="slsvg" viewBox="0 0 760 470" role="img"></svg><div class="sltip" hidden></div></div>'
+        +'<div class="slchart"><h3 class="slh"></h3><p class="sldef"></p><svg class="slsvg" viewBox="0 0 760 470" role="img"></svg><div class="sltip" hidden></div></div>'
         +'<div class="sltools"><div class="slrow">'+(ST.b?'<button type="button" class="slq" data-swap="1">Swap the axes</button>':'<button type="button" class="slq" data-flip="1">'+(ST.low?'Show the top':'Show the bottom')+'</button>')
         +'<span class="slmut">Color by</span>'+segH('col',[['pos','Position'],['team','Team']])+'</div>'
         +'<div class="slrow"><input class="slin slfind" type="search" placeholder="Find a player" autocomplete="off" value="'+esc(find)+'" style="max-width:220px"><label class="slmut">Fewest '+(ST.scope==='st'?'starts':'games')+' <input class="slin slmin" type="number" min="0" step="1" placeholder="auto" value="'+(ST.min==null?'':ST.min)+'"></label></div></div>'
@@ -378,6 +380,7 @@
       PTS.forEach(function(p){ p.hl=!!(find&&p.n.toLowerCase().indexOf(find)>=0); });
       var col=function(p){ return ST.col==='team'?(p.tm&&p.tm!=='0'?TCOL[(+p.tm-1)%10]:'#B8C2D6'):(PCOL[p.p]||'#888'); };
       sel('.slh').textContent=B_?B_.label+' vs '+A_.label:A_.label+(ST.low?', lowest':', highest')+' first';
+      sel('.sldef').innerHTML=[A_,B_].filter(function(x){ return x&&x.tip; }).map(function(x){ return '<span><b>'+esc(x.label)+':</b> '+esc(x.tip)+(x.pg?' Per game here.':'')+'</span>'; }).join('');
       var keys=ST.col==='team'?Object.keys(tm).map(function(r){ return '<span><i style="background:'+TCOL[(+r-1)%10]+'"></i>'+esc(tm[r][1])+'</span>'; }).join('')+(ST.scope==='all'?'<span><i style="background:#B8C2D6"></i>Free agent</span>':'')
         :Object.keys(PCOL).filter(function(p){ return !Object.keys(ST.pos).length||ST.pos[p]; }).map(function(p){return '<span><i style="background:'+PCOL[p]+'"></i>'+p+'</span>';}).join('');
       sel('.slkey').innerHTML=keys+(PACED?'<span><i style="background:#fff;box-shadow:inset 0 0 0 2px var(--mute)"></i>Hollow: on pace</span>':'')+(B_?'<span>Dashed lines: the middle player. Gold line: best fit.</span>':'');
@@ -467,7 +470,7 @@
         return '<tr'+(p.hl?' class="hl"':'')+'><td class="muted">'+(i+1)+'</td><td><a href="#/player/'+esc(p.id)+(p.yr?'/'+p.yr:'')+'"><b>'+esc(p.n)+'</b></a>'+(ST.mode==='one'&&multi?' <small class="muted">'+p.yr+'</small>':'')+(t?' <small class="muted">'+esc(t)+'</small>':'')+'</td><td><span style="color:'+(PCOL[p.p]||'inherit')+';font-weight:700">'+p.p+'</span></td>'
           +(B_?'<td class="r">'+F(ST.b,p.y)+(p.pd&&B_.count?pm:'')+'</td>':'')+'<td class="r">'+F(ST.a,p.x)+(p.pd&&A_.count?pm:'')+'</td><td class="r">'+p.g+'</td></tr>'; }).join('');
       if(a.length>lim) sel('tbody').innerHTML+='<tr><td colspan="6" style="text-align:center"><button type="button" class="slq" data-all="1">Show all '+a.length+'</button></td></tr>';
-      sel('.slpn').textContent=(PACED?'* On pace: his rate stretched over a full regular season, less a bye. ':'')+'At least '+(LAST?LAST.mn:1)+' '+(ST.scope==='st'?'start':'game')+((LAST&&LAST.mn===1)?'':'s')+' to make the chart. Box-score stats cover every week of anyone who has been on a Super League roster.'; }
+      sel('.slpn').textContent=(PACED?'* On pace: his rate stretched over a full regular season, less a bye. ':'')+'At least '+(LAST?LAST.mn:1)+' '+(ST.scope==='st'?'start':'game')+((LAST&&LAST.mn===1)?'':'s')+' to make the chart. Touchdowns count every week of anyone who has been on a Super League roster, free-agent weeks included.'; }
 
     function render(){ if(view==='home') home(); else if(view==='build') builder(); else results(); }
     var lastW=null, tip=null, tapped=null;
@@ -530,9 +533,26 @@
     var rz=null; window.addEventListener('resize',function(){ clearTimeout(rz); rz=setTimeout(function(){ if(box.offsetParent&&view==='res') draw(); },200); });
     render(); }
 
+  // ---------------------------------------------------------------- honors chips: repeats fold into "2x", and a long list stays one tidy row
+  // Order is already biggest honor first (titles, MVP, awards, then 2nd/3rd places, then Weekly/Game MVP counts).
+  // The first 6 always show; past that, "+N more" opens the rest in place. 7 total just shows all 7.
+  var CHIP_SHOW=6;
+  window.chipFold=function(root){ [].forEach.call((root||document).querySelectorAll('.awl'),function(L){ if(L._folded) return; L._folded=1;
+      var seen={};
+      [].forEach.call(L.querySelectorAll('.awc.awr'),function(c){ var t=c.lastChild&&c.lastChild.nodeType===3?c.lastChild:null; if(!t) return; var m=/^(\d{4}) (.+)$/.exec(t.nodeValue); if(!m) return;
+        var k=c.className+'|'+m[2]; if(!seen[k]){ seen[k]={c:c,t:t,ys:[m[1]],name:m[2]}; return; } seen[k].ys.push(m[1]); c.remove(); });
+      Object.keys(seen).forEach(function(k){ var o=seen[k]; if(o.ys.length>1){ o.t.nodeValue=o.ys.length+'x '+o.name; o.c.title=o.ys.sort().join(', '); } });
+      var cs=[].filter.call(L.children,function(c){ return c.classList.contains('awc'); });
+      if(cs.length<=CHIP_SHOW+1) return;
+      cs.slice(CHIP_SHOW).forEach(function(c){ c.hidden=true; });
+      var b=document.createElement('button'); b.type='button'; b.className='awc awxtra'; b.textContent='+'+(cs.length-CHIP_SHOW)+' more';
+      b.addEventListener('click',function(){ var open=b.getAttribute('aria-expanded')==='true'; cs.slice(CHIP_SHOW).forEach(function(c){ c.hidden=open; }); b.setAttribute('aria-expanded',open?'false':'true'); b.textContent=open?'+'+(cs.length-CHIP_SHOW)+' more':'Show fewer'; L.appendChild(b); });
+      b.setAttribute('aria-expanded','false'); L.appendChild(b); }); };
+  if(document.readyState!=='loading') chipFold(); else document.addEventListener('DOMContentLoaded',function(){ chipFold(); });
+
   // ---------------------------------------------------------------- Advanced stats on a player page
   // Only the league's own numbers (points, ranks, WAR, WPA...). Box scores are a search away anywhere else; they live in the Stat Lab.
-  var ADV=[['Fantasy',['fp','ppg','st','sfp','spg','bn','fa','mx','sd','rk','t1','t5','t12','t12r','pj','pjd']],['Value',['par','war','paa','wpa','cpa','clu','won','lost','wpct']]];
+  var ADV=[['Fantasy',['fp','ppg','st','sfp','spg','bn','fa','mx','sd','rk','t1','el','sw','swr','pj','pjd']],['Value',['par','war','paa','wpa','cpa','clu','won','lost','wpct']]];
   var ALLONLY=['st','sfp','spg','bn','fa'];
   window.SLadv=function(el){ var sec=el.querySelector('section.sladv'); if(!sec) return;
     var id=sec.getAttribute('data-id'), y0=sec.getAttribute('data-y')||null;
