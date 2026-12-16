@@ -6,6 +6,7 @@ mkdir -p "$OUT"; cd "$OUT"
 urls=(
   "league.json $S/league/$L" "rosters.json $S/league/$L/rosters" "users.json $S/league/$L/users"
   "drafts.json $S/league/$L/drafts" "state.json $S/state/nfl" "players.json $S/players/nfl"
+  "traded_picks.json $S/league/$L/traded_picks" "winners_bracket.json $S/league/$L/winners_bracket" "losers_bracket.json $S/league/$L/losers_bracket"
 )
 for w in $(seq 1 18); do
   urls+=("stats_$w.json $S/stats/nfl/regular/$Y/$w" "proj_$w.json $S/projections/nfl/regular/$Y/$w"
@@ -13,6 +14,11 @@ for w in $(seq 1 18); do
          "sched_$w.json https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=$Y&seasontype=2&week=$w")
 done
 printf '%s\n' "${urls[@]}" | xargs -P 12 -L 1 sh -c 'curl -sS -f -m 60 --retry 2 -o "$0" "$1"'
+# every draft's picks (kept raw in the backup)
+python3 -I -c "
+import json
+for d in json.load(open('drafts.json')): print(d['draft_id'])
+" 2>/dev/null | while read -r id; do curl -sS -f -m 60 -o "draft_picks_$id.json" "$S/draft/$id/picks" || true; done
 ls | wc -l
 # Kalshi player props for games not yet started (optional: projections fall back to Sleeper alone)
 python3 -I "$HERE/kalshi_fetch.py" "$OUT" || true
