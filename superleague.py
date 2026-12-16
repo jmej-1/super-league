@@ -1346,8 +1346,8 @@ def clinch_history(s):
 LONG_OUT = ("IR", "PUP", "Sus", "NA", "DNR")
 
 def playoff_strength(s, w=None):
-    """How good each team is for a playoff game that isn't this week's (simulate gives this week's game its own projected
-    lineup, like any regular-season game), measured the same way all season: each player's average
+    """How good each team is for the playoffs while the regular season is still going (once the field is set, simulate
+    uses each round's own projected lineups instead), measured the same way every week: each player's average
     Sleeper pregame projection over the last three weeks plus the coming one (weeks he was projected to play), then the
     team's best legal lineup: no single week's matchups or one-week absence can swing it, and the method never changes
     when the regular season ends. Players on IR / PUP / suspended right now count as zero in live builds (a rebuilt
@@ -1389,10 +1389,9 @@ def simulate(s, TEAM, weeks_left, sims=None, joint=False, ps=None):
     PSw = int(s.L.get("playoff_week_start", s.L["regular_season_weeks"] + 1))
     MU = {}
     for w_ in (PSw, PSw + 1, PSw + 2):          # each round's strength (see playoff_strength); the old one-number method only as a fallback
-        nxt_ = getattr(s, "nxt", None)
-        if ps == "new" and w_ == nxt_ and all((w_, r) in TEAM for r in R):          # this week's game: its own projected lineup, exactly like a regular-season game
-            MU[w_] = np.array([TEAM[(w_, r)]["mu"] for r in R]); continue
-        p_ = None if ps in (None, "old") else (playoff_strength(s, w_) if ps == "new" else ps)      # None/"old": the current method; "new": the all-season form method (not switched on yet)
+        if ps in (None, "new") and not weeks_left and all((w_, r) in TEAM for r in R):
+            MU[w_] = np.array([TEAM[(w_, r)]["mu"] for r in R]); continue          # the field is set: every round uses that week's own projected lineups (the real path)
+        p_ = None if ps == "old" else (playoff_strength(s, w_) if ps in (None, "new") else ps)      # default: the one all-season method; "old": the pre-fix method, kept for comparison
         MU[w_] = np.array([p_[r] for r in R]) if p_ else mu
     g = lambda t, w_: MU[w_][t] + rng.normal(size=N) * sd[t]
     def play(a, b, w_=PSw): return np.where(g(a, w_) > g(b, w_), a, b)
