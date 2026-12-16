@@ -1198,7 +1198,9 @@ def odds_history(s, T, SIM, path):
     live = bool(getattr(s, "LIVE", None) and (s.LIVE or {}).get("done"))
     lab = f"W{s.nxt} live" if live else (f"Pre-W{s.nxt}" if any(x[0] == f"W{s.last}" for x in snaps) else f"W{s.last}")
     last = snaps[-1][2] if snaps else {}
-    if any(abs(now[r][k] - last.get(r, (-1, -1, -1, None))[k]) > 0.0005 for r in s.R for k in range(3)):
+    alive_ = sum(1 for r in s.R if now[r][0] > 0)
+    sane = not (max(now[r][2] for r in s.R) > 0.999 and alive_ > 1 and s.last < s.L.get("playoff_week_start", 15) + 2)      # a team at 100% title before the final with others still in: a broken run, don't log it
+    if sane and any(abs(now[r][k] - last.get(r, (-1, -1, -1, None))[k]) > 0.0005 for r in s.R for k in range(3)):
         ts = _dt.datetime.now().strftime("%Y-%m-%d %H:%M")
         snaps.append([lab, ts, now])                 # every update is kept (trades and waivers between weeks show as Pre-W)
     with open(path, "w") as f:
