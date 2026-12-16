@@ -1652,7 +1652,6 @@ def main():
     s.ocond = {}                  # play-by-play odds tracker: each tracked week's conditional odds table
     for k in sorted({int(x[0][1:].split()[0].replace("-W", "")) for x in s.ohist if x[0].startswith("W")} | {s.nxt}):
         if k in s.weeks or k == s.nxt:
-            if k == 9: continue
             try: s.ocond[k] = odds_cond(s, T, k)
             except Exception as ex: print("odds_cond", k, ex)
     s.tlev = title_leverage(s, T, os.path.join(D, "title_lev.txt"))
