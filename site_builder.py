@@ -1936,7 +1936,7 @@ class Site:
         T_ = len(s.R)
         def pk_sub(k):
             x = dmap2[k]
-            return (s_.logo(x["r"], pre, "lg"), E(nm(x["i"])), f'Taken {x["rd"]}.{x["slot"]:02d}, now {s_.now_str(x)}. {E(s_.TN(x["r"]))}')
+            return (s_.logo(x["r"], pre, "lg"), E(nm(x["i"])), f'Taken {x["rd"]}.{x["slot"]:02d} by {E(s_.TN(x["r"]))}, now {s_.now_str(x)}')
         steal = sorted(((x["pick"], x["gap"]) for x in drows), key=lambda kv: -kv[1])[:10]
         bust = sorted(((x["pick"], x["gap"]) for x in drows), key=lambda kv: kv[1])[:10]
         b6 = block("Best Draft race", "Each team's pick grades added up, compared with the league's average draft.",

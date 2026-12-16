@@ -59,12 +59,12 @@
 2026|Best Draft|1|4|Lamar-a-Lago Files|Nick|+1.83 draft grade|draft.html
 2026|Best Draft|2|7|HC13|Harrison|+0.64 draft grade|draft.html
 2026|Best Draft|3|2|JesseMej|Jesse|+0.51 draft grade|draft.html
-2026|Steal of the Draft|1|112|Chuba Hubbard|Taken 12.02, now 1.02. Lamar-a-Lago Files|+2.21|player/7594.html
-2026|Steal of the Draft|2|57|Bucky Irving|Taken 6.07, now 1.08. Wooh sheisty|+1.41|player/11584.html
-2026|Steal of the Draft|3|35|Javonte Williams|Taken 4.05, now 1.10. Brew & Bussy|+1.22|player/7588.html
-2026|Bust of the Draft|1|13|De'Von Achane|Taken 2.03, now undrafted. Winners of Oz|-1.04|player/9226.html
-2026|Bust of the Draft|2|11|Saquon Barkley|Taken 2.01, now 8.04. benbalshi|-0.84|player/4866.html
-2026|Bust of the Draft|3|4|Puka Nacua|Taken 1.04, now 3.05. Wooh sheisty|-0.81|player/9493.html
+2026|Steal of the Draft|1|112|Chuba Hubbard|Taken 12.02 by Lamar-a-Lago Files, now 1.02|+2.21|player/7594.html
+2026|Steal of the Draft|2|57|Bucky Irving|Taken 6.07 by Wooh sheisty, now 1.08|+1.41|player/11584.html
+2026|Steal of the Draft|3|35|Javonte Williams|Taken 4.05 by Brew & Bussy, now 1.10|+1.22|player/7588.html
+2026|Bust of the Draft|1|13|De'Von Achane|Taken 2.03 by Winners of Oz, now undrafted|-1.04|player/9226.html
+2026|Bust of the Draft|2|11|Saquon Barkley|Taken 2.01 by benbalshi, now 8.04|-0.84|player/4866.html
+2026|Bust of the Draft|3|4|Puka Nacua|Taken 1.04 by Wooh sheisty, now 3.05|-0.81|player/9493.html
 2026|Comeback of the Year|1|0|Baby Back Gibbs over Katz & Kriminal|Week 13: down to 2.9% at Sun 2:31 PM, trailed by as much as 11.8, won 84.76 to 78.04|2.9% lowest win chance|game/w13-1-6.html
 2026|Comeback of the Year|2|1|JesseMej over Chase That Bag|Week 11: down to 3.3% at Sun 9:18 PM, trailed by as much as 14.0, won 92.86 to 86.1|3.3% lowest win chance|game/w11-2-10.html
 2026|Comeback of the Year|3|2|Winners of Oz over Baby Back Gibbs|Week 14: down to 6.3% at Sun 3:10 PM, trailed by as much as 37.5, won 112.12 to 103.48|6.3% lowest win chance|game/w14-6-9.html
