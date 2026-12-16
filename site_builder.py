@@ -1235,18 +1235,32 @@ class Site:
         if addw:
             with open(wpath, "a") as fh: fh.write("\n".join(addw) + "\n")
         for aw, d in (getattr(s_, "_AWD", {}) or {}).items():
-            if y in H.get(aw, {}):
-                had = H[aw][y]
-                if aw != "MVP" and len(had) == 3 and max(x["place"] for x in had) == 3:       # frozen as a top 3 before top 10s were kept: add places 4-10 once
-                    ids3 = {x["id"] for x in had}; more = [r for r in d["rows"] if r["id"] not in ids3][:7]
-                    new += ["|".join([y, aw, str(k), r["id"], r["name"], r["sub"], r["val"], r["link"]]).replace("\n", " ") for k, r in enumerate(more, 4)]
-                continue
             rows = d["rows"]
             if aw == "MVP":
                 if not os.path.exists(vote_p): continue
-                order = [x for x in open(vote_p).read().split() if x]       # the vote's final order, player ids, 1st first
-                byid = {r["id"]: r for r in rows}
-                rows = [byid[i] for i in order if i in byid]
+                # the vote: one line per player, best first: id|points|1st|2nd|3rd once the full vote is in (no votes, no place).
+                # A bare id on its own means "clinched, rest of the order not known yet": only that place is saved.
+                byid = {r["id"]: r for r in rows}; rows = []; txt = open(vote_p).read()
+                lines = txt.split("\n") if "|" in txt else txt.split()
+                for ln in lines:
+                    f = [x.strip() for x in ln.split("|")]
+                    if not f or not f[0] or f[0] not in byid: continue
+                    r = dict(byid[f[0]])
+                    if len(f) >= 5:
+                        if float(f[1]) <= 0: continue
+                        r["val"] = f"{f[1]} pts, {f[2]} first-place vote{'' if f[2] == '1' else 's'}"
+                    rows.append(r)
+                had = H.get(aw, {}).get(y)
+                if had and len(had) >= len(rows[:10]): continue
+                if had:          # more of the vote is known now: the year's MVP lines are rewritten from the file
+                    keep = [l for l in open(path) if not l.startswith(f"{y}|MVP|")]
+                    with open(path, "w") as fh: fh.writelines(keep)
+            elif y in H.get(aw, {}):
+                had = H[aw][y]
+                if len(had) == 3 and max(x["place"] for x in had) == 3:       # frozen as a top 3 before top 10s were kept: add places 4-10 once
+                    ids3 = {x["id"] for x in had}; more = [r for r in d["rows"] if r["id"] not in ids3][:7]
+                    new += ["|".join([y, aw, str(k), r["id"], r["name"], r["sub"], r["val"], r["link"]]).replace("\n", " ") for k, r in enumerate(more, 4)]
+                continue
             for k, r in enumerate(rows[:10], 1):
                 new.append("|".join([y, aw, str(k), r["id"], r["name"], r["sub"], r["val"], r["link"]]).replace("\n", " "))
         if new:
@@ -1280,7 +1294,7 @@ class Site:
                 lab = (f"{cur} finalists, league vote in progress" if aw == "MVP" and final else f"{cur} race, through Week {s.last}")
                 blocks.append(podium(d["rows"], lab))
             for x in yrs:
-                blocks.append(podium(hy[x], f"{x}" + (" final" if x == cur else "")))
+                blocks.append(podium(hy[x], f"{x}" + ((", winner clinched, full vote order to come" if aw == "MVP" and len(hy[x]) == 1 else " final") if x == cur else "")))
             secs = [f'<section><h2>By season</h2>{"".join(blocks)}</section>']
             if len(yrs) > 1:
                 trs = "".join(f'<tr><td class="hy">{x}</td>' + "".join(
@@ -3233,15 +3247,31 @@ class Site:
                           '')
         F["finals"] = "".join(f'<li>{s_.tn(a, pre)} vs {s_.tn(b, pre)} <span class="muted">happens {pct(c, 1)} of the time; {E(s_.TN(a))} wins it {pct(p)}</span></li>' for a, b, c, p in s_.SIM[2][:4])
         prow = []; pmx = max([abs(x["pw"]) for x in s.power] + [1])
+        PH_ = getattr(s, "powhist", None) or {}
+        pw_l = max([w for w in PH_ if w < s.last] or [0])          # last week's power ranking, to show movement
+        prk = {r: j for j, r in enumerate(sorted(PH_[pw_l], key=lambda r: -PH_[pw_l][r]["pw"]), 1)} if pw_l else {}
         for k, x in enumerate(s.power, 1):
-            mv = x["st"] - k
+            mv = (prk[x["r"]] - k) if prk else 0
             mvh = f'<span class="mv"><span class="pos">&#9650;{mv}</span></span>' if mv > 0 else (f'<span class="mv"><span class="neg">&#9660;{-mv}</span></span>' if mv < 0 else '<span class="mv"></span>')
             wd = abs(x["pw"]) / pmx * 50
             pb_ = (f'<div class="pbar" aria-hidden="true"><i style="{"left:50%" if x["pw"] >= 0 else f"left:{50 - wd:.1f}%"};width:{wd:.1f}%" class="{"up" if x["pw"] >= 0 else "dn"}"></i></div>')
             prow.append(f'<tr><td class="rk">{k}{mvh}</td><td>{s_.tl(x["r"], pre)}</td><td class="pw"><b class="{"pos" if x["pw"] > 0 else "neg"}">{x["pw"]:+.1f}</b>{pb_}</td>'
                         f'<td class="r">{x["ppg"]:.1f}</td><td class="r">{x["l3"]:.1f}</td><td class="r">{x["ros"]:.1f}</td></tr>')
+        pchart = ""
+        if len(PH_) >= 2:          # power over the season: a line per team, rank 1 on top
+            wks = sorted(PH_); Wd, Hd, L_, R_, T_, B_ = 760, 300, 34, 110, 14, 26
+            X = lambda j: L_ + (Wd - L_ - R_) * (j / max(1, len(wks) - 1)); Y = lambda k: T_ + (Hd - T_ - B_) * ((k - 1) / (len(s.R) - 1))
+            rk_w = {w: {r: j for j, r in enumerate(sorted(PH_[w], key=lambda r: -PH_[w][r]["pw"]), 1)} for w in wks}
+            g = "".join(f'<text x="{X(j):.1f}" y="{Hd - 6}" text-anchor="middle" font-size="11" fill="var(--mute)">W{w}</text>' for j, w in enumerate(wks))
+            g += "".join(f'<text x="{L_ - 10}" y="{Y(k) + 4:.1f}" text-anchor="end" font-size="11" fill="var(--mute)">{k}</text>' for k in range(1, len(s.R) + 1))
+            for r in s.R:
+                c_ = ['#0B1F44','#C9A227','#1E7B4A','#B03A2E','#3A6EA5','#8E44AD','#E67E22','#16A085','#7F8C8D','#D35480'][(int(r) - 1) % 10]      # same colors as the odds tracker
+                pts = " ".join(f"{X(j):.1f},{Y(rk_w[w][r]):.1f}" for j, w in enumerate(wks))
+                g += (f'<g class="pwl"><title>{E(s_.TN(r))}</title><polyline class="zl" style="--zw:2.5px" fill="none" stroke="{c_}" stroke-width="2.5" stroke-linejoin="round" points="{pts}"/>'
+                      f'<text x="{X(len(wks) - 1) + 8:.1f}" y="{Y(rk_w[wks[-1]][r]) + 4:.1f}" font-size="11.5" font-weight="700" fill="{c_}">{E(s_.M[r])}</text></g>')
+            pchart = f'<h3 class="pgh3" style="margin-top:22px">Power rank, week by week</h3><div class="scroll"><svg class="pwch" viewBox="0 0 {Wd} {Hd}" style="width:100%;min-width:560px;height:auto">{g}</svg></div><p class="note">Each week rebuilt with only what was known then: that week\'s rosters, projections and results.</p>'
         F["power"] = (f'<div class="scroll"><table class="pwr" style="min-width:0"><thead><tr><th></th><th>Team</th><th>Power <small class="muted">vs avg team</small></th><th class="r"><span class="lgl">Season avg</span><span class="sml">Avg</span><small class="muted" style="display:block">30%</small></th><th class="r"><span class="lgl">Last 3 weeks</span><span class="sml">Last 3</span><small class="muted" style="display:block">20%</small></th><th class="r"><span class="lgl">Projected</span><span class="sml">Proj</span><small class="muted" style="display:block">50%</small></th></tr></thead><tbody>{"".join(prow)}</tbody></table></div>'
-                      '<p class="note">All three columns are points per week. Season avg: every game so far. Last 3 weeks: the three most recent games. Projected: what this roster is projected to score in each game left. Power blends them (30%, 20% and 50%, the percent under each heading) and shows how many points a week that is above or below an average team, so +9.3 means about 9 points a week better than average. Arrows: places above or below where the team sits in the standings.</p>')
+                      '<p class="note">All three columns are points per week. Season avg: every game so far. Last 3 weeks: the three most recent games. Projected: what this roster is projected to score in each game left. Power blends them (30%, 20% and 50%, the percent under each heading) and shows how many points a week that is above or below an average team, so +9.3 means about 9 points a week better than average. Arrows: places up or down since last week&rsquo;s power ranking.</p>' + pchart)
         allw = list(s.weeks) + [w for w in s_.weeks_left if w not in s.weeks]
         pw_ = s.L.get("playoff_week_start", 15); POW = [w for w in range(pw_, pw_ + 3) if w not in s.G and w not in s.fut]; allw = [w for w in allw if w not in POW]
         allw += [w for w in s_.pweeks + s_.pfut if w not in allw]
@@ -3350,7 +3380,7 @@ class Site:
                     (max(bbp_, key=lambda k: bbp_[k]["pts"]) if bbp_ else None, "Benchwarmer of the Year"),
                     (eff[0] if eff else None, "Sixth Man of the Year"), (effp[0] if effp else None, "Most Efficient Player")]
             won_ += [(top_({i for i in s.PL if s.pos(i) == P} | ({i for i in tot if not i.isdigit()} if P == "DEF" else set()), "pm"), f"{P} of the Year") for P in ("QB", "RB", "WR", "TE", "K", "DEF")]
-            vote_w = open(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")).read().split()[0] if os.path.exists(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")) else ""
+            vote_w = open(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")).read().split()[0].split("|")[0] if os.path.exists(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")) else ""
             if vote_w in s.PL: won_.insert(0, (vote_w, "MVP"))
             for i, lab in won_:
                 if i: s_._paw.setdefault(i, []).append([s_.yr, lab])
@@ -3376,7 +3406,7 @@ class Site:
                       [dict(id=i_, name=s.nm(i_), sub=f"{s.pos(i_)}, {s_.M[ch_]}", val=f"{pm_:+.1f} PAA", link=f"player/{i_}.html") for pm_, i_, p_ in cm_[:10]])
             if cm_ and [s_.yr, "Championship MVP"] not in s_._paw.get(cm_[0][1], []): s_._paw.setdefault(cm_[0][1], []).append([s_.yr, "Championship MVP"])
         eff_rows = "".join(f'<tr><td class="rk">{j}</td><td><b>{s_.plink(i, pre)}</b><small>{tlinks(teams[i])}</small></td><td class="r muted">{gs[i]}</td><td class="r big">{tot[i] / gs[i]:+.1f}</td></tr>' for j, i in enumerate(effp, 1))
-        vote_ = open(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")).read().split()[0] if os.path.exists(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")) else ""
+        vote_ = open(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")).read().split()[0].split("|")[0] if os.path.exists(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")) else ""
         aw_html = s_.season_awards(pre)
         races_extra = (f'<section><h2>MVP race</h2><p class="intro">Points above replacement (PAR): points scored minus what a free agent at his position would have scored. It compares players across positions. The top 10 go to a league vote after Week 14.'
                        + (f' <b>MVP: {s_.plink(vote_, pre)}</b>' if vote_ in s.PL else "") + f'</p><div class="scroll"><table style="min-width:0"><thead><tr><th></th><th>Player</th><th class="r">PAR</th><th class="r">Starts</th><th class="r">Avg</th></tr></thead><tbody>{mvp_rows}</tbody></table></div></section>'
@@ -6313,7 +6343,7 @@ class Site:
         extra = {r: [("outscored", f"{outsc(r)} of {n9}"), (f"of best possible ({fp(opt[r])})", shr(round(G["scores"][r], 2) / round(opt[r], 2) if opt[r] else 1))] for r in (a, b)}
         series = s_.series_html(w, a, b, pre)      # every other meeting this season, played or still to come
         mid = f'<span class="tag">Final</span><div style="margin-top:8px">by {fp(abs(sa - sb))}</div>'
-        body = f"""<section class="field"><div class="wrap"><a class="back" href="../schedule.html#wk{w}">Week {w} schedule</a>
+        body = f"""<section class="field"><div class="wrap"><a class="back" href="../schedule.html#wk{w}">{E(s_.wlab(w))} schedule</a>
 {s_.board(w, a, b, pre, fp(sa), fp(sb), mid, True, extra)}</div></section>
 {s_.game_nav(w, a, b, pre)}
 <main class="wrap">
@@ -6439,7 +6469,7 @@ class Site:
         bsa, bsb = (fp(s_.now_pts(w, a)), fp(s_.now_pts(w, b))) if is_live else (f"{A[0]:.1f}", f"{B[0]:.1f}")
         bx = {a: [("projected", f"{A[0]:.1f}")], b: [("projected", f"{B[0]:.1f}")]} if is_live else None
         later = "" if w == s.nxt else f'<p class="note">Weeks after the next one use each player\'s recent Sleeper projections, so these firm up as the week gets closer.</p>'
-        body = f"""<section class="field"><div class="wrap"><a class="back" href="../schedule.html#wk{w}">Week {w} schedule</a>
+        body = f"""<section class="field"><div class="wrap"><a class="back" href="../schedule.html#wk{w}">{E(s_.wlab(w))} schedule</a>
 {s_.board(w, a, b, pre, bsa, bsb, mid, False, bx)}{split}</div></section>
 {s_.game_nav(w, a, b, pre)}
 <main class="wrap">
@@ -6515,7 +6545,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         title = re.search(r"<title>(.*?)</title>", h).group(1)
         body = re.sub(r'href="(?:\.\./)?player/([\w-]+)\.html"', lambda m: f'href="#/player/{m.group(1)}"', body)
         body = re.sub(r'href="(?:\.\./)?nfl/(\w+)\.html"', lambda m: f'href="#/nfl/{m.group(1)}"', body)
-        body = re.sub(r'href="(?:\.\./)?(team|game|news)/([\w-]+)\.html(?:#([\w-]+))?"', lambda m: f'href="#/{m.group(1)}/{m.group(2)}' + (f'/{m.group(3)}' if m.group(3) else "") + '"', body)
+        body = re.sub(r'href="(?:\.\./)?(team|game|news|award)/([\w-]+)\.html(?:#([\w-]+))?"', lambda m: f'href="#/{m.group(1)}/{m.group(2)}' + (f'/{m.group(3)}' if m.group(3) else "") + '"', body)
         body = re.sub(r'href="(?:\.\./)?(index|news|standings|playoffs|schedule|teams|players|h2h|draft|races|awards|trades|transactions|excitement|analyzer|records)\.html(?:#([\w-]+))?"', lambda m: f'href="#/{"" if m.group(1) == "index" else m.group(1)}' + (f'/{m.group(2)}' if m.group(2) else "") + '"', body)
         body = re.sub(r'href="#([\w-]+)"', lambda m: f'href="#/{me}/{m.group(1)}"', body)
         body = re.sub(r'id="(wk\d+)"', lambda m: f'id="{me.replace("/", "-")}-{m.group(1)}"', body)

@@ -246,3 +246,4 @@
 2026|Unluckiest Manager|8|6|Baby Back Gibbs|Jason|+0.9 wins|team/Jason.html#2026
 2026|Unluckiest Manager|9|5|benbalshi|Ben|+1.0 wins|team/Ben.html#2026
 2026|Unluckiest Manager|10|7|HC13|Harrison|+1.9 wins|team/Harrison.html#2026
+2026|MVP|1|9221|Jahmyr Gibbs|RB, Jason|+247.3 PAR|player/9221.html

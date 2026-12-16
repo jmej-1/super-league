@@ -1192,6 +1192,44 @@ def odds_at(s, T, k, sims=200000):
     TEAM0, _, wl0, _ = projections(s0, tune_asof(s0, T))
     return simulate(s0, TEAM0, wl0, sims=sims)[0]
 
+def power_of(s, TEAM, weeks_left):
+    """Power: points a week better than an average team. 50% rest-of-season projection, 30% season average, 20% last 3 weeks."""
+    sc = {r: [s.G[w]["scores"][r] for w in s.weeks] for r in s.R}
+    ppg = {r: np.mean(sc[r]) for r in s.R}; l3 = {r: np.mean(sc[r][-3:]) for r in s.R}
+    fw_ = sorted({w for (w, _r) in TEAM if w >= s.nxt}) or list(weeks_left)      # every week still to come, playoffs included
+    ros = {r: np.mean([TEAM[(w, r)]["mu"] for w in fw_]) for r in s.R}
+    c = lambda d: {k: v - np.mean(list(d.values())) for k, v in d.items()}
+    cp, cl, cr = c(ppg), c(l3), c(ros)
+    return {r: dict(pw=0.5 * cr[r] + 0.3 * cp[r] + 0.2 * cl[r], ros=ros[r], ppg=ppg[r], l3=l3[r]) for r in s.R}
+
+def power_history(s, T, path):
+    """Power after every finished regular-season week, rebuilt once with only what was known then and kept in power_log.txt."""
+    have = {}
+    if os.path.exists(path):
+        for l in open(path):
+            if l.startswith("#") or "|" not in l: continue
+            w, r, pw, ros, ppg, l3 = l.strip().split("|"); have.setdefault(int(w), {})[int(r)] = dict(pw=float(pw), ros=float(ros), ppg=float(ppg), l3=float(l3))
+    reg = s.L.get("regular_season_weeks", 14); new = False
+    for k in [w for w in s.weeks if w <= reg]:
+        if k in have and len(have[k]) == len(s.R): continue
+        d = {kk: v for kk, v in s.__dict__.items() if kk in ("NS", "L", "M", "PL", "draft", "tx", "reserve", "reserve_wk", "byes", "vegas", "notes", "projlog", "lineslog", "NP", "SP")}
+        d["LIVE"] = None; d["weeks"] = [w for w in s.weeks if w <= k]
+        d["W"] = {w: v for w, v in s.W.items() if w <= k}; d["G"] = {w: v for w, v in s.G.items() if w <= k}
+        d["fut"] = dict(s.fut)
+        for w in s.weeks:
+            if w > k: d["fut"][w] = [tuple(p) for p in s.G[w]["pairs"]]
+        d["rost"] = {r: [i for i, _ in s.W[k][r]["S"] + s.W[k][r]["B"] if i != "0"] for r in s.R}
+        d["tx"] = [t for t in s.tx if t["w"] <= k]
+        try:
+            s0 = Ctx(asof(d, k + 1)); TEAM0, _, wl0, _ = projections(s0, tune_asof(s0, T)); have[k] = power_of(s0, TEAM0, wl0); new = True
+        except Exception as ex: print("power_history", k, ex)
+    if new:
+        with open(path, "w") as f:
+            f.write("# week|roster|power|rest-of-season proj|season avg|last 3   (power after each finished week, with only what was known then)\n")
+            for k in sorted(have):
+                for r in sorted(have[k]): x = have[k][r]; f.write(f"{k}|{r}|{x['pw']:.3f}|{x['ros']:.2f}|{x['ppg']:.2f}|{x['l3']:.2f}\n")
+    return have
+
 def fseed(o):
     """Forecast seed: every seed weighted by its chance."""
     d = o.get("dist"); return sum((k + 1) * v for k, v in enumerate(d)) if d else None
@@ -1623,6 +1661,7 @@ def main():
     T = tune(s)
     TEAM, proj, weeks_left, IT = projections(s, T)
     s.prev = prev_week(s, T)
+    s.powhist = power_history(s, T, os.path.join(D, "power_log.txt"))
     apply_live(s, T, TEAM, proj)
     s.live_fin = []          # this week's starts whose NFL game is final: they count now
     if (getattr(s, "LIVE", None) or {}).get("done"):
