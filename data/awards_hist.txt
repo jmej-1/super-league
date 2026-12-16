@@ -71,3 +71,9 @@
 2026|Game of the Year|1|11:1:7|HC13 over Katz & Kriminal|Week 11, 107.86 to 107.6|98.0|game/w11-1-7.html
 2026|Game of the Year|2|8:6:8|Baby Back Gibbs over Brew & Bussy|Week 8, 91.5 to 86.3|88.7|game/w8-6-8.html
 2026|Game of the Year|3|7:1:10|Katz & Kriminal over Njigba's in Paris|Week 7, 133.48 to 128.74|87.1|game/w7-1-10.html
+2026|Luckiest Manager|1|7|HC13|Harrison|+1.9 wins|team/Harrison.html#2026
+2026|Luckiest Manager|2|5|benbalshi|Ben|+1.0 wins|team/Ben.html#2026
+2026|Luckiest Manager|3|4|Lamar-a-Lago Files|Nick|+0.9 wins|team/Nick.html#2026
+2026|Unluckiest Manager|1|3|Wooh sheisty|Zack|-1.7 wins|team/Zack.html#2026
+2026|Unluckiest Manager|2|1|Katz & Kriminal|Sammy|-0.8 wins|team/Sammy.html#2026
+2026|Unluckiest Manager|3|8|Brew & Bussy|Beck|-0.8 wins|team/Beck.html#2026
