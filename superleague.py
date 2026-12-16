@@ -1152,6 +1152,15 @@ def asof(d, k):
     d["PL"] = {i: dict(v, inj=None) for i, v in (d.get("PL") or {}).items()}      # today's injury list isn't what it was then (week k's own projections already zero out anyone who was out)
     return d
 
+def tune_asof(s0, T):
+    """The model's calibration as it could have been set then: tuned only on the weeks played before. Too early to tune
+    (under 3 weeks with projections and results): plain defaults, trusting Sleeper as-is."""
+    ev = [w for w in s0.SP if w in s0.NP and w in s0.G and w >= 2]
+    if len(ev) >= 3:
+        try: return tune(s0)
+        except Exception: pass
+    return dict(T, wts={p: 1.0 for p in POSLIST}, cv={p: 0.7 for p in POSLIST}, corr=CONFIG["corr_inflation"] or 1.0, line_factor=1.0, weeks=[])
+
 def prev_week(s, T):
     """Standings rank and playoff odds as they stood one week earlier, so the site can show movement."""
     if len(s.weeks) < 2: return None
@@ -1181,7 +1190,7 @@ def odds_at(s, T, k, sims=200000):
     d["rost"] = ({r: [i for i, _ in s.W[nw][r]["S"] + s.W[nw][r]["B"] if i != "0"] for r in s.R} if nw in s.W else dict(s.rost))
     d["tx"] = [t for t in s.tx if t["w"] <= k]
     s0 = Ctx(asof(d, k + 1))
-    TEAM0, _, wl0, _ = projections(s0, T)
+    TEAM0, _, wl0, _ = projections(s0, tune_asof(s0, T))
     return simulate(s0, TEAM0, wl0, sims=sims)[0]
 
 def fseed(o):
@@ -1190,7 +1199,7 @@ def fseed(o):
 
 def odds_history(s, T, SIM, path):
     """Running log of everyone's playoff, bye and title odds. A new snapshot is saved whenever an update changes them.
-    The log starts after Week 9; earlier weeks are left out because they could only be rebuilt with hindsight."""
+    Weeks 1 to 8 were added later as end-of-week points, rebuilt with only what was known each week (no hindsight)."""
     import datetime as _dt
     snaps = []                                   # [label, ts, {r: (po, bye, ti)}]
     if os.path.exists(path):
@@ -1444,7 +1453,7 @@ def odds_cond(s, T, k, sims=120000):
     d["rost"] = ({r: [i for i, _ in s.W[k][r]["S"] + s.W[k][r]["B"] if i != "0"] for r in s.R} if k in s.W else dict(s.rost))
     d["tx"] = [t_ for t_ in s.tx if t_["w"] < k]
     s0 = Ctx(asof(d, k))
-    TEAM0, _, wl0, _ = projections(s0, T)
+    TEAM0, _, wl0, _ = projections(s0, tune_asof(s0, T))
     if not wl0 or wl0[0] != k: return None
     return simulate(s0, TEAM0, wl0, sims=sims, joint=True)[4]
 
@@ -1469,7 +1478,7 @@ def title_leverage(s, T, path, sims=40000):
         d["rost"] = {r: [i for i, _ in s.W[k][r]["S"] + s.W[k][r]["B"] if i != "0"] for r in s.R}
         d["tx"] = [t_ for t_ in s.tx if t_["w"] < k]
         try:
-            s0 = Ctx(asof(d, k)); TEAM0, _, wl0, _ = projections(s0, T)
+            s0 = Ctx(asof(d, k)); TEAM0, _, wl0, _ = projections(s0, tune_asof(s0, T))
             if not wl0 or wl0[0] != k: continue
             for x in simulate(s0, TEAM0, wl0, sims=sims)[3]:
                 if x["w"] == k: have[(k, x["r"])] = (x["ti_w"], x["ti_l"], x["po_w"], x["po_l"]); new = True
