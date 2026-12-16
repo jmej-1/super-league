@@ -7333,7 +7333,6 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       h+='<section><h2>'+(Y?Y+' at a glance':'Career at a glance')+'</h2><div class="ovm">'+(Y?meta:'')+'</div><div class="stats ovs">'+tiles+'</div>'+spl+'</section>';
       var rs_=rankStrips(id,d,Y,yrs); if(rs_) h+='<section><h2>Where he ranks among '+RLONG[d.p]+'s</h2>'+rs_+'</section>';
       if(!Y) h+=stintsHTML(d,yrs,id,1);       // a season page already has its game log; the table lives on Career
-      h+='<section class="sladv" data-id="'+id+'" data-y="'+(Y||'')+'" data-pos="'+d.p+'"></section>';      // Advanced stats: filled from the Stat Lab's numbers once they load
       if(!Y) h+=heldRecords(id,d);
     })();
     if(!yr){
@@ -7378,6 +7377,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       h+=heldRecords(id,d,yr);
       if((d.ns||[]).length) h+='<section><h2>Stories</h2><div class="ngrid">'+d.ns.map(function(n){ return '<a class="ncard" href="#/news/'+n[1]+'"><span class="kick">'+esc(n[3])+', Week '+n[2]+'</span><b>'+esc(n[0])+'</b></a>'; }).join('')+'</div></section>';
     }
+    h+='<section class="sladv" data-id="'+id+'" data-y="'+(yr||'')+'" data-pos="'+d.p+'"></section>';      // Advanced stats: tucked away at the bottom, closed until someone opens it
     h+='</main><footer><div class="wrap">Super League '+YR+'.</div></footer>';
     if(d.p==='DEF') h=h.split(/(<[^>]*>)/).map(function(x){ if(x.charAt(0)==='<'){ return x.replace(/(data-tip|title|aria-label)="([^"]*)"/g,function(m,k,v){return k+'="'+themify(v)+'"';}); } return themify(x); }).join('');   // a defense is a they
     el.innerHTML=h; document.querySelector('.pg[data-p="player"]').setAttribute('data-t', d.n+(yr?' '+yr:'')+', Super League');
