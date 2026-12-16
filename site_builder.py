@@ -2704,8 +2704,8 @@ class Site:
         # ---- team: single game
         DL_ = s_.decided_live()          # this week's matchups that are already decided count now
         P_po = s.L.get("playoff_teams", 6); sd_ = getattr(s_, "stand", None) or []
-        po_g = [(w, dict(pairs=[p_ for p_ in s.G[w]["pairs"] if all(x in sd_[:P_po] for x in p_)], scores=s.G[w]["scores"])) for w in getattr(s, "pweeks", []) if w in s.G]      # playoff games count for single-game records (consolation doesn't)
-        for w, g in [(w, s.G[w]) for w in s.weeks] + po_g + ([(s.nxt, dict(pairs=[p_ for p_ in DL_ if s.nxt <= s.L.get("regular_season_weeks", 14) or all(x in sd_[:P_po] for x in p_)], scores={r: v for sc0 in DL_.values() for r, v in sc0.items()}))] if DL_ else []):
+        po_g = [(w, s.G[w]) for w in getattr(s, "pweeks", []) if w in s.G]      # every postseason game (playoffs and consolation) counts for single-game records
+        for w, g in [(w, s.G[w]) for w in s.weeks] + po_g + ([(s.nxt, dict(pairs=list(DL_), scores={r: v for sc0 in DL_.values() for r, v in sc0.items()}))] if DL_ else []):
             sc = g["scores"]
             for a, b in g["pairs"]:
                 wi, lo = (a, b) if sc[a] > sc[b] else (b, a); m = sc[wi] - sc[lo]; u = G_(w, a, b); res = f"{fp(sc[wi])} to {fp(sc[lo])}"
