@@ -598,6 +598,8 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .aslc small{font:500 12.5px var(--body);color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .aslc em{font:700 13px var(--body);font-style:normal;color:#1E7B4A;margin-top:2px}
 .aslpast{padding:12px;background:#fff}
+.aslmini{padding:10px;margin:6px 0 10px}.aslmini .aslg{gap:6px}.aslmini .aslc{padding:6px 8px;border-radius:8px}.aslmini .aslc b{font-size:14.5px}.aslmini .aslc small{display:none}.aslmini .aslc em{font-size:11.5px}.aslmini .aslp{font-size:10px}
+.aw-s:has(.aslmini){grid-column:1/-1}
 @media(max-width:760px){.asltop{grid-template-columns:1fr}.aslg{gap:7px}.aslc{padding:7px 8px}.aslc b{font-size:15.5px}.aslc small{font-size:11px}.aslp{font-size:10.5px}.aslf{padding:12px 10px 12px}}
 .awhero .awcrumb{font:600 14px var(--body);color:#B8C2D6;margin:0 0 6px}.awhero .awcrumb a{color:#E8C55A}
 .awhero .awlede{font:500 17px/1.5 var(--body);color:#C9D1E0;max-width:62ch;margin:10px 0 0}
@@ -1423,12 +1425,24 @@ class Site:
             out[f"award/{s_.aw_slug(aw)}.html"] = (aw, hero, body)
         return out
 
+    def asl_field(s_, rows, tag, cls, pre):
+        """One All-Super League team as a lineup on a field: receivers wide, the tight end inside, QB behind, backs and flex behind him, kicker and defense in the corners."""
+        lu = _lst(s_.s.L.get("lineup", "QB,RB,RB,WR,WR,TE,FLEX,K,DEF")); n = len(lu)
+        spots = {"WR": ["w1", "w2"], "TE": ["te"], "QB": ["qb"], "RB": ["r1", "r2"], "FLEX": ["fx"], "K": ["k"], "DEF": ["df"]}
+        used = {}; cards = []
+        for k, r in enumerate(rows[:n]):
+            sl = lu[k]; opts = spots.get(sl, ["fx"]); area = opts[min(used.get(sl, 0), len(opts) - 1)]; used[sl] = used.get(sl, 0) + 1
+            if r["id"] == "0": continue
+            tm_ = r["sub"].split(", ", 1)[1] if ", " in r["sub"] else ""; pos_ = r["sub"].split(",")[0]
+            cards.append(f'<a class="aslc" style="grid-area:{area}" href="{pre}{r["link"]}"><span class="aslp">{E(sl if sl != "FLEX" else "FLEX " + pos_)}</span>'
+                         f'<b>{E(r["name"])}</b><small>{E(tm_)}</small><em>{E(r["val"])}</em></a>')
+        return f'<div class="aslf {cls}">{f"<h3>{E(tag)}</h3>" if tag else ""}<div class="aslg">{"".join(cards)}</div></div>'
+
     def asl_page(s_, aw, grp, lede, what, hy, yrs, d, live, cur, pre):
         """All-Super League: each season's first and second team laid out as a lineup on a field."""
         s = s_.s; lu = _lst(s.L.get("lineup", "QB,RB,RB,WR,WR,TE,FLEX,K,DEF")); n = len(lu)
-        # where each lineup spot stands on the field: receivers wide, the tight end inside, QB behind, backs and flex behind him, kicker and defense off to the side
-        spots = {"WR": ["w1", "w2"], "TE": ["te"], "QB": ["qb"], "RB": ["r1", "r2"], "FLEX": ["fx"], "K": ["k"], "DEF": ["df"]}
-        def field(rows, tag, cls):
+        field = lambda rows, tag, cls: s_.asl_field(rows, tag, cls, pre)
+        def _unused(rows, tag, cls):
             used = {k: 0 for k in spots}; cards = []
             for k, r in enumerate(rows[:n]):
                 sl = lu[k]; area = spots.get(sl, ["fx"])[min(used.get(sl, 0), len(spots.get(sl, ["fx"])) - 1)]; used[sl] = used.get(sl, 0) + 1
@@ -1499,8 +1513,7 @@ class Site:
             pod = "".join(ent(r, k) for k, r in enumerate(rows, 1))
             if aw == "All-Super League":          # a lineup, not a podium: the first team, spot by spot
                 full_ = hy.get(y) or d.get("rows", []); lu_ = _lst(s.L.get("lineup", "QB,RB,RB,WR,WR,TE,FLEX,K,DEF"))
-                pod = "".join(f'<li class="pd1 asl-li"><span class="pk">{lu_[k]}</span><a href="{pre}{r["link"]}" class="pn"><b>{E(r["name"])}</b><small>{E(r["sub"])}</small></a><span class="pv">{E(r["val"])}</span></li>'
-                              for k, r in enumerate(full_[:len(lu_)]) if r["id"] != "0")
+                pod = "</ol>" + s_.asl_field(full_, "", "asl1 aslmini", pre) + "<ol hidden>"
                 lab = f"{y} first team" if y in hy else (f"First team if it ended today, through Week {s.last}" if not final else f"{y} first team")
             won = y in hy
             past = [x for x in yrs if x != y]
