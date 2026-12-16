@@ -7544,8 +7544,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var R=Object.keys(D(n-1)).map(Number), sm=window.innerWidth<600, Wd=sm?400:720, Hd=sm?330:300, L=38, Rm=14, T=12, B=28,
           X=function(k){ return L+(n>1?XU[k]/span:0.5)*(Wd-L-Rm); }, NR=Object.keys(D(n-1)).length, SD=st.k===3,
           VAL=function(o){ return o&&o.length>st.k?o[st.k]:null; }, FMT=function(v){ return SD?v.toFixed(1):pc1(v); };
-      // the % axis fits the data: its top is the highest line shown (the isolated teams when some are picked), rounded up to a clean step
-      var vmx=0; for(var k=0;k<n;k++){ var dk=D(k); for(var rr in dk){ if(isoOn()&&!st.iso[rr]) continue; var vv0=VAL(dk[rr]); if(vv0!=null&&vv0>vmx) vmx=vv0; } }
+      // the % axis fits the data: its top is the highest line of any team, rounded up to a clean step
+      var vmx=0; for(var k=0;k<n;k++){ var dk=D(k); for(var rr in dk){ var vv0=VAL(dk[rr]); if(vv0!=null&&vv0>vmx) vmx=vv0; } }      // fit every team, so picking one never rescales the chart
       var stp=vmx>0.5?0.25:vmx>0.2?0.1:0.05, top=Math.min(1,Math.max(stp,Math.ceil((vmx+1e-9)/stp)*stp)), tks=[]; for(var t_=0;t_<=top+1e-9;t_+=stp) tks.push(+t_.toFixed(2));
       var Y=function(v){ return SD?T+(v-1)/(NR-1)*(Hd-T-B):T+(1-v/top)*(Hd-T-B); };
       var g='';
@@ -7556,7 +7556,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       order.slice().reverse().sort(function(a,b){ return (st.iso[a]?1:0)-(st.iso[b]?1:0); }).forEach(function(r){ var c=COL[(r-1)%COL.length], on=st.iso[r], dim=isoOn()&&!on, pts=[];
         for(var k=0;k<n;k++){ var o=D(k)[r], vv=VAL(o); if(vv!==null&&vv!==undefined) pts.push([X(k),Y(vv),vv,k]); }
         var op=dim?0.12:1, sw=on?3.5:2.2, pp=pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ');
-        g+='<polyline fill="none" stroke="'+c+'" stroke-width="'+sw+'" stroke-linejoin="round" opacity="'+op+'" points="'+pp+'"/>';
+        g+='<polyline class="zl" style="--zw:'+sw+'px" fill="none" stroke="'+c+'" stroke-width="'+sw+'" stroke-linejoin="round" opacity="'+op+'" points="'+pp+'"/>';
         lnh+='<polyline class="ohln" data-r="'+r+'" fill="none" stroke="transparent" stroke-width="14" stroke-linejoin="round" points="'+pp+'" style="cursor:pointer"/>';      // tap a line to isolate that team
         pts.forEach(function(p){ var end=wkEnd(OH[p[3]][0])||p[3]===n-1;
           if(end) g+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(on?4.5:3)+'" fill="'+c+'" opacity="'+op+'" pointer-events="none"/>';
