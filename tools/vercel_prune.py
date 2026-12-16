@@ -16,14 +16,19 @@ def call(method, path, **q):
         b = r.read(); return json.loads(b) if b else {}
 
 # which team (scope) and project serve the domain
-scopes = [None] + [t["id"] for t in call("GET", "/v2/teams").get("teams", [])]
+try: teams = [t["id"] for t in call("GET", "/v2/teams").get("teams", [])]
+except Exception as e: print("teams list not allowed for this token:", e); teams = []      # a token scoped to one team can't list teams: fine
+try: me = call("GET", "/v2/user").get("user", {}); dteam = me.get("defaultTeamId")
+except Exception as e: print("user not readable:", e); dteam = None
+scopes = list(dict.fromkeys([None] + ([dteam] if dteam else []) + teams))
 proj = team = None
 for tid in scopes:
     q = {"teamId": tid} if tid else {}
     nxt = None
     while True:
         qq = dict(q, limit=100, **({"until": nxt} if nxt else {}))
-        res = call("GET", "/v9/projects", **qq)
+        try: res = call("GET", "/v9/projects", **qq)
+        except Exception as e: print("projects not readable in scope", tid, e); break
         for p in res.get("projects", []):
             try: doms = call("GET", f"/v9/projects/{p['id']}/domains", **q).get("domains", [])
             except Exception: doms = []
