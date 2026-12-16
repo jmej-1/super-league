@@ -459,7 +459,7 @@
 5840|Josh Hines-Allen|DE|JAX||7|DL,LB
 5841|Ed Oliver|DT|BUF||7|
 5842|Clelin Ferrell|DE|||7|
-5843|Devin Bush|LB|CHI|Out|7|
+5843|Devin Bush|LB|CHI|IR|7|
 5844|T.J. Hockenson|TE|MIN||7|
 5846|DK Metcalf|WR|PIT||7|
 5847|Dexter Lawrence II|DT|CIN||7|
@@ -549,7 +549,7 @@
 6154|David Sills V|WR|TB||7|
 6173|Mitch Wishnowsky|P|NE||7|
 6179|Jahlani Tavai|LB|JAX||7|
-6183|Andrew Van Ginkel|LB|MIN|Out|7|DL,LB
+6183|Andrew Van Ginkel|LB|MIN|IR|7|DL,LB
 6185|Easton Stick|QB|TB|Out|7|
 6213|Trey Pipkins III|T|LAC||7|OL,OT
 6214|Quincy Williams|LB|CLE||7|
@@ -576,7 +576,7 @@
 6416|Andrew Wingard|DB|ARI|IR|7|
 6419|P.J. Locke|DB|DAL||7|
 6427|Ashton Dulin|WR|IND|Questionable|7|
-6451|Stephen Carlson|TE|CHI|Out|7|
+6451|Stephen Carlson|TE|CHI|IR|7|
 6453|D.J. Montgomery|WR|IND|IR|7|
 6461|Matt Orzech|LS|GB||7|
 6467|Jonathan Harris|DT|||7|
@@ -616,7 +616,7 @@
 6799|Grant Delpit|DB|CLE||6|
 6800|K'Lavon Chaisson|LB|WAS||6|DL,LB
 6801|Tee Higgins|WR|CIN||6|
-6802|A.J. Epenesa|DE|||6|
+6802|A.J. Epenesa|DE|PHI||6|
 6803|Brandon Aiyuk|WR|WAS||6|
 6804|Jordan Love|QB|GB||6|
 6806|J.K. Dobbins|RB|JAX||6|
@@ -663,7 +663,7 @@
 6889|Colton McKivitz|OL|SF|IR|6|
 6896|Amik Robertson|CB|WAS||6|
 6899|Terence Steele|T|DAL||6|
-6900|Jonathan Greenard|DE|PHI||6|DL,LB
+6900|Jonathan Greenard|DE|PHI|IR|6|DL,LB
 6901|Joshua Metellus|DB|MIN||6|DB,LB
 6903|Lloyd Cushenberry|C|BUF||6|
 6904|Jalen Hurts|QB|PHI|IR|6|
@@ -681,7 +681,7 @@
 6941|Troy Dye|LB|LAC||6|
 6942|Jack Driscoll|T|PIT|IR|6|OL,OT
 6946|Myles Bryant|DB|DET||6|
-6947|K'Von Wallace|DB|||6|
+6947|K'Von Wallace|DB|BAL||6|
 6949|Jordyn Brooks|LB|MIA||6|
 6950|Braden Mann|P|PHI||6|
 6952|Jonah Jackson|G|CHI||6|
@@ -826,7 +826,7 @@
 7659|Tre'von Moehrig|DB|CAR||5|
 7661|Levi Onwuzurike|DE|DET||5|
 7663|Teven Jenkins|OL|CLE|IR|5|OL,OT
-7664|Christian Barmore|DT|||5|
+7664|Christian Barmore|DT|HOU||5|
 7665|Landon Dickerson|OL|PHI||5|
 7666|Jevón Holland|DB|NYG|Questionable|5|
 7667|Tyson Campbell|CB|CLE||5|
@@ -1367,7 +1367,7 @@
 10958|Dylan Horton|DL|HOU|IR|3|
 10959|Anthony Bradford|OL|SEA|IR|3|
 10960|Jake Andrews|OL|HOU||3|
-10961|Blake Freeland|OL|NYJ|Out|3|
+10961|Blake Freeland|OL|NYJ|IR|3|
 10962|Kelee Ringo|DB|PHI|Out|3|
 10963|Jakorian Bennett|DB|CAR||3|
 10964|Nick Saldiveri|OL|NO|PUP|3|
@@ -1392,7 +1392,7 @@
 10985|Jordan Howden|DB|NO||3|
 10986|Jammie Robinson|DB|ATL||3|
 10987|Atonio Mafi|OL|TEN||3|
-10988|Cameron Mitchell|DB||Questionable|3|
+10988|Cameron Mitchell|DB|||3|
 10990|Darius Rush|DB|PIT||3|
 10991|KJ Henry|DE|PIT||3|
 10992|Yasir Abdullah|LB|ATL||3|
@@ -1423,7 +1423,7 @@
 11030|Moro Ojomo|DE|PHI||3|
 11032|DJ Ivey|CB|CIN||3|
 11034|Jalen Brooks|WR|ARI|IR|3|
-11035|Jordon Riley|DL|||3|
+11035|Jordon Riley|DL|GB||3|
 11036|Anthony Johnson Jr.|DB|||3|
 11041|Andre Jones Jr.|DE|BUF||3|
 11042|Carrington Valentine|DB|GB||3|
@@ -1481,7 +1481,7 @@
 11305|Claudin Cherelus|LB|CAR|Out|3|
 11306|Xavier Gipson|WR|NYG||3|
 11309|Trey Dean|DB||Questionable|3|
-11311|Jason Brownlee|WR|||3|
+11311|Jason Brownlee|WR|LV||3|
 11315|Cam Jones|LB|||3|
 11319|Truman Jones|DE|TEN|Out|3|
 11320|Nikko Remigio|WR|HOU||3|
@@ -1522,7 +1522,7 @@
 11468|Kilian Zierer|T|JAX||3|
 11470|Drake Thomas|LB|SEA||3|
 11474|Dylan Drummond|WR|ATL||3|
-11481|Natrone Brooks|CB|||3|
+11481|Natrone Brooks|CB|ARI||3|
 11489|Kahlef Hailassie|CB|||3|
 11506|Jalen Cropper|WR|NO|Out|3|
 11508|Princeton Fant|TE|DAL|IR|3|
@@ -1627,7 +1627,7 @@
 11681|Kingsley Suamataia|OL|KC||2|
 11682|Cole Bishop|DB|BUF||2|
 11683|Jackson Powers-Johnson|OL|LV|IR|2|
-11684|Blake Fisher|OL|HOU|Questionable|2|
+11684|Blake Fisher|OL|HOU|Out|2|
 11685|Kamari Lassiter|DB|HOU||2|
 11686|Javon Bullard|DB|GB||2|
 11687|Edgerrin Cooper|LB|GB|IR|2|
@@ -1645,7 +1645,7 @@
 11700|Dru Phillips|DB|NYG||2|
 11701|Junior Colson|LB|LAC||2|
 11702|Brandon Coleman|OL|WAS||2|
-11703|Jalyx Hunt|DL|PHI|Questionable|2|DL,LB
+11703|Jalyx Hunt|DL|PHI|IR|2|DL,LB
 11704|Christian Haynes|OL|MIA|Out|2|
 11705|Tykee Smith|DB|TB||2|
 11706|DeWayne Carter|DT|BUF||2|
@@ -1824,7 +1824,7 @@
 12111|Levelle Bailey|LB|DEN|IR|2|
 12113|Thomas Yassmin|TE|GB|IR|2|
 12115|Dell Pettus|DB|NE|IR|2|
-12125|Mark Perry|DB|||2|
+12125|Mark Perry|DB|SEA||2|
 12131|Bryan Hudson|OL|NYG|Questionable|2|
 12132|Josh Wallace|DB|LAR|Out|2|
 12137|Charles Woods|CB|NE||2|
@@ -1836,7 +1836,7 @@
 12147|Storm Duck|CB|||2|
 12151|Julian Hicks|WR|||2|
 12153|Donovan Jennings|OL|GB|Out|2|
-12154|Messiah Swinson|TE|||2|
+12154|Messiah Swinson|TE|CAR||2|
 12155|Nate Lynn|DL|NYJ||2|
 12159|Hogan Hatten|LS|DET||2|
 12162|Ethan Driskell|OL|KC||2|
@@ -2087,7 +2087,7 @@
 12696|Aeneas Peebles|DT|BAL|Out|1|
 12698|Ajani Cornelius|OL|PHI|Out|1|
 12699|LaJohntay Wester|WR|NYG|Out|1|
-12700|Gavin Bartholomew|TE|MIN|Out|1|
+12700|Gavin Bartholomew|TE|MIN|IR|1|
 12702|Rayuan Lane III|DB|JAX||1|
 12703|Branson Taylor|OL|LAC|IR|1|
 12704|Warren Brinson|DL|GB|IR|1|
@@ -2173,7 +2173,7 @@
 12853|Justin Barron|LB|DAL||1|
 12855|Alijah Clark|DB|DAL||1|
 12856|Zion Childress|DB|LAC||1|
-12860|Theo Wease Jr.|WR||Questionable|1|
+12860|Theo Wease Jr.|WR|LAC||1|
 12862|Josh Priebe|OL|MIN||1|
 12863|Andrew Armstrong|WR|KC||1|
 12865|AJ Henning|WR|MIA||1|
@@ -2339,7 +2339,7 @@
 13308|Bauer Sharp|TE|TB||0|
 13310|Miller Moss|QB|||0|
 13311|Chris Bell|WR|MIA||0|
-13312|Josh Kattus|TE||Questionable|0|
+13312|Josh Kattus|TE|||0|
 13313|Emmanuel Henderson Jr.|WR|SEA||0|
 13314|Luke Altmyer|QB|DET||0|
 13315|Dean Connors|RB|LAR|IR|0|
@@ -2348,7 +2348,7 @@
 13318|Noah Thomas|WR|CIN||0|
 13319|Oscar Delp|TE|NO||0|
 13320|Zachariah Branch|WR|ATL||0|
-13321|Dan Villari|TE|LAR||0|
+13321|Dan Villari|TE|LAR|Out|0|
 13322|Sam Roush|TE|CHI||0|
 13324|Matt Hibner|TE|BAL||0|
 13325|Jordan Hudson|WR|DAL||0|
@@ -2521,7 +2521,7 @@
 13516|Max Bredeson|RB|MIN||0|
 13517|Michael Taaffe|DB|MIA||0|
 13518|George Gumbs Jr.|DE|IND||0|
-13519|DeMonte Capehart|DT|||0|
+13519|DeMonte Capehart|DT|TEN||0|
 13520|Jaden Dugger|LB|SF||0|
 13521|Jager Burton|C|GB|Out|0|
 13522|Zakee Wheatley|DB|CAR||0|
