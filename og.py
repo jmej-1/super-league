@@ -27,6 +27,7 @@ PAGES = {
     "h2h": ("Head to head", "Every manager against every other."),
     "excitement": ("Most exciting games", "Every game ranked by excitement."),
     "analyzer": ("Trade analyzer", "Test a trade before you send it."),
+    "statlab": ("Stat Lab", "Any two stats, any stretch of the season."),
 }
 
 def _font(fd, name, size):

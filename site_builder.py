@@ -806,7 +806,7 @@ def nfl_sched(s):
 
 
 NAV = [("index.html", "Home", "home"), ("news.html", "Stories", "news"), ("standings.html", "Standings", "standings"), ("schedule.html", "Schedule", "schedule"), ("playoffs.html", "Playoffs", "playoffs"),
-       ("teams.html", "Teams", "teams"), ("players.html", "Players", "players"),
+       ("teams.html", "Teams", "teams"), ("players.html", "Players", "players"), ("statlab.html", "Stat Lab", "statlab"),
        ("races.html", "Awards", "races"), ("records.html", "Records", "records"), ("h2h.html", "Head to head", "h2h"),
        ("transactions.html", "Transactions", "transactions"), ("trades.html", "Trades", "trades"), ("analyzer.html", "Analyzer", "analyzer"), ("draft.html", "Draft", "draft"),
        ("about.html", "League info", "about"), ("glossary.html", "Glossary", "glossary")]   # this week, then people, then honors, then the front office
@@ -3712,6 +3712,8 @@ class Site:
                                     f'<main class="wrap">{s_.exc_page(pre)}</main>{s_.footer(pre)}', pre, "races")
         P["transactions.html"] = page(f"Transactions, Super League {yr}", s_.head("Transactions", "Every trade, claim and free-agent move, newest first.") +
                                       f'<main class="wrap">{s_.tx_page(pre)}</main>{s_.footer(pre)}', pre, "transactions")
+        P["statlab.html"] = page(f"Stat Lab, Super League {yr}", s_.head("Stat Lab", "Put any two stats against each other, for any stretch: a career, a season, or the weeks you pick.") +
+                                 '<main class="wrap"><div id="sl"><p class="muted">Loading every stat...</p></div></main>' + s_.footer(pre), pre, "statlab")
         P["analyzer.html"] = page(f"Trade analyzer, Super League {yr}", s_.head("Trade analyzer", "Build any trade and see what it does to both teams' rest of the season.") +
                                   '<main class="wrap"><div id="ta"></div></main>' + s_.footer(pre), pre, "analyzer")
         import json as _j
@@ -6236,6 +6238,81 @@ class Site:
         except OSError: pass
         return out
 
+    def statlab_data(s_):
+        """Every stat we keep, per player per finished week, for the Stat Lab and the Advanced section on player pages.
+        One row per week: [week, team he was on (0 = free agent), started (1/0), {stat: value}]. Ratios (yards per carry, catch rate...)
+        are worked out in the browser from these sums, so any time frame adds up right. Past seasons come from data/statlab_hist/<year>.json,
+        written once a season is over and never touched again."""
+        import json
+        s = s_.s; yr = str(s_.yr); R = s.repl["val"]; reg = s.L.get("regular_season_weeks", 14)
+        if getattr(s_, "_pcred", None) is None:
+            try: s_.play_impacts()
+            except Exception: pass
+        cred = getattr(s_, "_pcred", None) or {}; clu = getattr(s_, "_clutch", None) or {}
+        ids = set(d["id"] for d in s.draft) | {i for v in s.rost.values() for i in v}
+        for w in s.weeks:
+            for r, d in s.W[w].items(): ids |= {i for i, _ in d["S"] + d["B"] if i != "0"}
+        ids |= {i for t in s.tx if t["status"] == "complete" for i, _ in t["adds"]}
+        ids = {i for i in ids if s.pos(i) in R}
+        opp_of = {(w, r): (b if a == r else a) for w, a, b, _ in s_.games for r in (a, b)}
+        wks = [w for w in s.weeks if w <= s.last and w in s.G]
+        out = {}
+        for i in sorted(ids):
+            P = s.pos(i); rows = []
+            for w in wks:
+                r_on = 0; st = 0; pts = None
+                for r, d in s.W[w].items():
+                    for j, p in d["S"]:
+                        if j == i: r_on, st, pts = r, 1, p
+                    for j, p in d["B"]:
+                        if j == i and not r_on: r_on, pts = r, p
+                np_ = s.NP.get(w, {}).get(i)
+                if pts is None: pts = np_
+                v = {}
+                if np_ is not None:
+                    v["gp"] = 1; v["fp"] = round(np_, 2)
+                    rk = s_.wk_rank(w, i)
+                    if rk is not None: v["rk"] = int(str(rk).replace("T-", ""))
+                elif st: v["fp"] = round(pts or 0, 2)        # started, never played: a 0 that counts against his starts
+                pj = s.SP.get(w, {}).get(i)
+                if pj and pj > 0 and np_ is not None: v["pj"] = round(pj, 2)
+                if r_on and not st and np_ is not None: v["bn"] = round(np_, 2)
+                if not r_on and np_ is not None: v["fa"] = round(np_, 2)
+                if st and pts is not None:
+                    if P in R: v["par"] = round(pts - R.at(w, P), 2); v["war"] = round((pts - R.at(w, P)) * s.wpp, 4)
+                    md = s.pos_median(w)
+                    if P in md: v["paa"] = round(pts - md[P], 2)
+                    c_ = cred.get((w, r_on, i))
+                    if c_: v["wpa"] = round(c_[0], 5); v["cpa"] = round(c_[1], 6)
+                    k_ = clu.get((w, r_on, i))
+                    if k_: v["clu"] = round(k_[0] - k_[1], 5)
+                    o_ = opp_of.get((w, r_on))
+                    if o_ and w in s.G and r_on in s.G[w]["scores"] and o_ in s.G[w]["scores"]:
+                        a_, b_ = s.G[w]["scores"][r_on], s.G[w]["scores"][o_]
+                        v["won" if a_ > b_ else ("lost" if a_ < b_ else "tie")] = 1
+                for k, x in (getattr(s, "NS", {}).get(w, {}).get(i) or {}).items():
+                    if x: v[k] = x if k != "fgm_lng" else x
+                if not v and not r_on: continue
+                rows.append([w, r_on, st, v])
+            if rows: out[i] = rows
+        cur = dict(n={i: [s.nm(i), s.pos(i)] for i in out}, r=out, reg=reg,
+                   tm={str(r): [s_.TN(r) if hasattr(s_, "TN") else s.M[r], s.M[r]] for r in s.R})
+        Y = {yr: cur}
+        hd = os.path.join(getattr(s, "ddir", "data"), "statlab_hist")
+        if os.path.isdir(hd):
+            for fn in sorted(os.listdir(hd)):
+                y_ = fn[:-5]
+                if fn.endswith(".json") and y_ != yr:
+                    try: Y[y_] = json.load(open(os.path.join(hd, fn)))
+                    except Exception: pass
+        last_pw = s.L.get("playoff_week_start", reg + 1) + 2
+        if s.last >= last_pw and out:          # season over: keep this season's lines for good
+            try:
+                os.makedirs(hd, exist_ok=True); fp_ = os.path.join(hd, yr + ".json")
+                if not os.path.exists(fp_): json.dump(cur, open(fp_, "w"), separators=(",", ":"))
+            except OSError: pass
+        return dict(y=Y, cur=yr)
+
     def split_pts(s_, wk, i):
         """[total, bench, free agent, left on bench, times he should have started] from a player's weekly entries.
         Total = every NFL point this season; bench leaves out IR weeks; free agent = weeks on no Super League roster."""
@@ -6546,7 +6623,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         body = re.sub(r'href="(?:\.\./)?player/([\w-]+)\.html"', lambda m: f'href="#/player/{m.group(1)}"', body)
         body = re.sub(r'href="(?:\.\./)?nfl/(\w+)\.html"', lambda m: f'href="#/nfl/{m.group(1)}"', body)
         body = re.sub(r'href="(?:\.\./)?(team|game|news|award)/([\w-]+)\.html(?:#([\w-]+))?"', lambda m: f'href="#/{m.group(1)}/{m.group(2)}' + (f'/{m.group(3)}' if m.group(3) else "") + '"', body)
-        body = re.sub(r'href="(?:\.\./)?(index|news|standings|playoffs|schedule|teams|players|h2h|draft|races|awards|trades|transactions|excitement|analyzer|records)\.html(?:#([\w-]+))?"', lambda m: f'href="#/{"" if m.group(1) == "index" else m.group(1)}' + (f'/{m.group(2)}' if m.group(2) else "") + '"', body)
+        body = re.sub(r'href="(?:\.\./)?(index|news|standings|playoffs|schedule|teams|players|h2h|draft|races|awards|trades|transactions|excitement|analyzer|statlab|records)\.html(?:#([\w-]+))?"', lambda m: f'href="#/{"" if m.group(1) == "index" else m.group(1)}' + (f'/{m.group(2)}' if m.group(2) else "") + '"', body)
         body = re.sub(r'href="#([\w-]+)"', lambda m: f'href="#/{me}/{m.group(1)}"', body)
         body = re.sub(r'id="(wk\d+)"', lambda m: f'id="{me.replace("/", "-")}-{m.group(1)}"', body)
         if me.startswith("game/") and "\n" in body.lstrip("\n"):      # game pages load when opened: the chrome stays here, the rest is its own file
@@ -6631,6 +6708,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       gpLoad(hit,function(){ window.dispatchEvent(new Event('hashchange')); }); return; }      // a game page: fetch it, then route again
     var same=(window._lastP===hit.getAttribute('data-p')); window._lastP=hit.getAttribute('data-p');
     pgs.forEach(function(e){e.hidden=(e!==hit);});
+    if(window.SLgo) SLgo(hit);
     if(p[0]==='players'&&p[1]){ var sec=hit.querySelector('.psearch').closest('section');
       sec.querySelector('.psearch').value=''; sec.querySelector('.pown').value='all';
       [].forEach.call(sec.querySelectorAll('.pf'),function(x){x.classList.toggle('nx',x.getAttribute('data-pos')===p[1]);}); pfilter(sec);
@@ -7255,6 +7333,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       h+='<section><h2>'+(Y?Y+' at a glance':'Career at a glance')+'</h2><div class="ovm">'+(Y?meta:'')+'</div><div class="stats ovs">'+tiles+'</div>'+spl+'</section>';
       var rs_=rankStrips(id,d,Y,yrs); if(rs_) h+='<section><h2>Where he ranks among '+RLONG[d.p]+'s</h2>'+rs_+'</section>';
       if(!Y) h+=stintsHTML(d,yrs,id,1);       // a season page already has its game log; the table lives on Career
+      h+='<section class="sladv" data-id="'+id+'" data-y="'+(Y||'')+'" data-pos="'+d.p+'"></section>';      // Advanced stats: filled from the Stat Lab's numbers once they load
       if(!Y) h+=heldRecords(id,d);
     })();
     if(!yr){
@@ -7302,6 +7381,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     h+='</main><footer><div class="wrap">Super League '+YR+'.</div></footer>';
     if(d.p==='DEF') h=h.split(/(<[^>]*>)/).map(function(x){ if(x.charAt(0)==='<'){ return x.replace(/(data-tip|title|aria-label)="([^"]*)"/g,function(m,k,v){return k+'="'+themify(v)+'"';}); } return themify(x); }).join('');   // a defense is a they
     el.innerHTML=h; document.querySelector('.pg[data-p="player"]').setAttribute('data-t', d.n+(yr?' '+yr:'')+', Super League');
+    if(window.SLadv) SLadv(el);
   }
   function pfilter(sec){
     var q=(sec.querySelector('.psearch').value||'').toLowerCase().trim(), pf=sec.querySelector('.pf.nx'), pos=pf?pf.getAttribute('data-pos'):'All', own=sec.querySelector('.pown').value;
@@ -7645,7 +7725,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   (function(){   // menu and search: every page in one panel, plus teams, players, NFL teams, stories and records
     var GR=[['This week',[['','Home'],['news','Stories'],['schedule','Schedule'],['playoffs','Playoffs']]],
             ['Standings and honors',[['standings','Standings'],['races','Awards'],['mvp','MVPs'],['records','Records'],['excitement','Excitement']]],
-            ['Teams and players',[['teams','Teams'],['players','Players'],['nfl','NFL teams'],['h2h','Head to head']]],
+            ['Teams and players',[['teams','Teams'],['players','Players'],['statlab','Stat Lab'],['nfl','NFL teams'],['h2h','Head to head']]],
             ['Front office',[['transactions','Transactions'],['trades','Trades'],['analyzer','Trade analyzer'],['draft','Draft']]]];
     var ov=document.createElement('div'); ov.className='nvo'; ov.hidden=true;
     ov.innerHTML='<div class="nvp" role="dialog" aria-modal="true" aria-label="Menu and search"><div class="nvh"><input type="search" placeholder="Search players, teams, pages, stories" aria-label="Search" autocomplete="off"><button type="button" class="nvx" aria-label="Close">&times;</button></div><div class="nvb"><div class="nvr" hidden></div><div class="nvgs"></div></div></div>';
@@ -7703,11 +7783,11 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if site is not None:
         import json as _json
         teams = {r: [site.TN(r), s.M[r]] for r in s.R}
-        pdata = ("<script>var TA=" + _json.dumps(site.ta_data(), separators=(",", ":")) + ";</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ta.js")).read() + "<script>var WKD=" + _json.dumps(site.week_data(), separators=(",", ":")) + ";var PD=" + _json.dumps(site.players_data(), separators=(",", ":")) + ";var AGV=" + _json.dumps(getattr(site, "_agv", {}), separators=(",", ":")) + ";var AGN=" + _json.dumps(getattr(site, "_agn", {}), separators=(",", ":")) + ";var PAW=" + _json.dumps(getattr(site, "_paw", {}), separators=(",", ":")) + ";var PRU=" + _json.dumps(getattr(site, "_pru", {}), separators=(",", ":")) + (";var OHRS=" + str(site.s.L.get("regular_season_weeks", 14)) if site.s.last >= site.s.L.get("regular_season_weeks", 14) else "") + ";var TM=" + _json.dumps(teams, separators=(",", ":")) + ";var WKN=" + _json.dumps({w: site.wlab(w) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var TMW=" + _json.dumps(site.names_js(), separators=(",", ":")) +
+        pdata = ("<script>var TA=" + _json.dumps(site.ta_data(), separators=(",", ":")) + ";</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ta.js")).read() + "<script>var SLV='" + datetime.datetime.utcnow().strftime("%Y%m%d%H%M") + "';</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab.js")).read() + "<script>var WKD=" + _json.dumps(site.week_data(), separators=(",", ":")) + ";var PD=" + _json.dumps(site.players_data(), separators=(",", ":")) + ";var AGV=" + _json.dumps(getattr(site, "_agv", {}), separators=(",", ":")) + ";var AGN=" + _json.dumps(getattr(site, "_agn", {}), separators=(",", ":")) + ";var PAW=" + _json.dumps(getattr(site, "_paw", {}), separators=(",", ":")) + ";var PRU=" + _json.dumps(getattr(site, "_pru", {}), separators=(",", ":")) + (";var OHRS=" + str(site.s.L.get("regular_season_weeks", 14)) if site.s.last >= site.s.L.get("regular_season_weeks", 14) else "") + ";var TM=" + _json.dumps(teams, separators=(",", ":")) + ";var WKN=" + _json.dumps({w: site.wlab(w) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var TMW=" + _json.dumps(site.names_js(), separators=(",", ":")) +
                  ";var NG=" + _json.dumps({n["slug"]: "game/w%s-%s-%s" % ((lambda w, a, b: (w, min(a, b), max(a, b)))(*(int(x) for x in n["game"].split("-")))) for n in site.news_list() if n.get("kind") not in ("feature", "cover") and n.get("game")}, separators=(",", ":")) + ";var SU=" + _json.dumps({**{n["url_old"]: n["slug"] for n in site.news_list() if n.get("url_old")}, **{n["url"]: n["slug"] for n in site.news_list() if n.get("url")}}, separators=(",", ":")) + ";var NFLN=" + _json.dumps({k: f"{NFL_CITY[k]} {NFL_NICK[k]}" for k in NFL_NICK if k in NFL_CITY}, separators=(",", ":")) + ";var NFLK=" + _json.dumps(NFL_NICK, separators=(",", ":")) + ";var OH=" + _json.dumps([[lab, ts, {str(r): [round(v[0], 4), round(v[1], 4), round(v[2], 4)] + ([round(v[3], 3)] if len(v) > 3 and v[3] is not None else []) for r, v in d.items()}] for lab, ts, d in site.oh_ext()], separators=(",", ":")) + ";var NWS=" + _json.dumps([[n["title"], n["slug"], n.get("week")] for n in site.news_list()], separators=(",", ":")) + ";var GOF=" + _json.dumps({str(w): {str(r): (g[1] if g[0] == r else g[0]) for (w_, r), g in site.game_of.items() if w_ == w} for w in sorted({k[0] for k in site.game_of})}, separators=(",", ":")) + ";var NSCH=" + _json.dumps(nfl_sched(s), separators=(",", ":")) + ";var YR=" + _json.dumps(str(site.yr)) + ";var BY=" + _json.dumps({t: 0 for t in NFL_NICK} | {t: w for w, ts in s.byes.items() for t in ts}) + ";</script>")
         chrome = first[first.index("<body>") + 6:first.index("</div></div></div>", first.index('class="top"')) + 18]
         chrome = re.sub(r' aria-current=page', '', chrome)
-        chrome = re.sub(r'href="(index|news|standings|playoffs|schedule|teams|players|h2h|draft|races|awards|trades|transactions|excitement|analyzer|records|about|glossary)\.html"', lambda m: f'href="#/{"" if m.group(1) == "index" else m.group(1)}"', chrome)
+        chrome = re.sub(r'href="(index|news|standings|playoffs|schedule|teams|players|h2h|draft|races|awards|trades|transactions|excitement|analyzer|statlab|records|about|glossary)\.html"', lambda m: f'href="#/{"" if m.group(1) == "index" else m.group(1)}"', chrome)
         pages.append(f'<div class="pg" data-p="player" data-t="Player" hidden>{chrome}<div id="pv"></div></div>')
         pages.append(f'<div class="pg" data-p="nfl" data-t="NFL team" hidden>{chrome}<div id="nv"></div></div>')
     R_ = s.repl["val"]
@@ -7784,4 +7864,7 @@ def build_site(s, T, TEAM, SIM, L, weeks_left, starts_pm, season_pm, logo_dir="d
         files[S.gurl(w, a, b, "")] = S.game_done(w, x, y) if done else S.game_next(w, x, y)
     if not single: return files
     GP_FILES.clear(); idx = bundle(files, s, logo_dir, font_dir, S)
+    import json as _jsl
+    try: GP_FILES["gp/statlab.json"] = _jsl.dumps(S.statlab_data(), separators=(",", ":"))     # the Stat Lab's numbers, fetched when it (or a player's Advanced stats) opens
+    except Exception as e: print("statlab data failed:", e)
     return {"index.html": idx, **GP_FILES}
