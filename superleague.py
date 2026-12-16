@@ -651,9 +651,9 @@ def own_rate(s, i, before, hl=4):
 
 def sleeper_base(s, i, w):
     """Sleeper projection for week w if that file exists (absent = Out/IR/bye/not playing = 0);
-    otherwise the player's average of his last 3 Sleeper projections (future weeks)."""
+    otherwise the player's average of his last 3 Sleeper projections in weeks he was projected to play (future weeks)."""
     if w in s.SP: return s.SP[w].get(i, 0.0)
-    past = [s.SP[x][i] for x in sorted(s.SP) if x <= max(s.SP) and i in s.SP[x]][-3:]
+    past = [s.SP[x][i] for x in sorted(s.SP) if x <= max(s.SP) and s.SP[x].get(i, 0) > 0][-3:]      # weeks he was projected to play: one week out (injury, bye) doesn't drag down every week after it
     return float(np.mean(past)) if past else 0.0
 
 def make_mu(s, before, wts):
@@ -1149,6 +1149,7 @@ def asof(d, k):
     d["SP"] = {w: v for w, v in (d.get("SP") or {}).items() if w <= k}
     np_ = d.get("NP") or {}; d["NP"] = type(np_)(np_.default_factory) if isinstance(np_, defaultdict) else {}
     d["NP"].update({w: v for w, v in np_.items() if w < k})
+    d["PL"] = {i: dict(v, inj=None) for i, v in (d.get("PL") or {}).items()}      # today's injury list isn't what it was then (week k's own projections already zero out anyone who was out)
     return d
 
 def prev_week(s, T):
