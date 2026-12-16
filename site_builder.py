@@ -584,7 +584,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .aw ol{list-style:none;margin:0;padding:0;background:var(--paper)}
 .aw li{display:grid;grid-template-columns:24px 36px 1fr auto;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--rule)}
 .aw li .rk{font-size:15px} .aw li .v{font:800 19px var(--disp);white-space:nowrap} .aw li small{color:var(--mute);font-size:13px}
-.aw li a{text-decoration:none;min-width:0} .aw li.lead{box-shadow:inset 4px 0 0 var(--flag);background:#fff}.hwl{align-self:flex-end;font:600 12px var(--body);color:#8E9AB3;padding-bottom:4px}.hwar i{display:block;font-style:normal;font:700 12px var(--body);color:#B8C2D6;margin-top:3px}.hwar.hw1 b{color:#F2CF5B;text-shadow:0 0 18px rgba(242,207,91,.45)}.hwar.hw1 i{color:#F2CF5B}.hwar.hw2 i{color:#E8C55A}.hwar.hw0 b{color:#E08A7A}.hwar.hw0 i{color:#E08A7A}.awm{border-color:rgba(255,255,255,.35);color:#E6EAF2;background:rgba(255,255,255,.05)}.awm b{color:#fff}.phero.ptier1{background:radial-gradient(120% 90% at 12% 0%,rgba(201,162,39,.22),transparent 55%),var(--field,#0b1a3a);box-shadow:inset 0 -3px 0 #C9A227}.phero.ptier1 .jers{box-shadow:0 0 0 3px #C9A227,0 10px 30px rgba(201,162,39,.35)}.phero.ptier2{box-shadow:inset 0 -2px 0 rgba(201,162,39,.55)}.phero.ptier0 .jers{filter:saturate(.55)}.awl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.awc{display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;border:1.5px solid #C9A227;border-radius:999px;color:#E8C55A;font:700 14px/1.1 var(--body);text-decoration:none;background:rgba(201,162,39,.08)}.awc svg{width:15px;height:15px;flex:none}.awc:hover,.awc:focus-visible{background:rgba(201,162,39,.2)}@media(max-width:600px){.awc{font-size:13px;padding:5px 10px 5px 8px}}.aw-g{margin:36px 0}.aw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}.aw-s{background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:18px 18px 12px;display:flex;flex-direction:column}.aw-s.won{border-top:4px solid #C9A227}.aw-s header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.aw-s h3{margin:0;font:800 24px/1.1 var(--disp)}.aw-in{font:700 11px var(--body);color:#7A5E00;background:#FBF1CF;border:1px solid #E8D48A;border-radius:999px;padding:3px 8px}.aw-w{margin:6px 0 10px;color:var(--mute);font-size:14px;line-height:1.4}.aw-lab{margin:0 0 6px;font:700 12px var(--body);color:var(--mute)}.pod{list-style:none;margin:0;padding:0}.pod li{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #EEF0F4}.pod .pk{font:800 16px var(--disp);color:var(--mute);text-align:center}.pod .pn{color:var(--ink);text-decoration:none;min-width:0}.pod .pn b{display:block;font-size:15px}.pod .pn small{display:block;color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pod .pv{font:700 15px var(--body);font-variant-numeric:tabular-nums;white-space:nowrap}.pod .pd1{padding:12px 0}.pod .pd1 .pk{background:#C9A227;color:#0B1A3A;border-radius:6px;padding:3px 0}.pod .pd1 .pn b{font-size:18px}.pod .pd1 .pv{color:#8A6A00;font-size:17px}.pod .pd2 .pk{color:#8A94A6}.pod .pd3 .pk{color:#A9744A}.aw-last{margin:8px 0 0;font-size:13px;color:var(--mute)}.aw-h{margin-top:auto;padding-top:10px}.aw-h summary{cursor:pointer;font:700 13px var(--body);color:var(--ink)}.aw-h table{width:100%;margin-top:8px;font-size:13px;border-collapse:collapse}.aw-h th{text-align:left;color:var(--mute);font-weight:600;padding:4px}.aw-h td{padding:5px 4px;border-top:1px solid #EEF0F4}.aw-h .hy{font-weight:700}.brk{display:grid;grid-template-columns:repeat(3,minmax(250px,1fr));gap:22px;align-items:start;margin-top:10px}.brk.con{grid-template-columns:repeat(2,minmax(250px,1fr));max-width:720px}.bcol{display:flex;flex-direction:column;gap:14px;justify-content:space-around}.bch{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:6px}.bch b{font:800 22px var(--disp)}.bch small{color:var(--mute);font-size:13px}.pbbx{display:block;text-align:left;background:#fff;border:1px solid #E3E7EE;border-left:4px solid #C9A227;border-radius:10px;text-decoration:none;color:var(--ink);overflow:hidden}a.pbbx:hover{box-shadow:0 4px 16px rgba(11,26,58,.1)}.pbbyebx{border-left-color:#0B1A3A;background:#F7F8FA}.pbbxh{display:flex;justify-content:space-between;align-items:center;font:700 11.5px var(--body);color:var(--mute);padding:7px 12px 2px}.pbbxlive{color:#B03A2E}.pbbxfin{color:var(--mute)}.pbbxr{display:grid;grid-template-columns:24px 26px 1fr auto;align-items:center;gap:8px;padding:8px 12px}.pbbxr+.pbbxr{border-top:1px solid #EEF0F4}.pbbxs{font:800 15px var(--disp);color:#8A6A00;text-align:center}.pbbxn{min-width:0;text-align:left;display:block;justify-self:stretch;align-items:flex-start}.pbbxn b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-family:var(--body)}.pbbxn small{display:block;color:var(--mute);font-size:12px}.pbbxv{font:800 18px var(--disp);font-variant-numeric:tabular-nums}.pbbxp{font:700 13px var(--body);color:var(--mute)}.pbbxr.w .pbbxn b,.pbbxr.w .pbbxv{color:#1E7B4A}.pbbxr.l{opacity:.55}.pbbxr.tbd .pbbxn{color:var(--mute);font-style:italic}.brh{margin:30px 0 2px;font:800 24px var(--disp)}@media(max-width:760px){.brk,.brk.con{grid-template-columns:1fr}}.wtag{margin-left:8px;font:700 11px/1 var(--ui,inherit);padding:3px 6px;border-radius:4px;background:#C9A227;color:#0B1A3A;vertical-align:2px}.aw li.won>a>b:after{content:'Winner';margin-left:8px;font:700 11px/1 var(--ui,inherit);letter-spacing:.02em;padding:3px 6px;border-radius:4px;background:#C9A227;color:#0B1A3A;vertical-align:2px} .aw .unit{color:var(--ink)}
+.aw li a{text-decoration:none;min-width:0} .aw li.lead{box-shadow:inset 4px 0 0 var(--flag);background:#fff}.hrk2{display:flex;flex-direction:column;gap:5px}.hrkl{display:flex;align-items:center;gap:8px;font:600 12px var(--body);color:#8E9AB3}.hrkl i{font-style:normal;font:700 11px var(--body);padding:2px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:#B8C2D6}.hrkv{display:flex;align-items:baseline;gap:16px}.hrkv a{display:flex;align-items:baseline;gap:5px;text-decoration:none}.hrkv a+a{padding-left:16px;border-left:1px solid rgba(255,255,255,.22)}.hrkv b{font:900 30px/1 var(--disp);color:var(--flag)}.hrkv small{font:600 13px var(--body);color:#B8C2D6}.hrkv a:hover b{text-decoration:underline}.hrk2.hw1 b{color:#F2CF5B;text-shadow:0 0 18px rgba(242,207,91,.45)}.hrk2.hw1 .hrkl i{border-color:#C9A227;color:#F2CF5B}.hrk2.hw2 .hrkl i{border-color:rgba(201,162,39,.6);color:#E8C55A}.hrk2.hw0 b{color:#E08A7A}.hrk2.hw0 .hrkl i{border-color:rgba(224,138,122,.5);color:#E08A7A}.phero .herostats,.thero .herostats{display:flex;flex-wrap:nowrap;align-items:flex-end;gap:clamp(12px,3.2vw,30px);grid-template-columns:none}.phero .herostats>*,.thero .herostats>*{flex:none;min-width:0}.phero .herostats b,.thero .herostats b,.hrkv b{font-size:clamp(19px,5.4vw,30px)}.phero .herostats span,.thero .herostats span,.thero .herostats a.hsl{font-size:clamp(10px,2.7vw,13px);white-space:nowrap}.thero .herostats>*{flex:0 1 auto}.thero .herostats a.hsl,.thero .herostats>span{white-space:normal;line-height:1.15}.thero .herostats b{white-space:nowrap}@media(max-width:700px){.thero .hmx{display:none!important}.thero .herostats{gap:10px}.thero .herostats b{font-size:clamp(17px,5vw,30px)}}.hhon{flex:1 1 auto!important;min-width:0}.hhon .awl{margin-top:5px;gap:5px;flex-wrap:wrap}.hhon .awc{font-size:clamp(10.5px,2.6vw,13px);padding:3px 8px 3px 6px;gap:5px}.hhon .awc svg{width:12px;height:12px}.hrkv{gap:clamp(8px,2.4vw,16px)}.hrkv a+a{padding-left:clamp(8px,2.4vw,16px)}.hrkv small{font-size:clamp(10.5px,2.8vw,13px)}.hrkl{white-space:nowrap}.thero .herostats .tawc{display:flex;flex-direction:column;gap:5px}.hhon .awc,.herostats .hhon span.awc{display:inline-flex;flex-direction:row;white-space:nowrap}.hhon .awc b{font:inherit;color:#fff}.hmini{display:none;text-decoration:none;color:#E8C55A;align-items:baseline;gap:5px;margin-top:4px}.hmini b{color:#F2CF5B!important}.hmini small{font:600 clamp(10.5px,2.8vw,13px) var(--body);color:#E8C55A;white-space:normal;line-height:1.2}@media(max-width:700px){.hhon .awl{display:none}.hmini{display:flex}.hhon{flex:1 1 0!important}}.hwl{align-self:flex-end;font:600 12px var(--body);color:#8E9AB3;padding-bottom:4px}.hwar i{display:block;font-style:normal;font:700 12px var(--body);color:#B8C2D6;margin-top:3px}.hwar.hw1 b{color:#F2CF5B;text-shadow:0 0 18px rgba(242,207,91,.45)}.hwar.hw1 i{color:#F2CF5B}.hwar.hw2 i{color:#E8C55A}.hwar.hw0 b{color:#E08A7A}.hwar.hw0 i{color:#E08A7A}.awm{border-color:rgba(255,255,255,.35);color:#E6EAF2;background:rgba(255,255,255,.05)}.awm b{color:#fff}.phero.ptier1{background:radial-gradient(120% 90% at 12% 0%,rgba(201,162,39,.22),transparent 55%),var(--field,#0b1a3a);box-shadow:inset 0 -3px 0 #C9A227}.phero.ptier1 .jers{box-shadow:0 0 0 3px #C9A227,0 10px 30px rgba(201,162,39,.35)}.phero.ptier2{box-shadow:inset 0 -2px 0 rgba(201,162,39,.55)}.phero.ptier0 .jers{filter:saturate(.55)}.awl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.awc{display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;border:1.5px solid #C9A227;border-radius:999px;color:#E8C55A;font:700 14px/1.1 var(--body);text-decoration:none;background:rgba(201,162,39,.08)}.awc svg{width:15px;height:15px;flex:none}.awc:hover,.awc:focus-visible{background:rgba(201,162,39,.2)}@media(max-width:600px){.awc{font-size:13px;padding:5px 10px 5px 8px}}.aw-g{margin:36px 0}.aw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}.aw-s{background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:18px 18px 12px;display:flex;flex-direction:column}.aw-s.won{border-top:4px solid #C9A227}.aw-s header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.aw-s h3{margin:0;font:800 24px/1.1 var(--disp)}.aw-in{font:700 11px var(--body);color:#7A5E00;background:#FBF1CF;border:1px solid #E8D48A;border-radius:999px;padding:3px 8px}.aw-w{margin:6px 0 10px;color:var(--mute);font-size:14px;line-height:1.4}.aw-lab{margin:0 0 6px;font:700 12px var(--body);color:var(--mute)}.pod{list-style:none;margin:0;padding:0}.pod li{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #EEF0F4}.pod .pk{font:800 16px var(--disp);color:var(--mute);text-align:center}.pod .pn{color:var(--ink);text-decoration:none;min-width:0}.pod .pn b{display:block;font-size:15px}.pod .pn small{display:block;color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pod .pv{font:700 15px var(--body);font-variant-numeric:tabular-nums;white-space:nowrap}.pod .pd1{padding:12px 0}.pod .pd1 .pk{background:#C9A227;color:#0B1A3A;border-radius:6px;padding:3px 0}.pod .pd1 .pn b{font-size:18px}.pod .pd1 .pv{color:#8A6A00;font-size:17px}.pod .pd2 .pk{color:#8A94A6}.pod .pd3 .pk{color:#A9744A}.aw-last{margin:8px 0 0;font-size:13px;color:var(--mute)}.aw-h{margin-top:auto;padding-top:10px}.aw-h summary{cursor:pointer;font:700 13px var(--body);color:var(--ink)}.aw-h table{width:100%;margin-top:8px;font-size:13px;border-collapse:collapse}.aw-h th{text-align:left;color:var(--mute);font-weight:600;padding:4px}.aw-h td{padding:5px 4px;border-top:1px solid #EEF0F4}.aw-h .hy{font-weight:700}.brk{display:grid;grid-template-columns:repeat(3,minmax(250px,1fr));gap:22px;align-items:start;margin-top:10px}.brk.con{grid-template-columns:repeat(2,minmax(250px,1fr));max-width:720px}.bcol{display:flex;flex-direction:column;gap:14px;justify-content:space-around}.bch{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:6px}.bch b{font:800 22px var(--disp)}.bch small{color:var(--mute);font-size:13px}.pbbx{display:block;text-align:left;background:#fff;border:1px solid #E3E7EE;border-left:4px solid #C9A227;border-radius:10px;text-decoration:none;color:var(--ink);overflow:hidden}a.pbbx:hover{box-shadow:0 4px 16px rgba(11,26,58,.1)}.pbbyebx{border-left-color:#0B1A3A;background:#F7F8FA}.pbbxh{display:flex;justify-content:space-between;align-items:center;font:700 11.5px var(--body);color:var(--mute);padding:7px 12px 2px}.pbbxlive{color:#B03A2E}.pbbxfin{color:var(--mute)}.pbbxr{display:grid;grid-template-columns:24px 26px 1fr auto;align-items:center;gap:8px;padding:8px 12px}.pbbxr+.pbbxr{border-top:1px solid #EEF0F4}.pbbxs{font:800 15px var(--disp);color:#8A6A00;text-align:center}.pbbxn{min-width:0;text-align:left;display:block;justify-self:stretch;align-items:flex-start}.pbbxn b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-family:var(--body)}.pbbxn small{display:block;color:var(--mute);font-size:12px}.pbbxv{font:800 18px var(--disp);font-variant-numeric:tabular-nums}.pbbxp{font:700 13px var(--body);color:var(--mute)}.pbbxr.w .pbbxn b,.pbbxr.w .pbbxv{color:#1E7B4A}.pbbxr.l{opacity:.55}.pbbxr.tbd .pbbxn{color:var(--mute);font-style:italic}.brh{margin:30px 0 2px;font:800 24px var(--disp)}@media(max-width:760px){.brk,.brk.con{grid-template-columns:1fr}}.wtag{margin-left:8px;font:700 11px/1 var(--ui,inherit);padding:3px 6px;border-radius:4px;background:#C9A227;color:#0B1A3A;vertical-align:2px}.aw li.won>a>b:after{content:'Winner';margin-left:8px;font:700 11px/1 var(--ui,inherit);letter-spacing:.02em;padding:3px 6px;border-radius:4px;background:#C9A227;color:#0B1A3A;vertical-align:2px} .aw .unit{color:var(--ink)}
 .aw ol{border-top:2px solid var(--ink)}
 .wplg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 0;font-size:12px;color:var(--mute)} .wplg span{display:inline-flex;align-items:center;gap:6px}
 .wplg .sw{width:16px;height:4px;border-radius:2px;display:inline-block} .wplg .swd{width:18px;height:0;border-top:2px dashed #9AA3B2;display:inline-block}
@@ -1378,6 +1378,52 @@ class Site:
                 + sec("co", "Consolation", "Seeds 7 to 10: the first round and the 7th and 9th place games.")
                 + '</div>')
 
+    def post_path(s_, r):
+        """Team r once the regular season is over: seed, every postseason game (played, live or set), its finish once decided,
+        whether it can still win the title, and a short status line. None during the regular season."""
+        s = s_.s; RS = s.L.get("regular_season_weeks", 14); PS = int(s.L.get("playoff_week_start", RS + 1))
+        if s.last < RS: return None
+        seed = s_.stand.index(r) + 1; B_ = s.L.get("playoff_byes", 2); P_ = s.L.get("playoff_teams", 6)
+        LAB = {0: ["Wild Card", "Wild Card", "Consolation", "Consolation"], 1: ["Semifinal", "Semifinal", "5th place", "7th place", "9th place"], 2: ["Championship", "3rd place"]}
+        PLACE = {"Championship": 1, "3rd place": 3, "5th place": 5, "7th place": 7, "9th place": 9}
+        games = []
+        if seed <= B_: games.append(dict(w=PS, lab="Bye", op=None, done=PS in s.G, live=False, me=None, th=None, win=True))
+        for w in (PS, PS + 1, PS + 2):
+            for k, (a, b) in enumerate((getattr(s, "bracket", {}) or {}).get(w, [])):
+                if r not in (a, b): continue
+                op = b if a == r else a; lab = LAB.get(w - PS, [""] * 5)[k] if k < len(LAB.get(w - PS, [])) else ""
+                done = w in s.G and r in s.G[w]["scores"] and op in s.G[w]["scores"]
+                me = s.G[w]["scores"][r] if done else (s_.now_pts(w, r) if s_.wk_live(w) else None)
+                th = s.G[w]["scores"][op] if done else (s_.now_pts(w, op) if s_.wk_live(w) else None)
+                win = (me > th or (me == th and seed < s_.stand.index(op) + 1)) if done else None
+                pw = None
+                if not done:
+                    try: pw = s_.win_p(s_.upcoming(w, r), s_.upcoming(w, op))
+                    except Exception: pw = None
+                games.append(dict(w=w, lab=lab, op=op, done=done, live=(not done) and s_.wk_live(w), me=me, th=th, win=win, pw=pw))
+        if seed <= s.L.get("playoff_teams", 6):          # the next winners-bracket round while it waits on the games before it
+            done_ = [g for g in games if g["done"] or g["lab"] == "Bye"]
+            lastg = games[-1] if games else None
+            if lastg and (lastg["done"] or lastg["lab"] == "Bye") and lastg.get("win") and lastg["lab"] in ("Bye", "Wild Card", "Semifinal"):
+                nl_ = "Semifinal" if lastg["lab"] in ("Bye", "Wild Card") else "Championship"
+                wv = lastg["w"] + 1
+                feed = {1: "Winner of 4 vs 5", 2: "Winner of 3 vs 6"}.get(seed, "Winner of the other semifinal") if nl_ == "Semifinal" else "Winner of the other semifinal"
+                games.append(dict(w=wv, lab=nl_, op=None, tbd=feed, done=False, live=False, me=None, th=None, win=None, pw=None))
+        finish = None
+        for g in games:
+            if g["done"] and g["lab"] in PLACE: finish = PLACE[g["lab"]] + (0 if g["win"] else 1)
+        alive = seed <= P_ and not any(g["done"] and g["win"] is False and g["lab"] in ("Wild Card", "Semifinal", "Championship") for g in games)
+        nxt = next((g for g in games if not g["done"] and g["lab"] != "Bye" and g["op"] is not None), None)
+        ordn = lambda k: f'{k}{"st" if k % 10 == 1 and k != 11 else "nd" if k % 10 == 2 and k != 12 else "rd" if k % 10 == 3 and k != 13 else "th"}'
+        if finish == 1: status, sub = "Champion", f"{s_.yr} title"
+        elif finish: status, sub = f"{ordn(finish)} place", "final finish"
+        elif nxt: status, sub = (nxt["lab"] if nxt["lab"] != "Consolation" else "Consolation"), f'{"live " if nxt["live"] else ""}vs {s_.M[nxt["op"]]}'
+        elif seed <= B_ and PS not in s.G: status, sub = "Bye", "to the semifinals"
+        else: status, sub = ("Playoffs" if seed <= P_ else "Consolation"), "waiting on the bracket"
+        po = [g for g in games if g["done"] and g["lab"] in ("Wild Card", "Semifinal", "Championship")]
+        return dict(seed=seed, games=games, finish=finish, alive=alive, status=status, sub=sub, nxt=nxt,
+                    pw=sum(1 for g in po if g["win"]), pl=sum(1 for g in po if not g["win"]), title=finish == 1, playoffs=seed <= P_)
+
     def seed_of(s_, r, w):
         """Playoff seed shown next to a team in a playoff week (None in the regular season)."""
         return s_.stand.index(r) + 1 if w > s_.s.L.get("regular_season_weeks", 14) and s_.s.last >= s_.s.L.get("regular_season_weeks", 14) else None
@@ -1396,7 +1442,7 @@ class Site:
         """Record now (counting this week's game once it's decided), or going into a game (upto = the week before it)."""
         if upto is not None and upto < 1: return "0-0"
         base = s_.s.rec(r, upto)
-        lr = s_.live_res(r) if upto is None else None
+        lr = s_.live_res(r) if upto is None and s_.s.nxt <= s_.s.L.get("regular_season_weeks", 14) else None      # a playoff game never touches the record
         if not lr: return base
         p_ = [int(x) for x in base.split("-")] + [0]; w_, l_, t_ = p_[0], p_[1], p_[2]
         if lr[0] == 1: w_ += 1
@@ -2600,6 +2646,7 @@ class Site:
                     if len(f_) < 7 or not f_[2].isdigit(): continue
                     m_ = re.search(r"W(\d+)", f_[1])
                     if not m_ or int(m_.group(1)) > RS_ or (f_[1].startswith("Pre-W") and int(m_.group(1)) > RS_): continue
+                    if int(m_.group(1)) < RS_ // 2 + 2: continue          # second half only (from Week 9), so every season is judged on the same stretch
                     r_ = int(f_[2]); lab_ = f_[1]
                     if f_[1].startswith("Pre-W") and int(m_.group(1)) > RS_: continue
                     for j_, g_ in ((3, "po"), (4, "bye")):
@@ -3648,6 +3695,7 @@ class Site:
         dist = o["dist"]; mx = max(dist) or 1
         seeds = "".join(f'<div class="sd"><span class="sb" style="height:{v / mx * 70:.0f}px;background:{"var(--flag)" if k < s.L["playoff_byes"] else "var(--turf)" if k < s.L["playoff_teams"] else "var(--rule)"}"></span><span class="sv">{pct(v)}</span><span class="sk">{k + 1}</span></div>' for k, v in enumerate(dist))
         pw_k, pwx = s_.power[r]; luck = s_.W0[r] - s_.xw[r]; rk = st_rk = s_.stand.index(r) + 1      # st_rk: rk gets reused further down
+        pp = s_.post_path(r); pf_rk = sorted(s.R, key=lambda x: -s_.PF[x]).index(r) + 1
         stat = lambda k, v, sub="": f'<div class="stat"><span class="k">{k}</span><span class="v">{v}</span><span class="w">{sub}</span></div>'
         ordn = lambda k: f'{k}{"st" if k % 10 == 1 and k != 11 else "nd" if k % 10 == 2 and k != 12 else "rd" if k % 10 == 3 and k != 13 else "th"}'
         # ---- franchise (all-time; one season so far, built to grow)
@@ -3656,8 +3704,8 @@ class Site:
         n_tr = sum(1 for t in s.trade_res if any(x["r"] == r for x in t["sides"]))
         n_mv = sum(1 for t in s.tx if t["status"] == "complete" and t["type"] in ("waiver", "free_agent") and r in t["rosters"])
         tr_w = sum(x["pts"] for t in s.trade_res for x in t["sides"] if x["r"] == r) / s.ppw
-        fr = (f'<div class="stats">{stat("All-time record", s_.rec_str(r), "regular season")}{stat("Playoff record", "0-0", "first playoffs start Week 15")}'
-              f'{stat("Titles", "0", "first one decided Week 17")}{stat("Seasons", str(len(seasons)), "since " + str(seasons[0]))}'
+        fr = (f'<div class="stats">{stat("All-time record", s_.rec_str(r), "regular season")}{stat("Playoff record", f"{pp['pw']}-{pp['pl']}" if pp and pp["playoffs"] else "0-0", "winners bracket" if pp and pp["playoffs"] else "first playoffs start Week 15" if not pp else "missed the " + str(yr) + " playoffs")}'
+              f'{stat("Titles", "1" if pp and pp["title"] else "0", str(yr) + " champion" if pp and pp["title"] else "first one decided Week 17")}{stat("Seasons", str(len(seasons)), "since " + str(seasons[0]))}'
               f'{stat("All-time points", f"{s_.PF[r]:.0f}", f"{s_.PF[r] / n:.1f} per week")}{stat("Trades made", str(n_tr), f"{tr_w:+.1f} wins so far") if n_tr else stat("Trades made", "0", "no trades yet")}'
               f'{stat("Waiver and FA moves", str(n_mv), "completed adds")}{stat("All-time xWins", f"{s_.xw[r]:.1f}", f"luck {s_.W0[r] - s_.xw[r]:+.1f} wins")}{stat("Dead lineup spots", str(sum(len(s_.dead_spots(w, r)) for w in s.weeks)), "empty, on bye or ruled out")}</div>'
               '')
@@ -3827,10 +3875,10 @@ class Site:
         names = " / ".join(f"{E(s_.TN(r))} ({y})" for y in sorted(seasons, reverse=True))
         olds = [o for ts, rr, o, n_ in s_.name_hist() if rr == r and o and o != s_.TN(r)]
         if olds: names += ", formerly " + " / ".join(E(o) for o in dict.fromkeys(reversed(olds)))
-        hero_all = (f'<section class="field"><div class="wrap"><a class="back" href="../teams.html">All teams</a>'
+        hero_all = (f'<section class="field thero"><div class="wrap"><a class="back" href="../teams.html">All teams</a>'
                     f'<div class="hero">{s_.logo(r, pre, "lgh")}<div><h1>{E(M[r])}</h1><div class="sub">{names}</div></div></div>'
                     f'<div class="herostats"><span><b>{s_.rec_str(r)}</b>record</span>'
-                    f'<span><b>{len(seasons)}</b>season{"" if len(seasons) == 1 else "s"}</span><span><b>{s_.xw[r]:.1f}</b>xWins</span><span><b>{lk:+.1f}</b>luck</span></div>'
+                    f'<span><b>{len(seasons)}</b>season{"" if len(seasons) == 1 else "s"}</span><span><b>{s_.xw[r]:.1f}</b>xWins</span><span><b>{lk:+.1f}</b>luck</span>@@HONALL@@</div>'
                     f'</div></section>')
         mvw_ = defaultdict(float); mvg_ = Counter()            # team MVP for the season: the most WAR in his starts for this team (WAR compares across positions)
         for x in s_.starts_pm(s):
@@ -3839,12 +3887,61 @@ class Site:
         mvchip_ = (f'<a class="hsl" href="{pre}player/{tmvp_}.html" title="Most WAR in his starts for this team: {mvg_[tmvp_]} starts"><b>{E(s.nm(tmvp_))}</b>team MVP, {mvw_[tmvp_]:+.2f} WAR</a>' if tmvp_ else "")
         hero_yr = (f'<section class="field"><div class="wrap"><a class="back" href="../teams.html">All teams</a>'
                    f'<div class="hero">{s_.logo(r, pre, "lgh")}<div><h1>{E(s_.TN(r))}</h1><div class="sub">{E(M[r])}, {yr}{(", formerly " + " / ".join(E(o) for o in dict.fromkeys(reversed([o for ts, rr, o, n_ in s_.name_hist() if rr == r and o and o != s_.TN(r)])))) if any(rr == r for _, rr, *__ in s_.name_hist()) else ""}</div></div></div>'
-                   f'<div class="herostats"><span><b>{s_.rec_str(r)}</b>record</span><a class="hsl" href="{pre}standings.html" data-goto="stand" data-sv="points"><b>{s_.xw[r]:.1f}</b>xWins</a><a class="hsl" href="{pre}standings.html"><b>{ordn(st_rk)}</b>standings</a><a class="hsl" href="{pre}standings.html" data-goto="power"><b>{ordn(pw_k)}</b>power</a><a class="hsl" href="{pre}standings.html"><b>{pct(o["po"])}</b>playoffs</a><a class="hsl" href="{pre}playoffs.html"><b>{pct(o["ti"])}</b>title</a>{mvchip_}</div>'
+                   f'<div class="herostats"><span><b>{s_.rec_str(r)}</b>record</span><a class="hsl" href="{pre}standings.html" data-goto="stand" data-sv="points"><b>{s_.xw[r]:.1f}</b>xWins</a><a class="hsl" href="{pre}standings.html"><b>{ordn(st_rk)}</b>standings</a><a class="hsl" href="{pre}standings.html" data-goto="power"><b>{ordn(pw_k)}</b>power</a><a class="hsl" href="{pre}standings.html"><b>{pct(o["po"])}</b>playoffs</a><a class="hsl" href="{pre}playoffs.html"><b>{pct(o["ti"])}</b>title</a></div>'
                    f'</div></section>')
+        TROPHY_ = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v2h2v2a3 3 0 0 1-3 3h-.2A3.5 3.5 0 0 1 9 10.9V12h2v2H5v-2h2v-1.1A3.5 3.5 0 0 1 5.2 9H5a3 3 0 0 1-3-3V4h2zm0 3H3v1a1.5 1.5 0 0 0 1 1.4zm8 0v2.4A1.5 1.5 0 0 0 13 6V5z" fill="currentColor"/></svg>'
+        taw_ = []                                # team awards won this season (frozen file): manager awards, best draft, heist, pickup
+        for aw_, ys_ in s_.aw_hist().items():
+            for x_ in ys_.get(str(yr), []):
+                if x_["place"] != 1: continue
+                if x_["link"].startswith(f"team/{M[r]}.") or (aw_ in ("Best Draft", "Heist of the Year", "Pickup of the Year") and x_["id"].split(":")[0] == str(r)): taw_.append(aw_)
+        if pp and pp["title"]: taw_.insert(0, "Champion")
+        hon_t = (f'<div class="hhon"><div class="hrkl">Honors</div><div class="awl">' + "".join(f'<a class="awc" href="{tu}#{yr}-awards">{TROPHY_}{E(str(yr) + " " + a_ if a_ != "Champion" else str(yr) + " Champion")}</a>' for a_ in taw_) + f'</div><a class="hmini" href="{tu}#{yr}-awards"><b>{len(taw_)}</b><small>award{"s" if len(taw_) > 1 else ""}</small></a></div>') if taw_ else ""
+        hero_yr = hero_yr.replace('<section class="field">', '<section class="field thero">', 1).replace('</div></div></section>', hon_t + '</div></div></section>', 1) if not pp else hero_yr
+        tall_ = Counter()                        # all-time team honors for the career view: won once = the year, more = 2x
+        tally_y = {}
+        for aw_, ys_ in s_.aw_hist().items():
+            for y_, L_ in ys_.items():
+                for x_ in L_:
+                    if x_["place"] == 1 and (x_["link"].startswith(f"team/{M[r]}.") or (aw_ in ("Best Draft", "Heist of the Year", "Pickup of the Year") and x_["id"].split(":")[0] == str(r))):
+                        tall_[aw_] += 1; tally_y[aw_] = y_
+        if pp and pp["title"]: tall_["Champion"] += 1; tally_y["Champion"] = str(yr)
+        hon_all = (f'<div class="hhon"><div class="hrkl">Honors</div><div class="awl">' + "".join(f'<a class="awc" href="{tu}#records">{TROPHY_}{E((f"{c_}x " if c_ > 1 else tally_y[a_] + " ") + a_)}</a>' for a_, c_ in tall_.items())
+                   + f'</div><a class="hmini" href="{tu}#records"><b>{sum(tall_.values())}</b><small>award{"s" if sum(tall_.values()) > 1 else ""}</small></a></div>') if tall_ else ""
+        hero_all = hero_all.replace("@@HONALL@@", hon_all)
+        if pp:                                   # regular season over: the final record and seed, then where the postseason stands
+            nx_ = pp["nxt"]
+            st_u = s_.gurl_r(nx_["w"], r, pre) if nx_ else f"{pre}playoffs.html"
+            hero_yr = hero_yr.split('<div class="herostats">')[0] + (
+                f'<div class="herostats"><a class="hsl" href="{pre}standings.html"><b>{s_.rec_str(r)}</b>regular season</a>'
+                f'<a class="hsl" href="{pre}playoffs.html"><b>{ordn(pp["seed"])}</b>seed</a>'
+                f'<a class="hsl" href="{st_u}"><b>{E(pp["status"])}</b>{E(pp["sub"])}</a>'
+                + (f'<a class="hsl" href="{pre}playoffs.html"><b>{pct(o["ti"])}</b>title</a>' if pp["alive"] and not pp["finish"] else "")
+                + f'<a class="hsl hmx" href="{pre}standings.html" data-goto="stand" data-sv="points"><b>{ordn(pf_rk)}</b>in points</a>{hon_t}</div></div></section>')
+            hero_yr = hero_yr.replace('<section class="field">', '<section class="field thero">', 1)
         byseason = (f'<div class="scroll"><table><thead><tr><th>Season</th><th>Team</th><th class="c">Record</th><th class="r">Points</th><th class="r">xWins</th><th class="r">Luck</th><th class="c">Finish</th></tr></thead><tbody>'
                     + "".join(f'<tr><td><a class="go" href="{tu}#{y}">{y}</a></td><td><b>{E(s_.TN(r))}</b></td><td class="c big">{s_.rec_str(r)}</td><td class="r">{s_.PF[r]:.1f}</td>'
-                              f'<td class="r">{s_.xw[r]:.1f}</td><td class="r {"pos" if lk > 0.25 else "neg" if lk < -0.25 else ""}">{lk:+.1f}</td><td class="c">{ordn(rk)} <span class="muted">(Wk {s.last})</span></td></tr>' for y in sorted(seasons, reverse=True))
+                              f'<td class="r">{s_.xw[r]:.1f}</td><td class="r {"pos" if lk > 0.25 else "neg" if lk < -0.25 else ""}">{lk:+.1f}</td><td class="c">{(ordn(pp["finish"]) + " place" if pp["finish"] else ordn(pp["seed"]) + " seed") if pp else ordn(rk) + f' <span class="muted">(Wk {s.last})</span>'}</td></tr>' for y in sorted(seasons, reverse=True))
                     + "</tbody></table></div>")
+        mvp_stat = (stat("Team MVP", f'<a href="{pre}player/{tmvp_}.html" style="color:inherit;text-decoration:none;font-size:.72em">{E(s.nm(tmvp_))}</a>', f"{mvw_[tmvp_]:+.2f} WAR in {mvg_[tmvp_]} starts") if tmvp_ else "")
+        if pp:
+            season_stats = (f'<div class="stats">{stat("Regular season", s_.rec_str(r), ordn(pp["seed"]) + " seed")}{stat("Points for", f"{s_.PF[r]:.1f}", f"{ordn(pf_rk)} in the league, {s_.PF[r] / n:.1f} per week")}'
+                            f'{stat("Points against", f"{PA_:.1f}", f"{PA_ / n:.1f} per week")}{mvp_stat}</div>')
+            def prow(g):
+                if g["lab"] == "Bye": return f'<tr><td>Week {g["w"]}<small class="muted" style="display:block">Wild Card</small></td><td class="muted">Bye</td><td class="r muted">Top-2 seed, straight to the semifinals</td></tr>'
+                if g["op"] is None: return f'<tr><td>Week {g["w"]}<small class="muted" style="display:block">{E(g["lab"])}</small></td><td class="muted"><i>{E(g.get("tbd") or "To be decided")}</i></td><td class="r muted">To be decided</td></tr>'
+                if g["done"]: res_ = f'<b class="{"pos" if g["win"] else "neg"}">{"W" if g["win"] else "L"}</b> {fp(g["me"])}-{fp(g["th"])}'
+                elif g["live"]: res_ = f'<span class="muted">Live</span> {fp(g["me"])}-{fp(g["th"])}'
+                else: res_ = f'{pct(g["pw"])} to win' if g["pw"] is not None else "Upcoming"
+                return (f'<tr><td>Week {g["w"]}<small class="muted" style="display:block">{E(g["lab"])}</small></td><td>{s_.tl(g["op"], pre)} <span class="muted">({ordn(s_.stand.index(g["op"]) + 1)})</span></td>'
+                        f'<td class="r"><a class="go" href="{s_.gurl_r(g["w"], r, pre)}">{res_}</a></td></tr>')
+            ttl_ = (f'{pct(o["ti"])} to win the title. ' if pp["alive"] and not pp["finish"] else "")
+            seed_or_post = (f'<section><h2>{"Playoffs" if pp["playoffs"] else "Consolation"} <small>{E(pp["status"])}, {E(pp["sub"])}</small></h2>'
+                            f'<div class="scroll"><table class="pt"><tbody>{"".join(prow(g) for g in pp["games"])}</tbody></table></div>'
+                            f'<p class="note">{ttl_}<a class="go" href="{pre}playoffs.html">Full bracket</a></p></section>')
+        else:
+            season_stats = (f'<div class="stats">{stat("Bye chance", pct(o["bye"]))}{stat("Projected wins", f"{o['pw']:.1f}", "end of regular season")}{stat("Points for", f"{s_.PF[r]:.1f}", f"{s_.PF[r] / n:.1f} per week")}{stat("Points against", f"{PA_:.1f}", f"{PA_ / n:.1f} per week")}{mvp_stat}</div>')
+            seed_or_post = f'<section><h2>Where they\'ll finish <small>seed odds</small></h2><div class="panel"><div class="seeds">{seeds}</div></div></section>'
         body = f"""<div class="tview" data-v="all">
 {hero_all}
 {chips("all")}
@@ -3887,8 +3984,8 @@ class Site:
 <div class="tpanel" data-t="overview">
 {upnext}
 <section><h2>{yr} season</h2>
-<div class="stats">{stat("Bye chance", pct(o["bye"]))}{stat("Projected wins", f'{o["pw"]:.1f}', "end of regular season")}{stat("Points for", f"{s_.PF[r]:.1f}", f"{s_.PF[r] / n:.1f} per week")}{stat("Points against", f"{PA_:.1f}", f"{PA_ / n:.1f} per week")}</div></section>
-<section><h2>Where they'll finish <small>seed odds</small></h2><div class="panel"><div class="seeds">{seeds}</div></div></section>
+{season_stats}</section>
+{seed_or_post}
 <section><h2>Weekly scores</h2>{chart}</section>
 <section><h2>Luck <small>wins vs xWins after every game, <a href="{pre}standings.html" data-goto="stand" data-sv="points">compare all teams</a></small></h2><a class="stats" href="{pre}standings.html" data-goto="stand" data-sv="points" style="grid-template-columns:repeat(3,1fr);color:inherit;text-decoration:none">{stat("Wins", str(s_.W0[r]))}{stat("xWins", f"{s_.xw[r]:.1f}")}{stat("Luck", f"{lk:+.1f}", f"{ordn(lrank)} luckiest of {len(s.R)}")}</a>{s_.luck_chart(luck_rows, f"{M[r]} {yr} wins and xWins by game")}</section>
 {s_.story_list(s_.stories_for(team=r)[:3], "")}
@@ -6811,15 +6908,16 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         if(!wo) return '';
         var tw=T[3], tag=wo<=5?'Top 5 player':wo<=10?'Top 10 player':wo<=25?'Top 25 player':tw<0?'Below replacement':'';
         WO_=wo; WT_=tw;
-        return '<a class="hrank hwar'+(wo<=10?' hw1':wo<=25?' hw2':tw<0?' hw0':'')+'" href="#/players/All/war/'+id+'"><b>#'+wo+'</b>overall WAR'+(tag?'<i>'+tag+'</i>':'')+'</a>'
-          +(wp?'<a class="hrank hwar" href="#/players/'+d.p+'/war/'+id+'"><b>'+wp+'</b>'+d.p+' WAR</a>':''); })();
+        return '<div class="hrk2'+(wo<=10?' hw1':wo<=25?' hw2':tw<0?' hw0':'')+'" title="Ranked by WAR"><div class="hrkl">Player rank'+(tag?'<i>'+tag+'</i>':'')+'</div><div class="hrkv">'+'<a href="#/players/All/war/'+id+'"><b>#'+wo+'</b><small>overall</small></a>'+(wp?'<a href="#/players/'+d.p+'/war/'+id+'"><b>'+wp+'</b><small>'+d.p+'</small></a>':'')+'</div></div>'; })();
     // honors: awards, then MVP counts. A decorated player shows it before anything else
     var AW=awl(id,yr), hon=AW?AW.replace('</div>',''):'<div class="awl">';
     if(nmv) hon+='<span class="awc awm"><b>'+nmv+'x</b> Weekly MVP</span>';
     if(ngm) hon+='<span class="awc awm"><b>'+ngm+'x</b> Game MVP</span>';
     hon+='</div>'; if(hon==='<div class="awl"></div>') hon='';
+    if(hon){ var nAw=((AW||'').match(/class="awc"/g)||[]).length, mm=[]; if(nmv) mm.push(nmv+'x Wk MVP'); if(ngm) mm.push(ngm+'x Gm MVP');
+      hs+='<div class="hhon"><div class="hrkl">Honors</div>'+hon+'<a class="hmini" href="#/races">'+(nAw?'<b>'+nAw+'</b><small>award'+(nAw>1?'s':'')+(mm.length?', '+mm.join(', '):'')+'</small>':'<small>'+mm.join(', ')+'</small>')+'</a></div>'; }
     var tier=(AW||WO_&&WO_<=10)?' ptier1':(WO_&&WO_<=25)?' ptier2':(WT_<0?' ptier0':'');
-    h=h.replace('@@HON@@',hon).replace('<section class="field">','<section class="field phero'+tier+'">');
+    h=h.replace('@@HON@@','').replace('<section class="field">','<section class="field phero'+tier+'">');
     h+='<div class="herostats">'+hs+'</div></div></section>';
     h+='<nav class="subnav" aria-label="Seasons"><div class="wrap"><a href="#/player/'+id+'"'+(yr?'':' aria-current="page"')+'>Career</a>'+yrs.map(function(y){return '<a href="#/player/'+id+'/'+y+'"'+(y===yr?' aria-current="page"':'')+'>'+y+'</a>';}).join('')+'</div></nav>';
     h+='<main class="wrap">';
@@ -7345,10 +7443,10 @@ def bundle(files, s, logo_dir, font_dir, site=None):
             "Worst win %": "His fantasy team's record in weeks he started. No minimum; ties go to the player with more starts.",
             "Most weeks as the #1 at his position": "Weeks he outscored every other Super League starter at his position. Ties go to the player with fewer starts.",
             "Most wins": "Games his fantasy team won in weeks he started.",
-            "Highest playoff odds to miss the playoffs": "The best playoff chance a team had at any point in the regular season, for teams that missed. From the odds tracker.",
-            "Lowest playoff odds to make the playoffs": "The worst playoff chance a team had at any point in the regular season, for teams that made it. From the odds tracker.",
-            "Highest bye odds to miss a bye": "The best chance at a bye a team had at any point, for teams that didn't get one.",
-            "Lowest bye odds to get a bye": "The worst chance at a bye a team had at any point, for teams that got one.",
+            "Highest playoff odds to miss the playoffs": "The best playoff chance a team had from Week 9 on, for teams that missed. Only the second half counts, so every season is measured the same way.",
+            "Lowest playoff odds to make the playoffs": "The worst playoff chance a team had from Week 9 on, for teams that made it. Only the second half counts, so every season is measured the same way.",
+            "Highest bye odds to miss a bye": "The best chance at a bye a team had from Week 9 on, for teams that didn't get one. Only the second half counts.",
+            "Lowest bye odds to get a bye": "The worst chance at a bye a team had from Week 9 on, for teams that got one. Only the second half counts.",
             "Most points per week on the bench": "Points scored while on a Super League bench, divided by weeks on a bench.",
             "Most improbable win": "The winner's lowest chance to win at any point in the game, rebuilt play by play from every NFL game that week.",
             "Lowest win chance overcome": "The winner's lowest chance to win at any point in the game, rebuilt play by play from every NFL game that week.",
