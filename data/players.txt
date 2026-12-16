@@ -1627,7 +1627,7 @@
 11681|Kingsley Suamataia|OL|KC||2|
 11682|Cole Bishop|DB|BUF||2|
 11683|Jackson Powers-Johnson|OL|LV|IR|2|
-11684|Blake Fisher|OL|HOU|Out|2|
+11684|Blake Fisher|OL|HOU|IR|2|
 11685|Kamari Lassiter|DB|HOU||2|
 11686|Javon Bullard|DB|GB||2|
 11687|Edgerrin Cooper|LB|GB|IR|2|
