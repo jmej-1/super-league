@@ -629,6 +629,12 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .aslc small{font:500 12.5px var(--body);color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .aslc em{font:700 13px var(--body);font-style:normal;color:#1E7B4A;margin-top:2px}
 .aslpast{padding:12px;background:#fff}
+.wsecs{margin-top:22px}.wdd{border:1px solid #a2a9b1;background:#fff;margin:0 0 10px}.wdd>summary{cursor:pointer;padding:10px 14px;font:800 17px var(--disp);background:#eaecf0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.wdd>summary::-webkit-details-marker{display:none}.wdd>summary::after{content:"Show";font:600 12px var(--body);color:#3366cc}.wdd[open]>summary::after{content:"Hide"}
+.wddb{padding:12px 14px}.wddb>p{margin:0 0 10px;font-size:14px;color:var(--mute)}.wtw{overflow-x:auto}
+.wtab{border-collapse:collapse;font-size:14px;background:#f8f9fa;min-width:100%}.wtab th,.wtab td{border:1px solid #a2a9b1;padding:5px 9px;text-align:left;white-space:nowrap}
+.wtab th{background:#eaecf0;font-weight:700;cursor:pointer;user-select:none}.wtab th::after{content:" ⇅";color:#a2a9b1;font-weight:400}.wtab th[data-d=a]::after{content:" ▲";color:#202122}.wtab th[data-d=d]::after{content:" ▼";color:#202122}
+.wtab td.r{text-align:right;font-variant-numeric:tabular-nums}.wtab a{color:#3366cc;text-decoration:none}.wtab a:hover{text-decoration:underline}
 .aslmini{padding:10px;margin:6px 0 10px}.aslmini .aslg{gap:6px}.aslmini .aslc{padding:6px 8px;border-radius:8px}.aslmini .aslc b{font-size:14.5px}.aslmini .aslc small{display:none}.aslmini .aslc em{font-size:11.5px}.aslmini .aslp{font-size:10px}
 .aw-s:has(.aslmini){grid-column:1/-1}
 @media(max-width:760px){.asltop{grid-template-columns:1fr}.aslg{gap:7px}.aslc{padding:7px 8px}.aslc b{font-size:15.5px}.aslc small{font-size:11px}.aslp{font-size:10.5px}.aslf{padding:12px 10px 12px}}
@@ -1559,7 +1565,9 @@ class Site:
         facts = [("Awarded for", E(what)), ("Decided by", "The numbers. No vote."), ("Covers", "The regular season"), ("Group", E(grp) or "-"),
                  ("Lineup", " ".join(lu)), ("First awarded", str(min([int(x) for x in yrs] + [int(cur)])))]
         if mk and sel[mk[0]] > 1: facts.append(("Most selections", f"{lnk(lk[mk[0]])}, {sel[mk[0]]}"))
-        if tms: facts.append(("First-teamers by team", ", ".join(f"{E(t)} {c}" for t, c in tms.most_common())))
+        if tms:
+            top_ = max(tms.values()); who_ = sorted(t for t in tms if tms[t] == top_)
+            facts.append(("Most by team", f'{", ".join(E(t) for t in who_)}, {top_} on the 1st Team'))
         facts.append(("Seasons", str(len(yrs))))
         info = '<aside class="awinfo"><h3>' + E(aw) + '</h3><dl>' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts) + '</dl></aside>'
         past = [x for x in yrs if not (not live and x == yrs[0])]
@@ -1570,7 +1578,47 @@ class Site:
         sec_rel = (f'<section class="awrel"><h2>More {E(grp.lower())}</h2><div class="awrelc">' + "".join(f'<a href="{pre}award/{s_.aw_slug(a)}.html">{E(a)}</a>' for a in rel) + f'<a href="{pre}awards.html" class="all">All awards</a></div></section>') if rel else ""
         hero = (f'<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="{pre}awards.html">Awards</a>{(" / " + E(grp)) if grp else ""}</p>'
                 f'<h1>{E(aw)}</h1><p class="awlede">{E(lede)}</p></div></section>')
-        body = f'<main class="wrap awpg"><div class="asltop"><div class="aslmain">{"".join(main)}</div>{info}</div>{sec_p}</main>'
+        # ---- all time, wiki style: a short line, then a sortable table, each in its own drop-down
+        allY = sorted(set(yrs) | ({cur} if live else set()), reverse=True)
+        rowsY = {x: (d["rows"] if (live and x == cur) else hy[x]) for x in allY}
+        MG_ = Counter(); MG1 = Counter(); MG2 = Counter(); MGy = defaultdict(set)
+        PL_ = {}
+        for x in allY:
+            for k, r in enumerate(rowsY[x][:2 * n]):
+                if r["id"] == "0": continue
+                t1 = k < n; pos_ = r["sub"].split(",")[0]
+                mgrs = [t.strip() for t in (r["sub"].split(", ", 1)[1] if ", " in r["sub"] else "").split("/") if t.strip()]
+                for m_ in mgrs:
+                    MG_[m_] += 1; (MG1 if t1 else MG2)[m_] += 1; MGy[m_].add(x)
+                p_ = PL_.setdefault(r["id"], dict(r=r, pos=pos_, a=0, b=0, yrs=set(), mg=set()))
+                p_["a" if t1 else "b"] += 1; p_["yrs"].add(x); p_["mg"].update(mgrs)
+        srt = ("var th=event.target.closest(`th`);if(!th)return;var tb=this.tBodies[0],i=[].indexOf.call(th.parentNode.children,th),"
+               "d=th.dataset.d?(th.dataset.d===`a`?`d`:`a`):(isNaN(parseFloat(tb.rows[0].cells[i].dataset.v||tb.rows[0].cells[i].textContent))?`a`:`d`);[].forEach.call(th.parentNode.children,function(x){x.removeAttribute(`data-d`)});th.dataset.d=d;"
+               "var rs=[].slice.call(tb.rows),v=function(r){var c=r.cells[i],t=c.dataset.v!==undefined?c.dataset.v:c.textContent;var n=parseFloat(t);return isNaN(n)?t.toLowerCase():n};"
+               "rs.sort(function(a,b){var x=v(a),y=v(b);return (x<y?-1:x>y?1:0)*(d===`a`?1:-1)});rs.forEach(function(r){tb.appendChild(r)})")
+        tbl = lambda head, body_: (f'<div class="wtw"><table class="wtab" onclick="{srt}"><thead><tr>' + "".join(f'<th>{h}</th>' for h in head)
+                                   + f'</tr></thead><tbody>{body_}</tbody></table></div>')
+        def drop(title, line, inner, op=False):
+            return f'<details class="wdd"{" open" if op else ""}><summary>{E(title)}</summary><div class="wddb"><p>{line}</p>{inner}</div></details>'
+        mr_ = {v_: k_ for k_, v_ in s_.M.items()}
+        allM = sorted(set(s_.M.values()) | set(MG_), key=lambda m_: (-MG_[m_], -MG1[m_], m_))
+        mtab = tbl(["Manager", "1st Team", "2nd Team", "Total", "Seasons with one"] + [str(x) for x in allY],
+                   "".join(f'<tr><td>{(f'<a href="{s_.turl(mr_[m_], pre)}">{E(m_)}</a>' if m_ in mr_ else E(m_))}</td><td class="r">{MG1[m_]}</td><td class="r">{MG2[m_]}</td><td class="r"><b>{MG_[m_]}</b></td><td class="r">{len(MGy[m_])}</td>'
+                           + "".join(f'<td class="r">{sum(1 for k, r in enumerate(rowsY[x][:2 * n]) if r["id"] != "0" and m_ in [t.strip() for t in (r["sub"].split(", ", 1)[1] if ", " in r["sub"] else "").split("/")])}</td>' for x in allY) + '</tr>' for m_ in allM))
+        ptab = tbl(["Player", "Pos", "1st Team", "2nd Team", "Total", "Seasons", "Managers"],
+                   "".join(f'<tr><td><a href="{pre}{p_["r"]["link"]}">{E(p_["r"]["name"].replace(" (R)", ""))}</a></td><td>{E(p_["pos"])}</td><td class="r">{p_["a"]}</td><td class="r">{p_["b"]}</td><td class="r"><b>{p_["a"] + p_["b"]}</b></td>'
+                           f'<td>{", ".join(sorted(p_["yrs"]))}</td><td>{E(" / ".join(sorted(p_["mg"])))}</td></tr>' for p_ in sorted(PL_.values(), key=lambda p_: (-p_["a"], -p_["b"], p_["r"]["name"]))))
+        arch = tbl(["Season", "Spot", "1st Team", "Manager", "2nd Team", "Manager"],
+                   "".join(f'<tr><td data-v="{x}">{x}</td><td data-v="{k}">{E(lu[k])}</td>'
+                           + "".join((f'<td><a href="{pre}{r["link"]}">{E(r["name"])}</a></td><td>{E(r["sub"].split(", ", 1)[1] if ", " in r["sub"] else "")}</td>' if r and r["id"] != "0" else '<td>-</td><td></td>')
+                                     for r in (rowsY[x][k] if k < len(rowsY[x]) else None, rowsY[x][n + k] if n + k < len(rowsY[x]) else None)) + '</tr>'
+                           for x in allY for k in range(n)))
+        sec_w = ('<section class="wsecs">'
+                 + drop("Most by team", "Every manager's All-Super League selections, all time. A player traded during a season counts for each manager he played for. Tap a column to sort.", mtab)
+                 + drop("Every selection, by player", "Every player ever named to an All-Super League team. Tap a column to sort.", ptab)
+                 + drop("Archive: every team by season", "Every All-Super League 1st and 2nd Team, spot by spot, season by season.", arch)
+                 + '</section>')
+        body = f'<main class="wrap awpg"><div class="asltop"><div class="aslmain">{"".join(main)}</div>{info}</div>{sec_w}</main>'
         return (aw, hero, body)
 
     def awards_page(s_, pre=""):
