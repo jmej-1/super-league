@@ -87,7 +87,7 @@
 .slrc{border:1px solid var(--rule);background:#fff;font:600 14px var(--body);color:var(--ink);padding:7px 12px 7px 13px;border-radius:999px;cursor:pointer}
 .slrc::after{content:'';display:inline-block;width:6px;height:6px;margin-left:8px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg) translateY(-2px)}
 .slrc:hover{border-color:var(--turf)}
-.sltools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:10px}
+.sltipb{display:flex;gap:6px;margin-top:8px}.sltipb button{font:700 12px var(--body);padding:5px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}.sltipb button:first-child{background:#E8C55A;color:#0B1A3A;border-color:#E8C55A}.sltip.stuck{pointer-events:auto}.sltools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:10px}
 .slmut{font:600 13px var(--body);color:var(--mute);display:inline-flex;gap:8px;align-items:center}
 .slnotes{background:var(--paper);border-left:4px solid var(--flag);padding:2px 18px 10px;margin-top:16px}
 .slnotes .slh3{margin-top:14px}
@@ -268,7 +268,8 @@
         :Object.keys(PCOL).filter(function(p){ return !Object.keys(ST.pos).length||ST.pos[p]; }).map(function(p){return '<span><i style="background:'+PCOL[p]+'"></i>'+p+'</span>';}).join('');
       sel('.slkey').innerHTML=keys+(PACED?'<span><i style="background:#fff;box-shadow:inset 0 0 0 2px var(--mute)"></i>Hollow: on pace</span>':'')+(B_?'<span>Dashed lines: the middle player. Gold line: best fit.</span>':'');
       sel('.sltools').innerHTML='<div class="slrow"><span class="slmut">Color by</span>'+seg2('col',[['pos','Position'],['team','Team']],ST.col)
-        +(B_?'<button type="button" class="slq" data-swap="1">Swap the axes</button>':'<button type="button" class="slq" data-flip="1">'+(ST.low?'Show the top':'Show the bottom')+'</button>')+'</div>'
+        +(B_?'<button type="button" class="slq" data-swap="1">Swap the axes</button>':'<button type="button" class="slq" data-flip="1">'+(ST.low?'Show the top':'Show the bottom')+'</button>')
+        +(B_?'<span class="slmut">Names</span>'+seg2('lab',[['auto','Some'],['all','All'],['none','None']],ST.lab||'auto')+((Object.keys(box._pin||{}).length||Object.keys(box._hide||{}).length)?'<button type="button" class="slq" data-clrpin="1">Reset names</button>':''):'')+'</div>'
         +'<input class="slin slfind" type="search" placeholder="Find a player" autocomplete="off" value="'+esc(find)+'" style="max-width:220px">';
       var svg=sel('.slsvg'), sm=sel('.slchart').clientWidth<600;
       if(!PTS.length){ svg.setAttribute('viewBox','0 0 600 200'); svg.innerHTML='<text x="300" y="100" text-anchor="middle" font-size="15" fill="var(--mute)">Nobody fits. Try more teams, positions or weeks.</text>'; sel('.slnotes').innerHTML=''; sel('.slmore2').innerHTML=''; return; }
@@ -301,9 +302,13 @@
       o+='<text transform="translate(16 '+((T+H-B)/2)+') rotate(-90)" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">'+esc(B_.label)+'</text>';
       var zx=Math.sqrt(vx/n)||1, zy=Math.sqrt(vy/n)||1;
       PTS.forEach(function(p,k){ p.k=k; p.z=Math.pow((p.x-sx/n)/zx,2)+Math.pow((p.y-sy/n)/zy,2); p.res=(r!=null&&n>=5)?p.y-(a+b*p.x):0; });
-      var lab_=PTS.slice().sort(function(a,b){ return (b.hl-a.hl)||(b.z-a.z); }).slice(0,find?(sm?8:14):(sm?6:10)), boxes=[], lbl='';
+      var mode_=ST.lab||'auto', PIN=box._pin||{}, HID=box._hide||{}, key_=function(p){ return p.id+'|'+(p.yr||'')+'|'+(p.tm||''); };
+      var lab_=mode_==='all'?PTS.slice():mode_==='none'?[]:PTS.slice().sort(function(a,b){ return (b.hl-a.hl)||(b.z-a.z); }).slice(0,find?(sm?8:14):(sm?6:10));
+      PTS.forEach(function(p){ if(PIN[key_(p)]&&lab_.indexOf(p)<0) lab_.push(p); }); lab_=lab_.filter(function(p){ return !HID[key_(p)]; });
+      var boxes=[], lbl=''; box._shown={};
       lab_.forEach(function(p){ var px=X(p.x), py=Y(p.y), w=p.lb.length*6.6+6, left=px+8+w>W-R, bx=left?px-8-w:px+8, by=py-8, hit=boxes.some(function(q){ return bx<q[0]+q[2]&&bx+w>q[0]&&by<q[1]+16&&by+16>q[1]; });
-        if(hit&&!p.hl) return; boxes.push([bx,by,w]); lbl+='<text x="'+(left?px-9:px+9).toFixed(1)+'" y="'+(py+4).toFixed(1)+'" text-anchor="'+(left?'end':'start')+'" font-size="12" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="#fff" stroke-width="3" pointer-events="none">'+esc(p.lb)+'</text>'; });
+        if(hit&&!p.hl&&mode_!=='all'&&!PIN[key_(p)]) return; boxes.push([bx,by,w]); box._shown[key_(p)]=1;
+        lbl+='<text class="ptl" data-k="'+p.k+'" x="'+(left?px-9:px+9).toFixed(1)+'" y="'+(py+4).toFixed(1)+'" text-anchor="'+(left?'end':'start')+'" font-size="12" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="#fff" stroke-width="3" style="cursor:pointer">'+esc(p.lb)+'</text>'; });
       PTS.slice().sort(function(a,b){ return a.hl-b.hl; }).forEach(function(p){ var c=col(p), fo=find&&!p.hl?.22:.85;
         o+='<circle class="pt" tabindex="0" data-k="'+p.k+'" cx="'+X(p.x).toFixed(1)+'" cy="'+Y(p.y).toFixed(1)+'" r="'+(p.hl?8:5.5)+'" fill="'+(p.pd?'#fff':c)+'" fill-opacity="'+(p.pd?1:fo)+'" stroke="'+(p.hl?'var(--ink)':(p.pd?c:'#fff'))+'" stroke-opacity="'+(p.pd?Math.min(1,fo+.15):1)+'" stroke-width="'+(p.hl?2.5:(p.pd?2:1))+'"/>'; });
       svg.innerHTML=o+lbl;
@@ -352,8 +357,10 @@
       sel('.slnotes').innerHTML='<h3 class="slh3">What jumps out</h3><ul>'+N.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'; }
     function teamNote(N,arr,where){ var tm=teamsFor(), c={}; arr.forEach(function(p){ if(p.tm&&p.tm!=='0') c[p.tm]=(c[p.tm]||0)+1; }); var k=Object.keys(c).sort(function(a,b){return c[b]-c[a];});
       if(k.length&&c[k[0]]>=3&&tm[k[0]]) N.push('<b>'+esc(tm[k[0]][1])+'</b> has the most '+where+': '+c[k[0]]+' of '+arr.length+'.'); }
-    function showTip(c){ var p=PTS[+c.getAttribute('data-k')]; if(!p) return; var tp=sel('.sltip'), A_=SD(ST.a), B_=ST.b?SD(ST.b):null, tm=teamsFor();
+    function showTip(c,stick){ var p=PTS[+c.getAttribute('data-k')]; if(!p) return; var tp=sel('.sltip'), A_=SD(ST.a), B_=ST.b?SD(ST.b):null, tm=teamsFor();
       tp.innerHTML='<b>'+esc(p.n)+'</b><small>'+p.p+(p.yr&&ST.mode!=='yr'?', '+p.yr:'')+(p.tm&&p.tm!=='0'&&tm[p.tm]?', '+esc(tm[p.tm][1]):'')+', '+p.g+' '+(ST.scope==='st'?'start':'game')+(p.g===1?'':'s')+(p.pd?', on pace':'')+'</small><br>'+(B_?esc(B_.label)+': '+F(ST.b,p.y)+'<br>':'')+esc(A_.label)+': '+F(ST.a,p.x);
+      if(stick&&B_){ var kk=p.id+'|'+(p.yr||'')+'|'+(p.tm||''), on_=(box._shown||{})[kk]; tp.innerHTML+='<div class="sltipb"><button type="button" data-open="'+c.getAttribute('data-k')+'">Open his page</button><button type="button" data-pin="'+c.getAttribute('data-k')+'">'+(on_?'Hide name':'Show name')+'</button></div>'; }
+      tp.classList.toggle('stuck',!!stick);
       tp.hidden=false; var bb=sel('.slchart').getBoundingClientRect(), cb=c.getBoundingClientRect(), x=cb.left-bb.left+(B_?cb.width/2:Math.min(cb.width,200)), y=cb.top-bb.top;
       tp.style.left=Math.max(4,Math.min(bb.width-236,x-115))+'px'; tp.style.top=Math.max(4,y-(B_?92:86))+'px'; }
 
@@ -367,14 +374,25 @@
       +'<div class="slchart"><p class="sldef"></p><svg class="slsvg" viewBox="0 0 760 470" role="img"></svg><div class="sltip" hidden></div></div>'
       +'<div class="slmore2"></div><div class="sltools"></div><div class="slkey"></div><div class="slnotes"></div><div class="slideas"></div>';
     var LAST_U=null;
-    box.addEventListener('mousemove',function(e){ var c=e.target.closest&&e.target.closest('.slsvg .pt'), tp=sel('.sltip'); if(!c){ tp.hidden=true; return; } showTip(c); });
-    box.addEventListener('mouseleave',function(){ sel('.sltip').hidden=true; });
+    var STK=null;          // a clicked dot keeps its card open: click it again (or Open his page) to go to him
+    box.addEventListener('mousemove',function(e){ if(STK) return; var c=e.target.closest&&e.target.closest('.slsvg .pt'), tp=sel('.sltip'); if(!c){ tp.hidden=true; return; } showTip(c); });
+    box.addEventListener('mouseleave',function(){ if(!STK) sel('.sltip').hidden=true; });
     box.addEventListener('focusin',function(e){ var c=e.target.closest&&e.target.closest('.slsvg .pt'); if(c) showTip(c); });
     box.addEventListener('keydown',function(e){ var c=e.target.closest&&e.target.closest('.slsvg .pt'); if(c&&e.key==='Enter'){ var p=PTS[+c.getAttribute('data-k')]; if(p) location.hash='#/player/'+p.id+(p.yr?'/'+p.yr:''); }
       if(e.key==='Escape'&&OPEN){ OPEN=null; panel(); sentence(); } });
     box.addEventListener('mouseover',function(e){ var c=e.target.closest&&e.target.closest('.slchip[data-k]'), dsc=sel('.slpanel .sldesc'); if(dsc&&c&&(OPEN==='a'||OPEN==='b')) dsc.textContent=c.getAttribute('data-t')||c.textContent; });
     box.addEventListener('click',function(e){ var b=e.target.closest('button'), c=e.target.closest&&e.target.closest('.slsvg .pt');
-      if(c){ var p=PTS[+c.getAttribute('data-k')]; if(!p) return; if(matchMedia('(hover: none)').matches&&tapped!==c){ tapped=c; showTip(c); return; } location.hash='#/player/'+p.id+(p.yr?'/'+p.yr:''); return; }
+      var lt=e.target.closest&&e.target.closest('.slsvg .ptl'); if(lt) c=sel('.slsvg .pt[data-k="'+lt.getAttribute('data-k')+'"]');      // a name picks its dot
+      if(c){ var p=PTS[+c.getAttribute('data-k')]; if(!p) return;
+        if(!ST.b){ if(matchMedia('(hover: none)').matches&&tapped!==c){ tapped=c; showTip(c); return; } location.hash='#/player/'+p.id+(p.yr?'/'+p.yr:''); return; }
+        if(STK===c.getAttribute('data-k')){ location.hash='#/player/'+p.id+(p.yr?'/'+p.yr:''); return; }
+        STK=c.getAttribute('data-k'); showTip(c,1); return; }
+      if(b&&b.hasAttribute('data-open')){ var po=PTS[+b.getAttribute('data-open')]; if(po) location.hash='#/player/'+po.id+(po.yr?'/'+po.yr:''); return; }
+      if(b&&b.hasAttribute('data-pin')){ var pp=PTS[+b.getAttribute('data-pin')]; if(!pp) return; var kp=pp.id+'|'+(pp.yr||'')+'|'+(pp.tm||''); box._pin=box._pin||{}; box._hide=box._hide||{};
+        if((box._shown||{})[kp]){ delete box._pin[kp]; box._hide[kp]=1; } else { delete box._hide[kp]; box._pin[kp]=1; }
+        var keep=b.getAttribute('data-pin'); draw(); var c2=sel('.slsvg .pt[data-k="'+keep+'"]'); if(c2){ STK=keep; showTip(c2,1); } return; }
+      if(b&&b.hasAttribute('data-clrpin')){ box._pin={}; box._hide={}; STK=null; sel('.sltip').hidden=true; draw(); return; }
+      if(STK&&!(e.target.closest&&e.target.closest('.sltip'))){ STK=null; sel('.sltip').hidden=true; }
       if(!b) return; tapped=null; var A=b.getAttribute('data-act');
       if(A==='new'){ fresh(); return; }
       if(A==='dice'){ var cur=ST.a+'|'+ST.b, q; do{ q=QS[Math.floor(Math.random()*QS.length)]; } while(q[2]+'|'+q[3]===cur); useQ(q); return; }
