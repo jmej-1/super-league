@@ -1741,8 +1741,8 @@ class Site:
             sec_t = ('<section class="wsecs">'
                      + drop("List of winners", "Every season's winner." + (" Tap a column to sort." if len(fin_y) > 1 else ""), wintab)
                      + drop("Award history", ("Each season's full vote: points, first-, second- and third-place votes, and every manager's ballot." if vote else "Each season's finish, top 5 first.") + (" The vote order is still being decided." if vote and live else ""), hist_)
-                     + (drop("By manager", ("Every manager's wins and vote-getters, all time." if vote else "Every manager's wins and top-3 finishes, all time.") + (" Fleeced: times he was on the losing end of a top-3 heist." if aw == "Heist of the Year" else " Allowed: top-3 comebacks made against him." if aw == "Comeback of the Year" else "") + (" A player traded during a season counts for each manager he played for." if PW else "") + " Tap a column to sort.", mtab) if fin_y else "")
-                     + (drop("By player", ("Every player who has received a vote." if vote else "Every player who has finished in the top 3.") + " Tap a column to sort.", ptab) if ptab else "")
+                     + (drop("By manager", (f"Every manager's {aw} wins and players receiving votes, all time." if vote else "Every manager's wins and top-3 finishes, all time.") + (" Fleeced: times he was on the losing end of a top-3 heist." if aw == "Heist of the Year" else " Allowed: top-3 comebacks made against him." if aw == "Comeback of the Year" else "") + (" A player traded during a season counts for each manager he played for." if PW else "") + " Tap a column to sort.", mtab) if fin_y else "")
+                     + (drop("By player", (f"Every player who has received an {aw} vote." if vote else "Every player who has finished in the top 3.") + " Tap a column to sort.", ptab) if ptab else "")
                      + (drop("By position", "Wins and top-3 finishes by position.", postab) if postab else "")
                      + '</section>')
             body = f'<main class="wrap awpg"><div class="awtop">{feat}{info}</div>{sec_t}{s_.aw_navbox(pre, aw)}</main>'
