@@ -1,0 +1,17 @@
+# Run by hand: prints the build log of the newest failed Vercel deployment.
+name: vercel-logs
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "deployment id (blank: newest failed one)"
+        required: false
+jobs:
+  logs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/vercel_logs.py "${{ github.event.inputs.id }}"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
