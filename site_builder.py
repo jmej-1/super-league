@@ -642,7 +642,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .awpn{min-width:0}.awpn a{font:700 16px var(--body);color:var(--ink);text-decoration:none}.awpn a:hover{text-decoration:underline}.awpn small{display:block;color:var(--mute);font-size:12.5px}
 .awpv{font:700 15px var(--disp);color:var(--ink);white-space:nowrap}
 @media(max-width:600px){.awpw{grid-template-columns:auto 1fr}.awpwv{grid-column:1/-1;text-align:left;display:flex;gap:10px;align-items:baseline}.awpl.big .lg{width:46px;height:46px}}
-.awhy{margin:0 0 16px}.awhy h3{font:800 20px var(--disp);margin:0 0 6px}.awhy ol{list-style:none;margin:0;padding:0;border-top:1px solid #a2a9b1}
+.awhy{margin:0 0 16px}.awbal{font:800 16px var(--disp);margin:14px 0 6px}.awhy h3{font:800 20px var(--disp);margin:0 0 6px}.awhy ol{list-style:none;margin:0;padding:0;border-top:1px solid #a2a9b1}
 .awhy li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #eaecf0}.awhy li a{color:#3366cc;text-decoration:none;font-weight:600}.awhy li small{display:block;color:var(--mute);font-size:12.5px}
 .awhy li .v{font:700 14px var(--disp);white-space:nowrap}.awhy details summary{cursor:pointer;color:#3366cc;font:600 13px var(--body);padding:6px 0;list-style:none}.awhy details summary::-webkit-details-marker{display:none}
 .wnav{margin-top:30px;border:1px solid #a2a9b1;background:#fff;font-size:14px}.wnav caption,.wnav .wnh{background:#eaecf0;font:800 16px var(--disp);padding:8px;text-align:center}.wnav table{width:100%;border-collapse:collapse}
@@ -1342,6 +1342,15 @@ class Site:
             for y in H[aw]: H[aw][y].sort(key=lambda x: x["place"])
         s_._AWH = H; return H
 
+    def mvp_ballots(s_):
+        """data/mvp_ballots.txt: year|voter (manager)|1st player id|2nd|3rd. {year: [(voter, [ids])]}."""
+        p_ = os.path.join(os.path.dirname(s_.logo_dir), "mvp_ballots.txt"); out = defaultdict(list)
+        if os.path.exists(p_):
+            for l in open(p_):
+                f = [x.strip() for x in l.rstrip("\n").split("|")]
+                if len(f) >= 5 and f[0].isdigit(): out[f[0]].append((f[1], [x for x in f[2:5] if x]))
+        return out
+
     def aw_freeze(s_):
         """Season over: save this year's top 3 of every decided award (MVP only once the vote is in)."""
         s = s_.s
@@ -1353,6 +1362,14 @@ class Site:
         addw = [f"{aw}|{d['what']}" for aw, d in (getattr(s_, "_AWD", {}) or {}).items() if aw not in W_ and d.get("what")]
         if addw:
             with open(wpath, "a") as fh: fh.write("\n".join(addw) + "\n")
+        B_ = s_.mvp_ballots().get(y)
+        if B_ and len(B_) >= len(s.R):           # every manager has voted: the ballots decide the order, 3-2-1, ties to first-place votes
+            P_ = Counter(); F_ = defaultdict(lambda: [0, 0, 0])
+            for _v, picks in B_:
+                for k_, i_ in enumerate(picks[:3]): P_[i_] += 3 - k_; F_[i_][k_] += 1
+            order = sorted(P_, key=lambda i_: (-P_[i_], -F_[i_][0], -F_[i_][1]))
+            txt_ = "\n".join(f"{i_}|{P_[i_]}|{F_[i_][0]}|{F_[i_][1]}|{F_[i_][2]}" for i_ in order) + "\n"
+            if not os.path.exists(vote_p) or open(vote_p).read() != txt_: open(vote_p, "w").write(txt_)
         for aw, d in (getattr(s_, "_AWD", {}) or {}).items():
             rows = d["rows"]
             if aw == "MVP":
@@ -1614,7 +1631,31 @@ class Site:
                                      f'<td>{", ".join(sorted(q_["yrs"]))}</td><td>{E(" / ".join(sorted(q_["mg"])))}</td></tr>' for q_ in sorted(PW.values(), key=lambda q_: (-q_["c"][1], -sum(q_["c"].values()), q_["r"]["name"])))) if PW else ""
             wintab = s_.wtable(["Season", "Winner", "Manager", "Mark"], "".join(
                 f'<tr><td class="r">{x}</td><td>{lnk(rowsY[x][0])}</td><td>{E(" / ".join(s_.aw_mgrs(aw, rowsY[x][0])))}</td><td>{E(rowsY[x][0]["val"])}</td></tr>' for x in fin_y if rowsY[x]))
+            def hyear_vote(x):
+                R_ = rowsY[x]; B_ = s_.mvp_ballots().get(x, [])
+                if live and x == cur: return None
+                if B_ and len(B_) < len(s.R): return None          # still voting: nothing from the ballots shows until every manager is in
+                P_ = Counter(); F_ = defaultdict(lambda: [0, 0, 0])
+                for _v, picks in B_:
+                    for k_, i_ in enumerate(picks[:3]): P_[i_] += 3 - k_; F_[i_][k_] += 1
+                rr_ = {r["id"]: r for r in R_}
+                if not P_:                               # no ballots on file: points and first-place votes from what was saved
+                    for r in R_:
+                        m_ = re.match(r"(\d+) pts, (\d+) first", r["val"] or "")
+                        if m_: P_[r["id"]] = int(m_.group(1)); F_[r["id"]][0] = int(m_.group(2))
+                if not P_: return None
+                order = [r["id"] for r in R_ if r["id"] in P_] + sorted((i_ for i_ in P_ if i_ not in rr_), key=lambda i_: -P_[i_])
+                nm_ = lambda i_: lnk(rr_[i_]) if i_ in rr_ else E(s.nm(i_) if hasattr(s, "nm") else i_)
+                vt = s_.wtable(["Place", "Player", "Manager", "Points", "1st", "2nd", "3rd"], "".join(
+                    f'<tr><td class="r">{k}</td><td>{nm_(i_)}</td><td>{E(" / ".join(s_.aw_mgrs(aw, rr_[i_]))) if i_ in rr_ else ""}</td><td class="r"><b>{P_[i_]}</b></td>'
+                    f'<td class="r">{F_[i_][0]}</td><td class="r">{F_[i_][1]}</td><td class="r">{F_[i_][2]}</td></tr>' for k, i_ in enumerate(order, 1)))
+                bt = s_.wtable(["Voter", "1st", "2nd", "3rd"], "".join(
+                    f'<tr><td>{mcell(v_)}</td>' + "".join(f'<td>{nm_(i_)}</td>' for i_ in (picks + ["", "", ""])[:3]) + '</tr>' for v_, picks in sorted(B_))) if B_ else ""
+                return (f'<div class="awhy"><h3>{E(x)}</h3>{vt}' + (f'<h4 class="awbal">Ballots</h4>{bt}' if bt else "") + '</div>')
             def hyear(x):
+                if vote:
+                    hv_ = hyear_vote(x)
+                    if hv_: return hv_
                 R_ = rowsY[x]; nshow = len(R_) if vote else 10
                 li = lambda k, r: (f'<li class="{md_[k] if k < 4 else ""}"><span class="awpk">{k}</span><span><a href="{pre}{r["link"]}">{E(r["name"])}</a><small>{E(r["sub"])}</small></span><span class="v">{E(r["val"])}</span></li>')
                 head = "".join(li(k, r) for k, r in enumerate(R_[:5], 1)); rest = "".join(li(k, r) for k, r in enumerate(R_[5:nshow], 6))
