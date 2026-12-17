@@ -1705,7 +1705,7 @@
 11763|Kitan Oladapo|DB|GB||2|
 11764|Josh Newton|CB|CIN||2|
 11765|Kris Abrams-Draine|DB|DEN||2|
-11766|Jarvis Brownlee Jr.|DB|||2|
+11766|Jarvis Brownlee Jr.|DB|NYG||2|
 11768|Christian Jones|OL|CHI||2|
 11769|Caelen Carson|DB|CAR||2|
 11770|JD Bertrand|LB|ATL|IR|2|
