@@ -640,7 +640,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .awbname{font:800 clamp(34px,5vw,58px)/.98 var(--disp);color:#fff;text-decoration:none;display:block}.awbname:hover{text-decoration:underline}
 .awbsub{margin-top:8px;color:#C9D2E3;font-size:14.5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.awbml{display:inline-flex;gap:4px}.awbml .lg{width:22px;height:22px}
 .awbv{text-align:right}.awbv b{display:block;font:800 clamp(28px,3.4vw,40px)/1 var(--disp);color:#E8C55A;white-space:nowrap}.awbv .awpm{color:#C9D2E3;margin-top:6px}
-.aslban{margin-bottom:16px}.gwstrip{display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 6px;padding:12px 16px;background:#fff;border-top:3px solid #E8C55A;box-shadow:0 1px 0 var(--rule)}.gwstrip>*{display:flex;flex-direction:column;color:var(--mute);font-size:12.5px;text-decoration:none}.gwstrip b{font:800 26px/1.05 var(--disp);color:var(--ink)}.gwstrip a b{color:#8A6A10}.gwdd{margin-top:4px}#gwrec .hrsec{border-top:0!important;padding-top:4px!important}#gwrec .hrsec::before{display:none}.gwdd>summary small{font:500 15px var(--body);color:var(--mute)}.asl2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}@media(max-width:700px){.asl2{grid-template-columns:1fr}}
+.aslban{margin-bottom:16px}.rhtab td small.rhtg{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}.rhtab td small.rhtg a{color:#8A6A10}.rhb{font:700 11px var(--body);padding:2px 7px;border-radius:999px;white-space:nowrap}.rhb.hi{background:#E3F2E8;color:#1F6B3A}.rhb.lo{background:#FBE5E1;color:#A33A2A}.rhb.lc,.rhb.ot{background:#EEF1F5;color:var(--mute)}.gwstrip b.rhi{color:#1F6B3A}.gwstrip b.rlo{color:#A33A2A}.rhsec .gwstrip{margin-top:6px}.rhh{font:800 18px var(--disp);margin:18px 0 6px}.gwstrip{display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 6px;padding:12px 16px;background:#fff;border-top:3px solid #E8C55A;box-shadow:0 1px 0 var(--rule)}.gwstrip>*{display:flex;flex-direction:column;color:var(--mute);font-size:12.5px;text-decoration:none}.gwstrip b{font:800 26px/1.05 var(--disp);color:var(--ink)}.gwstrip a b{color:#8A6A10}.gwdd{margin-top:4px}#gwrec .hrsec{border-top:0!important;padding-top:4px!important}#gwrec .hrsec::before{display:none}.gwdd>summary small{font:500 15px var(--body);color:var(--mute)}.asl2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}@media(max-width:700px){.asl2{grid-template-columns:1fr}}
 .asll{background:rgba(255,255,255,.05);border-radius:10px;padding:10px 12px 6px}.asllh{font:800 15px var(--disp);color:#E8C55A;margin-bottom:4px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.12)}.asll.t2 .asllh{color:#C9D1DF}
 .asllr{display:grid;grid-template-columns:42px 22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);color:#fff;text-decoration:none}.asllr:last-child{border-bottom:0}.asllr:hover b{text-decoration:underline}
 .asllp{font:800 12px var(--disp);color:#0B1A3A!important;background:#E8C55A;border-radius:5px;text-align:center;padding:2px 0}.asll.t2 .asllp{background:#C9D1DF}
@@ -8017,8 +8017,31 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   function addTeamRecords(){ var m=/^#\/team\/([^\/]+)/.exec(RH()); if(!m) return;
     var pg=document.querySelector('.pg[data-p="team/'+m[1]+'"]'); if(!pg||pg._tr) return; var r=Object.keys(TM).filter(function(k){return TM[k][1]===decodeURIComponent(m[1]);})[0]; if(!r) return; pg._tr=1;
     var v=pg.querySelector('.tview[data-v="all"] .tpanel[data-t="records"]')||pg.querySelector('.tview[data-v="all"] main'); if(!v) return; var box=document.createElement('div'); box.innerHTML=teamRecords(r);
-    var first=v.querySelector('section'); if(first&&first.nextSibling) v.insertBefore(box.firstChild, first.nextSibling); else v.appendChild(box.firstChild); }
+    var sec_=box.firstChild, first=v.querySelector('section'); if(first&&first.nextSibling) v.insertBefore(sec_, first.nextSibling); else v.appendChild(sec_); wikiRecs(sec_); }
   window.addEventListener('hashchange',function(){ setTimeout(addTeamRecords,30); }); setTimeout(addTeamRecords,80);
+  function wikiRecs(sec){         // records held, as one clean table: what the record is, what kind, the mark, when, and whether it's a high or a low
+    if(!sec||sec._wr) return; var R=[].slice.call(sec.querySelectorAll('.hrr')); if(!R.length) return; sec._wr=1;
+    var KO={'Single game':0,'Single play':1,'Season':2,'Career':3}, TN={rg:['High','hi'],rb:['Low','lo'],rc:['Lineup call','lc'],rn:['Other','ot']};
+    var rows=R.map(function(r,i){ var sb=r.closest('details.hrsb'), kind=sb?sb.querySelector('summary span').textContent:'', sm=r.querySelector('small'), when='', tie='';
+      if(sm){ var c_=sm.cloneNode(true), ti=c_.querySelector('.hrtie'); if(ti){ tie=ti.textContent; ti.remove(); } when=c_.textContent.trim(); }
+      var mm=/(?:^|, )(Single game|Single play|Single week|Season|Career|All-time)(?:, |$)/.exec(when); if(!kind) kind=mm&&mm[1]!=='Single week'&&mm[1]!=='All-time'?mm[1]:(mm&&mm[1]==='Single week'?'Single game':'Season');
+      var gp=r.closest('details.hrgp'), who=gp?gp.querySelector('summary b').textContent:'';
+      when=when.replace(/(^|, )(Single game|Single play|Single week|Season|Career)(, |$)/,'$1').replace(/^, |, $/g,'').replace(who?who+', ':'#!#','').replace(/^Career$/,'All time').trim();
+      if(tie) when+=(when?' ':'')+'('+tie+')';
+      var nm=r.querySelector('.hrm b, .hrn b'), href=(r.querySelector('a.hrm')||r).getAttribute('href')||'#', v=r.querySelector('.hrv'), tn=(/(?:^| )(rg|rb|rc|rn)(?: |$)/.exec(r.className)||[])[1]||'rg';
+      var tags=[].map.call(r.querySelectorAll('.hrx'),function(a){ return '<a href="'+a.getAttribute('href')+'">'+esc(a.textContent)+'</a>'; }).join(' · ');
+      var lab=nm?nm.childNodes[0].textContent:'';
+      return {i:i,k:kind,ko:KO[kind]!=null?KO[kind]:9,lab:lab,href:href,v:v?v.textContent:'',when:when,tn:tn,tags:tags,who:who}; });
+    var nh=rows.filter(function(x){return x.tn==='rg';}).length, nl=rows.filter(function(x){return x.tn==='rb';}).length;
+    var kinds=Object.keys(KO).map(function(k){ return [k,rows.filter(function(x){return x.k===k;}).length]; }).filter(function(x){return x[1];});
+    var strip='<div class="gwstrip"><span><b>'+rows.length+'</b>records held</span>'+kinds.map(function(x){ return '<span><b>'+x[1]+'</b>'+x[0].toLowerCase()+'</span>'; }).join('')+'<span><b class="rhi">'+nh+'</b>highs</span>'+(nl?'<span><b class="rlo">'+nl+'</b>lows</span>':'')+'</div>';
+    rows.sort(function(a,b){ return (a.ko-b.ko)||(a.i-b.i); });
+    var srt="var th=event.target.closest(`th`);if(!th)return;var tb=this.tBodies[0],i=[].indexOf.call(th.parentNode.children,th),d=th.dataset.d===`a`?`d`:`a`;[].forEach.call(th.parentNode.children,function(x){x.removeAttribute(`data-d`)});th.dataset.d=d;var rs=[].slice.call(tb.rows),v=function(r){var c=r.cells[i];return (c.dataset.v!==undefined?c.dataset.v:c.textContent).toLowerCase()};rs.sort(function(a,b){var x=v(a),y=v(b),nx=parseFloat(x),ny=parseFloat(y);if(!isNaN(nx)&&!isNaN(ny)){x=nx;y=ny;}return (x<y?-1:x>y?1:0)*(d===`a`?1:-1)});rs.forEach(function(r){tb.appendChild(r)})";
+    var table=function(L,wp){ return '<div class="wtw"><table class="wtab rhtab" onclick="'+srt+'"><thead><tr><th>Record</th>'+(wp?'<th>Player</th>':'')+'<th>Kind</th><th>Mark</th><th>When</th><th></th></tr></thead><tbody>'+L.map(function(x){
+      return '<tr class="'+TN[x.tn][1]+'"><td><a href="'+x.href+'">'+esc(x.lab)+'</a>'+(x.tags?'<small class="rhtg">'+x.tags+'</small>':'')+'</td>'+(wp?'<td>'+esc(x.who)+'</td>':'')+'<td data-v="'+x.ko+'">'+esc(x.k)+'</td><td class="r"><b>'+esc(x.v)+'</b></td><td>'+esc(x.when)+'</td><td data-v="'+x.tn+'"><span class="rhb '+TN[x.tn][1]+'">'+TN[x.tn][0]+'</span></td></tr>'; }).join('')+'</tbody></table></div>'; };
+    var own=rows.filter(function(x){return !x.who;}), pls=rows.filter(function(x){return x.who;});
+    var tb=pls.length?(own.length?'<h3 class="rhh">His own records</h3>'+table(own,0):'')+'<h3 class="rhh">Records by players on his team</h3>'+table(pls,1):table(own,0);
+    var h2=sec.querySelector('h2'); sec.innerHTML=''; if(h2) sec.appendChild(h2); sec.insertAdjacentHTML('beforeend',strip+tb); sec.classList.remove('hrsec','grec'); sec.classList.add('rhsec'); }
   function addGameRecords(){ var h=RH().replace(/^#\\//,''); if(!/^game\\/w\\d+-\\d+-\\d+$/.test(h)) return;
     var pg=document.querySelector('.pg[data-p="'+h+'"]'); if(!pg||pg._gr) return; pg._gr=1;
     var x=gameRecords(pg), f=pg.querySelector('footer');
@@ -8232,6 +8255,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var adv_='<section class="sladv" data-id="'+id+'" data-y="'+(yr||'')+'" data-pos="'+d.p+'"></section>', si_=h.indexOf('<section><h2>Stories</h2>');     // Advanced stats: near the bottom, above Stories
     h=si_>=0?h.slice(0,si_)+adv_+h.slice(si_):h.replace('</main><footer>',adv_+'</main><footer>');
     el.innerHTML=h; document.querySelector('.pg[data-p="player"]').setAttribute('data-t', d.n+(yr?' '+yr:'')+', Super League');
+    [].forEach.call(el.querySelectorAll('main > section'),function(x){ var h_=x.querySelector('h2'); if(h_&&/^Records held/.test(h_.textContent)) wikiRecs(x); });
     wikiPlayer(el, d, id, yr);
     if(window.chipFold) chipFold(el);
     if(window.SLadv) SLadv(el);
