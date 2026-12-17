@@ -1150,6 +1150,22 @@ def asof(d, k):
     np_ = d.get("NP") or {}; d["NP"] = type(np_)(np_.default_factory) if isinstance(np_, defaultdict) else {}
     d["NP"].update({w: v for w, v in np_.items() if w < k})
     d["PL"] = {i: dict(v, inj=None) for i, v in (d.get("PL") or {}).items()}      # today's injury list isn't what it was then (week k's own projections already zero out anyone who was out)
+    # ...but what was known then is put back: who sat in an IR slot going into week k (the snapshot taken after week k-1) counts as IR,
+    # and a player Sleeper had projected before but not for week k (no bye) counts as Out, the same way the live model reads them
+    rw = (d.get("reserve_wk") or {}).get(k - 1) or {}
+    d["reserve"] = {r_: list(v) for r_, v in rw.items()}
+    for r_, ids in rw.items():
+        for i in ids:
+            if i in d["PL"]: d["PL"][i]["inj"] = "IR"
+    # (Sleeper's own files skip some healthy players, so "not projected" alone isn't enough: he also has to have not played that week)
+    sp = d["SP"]; byes = (d.get("byes") or {}).get(k, []); played_k = set((np_.get(k) or {}).keys())
+    if k in sp:
+        before = {i for w, v in sp.items() if w < k for i, x in v.items() if x > 0}
+        for i in before:
+            P = d["PL"].get(i)
+            if not P or P.get("inj"): continue
+            tm = P.get("team") if i.isdigit() else i
+            if tm and tm not in byes and sp[k].get(i, 0) <= 0 and i not in played_k: P["inj"] = "Out"
     return d
 
 def tune_asof(s0, T):
