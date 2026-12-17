@@ -259,6 +259,8 @@ a.gm:hover{background:var(--paper)}
 .wkbar{display:flex;align-items:center;gap:10px;margin-bottom:22px}
 .wstep{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);font:800 26px/1 var(--disp);color:var(--ink);cursor:pointer}
 .wstep:hover{border-color:var(--ink)} .wstep:disabled{opacity:.35;cursor:default}
+.wstep{flex:0 0 auto}
+@media (max-width:600px){.wkbar{gap:6px}.wkbar .wsel{flex:1;min-width:0;font-size:20px;padding:9px 36px 9px 14px}.wstep{width:38px;height:38px}}
 .wsel{appearance:none;-webkit-appearance:none;font:800 26px/1 var(--disp);color:var(--ink);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23141A17' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--rule);border-radius:999px;padding:9px 44px 9px 18px;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .wkh{font:800 30px/1 var(--disp);margin:0 0 14px} .wkh span{font:500 15px var(--body);color:var(--mute);margin-left:8px}
@@ -273,6 +275,8 @@ a.gcard:hover{background:#fff} a.gcard:hover .t b{text-decoration:underline}
 .tug.favb{--ca:var(--chalk);--cb:var(--flag)} .gf .tug.favb{--ca:#A9B1C2;--cb:var(--flag)}
 .gf .tug.favb .pc .pa{color:#6E7689} .gf .tug.favb .pc .pb{color:var(--flag)}
 .tagf{font:800 15px/1 var(--disp);background:var(--flag);color:var(--ink);padding:4px 8px;border-radius:3px}
+.gtag{margin:0 0 8px}
+.gbye{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 @media (max-width:760px){.gcards{grid-template-columns:1fr}}
 /* records + stats */
 .recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 28px;border-top:2px solid var(--ink)}
@@ -4123,12 +4127,12 @@ class Site:
             for a, b in ps_:
                 lab = plab(w, a, b); c_ = gcard(w, a, b, w in s.G)
                 for r_ in (a, b): c_ = c_.replace(f'<b>{E(s_.TN(r_, w) if w in s.G else s_.TN(r_))}</b>', f'<b><span class="muted">{s_.stand.index(r_) + 1}.</span> {E(s_.TN(r_, w) if w in s.G else s_.TN(r_))}</b>', 1)
-                if lab: c_ = c_.replace('<div class="gf">', f'<div class="gf"><span class="tagf">{E(lab)}</span>', 1)
+                if lab: c_ = c_.replace('">', f'"><div class="gtag"><span class="tagf">{E(lab)}</span></div>', 1)        # the round on top, so the win bar keeps its full width
                 (co if lab in ("Consolation", "7th place", "9th place") else po).append(c_)
             if w == pw_:
                 for k_ in (0, 1):
                     r_ = s_.stand[k_]
-                    po.append(f'<a class="gcard fut" href="{s_.turl(r_, pre)}"><div class="gr">{s_.logo(r_, pre, "lg")}<span class="t"><b><span class="muted">{k_ + 1}.</span> {E(s_.TN(r_))}</b><small>{E(s_.M[r_])}, {s_.rec_str(r_)}</small></span></div><div class="gr"><span class="t"><b class="muted">Bye</b></span></div><div class="gf"><span class="tagf">Bye</span><span>Straight to the semifinals</span></div></a>')
+                    po.append(f'<a class="gcard fut" href="{s_.turl(r_, pre)}"><div class="gtag"><span class="tagf">Bye</span></div><div class="gr">{s_.logo(r_, pre, "lg")}<span class="t"><b><span class="muted">{k_ + 1}.</span> {E(s_.TN(r_))}</b><small>{E(s_.M[r_])}, {s_.rec_str(r_)}</small></span></div><div class="gbye">Straight to the semifinals</div></a>')
             sec = lambda h, cs: f'<h3 class="poh">{h}</h3><div class="gcards">{"".join(cs)}</div>' if cs else ""
             return sec("Playoffs", po) + sec("Consolation", co) + ('<p class="note">The consolation bracket finished in Week 16.</p>' if w > pw_ + 1 else "")
         panels = "".join((f'<div class="wkp" data-w="{w}">{pocards(w)}</div>') if w in POW else (f'<div class="wkp" data-w="{w}">{pweek(w)}</div>') if w > RSw_ else (f'<div class="wkp" data-w="{w}"><div class="gcards">' +
