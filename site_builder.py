@@ -648,7 +648,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .wnav{margin-top:30px;border:1px solid #a2a9b1;background:#fff;font-size:14px}.wnav caption,.wnav .wnh{background:#eaecf0;font:800 16px var(--disp);padding:8px;text-align:center}.wnav table{width:100%;border-collapse:collapse}
 .wnav th{background:#eaecf0;text-align:right;padding:6px 10px;white-space:nowrap;font-weight:700;border-top:1px solid #fff;width:1%}.wnav th a{color:#202122;text-decoration:none}.wnav td{padding:6px 10px;border-top:1px solid #eaecf0;line-height:1.7}
 .wnav td a{color:#3366cc;text-decoration:none;white-space:nowrap}.wnav td a:hover{text-decoration:underline}.wnav td b{white-space:nowrap}.wnav td i{color:#a2a9b1;font-style:normal;margin:0 2px}.awpg>.wtw{margin-top:22px}.nrost{font-size:18px;color:var(--mute);margin:22px 0 6px}
-.wsecs{margin-top:26px}.wdd{margin:0 0 6px}.wdd>summary{cursor:pointer;padding:12px 0 6px;font:800 24px/1.15 var(--disp);color:var(--ink);list-style:none;display:flex;align-items:center;gap:10px;border-bottom:1px solid #a2a9b1}
+.wsecs{margin-top:26px}.awpg section.wsecs{margin-top:28px;padding-top:0}.wdd{margin:0 0 6px}.wdd>summary{cursor:pointer;padding:12px 0 6px;font:800 24px/1.15 var(--disp);color:var(--ink);list-style:none;display:flex;align-items:center;gap:10px;border-bottom:1px solid #a2a9b1}
 .wdd>summary::-webkit-details-marker{display:none}.wdd>summary::before{content:"";width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid #54595d;transform:rotate(-90deg);transition:transform .15s}.wdd[open]>summary::before{transform:none}
 .wddb{padding:12px 0 18px}.wddb>p{margin:0 0 10px;font-size:14px;color:var(--mute)}.wtw{overflow-x:auto}
 .wtab{border-collapse:collapse;font-size:14px;background:#f8f9fa;min-width:100%}.wtab th,.wtab td{border:1px solid #a2a9b1;padding:5px 9px;text-align:left;white-space:nowrap}
@@ -1537,14 +1537,18 @@ class Site:
             if ru and not vote:                      # a vote isn't decided by the number shown, so no margin there
                 a_, ua = _nv(top["val"]); b_, _ = _nv(ru[0]["val"])
                 if a_ is not None and b_ is not None and a_ != b_ and len(ua.split()) <= 2:
-                    gap_ = abs(a_ - b_); dp_ = 2 if gap_ < 1 else 1
+                    m0_ = re.search(r"\d+(?:\.(\d+))?", top["val"]); dp_ = len(m0_.group(1) or "") if m0_ else 1; gap_ = abs(a_ - b_)
                     marg = f'<span class="awpm">{"Ahead" if live else "Won"} by {gap_:.{dp_}f}{(" " + E(ua.replace("+", ""))) if ua else ""}</span>'
             md_ = ["", "awg1", "awg2", "awg3"]
+            def _sb(r):                              # a manager award's line under the name: his team name, not his name again
+                if r["sub"] != r["name"]: return r["sub"]
+                return s_.TN(mrx_[r["name"]]) if r["name"] in mrx_ and s_.TN(mrx_[r["name"]]) != r["name"] else ""
+            ru = [dict(r, sub=_sb(r)) for r in ru]; top = dict(top, sub=_sb(top))
             rline = lambda k, r: (f'<div class="awpr {md_[k]}"><span class="awpk">{k}</span><span class="awpl">{lg_(r)}</span><span class="awpn"><a href="{pre}{r["link"]}">{E(r["name"])}</a>'
-                                  f'<small>{E(r["sub"])}</small></span><span class="awpv">{E(r["val"])}</span></div>')
+                                  + (f'<small>{E(r["sub"])}</small>' if r["sub"] else "") + f'</span><span class="awpv">{E(r["val"])}</span></div>')
             feat = (f'<div class="awpod{" awlive" if live else ""}"><span class="awft">{E(tag)}</span>'
                     f'<div class="awpw"><span class="awpl big">{lg_(top)}</span><div class="awpwt"><a class="awfn" href="{pre}{top["link"]}">{E(top["name"])}</a>'
-                    f'<span class="awfs">{E(top["sub"])}</span></div><div class="awpwv"><b class="awfv">{E(top["val"])}</b>{marg}</div></div>'
+                    + (f'<span class="awfs">{E(top["sub"])}</span>' if top["sub"] else "") + f'</div><div class="awpwv"><b class="awfv">{E(top["val"])}</b>{marg}</div></div>'
                     + "".join(rline(k, r) for k, r in enumerate(ru, 2)) + '</div>')
             # fact box
             wins = Counter(); lk = {}; teams = Counter()
@@ -1584,7 +1588,7 @@ class Site:
                         POS_[r["sub"].split(",")[0]][r["place"]] += 1
             def _num(v):
                 m_ = re.search(r"[-+]?\d+(?:\.\d+)?", v or ""); return float(m_.group(0)) if m_ else None
-            if lead_({m_: c[1] for m_, c in MP.items()}): facts.append(("Most wins by a manager" if any(r_["link"].startswith("player/") for x in yrs for r_ in hy[x][:1]) else "Most wins", lead_({m_: c[1] for m_, c in MP.items()})))
+            if len(yrs) > 1 and lead_({m_: c[1] for m_, c in MP.items()}): facts.append(("Most wins by a manager" if any(r_["link"].startswith("player/") for x in yrs for r_ in hy[x][:1]) else "Most wins", lead_({m_: c[1] for m_, c in MP.items()})))
             if max([sum(c.values()) for c in MP.values()] or [0]) > 1: facts.append(("Most top-3 finishes", lead_({m_: sum(c.values()) for m_, c in MP.items()})))
             if POS_ and any(c[1] for c in POS_.values()): facts.append(("Wins by position", ", ".join(f"{E(p_)} ({c[1]})" for p_, c in sorted(POS_.items(), key=lambda kv: -kv[1][1]) if c[1])))
             if OPP and max(OPP.values()) > 1: facts.append(("Most times fleeced" if aw == "Heist of the Year" else "Most comebacks allowed", lead_(OPP)))
