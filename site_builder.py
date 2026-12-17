@@ -614,7 +614,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .agru i b{font-style:normal;font-weight:700;color:var(--mute);margin-right:3px}.agru i small{display:block;font:italic 400 12px/1.3 var(--body);color:var(--mute);margin-left:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .agw.aglu{grid-column:1/-1}.agw.aglu .ag{border-radius:12px}
 .agt2{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15)}.agt2>span{color:#E8C55A!important;font:700 11.5px var(--body)}
-.aglul{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 14px;margin-top:6px}.aglul i{font-style:normal;font-weight:700;display:flex;gap:8px;align-items:baseline}.aglul em{font:800 13px var(--disp);font-style:normal;color:#B8C2D6;width:34px}
+.aglul{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 14px;margin-top:6px}.aglul i{font-style:normal;font-weight:700;display:flex;gap:8px;align-items:baseline}.aglul .aglm{font:400 11px var(--body);color:#B8C2D6;margin-left:auto;padding-left:6px;white-space:nowrap}.aglul em{font:800 13px var(--disp);font-style:normal;color:#B8C2D6;width:34px}
 .asltop{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;margin-top:30px;align-items:start}
 .aslf{background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 40%),repeating-linear-gradient(180deg,transparent 0 46px,rgba(255,255,255,.07) 46px 48px),#123A2A;border-radius:14px;padding:16px 16px 18px;margin-bottom:16px;position:relative;box-shadow:inset 0 0 0 3px rgba(255,255,255,.08)}
 .aslf.asl1{box-shadow:inset 0 0 0 3px #C9A227}
@@ -1494,6 +1494,12 @@ class Site:
         return (f'<section class="corr"><h2>Stat correction</h2><p>The NFL changed some stats after this game was final{(": " + sumtxt) if sumtxt else ", but only for bench players"}.'
                 f'{" <b>It flipped the result.</b>" if flip else " The result stands."}</p><ul>{items}</ul></section>')
 
+    def asl_mgr(s_, t, only=False):
+        """Team name(s) with the manager after each: 'Baby Back Gibbs (Jason) / ...'; only=True gives just the managers."""
+        nm = {s_.TN(r_): s_.M[r_] for r_ in s_.s.R}
+        if only: return " / ".join(nm.get(x, x) for x in [y.strip() for y in t.split("/")] if x)
+        return " / ".join(f"{x} ({nm[x]})" if x in nm and nm[x] != x else x for x in [y.strip() for y in t.split("/")] if x)
+
     def asl_chart(s_, rows, pre, big=False):
         """All-Super League as a plain chart: spot, player, his team(s), PAA. A switch flips between the 1st and 2nd team."""
         lu = _lst(s_.s.L.get("lineup", "QB,RB,RB,WR,WR,TE,FLEX,K,DEF")); n = len(lu)
@@ -1501,7 +1507,7 @@ class Site:
             tr = []
             for k, r in enumerate(rr[:n]):
                 if r["id"] == "0": continue
-                tm_ = r["sub"].split(", ", 1)[1] if ", " in r["sub"] else ""; pos_ = r["sub"].split(",")[0]
+                tm_ = s_.asl_mgr(r["sub"].split(", ", 1)[1] if ", " in r["sub"] else ""); pos_ = r["sub"].split(",")[0]
                 tr.append(f'<tr><td class="aslk">{E(lu[k])}</td><td><a href="{pre}{r["link"]}"><b>{E(r["name"])}</b></a>{f" <small class=muted>{E(pos_)}</small>" if lu[k] == "FLEX" else ""}<small class="asltm">{E(tm_)}</small></td><td class="r aslv">{E(r["val"])}</td></tr>')
             return f'<table class="asltb{" big" if big else ""}" data-t="{t}"{"" if t == "1" else " hidden"}><tbody>{"".join(tr)}</tbody></table>'
         two = len(rows) > n
@@ -1517,7 +1523,7 @@ class Site:
         for k, r in enumerate(rows[:n]):
             sl = lu[k]; opts = spots.get(sl, ["fx"]); area = opts[min(used.get(sl, 0), len(opts) - 1)]; used[sl] = used.get(sl, 0) + 1
             if r["id"] == "0": continue
-            tm_ = r["sub"].split(", ", 1)[1] if ", " in r["sub"] else ""; pos_ = r["sub"].split(",")[0]
+            tm_ = s_.asl_mgr(r["sub"].split(", ", 1)[1] if ", " in r["sub"] else ""); pos_ = r["sub"].split(",")[0]
             cards.append(f'<a class="aslc" style="grid-area:{area}" href="{pre}{r["link"]}"><span class="aslp">{E(sl if sl != "FLEX" else "FLEX " + pos_)}</span>'
                          f'<b>{E(r["name"])}</b><small>{E(tm_)}</small><em>{E(r["val"])}</em></a>')
         return f'<div class="aslf {cls}">{f"<h3>{E(tag)}</h3>" if tag else ""}<div class="aslg">{"".join(cards)}</div></div>'
@@ -1619,7 +1625,7 @@ class Site:
                 hy = H.get(aw, {}); n0_ = len(glance)
                 if aw == "All-Super League Teams" and y in hy and hy[y]:          # a whole lineup, not one winner: its own wide tile, both teams, at the end
                     lu_g = _lst(s.L.get("lineup", "QB,RB,RB,WR,WR,TE,FLEX,K,DEF")); n_g = len(lu_g)
-                    def team_(rr, lab, hd): return (hd + '<div class="aglul">' + "".join(f'<i><em>{E(lu_g[k])}</em><a href="{pre}{r["link"]}">{E(r["name"])}</a></i>' for k, r in enumerate(rr[:n_g]) if r["id"] != "0") + '</div>')
+                    def team_(rr, lab, hd): return (hd + '<div class="aglul">' + "".join(f'<i><em>{E(lu_g[k])}</em><a href="{pre}{r["link"]}">{E(r["name"])}</a><small class="aglm">{E(s_.asl_mgr(r["sub"].split(", ", 1)[1] if ", " in r["sub"] else "", only=True))}</small></i>' for k, r in enumerate(rr[:n_g]) if r["id"] != "0") + '</div>')
                     asl_g = (f'<div class="agw aglu"><div class="ag">{team_(hy[y][:n_g], "", f"<a class=agl href={pre}award/all-super-league-teams.html>All-Super League 1st Team</a>")}'
                              + (f'<div class="agt2">{team_(hy[y][n_g:2 * n_g], "", "<span>2nd Team</span>")}</div>' if len(hy[y]) > n_g else "") + '</div></div>')
                     continue
