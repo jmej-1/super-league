@@ -25,8 +25,13 @@ CONFIG = dict(
     out_later_mult=0.6,           # (old flat rate, kept for reference; replaced by the return curves below)
     # how much of a hurt player's projection counts in the weeks after this one. Out is usually a week or two;
     # IR is at least four games and some never come back, so it ramps up slowly and tops out short of full.
-    out_back=[0.6, 0.85, 0.95],          # Out: next week, the week after, the one after that; full from then on
-    ir_back=[0.0, 0.0, 0.0, 0.4, 0.6, 0.7],   # IR: nothing for the rest of the 4-game minimum, then back slowly, never above 0.7
+    # Out, measured on 2026 (100 times a regular stopped playing with no bye): a week later 28% of his normal points came in,
+    # 2 weeks 44%, 3 weeks 39%, 4-5 weeks about 60% (some never came back). Smoothed: 0.3, 0.45, 0.5, 0.6, then 0.65 for good.
+    out_back=[0.3, 0.45, 0.5, 0.6, 0.65],
+    ir_back=[0.0, 0.0, 0.0, 0.4, 0.6, 0.7],   # NFL IR (Sleeper's injury tag): nothing for the rest of the 4-game minimum, then back slowly, never above 0.7
+    # a fantasy IR slot (no minimum: managers stash Out players there too), measured on 2026's 12 cases: about 20% of his normal
+    # points the next two weeks, then about 60%. Used where only the slot is known (rebuilt past weeks).
+    irslot_back=[0.2, 0.2, 0.55, 0.6],
 )
 POSLIST = ["QB", "RB", "WR", "TE", "K", "DEF"]
 
@@ -956,8 +961,8 @@ def projections(s, T, rost=None):
             base = sleeper_base(s, i, w)
             ahead = max(1, w - s.nxt)                   # weeks after this one (this week itself has Sleeper's number above)
             cb = lambda L_: L_[min(ahead - 1, len(L_) - 1)]
-            m = (cb(CONFIG["ir_back"]) if inj == "IR" else 0 if inj in ("PUP", "DNR", "Sus")
-                 else (CONFIG["out_back"][ahead - 1] if ahead - 1 < len(CONFIG["out_back"]) else 1.0) if inj == "Out" else 1.0)
+            m = (cb(CONFIG["ir_back"]) if inj == "IR" else cb(CONFIG["irslot_back"]) if inj == "IRslot" else 0 if inj in ("PUP", "DNR", "Sus")
+                 else cb(CONFIG["out_back"]) if inj == "Out" else 1.0)
         wS = T["wts"].get(s.pos(i), 1.0)
         if wS < 1.0:
             O = own_rate(s, i, s.nxt)
@@ -1163,7 +1168,7 @@ def asof(d, k):
     d["reserve"] = {r_: list(v) for r_, v in rw.items()}
     for r_, ids in rw.items():
         for i in ids:
-            if i in d["PL"]: d["PL"][i]["inj"] = "IR"
+            if i in d["PL"]: d["PL"][i]["inj"] = "IRslot"          # only the fantasy IR slot is known for past weeks, not the NFL tag
     # (Sleeper's own files skip some healthy players, so "not projected" alone isn't enough: he also has to have not played that week)
     sp = d["SP"]; byes = (d.get("byes") or {}).get(k, []); played_k = set((np_.get(k) or {}).keys())
     if k in sp:
