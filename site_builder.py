@@ -640,7 +640,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .awbname{font:800 clamp(34px,5vw,58px)/.98 var(--disp);color:#fff;text-decoration:none;display:block}.awbname:hover{text-decoration:underline}
 .awbsub{margin-top:8px;color:#C9D2E3;font-size:14.5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.awbml{display:inline-flex;gap:4px}.awbml .lg{width:22px;height:22px}
 .awbv{text-align:right}.awbv b{display:block;font:800 clamp(28px,3.4vw,40px)/1 var(--disp);color:#E8C55A;white-space:nowrap}.awbv .awpm{color:#C9D2E3;margin-top:6px}
-.aslban{margin-bottom:16px}.asl2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}@media(max-width:700px){.asl2{grid-template-columns:1fr}}
+.aslban{margin-bottom:16px}.gwstrip{display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 6px;padding:12px 16px;background:#fff;border-top:3px solid #E8C55A;box-shadow:0 1px 0 var(--rule)}.gwstrip>*{display:flex;flex-direction:column;color:var(--mute);font-size:12.5px;text-decoration:none}.gwstrip b{font:800 26px/1.05 var(--disp);color:var(--ink)}.gwstrip a b{color:#8A6A10}.gwdd{margin-top:4px}#gwrec .hrsec{border-top:0!important;padding-top:4px!important}#gwrec .hrsec::before{display:none}.gwdd>summary small{font:500 15px var(--body);color:var(--mute)}.asl2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}@media(max-width:700px){.asl2{grid-template-columns:1fr}}
 .asll{background:rgba(255,255,255,.05);border-radius:10px;padding:10px 12px 6px}.asllh{font:800 15px var(--disp);color:#E8C55A;margin-bottom:4px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.12)}.asll.t2 .asllh{color:#C9D1DF}
 .asllr{display:grid;grid-template-columns:42px 22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);color:#fff;text-decoration:none}.asllr:last-child{border-bottom:0}.asllr:hover b{text-decoration:underline}
 .asllp{font:800 12px var(--disp);color:#0B1A3A!important;background:#E8C55A;border-radius:5px;text-align:center;padding:2px 0}.asll.t2 .asllp{background:#C9D1DF}
@@ -8021,8 +8021,37 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   window.addEventListener('hashchange',function(){ setTimeout(addTeamRecords,30); }); setTimeout(addTeamRecords,80);
   function addGameRecords(){ var h=RH().replace(/^#\\//,''); if(!/^game\\/w\\d+-\\d+-\\d+$/.test(h)) return;
     var pg=document.querySelector('.pg[data-p="'+h+'"]'); if(!pg||pg._gr) return; pg._gr=1;
-    var x=gameRecords(pg); if(!x) return; var f=pg.querySelector('footer'), box=document.createElement('div'); box.innerHTML='<div class="wrap">'+x+'</div>';
-    var sec=box.firstChild; if(f&&f.parentNode) f.parentNode.insertBefore(sec,f); else pg.appendChild(sec); }
+    var x=gameRecords(pg), f=pg.querySelector('footer');
+    if(x){ var box=document.createElement('div'); box.innerHTML='<div class="wrap">'+x+'</div>'; var sec=box.firstChild; if(f&&f.parentNode) f.parentNode.insertBefore(sec,f); else pg.appendChild(sec); }
+    (function tw(n){ gameWiki(pg); if(!pg._gw&&n<40) setTimeout(function(){ tw(n+1); },250); })(0); }      // the game itself may still be loading
+  function gameWiki(pg){          // a finished game reads as its story: the result, records it set, how it was won, the decisions, then what was expected
+    var g_=pg.querySelector('.gpb')||pg, mid=g_.querySelector('.board .mid'), main=g_.querySelector('main.wrap'); if(!mid||!main||!/Final/.test(mid.textContent)||pg._gw) return; pg._gw=1;
+    var H=function(el){ var h=el&&el.querySelector&&el.querySelector('h2,h3'); return h?h.textContent:''; };
+    var kids=[].slice.call(main.children), find=function(re){ return kids.filter(function(k){ return re.test(H(k)); })[0]; };
+    var box=find(/^Box score/), bench=kids.filter(function(k){ return k.classList.contains('grid2')&&/bench/.test(H(k)); })[0], ss=find(/^Start\/sit/), wp=find(/^Win probability/),
+        xc=kids.filter(function(k){ return k.classList.contains('xcap'); })[0], tp=kids.filter(function(k){ return k.classList.contains('tp'); })[0], gs=find(/^Game stats/),
+        pl=find(/^The pregame line/), bk=find(/^Before kickoff/), sr=find(/^Season series/), mo=find(/^More on this game/);
+    var rec=[].slice.call(pg.querySelectorAll('section.grec')).filter(function(x){ return !main.contains(x); })[0];
+    var dd=function(t,els,open){ els=els.filter(Boolean); if(!els.length) return null; var d=document.createElement('details'); d.className='wdd gwdd'; if(open) d.open=true;
+      d.innerHTML='<summary>'+t+'</summary><div class="wddb"></div>'; els.forEach(function(e){ d.lastChild.appendChild(e); }); return d; };
+    // a quick line of what happened, under the scoreboard
+    var bits=[], ex=xc&&xc.querySelector('.xhd b'), lo=wp&&wp.textContent.match(/(\d+(?:\.\d+)?)%\s*lowest win chance/), rn=rec&&rec.querySelector('.hrstrip b');
+    var mg=mid.textContent.match(/by ([\d.]+)/); if(mg) bits.push('<span><b>'+mg[1]+'</b>winning margin</span>');
+    if(ex) bits.push('<span><b>'+ex.textContent+'</b>excitement</span>');
+    if(lo) bits.push('<span><b>'+lo[1]+'%</b>winner&#39;s lowest win chance</span>');
+    if(rn) bits.push('<a href="#gwrec"><b>'+rn.textContent+'</b>records set</a>');
+    var order=[];
+    if(bits.length){ var st=document.createElement('div'); st.className='gwstrip'; st.innerHTML=bits.join(''); order.push(st); }
+    order.push(box, tp, wp, xc);
+    if(rec){ var rh=rec.querySelector('h2'), nrec=rn?rn.textContent:''; if(rh) rh.style.display='none'; var rd=dd('Records set in this game'+(nrec?' <small>('+nrec+')</small>':''),[rec],false); rd.id='gwrec'; order.push(rd);
+      var lk=pg.querySelector('.gwstrip a[href="#gwrec"]'); }
+    order.push(dd('Lineup decisions',[ss,bench],false), dd('Game stats',[gs],false), dd('Before the game',[pl,bk],false), dd('Season series',[sr],false), mo);
+    var used=order.filter(Boolean); kids.forEach(function(k){ if(used.indexOf(k)<0&&!used.some(function(u){ return u.contains&&u.contains(k); })) used.push(k); });
+    used.forEach(function(e){ main.appendChild(e); });
+    var gl=main.querySelector('.gwstrip a[href="#gwrec"]'); if(gl) gl.addEventListener('click',function(ev){ ev.preventDefault(); var r=main.querySelector('#gwrec'); if(r){ r.open=true; r.scrollIntoView({behavior:'smooth',block:'start'}); } });
+    [pl,bk,sr,gs].forEach(function(e){ if(e){ var h=e.querySelector('h2'); if(h&&e.parentNode&&e.parentNode.classList.contains('wddb')&&e.parentNode.children.length===1) h.style.display='none'; } });
+    if(ss){ var h_=ss.querySelector('h2'); if(h_) h_.style.display='none'; }
+  }
   window.addEventListener('hashchange',function(){ setTimeout(addGameRecords,30); }); setTimeout(addGameRecords,80);
   // good, bad or neither, for the person holding it: a green or red edge on every held record, so a page full of records reads at a glance
   var RNEU=/^$/,
