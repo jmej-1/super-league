@@ -640,7 +640,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .awbname{font:800 clamp(34px,5vw,58px)/.98 var(--disp);color:#fff;text-decoration:none;display:block}.awbname:hover{text-decoration:underline}
 .awbsub{margin-top:8px;color:#C9D2E3;font-size:14.5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.awbml{display:inline-flex;gap:4px}.awbml .lg{width:22px;height:22px}
 .awbv{text-align:right}.awbv b{display:block;font:800 clamp(28px,3.4vw,40px)/1 var(--disp);color:#E8C55A;white-space:nowrap}.awbv .awpm{color:#C9D2E3;margin-top:6px}
-.aslban{margin-bottom:16px}.nflhd{display:flex;align-items:center;gap:20px}.nflhd .nflbig{width:110px;height:110px;margin:0;flex:none;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}.nflnev{columns:3 220px;margin:0;padding:0;list-style:none}.nflnev li{padding:3px 0;break-inside:avoid}.nflnev a{color:#3366cc;text-decoration:none}.nflnev small{color:var(--mute)}@media(max-width:600px){.nflhd .nflbig{width:70px;height:70px}}.aslbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:16px;position:relative}.aslb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:10px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none}.aslb:hover{background:rgba(255,255,255,.12)}.aslbp{font:800 12px var(--disp);color:#E8C55A}.aslb .awsn{width:40px;height:40px;margin:0}.aslb b{font:800 15px var(--disp);text-align:center;line-height:1.05}.awrus{background:#fff;padding:4px 22px 8px}.awrus .awpr:first-child{border-top:0}
+.aslban{margin-bottom:16px}.pwtop{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;margin-top:18px;align-items:start}@media(max-width:760px){.pwtop{grid-template-columns:1fr}}.wddb .sladv{margin:0}.wddb .sladv>h2{display:none}.pwtop>section{margin:0}.pwtop>section>h2{margin-top:0}main>section.wsec1{margin:0;padding:0}.wsec1>.wdd>summary small{font:500 13px var(--body);color:var(--mute);margin-left:8px}.nflhd{display:flex;align-items:center;gap:20px}.nflhd .nflbig{width:110px;height:110px;margin:0;flex:none;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}.nflnev{columns:3 220px;margin:0;padding:0;list-style:none}.nflnev li{padding:3px 0;break-inside:avoid}.nflnev a{color:#3366cc;text-decoration:none}.nflnev small{color:var(--mute)}@media(max-width:600px){.nflhd .nflbig{width:70px;height:70px}}.aslbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:16px;position:relative}.aslb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:10px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none}.aslb:hover{background:rgba(255,255,255,.12)}.aslbp{font:800 12px var(--disp);color:#E8C55A}.aslb .awsn{width:40px;height:40px;margin:0}.aslb b{font:800 15px var(--disp);text-align:center;line-height:1.05}.awrus{background:#fff;padding:4px 22px 8px}.awrus .awpr:first-child{border-top:0}
 .awpl .awrn{width:26px;height:26px;margin:0;vertical-align:0}
 @media(max-width:600px){.awbm{grid-template-columns:auto 1fr}.awbv{grid-column:1/-1;text-align:left;display:flex;gap:12px;align-items:baseline}.awbm .awbn{width:64px;height:64px}.awbl .lg{width:56px;height:56px}.awbtro{width:150px;height:150px}}
 .awpod{background:#fff;border-top:4px solid var(--flag);padding:20px 22px 14px;box-shadow:0 1px 0 var(--rule);display:flex;flex-direction:column}
@@ -8193,8 +8193,35 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var adv_='<section class="sladv" data-id="'+id+'" data-y="'+(yr||'')+'" data-pos="'+d.p+'"></section>', si_=h.indexOf('<section><h2>Stories</h2>');     // Advanced stats: near the bottom, above Stories
     h=si_>=0?h.slice(0,si_)+adv_+h.slice(si_):h.replace('</main><footer>',adv_+'</main><footer>');
     el.innerHTML=h; document.querySelector('.pg[data-p="player"]').setAttribute('data-t', d.n+(yr?' '+yr:'')+', Super League');
+    wikiPlayer(el, d, id, yr);
     if(window.chipFold) chipFold(el);
     if(window.SLadv) SLadv(el);
+  }
+  function wikiPlayer(el, d, id, yr){          // encyclopedia layout: at a glance beside a fact box, then every section as a drop-down
+    var main=el.querySelector('main'); if(!main) return;
+    var secs=[].filter.call(main.children,function(x){ return x.tagName==='SECTION'&&x.firstElementChild&&x.firstElementChild.tagName==='H2'; });
+    if(!secs.length) return;
+    var ys=Object.keys(d.sea).sort(), Y=yr||null, rs={}, ord=[];
+    ys.forEach(function(y){ if(Y&&y!==Y) return; (d.sea[y].w||[]).forEach(function(q){ if(q[1]&&!rs[q[1]]){ rs[q[1]]=1; ord.push(q[1]); } }); });
+    var dr=(d.sea[Y||ys[0]]||{}).d, gold=(window.PAW&&PAW[id]||[]).filter(function(x){ return !Y||String(x[0])===String(Y); }).length, ru=(window.PRU&&PRU[id]||[]).filter(function(x){ return !Y||String(x[0])===String(Y); }).length;
+    var f=[['Position',esc(d.pd||d.p)]];
+    if(d.t&&NFLN[d.t]) f.push(['NFL team','<a href="#/nfl/'+d.t+'"><i class="nfl N'+d.t+'"></i>'+esc(NFLN[d.t])+'</a>']);
+    if(d.ag!=null) f.push(['Age',d.ag]); if(d.ex!=null&&d.ex>=0) f.push(['NFL year',d.ex===0?'Rookie':(d.ex+1)]);
+    f.push(['Drafted',dr?dr[0]+'.'+(dr[1]<10?'0':'')+dr[1]+' by '+esc(TM[dr[2]][1]):'Undrafted']);
+    if(ord.length) f.push(['Super League teams',ord.map(function(r){ return '<a href="#/team/'+TM[r][1]+'/'+YR+'">'+esc(TM[r][1])+'</a>'; }).join(', ')]);
+    f.push(['Now with',d.o?'<a href="#/team/'+TM[d.o][1]+'/'+YR+'">'+esc(TM[d.o][1])+'</a>':'Free agent']);
+    if(gold||ru) f.push(['Honors',(gold?gold+' award'+(gold===1?'':'s'):'')+(gold&&ru?', ':'')+(ru?ru+' runner-up':'')]);
+    if(!Y) f.push(['Seasons',ys.length]);
+    var box=document.createElement('aside'); box.className='awinfo'; box.innerHTML='<h3>'+esc(d.n)+'</h3><dl>'+f.map(function(x){ return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'; }).join('')+'</dl>';
+    var top=document.createElement('div'); top.className='awtop pwtop'; main.insertBefore(top,secs[0]); top.appendChild(secs[0]); top.appendChild(box);
+    var OPEN=/^(Where he ranks|Where they rank|By season|Season|Game log|Week by week)/;
+    secs.slice(1).forEach(function(sec){ var h2=sec.firstElementChild, t=h2.textContent;
+      var det=document.createElement('details'); det.className='wdd'; if(OPEN.test(t)) det.open=true;
+      var sm=document.createElement('summary'); sm.innerHTML=h2.innerHTML; det.appendChild(sm);
+      var b=document.createElement('div'); b.className='wddb'; sec.removeChild(h2); while(sec.firstChild) b.appendChild(sec.firstChild); det.appendChild(b);
+      sec.appendChild(det); sec.classList.add('wsec1'); });
+    var adv=main.querySelector('section.sladv');
+    if(adv){ var dt=document.createElement('details'); dt.className='wdd'; dt.innerHTML='<summary>Advanced stats</summary><div class="wddb"></div>'; adv.parentNode.insertBefore(dt,adv); dt.lastChild.appendChild(adv); }
   }
   function pfilter(sec){
     var q=(sec.querySelector('.psearch').value||'').toLowerCase().trim(), pf=sec.querySelector('.pf.nx'), pos=pf?pf.getAttribute('data-pos'):'All', own=sec.querySelector('.pown').value;
