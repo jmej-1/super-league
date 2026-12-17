@@ -168,6 +168,7 @@
     ['paa','PAA','Value',function(A){return g(A,'paa');},'n',1,'s','Points above the average starter at his position, in his starts.'],
     ['wpa','WPA','Value',function(A){return g(A,'wpa');},'p',1,'s','Win probability his plays added in his starts.'],
     ['cpa','CPA','Value',function(A){return g(A,'cpa');},'p',2,'s','Title odds his plays added in his starts.'],
+    ['poa','Playoff odds added','Value',function(A){return g(A,'poa');},'p',1,'s','Playoff odds his plays added in his starts, regular season only. Like CPA, but for making the playoffs.'],
     ['clu','Clutch','Value',function(A){return g(A,'clu');},'p',1,'s','WPA beyond what his points alone would predict: when the points came and how close the game was.'],
     ['won','Wins','Value',function(A){return g(A,'won');},'i',0,'','His team\'s wins in his starts.'],
     ['lost','Losses','Value',function(A){return g(A,'lost');},'i',0,'','His team\'s losses in his starts.'],
@@ -238,7 +239,7 @@
     if(per&&s[6]) dp=Math.max(dp,s[4]==='i'?1:dp);
     if(s[4]==='i'&&!(per&&s[6])) return String(Math.round(v));
     return v.toFixed(dp); }
-  function sgn(k,v,per){ var t=fmt(k,v,per); return (v>0&&['par','war','paa','wpa','cpa','clu','pjd'].indexOf(k)>=0?'+':'')+t; }
+  function sgn(k,v,per){ var t=fmt(k,v,per); return (v>0&&['par','war','paa','wpa','cpa','poa','clu','pjd'].indexOf(k)>=0?'+':'')+t; }
   function wlab(w){ return (typeof WKN!=='undefined'&&WKN[w])||('Week '+w); }
   function wshort(w){ var n=(typeof WKN!=='undefined'&&WKN[w]); return n?n.replace('Wild Card','WC').replace('Semifinals','Semis').replace('Championship','Final'):'W'+w; }
   function stOpts(sel){ return GROUPS.map(function(gr){ return '<optgroup label="'+gr+'">'+S.filter(function(s){return s[2]===gr;}).map(function(s){ return '<option value="'+s[0]+'"'+(s[0]===sel?' selected':'')+'>'+esc(s[1])+'</option>'; }).join('')+'</optgroup>'; }).join(''); }
@@ -248,7 +249,7 @@
   // A stat key is a stat, or a stat with "-pg" on the end for its per-game version.
   var CNT=['gp','st','t1','el','sw','won','lost'];
   var LOWGOOD=['rk','pag','yag','intp','pass_int','fum_lost','lost','sd'];
-  var SIGNED=['par','war','paa','wpa','cpa','clu','pjd'];
+  var SIGNED=['par','war','paa','wpa','cpa','poa','clu','pjd'];
   function SD(key){ var pg=/-pg$/.test(key), b=SK[key.replace(/-pg$/,'')]; if(!b) return null;
     return {key:key, base:b[0], pg:pg, label:b[1]+(pg?' per game':''), short:b[1], group:b[2], kind:b[4], dp:pg&&b[4]==='i'?1:b[5], den:b[6], tip:b[7]||'',
             count:!pg&&b[6]!=='', low:LOWGOOD.indexOf(b[0])>=0, signed:SIGNED.indexOf(b[0])>=0,
@@ -544,7 +545,7 @@
 
   // ---------------------------------------------------------------- Advanced stats on a player page
   // Only the league's own numbers (points, ranks, WAR, WPA...). Box scores are a search away anywhere else; they live in the Stat Lab.
-  var ADV=[['Fantasy',['fp','ppg','st','sfp','spg','bn','fa','mx','sd','rk','t1','el','sw','swr','pj','pjd']],['Value',['par','war','paa','wpa','cpa','clu','won','lost','wpct']]];
+  var ADV=[['Fantasy',['fp','ppg','st','sfp','spg','bn','fa','mx','sd','rk','t1','el','sw','swr','pj','pjd']],['Value',['par','war','paa','wpa','cpa','poa','clu','won','lost','wpct']]];
   var ALLONLY=['st','sfp','spg','bn','fa'];
   window.SLadv=function(el){ var sec=el.querySelector('section.sladv'); if(!sec) return;
     var id=sec.getAttribute('data-id'), y0=sec.getAttribute('data-y')||null;
