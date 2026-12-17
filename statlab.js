@@ -118,6 +118,7 @@
 .sltb tr.hl td{background:#FFF6DC}
 .slnote{font:500 13px/1.5 var(--body);color:var(--mute);margin:8px 2px 0}
 .awc.awxtra{cursor:pointer;font:inherit;font-weight:700;background:transparent;border:1px dashed rgba(184,194,214,.7);color:inherit}
+.slrk{color:inherit;text-decoration:none;border-bottom:1px dotted var(--rule)}.slrk:hover{border-bottom-color:var(--turf);color:var(--turf)}
 .sladvh{font:700 15px var(--body);color:var(--ink);margin:18px 0 8px}
 .sladvd>summary{cursor:pointer;list-style:none;font:600 14px var(--body);color:var(--mute);padding:10px 0;border-top:1px solid var(--rule);display:flex;align-items:center;gap:8px}
 .sladvd>summary::-webkit-details-marker{display:none}
@@ -183,9 +184,9 @@
   var AUTOPOS={Passing:'QB',Kicking:'K',Defense:'DEF'};
   var TCOL=['#0B1F44','#C9A227','#1E7B4A','#B03A2E','#3A6EA5','#8E44AD','#E67E22','#16A085','#7F8C8D','#D35480'];
 
-  var DEF_={a:'ppg',b:'war',mode:'yr',yr:null,wk:{},part:'all',scope:'st',pace:0,teams:{},split:0,pos:{},min:null,col:'pos',low:0};
+  var DEF_={a:'ppg',b:'war',mode:'yr',yr:null,wk:{},part:'all',scope:'st',pace:0,teams:{},split:0,pos:{},min:null,col:'pos',low:0,focus:''};
   var ST=JSON.parse(JSON.stringify(DEF_)), find='';
-  var ENC=[['a','a'],['b','b'],['m','mode'],['yr','yr'],['p','part'],['s','scope'],['pc','pace'],['sp','split'],['mn','min'],['c','col'],['lo','low']];
+  var ENC=[['a','a'],['b','b'],['m','mode'],['yr','yr'],['p','part'],['s','scope'],['pc','pace'],['sp','split'],['mn','min'],['c','col'],['lo','low'],['f','focus']];
   function enc(){ var a=[]; ENC.forEach(function(e){ var v=ST[e[1]]; if(v!=null&&String(v)!==String(DEF_[e[1]])) a.push(e[0]+'.'+v); });
     if(ST.mode==='wks') a.push('w.'+Object.keys(ST.wk).join('-'));
     if(Object.keys(ST.teams).length) a.push('t.'+Object.keys(ST.teams).join('-'));
@@ -260,7 +261,7 @@
     function draw(){ var u=enc(); try{ if(/^\/statlab/.test(location.pathname)) history.replaceState(history.state,'','/statlab'+(u?'/'+u:'')); }catch(_){} LAST_U=u;
       sentence();
       var A_=SD(ST.a), B_=ST.b?SD(ST.b):null, tm=teamsFor(), R_=C_.points(d,ST); PTS=R_.P; PACED=R_.paced; LAST={mn:R_.mn};
-      PTS.forEach(function(p){ p.hl=!!(find&&p.n.toLowerCase().indexOf(find)>=0); });
+      PTS.forEach(function(p){ p.hl=!!((find&&p.n.toLowerCase().indexOf(find)>=0)||(ST.focus&&p.id===ST.focus)); });      // focus: the player you came from
       var col=function(p){ return ST.col==='team'?(p.tm&&p.tm!=='0'?TCOL[(+p.tm-1)%10]:'#B8C2D6'):(PCOL[p.p]||'#888'); };
       sel('.sldef').innerHTML=[A_,B_].filter(function(x){ return x&&x.tip; }).map(function(x){ return '<span><b>'+esc(x.label)+':</b> '+esc(x.tip)+(x.pg?' Per game here.':'')+'</span>'; }).join('');
       var keys=ST.col==='team'?Object.keys(tm).map(function(r){ return '<span><i style="background:'+TCOL[(+r-1)%10]+'"></i>'+esc(tm[r][1])+'</span>'; }).join('')+(ST.scope==='all'?'<span><i style="background:#B8C2D6"></i>Free agent</span>':'')
@@ -272,6 +273,7 @@
       var svg=sel('.slsvg'), sm=sel('.slchart').clientWidth<600;
       if(!PTS.length){ svg.setAttribute('viewBox','0 0 600 200'); svg.innerHTML='<text x="300" y="100" text-anchor="middle" font-size="15" fill="var(--mute)">Nobody fits. Try more teams, positions or weeks.</text>'; sel('.slnotes').innerHTML=''; sel('.slmore2').innerHTML=''; return; }
       if(B_) scatter(svg,sm,col,A_,B_); else bars(svg,sm,col,A_);
+      if(ST.focus&&!box._scrolled){ box._scrolled=1; setTimeout(function(){ var f=PTS.filter(function(p){ return p.id===ST.focus; })[0], el=f&&svg.querySelector('.pt[data-k="'+f.k+'"]'); if(el){ var r=el.getBoundingClientRect(); window.scrollTo({top:scrollY+r.top-innerHeight/2,behavior:'smooth'}); showTip(el); } },150); }
       sel('.slmore2').innerHTML=(!B_&&BARN>(sm?15:25))?'<button type="button" class="slq" data-all="1">'+(box._all?'Show the top '+(sm?15:25)+' only':'Show all '+BARN)+'</button>':'';
       fixFind(); }
     function fixFind(){ var f=sel('.slfind'); if(f&&document.activeElement!==f&&f._wasFocused){ f.focus(); f.setSelectionRange(f.value.length,f.value.length); } }
@@ -308,7 +310,8 @@
       notes2(A_,B_,r,n); }
     function bars(svg,sm,col,A_){
       var sorted=PTS.slice().sort(function(p,q){ return (A_.low?p.x-q.x:q.x-p.x); }); if(ST.low) sorted.reverse();
-      var top=box._all?sorted:sorted.slice(0,sm?15:25); BARN=sorted.length; PTS.forEach(function(p,k){ p.k=k; });
+      var lim_=sm?15:25, fi_=ST.focus?sorted.findIndex(function(p){ return p.id===ST.focus; }):-1; if(fi_>=lim_) box._all=1;      // the player you came from is always on it
+      var top=box._all?sorted:sorted.slice(0,lim_); BARN=sorted.length; PTS.forEach(function(p,k){ p.k=k; });
       var W=sm?400:760, rh=sm?22:20, T=8, H=T+top.length*rh+8, Lb=sm?150:190, R=sm?44:60; svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('aria-label',A_.label+' ranked');
       var lo=Math.min(0,Math.min.apply(null,top.map(function(p){return p.x;}))), hi=Math.max(0,Math.max.apply(null,top.map(function(p){return p.x;}))); if(lo===hi) hi=lo+1;
       var X=function(v){ return Lb+(W-Lb-R)*(v-lo)/(hi-lo); }, o='';
@@ -410,7 +413,7 @@
       if(t.matches('.slmin')){ ST.min=t.value===''||+t.value<=1?null:Math.round(+t.value); draw(); }
       if(t.matches('.slfind')){ find=t.value.toLowerCase().trim(); t._wasFocused=1; var pos=t.selectionStart; draw(); var f=sel('.slfind'); f.focus(); try{ f.setSelectionRange(pos,pos); }catch(_){} } });
     var rz=null; window.addEventListener('resize',function(){ clearTimeout(rz); rz=setTimeout(function(){ if(box.offsetParent) draw(); },200); });
-    return {open:function(u){ if(u&&u!=='go'){ if(u===LAST_U) return; ST=JSON.parse(JSON.stringify(DEF_)); dec(u); if(!d.y[ST.yr]) ST.yr=d.cur; OPEN=null; panel(); draw(); if(!sel('.slqc')) ideas(); } else fresh(); }}; }
+    return {open:function(u){ box._scrolled=0; if(u&&u!=='go'){ if(u===LAST_U) return; ST=JSON.parse(JSON.stringify(DEF_)); dec(u); if(!d.y[ST.yr]) ST.yr=d.cur; OPEN=null; panel(); draw(); if(!sel('.slqc')) ideas(); } else fresh(); }}; }
 
   // ---------------------------------------------------------------- honors chips: a long list stays one tidy row
   // Order is already biggest honor first (titles, MVP, awards, then 2nd/3rd places, then Weekly/Game MVP counts).
@@ -453,11 +456,15 @@
           Object.keys(ids).forEach(function(j){ var c=cv(agg(rowsFor(d,j,l[3]||null,null,l[4],st.scope,''))); if(c!=null) arr.push(c); });
           BOB[k]=arr.sort(function(a,b){return a-b;}); }
         var A_=BOB[k]; if(A_.length<5) return null; var below=0; A_.forEach(function(c){ if(c<me) below++; }); return Math.max(1,Math.min(99,Math.round(100*below/(A_.length-1||1)))); }
+      // the ranking of everyone for that stat, same stretch and games, with him highlighted
+      function rankUrl(k,l){ var key=k+(st.per&&SK[k]&&SK[k][6]?'-pg':''), q=['a.'+key,'b.'];
+        if(l[3]) q.push('yr.'+l[3]); else q.push('m.car'); if(l[4]!=='all') q.push('p.'+l[4]); if(st.scope!=='st') q.push('s.'+st.scope); q.push('f.'+id);
+        return '#/statlab/'+q.join('~'); }
       var ordn=function(n){ var sfx=['th','st','nd','rd'], v=n%100; return n+(sfx[(v-20)%10]||sfx[v]||sfx[0]); };
       function render(){ var LN=lines();
         var tb=ADV.map(function(g){ var cols=g[1].filter(function(k){ return !(st.scope==='st'&&ALLONLY.indexOf(k)>=0); }).map(function(k){ return SK[k]; });
           var head='<tr><th></th><th class="r">'+(st.scope==='st'?'Starts':'Games')+'</th>'+cols.map(function(s){ var lb=s[0]==='sd'?'Boom or bust':s[1], tp=s[0]==='sd'?'Percentile among '+pos+'s: how much his weekly points swing next to his own average. 99th swings the most (boom or bust), 1st is the steadiest. Needs 4+ games.':s[7]; return '<th class="r">'+(tp?'<span class="tip" tabindex="0" data-tip="'+esc(tp)+'">'+esc(lb)+'</span>':esc(lb))+'</th>'; }).join('')+'</tr>';
-          var body=LN.map(function(l){ var A=agg(l[1]); return '<tr class="'+l[2]+'"><td>'+esc(l[0])+'</td><td class="r">'+(st.scope==='st'?A.st:A.gp)+'</td>'+cols.map(function(s){ if(s[0]==='sd'){ var b_=bob(l); return '<td class="r">'+(b_==null?'-':ordn(b_))+'</td>'; } var v=val(s[0],A,st.per,st.scope); return '<td class="r'+((SIGNED.indexOf(s[0])>=0&&v)?(v>0?' pos':' neg'):'')+'">'+sgn(s[0],v,st.per)+'</td>'; }).join('')+'</tr>'; }).join('');
+          var body=LN.map(function(l){ var A=agg(l[1]); return '<tr class="'+l[2]+'"><td>'+esc(l[0])+'</td><td class="r">'+(st.scope==='st'?A.st:A.gp)+'</td>'+cols.map(function(s){ if(s[0]==='sd'){ var b_=bob(l); return '<td class="r">'+(b_==null?'-':ordn(b_))+'</td>'; } var v=val(s[0],A,st.per,st.scope), u_=rankUrl(s[0],l); return '<td class="r'+((SIGNED.indexOf(s[0])>=0&&v)?(v>0?' pos':' neg'):'')+'">'+'<a class="slrk" href="'+u_+'" title="See everyone ranked">'+sgn(s[0],v,st.per)+'</a>'+'</td>'; }).join('')+'</tr>'; }).join('');
           return '<h3 class="sladvh">'+(g[0]==='Fantasy'?'Fantasy production':'Value to his team')+'</h3><div class="scroll"><table style="min-width:0"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'; }).join('');
         box.querySelector('.sladvt').innerHTML=tb;
         [].forEach.call(box.querySelectorAll('.slseg'),function(s){ var k=s.getAttribute('data-k'); [].forEach.call(s.children,function(b){ b.setAttribute('aria-pressed',String(st[k])===b.getAttribute('data-v')?'true':'false'); }); }); }

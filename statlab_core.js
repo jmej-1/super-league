@@ -103,8 +103,8 @@ export const SLC = (function(){
         if(scope==='st'&&!x[2]) return; if(tm&&(typeof tm==='object'?!tm[x[1]]:String(x[1])!==String(tm))) return; out.push(x); }); });
     return out; }
   function nmOf(d,id){ var y=Object.keys(d.y).sort().reverse(); for(var k=0;k<y.length;k++){ var n=d.y[y[k]].n[id]; if(n) return n; } return [id,'']; }
-  var ENC=[['a','a'],['b','b'],['m','mode'],['yr','yr'],['p','part'],['s','scope'],['pc','pace'],['sp','split'],['mn','min'],['c','col'],['lo','low']];
-  function base(cur){ return {a:'ppg',b:'war',mode:'yr',yr:cur,wk:{},part:'all',scope:'st',pace:0,teams:{},split:0,pos:{},min:null,col:'pos',low:0}; }
+  var ENC=[['a','a'],['b','b'],['m','mode'],['yr','yr'],['p','part'],['s','scope'],['pc','pace'],['sp','split'],['mn','min'],['c','col'],['lo','low'],['f','focus']];
+  function base(cur){ return {a:'ppg',b:'war',mode:'yr',yr:cur,wk:{},part:'all',scope:'st',pace:0,teams:{},split:0,pos:{},min:null,col:'pos',low:0,focus:''}; }
   // a chart's settings from the address: /statlab/a.ppg~b.war~...
   function dec(str,cur){ var ST=base(cur);
     (str||'').split('~').forEach(function(kv){ var i=kv.indexOf('.'); if(i<0) return; var k=kv.slice(0,i), v=kv.slice(i+1);
