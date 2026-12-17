@@ -1246,6 +1246,39 @@ def power_history(s, T, path):
                 for r in sorted(have[k]): x = have[k][r]; f.write(f"{k}|{r}|{x['pw']:.3f}|{x['ros']:.2f}|{x['ppg']:.2f}|{x['l3']:.2f}\n")
     return have
 
+def stat_corrections(s, D):
+    """Stat corrections: Sleeper can change a finished week's points days later. Every rostered player's points in a finished week are
+    kept in data/final_pts.txt the first time the week is final; any later change is logged to data/stat_corrections.txt
+    (when|week|roster|player|old|new) and the kept value moves to the new one. Game pages show the log."""
+    import datetime as _dt
+    fp_ = os.path.join(D, "final_pts.txt"); cp_ = os.path.join(D, "stat_corrections.txt")
+    have = {}
+    if os.path.exists(fp_):
+        for x in rows(fp_): have[(int(x[0]), int(x[1]), x[2])] = float(x[3])
+    now = {}
+    for w in s.weeks:
+        if w > s.last: continue
+        for r, d in s.W[w].items():
+            for i, p in d["S"] + d["B"]:
+                if i != "0": now[(w, r, i)] = round(p, 2)
+    new = []
+    ts = _dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    for k, v in now.items():
+        if k in have and abs(have[k] - v) > 0.004: new.append((ts, k[0], k[1], k[2], have[k], v))
+    if new:
+        with open(cp_, "a") as f:
+            if os.path.getsize(cp_) == 0 if os.path.exists(cp_) else True: f.write("# when|week|roster_id|player_id|old points|new points   (a Sleeper stat correction to a finished week)\n")
+            for x in new: f.write("|".join(str(v) for v in x[:4]) + f"|{x[4]:.2f}|{x[5]:.2f}\n")
+    if new or any(k not in have for k in now):
+        have.update(now)
+        with open(fp_, "w") as f:
+            f.write("# week|roster_id|player_id|points   (kept from the first time the week was final; moved when a stat correction comes in)\n")
+            for (w, r, i), v in sorted(have.items()): f.write(f"{w}|{r}|{i}|{v:.2f}\n")
+    out = []
+    if os.path.exists(cp_):
+        for x in rows(cp_): out.append(dict(when=x[0], w=int(x[1]), r=int(x[2]), i=x[3], old=float(x[4]), new=float(x[5])))
+    return out
+
 def fseed(o):
     """Forecast seed: every seed weighted by its chance."""
     d = o.get("dist"); return sum((k + 1) * v for k, v in enumerate(d)) if d else None
@@ -1678,6 +1711,8 @@ def main():
     TEAM, proj, weeks_left, IT = projections(s, T)
     s.prev = prev_week(s, T)
     s.powhist = power_history(s, T, os.path.join(D, "power_log.txt"))
+    try: s.corrections = stat_corrections(s, D)
+    except Exception as ex: print("stat_corrections", ex); s.corrections = []
     apply_live(s, T, TEAM, proj)
     s.live_fin = []          # this week's starts whose NFL game is final: they count now
     if (getattr(s, "LIVE", None) or {}).get("done"):
