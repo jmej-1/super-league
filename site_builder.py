@@ -602,7 +602,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .agru i{font:italic 500 13.5px/1.35 var(--body);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .agru i b{font-style:normal;font-weight:700;color:var(--mute);margin-right:3px}
 .agw.aglu{grid-column:1/-1}.agw.aglu .ag{border-radius:12px}
-.agt2{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15)}.agt2>span{color:#DDE3EE!important}
+.agt2{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15)}.agt2>span{color:#E8C55A!important;font:700 11.5px var(--body)}
 .aglul{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 14px;margin-top:6px}.aglul i{font-style:normal;font-weight:700;display:flex;gap:8px;align-items:baseline}.aglul em{font:800 13px var(--disp);font-style:normal;color:#B8C2D6;width:34px}
 .asltop{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;margin-top:30px;align-items:start}
 .aslf{background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 40%),repeating-linear-gradient(180deg,transparent 0 46px,rgba(255,255,255,.07) 46px 48px),#123A2A;border-radius:14px;padding:16px 16px 18px;margin-bottom:16px;position:relative;box-shadow:inset 0 0 0 3px rgba(255,255,255,.08)}
