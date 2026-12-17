@@ -629,9 +629,9 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .aslc small{font:500 12.5px var(--body);color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .aslc em{font:700 13px var(--body);font-style:normal;color:#1E7B4A;margin-top:2px}
 .aslpast{padding:12px;background:#fff}
-.wsecs{margin-top:22px}.wdd{border:1px solid #a2a9b1;background:#fff;margin:0 0 10px}.wdd>summary{cursor:pointer;padding:10px 14px;font:800 17px var(--disp);background:#eaecf0;list-style:none;display:flex;justify-content:space-between;align-items:center}
-.wdd>summary::-webkit-details-marker{display:none}.wdd>summary::after{content:"Show";font:600 12px var(--body);color:#3366cc}.wdd[open]>summary::after{content:"Hide"}
-.wddb{padding:12px 14px}.wddb>p{margin:0 0 10px;font-size:14px;color:var(--mute)}.wtw{overflow-x:auto}
+.wsecs{margin-top:26px}.wdd{margin:0 0 6px}.wdd>summary{cursor:pointer;padding:12px 0 6px;font:800 24px/1.15 var(--disp);color:var(--ink);list-style:none;display:flex;align-items:center;gap:10px;border-bottom:1px solid #a2a9b1}
+.wdd>summary::-webkit-details-marker{display:none}.wdd>summary::before{content:"";width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid #54595d;transform:rotate(-90deg);transition:transform .15s}.wdd[open]>summary::before{transform:none}
+.wddb{padding:12px 0 18px}.wddb>p{margin:0 0 10px;font-size:14px;color:var(--mute)}.wtw{overflow-x:auto}
 .wtab{border-collapse:collapse;font-size:14px;background:#f8f9fa;min-width:100%}.wtab th,.wtab td{border:1px solid #a2a9b1;padding:5px 9px;text-align:left;white-space:nowrap}
 .wtab th{background:#eaecf0;font-weight:700;cursor:pointer;user-select:none}.wtab th::after{content:" ⇅";color:#a2a9b1;font-weight:400}.wtab th[data-d=a]::after{content:" ▲";color:#202122}.wtab th[data-d=d]::after{content:" ▼";color:#202122}
 .wtab td.r{text-align:right;font-variant-numeric:tabular-nums}.wtab a{color:#3366cc;text-decoration:none}.wtab a:hover{text-decoration:underline}
@@ -1608,12 +1608,12 @@ class Site:
             return f'<details class="wdd"{" open" if op else ""}><summary>{E(title)}</summary><div class="wddb"><p>{line}</p>{inner}</div></details>'
         mr_ = {v_: k_ for k_, v_ in s_.M.items()}
         allM = sorted(set(s_.M.values()) | set(MG_), key=lambda m_: (-MG_[m_], -MG1[m_], m_))
-        mtab = tbl(["Manager", "1st Team", "2nd Team", "Total", "Seasons with one"] + [str(x) for x in allY],
-                   "".join(f'<tr><td>{(f'<a href="{s_.turl(mr_[m_], pre)}">{E(m_)}</a>' if m_ in mr_ else E(m_))}</td><td class="r">{MG1[m_]}</td><td class="r">{MG2[m_]}</td><td class="r"><b>{MG_[m_]}</b></td><td class="r">{len(MGy[m_])}</td>'
+        mtab = tbl(["Manager", "Total", "1st Team", "2nd Team"] + [str(x) for x in allY],
+                   "".join(f'<tr><td>{(f'<a href="{s_.turl(mr_[m_], pre)}">{E(m_)}</a>' if m_ in mr_ else E(m_))}</td><td class="r"><b>{MG_[m_]}</b></td><td class="r">{MG1[m_]}</td><td class="r">{MG2[m_]}</td>'
                            + "".join(f'<td class="r">{sum(1 for k, r in enumerate(rowsY[x][:2 * n]) if r["id"] != "0" and m_ in [t.strip() for t in (r["sub"].split(", ", 1)[1] if ", " in r["sub"] else "").split("/")])}</td>' for x in allY) + '</tr>' for m_ in allM))
-        ptab = tbl(["Player", "Pos", "1st Team", "2nd Team", "Total", "Seasons", "Managers"],
-                   "".join(f'<tr><td><a href="{pre}{p_["r"]["link"]}">{E(p_["r"]["name"].replace(" (R)", ""))}</a></td><td>{E(p_["pos"])}</td><td class="r">{p_["a"]}</td><td class="r">{p_["b"]}</td><td class="r"><b>{p_["a"] + p_["b"]}</b></td>'
-                           f'<td>{", ".join(sorted(p_["yrs"]))}</td><td>{E(" / ".join(sorted(p_["mg"])))}</td></tr>' for p_ in sorted(PL_.values(), key=lambda p_: (-p_["a"], -p_["b"], p_["r"]["name"]))))
+        ptab = tbl(["Player", "Pos", "Total", "1st Team", "2nd Team", "Seasons", "Managers"],
+                   "".join(f'<tr><td><a href="{pre}{p_["r"]["link"]}">{E(p_["r"]["name"].replace(" (R)", ""))}</a></td><td>{E(p_["pos"])}</td><td class="r"><b>{p_["a"] + p_["b"]}</b></td><td class="r">{p_["a"]}</td><td class="r">{p_["b"]}</td>'
+                           f'<td>{", ".join(sorted(p_["yrs"]))}</td><td>{E(" / ".join(sorted(p_["mg"])))}</td></tr>' for p_ in sorted(PL_.values(), key=lambda p_: (-(p_["a"] + p_["b"]), -p_["a"], p_["r"]["name"]))))
         arch = tbl(["Season", "Spot", "1st Team", "Manager", "2nd Team", "Manager"],
                    "".join(f'<tr><td data-v="{x}">{x}</td><td data-v="{k}">{E(lu[k])}</td>'
                            + "".join((f'<td><a href="{pre}{r["link"]}">{E(r["name"])}</a></td><td>{E(r["sub"].split(", ", 1)[1] if ", " in r["sub"] else "")}</td>' if r and r["id"] != "0" else '<td>-</td><td></td>')
