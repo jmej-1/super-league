@@ -26,12 +26,12 @@ CONFIG = dict(
     # how much of a hurt player's projection counts in the weeks after this one. Out is usually a week or two;
     # IR is at least four games and some never come back, so it ramps up slowly and tops out short of full.
     # Out, measured on 2026 (100 times a regular stopped playing with no bye): a week later 28% of his normal points came in,
-    # 2 weeks 44%, 3 weeks 39%, 4-5 weeks about 60% (some never came back). Smoothed: 0.3, 0.45, 0.5, 0.6, then 0.65 for good.
-    out_back=[0.3, 0.45, 0.5, 0.6, 0.65],
+    # 2 weeks 44%, 3 weeks 39%, 4-5 weeks about 60% (some never came back that season).
+    out_back=[0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1.0],   # follows that for the first month, then assumes everyone is back to full by week 9
     ir_back=[0.0, 0.0, 0.0, 0.4, 0.6, 0.7],   # NFL IR (Sleeper's injury tag): nothing for the rest of the 4-game minimum, then back slowly, never above 0.7
     # a fantasy IR slot (no minimum: managers stash Out players there too), measured on 2026's 12 cases: about 20% of his normal
     # points the next two weeks, then about 60%. Used where only the slot is known (rebuilt past weeks).
-    irslot_back=[0.2, 0.2, 0.55, 0.6],
+    irslot_back=[0.2, 0.3, 0.6, 0.75, 0.9, 1.0],
 )
 POSLIST = ["QB", "RB", "WR", "TE", "K", "DEF"]
 
