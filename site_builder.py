@@ -1698,7 +1698,7 @@ class Site:
                 if y in hy and hy[y]:          # award name opens the award's page, a name opens that player's (or team's, or game's) page
                     w_ = hy[y][0]; ru_ = [r for r in hy[y][1:3]]
                     def det_(r): return (re.sub(r"^Taken (\d+\.\d+).*$", r"Taken \1", r.get("sub", "")) if aw in ("Steal of the Draft", "Bust of the Draft") else
-                                         re.sub(r"^(Week \d+): down to ([\d.]+%).*$", r"\1, down to \2", r.get("sub", "")) if aw == "Comeback of the Year" and re.match(r"Week \d+: down to [\d.]+%", r.get("sub", "")) else
+                                         re.sub(r"^(Week \d+): down to ([\d.]+%).*$", r"\1 · \2", r.get("sub", "")) if aw == "Comeback of the Year" and re.match(r"Week \d+: down to [\d.]+%", r.get("sub", "")) else
                                          re.match(r"Week \d+", r.get("sub", "")).group(0) if aw in ("Game of the Year", "Comeback of the Year") and re.match(r"Week \d+", r.get("sub", "")) else
                                          s_.TN(int(r["id"])) if mgr_ and str(r["id"]).isdigit() and int(r["id"]) in s_.M else
                                          re.sub(r",?\s*\d+ of \d+ weeks started", "", r.get("sub", "")) if aw == "Sixth Man of the Year" else who_(r.get("sub", "")))
@@ -7707,7 +7707,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var h='<section class="field"><div class="wrap"><a class="back" href="#/players">All players</a><div class="hero">'+badge+'<div><h1>'+esc(d.n)+'</h1><div class="sub">'+esc(d.pd||d.p)+(d.t?', '+(BY[d.t]!==undefined?'<a href="#/nfl/'+d.t+'" style="color:#fff">'+esc(NFLN[d.t]||d.t)+'</a>':esc(d.t)):'')+ij(d.j)+'</div>'+cur+'@@HON@@</div></div>';
     if(d.nr||!yrs.some(function(y){ return (d.sea[y].w||[]).some(function(x){ return x[1]; }); })){      // never on a Super League roster for a single week: who he is, that, and where his points rank
       var rsN=rankStrips(id,d,null,yrs);
-      el.innerHTML=h.replace(cur,'').replace('@@HON@@','')+'</div></section><main class="wrap"><p class="nrost"><i>Never rostered'+(d.nr?'':' for a full week')+'</i></p>'+(rsN?'<section><h2>Where he ranks among '+RLONG[d.p]+'s</h2>'+rsN+'</section>':'')+'</main>';
+      el.innerHTML=h.replace(cur,'').replace('@@HON@@','')+'</div></section><main class="wrap"><p class="nrost"><i>'+(d.nr?'Never rostered':'Picked up, but never on a roster for a full week')+'</i></p>'+(rsN?'<section><h2>Where he ranks among '+RLONG[d.p]+'s</h2>'+rsN+'</section>':'')+'</main>';
       return; }
     // totals for the hero: one season, or the whole career
     var T=[0,0,0,0,0], FS=0, nmv=0, ngm=0, ntd=0, teams=[], per={}, WW=0, LL=0, PW_=0, PL_=0, WO_=0, WT_=0;
