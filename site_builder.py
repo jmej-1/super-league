@@ -1366,14 +1366,12 @@ class Site:
     def aw_slug(aw): return re.sub(r"[^a-z0-9]+", "-", aw.lower()).strip("-")
 
     AW_MGR = {"Manager of the Year", "GM of the Year", "Executive of the Year", "Waiver King of the Year", "Luckiest Manager", "Unluckiest Manager", "Best Draft"}
-    AW_SHORT = {          # three words or so, after the award's name on the Awards page
-        "MVP": "league vote", "Rookie of the Year": "best NFL rookie", "Undrafted Player of the Year": "best undrafted find",
-        "Most Efficient Player": "most per start", "Sixth Man of the Year": "best part-timer", "Benchwarmer of the Year": "costliest benching",
-        "Manager of the Year": "best lineup calls", "GM of the Year": "best roster building", "Executive of the Year": "best trades",
-        "Waiver King of the Year": "best waiver adds", "Luckiest Manager": "wins beyond scores", "Unluckiest Manager": "losses despite scores",
-        "Heist of the Year": "most lopsided trade", "Pickup of the Year": "best single pickup", "Worst Drop of the Year": "costliest cut",
-        "Best Draft": "best draft class", "Steal of the Draft": "biggest draft bargain", "Bust of the Draft": "biggest draft miss",
-        "Game of the Year": "most exciting game", "Comeback of the Year": "biggest comeback"}
+    AW_SHORT = {          # only where the name doesn't already say it, and then what it measures
+        "Most Efficient Player": "points above average per start", "Sixth Man of the Year": "best started half the time or less",
+        "Benchwarmer of the Year": "wins lost by benching him", "Manager of the Year": "start/sit calls vs projections",
+        "GM of the Year": "wins added via draft, trades, pickups", "Executive of the Year": "wins added via trades",
+        "Waiver King of the Year": "wins added via pickups", "Luckiest Manager": "actual wins over deserved wins",
+        "Unluckiest Manager": "actual wins under deserved wins"}
 
     AW_LONG = {
         "MVP": "The league's most valuable player of the regular season. The ten best by points above replacement go to a vote of all ten managers: 3 points for a first-place vote, 2 for second, 1 for third.",
@@ -1824,7 +1822,7 @@ class Site:
             for y_, L_ in ys_.items():
                 if year and y_ != str(year): continue
                 for x_ in L_[:3]:
-                    own = x_["link"].startswith(f"team/{M[r]}.") or (aw_ in ("Best Draft", "Heist of the Year", "Pickup of the Year") and x_["id"].split(":")[0] == str(r))
+                    own = x_["link"].startswith(f"team/{M[r]}.") or ((aw_ in ("Best Draft", "Heist of the Year") and x_["id"].split(":")[0] == str(r)) or (aw_ == "Pickup of the Year" and x_["id"].split(":")[1:2] == [str(r)]))
                     pl = x_["link"].startswith("player/") and M[r] in [t.strip() for t in re.split(r"[,/]", x_["sub"])[1:]]
                     if own or pl: out.append((y_, x_["place"], aw_, x_["name"], (x_["val"] + ("" if pl or x_["sub"] == M[r] else " " + x_["sub"])).strip(), x_["link"], "team" if own else "player"))
         rk = lambda a_: s_.AW_RANK.index(a_) if a_ in s_.AW_RANK else 99
@@ -4462,7 +4460,7 @@ class Site:
         for aw_, ys_ in s_.aw_hist().items():
             for x_ in ys_.get(str(yr), []):
                 if x_["place"] > 3: continue
-                if x_["link"].startswith(f"team/{M[r]}.") or (aw_ in ("Best Draft", "Heist of the Year", "Pickup of the Year") and x_["id"].split(":")[0] == str(r)):
+                if x_["link"].startswith(f"team/{M[r]}.") or ((aw_ in ("Best Draft", "Heist of the Year") and x_["id"].split(":")[0] == str(r)) or (aw_ == "Pickup of the Year" and x_["id"].split(":")[1:2] == [str(r)])):
                     (taw_.append(aw_) if x_["place"] == 1 else tru_.append((x_["place"], aw_, (x_["val"] + " " + x_["sub"]).strip())))
                 elif x_["place"] == 1 and aw_ == "Steal of the Draft" and dpick_.get(x_["id"]) == r: taw_.append(aw_)
                 elif x_["place"] == 1 and ((aw_ == "Bust of the Draft" and dpick_.get(x_["id"]) == r) or (aw_ == "Worst Drop of the Year" and x_["id"].split(":")[1:2] == [str(r)])):
@@ -4483,7 +4481,7 @@ class Site:
         for aw_, ys_ in s_.aw_hist().items():
             for y_, L_ in ys_.items():
                 for x_ in L_:
-                    if x_["place"] == 1 and (x_["link"].startswith(f"team/{M[r]}.") or (aw_ in ("Best Draft", "Heist of the Year", "Pickup of the Year") and x_["id"].split(":")[0] == str(r)) or (aw_ == "Steal of the Draft" and y_ == str(yr) and dpick_.get(x_["id"]) == r)):
+                    if x_["place"] == 1 and (x_["link"].startswith(f"team/{M[r]}.") or ((aw_ in ("Best Draft", "Heist of the Year") and x_["id"].split(":")[0] == str(r)) or (aw_ == "Pickup of the Year" and x_["id"].split(":")[1:2] == [str(r)])) or (aw_ == "Steal of the Draft" and y_ == str(yr) and dpick_.get(x_["id"]) == r)):
                         tall_[aw_] += 1; tally_y[aw_] = y_
         if pp and pp["title"]: tall_["Champion"] += 1; tally_y["Champion"] = str(yr)
         if pp and pp["seed"] == 1: tall_["#1 seed"] += 1; tally_y["#1 seed"] = str(yr)
