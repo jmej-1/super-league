@@ -1,5 +1,5 @@
 MVP|League vote of the regular season's top 10 in PAR (points above replacement). Ranked ballots, 3-2-1.
-All-Super League|The best player at every lineup spot by PAA, flex included. A first team and a second team.
+All-Super League Teams|The best player at every lineup spot by PAA, flex included. A first team and a second team.
 Rookie of the Year|PAR, NFL rookies only.
 Undrafted Player of the Year|PAR, players nobody drafted.
 Most Efficient Player|PAA per start.

@@ -187,21 +187,21 @@
 2026|Unluckiest Manager|9|5|benbalshi|Ben|+1.0 wins|team/Ben.html#2026
 2026|Unluckiest Manager|10|7|HC13|Harrison|+1.9 wins|team/Harrison.html#2026
 2026|MVP|1|9221|Jahmyr Gibbs|RB, Jason|+247.3 PAR|player/9221.html
-2026|All-Super League|1|6770|Joe Burrow|QB, Sammy|+65.2 PAA|player/6770.html
-2026|All-Super League|2|9221|Jahmyr Gibbs|RB, Jason|+169.1 PAA|player/9221.html
-2026|All-Super League|3|7594|Chuba Hubbard|RB, Nick / Zack|+109.2 PAA|player/7594.html
-2026|All-Super League|4|9488|Jaxon Smith-Njigba|WR, Sammy / Thomas|+151.6 PAA|player/9488.html
-2026|All-Super League|5|6786|CeeDee Lamb|WR, Ben / Hamish|+104.8 PAA|player/6786.html
-2026|All-Super League|6|8130|Trey McBride|TE, Sammy|+73.2 PAA|player/8130.html
-2026|All-Super League|7|4034|Christian McCaffrey|RB, Harrison|+90.3 PAA|player/4034.html
-2026|All-Super League|8|3451|Ka'imi Fairbairn|K, Beck / Harrison|+31.3 PAA|player/3451.html
-2026|All-Super League|9|MIN|Vikings DEF|DEF, Jason|+47.0 PAA|player/MIN.html
-2026|All-Super League|10|4984|Josh Allen|QB, Jesse|+63.3 PAA|player/4984.html
-2026|All-Super League|11|8138|James Cook|RB, Nick|+74.8 PAA|player/8138.html
-2026|All-Super League|12|8151|Kenneth Walker|RB, Beck / Zack|+68.1 PAA|player/8151.html
-2026|All-Super League|13|7547|Amon-Ra St. Brown|WR, Beck / Zack|+70.9 PAA|player/7547.html
-2026|All-Super League|14|7564|Ja'Marr Chase|WR, Sammy / Thomas|+64.5 PAA|player/7564.html
-2026|All-Super League|15|11604|Brock Bowers|TE, Jesse|+71.0 PAA|player/11604.html
-2026|All-Super League|16|9509|Bijan Robinson|RB, Jesse|+63.5 PAA|player/9509.html
-2026|All-Super League|17|11786|Cam Little|K, Zack|+28.4 PAA|player/11786.html
-2026|All-Super League|18|PIT|Steelers DEF|DEF, Ben|+40.5 PAA|player/PIT.html
+2026|All-Super League Teams|1|6770|Joe Burrow|QB, Sammy|+65.2 PAA|player/6770.html
+2026|All-Super League Teams|2|9221|Jahmyr Gibbs|RB, Jason|+169.1 PAA|player/9221.html
+2026|All-Super League Teams|3|7594|Chuba Hubbard|RB, Nick / Zack|+109.2 PAA|player/7594.html
+2026|All-Super League Teams|4|9488|Jaxon Smith-Njigba|WR, Sammy / Thomas|+151.6 PAA|player/9488.html
+2026|All-Super League Teams|5|6786|CeeDee Lamb|WR, Ben / Hamish|+104.8 PAA|player/6786.html
+2026|All-Super League Teams|6|8130|Trey McBride|TE, Sammy|+73.2 PAA|player/8130.html
+2026|All-Super League Teams|7|4034|Christian McCaffrey|RB, Harrison|+90.3 PAA|player/4034.html
+2026|All-Super League Teams|8|3451|Ka'imi Fairbairn|K, Beck / Harrison|+31.3 PAA|player/3451.html
+2026|All-Super League Teams|9|MIN|Vikings DEF|DEF, Jason|+47.0 PAA|player/MIN.html
+2026|All-Super League Teams|10|4984|Josh Allen|QB, Jesse|+63.3 PAA|player/4984.html
+2026|All-Super League Teams|11|8138|James Cook|RB, Nick|+74.8 PAA|player/8138.html
+2026|All-Super League Teams|12|8151|Kenneth Walker|RB, Beck / Zack|+68.1 PAA|player/8151.html
+2026|All-Super League Teams|13|7547|Amon-Ra St. Brown|WR, Beck / Zack|+70.9 PAA|player/7547.html
+2026|All-Super League Teams|14|7564|Ja'Marr Chase|WR, Sammy / Thomas|+64.5 PAA|player/7564.html
+2026|All-Super League Teams|15|11604|Brock Bowers|TE, Jesse|+71.0 PAA|player/11604.html
+2026|All-Super League Teams|16|9509|Bijan Robinson|RB, Jesse|+63.5 PAA|player/9509.html
+2026|All-Super League Teams|17|11786|Cam Little|K, Zack|+28.4 PAA|player/11786.html
+2026|All-Super League Teams|18|PIT|Steelers DEF|DEF, Ben|+40.5 PAA|player/PIT.html
