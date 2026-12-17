@@ -1575,12 +1575,19 @@ class Site:
             lg_ = lambda r: "".join(s_.logo(mrx_[m_], pre, "lg") for m_ in s_.aw_mgrs(aw, r) if m_ in mrx_)
             def _nv(v):
                 m_ = re.search(r"[-+]?\d+(?:\.\d+)?", v or ""); return (float(m_.group(0)), (v[m_.end():] or "").strip()) if m_ else (None, "")
-            marg = ""
-            if ru and not vote:                      # a vote isn't decided by the number shown, so no margin there
-                a_, ua = _nv(top["val"]); b_, _ = _nv(ru[0]["val"])
-                if a_ is not None and b_ is not None and a_ != b_ and len(ua.split()) <= 2:
-                    m0_ = re.search(r"\d+(?:\.(\d+))?", top["val"]); dp_ = len(m0_.group(1) or "") if m0_ else 1; gap_ = abs(a_ - b_)
-                    marg = f'<span class="awpm">{"Ahead" if live else "Won"} by {gap_:.{dp_}f}{(" " + E(ua.replace("+", ""))) if ua else ""}</span>'
+            def margin_(w_, r2_):                     # how far the winner finished ahead of 2nd, in the award's own terms
+                if vote:
+                    a_ = int(w_["val"]) if str(w_["val"]).isdigit() else None; b_ = int(r2_["val"]) if str(r2_["val"]).isdigit() else None
+                    return (a_ - b_, f"{a_ - b_} point{'' if a_ - b_ == 1 else 's'}") if a_ is not None and b_ is not None and a_ != b_ else None
+                a_, ua = _nv(w_["val"]); b_, _ = _nv(r2_["val"])
+                if a_ is None or b_ is None or a_ == b_: return None
+                m0_ = re.search(r"\d+(?:\.(\d+))?", w_["val"]); dp_ = len(m0_.group(1) or "") if m0_ else 1; gap_ = abs(a_ - b_)
+                if ua.startswith("%"): return gap_, f"{gap_:.{dp_}f} points of win chance"      # a comeback: percent against percent
+                u_ = ua.replace("+", "").strip(); u_ = u_ if len(u_.split()) <= 2 else ""
+                u_ = u_ or {"Steal of the Draft": "WAR", "Bust of the Draft": "WAR", "Game of the Year": "excitement"}.get(aw, "")
+                return gap_, f"{gap_:.{dp_}f}{(' ' + u_) if u_ else ''}"
+            mg0_ = margin_(top, ru[0]) if ru else None
+            marg = f'<span class="awpm">{"Ahead" if live else "Won"} by {E(mg0_[1])}</span>' if mg0_ and not vote else ""
             md_ = ["", "awg1", "awg2", "awg3"]
             ordn_ = lambda k: f'{k}{"st" if k % 10 == 1 and k % 100 != 11 else "nd" if k % 10 == 2 and k % 100 != 12 else "rd" if k % 10 == 3 and k % 100 != 13 else "th"}'
             def _sb(r):                              # a manager award's line under the name: his team name, not his name again
@@ -1666,7 +1673,7 @@ class Site:
                     up_ = _num(R_[0]["val"]) >= _num(R_[1]["val"])
                     v_ = _num(R_[0]["val"])
                     if hi_ is None or (v_ > hi_[0] if up_ else v_ < hi_[0]): hi_ = (v_, R_[0], x)
-                if hi_: facts.append(("Best mark", f'{lnk(hi_[1])}, {E(hi_[1]["val"])} ({hi_[2]})'))
+                if hi_: facts.append(("Record", f'{lnk(hi_[1])}, {E(hi_[1]["val"])} ({hi_[2]})'))
             info = '<aside class="awinfo"><h3>' + E(aw) + '</h3><dl>' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts) + '</dl></aside>'
             # every season: winner up front, the rest of the top 10 a tap away
             def season_row(y, rows, label=None, open_=False):
@@ -1737,9 +1744,19 @@ class Site:
                 lab = x + (" so far" if live and x == cur and not (vote and final) else " finalists" if live and x == cur else "")
                 return f'<div class="awhy"><h3>{E(lab)}</h3><ol>{head}</ol>' + (f'<details><summary>Show 6-{min(nshow, len(R_))}</summary><ol start="6">{rest}</ol></details>' if rest else "") + '</div>'
             hist_ = "".join(hyear(x) for x in allY)
+            mrows_ = []
+            for x in fin_y:
+                F__ = fin_rows(x) if vote else rowsY[x]
+                if vote: F__ = [dict(r, val=str(r.get("pts", ""))) for r in F__]
+                if len(F__) > 1:
+                    g_ = margin_(F__[0], F__[1])
+                    if g_: mrows_.append((g_[0], x, F__[0], F__[1], g_[1]))
+            margtab = s_.wtable(["Season", "Winner", "Runner-up", "Won by"], "".join(
+                f'<tr><td class="r">{x}</td><td>{lnk(w_)}</td><td>{lnk(r2_)}</td><td class="r" data-v="{g_:.4f}">{E(t_)}</td></tr>' for g_, x, w_, r2_, t_ in sorted(mrows_, key=lambda t: -t[0]))) if mrows_ else ""
             drop = lambda t_, line_, inner_: f'<details class="wdd"><summary>{E(t_)}</summary><div class="wddb"><p>{line_}</p>{inner_}</div></details>'
             sec_t = ('<section class="wsecs">'
                      + drop("List of winners", "Every season's winner." + (" Tap a column to sort." if len(fin_y) > 1 else ""), wintab)
+                     + (drop("Biggest winning margins", "How far each winner finished ahead of 2nd place, biggest first.", margtab) if margtab else "")
                      + drop("Award history", ("Each season's full vote: points, first-, second- and third-place votes, and every manager's ballot." if vote else "Each season's finish, top 5 first.") + (" The vote order is still being decided." if vote and live else ""), hist_)
                      + (drop("By manager", (f"Every manager's {aw} wins and players receiving votes, all time." if vote else "Every manager's wins and top-3 finishes, all time.") + (" Fleeced: times he was on the losing end of a top-3 heist." if aw == "Heist of the Year" else " Allowed: top-3 comebacks made against him." if aw == "Comeback of the Year" else "") + (" A player traded during a season counts for each manager he played for." if PW else "") + " Tap a column to sort.", mtab) if fin_y else "")
                      + (drop("By player", (f"Every player who has received an {aw} vote." if vote else "Every player who has finished in the top 3.") + " Tap a column to sort.", ptab) if ptab else "")
