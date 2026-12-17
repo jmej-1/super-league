@@ -7122,7 +7122,17 @@ class Site:
                 if not v and not r_on: continue
                 rows.append([w, r_on, st, v])
             if rows: out[i] = rows
-        cur = dict(n={i: [s.nm(i), s.pos(i)] for i in out}, r=out, reg=reg,
+        pl_ = []                                   # every scoring play a rostered player was part of: [week, team, player, points on the play, WPA, CPA, what happened, game]
+        try:
+            for X_ in (s_.play_impacts() or []):
+                w_, r_, o_, u_, _when, clk_, txt_, parts_, wpa_, cpa_ = X_[:10]
+                big_ = abs(wpa_ or 0) >= 0.02           # only plays that mattered carry their description; small ones keep the numbers alone (the file stays light)
+                for pid_, pts_ in parts_:
+                    if pid_ and pid_ != "0" and (abs(wpa_ or 0) >= 0.01 or abs(pts_) >= 3):
+                        pl_.append([w_, r_, pid_, round(pts_, 1), round(wpa_ or 0, 3), round(cpa_ or 0, 4), (str(clk_) + " " + str(txt_)).strip()[:70] if big_ else "", o_])
+                        out.setdefault(pid_, out.get(pid_, []))
+        except Exception: pl_ = []
+        cur = dict(n={i: [s.nm(i), s.pos(i)] for i in out}, r=out, reg=reg, pl=pl_,
                    tm={str(r): [s_.TN(r) if hasattr(s_, "TN") else s.M[r], s.M[r]] for r in s.R})
         Y = {yr: cur}
         hd = os.path.join(getattr(s, "ddir", "data"), "statlab_hist")

@@ -24,6 +24,9 @@ export const SLC = (function(){
     ['sw','Starter-level weeks','Fantasy',function(A){return g(A,'sw');},'i',0,'','Weeks he finished inside however many players at his position the league started that week (10 QBs, around 24 RBs with flex).'],
     ['swr','Starter-level rate','Fantasy',function(A){return dv(g(A,'sw'),A.rkn);},'p',0,'','Share of his games at a starter level for this league.'],
     ['par','PAR','Value',function(A){return g(A,'par');},'n',1,'s','Points above replacement in his starts.'],
+    ['ply_pts','Points on the play','Play',function(A){return A.ply_pts;},'n',2,'','Fantasy points the play was worth to him.'],
+    ['ply_wpa','Win probability added','Play',function(A){return A.ply_wpa;},'p',1,'','How much the play moved his team\'s chance to win that game.'],
+    ['ply_cpa','Championship probability added','Play',function(A){return A.ply_cpa;},'p',2,'','How much the play moved his team\'s title odds.'],
     ['war','WAR','Value',function(A){return g(A,'war');},'n',2,'s','Wins above replacement in his starts.'],
     ['paa','PAA','Value',function(A){return g(A,'paa');},'n',1,'s','Points above the average starter at his position, in his starts.'],
     ['wpa','WPA','Value',function(A){return g(A,'wpa');},'p',1,'s','Win probability his plays added in his starts.'],
@@ -105,8 +108,8 @@ export const SLC = (function(){
         if(scope==='st'&&!x[2]) return; if(tm&&(typeof tm==='object'?!tm[x[1]]:String(x[1])!==String(tm))) return; out.push(x); }); });
     return out; }
   function nmOf(d,id){ var y=Object.keys(d.y).sort().reverse(); for(var k=0;k<y.length;k++){ var n=d.y[y[k]].n[id]; if(n) return n; } return [id,'']; }
-  var ENC=[['a','a'],['b','b'],['m','mode'],['yr','yr'],['p','part'],['s','scope'],['pc','pace'],['sp','split'],['mn','min'],['c','col'],['lo','low'],['f','focus']];
-  function base(cur){ return {a:'ppg',b:'war',mode:'yr',yr:cur,wk:{},part:'all',scope:'st',pace:0,teams:{},split:0,pos:{},min:null,col:'pos',low:0,focus:''}; }
+  var ENC=[['u','unit'],['a','a'],['b','b'],['m','mode'],['yr','yr'],['p','part'],['s','scope'],['pc','pace'],['sp','split'],['mn','min'],['c','col'],['lo','low'],['f','focus']];
+  function base(cur){ return {unit:'pl',a:'ppg',b:'war',mode:'yr',yr:cur,wk:{},part:'all',scope:'st',pace:0,teams:{},split:0,pos:{},min:null,col:'pos',low:0,focus:''}; }
   // a chart's settings from the address: /statlab/a.ppg~b.war~...
   function dec(str,cur){ var ST=base(cur);
     (str||'').split('~').forEach(function(kv){ var i=kv.indexOf('.'); if(i<0) return; var k=kv.slice(0,i), v=kv.slice(i+1);
@@ -120,9 +123,18 @@ export const SLC = (function(){
   // every dot (or bar) on a chart: who, his two numbers, games, on pace or not
   function points(d,ST){ var ys=yrsOf(d), multi=ys.length>1, out=[], wk=ST.mode==='wks'?ST.wk:null, part=ST.mode==='wks'?'all':ST.part, tsel=Object.keys(ST.teams).length?ST.teams:null;
     var yl=ST.mode==='car'?[null]:ST.mode==='one'?ys:[ST.yr];
+    if(ST.unit==='play'){          // one dot per play: who made it, when, and what it was worth
+      var A1=SD(ST.a), B1=ST.b?SD(ST.b):null, P1=[];
+      ys.forEach(function(y){ if(ST.mode!=='car'&&ST.mode!=='one'&&y!==ST.yr) return; var Y=d.y[y], reg=Y.reg||14;
+        (Y.pl||[]).forEach(function(x,j){ var w=x[0]; if(wk&&!wk[w]) return; if(part==='reg'&&w>reg) return; if(part==='po'&&w<=reg) return; if(tsel&&!tsel[x[1]]) return;
+          var nm=nmOf(d,x[2]); if(Object.keys(ST.pos).length&&!ST.pos[nm[1]]) return;
+          var A={ply_pts:x[3],ply_wpa:x[4],ply_cpa:x[5]}, xv=A1.v(A), yv=B1?B1.v(A):0; if(xv==null||(B1&&yv==null)) return;
+          P1.push({id:x[2],yr:y,tm:String(x[1]),ntm:1,n:nm[0],lb:nm[0].split(' ').slice(-1)[0]+', Wk '+w+(multi?" '"+String(y).slice(2):''),p:nm[1],x:xv,y:yv,g:1,pd:0,play:x[6],u:'game/w'+w+'-'+Math.min(+x[1],+x[7])+'-'+Math.max(+x[1],+x[7])+'.html',w:w}); }); });
+      return {P:P1,paced:0,mn:1}; }
     yl.forEach(function(y){ var ids={}; ys.forEach(function(z){ if(y&&z!==y) return; for(var i in d.y[z].r) ids[i]=1; });
       Object.keys(ids).forEach(function(id){ var nm=nmOf(d,id); if(Object.keys(ST.pos).length&&!ST.pos[nm[1]]) return;
         var rows=rowsFor(d,id,y,wk,part,ST.scope,tsel); if(!rows.length) return;
+        if(ST.unit==='game'){ rows.forEach(function(x){ out.push({id:id,yr:y||null,tm:String(x[1]),rows:[x],nm:nm,w:x[0],ry:x[4]}); }); return; }      // one dot per game he played
         if(ST.split){ var by={}; rows.forEach(function(x){ (by[x[1]]=by[x[1]]||[]).push(x); }); Object.keys(by).forEach(function(r){ if(r!=='0'||!tsel) out.push({id:id,yr:y,tm:r,rows:by[r],nm:nm}); }); }
         else { var tc={}; rows.forEach(function(x){ if(x[1]) tc[x[1]]=(tc[x[1]]||0)+1; }); var top=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a];})[0]; out.push({id:id,yr:y,tm:top||'0',rows:rows,nm:nm,ntm:Object.keys(tc).length}); } }); });
     var A_=SD(ST.a), B_=ST.b?SD(ST.b):null, tm=teamsFor(d,ST), mn=ST.min||1, pace=ST.pace&&paceOK(ST), P=[], paced=0;
@@ -132,8 +144,8 @@ export const SLC = (function(){
       var pd=0, G=paceG(d,e.yr);
       if(pace&&n<G){ var f=G/n; if(A_.count){ xv*=f; pd=1; } if(B_&&B_.count){ yv*=f; pd=1; } }
       if(pd) paced++;
-      var lb=e.nm[0]+(ST.mode==='one'&&multi?" '"+String(e.yr).slice(2):'')+(ST.split&&e.tm!=='0'&&tm[e.tm]?' ('+tm[e.tm][1]+')':'');
-      P.push({id:e.id,yr:e.yr,tm:e.tm,ntm:e.ntm||1,n:e.nm[0],lb:lb,p:e.nm[1],x:xv,y:yv,g:n,pd:pd}); });
+      var lb=e.w!=null?e.nm[0].split(' ').slice(-1)[0]+', Wk '+e.w:e.nm[0]+(ST.mode==='one'&&multi?" '"+String(e.yr).slice(2):'')+(ST.split&&e.tm!=='0'&&tm[e.tm]?' ('+tm[e.tm][1]+')':'');
+      P.push({id:e.id,yr:e.yr,tm:e.tm,ntm:e.ntm||1,n:e.nm[0],lb:lb,p:e.nm[1],x:xv,y:yv,g:n,pd:pd,w:e.w}); });
     return {P:P, paced:paced, mn:mn}; }
   // the chart in words, for a link preview: "Points per game vs WAR" and "2026, Super League starts, RBs"
   function describe(d,ST){ var A_=SD(ST.a), B_=ST.b?SD(ST.b):null, tm=teamsFor(d,ST), t=Object.keys(ST.teams), p=Object.keys(ST.pos), pt=ST.part==='reg'?' regular season':ST.part==='po'?' playoffs':'';

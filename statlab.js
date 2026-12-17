@@ -184,9 +184,9 @@
   var AUTOPOS={Passing:'QB',Kicking:'K',Defense:'DEF'};
   var TCOL=['#0B1F44','#C9A227','#1E7B4A','#B03A2E','#3A6EA5','#8E44AD','#E67E22','#16A085','#7F8C8D','#D35480'];
 
-  var DEF_={a:'ppg',b:'war',mode:'yr',yr:null,wk:{},part:'all',scope:'st',pace:0,teams:{},split:0,pos:{},min:null,col:'pos',low:0,focus:''};
+  var DEF_={unit:'pl',a:'ppg',b:'war',mode:'yr',yr:null,wk:{},part:'all',scope:'st',pace:0,teams:{},split:0,pos:{},min:null,col:'pos',low:0,focus:''};
   var ST=JSON.parse(JSON.stringify(DEF_)), find='';
-  var ENC=[['a','a'],['b','b'],['m','mode'],['yr','yr'],['p','part'],['s','scope'],['pc','pace'],['sp','split'],['mn','min'],['c','col'],['lo','low'],['f','focus']];
+  var ENC=[['u','unit'],['a','a'],['b','b'],['m','mode'],['yr','yr'],['p','part'],['s','scope'],['pc','pace'],['sp','split'],['mn','min'],['c','col'],['lo','low'],['f','focus']];
   function enc(){ var a=[]; ENC.forEach(function(e){ var v=ST[e[1]]; if(v!=null&&String(v)!==String(DEF_[e[1]])) a.push(e[0]+'.'+v); });
     if(ST.mode==='wks') a.push('w.'+Object.keys(ST.wk).join('-'));
     if(Object.keys(ST.teams).length) a.push('t.'+Object.keys(ST.teams).join('-'));
@@ -221,21 +221,26 @@
     function games(){ return (ST.scope==='st'?'Super League starts':'every NFL game')+(ST.min?', '+ST.min+' or more':''); }
     function pill(k,l){ return '<button type="button" class="slp'+(OPEN===k?' on':'')+'" data-pop="'+k+'" aria-expanded="'+(OPEN===k)+'">'+esc(l)+'</button>'; }
     function sentence(){ var A_=SD(ST.a), B_=ST.b?SD(ST.b):null, t=tf();
-      sel('.slsent').innerHTML=(B_?'Compare '+pill('a',A_.label)+' with '+pill('b',B_.label):'Rank everyone by '+pill('a',A_.label))
-        +' '+t[0]+' '+pill('t',t[1]+(ST.pace&&paceOK()?', on pace':''))+', counting '+pill('g',games())+', for '+pill('w',who())+'.'
+      var U_={pl:'players',game:'single games',play:'single plays'}[ST.unit||'pl'];
+      sel('.slsent').innerHTML=(B_?'Compare '+pill('u',U_)+' by '+pill('a',A_.label)+' and '+pill('b',B_.label):'Rank '+pill('u',U_)+' by '+pill('a',A_.label))
+        +' '+t[0]+' '+pill('t',t[1]+(ST.pace&&paceOK()?', on pace':''))+(ST.unit==='play'?'':', counting '+pill('g',games()))+', for '+pill('w',who())+'.'
         +(B_?'':' <button type="button" class="slp2" data-pop="b">Compare with a second stat</button>'); }
 
     // ---------- the little panels that open under the sentence: one question each
     function chipsFor(slot){ var cur=slot==='a'?ST.a:ST.b, other=slot==='a'?ST.b:ST.a, g0=(SD(cur||other||'fp')||{group:'Fantasy'}).group, h='';
       if(slot==='b') h+='<div class="slchips" style="margin-bottom:10px"><button type="button" class="slchip" data-k=""'+(ST.b?'':' aria-pressed="true"')+'>No second stat: rank by '+esc(SD(ST.a).label)+'</button></div>';
-      h+='<div class="slseg slgt" data-k="grp">'+GROUPS.map(function(gr){ return '<button type="button" data-v="'+gr+'"'+(gr===g0?' aria-pressed="true"':'')+'>'+gr+'</button>'; }).join('')+'</div>';
-      GROUPS.forEach(function(gr){ var L=S.filter(function(s){ return s[2]===gr&&['sfp','spg'].indexOf(s[0])<0; }), tot=L.filter(function(s){ return s[6]!==''||CNT.indexOf(s[0])>=0; }), per=L.filter(function(s){ return s[6]!==''&&['fp','sfp'].indexOf(s[0])<0; }), rate=L.filter(function(s){ return s[6]===''&&CNT.indexOf(s[0])<0; });
+      var GR_=ST.unit==='play'?['Play']:GROUPS; if(ST.unit==='play') g0='Play';
+      h+='<div class="slseg slgt" data-k="grp">'+GR_.map(function(gr){ return '<button type="button" data-v="'+gr+'"'+(gr===g0?' aria-pressed="true"':'')+'>'+gr+'</button>'; }).join('')+'</div>';
+      GR_.forEach(function(gr){ var L=S.filter(function(s){ return s[2]===gr&&['sfp','spg'].indexOf(s[0])<0; }), tot=L.filter(function(s){ return s[6]!==''||CNT.indexOf(s[0])>=0; }), per=L.filter(function(s){ return s[6]!==''&&['fp','sfp'].indexOf(s[0])<0; }), rate=L.filter(function(s){ return s[6]===''&&CNT.indexOf(s[0])<0; });
         var chips=function(arr,pg){ return arr.map(function(s){ var k=s[0]+(pg?'-pg':''); return '<button type="button" class="slchip" data-k="'+k+'"'+(k===cur?' aria-pressed="true"':'')+(k===other?' disabled':'')+(s[7]?' data-t="'+esc(s[7])+'"':'')+'>'+esc(s[1])+'</button>'; }).join(''); };
         h+='<div class="slgp" data-g="'+gr+'"'+(gr===g0?'':' hidden')+'>'+(tot.length?'<h4>Totals</h4><div class="slchips">'+chips(tot)+'</div>':'')+(per.length?'<h4>Per game</h4><div class="slchips">'+chips(per,1)+'</div>':'')+(rate.length?'<h4>Rates and averages</h4><div class="slchips">'+chips(rate)+'</div>':'')+'</div>'; });
       return h+'<p class="sldesc">Point at a stat to see what it means.</p>'; }
     function seg2(k,opts,cur){ return '<div class="slseg" data-k="'+k+'">'+opts.map(function(o){ return '<button type="button" data-v="'+o[0]+'"'+(String(cur)===o[0]?' aria-pressed="true"':'')+'>'+esc(o[1])+'</button>'; }).join('')+'</div>'; }
     function panel(){ var P=sel('.slpanel'); if(!OPEN){ P.hidden=true; P.innerHTML=''; return; } var h='', tm=teamsFor();
       if(OPEN==='a'||OPEN==='b') h=chipsFor(OPEN);
+      if(OPEN==='u') h='<div class="slchips">'+[['pl','Players'],['game','Single games'],['play','Single plays']].map(function(o){ return '<button type="button" class="slchip" data-unit="'+o[0]+'"'+(o[0]===(ST.unit||'pl')?' aria-pressed="true"':'')+'>'+o[1]+'</button>'; }).join('')+'</div>'
+        +'<p class="sldesc">'+(ST.unit==='game'?'Every game a player played is its own dot: his best and worst weeks against everyone else\'s.':ST.unit==='play'?'Every scoring play by a rostered player: what it was worth in points, win chance and title odds.':'One dot per player (or player-season), everything he did added up.')+'</p>'
+        ;
       if(OPEN==='t'){ var m=ST.mode==='yr'?'yr:'+ST.yr:ST.mode;
         h='<div class="slchips">'+[['car','Career'],['one','Single seasons']].concat(ys.slice().reverse().map(function(y){ return ['yr:'+y,y]; })).concat([['wks','Pick weeks']]).map(function(o){ return '<button type="button" class="slchip" data-mode="'+o[0]+'"'+(o[0]===m?' aria-pressed="true"':'')+'>'+o[1]+'</button>'; }).join('')+'</div>'
           +'<p class="sldesc">'+(ST.mode==='car'?'Every season added up, one dot per player.':ST.mode==='one'?'Every player-season is its own dot, so a big year from any season can stand next to this one.':ST.mode==='wks'?'Any weeks you want from one season. Shift-click fills a range.':'Just this season.')+'</p>';
@@ -359,7 +364,7 @@
     function teamNote(N,arr,where){ var tm=teamsFor(), c={}; arr.forEach(function(p){ if(p.tm&&p.tm!=='0') c[p.tm]=(c[p.tm]||0)+1; }); var k=Object.keys(c).sort(function(a,b){return c[b]-c[a];});
       if(k.length&&c[k[0]]>=3&&tm[k[0]]) N.push('<b>'+esc(tm[k[0]][1])+'</b> has the most '+where+': '+c[k[0]]+' of '+arr.length+'.'); }
     function showTip(c,stick){ var p=PTS[+c.getAttribute('data-k')]; if(!p) return; var tp=sel('.sltip'), A_=SD(ST.a), B_=ST.b?SD(ST.b):null, tm=teamsFor();
-      tp.innerHTML='<b>'+esc(p.n)+'</b><small>'+p.p+(p.yr&&ST.mode!=='yr'?', '+p.yr:'')+(p.tm&&p.tm!=='0'&&tm[p.tm]?', '+esc(tm[p.tm][1]):'')+', '+p.g+' '+(ST.scope==='st'?'start':'game')+(p.g===1?'':'s')+(p.pd?', on pace':'')+'</small><br>'+(B_?esc(B_.label)+': '+F(ST.b,p.y)+'<br>':'')+esc(A_.label)+': '+F(ST.a,p.x);
+      tp.innerHTML='<b>'+esc(p.n)+'</b><small>'+p.p+(p.yr&&ST.mode!=='yr'?', '+p.yr:'')+(p.tm&&p.tm!=='0'&&tm[p.tm]?', '+esc(tm[p.tm][1]):'')+(p.w!=null?', Week '+p.w:', '+p.g+' '+(ST.scope==='st'?'start':'game')+(p.g===1?'':'s'))+(p.pd?', on pace':'')+'</small>'+(p.play?'<small style="display:block;margin-top:3px;font-style:italic">'+esc(p.play)+'</small>':'')+'<br>'+(B_?esc(B_.label)+': '+F(ST.b,p.y)+'<br>':'')+esc(A_.label)+': '+F(ST.a,p.x);
       if(stick&&B_){ var kk=p.id+'|'+(p.yr||'')+'|'+(p.tm||''), on_=(box._shown||{})[kk]; tp.innerHTML+='<div class="sltipb"><button type="button" data-open="'+c.getAttribute('data-k')+'">Open his page</button><button type="button" data-pin="'+c.getAttribute('data-k')+'">'+(on_?'Hide name':'Show name')+'</button></div>'; }
       tp.classList.toggle('stuck',!!stick);
       tp.hidden=false; var bb=sel('.slchart').getBoundingClientRect(), cb=c.getBoundingClientRect(), x=cb.left-bb.left+(B_?cb.width/2:Math.min(cb.width,200)), y=cb.top-bb.top;
@@ -388,7 +393,7 @@
         if(!ST.b){ if(matchMedia('(hover: none)').matches&&tapped!==c){ tapped=c; showTip(c); return; } location.hash='#/player/'+p.id+(p.yr?'/'+p.yr:''); return; }
         if(STK===c.getAttribute('data-k')){ location.hash='#/player/'+p.id+(p.yr?'/'+p.yr:''); return; }
         STK=c.getAttribute('data-k'); showTip(c,1); return; }
-      if(b&&b.hasAttribute('data-open')){ var po=PTS[+b.getAttribute('data-open')]; if(po) location.hash='#/player/'+po.id+(po.yr?'/'+po.yr:''); return; }
+      if(b&&b.hasAttribute('data-open')){ var po=PTS[+b.getAttribute('data-open')]; if(po) location.hash=po.u?'#/'+po.u.replace(/\.html$/,''):'#/player/'+po.id+(po.yr?'/'+po.yr:''); return; }
       if(b&&b.hasAttribute('data-pin')){ var pp=PTS[+b.getAttribute('data-pin')]; if(!pp) return; var kp=pp.id+'|'+(pp.yr||'')+'|'+(pp.tm||''); box._pin=box._pin||{}; box._hide=box._hide||{};
         if((box._shown||{})[kp]){ delete box._pin[kp]; box._hide[kp]=1; } else { delete box._hide[kp]; box._pin[kp]=1; }
         var keep=b.getAttribute('data-pin'); draw(); var c2=sel('.slsvg .pt[data-k="'+keep+'"]'); if(c2){ STK=keep; showTip(c2,1); } return; }
@@ -407,6 +412,9 @@
       if(b.classList.contains('slchip')&&b.hasAttribute('data-k')){ var k2=b.getAttribute('data-k');
         if(OPEN==='a'){ ST.a=k2; if(ST.b===k2) ST.b=''; } else ST.b=k2;
         if(onlyAll(k2)) ST.scope='all'; OPEN=null; box._all=0; panel(); draw(); return; }
+      if(b.hasAttribute('data-unit')){ var un=b.getAttribute('data-unit'), wasP=ST.unit==='play'; ST.unit=un;
+        if(un==='play'&&!/^ply_/.test(ST.a)){ ST.a='ply_wpa'; ST.b=''; } else if(un!=='play'&&wasP){ ST.a='fp'; ST.b=''; }
+        if(un==='game'&&/-pg$/.test(ST.a)) ST.a=ST.a.replace(/-pg$/,''); OPEN=null; box._all=0; panel(); draw(); return; }
       if(b.hasAttribute('data-mode')){ var m=b.getAttribute('data-mode'); if(m.indexOf('yr:')===0){ ST.mode='yr'; ST.yr=m.slice(3); } else ST.mode=m;
         if(m==='wks'&&!Object.keys(ST.wk).length) weeksOf(d,ST.yr).forEach(function(w){ ST.wk[w]=1; }); if(!paceOK()) ST.pace=0;
         var tm2=teamsFor(); Object.keys(ST.teams).forEach(function(r){ if(!tm2[r]) delete ST.teams[r]; }); panel(); draw(); return; }
