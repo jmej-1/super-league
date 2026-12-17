@@ -640,7 +640,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .awbname{font:800 clamp(34px,5vw,58px)/.98 var(--disp);color:#fff;text-decoration:none;display:block}.awbname:hover{text-decoration:underline}
 .awbsub{margin-top:8px;color:#C9D2E3;font-size:14.5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.awbml{display:inline-flex;gap:4px}.awbml .lg{width:22px;height:22px}
 .awbv{text-align:right}.awbv b{display:block;font:800 clamp(28px,3.4vw,40px)/1 var(--disp);color:#E8C55A;white-space:nowrap}.awbv .awpm{color:#C9D2E3;margin-top:6px}
-.awrus{background:#fff;padding:4px 22px 8px}.awrus .awpr:first-child{border-top:0}
+.aslban{margin-bottom:16px}.aslbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:16px;position:relative}.aslb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:10px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none}.aslb:hover{background:rgba(255,255,255,.12)}.aslbp{font:800 12px var(--disp);color:#E8C55A}.aslb .awsn{width:40px;height:40px;margin:0}.aslb b{font:800 15px var(--disp);text-align:center;line-height:1.05}.awrus{background:#fff;padding:4px 22px 8px}.awrus .awpr:first-child{border-top:0}
 .awpl .awrn{width:26px;height:26px;margin:0;vertical-align:0}
 @media(max-width:600px){.awbm{grid-template-columns:auto 1fr}.awbv{grid-column:1/-1;text-align:left;display:flex;gap:12px;align-items:baseline}.awbm .awbn{width:64px;height:64px}.awbl .lg{width:56px;height:56px}.awbtro{width:150px;height:150px}}
 .awpod{background:#fff;border-top:4px solid var(--flag);padding:20px 22px 14px;box-shadow:0 1px 0 var(--rule);display:flex;flex-direction:column}
@@ -1432,6 +1432,13 @@ class Site:
         "Game of the Year": "Excitement score", "Comeback of the Year": "Lowest win chance overcome", "Luckiest Manager": "Actual wins over deserved wins",
         "Unluckiest Manager": "Actual wins under deserved wins", "Benchwarmer of the Year": "Wins he'd have added if started"}
 
+    AW_UNIT = {          # the List of winners' number column, named for what the number is
+        "MVP": "Points", "Championship MVP": "PAA", "Rookie of the Year": "PAR", "Undrafted Player of the Year": "PAR", "Sixth Man of the Year": "PAA",
+        "Most Efficient Player": "PAA per start", "Benchwarmer of the Year": "Wins", "Manager of the Year": "Points gained", "GM of the Year": "Wins added",
+        "Executive of the Year": "Wins added", "Waiver King of the Year": "Wins added", "Best Draft": "Draft grade", "Steal of the Draft": "Pick grade",
+        "Bust of the Draft": "Pick grade", "Heist of the Year": "Wins gained", "Pickup of the Year": "Wins added", "Worst Drop of the Year": "Wins lost",
+        "Game of the Year": "Excitement", "Comeback of the Year": "Low win chance", "Luckiest Manager": "Wins over deserved", "Unluckiest Manager": "Wins under deserved"}
+
     AW_SHORT = {          # only where the name doesn't already say it, and then what it measures
         "Most Efficient Player": "PAA per start", "Sixth Man of the Year": "Started half or fewer games",
         "Benchwarmer of the Year": "Wins he'd have added if started", "Manager of the Year": "Start/sit calls vs projections",
@@ -1514,7 +1521,7 @@ class Site:
         W_ = dict(l.rstrip("\n").split("|", 1) for l in open(wpath) if "|" in l) if os.path.exists(wpath) else {}
         names = list(dict.fromkeys([a for _, L in s_.AW_GROUPS for a in L] + list(D) + list(H)))
         lnk = lambda r: f'<a href="{pre}{r["link"]}">{E(r["name"])}</a>'
-        TNM = sorted({(s_.TN(r_), s_.M[r_]) for r_ in s.R if s_.TN(r_) != s_.M[r_]}, key=lambda x: -len(x[0]))
+        TNM = sorted({(s_.TN(r_), s_.M[r_]) for r_ in s.R if s_.TN(r_) != s_.M[r_]} | {(o_, s_.M[rr_]) for _ts, rr_, o_, _n in s_.name_hist() if o_ and rr_ in s_.M}, key=lambda x: -len(x[0]))
         def mz(t):                                       # team names in a line become the managers' names
             for tn_, mn_ in TNM: t = re.sub(r"(?<![\w&])" + re.escape(tn_) + r"(?![\w])", mn_, t)
             return t
@@ -1593,7 +1600,7 @@ class Site:
                     f'<div class="awbm">{nflg_(top, "awbn") or ("<span class=awbl>" + lg_(top) + "</span>" if lg_(top) else "")}'
                     f'<div class="awbt"><a class="awbname" href="{pre}{top["link"]}">{E(top["name"])}</a>'
                     f'<div class="awbsub">{E(tsub_)}{("<span class=awbml>" + lg_(top) + "</span>") if nflg_(top, "x") and lg_(top) else ""}</div></div>'
-                    f'<div class="awbv"><b>{E(top["val"])}</b>' + (f'<span class="awpm">points · {top["vf"]} first-place vote{"" if top["vf"] == 1 else "s"}</span>' if "vf" in top else marg) + '</div></div></div>')
+                    f'<div class="awbv"><b>{E(top["val"])}</b>' + (f'<span class="awpm">{top["vf"]} first-place vote{"" if top["vf"] == 1 else "s"}</span>' if "vf" in top else marg) + '</div></div></div>')
             rline = lambda k, r: (f'<div class="awpr {md_[k] if k < 4 else ""}"><span class="awpk">{k}</span><span class="awpl">{nflg_(r, "awrn")}{lg_(r)}</span><span class="awpn"><a href="{pre}{r["link"]}">{E(r["name"])}</a>'
                                   + (f'<small>{E(r["sub"])}</small>' if r["sub"] else "") + f'</span><span class="awpv">{E(r["val"])}</span></div>')
             feat = (f'<div class="awpod2">{win_}' + (f'<div class="awrus">{"".join(rline(k, r) for k, r in enumerate(ru, 2))}</div>' if ru else "") + '</div>')
@@ -1683,19 +1690,20 @@ class Site:
             fin_y = [x for x in allY if not (live and x == cur)]
             allM = sorted(set(s_.M.values()) | set(MP), key=lambda m_: (-MP[m_][1], -sum(MP[m_].values()), m_))
             opp_ = aw in ("Heist of the Year", "Comeback of the Year")
-            mtab = s_.wtable(["Manager", "Wins", "2nd", "3rd", "Got votes" if vote else "Top 3"] + (["Points"] if vote else []) + (["Fleeced" if aw == "Heist of the Year" else "Allowed"] if opp_ else []) + ["Won in"],
+            mtab = s_.wtable(["Manager", "Wins", "2nd", "3rd", "Receiving votes" if vote else "Top 3"] + (["Points"] if vote else []) + (["Fleeced" if aw == "Heist of the Year" else "Allowed"] if opp_ else []) + ["Won in"],
                              "".join(f'<tr><td>{mcell(m_)}</td><td class="r"><b>{MP[m_][1]}</b></td><td class="r">{MP[m_][2]}</td><td class="r">{MP[m_][3]}</td><td class="r">{sum(MP[m_].values())}</td>'
                                      + (f'<td class="r">{VPm[m_]}</td>' if vote else "")
                                      + (f'<td class="r">{OPP[m_]}</td>' if opp_ else "")
                                      + f'<td>{", ".join(x for x in fin_y if any(r["place"] == 1 and m_ in s_.aw_mgrs(aw, r) for r in rowsY[x][:1]))}</td></tr>' for m_ in sorted(set(allM) | set(OPP), key=lambda m_: (-MP[m_][1], -VPm[m_], -MP[m_][2], -sum(MP[m_].values()), m_))))
             postab = s_.wtable(["Position", "Wins", "2nd", "3rd", "Top 3"], "".join(f'<tr><td>{E(p_)}</td><td class="r"><b>{c[1]}</b></td><td class="r">{c[2]}</td><td class="r">{c[3]}</td><td class="r">{sum(c.values())}</td></tr>'
                                                                        for p_, c in sorted(POS_.items(), key=lambda kv: (-kv[1][1], -sum(kv[1].values()))))) if POS_ else ""
-            ptab = s_.wtable(["Player", "Wins", "2nd", "3rd", "Got votes" if vote else "Top 3"] + (["Points"] if vote else []) + ["Seasons", "Managers"],
+            ptab = s_.wtable(["Player", "Wins", "2nd", "3rd", "Receiving votes" if vote else "Top 3"] + (["Points"] if vote else []) + ["Seasons", "Managers"],
                              "".join(f'<tr><td><a href="{pre}{q_["r"]["link"]}">{E(re.sub(r"^.*? (?:added|cut) (?:(?:QB|RB|WR|TE|K) )?", "", q_["r"]["name"]).replace(" (R)", ""))}</a></td><td class="r"><b>{q_["c"][1]}</b></td><td class="r">{q_["c"][2]}</td><td class="r">{q_["c"][3]}</td><td class="r">{sum(q_["c"].values())}</td>'
                                      + (f'<td class="r">{VPp[q_["r"]["link"]]}</td>' if vote else "") +
                                      f'<td>{", ".join(sorted(q_["yrs"]))}</td><td>{E(" / ".join(sorted(q_["mg"])))}</td></tr>' for q_ in sorted(PW.values(), key=lambda q_: (-q_["c"][1], -VPp[q_["r"]["link"]], -q_["c"][2], -sum(q_["c"].values()), q_["r"]["name"])))) if PW else ""
-            wintab = s_.wtable(["Season", "Winner", "Manager", "Mark"], "".join(
-                f'<tr><td class="r">{x}</td><td>{lnk(rowsY[x][0])}</td><td>{E(" / ".join(s_.aw_mgrs(aw, rowsY[x][0])))}</td><td>{E(rowsY[x][0]["val"])}</td></tr>' for x in fin_y if rowsY[x]))
+            num_ = lambda v: (re.search(r"[-+]?\d[\d,]*(?:\.\d+)?%?", v or "") or re.search(r".*", v or "")).group(0)
+            wintab = s_.wtable(["Season", "Winner", "Manager", s_.AW_UNIT.get(aw, "Result")], "".join(
+                f'<tr><td class="r">{x}</td><td>{lnk(rowsY[x][0])}</td><td>{E(" / ".join(s_.aw_mgrs(aw, rowsY[x][0])))}</td><td class="r">{E(num_(rowsY[x][0]["val"]))}</td></tr>' for x in fin_y if rowsY[x]))
             def hyear_vote(x):
                 R_ = rowsY[x]; B_ = s_.mvp_ballots().get(x, [])
                 if live and x == cur: return None
@@ -1753,7 +1761,7 @@ class Site:
             out["award/list-of-award-winners.html"] = ("List of award winners",
                 (f'<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="{pre}awards.html">Awards</a></p>'
                  f'<h1>List of award winners</h1><p class="awlede">Every Super League award, every season.</p></div></section>'),
-                f'<main class="wrap awpg">{s_.wtable(["Season", "Award", "Group", "Winner", "Manager", "Mark"], "".join(aw_rows))}'
+                f'<main class="wrap awpg">{s_.wtable(["Season", "Award", "Group", "Winner", "Manager", "Result"], "".join(aw_rows))}'
                 + s_.aw_navbox(pre) + '</main>')
         # one list page per group, wiki style: every award in it, what it measures, and who holds it
         for g_, L_ in s_.AW_GROUPS:
@@ -1846,7 +1854,16 @@ class Site:
             two = len(rows) > n
             t1 = s_.asl_chart(rows[:n], pre, True); t2 = s_.asl_chart(rows[n:2 * n], pre, True) if two else ""
             return f'<div class="aslcard"><h3>{E(label)} All-Super League 1st Team</h3>{t1}</div>' + (f'<div class="aslcard" style="margin-top:16px;border-top-color:#B8C2D6"><h3>{E(label)} All-Super League 2nd Team</h3>{t2}</div>' if two else "")
+        def banner(y, rows):                         # the grand top: the year and the award, then the 1st Team as nine badges
+            def nl_(r):
+                i_ = r["link"].split("/")[-1].split(".")[0]; t_ = i_ if not i_.isdigit() else (s.PL.get(i_, {}) or {}).get("team")
+                return f'<i class="nfl awsn N{t_}" role="img" aria-label="{t_}"></i>' if t_ in NFL_NICK else ""
+            cells = "".join(f'<a class="aslb" href="{pre}{r["link"]}"><span class="aslbp">{E(lu[k])}</span>{nl_(r)}<b>{E(r["name"].replace(" (R)", "").split(" ")[-1] if r["name"].split(" ")[-1] != "DEF" else r["name"])}</b></a>'
+                            for k, r in enumerate(rows[:n]) if r["id"] != "0")
+            return (f'<div class="awban aslban"><svg class="awbtro" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v2h2v2a3 3 0 0 1-3 3h-.2A3.5 3.5 0 0 1 9 10.9V12h2v2H5v-2h2v-1.1A3.5 3.5 0 0 1 5.2 9H5a3 3 0 0 1-3-3V4h2zm0 3H3v1a1.5 1.5 0 0 0 1 1.4zm8 0v2.4A1.5 1.5 0 0 0 13 6V5z" fill="currentColor"/></svg>'
+                    f'<div class="awbk">{E(y)} All-Super League</div><div class="awbtag">{"If the season ended today" if live else "1st Team"}</div><div class="aslbs">{cells}</div></div>')
         main = []
+        main.append(banner(cur if live else (yrs[0] if yrs else cur), d["rows"] if live else (hy[yrs[0]] if yrs else [])))
         if live: main.append(f'<p class="awhint">If the season ended today, through Week {s.last}.</p>' + season(cur, d["rows"], cur))
         elif yrs: main.append(season(yrs[0], hy[yrs[0]], yrs[0]))
         # fact box: most first-team selections, and whose rosters they came from
