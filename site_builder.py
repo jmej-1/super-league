@@ -595,7 +595,15 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .asltb.big td{padding:11px 8px}.asltb.big .aslk{font-size:18px}.asltb.big a b{font-size:16.5px}
 .aslcard{background:#fff;border-top:4px solid var(--flag);padding:18px 20px 14px}
 .aslcard h3{font:800 26px/1.1 var(--disp);margin:0 0 10px}
-.ag.aglu{grid-column:1/-1}.aglul{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 14px;margin-top:6px}.aglul i{font-style:normal;font-weight:700;display:flex;gap:8px;align-items:baseline}.aglul em{font:800 13px var(--disp);font-style:normal;color:#B8C2D6;width:34px}
+.agw{display:flex;flex-direction:column;text-decoration:none;color:inherit;min-width:0}
+.agw .ag{border-radius:12px 12px 0 0}.agw .ag:only-child{border-radius:12px}
+.agw:hover .ag{background:#13244d}
+.agru{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--rule);border-top:0;border-radius:0 0 12px 12px;padding:7px 14px 8px}
+.agru i{font:italic 500 13.5px/1.35 var(--body);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agru i b{font-style:normal;font-weight:700;color:var(--mute);margin-right:3px}
+.agw.aglu{grid-column:1/-1}.agw.aglu .ag{border-radius:12px}
+.agt2{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15)}.agt2>span{color:#DDE3EE!important}
+.aglul{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 14px;margin-top:6px}.aglul i{font-style:normal;font-weight:700;display:flex;gap:8px;align-items:baseline}.aglul em{font:800 13px var(--disp);font-style:normal;color:#B8C2D6;width:34px}
 .asltop{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;margin-top:30px;align-items:start}
 .aslf{background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 40%),repeating-linear-gradient(180deg,transparent 0 46px,rgba(255,255,255,.07) 46px 48px),#123A2A;border-radius:14px;padding:16px 16px 18px;margin-bottom:16px;position:relative;box-shadow:inset 0 0 0 3px rgba(255,255,255,.08)}
 .aslf.asl1{box-shadow:inset 0 0 0 3px #C9A227}
@@ -1580,17 +1588,23 @@ class Site:
         for g, L in s_.AW_GROUPS:
             for aw in L:
                 hy = H.get(aw, {})
-                if aw == "All-Super League Teams" and y in hy and hy[y]:          # a whole lineup, not one winner: its own wide tile, all nine, at the end
-                    lu_g = _lst(s.L.get("lineup", "QB,RB,RB,WR,WR,TE,FLEX,K,DEF"))
-                    asl_g = (f'<a class="ag aglu" href="{pre}award/all-super-league-teams.html"><span>All-Super League 1st Team</span><div class="aglul">'
-                             + "".join(f'<i><em>{E(lu_g[k])}</em>{E(r["name"])}</i>' for k, r in enumerate(hy[y][:len(lu_g)]) if r["id"] != "0") + '</div></a>')
+                if aw == "All-Super League Teams" and y in hy and hy[y]:          # a whole lineup, not one winner: its own wide tile, both teams, at the end
+                    lu_g = _lst(s.L.get("lineup", "QB,RB,RB,WR,WR,TE,FLEX,K,DEF")); n_g = len(lu_g)
+                    def team_(rr, lab): return (f'<span>{E(lab)}</span><div class="aglul">' + "".join(f'<i><em>{E(lu_g[k])}</em>{E(r["name"])}</i>' for k, r in enumerate(rr[:n_g]) if r["id"] != "0") + '</div>')
+                    asl_g = (f'<div class="agw aglu"><a class="ag" href="{pre}award/all-super-league-teams.html">{team_(hy[y][:n_g], "All-Super League 1st Team")}'
+                             + (f'<div class="agt2">{team_(hy[y][n_g:2 * n_g], "2nd Team")}</div>' if len(hy[y]) > n_g else "") + '</a></div>')
                     continue
-                if y in hy and hy[y]:
-                    w_ = hy[y][0]; glance.append(f'<a class="ag" href="#" onclick="var e=this.closest(`.aw-yr`).querySelector(`#aw-{re.sub(r"[^a-z0-9]+", "-", aw.lower()).strip("-")}`);if(e){{var sc=e.closest(`.aw-cat`);if(sc&&sc.hidden){{var b=this.closest(`.aw-yr`).querySelector(`.aw-tabs button[data-g=${{sc.dataset.g}}]`);if(b)b.click()}}e.scrollIntoView({{behavior:`smooth`}})}}return false"><span>{E(aw)}</span><b>{E(w_["name"])}</b><small>{E(w_["sub"])}</small></a>')
+                url_ = f"{pre}award/{s_.aw_slug(aw)}.html"
+                if y in hy and hy[y]:          # the winner on the card, the next two underneath; the whole thing opens the award's page
+                    w_ = hy[y][0]; ru_ = [r for r in hy[y][1:3]]
+                    sub_ = "".join(f'<i><b>{k}.</b> {E(r["name"])}</i>' for k, r in enumerate(ru_, 2))
+                    glance.append(f'<a class="agw" href="{url_}"><span class="ag"><span>{E(aw)}</span><b>{E(w_["name"])}</b><small>{E(w_["sub"])}</small></span>'
+                                  + (f'<span class="agru">{sub_}</span>' if ru_ else ('<span class="agru"><i>Full vote order to come</i></span>' if aw == "MVP" else "")) + '</a>')
                 elif aw == "MVP" and final and (D.get(aw) or {}).get("rows"):
-                    glance.append(f'<a class="ag pend" href="#" onclick="var e=this.closest(`.aw-yr`).querySelector(`#aw-mvp`);if(e){{var sc=e.closest(`.aw-cat`);if(sc&&sc.hidden){{var b=this.closest(`.aw-yr`).querySelector(`.aw-tabs button[data-g=${{sc.dataset.g}}]`);if(b)b.click()}}e.scrollIntoView({{behavior:`smooth`}})}}return false"><span>MVP</span><b>Voting</b><small>{len(D[aw]["rows"])} finalists</small></a>')
+                    glance.append(f'<a class="agw" href="{url_}"><span class="ag pend"><span>MVP</span><b>Voting</b><small>{len(D[aw]["rows"])} finalists</small></span></a>')
         if asl_g: glance.append(asl_g)
         out = (f'<section class="aw-g"><h2>{y} winners</h2><div class="ags">{"".join(glance)}</div></section>' if glance else "")
+        if glance and final: return out          # decided: the winners are the page (every award's full standings is a tap away)
         seen = set()
         for g, L in s_.AW_GROUPS:
             cards = "".join(slot(a) for a in L); seen |= set(L)
