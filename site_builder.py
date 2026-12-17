@@ -3715,7 +3715,7 @@ class Site:
                             if x_["place"] <= nlu_: s_._paw.setdefault(x_["id"], []).append([y_, aw_])
                             else: s_._pru.setdefault(x_["id"], []).append([y_, "All-Super League 2nd team", 2, (x_["val"] + " " + x_["sub"]).strip()])
                         continue
-                    if rr_ and aw_ in ("Pickup of the Year", "Worst Drop of the Year"):      # a move award counts for the manager and the player both
+                    if rr_ and aw_ == "Pickup of the Year":      # a pickup counts for the manager and the player both (a worst drop stays the manager's alone)
                         for x_ in rr_[:3]:
                             if not x_["link"].startswith("player/"): continue
                             pid_ = x_["link"].split("/")[-1][:-5]
