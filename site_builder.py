@@ -628,7 +628,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .aslc b{font:800 19px/1.05 var(--disp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .aslc small{font:500 12.5px var(--body);color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .aslc em{font:700 13px var(--body);font-style:normal;color:#1E7B4A;margin-top:2px}
-.aslpast{padding:12px;background:#fff}.nrost{font-size:18px;color:var(--mute);margin:22px 0 6px}
+.aslpast{padding:12px;background:#fff}.awpg>.wtw{margin-top:22px}.nrost{font-size:18px;color:var(--mute);margin:22px 0 6px}
 .wsecs{margin-top:26px}.wdd{margin:0 0 6px}.wdd>summary{cursor:pointer;padding:12px 0 6px;font:800 24px/1.15 var(--disp);color:var(--ink);list-style:none;display:flex;align-items:center;gap:10px;border-bottom:1px solid #a2a9b1}
 .wdd>summary::-webkit-details-marker{display:none}.wdd>summary::before{content:"";width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid #54595d;transform:rotate(-90deg);transition:transform .15s}.wdd[open]>summary::before{transform:none}
 .wddb{padding:12px 0 18px}.wddb>p{margin:0 0 10px;font-size:14px;color:var(--mute)}.wtw{overflow-x:auto}
