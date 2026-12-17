@@ -7514,10 +7514,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var ru=RU.length?RU.length+' runner-up':'', mini=nAw?'<b>'+nAw+'</b><small>'+['award'+(nAw>1?'s':'')+(ru?',':'')].concat(ru?[ru+(mv.length?',':'')]:[]).join(' ')+(mv.length?(ru?' ':', ')+mv.join(', '):'')+'</small>'
         :RU.length?'<b>'+RU.length+'</b><small>runner-up'+(mv.length?', '+mv.join(', '):'')+'</small>':'<small>'+mv.join(', ')+'</small>';
       hs+='<div class="hhon"><div class="hrkl">Honors</div>'+hon+'<a class="hmini" href="#/races">'+mini+'</a></div>'; }
-    // gold ring: the big honors only (title, Championship MVP, MVP, All-Super League first team, Rookie of the Year), and only for a year:
+    // gold ring: any award winner, and only for a year:
     // on a season page, if he won one that season; on his career page, if he won one this season or last. Win again and it comes back.
-    var RING=["Champion","Championship MVP","MVP","All-Super League","Rookie of the Year"];
-    var ringYrs=(PAW[id]||[]).filter(function(x){ return RING.indexOf(x[1])>=0; }).map(function(x){ return +x[0]; });
+    var ringYrs=(PAW[id]||[]).map(function(x){ return +x[0]; });      // every award he won (gold chips), All-Super League first team included
     var ring=yr?ringYrs.indexOf(+yr)>=0:ringYrs.some(function(y){ return y>=(+YR)-1; });
     var tier=ring?' ptier1':(WO_&&WO_<=25)?' ptier2':(WT_<0?' ptier0':'');
     var gl=WO_?Math.max(0,1-(WO_-1)/30):0;      // the glow is the player rank: brightest at #1, fading down the list, gone past #30
