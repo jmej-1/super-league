@@ -640,7 +640,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .awbname{font:800 clamp(34px,5vw,58px)/.98 var(--disp);color:#fff;text-decoration:none;display:block}.awbname:hover{text-decoration:underline}
 .awbsub{margin-top:8px;color:#C9D2E3;font-size:14.5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.awbml{display:inline-flex;gap:4px}.awbml .lg{width:22px;height:22px}
 .awbv{text-align:right}.awbv b{display:block;font:800 clamp(28px,3.4vw,40px)/1 var(--disp);color:#E8C55A;white-space:nowrap}.awbv .awpm{color:#C9D2E3;margin-top:6px}
-.aslban{margin-bottom:16px}.aslbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:16px;position:relative}.aslb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:10px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none}.aslb:hover{background:rgba(255,255,255,.12)}.aslbp{font:800 12px var(--disp);color:#E8C55A}.aslb .awsn{width:40px;height:40px;margin:0}.aslb b{font:800 15px var(--disp);text-align:center;line-height:1.05}.awrus{background:#fff;padding:4px 22px 8px}.awrus .awpr:first-child{border-top:0}
+.aslban{margin-bottom:16px}.nflhd{display:flex;align-items:center;gap:20px}.nflhd .nflbig{width:110px;height:110px;margin:0;flex:none;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}.nflnev{columns:3 220px;margin:0;padding:0;list-style:none}.nflnev li{padding:3px 0;break-inside:avoid}.nflnev a{color:#3366cc;text-decoration:none}.nflnev small{color:var(--mute)}@media(max-width:600px){.nflhd .nflbig{width:70px;height:70px}}.aslbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:16px;position:relative}.aslb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:10px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none}.aslb:hover{background:rgba(255,255,255,.12)}.aslbp{font:800 12px var(--disp);color:#E8C55A}.aslb .awsn{width:40px;height:40px;margin:0}.aslb b{font:800 15px var(--disp);text-align:center;line-height:1.05}.awrus{background:#fff;padding:4px 22px 8px}.awrus .awpr:first-child{border-top:0}
 .awpl .awrn{width:26px;height:26px;margin:0;vertical-align:0}
 @media(max-width:600px){.awbm{grid-template-columns:auto 1fr}.awbv{grid-column:1/-1;text-align:left;display:flex;gap:12px;align-items:baseline}.awbm .awbn{width:64px;height:64px}.awbl .lg{width:56px;height:56px}.awbtro{width:150px;height:150px}}
 .awpod{background:#fff;border-top:4px solid var(--flag);padding:20px 22px 14px;box-shadow:0 1px 0 var(--rule);display:flex;flex-direction:column}
@@ -7764,12 +7764,14 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   function renderNFL(ab, sub){
     if(!ab||!NFLN[ab]) return renderNFLAll(ab);
     var el=document.getElementById('nv'), full=(NFLN[ab]||ab), YRS={};
-    Object.keys(PD).forEach(function(i){ Object.keys(PD[i].sea).forEach(function(y){ YRS[y]=1; }); });
+    Object.keys(PD).forEach(function(i){ if(PD[i].nr) return; Object.keys(PD[i].sea).forEach(function(y){ YRS[y]=1; }); });
     var yrs=Object.keys(YRS).sort().reverse(), m=/^(\\d{4}|all)?-?(\\w+)?$/.exec(sub||'')||[], yr=m[1]||'all', tab=m[2]||'players';
-    if(yr!=='all'&&!YRS[yr]) yr='all'; if(['players','weekly','teams'].indexOf(tab)<0) tab='players';
+    if(yr!=='all'&&!YRS[yr]) yr='all'; if(['players','weekly','teams','never'].indexOf(tab)<0) tab='players';
     var useY=function(y){ return yr==='all'||y===yr; };
     var inTeam=function(d,y){ var S=d.sea[y]; return S&&((S.nt||[]).indexOf(ab)>=0||(!(S.nt||[]).length&&d.t===ab)); };
-    var ids=Object.keys(PD).filter(function(i){ return Object.keys(PD[i].sea).some(function(y){ return useY(y)&&inTeam(PD[i],y); }); });
+    var wasOn=function(d){ return !d.nr&&Object.keys(d.sea).some(function(y){ return (d.sea[y].w||[]).some(function(q){ return q[1]; }); }); };      // on a Super League roster for at least one full week
+    var all_=Object.keys(PD).filter(function(i){ return Object.keys(PD[i].sea).some(function(y){ return useY(y)&&inTeam(PD[i],y); }); });
+    var ids=all_.filter(function(i){ return wasOn(PD[i]); }), nev=all_.filter(function(i){ return !wasOn(PD[i]); });
     var agg={}, st=0, pts=0, war=0, edge=0, wk={}, sl={};
     ids.forEach(function(i){ var d=PD[i], a={gs:0,pts:0,war:0,edge:0,wr:0}; Object.keys(d.sea).forEach(function(y){ if(!useY(y)||!inTeam(d,y)) return; var S=d.sea[y], x=S.s;
         a.gs+=x[0]; a.pts+=x[1]; a.war+=x[3]; a.edge+=x[4]; a.wr+=S.w.filter(function(q){return canStart(S,q);}).length;
@@ -7778,37 +7780,54 @@ def bundle(files, s, logo_dir, font_dir, site=None):
           if(q[2]){ wk[k].gs++; wk[k].pts+=q[3]||0; T.gs++; T.pts+=q[3]||0; T.war+=q[9]||0; if(q[10]!=null&&(!wk[k].top||q[10]>wk[k].top[1])) wk[k].top=[i,q[10],q[3],q[1]]; } }); });
       agg[i]=a; st+=a.gs; pts+=a.pts; war+=a.war; edge+=a.edge; });
     var on=ids.filter(function(i){return PD[i].o&&PD[i].t===ab;}).length;
-    var base='#/nfl/'+ab+'/';
-    var h='<section class="field"><div class="wrap"><a class="back" href="#/nfl">NFL teams</a><div class="hero"><i class="nfl nflh N'+ab+'"></i><div><h1>'+esc(full)+'</h1><div class="sub">'+esc(ab)+(BY[ab]?', bye Week '+BY[ab]:'')+'</div></div></div>';
-    h+='<div class="herostats"><span><b>'+on+'</b>on rosters now</span><span><b>'+ids.length+'</b>Super League players</span><span><b>'+st+'</b>starts</span><span><b>'+fpt(pts)+'</b>pts started</span><span><b>'+sgn(+war.toFixed(2))+'</b>WAR</span><span><b>'+(edge>=0?'+':'')+edge.toFixed(1)+'</b>PAA</span></div></div></section>';
+    ids.sort(function(a,b){ return agg[b].war-agg[a].war; });
+    var base='#/nfl/'+ab+'/', cv=function(v){ return v>0.005?'pos':(v<-0.005?'neg':'muted'); }, th=function(lab,c,k,def){ return '<th class="'+c+' srt" data-c="'+k+'" tabindex="0" role="button"'+(def?' aria-sort="descending"':'')+'>'+lab+'</th>'; };
+    var tsl=Object.keys(sl).sort(function(a,b){ return sl[b].gs-sl[a].gs||sl[b].pts-sl[a].pts; });
+    var TRO='<svg class="awbtro" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v2h2v2a3 3 0 0 1-3 3h-.2A3.5 3.5 0 0 1 9 10.9V12h2v2H5v-2h2v-1.1A3.5 3.5 0 0 1 5.2 9H5a3 3 0 0 1-3-3V4h2zm0 3H3v1a1.5 1.5 0 0 0 1 1.4zm8 0v2.4A1.5 1.5 0 0 0 13 6V5z" fill="currentColor"/></svg>';
+    // banner: the team, big
+    var h='<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="#/nfl">NFL teams</a></p><div class="nflhd"><i class="nfl nflbig N'+ab+'"></i><div><h1>'+esc(full)+'</h1><p class="awlede">'+(BY[ab]?'Bye in Week '+BY[ab]+'. ':'')+'Every '+esc(NFLN[ab].split(' ').pop())+' player on a Super League roster, and what they did there.</p></div></div></div></section>';
     h+='<div class="tchips wrap"><div class="chips">'+'<a class="'+(yr==='all'?'nx':'')+'" href="'+base+'all-'+tab+'">All-time</a>'+yrs.map(function(y){ return '<a class="'+(yr===y?'nx':'')+'" href="'+base+y+'-'+tab+'">'+y+'</a>'; }).join('')+'</div></div>';
-    h+='<nav class="ttabs"><div class="wrap">'+[['players','Players'],['weekly','By week'],['teams','Super League teams']].map(function(x){ return '<a href="'+base+yr+'-'+x[0]+'" data-tab="'+x[0]+'" aria-current="'+(x[0]===tab?'true':'false')+'">'+x[1]+'</a>'; }).join('')+'</div></nav><main class="wrap">';
-    var cv=function(v){ return v>0.005?'pos':(v<-0.005?'neg':'muted'); }, th=function(lab,c,k,def){ return '<th class="'+c+' srt" data-c="'+k+'" tabindex="0" role="button"'+(def?' aria-sort="descending"':'')+'>'+lab+'</th>'; };
-    if(tab==='players'){
-      ids.sort(function(a,b){ return agg[b].war-agg[a].war; });
-      h+='<section><div class="scroll"><table class="srtab nflt" style="min-width:0"><thead><tr>'+th('Player','',0)+th('Pos','c',1)+th('Team','',2)+th('WAR','r',3,1)+th('Pts','r',4)+th('Avg','r',5)+th('PAA','r nx',6)+'<th class="r srt" data-c="7" tabindex="0" role="button"><span class="tip" tabindex="0" data-tip="Weeks he started, of the weeks he could have: on a Super League roster, not on bye.">Started</span></th></tr></thead><tbody>';
-      ids.forEach(function(i){ var d=PD[i], a=agg[i], avg=a.gs?a.pts/a.gs:null, cur=d.o&&d.t===ab;
-        h+='<tr class="'+(cur?'':'bn')+'"><td data-v="'+esc(d.n.toLowerCase())+'"><a class="pn" href="#/player/'+i+'">'+(cur?'<b>'+esc(d.n)+'</b>':esc(d.n))+'</a>'+ij(d.j)+'</td><td class="c" data-v="'+['QB','RB','WR','TE','K','DEF'].indexOf(d.p)+'">'+esc(d.p)+'</td>'
-          +'<td data-v="'+(d.o?esc(TM[d.o][0].toLowerCase()):'zzz')+'">'+tlink(d.o)+'</td><td class="r '+cv(a.war)+'" data-v="'+a.war+'">'+(a.gs?sgn(+a.war.toFixed(2)):'-')+'</td><td class="r big" data-v="'+a.pts+'">'+(a.gs?fpt(a.pts):'-')+'</td>'
-          +'<td class="r" data-v="'+(avg==null?-1:avg)+'">'+(avg==null?'-':avg.toFixed(1))+'</td><td class="r nx '+cv(a.edge)+'" data-v="'+a.edge+'">'+(a.gs?(a.edge>=0?'+':'')+a.edge.toFixed(1):'-')+'</td><td class="r" data-v="'+(a.gs+a.wr/1000)+'">'+(a.wr?a.gs+' of '+a.wr:'-')+'</td></tr>'; });
-      if(!ids.length) h+='<tr><td colspan="8" class="muted">No Super League players.</td></tr>';
-      h+='</tbody></table></div><p class="note">Every '+esc(full)+' player who has been on a Super League roster. Bold = on a roster now. Stats are from Super League starts.</p></section>';
-    } else if(tab==='weekly'){
-      var ks=Object.keys(wk).sort(function(a,b){ var x=wk[a], y=wk[b]; return (y.y-x.y)||(y.w-x.w); });
-      h+='<section><div class="scroll"><table class="srtab nflt" style="min-width:0"><thead><tr>'+th('Week','c',0)+'<th>Game</th>'+th('Rostered','r',2)+th('Starts','r',3)+th('Pts started','r',4)+'<th>Best start</th></tr></thead><tbody>';
-      ks.forEach(function(k){ var x=wk[k], bye=BY[ab]===x.w&&x.y===YR, tp=x.top;
-        h+='<tr><td class="c" data-v="'+x.y+String(x.w).padStart(2,'0')+'">'+(yr==='all'&&yrs.length>1?x.y+' ':'')+'W'+x.w+'</td><td>'+ngame(ab,x)+'</td><td class="r" data-v="'+x.ros+'">'+x.ros+'</td><td class="r" data-v="'+x.gs+'">'+(bye?'<span class="byec">BYE</span>':x.gs)+'</td><td class="r big" data-v="'+x.pts+'">'+(x.gs?fpt(x.pts):'-')+'</td>'
-          +'<td>'+(tp?'<a class="pn" href="#/player/'+tp[0]+'">'+esc(PD[tp[0]].n)+'</a> <span class="muted">'+fpt(tp[2])+', '+(tp[1]>=0?'+':'')+tp[1].toFixed(1)+' PAA</span>':'<span class="muted">-</span>')+'</td></tr>'; });
-      if(!ks.length) h+='<tr><td colspan="6" class="muted">No weeks yet.</td></tr>';
-      h+='</tbody></table></div><p class="note">How many '+esc(full)+' players were on Super League rosters and started each week, and the best start by PAA.</p></section>';
-    } else {
-      var ts=Object.keys(sl).sort(function(a,b){ return sl[b].pts-sl[a].pts; });
-      h+='<section><div class="scroll"><table class="srtab nflt" style="min-width:0"><thead><tr>'+th('Team','',0)+th('Players','r',1)+th('Starts','r',2)+th('Pts','r',3,1)+th('WAR','r',4)+'</tr></thead><tbody>';
-      ts.forEach(function(r){ var x=sl[r], n=Object.keys(x.pl).length;
-        h+='<tr><td data-v="'+esc(TM[r][0].toLowerCase())+'">'+tlink(+r)+'</td><td class="r" data-v="'+n+'">'+n+'</td><td class="r" data-v="'+x.gs+'">'+x.gs+'</td><td class="r big" data-v="'+x.pts+'">'+(x.gs?fpt(x.pts):'-')+'</td><td class="r '+cv(x.war)+'" data-v="'+x.war+'">'+(x.gs?sgn(+x.war.toFixed(2)):'-')+'</td></tr>'; });
-      if(!ts.length) h+='<tr><td colspan="5" class="muted">None yet.</td></tr>';
-      h+='</tbody></table></div><p class="note">Which Super League teams have leaned on '+esc(full)+' players.</p></section>';
-    }
+    h+='<main class="wrap awpg"><div class="awtop">';
+    // the best of them, podium style
+    var top3=ids.filter(function(i){ return agg[i].gs; }).slice(0,3);
+    if(top3.length){ var t0=top3[0], a0=agg[t0];
+      h+='<div class="awpod2"><div class="awban">'+TRO+'<div class="awbk">Best Super League player</div><div class="awbtag">By WAR'+(yr==='all'?', all time':', '+yr)+'</div>'
+        +'<div class="awbm"><i class="nfl awbn N'+ab+'"></i><div class="awbt"><a class="awbname" href="#/player/'+t0+'">'+esc(PD[t0].n)+'</a><div class="awbsub">'+esc(PD[t0].p)+', '+a0.gs+' starts, '+fpt(a0.pts)+' pts</div></div>'
+        +'<div class="awbv"><b>'+sgn(+a0.war.toFixed(2))+'</b><span class="awpm">WAR</span></div></div></div>'
+        +(top3.length>1?'<div class="awrus">'+top3.slice(1).map(function(i,k){ var a=agg[i]; return '<div class="awpr '+['awg2','awg3'][k]+'"><span class="awpk">'+(k+2)+'</span><span class="awpl"></span><span class="awpn"><a href="#/player/'+i+'">'+esc(PD[i].n)+'</a><small>'+esc(PD[i].p)+', '+a.gs+' starts</small></span><span class="awpv">'+sgn(+a.war.toFixed(2))+' WAR</span></div>'; }).join('')+'</div>':'')+'</div>'; }
+    else h+='<div class="awpod2"><div class="awban">'+TRO+'<div class="awbk">'+esc(full)+'</div><div class="awbtag">No Super League starts yet.</div></div></div>';
+    // fact box
+    var fx=[['Bye week',BY[ab]?'Week '+BY[ab]:'-'],['On rosters now',on],['Super League players',ids.length],['Starts',st],['Points started',fpt(pts)],['WAR',sgn(+war.toFixed(2))],['PAA',(edge>=0?'+':'')+edge.toFixed(1)]];
+    if(tsl.length) fx.push(['Leaned on most by',tlink(+tsl[0])+' ('+sl[tsl[0]].gs+' starts)']);
+    if(nev.length) fx.push(['Never on a roster',nev.length+' player'+(nev.length===1?'':'s')]);
+    h+='<aside class="awinfo"><h3>'+esc(full)+'</h3><dl>'+fx.map(function(f){ return '<dt>'+f[0]+'</dt><dd>'+f[1]+'</dd>'; }).join('')+'</dl></aside></div>';
+    // the drop-downs: players open first, the rest a tap away
+    var dd=function(k,t,line,inner){ return '<details class="wdd"'+(tab===k?' open':'')+'><summary>'+t+'</summary><div class="wddb"><p>'+line+'</p>'+inner+'</div></details>'; };
+    var P='<div class="scroll"><table class="srtab wtab" style="min-width:0"><thead><tr>'+th('Player','',0)+th('Pos','c',1)+th('Now with','',2)+th('WAR','r',3,1)+th('Pts','r',4)+th('Avg','r',5)+th('PAA','r',6)+'<th class="r srt" data-c="7" tabindex="0" role="button">Started</th></tr></thead><tbody>';
+    ids.forEach(function(i){ var d=PD[i], a=agg[i], avg=a.gs?a.pts/a.gs:null, cur=d.o&&d.t===ab;
+      P+='<tr><td data-v="'+esc(d.n.toLowerCase())+'"><a href="#/player/'+i+'">'+(cur?'<b>'+esc(d.n)+'</b>':esc(d.n))+'</a>'+ij(d.j)+'</td><td class="c" data-v="'+['QB','RB','WR','TE','K','DEF'].indexOf(d.p)+'">'+esc(d.p)+'</td>'
+        +'<td data-v="'+(d.o?esc(TM[d.o][0].toLowerCase()):'zzz')+'">'+(d.o?tlink(d.o):'<span class="muted">Free agent</span>')+'</td><td class="r '+cv(a.war)+'" data-v="'+a.war+'">'+(a.gs?sgn(+a.war.toFixed(2)):'-')+'</td><td class="r" data-v="'+a.pts+'">'+(a.gs?fpt(a.pts):'-')+'</td>'
+        +'<td class="r" data-v="'+(avg==null?-1:avg)+'">'+(avg==null?'-':avg.toFixed(1))+'</td><td class="r '+cv(a.edge)+'" data-v="'+a.edge+'">'+(a.gs?(a.edge>=0?'+':'')+a.edge.toFixed(1):'-')+'</td><td class="r" data-v="'+(a.gs+a.wr/1000)+'">'+(a.wr?a.gs+' of '+a.wr:'-')+'</td></tr>'; });
+    if(!ids.length) P+='<tr><td colspan="8" class="muted">No Super League players yet.</td></tr>';
+    P+='</tbody></table></div>';
+    var ks=Object.keys(wk).sort(function(a,b){ var x=wk[a], y=wk[b]; return (y.y-x.y)||(y.w-x.w); });
+    var W='<div class="scroll"><table class="srtab wtab" style="min-width:0"><thead><tr>'+th('Week','c',0)+'<th>Game</th>'+th('Rostered','r',2)+th('Starts','r',3)+th('Pts started','r',4)+'<th>Best start</th></tr></thead><tbody>';
+    ks.forEach(function(k){ var x=wk[k], bye=BY[ab]===x.w&&x.y===YR, tp=x.top;
+      W+='<tr><td class="c" data-v="'+x.y+String(x.w).padStart(2,'0')+'">'+(yr==='all'&&yrs.length>1?x.y+' ':'')+'W'+x.w+'</td><td>'+ngame(ab,x)+'</td><td class="r" data-v="'+x.ros+'">'+x.ros+'</td><td class="r" data-v="'+x.gs+'">'+(bye?'<span class="byec">BYE</span>':x.gs)+'</td><td class="r" data-v="'+x.pts+'">'+(x.gs?fpt(x.pts):'-')+'</td>'
+        +'<td>'+(tp?'<a href="#/player/'+tp[0]+'">'+esc(PD[tp[0]].n)+'</a> <span class="muted">'+fpt(tp[2])+', '+(tp[1]>=0?'+':'')+tp[1].toFixed(1)+' PAA</span>':'<span class="muted">-</span>')+'</td></tr>'; });
+    if(!ks.length) W+='<tr><td colspan="6" class="muted">No weeks yet.</td></tr>';
+    W+='</tbody></table></div>';
+    var S_='<div class="scroll"><table class="srtab wtab" style="min-width:0"><thead><tr>'+th('Manager','',0)+th('Players','r',1)+th('Starts','r',2)+th('Pts','r',3,1)+th('WAR','r',4)+'</tr></thead><tbody>';
+    tsl.forEach(function(r){ var x=sl[r], n=Object.keys(x.pl).length;
+      S_+='<tr><td data-v="'+esc(TM[r][1].toLowerCase())+'">'+tlink(+r)+'</td><td class="r" data-v="'+n+'">'+n+'</td><td class="r" data-v="'+x.gs+'">'+x.gs+'</td><td class="r" data-v="'+x.pts+'">'+(x.gs?fpt(x.pts):'-')+'</td><td class="r '+cv(x.war)+'" data-v="'+x.war+'">'+(x.gs?sgn(+x.war.toFixed(2)):'-')+'</td></tr>'; });
+    if(!tsl.length) S_+='<tr><td colspan="5" class="muted">None yet.</td></tr>';
+    S_+='</tbody></table></div>';
+    nev.sort(function(a,b){ var pa=(PD[a].sea[YR]||{s:[]}).s[7]||0, pb=(PD[b].sea[YR]||{s:[]}).s[7]||0; return pb-pa; });
+    var N=nev.length?'<ul class="nflnev">'+nev.map(function(i){ var d=PD[i], tp=(d.sea[YR]||{s:[]}).s[7]||0; return '<li><a href="#/player/'+i+'">'+esc(d.n)+'</a> <small>'+esc(d.p)+(tp?', '+fpt(tp)+' pts':'')+'</small></li>'; }).join('')+'</ul>':'';
+    h+='<section class="wsecs">'+dd('players','Players','Everyone from the '+esc(full)+' who spent at least a week on a Super League roster. Bold is on a roster now. Stats are from Super League starts. Tap a column to sort.',P)
+      +dd('teams','By manager','Which managers have leaned on '+esc(full)+' players.',S_)
+      +dd('weekly','By week','How many were rostered and started each week, and the best start by PAA.',W)
+      +(N?dd('never','Never on a Super League roster',esc(full)+' players who scored this season without a full week on a Super League roster, most points first.',N):'')+'</section>';
     h+='</main><footer><div class="wrap">Super League '+YR+'.</div></footer>';
     el.innerHTML=h; document.querySelector('.pg[data-p="nfl"]').setAttribute('data-t', full+', Super League '+YR);
   }
