@@ -7707,7 +7707,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var h='<section class="field"><div class="wrap"><a class="back" href="#/players">All players</a><div class="hero">'+badge+'<div><h1>'+esc(d.n)+'</h1><div class="sub">'+esc(d.pd||d.p)+(d.t?', '+(BY[d.t]!==undefined?'<a href="#/nfl/'+d.t+'" style="color:#fff">'+esc(NFLN[d.t]||d.t)+'</a>':esc(d.t)):'')+ij(d.j)+'</div>'+cur+'@@HON@@</div></div>';
     if(d.nr||!yrs.some(function(y){ return (d.sea[y].w||[]).some(function(x){ return x[1]; }); })){      // never on a Super League roster for a single week: who he is, that, and where his points rank
       var rsN=rankStrips(id,d,null,yrs);
-      el.innerHTML=h.replace(cur,'').replace('@@HON@@','')+'</div></section><main class="wrap"><p class="nrost"><i>'+(d.nr?'Never rostered':'Picked up, but never on a roster for a full week')+'</i></p>'+(rsN?'<section><h2>Where he ranks among '+RLONG[d.p]+'s</h2>'+rsN+'</section>':'')+'</main>';
+      el.innerHTML=h.replace(cur,'').replace('@@HON@@','')+'</div></section><main class="wrap"><p class="nrost"><i>'+(d.nr?'Never on a Super League roster.':'Picked up, but never on a roster for a full week.')+'</i></p>'+(rsN?'<section><h2>Where he ranks among '+RLONG[d.p]+'s</h2>'+rsN+'</section>':'')+'</main>';
       return; }
     // totals for the hero: one season, or the whole career
     var T=[0,0,0,0,0], FS=0, nmv=0, ngm=0, ntd=0, teams=[], per={}, WW=0, LL=0, PW_=0, PL_=0, WO_=0, WT_=0;
