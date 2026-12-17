@@ -186,7 +186,6 @@
 2026|Unluckiest Manager|8|6|Baby Back Gibbs|Jason|+0.9 wins|team/Jason.html#2026
 2026|Unluckiest Manager|9|5|benbalshi|Ben|+1.0 wins|team/Ben.html#2026
 2026|Unluckiest Manager|10|7|HC13|Harrison|+1.9 wins|team/Harrison.html#2026
-2026|MVP|1|9221|Jahmyr Gibbs|RB, Jason|+247.3 PAR|player/9221.html
 2026|All-Super League Teams|1|6770|Joe Burrow|QB, Sammy|+65.2 PAA|player/6770.html
 2026|All-Super League Teams|2|9221|Jahmyr Gibbs|RB, Jason|+169.1 PAA|player/9221.html
 2026|All-Super League Teams|3|7594|Chuba Hubbard|RB, Nick / Zack|+109.2 PAA|player/7594.html
@@ -205,3 +204,6 @@
 2026|All-Super League Teams|16|9509|Bijan Robinson|RB, Jesse|+63.5 PAA|player/9509.html
 2026|All-Super League Teams|17|11786|Cam Little|K, Zack|+28.4 PAA|player/11786.html
 2026|All-Super League Teams|18|PIT|Steelers DEF|DEF, Ben|+40.5 PAA|player/PIT.html
+2026|MVP|1|9221|Jahmyr Gibbs|RB, Jason|+247.3 PAR|player/9221.html
+2026|MVP|2|9488|Jaxon Smith-Njigba|WR, Sammy / Thomas|+178.2 PAR|player/9488.html
+2026|MVP|3|7594|Chuba Hubbard|RB, Nick / Zack|+182.7 PAR|player/7594.html
