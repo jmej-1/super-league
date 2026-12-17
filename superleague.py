@@ -22,7 +22,11 @@ CONFIG = dict(
     repl_group=5,
     trade_sims=100000,            # sims per trade in the forward trade analysis (common random numbers)                 # replacement = avg of the N players just below the starting line
     blend_min_gain=0.02,          # own-production blend only used if it beats Sleeper alone by >2% RMSE in the backtest
-    out_later_mult=0.6,           # player listed Out this week: chance he's back in later weeks
+    out_later_mult=0.6,           # (old flat rate, kept for reference; replaced by the return curves below)
+    # how much of a hurt player's projection counts in the weeks after this one. Out is usually a week or two;
+    # IR is at least four games and some never come back, so it ramps up slowly and tops out short of full.
+    out_back=[0.6, 0.85, 0.95],          # Out: next week, the week after, the one after that; full from then on
+    ir_back=[0.0, 0.0, 0.0, 0.4, 0.6, 0.7],   # IR: nothing for the rest of the 4-game minimum, then back slowly, never above 0.7
 )
 POSLIST = ["QB", "RB", "WR", "TE", "K", "DEF"]
 
@@ -950,7 +954,10 @@ def projections(s, T, rost=None):
             m = CONFIG["injury_mult"].get(inj, 1.0) if inj in ("Questionable", "Doubtful") else (0.0 if inj in ("Out", "IR", "PUP", "Sus") else 1.0)   # Sleeper sometimes still projects a player listed Out
         else:
             base = sleeper_base(s, i, w)
-            m = 0 if inj in ("IR", "PUP", "DNR", "Sus") else (CONFIG["out_later_mult"] if inj == "Out" else 1.0)
+            ahead = max(1, w - s.nxt)                   # weeks after this one (this week itself has Sleeper's number above)
+            cb = lambda L_: L_[min(ahead - 1, len(L_) - 1)]
+            m = (cb(CONFIG["ir_back"]) if inj == "IR" else 0 if inj in ("PUP", "DNR", "Sus")
+                 else (CONFIG["out_back"][ahead - 1] if ahead - 1 < len(CONFIG["out_back"]) else 1.0) if inj == "Out" else 1.0)
         wS = T["wts"].get(s.pos(i), 1.0)
         if wS < 1.0:
             O = own_rate(s, i, s.nxt)
