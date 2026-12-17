@@ -317,11 +317,12 @@
       var sorted=PTS.slice().sort(function(p,q){ return (A_.low?p.x-q.x:q.x-p.x); }); if(ST.low) sorted.reverse();
       var lim_=sm?15:25, fi_=ST.focus?sorted.findIndex(function(p){ return p.id===ST.focus; }):-1; if(fi_>=lim_) box._all=1;      // the player you came from is always on it
       var top=box._all?sorted:sorted.slice(0,lim_); BARN=sorted.length; PTS.forEach(function(p,k){ p.k=k; });
+      var RK={}; sorted.forEach(function(p,i){ RK[p.k]=(i&&F(ST.a,p.x)===F(ST.a,sorted[i-1].x))?RK[sorted[i-1].k]:i+1; });      // ties share a rank: 1, 2, 3, 3, 5
       var W=sm?400:760, rh=sm?22:20, T=8, H=T+top.length*rh+8, Lb=sm?150:190, R=sm?44:60; svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('aria-label',A_.label+' ranked');
       var lo=Math.min(0,Math.min.apply(null,top.map(function(p){return p.x;}))), hi=Math.max(0,Math.max.apply(null,top.map(function(p){return p.x;}))); if(lo===hi) hi=lo+1;
       var X=function(v){ return Lb+(W-Lb-R)*(v-lo)/(hi-lo); }, o='';
       if(lo<0) o+='<line x1="'+X(0)+'" x2="'+X(0)+'" y1="'+T+'" y2="'+(H-6)+'" stroke="#B8C2D6"/>';
-      top.forEach(function(p,i){ var y=T+i*rh, x0=X(Math.min(0,p.x)), x1=X(Math.max(0,p.x)), c=col(p), rank=sorted.indexOf(p)+1;
+      top.forEach(function(p,i){ var y=T+i*rh, x0=X(Math.min(0,p.x)), x1=X(Math.max(0,p.x)), c=col(p), rank=RK[p.k];
         o+='<g class="pt" tabindex="0" data-k="'+p.k+'"><rect x="0" y="'+y+'" width="'+W+'" height="'+rh+'" fill="'+(p.hl?'#FFF6DC':'transparent')+'"/>'
           +'<text x="'+(Lb-8)+'" y="'+(y+rh/2+4)+'" text-anchor="end" font-size="12.5" font-weight="'+(p.hl?800:600)+'" fill="var(--ink)">'+(ST.low?'':rank+'. ')+esc(p.lb.length>(sm?17:26)?p.lb.slice(0,sm?16:25)+'…':p.lb)+'</text>'
           +'<rect x="'+x0.toFixed(1)+'" y="'+(y+3)+'" width="'+Math.max(1,x1-x0).toFixed(1)+'" height="'+(rh-6)+'" rx="3" fill="'+(p.pd?'#fff':c)+'" stroke="'+c+'" stroke-width="'+(p.pd?2:0)+'"/>'
