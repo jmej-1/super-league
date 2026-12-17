@@ -8,9 +8,9 @@
 2026|Most Efficient Player|1|9221|Jahmyr Gibbs|RB, Jason|+20.6 per start|player/9221.html
 2026|Most Efficient Player|2|13337|Emmett Johnson (R)|RB, Jesse|+17.5 per start|player/13337.html
 2026|Most Efficient Player|3|7594|Chuba Hubbard|RB, Nick / Zack|+15.2 per start|player/7594.html
-2026|Sixth Man of the Year|1|5967|Tony Pollard|RB, 7 of 14 weeks started|+92.8 PAA|player/5967.html
-2026|Sixth Man of the Year|2|13337|Emmett Johnson (R)|RB, 3 of 9 weeks started|+52.5 PAA|player/13337.html
-2026|Sixth Man of the Year|3|8155|Breece Hall|RB, 6 of 14 weeks started|+35.9 PAA|player/8155.html
+2026|Sixth Man of the Year|1|5967|Tony Pollard|RB, Harrison, 7 of 14 weeks started|+92.8 PAA|player/5967.html
+2026|Sixth Man of the Year|2|13337|Emmett Johnson (R)|RB, Jesse, 3 of 9 weeks started|+52.5 PAA|player/13337.html
+2026|Sixth Man of the Year|3|8155|Breece Hall|RB, Thomas, 6 of 14 weeks started|+35.9 PAA|player/8155.html
 2026|Manager of the Year|1|7|HC13|Harrison|+53.7 points|team/Harrison.html#2026
 2026|Manager of the Year|2|6|Baby Back Gibbs|Jason|+53.2 points|team/Jason.html#2026
 2026|Manager of the Year|3|10|Chase That Bag|Thomas|+44.0 points|team/Thomas.html#2026
@@ -77,13 +77,13 @@
 2026|Most Efficient Player|8|8138|James Cook|RB, Nick|+11.8 per start|player/8138.html
 2026|Most Efficient Player|9|9509|Bijan Robinson|RB, Jesse|+11.2 per start|player/9509.html
 2026|Most Efficient Player|10|13345|Jonah Coleman (R)|RB, Hamish|+11.1 per start|player/13345.html
-2026|Sixth Man of the Year|4|11586|Blake Corum|RB, 4 of 9 weeks started|+34.8 PAA|player/11586.html
-2026|Sixth Man of the Year|5|5850|Josh Jacobs|RB, 5 of 14 weeks started|+31.6 PAA|player/5850.html
-2026|Sixth Man of the Year|6|9753|Zach Charbonnet|RB, 3 of 7 weeks started|+31.3 PAA|player/9753.html
-2026|Sixth Man of the Year|7|11576|Braelon Allen|RB, 5 of 11 weeks started|+29.9 PAA|player/11576.html
-2026|Sixth Man of the Year|8|11620|Rome Odunze|WR, 6 of 13 weeks started|+29.5 PAA|player/11620.html
-2026|Sixth Man of the Year|9|2216|Mike Evans|WR, 7 of 14 weeks started|+21.0 PAA|player/2216.html
-2026|Sixth Man of the Year|10|4199|Aaron Jones Sr.|RB, 4 of 13 weeks started|+19.6 PAA|player/4199.html
+2026|Sixth Man of the Year|4|11586|Blake Corum|RB, Hamish / Jason, 4 of 9 weeks started|+34.8 PAA|player/11586.html
+2026|Sixth Man of the Year|5|5850|Josh Jacobs|RB, Sammy, 5 of 14 weeks started|+31.6 PAA|player/5850.html
+2026|Sixth Man of the Year|6|9753|Zach Charbonnet|RB, Hamish / Thomas, 3 of 7 weeks started|+31.3 PAA|player/9753.html
+2026|Sixth Man of the Year|7|11576|Braelon Allen|RB, Ben, 5 of 11 weeks started|+29.9 PAA|player/11576.html
+2026|Sixth Man of the Year|8|11620|Rome Odunze|WR, Jesse / Nick / Zack, 6 of 13 weeks started|+29.5 PAA|player/11620.html
+2026|Sixth Man of the Year|9|2216|Mike Evans|WR, Harrison, 7 of 14 weeks started|+21.0 PAA|player/2216.html
+2026|Sixth Man of the Year|10|4199|Aaron Jones Sr.|RB, Hamish / Zack, 4 of 13 weeks started|+19.6 PAA|player/4199.html
 2026|Manager of the Year|4|9|Winners of Oz|Hamish|+43.1 points|team/Hamish.html#2026
 2026|Manager of the Year|5|2|JesseMej|Jesse|+41.1 points|team/Jesse.html#2026
 2026|Manager of the Year|6|1|Katz & Kriminal|Sammy|+34.5 points|team/Sammy.html#2026
