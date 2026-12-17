@@ -8251,7 +8251,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     f.push(['Now with',d.o?'<a href="#/team/'+TM[d.o][1]+'/'+YR+'">'+esc(TM[d.o][1])+'</a>':'Free agent']);
     if(gold||ru) f.push(['Honors',(gold?gold+' award'+(gold===1?'':'s'):'')+(gold&&ru?', ':'')+(ru?ru+' runner-up':'')]);
     if(!Y) f.push(['Seasons',ys.length]);
-    var SKM={'Starts':'st','Record':'won','Points':'sfp','PPG':'spg','WAR':'war','PAA':'paa','TDs':'ttd'};      // every number at a glance opens its Stat Lab ranking with him picked out
+    var SKM={'Starts':'st','Record':'won','Points':'fp','PPG':'ppg','WAR':'war','PAA':'paa','TDs':'ttd'};      // every number at a glance opens its Stat Lab ranking with him picked out
     [].forEach.call(secs[0].querySelectorAll('.ovs .stat'),function(t){ var k=t.querySelector('.k'), key=k&&SKM[k.textContent.trim()]; if(!key||t.tagName==='A') return;
       var a=document.createElement('a'); a.className=t.className+' stl'; a.href='#/statlab/a.'+key+'~b.~'+(Y?'yr.'+Y:'m.car')+'~f.'+id; a.innerHTML=t.innerHTML; t.parentNode.replaceChild(a,t); });
     var box=document.createElement('aside'); box.className='awinfo'; box.innerHTML='<h3>'+esc(d.n)+'</h3><dl>'+f.map(function(x){ return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'; }).join('')+'</dl>';

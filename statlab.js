@@ -179,7 +179,7 @@
     ['Elite or just steady?','Elite weeks against starter-level rate.','swr','el','',''],
     ['Beating the projections','Points over projection, ranked.','pjd','','','all'],
     ['Rank against value','Average weekly rank against WAR. Lower rank is better.','rk','war','',''],
-    ['Winning player','Points per start against his team\'s win rate when he starts.','spg','wpct','',''],
+    ['Winning player','Points per start against his team\'s win rate when he starts.','ppg','wpct','','st'],
     ['Week-winners','Weeks as the #1 at his position against PAR.','t1','par','','']];
   var AUTOPOS={Passing:'QB',Kicking:'K',Defense:'DEF'};
   var TCOL=['#0B1F44','#C9A227','#1E7B4A','#B03A2E','#3A6EA5','#8E44AD','#E67E22','#16A085','#7F8C8D','#D35480'];
@@ -229,7 +229,7 @@
     function chipsFor(slot){ var cur=slot==='a'?ST.a:ST.b, other=slot==='a'?ST.b:ST.a, g0=(SD(cur||other||'fp')||{group:'Fantasy'}).group, h='';
       if(slot==='b') h+='<div class="slchips" style="margin-bottom:10px"><button type="button" class="slchip" data-k=""'+(ST.b?'':' aria-pressed="true"')+'>No second stat: rank by '+esc(SD(ST.a).label)+'</button></div>';
       h+='<div class="slseg slgt" data-k="grp">'+GROUPS.map(function(gr){ return '<button type="button" data-v="'+gr+'"'+(gr===g0?' aria-pressed="true"':'')+'>'+gr+'</button>'; }).join('')+'</div>';
-      GROUPS.forEach(function(gr){ var L=S.filter(function(s){ return s[2]===gr; }), tot=L.filter(function(s){ return s[6]!==''||CNT.indexOf(s[0])>=0; }), per=L.filter(function(s){ return s[6]!==''&&['fp','sfp'].indexOf(s[0])<0; }), rate=L.filter(function(s){ return s[6]===''&&CNT.indexOf(s[0])<0; });
+      GROUPS.forEach(function(gr){ var L=S.filter(function(s){ return s[2]===gr&&['sfp','spg'].indexOf(s[0])<0; }), tot=L.filter(function(s){ return s[6]!==''||CNT.indexOf(s[0])>=0; }), per=L.filter(function(s){ return s[6]!==''&&['fp','sfp'].indexOf(s[0])<0; }), rate=L.filter(function(s){ return s[6]===''&&CNT.indexOf(s[0])<0; });
         var chips=function(arr,pg){ return arr.map(function(s){ var k=s[0]+(pg?'-pg':''); return '<button type="button" class="slchip" data-k="'+k+'"'+(k===cur?' aria-pressed="true"':'')+(k===other?' disabled':'')+(s[7]?' data-t="'+esc(s[7])+'"':'')+'>'+esc(s[1])+'</button>'; }).join(''); };
         h+='<div class="slgp" data-g="'+gr+'"'+(gr===g0?'':' hidden')+'>'+(tot.length?'<h4>Totals</h4><div class="slchips">'+chips(tot)+'</div>':'')+(per.length?'<h4>Per game</h4><div class="slchips">'+chips(per,1)+'</div>':'')+(rate.length?'<h4>Rates and averages</h4><div class="slchips">'+chips(rate)+'</div>':'')+'</div>'; });
       return h+'<p class="sldesc">Point at a stat to see what it means.</p>'; }
@@ -432,7 +432,7 @@
       if(t.matches('.slmin')){ ST.min=t.value===''||+t.value<=1?null:Math.round(+t.value); draw(); }
       if(t.matches('.slfind')){ find=t.value.toLowerCase().trim(); t._wasFocused=1; var pos=t.selectionStart; draw(); var f=sel('.slfind'); f.focus(); try{ f.setSelectionRange(pos,pos); }catch(_){} } });
     var rz=null; window.addEventListener('resize',function(){ clearTimeout(rz); rz=setTimeout(function(){ if(box.offsetParent) draw(); },200); });
-    return {open:function(u){ box._scrolled=0; if(u&&u!=='go'){ if(u===LAST_U) return; ST=JSON.parse(JSON.stringify(DEF_)); dec(u); if(!d.y[ST.yr]) ST.yr=d.cur; OPEN=null; panel(); draw(); if(!sel('.slqc')) ideas(); } else fresh(); }}; }
+    return {open:function(u){ box._scrolled=0; if(u&&u!=='go'){ if(u===LAST_U) return; ST=JSON.parse(JSON.stringify(DEF_)); dec(u); ['a','b'].forEach(function(z){ var m=/^(sfp|spg)(-pg)?$/.exec(ST[z]||''); if(m){ ST[z]=(m[1]==='sfp'?'fp':'ppg')+(m[2]||''); ST.scope='st'; } }); if(onlyAll(ST.a)||onlyAll(ST.b)) ST.scope='all'; if(!d.y[ST.yr]) ST.yr=d.cur; OPEN=null; panel(); draw(); if(!sel('.slqc')) ideas(); } else fresh(); }}; }
 
   // ---------------------------------------------------------------- honors chips: a long list stays one tidy row
   // Order is already biggest honor first (titles, MVP, awards, then 2nd/3rd places, then Weekly/Game MVP counts).
@@ -449,8 +449,8 @@
 
   // ---------------------------------------------------------------- Advanced stats on a player page
   // Only the league's own numbers (points, ranks, WAR, WPA...). Box scores are a search away anywhere else; they live in the Stat Lab.
-  var ADV=[['Fantasy',['fp','ppg','st','sfp','spg','bn','fa','mx','sd','rk','t1','el','sw','swr','pj','pjd']],['Value',['par','war','paa','wpa','cpa','poa','clu','won','lost','wpct']]];
-  var ALLONLY=['st','sfp','spg','bn','fa'];
+  var ADV=[['Fantasy',['fp','ppg','st','ros','srt','sfp','spg','bn','fa','mx','sd','rk','t1','el','sw','swr','pj','pjd']],['Value',['par','war','paa','wpa','cpa','poa','clu','won','lost','wpct']]];
+  var ALLONLY=['st','ros','srt','sfp','spg','bn','fa'];
   window.SLadv=function(el){ var sec=el.querySelector('section.sladv'); if(!sec) return;
     var id=sec.getAttribute('data-id'), y0=sec.getAttribute('data-y')||null;
     sec.innerHTML='<h2>Advanced stats</h2><div class="sladvb"><p class="muted">Loading...</p></div>';

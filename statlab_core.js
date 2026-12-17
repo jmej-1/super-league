@@ -8,6 +8,8 @@ export const SLC = (function(){
     ['ppg','Points per game','Fantasy',function(A){return dv(g(A,'fp'),A.gp);},'n',1,'','Points divided by games played.'],
     ['gp','Games played','Fantasy',function(A){return A.gp;},'i',0,'','NFL games he played in.'],
     ['st','Starts','Fantasy',function(A){return A.st;},'i',0,'','Weeks a Super League manager started him.'],
+    ['ros','Weeks rostered','Fantasy',function(A){return A.ros;},'i',0,'','Weeks he spent on a Super League roster.'],
+    ['srt','Start rate','Fantasy',function(A){return dv(A.st,A.ros);},'p',0,'','Share of his rostered weeks he was started.'],
     ['sfp','Points in starts','Fantasy',function(A){return g(A,'sfp');},'n',1,'s','Points in weeks he was started.'],
     ['spg','Points per start','Fantasy',function(A){return dv(g(A,'sfp'),A.st);},'n',1,'','Points in starts divided by starts.'],
     ['bn','Bench points','Fantasy',function(A){return g(A,'bn');},'n',1,'g','Points while on a roster but not started.'],
@@ -78,14 +80,14 @@ export const SLC = (function(){
   ];
   var SK={}; S.forEach(function(x){ SK[x[0]]=x; });
   function agg(rows){
-    var A={gp:0,st:0,n:0,fp2:0,mx:null,rkn:0,rks:0,t1:0,lng:0,pjn:0,pjd:0,sfp:0};
-    rows.forEach(function(x){ var v=x[3]; A.n++; if(x[2]){ A.st++; A.sfp+=v.fp||0; }
+    var A={gp:0,st:0,n:0,fp2:0,mx:null,rkn:0,rks:0,t1:0,lng:0,pjn:0,pjd:0,sfp:0,ros:0};
+    rows.forEach(function(x){ var v=x[3]; A.n++; if(x[1]&&x[1]!=='0') A.ros++; if(x[2]){ A.st++; A.sfp+=v.fp||0; }
       for(var k in v){ if(k==='fgm_lng'){ A.lng=Math.max(A.lng,v[k]); continue; } if(k==='rk'||k==='gp') continue; A[k]=(A[k]||0)+v[k]; }
       if(v.gp){ A.gp++; var f=v.fp||0; A.fp2+=f*f; A.mx=A.mx==null?f:Math.max(A.mx,f); }
       if(v.rk){ A.rkn++; A.rks+=v.rk; if(v.rk===1) A.t1++; }
       if(v.pj!=null&&v.gp){ A.pjn++; A.pjd+=(v.fp||0)-v.pj; } });
     return A; }
-  var CNT=['gp','st','t1','el','sw','won','lost'];
+  var CNT=['gp','st','ros','t1','el','sw','won','lost'];
   var LOWGOOD=['rk','pag','yag','intp','pass_int','fum_lost','lost','sd'];
   var SIGNED=['par','war','paa','wpa','cpa','poa','clu','pjd'];
   function SD(key){ var pg=/-pg$/.test(key), b=SK[key.replace(/-pg$/,'')]; if(!b) return null;
@@ -94,7 +96,7 @@ export const SLC = (function(){
             v:function(A,scope){ var v=b[3](A); if(v==null) return null; if(pg){ var d=(b[6]==='s'||scope==='st')?A.st:A.gp; return d?v/d:null; } return v; }}; }
   function F(key,v){ var s=SD(key); if(v==null||isNaN(v)) return '-'; var t=s.kind==='p'?(v*100).toFixed(s.dp)+'%':(s.kind==='i'&&!s.pg&&Math.abs(v-Math.round(v))<1e-9?String(Math.round(v)):v.toFixed(Math.max(s.dp,s.kind==='i'?0:s.dp)));
     return (s.signed&&v>0?'+':'')+t; }
-  function onlyAll(k){ return k&&['bn','fa'].indexOf(k.replace(/-pg$/,''))>=0; }       // bench and free-agent points don't exist in starts
+  function onlyAll(k){ return k&&['bn','fa','ros','srt'].indexOf(k.replace(/-pg$/,''))>=0; }       // bench and free-agent points don't exist in starts
   function yrsOf(d){ return Object.keys(d.y).sort(); }
   function weeksOf(d,y){ var s={}; var R=d.y[y].r; for(var i in R) R[i].forEach(function(x){ s[x[0]]=1; }); return Object.keys(s).map(Number).sort(function(a,b){return a-b;}); }
   function rowsFor(d,id,y0,wk,part,scope,tm){ var out=[];
