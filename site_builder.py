@@ -640,9 +640,9 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .awpk{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 13px var(--disp);background:#EEF1F5;color:var(--ink)}
 .awg1 .awpk{background:#E8C55A;color:#3A2A00}.awg2 .awpk{background:#D9DEE7}.awg3 .awpk{background:#E8D2BE;color:#5A3A1E}
 .awpn{min-width:0}.awpn a{font:700 16px var(--body);color:var(--ink);text-decoration:none}.awpn a:hover{text-decoration:underline}.awpn small{display:block;color:var(--mute);font-size:12.5px}
-.awpv{font:700 15px var(--disp);color:var(--ink);white-space:nowrap}
+.awpv{font:700 15px var(--disp);color:var(--ink);white-space:nowrap;text-align:right}.awpv small{display:block;font:400 11.5px var(--body);color:var(--mute)}
 @media(max-width:600px){.awpw{grid-template-columns:auto 1fr}.awpwv{grid-column:1/-1;text-align:left;display:flex;gap:10px;align-items:baseline}.awpl.big .lg{width:46px;height:46px}}
-.awhy{margin:0 0 16px}.awbal{font:800 16px var(--disp);margin:14px 0 6px}.awhy h3{font:800 20px var(--disp);margin:0 0 6px}.awhy ol{list-style:none;margin:0;padding:0;border-top:1px solid #a2a9b1}
+.mvhow{margin-top:26px;max-width:760px}.mvhow h2{font:800 24px var(--disp);margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid #a2a9b1}.mvhow p{margin:0 0 10px;line-height:1.55}.awhy{margin:0 0 16px}.awbal{font:800 16px var(--disp);margin:14px 0 6px}.awhy h3{font:800 20px var(--disp);margin:0 0 6px}.awhy ol{list-style:none;margin:0;padding:0;border-top:1px solid #a2a9b1}
 .awhy li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #eaecf0}.awhy li a{color:#3366cc;text-decoration:none;font-weight:600}.awhy li small{display:block;color:var(--mute);font-size:12.5px}
 .awhy li .v{font:700 14px var(--disp);white-space:nowrap}.awhy details summary{cursor:pointer;color:#3366cc;font:600 13px var(--body);padding:6px 0;list-style:none}.awhy details summary::-webkit-details-marker{display:none}
 .wnav{margin-top:30px;border:1px solid #a2a9b1;background:#fff;font-size:14px}.wnav caption,.wnav .wnh{background:#eaecf0;font:800 16px var(--disp);padding:8px;text-align:center}.wnav table{width:100%;border-collapse:collapse}
@@ -1509,6 +1509,25 @@ class Site:
             d = D.get(aw, {}); hy = H.get(aw, {})
             if aw != "All-Super League Teams":
                 hy = {y_: mzr(L_) for y_, L_ in hy.items()}; d = dict(d, rows=mzr(d.get("rows", []))) if d else d
+            nb_ = None; mvp_all_ = None
+            if aw == "MVP":                              # a vote: the marks are ballot points (first-place votes beside them), never the PAR the finalists came in on
+                for y_, L_ in list(hy.items()):
+                    B_ = s_.mvp_ballots().get(y_, [])
+                    if not B_: continue
+                    P_ = Counter(); F_ = Counter()
+                    for _v, picks in B_:
+                        for k_, i_ in enumerate(picks[:3]): P_[i_] += 3 - k_; F_[i_] += (k_ == 0)
+                    hy[y_] = [dict(r, val=f'{P_[r["id"]]} pts ({F_[r["id"]]} first-place)') for r in L_]
+                    if y_ == cur and len(B_) < len(s.R): nb_ = len(B_)
+                    if y_ == cur:                        # the card lists everyone who got a vote, in vote order, not just a top 3
+                        fin_ = {r["id"]: r for r in (d.get("rows") or []) + L_}
+                        S_ = Counter(); T_ = Counter()
+                        for _v, picks in B_:
+                            for k_, i_ in enumerate(picks[:3]): (S_ if k_ == 1 else T_ if k_ == 2 else Counter())[i_] += 1
+                        ordr = sorted(P_, key=lambda i_: (-P_[i_], -F_[i_], -S_[i_]))
+                        locked = {r["id"] for r in L_}
+                        mvp_all_ = [dict(fin_.get(i_, dict(id=i_, name=s.nm(i_), sub=s.pos(i_), link=f"player/{i_}.html")), id=i_,
+                                         val=f"{P_[i_]} pt{'' if P_[i_] == 1 else 's'}", sub2=f"{F_[i_]} first, {S_[i_]} second, {T_[i_]} third") for i_ in ordr]
             yrs = sorted(hy, reverse=True)
             if not d and not hy: continue
             grp = next((g for g, L in s_.AW_GROUPS if aw in L), "")
@@ -1528,6 +1547,8 @@ class Site:
                 ru = R0[1:3]
             else:
                 continue
+            if nb_: tag += f" · {nb_} of {len(s.R)} ballots in"
+            if mvp_all_: top = mvp_all_[0]; ru = mvp_all_[1:]
             # the podium: the winner big with his manager's logo and how far ahead he finished, then 2nd and 3rd each on a line of their own
             mrx_ = {v_: k_ for k_, v_ in s_.M.items()}
             lg_ = lambda r: "".join(s_.logo(mrx_[m_], pre, "lg") for m_ in s_.aw_mgrs(aw, r) if m_ in mrx_)
@@ -1544,11 +1565,11 @@ class Site:
                 if r["sub"] != r["name"]: return r["sub"]
                 return s_.TN(mrx_[r["name"]]) if r["name"] in mrx_ and s_.TN(mrx_[r["name"]]) != r["name"] else ""
             ru = [dict(r, sub=_sb(r)) for r in ru]; top = dict(top, sub=_sb(top))
-            rline = lambda k, r: (f'<div class="awpr {md_[k]}"><span class="awpk">{k}</span><span class="awpl">{lg_(r)}</span><span class="awpn"><a href="{pre}{r["link"]}">{E(r["name"])}</a>'
-                                  + (f'<small>{E(r["sub"])}</small>' if r["sub"] else "") + f'</span><span class="awpv">{E(r["val"])}</span></div>')
+            rline = lambda k, r: (f'<div class="awpr {md_[k] if k < 4 else ""}"><span class="awpk">{k}</span><span class="awpl">{lg_(r)}</span><span class="awpn"><a href="{pre}{r["link"]}">{E(r["name"])}</a>'
+                                  + (f'<small>{E(r["sub"])}</small>' if r["sub"] else "") + f'</span><span class="awpv">{E(r["val"])}{f"<small>{E(r[chr(115)+chr(117)+chr(98)+chr(50)])}</small>" if r.get("sub2") else ""}</span></div>')
             feat = (f'<div class="awpod{" awlive" if live else ""}"><span class="awft">{E(tag)}</span>'
                     f'<div class="awpw"><span class="awpl big">{lg_(top)}</span><div class="awpwt"><a class="awfn" href="{pre}{top["link"]}">{E(top["name"])}</a>'
-                    + (f'<span class="awfs">{E(top["sub"])}</span>' if top["sub"] else "") + f'</div><div class="awpwv"><b class="awfv">{E(top["val"])}</b>{marg}</div></div>'
+                    + (f'<span class="awfs">{E(top["sub"])}</span>' if top["sub"] else "") + f'</div><div class="awpwv"><b class="awfv">{E(top["val"])}</b>{marg}{f"<span class=awpm>{E(top.get(chr(115)+chr(117)+chr(98)+chr(50), str()))}</span>" if top.get("sub2") else ""}</div></div>'
                     + "".join(rline(k, r) for k, r in enumerate(ru, 2)) + '</div>')
             # fact box
             wins = Counter(); lk = {}; teams = Counter()
@@ -1638,24 +1659,24 @@ class Site:
             def hyear_vote(x):
                 R_ = rowsY[x]; B_ = s_.mvp_ballots().get(x, [])
                 if live and x == cur: return None
-                if B_ and len(B_) < len(s.R): return None          # still voting: nothing from the ballots shows until every manager is in
+                wait_ = len(B_) < len(s.R) if B_ else False
                 P_ = Counter(); F_ = defaultdict(lambda: [0, 0, 0])
                 for _v, picks in B_:
                     for k_, i_ in enumerate(picks[:3]): P_[i_] += 3 - k_; F_[i_][k_] += 1
-                rr_ = {r["id"]: r for r in R_}
+                rr_ = {r["id"]: r for r in ((d.get("rows") or []) if x == cur else []) + R_}
                 if not P_:                               # no ballots on file: points and first-place votes from what was saved
                     for r in R_:
                         m_ = re.match(r"(\d+) pts, (\d+) first", r["val"] or "")
                         if m_: P_[r["id"]] = int(m_.group(1)); F_[r["id"]][0] = int(m_.group(2))
                 if not P_: return None
-                order = [r["id"] for r in R_ if r["id"] in P_] + sorted((i_ for i_ in P_ if i_ not in rr_), key=lambda i_: -P_[i_])
+                order = sorted(P_, key=lambda i_: (-P_[i_], -F_[i_][0], -F_[i_][1]))
                 nm_ = lambda i_: lnk(rr_[i_]) if i_ in rr_ else E(s.nm(i_) if hasattr(s, "nm") else i_)
                 vt = s_.wtable(["Place", "Player", "Manager", "Points", "1st", "2nd", "3rd"], "".join(
                     f'<tr><td class="r">{k}</td><td>{nm_(i_)}</td><td>{E(" / ".join(s_.aw_mgrs(aw, rr_[i_]))) if i_ in rr_ else ""}</td><td class="r"><b>{P_[i_]}</b></td>'
                     f'<td class="r">{F_[i_][0]}</td><td class="r">{F_[i_][1]}</td><td class="r">{F_[i_][2]}</td></tr>' for k, i_ in enumerate(order, 1)))
                 bt = s_.wtable(["Voter", "1st", "2nd", "3rd"], "".join(
                     f'<tr><td>{mcell(v_)}</td>' + "".join(f'<td>{nm_(i_)}</td>' for i_ in (picks + ["", "", ""])[:3]) + '</tr>' for v_, picks in sorted(B_))) if B_ else ""
-                return (f'<div class="awhy"><h3>{E(x)}</h3>{vt}' + (f'<h4 class="awbal">Ballots</h4>{bt}' if bt else "") + '</div>')
+                return (f'<div class="awhy"><h3>{E(x)}{f" <small class=muted>({len(B_)} of {len(s.R)} ballots in)</small>" if wait_ else ""}</h3>{vt}' + (f'<h4 class="awbal">Ballots</h4>{bt}' if bt else "") + '</div>')
             def hyear(x):
                 if vote:
                     hv_ = hyear_vote(x)
@@ -1672,7 +1693,7 @@ class Site:
                      + (drop("By player", "Every player who has finished in the top 3. Tap a column to sort.", ptab) if ptab else "")
                      + (drop("By position", "Wins and top-3 finishes by position.", postab) if postab else "")
                      + drop("List of winners", "Every season's winner." + (" Tap a column to sort." if len(fin_y) > 1 else ""), wintab)
-                     + drop("Award history", "Each season's finish, top 5 first." + (" The vote order is still being decided." if vote and live else ""), hist_)
+                     + drop("Award history", ("Each season's full vote: points, first-, second- and third-place votes, and every manager's ballot." if vote else "Each season's finish, top 5 first.") + (" The vote order is still being decided." if vote and live else ""), hist_)
                      + '</section>')
             body = f'<main class="wrap awpg"><div class="awtop">{feat}{info}</div>{sec_t}{s_.aw_navbox(pre, aw)}</main>'
             out[f"award/{s_.aw_slug(aw)}.html"] = (aw, hero, body)
@@ -2607,14 +2628,39 @@ class Site:
             gl = "".join(f'<tr{" class=on" if i == wi else ""}><td>{s_.plink(i, pre)}<small> {E(s.pos(i))}</small></td><td class="muted"><a href="{G_(w, r, o)}">{E(s_.M[r])}</a></td><td class="r"><b>{fp(p)}</b></td><td class="r muted">{pm:+.1f}</td></tr>'
                          for i, r, p, pm, o in sorted(games[w], key=lambda x: -x[3]))
             rows.append(f'<div class="mvw" id="wk{w}"><h3 class="pgh3">Week {w}</h3>{top}<table class="mv2g"><thead><tr><th>Game MVPs</th><th></th><th class="r">Pts</th><th class="r">PAA</th></tr></thead><tbody>{gl}</tbody></table></div>')
-        return (f'<section><h2>{s_.yr} MVP leaders</h2><p class="intro">Weekly MVP is the best player in the league that week, from a winning team. Game MVP is the best starter on the winning side of each game. '
-                f'Both are judged by points above the median starter at his position (PAA). {len(WKS)} weeks so far.</p>'
-                f'<div class="mv2cs">{"".join(cards)}</div><h3 class="pgh3">Every Weekly MVP</h3><div class="mv2st">{strip}</div></section>'
-                f'<section><h2>Who has the most</h2><div class="grid2"><div><h3 class="pgh3">Weekly MVPs</h3><table class="pt"><tbody>{lead(wk)}</tbody></table></div>'
-                f'<div><h3 class="pgh3">Game MVPs</h3><table class="pt"><tbody>{lead(gm)}</tbody></table></div></div></section>'
-                f'<section><h2>Week by week</h2><div class="mvws">{"".join(rows)}</div></section>'
-                f'<section><h2>By team</h2><div class="scroll"><table class="pt" style="min-width:0"><thead><tr><th>Team</th><th class="r">Weekly MVPs</th><th class="r">Game MVPs</th></tr></thead><tbody>{mrows}</tbody></table></div>'
-                '<p class="note">Counted for the team that started him that week.</p></section>')
+        # ---- wiki layout: what the two honors are, this season's leaders with a fact box, then the full record in drop-downs
+        tot = Counter(wk) + Counter(gm)
+        mgr_of = defaultdict(set)
+        for (i, r), c in list(wkt.items()) + list(gmt.items()): mgr_of[i].add(s_.M[r])
+        lead_ = lambda L, n: (", ".join(s_.plink(i, pre) for i in L[:3]) + (f" and {len(L) - 3} more" if len(L) > 3 else "") + f" ({n})") if L else "-"
+        facts = [("Weekly MVP", "One a week: the league's best starter, on a winning team"), ("Game MVP", "One per game: the winner's best starter"),
+                 ("Measured by", f'<a href="{pre}glossary.html">PAA</a>, points above the median starter at his position'), ("Weeks so far", str(len(WKS))),
+                 ("Season award", f'<a href="{pre}award/mvp.html">MVP</a>, a league vote')]
+        info = '<aside class="awinfo"><h3>MVPs</h3><dl>' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts) + '</dl></aside>'
+        how = ('<div class="mvhow"><h2>How they work</h2>'
+               '<p><b>Weekly MVP</b> goes to the best player in the league that week, among starters whose team won. "Best" is measured by PAA, points above the median starter at his position, '
+               'so a 30-point receiver week can beat a 32-point quarterback week. One per week.</p>'
+               '<p><b>Game MVP</b> goes to the best starter on the winning side of every game, by the same measure. That makes five a week, and the Weekly MVP is always one of them.</p>'
+               '<p>Both count for the team that started him that week. They are weekly honors, separate from the season\'s <a href="' + pre + 'award/mvp.html">MVP award</a>, which is a league vote.</p></div>')
+        wtab = s_.wtable(["Week", "Weekly MVP", "Pos", "Manager", "Pts", "PAA"], "".join(
+            f'<tr><td class="r">{w}</td><td>{s_.plink(AW[w]["mvp"][0], pre)}</td><td>{E(s.pos(AW[w]["mvp"][0]))}</td><td>{E(s_.M[AW[w]["mvp"][1]])}</td><td class="r">{fp(AW[w]["mvp"][2])}</td><td class="r"><b>{AW[w]["mvp"][3]:+.1f}</b></td></tr>'
+            for w in reversed(WKS) if AW.get(w)))
+        ptab = s_.wtable(["Player", "Pos", "Weekly", "Game", "Total", "Managers"], "".join(
+            f'<tr><td>{s_.plink(i, pre)}</td><td>{E(s.pos(i))}</td><td class="r"><b>{wk[i]}</b></td><td class="r">{gm[i]}</td><td class="r">{tot[i]}</td><td>{E(" / ".join(sorted(mgr_of[i])))}</td></tr>'
+            for i in sorted(tot, key=lambda i: (-wk[i], -gm[i], s.nm(i)))))
+        mtab = s_.wtable(["Manager", "Weekly", "Game", "Total"], "".join(
+            f'<tr><td>{s_.tl(r, pre)}</td><td class="r"><b>{mt[r]}</b></td><td class="r">{mg[r]}</td><td class="r">{mt[r] + mg[r]}</td></tr>' for r in sorted(s.R, key=lambda r: (-mt[r], -mg[r], s.M[r]))))
+        drop = lambda t_, line_, inner_: f'<details class="wdd"><summary>{E(t_)}</summary><div class="wddb"><p>{line_}</p>{inner_}</div></details>'
+        hero = (f'<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="{pre}awards.html">Awards</a></p><h1>MVPs</h1>'
+                f'<p class="awlede">The weekly honors: Weekly MVP for the league\'s best player each week, and Game MVP for the best player in every win.</p></div></section>')
+        body = (f'<main class="wrap awpg"><div class="awtop"><div><div class="mv2cs">{"".join(cards)}</div><h3 class="pgh3">Every Weekly MVP</h3><div class="mv2st">{strip}</div></div>{info}</div>'
+                + how + '<section class="wsecs">'
+                + drop("Weekly MVP winners", "Every week's Weekly MVP. Tap a column to sort.", wtab)
+                + drop("Game MVPs by week", "Every week's five Game MVPs, newest first. The Weekly MVP is highlighted.", f'<div class="mvws">{"".join(rows)}</div>')
+                + drop("By player", "Everyone who has won either, this season. Tap a column to sort.", ptab)
+                + drop("By manager", "Counted for the team that started him that week. Tap a column to sort.", mtab)
+                + '</section>' + s_.aw_navbox(pre) + '</main>')
+        return hero, body
 
     def about_page(s_, pre):
         """Who's in the league and how it's played, all from the league settings."""
@@ -4329,7 +4375,8 @@ class Site:
                                 f'<main class="wrap">{F["trades"]}</main>{s_.footer(pre)}', pre, "trades")
         P["about.html"] = page(f"League info, Super League {yr}", s_.head("League info", "") + f'<main class="wrap">{s_.about_page(pre)}</main>{s_.footer(pre)}', pre, "about")
         P["glossary.html"] = page(f"Glossary, Super League {yr}", s_.head("What the stats mean", "") + f'<main class="wrap">{s_.glossary_page(pre)}</main>{s_.footer(pre)}', pre, "glossary")
-        P["mvp.html"] = page(f"MVPs, Super League {yr}", s_.head("MVPs", "Every Weekly MVP and Game MVP, and who has the most.") + f'<main class="wrap">{s_.mvp_page(pre)}</main>{s_.footer(pre)}', pre, "mvp")
+        mvh_, mvb_ = s_.mvp_page(pre)
+        P["mvp.html"] = page(f"MVPs, Super League {yr}", mvh_ + mvb_ + s_.footer(pre), pre, "mvp")
         P["excitement.html"] = page(f"Excitement, Super League {yr}", s_.head("Excitement", "Every game ranked, from instant classic to snoozer.") +
                                     f'<main class="wrap">{s_.exc_page(pre)}</main>{s_.footer(pre)}', pre, "races")
         P["transactions.html"] = page(f"Transactions, Super League {yr}", s_.head("Transactions", "Every trade, claim and free-agent move, newest first.") +
