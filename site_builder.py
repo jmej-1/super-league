@@ -1527,7 +1527,7 @@ class Site:
                         ordr = sorted(P_, key=lambda i_: (-P_[i_], -F_[i_], -S_[i_]))
                         locked = {r["id"] for r in L_}
                         mvp_all_ = [dict(fin_.get(i_, dict(id=i_, name=s.nm(i_), sub=s.pos(i_), link=f"player/{i_}.html")), id=i_,
-                                         val=f"{P_[i_]} pt{'' if P_[i_] == 1 else 's'}", sub2=f"{F_[i_]} first, {S_[i_]} second, {T_[i_]} third") for i_ in ordr]
+                                         val=f"{P_[i_]} pt{'' if P_[i_] == 1 else 's'}") for i_ in ordr]
             yrs = sorted(hy, reverse=True)
             if not d and not hy: continue
             grp = next((g for g, L in s_.AW_GROUPS if aw in L), "")
