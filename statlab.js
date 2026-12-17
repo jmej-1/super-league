@@ -440,14 +440,24 @@
       var st={scope:'st',per:0};
       function lines(){ var L=[];      // [label, rows, class]
         ys.slice().reverse().forEach(function(y){ var reg=d.y[y].reg||14, all=rowsFor(d,id,y,null,'all',st.scope,''), po=all.filter(function(x){return x[0]>reg;});
-          L.push([y0?'Season':y, all, '']);
-          if(po.length){ L.push(['Regular season', all.filter(function(x){return x[0]<=reg;}), 'slsub']); L.push(['Playoffs', po, 'slsub']); } });
-        if(!y0&&ys.length>1) L.push(['Career', rowsFor(d,id,null,null,'all',st.scope,''), 'sltot']);
+          L.push([y0?'Season':y, all, '', y, 'all']);
+          if(po.length){ L.push(['Regular season', all.filter(function(x){return x[0]<=reg;}), 'slsub', y, 'reg']); L.push(['Playoffs', po, 'slsub', y, 'po']); } });
+        if(!y0&&ys.length>1) L.push(['Career', rowsFor(d,id,null,null,'all',st.scope,''), 'sltot', null, 'all']);
         return L; }
+      // Boom or bust: how much his weekly points swing next to his own average (standard deviation / average), as a percentile
+      // among every player at his position over the same stretch with 4+ games. 99th swings the most; 1st is the steadiest.
+      var BOB={}, pos=sec.getAttribute('data-pos'), cv=function(A){ var n=A.gp; if(n<4) return null; var m=(A.fp||0)/n; if(m<=0) return null; var v=Math.max(0,A.fp2/n-m*m); return Math.sqrt(v)/m; };
+      function bob(l){ if(l[4]==='po') return null; var me=cv(agg(l[1])); if(me==null) return null;
+        var k=(l[3]||'car')+'|'+l[4]+'|'+st.scope;
+        if(!BOB[k]){ var arr=[], ids={}; yrsOf(d).forEach(function(y){ if(l[3]&&y!==l[3]) return; for(var j in d.y[y].r) if((d.y[y].n[j]||[])[1]===pos) ids[j]=1; });
+          Object.keys(ids).forEach(function(j){ var c=cv(agg(rowsFor(d,j,l[3]||null,null,l[4],st.scope,''))); if(c!=null) arr.push(c); });
+          BOB[k]=arr.sort(function(a,b){return a-b;}); }
+        var A_=BOB[k]; if(A_.length<5) return null; var below=0; A_.forEach(function(c){ if(c<me) below++; }); return Math.max(1,Math.min(99,Math.round(100*below/(A_.length-1||1)))); }
+      var ordn=function(n){ var sfx=['th','st','nd','rd'], v=n%100; return n+(sfx[(v-20)%10]||sfx[v]||sfx[0]); };
       function render(){ var LN=lines();
         var tb=ADV.map(function(g){ var cols=g[1].filter(function(k){ return !(st.scope==='st'&&ALLONLY.indexOf(k)>=0); }).map(function(k){ return SK[k]; });
-          var head='<tr><th></th><th class="r">'+(st.scope==='st'?'Starts':'Games')+'</th>'+cols.map(function(s){ return '<th class="r">'+(s[7]?'<span class="tip" tabindex="0" data-tip="'+esc(s[7])+'">'+esc(s[1])+'</span>':esc(s[1]))+'</th>'; }).join('')+'</tr>';
-          var body=LN.map(function(l){ var A=agg(l[1]); return '<tr class="'+l[2]+'"><td>'+esc(l[0])+'</td><td class="r">'+(st.scope==='st'?A.st:A.gp)+'</td>'+cols.map(function(s){ var v=val(s[0],A,st.per,st.scope); return '<td class="r'+((SIGNED.indexOf(s[0])>=0&&v)?(v>0?' pos':' neg'):'')+'">'+sgn(s[0],v,st.per)+'</td>'; }).join('')+'</tr>'; }).join('');
+          var head='<tr><th></th><th class="r">'+(st.scope==='st'?'Starts':'Games')+'</th>'+cols.map(function(s){ var lb=s[0]==='sd'?'Boom or bust':s[1], tp=s[0]==='sd'?'Percentile among '+pos+'s: how much his weekly points swing next to his own average. 99th swings the most (boom or bust), 1st is the steadiest. Needs 4+ games.':s[7]; return '<th class="r">'+(tp?'<span class="tip" tabindex="0" data-tip="'+esc(tp)+'">'+esc(lb)+'</span>':esc(lb))+'</th>'; }).join('')+'</tr>';
+          var body=LN.map(function(l){ var A=agg(l[1]); return '<tr class="'+l[2]+'"><td>'+esc(l[0])+'</td><td class="r">'+(st.scope==='st'?A.st:A.gp)+'</td>'+cols.map(function(s){ if(s[0]==='sd'){ var b_=bob(l); return '<td class="r">'+(b_==null?'-':ordn(b_))+'</td>'; } var v=val(s[0],A,st.per,st.scope); return '<td class="r'+((SIGNED.indexOf(s[0])>=0&&v)?(v>0?' pos':' neg'):'')+'">'+sgn(s[0],v,st.per)+'</td>'; }).join('')+'</tr>'; }).join('');
           return '<h3 class="sladvh">'+(g[0]==='Fantasy'?'Fantasy production':'Value to his team')+'</h3><div class="scroll"><table style="min-width:0"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'; }).join('');
         box.querySelector('.sladvt').innerHTML=tb;
         [].forEach.call(box.querySelectorAll('.slseg'),function(s){ var k=s.getAttribute('data-k'); [].forEach.call(s.children,function(b){ b.setAttribute('aria-pressed',String(st[k])===b.getAttribute('data-v')?'true':'false'); }); }); }
