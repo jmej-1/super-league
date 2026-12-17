@@ -649,7 +649,11 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .asll{background:rgba(255,255,255,.05);border-radius:10px;padding:10px 12px 6px}.asllh{font:800 15px var(--disp);color:#E8C55A;margin-bottom:4px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.12)}.asll.t2 .asllh{color:#C9D1DF}
 .asllr{display:grid;grid-template-columns:42px 22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);color:#fff;text-decoration:none}.asllr:last-child{border-bottom:0}.asllr:hover b{text-decoration:underline}
 .asllp{font:800 12px var(--disp);color:#0B1A3A!important;background:#E8C55A;border-radius:5px;text-align:center;padding:2px 0}.asll.t2 .asllp{background:#C9D1DF}
-.asllr .nfl{width:22px;height:22px;margin:0;vertical-align:0}.asllr b{font:800 19px/1.1 var(--disp)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.asllr small{font:400 12px var(--body);color:#B8C2D6;white-space:nowrap}.pwtop{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;margin-top:18px;align-items:start}@media(max-width:760px){.pwtop{grid-template-columns:1fr}}.wddb .sladv{margin:0}.wddb .sladv>h2{display:none}.pwtop>section{margin:0}.pwtop .ovs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important}.pwtop>section>h2{margin-top:0}main>section.wsec1{margin:0;padding:0}.wsec1>.wdd>summary small{font:500 13px var(--body);color:var(--mute);margin-left:8px}.nflhd{display:flex;align-items:center;gap:20px}.nflhd .nflbig{width:110px;height:110px;margin:0;flex:none;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}.nflnev{columns:3 220px;margin:0;padding:0;list-style:none}.nflnev li{padding:3px 0;break-inside:avoid}.nflnev a{color:#3366cc;text-decoration:none}.nflnev small{color:var(--mute)}@media(max-width:600px){.nflhd .nflbig{width:70px;height:70px}}.aslbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:16px;position:relative}.aslb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:10px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none}.aslb:hover{background:rgba(255,255,255,.12)}.aslbp{font:800 12px var(--disp);color:#E8C55A}.aslb .awsn{width:40px;height:40px;margin:0}.aslb b{font:800 15px var(--disp);text-align:center;line-height:1.05}.awrus{background:#fff;padding:4px 22px 8px}.awrus .awpr:first-child{border-top:0}
+.asllr .nfl{width:22px;height:22px;margin:0;vertical-align:0}.asllr b{font:800 19px/1.1 var(--disp)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.asllr small{font:400 12px var(--body);color:#B8C2D6;white-space:nowrap}.pwtop{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;margin-top:18px;align-items:start}@media(max-width:760px){.pwtop{grid-template-columns:1fr}}.wddb .sladv{margin:0}.wddb .sladv>h2{display:none}.pwtop>section{margin:0}
+.awtop.pwtop.twtop{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.twtop .stats,.twtop .tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}
+@media (max-width:760px){.awtop.pwtop.twtop{grid-template-columns:1fr}}
+@media (min-width:761px){.thero .herostats{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:flex-start}.thero .herostats>span,.thero .herostats>a.hsl{white-space:nowrap}}.pwtop .ovs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important}.pwtop>section>h2{margin-top:0}main>section.wsec1{margin:0;padding:0}.wsec1>.wdd>summary small{font:500 13px var(--body);color:var(--mute);margin-left:8px}.nflhd{display:flex;align-items:center;gap:20px}.nflhd .nflbig{width:110px;height:110px;margin:0;flex:none;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}.nflnev{columns:3 220px;margin:0;padding:0;list-style:none}.nflnev li{padding:3px 0;break-inside:avoid}.nflnev a{color:#3366cc;text-decoration:none}.nflnev small{color:var(--mute)}@media(max-width:600px){.nflhd .nflbig{width:70px;height:70px}}.aslbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:16px;position:relative}.aslb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:10px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none}.aslb:hover{background:rgba(255,255,255,.12)}.aslbp{font:800 12px var(--disp);color:#E8C55A}.aslb .awsn{width:40px;height:40px;margin:0}.aslb b{font:800 15px var(--disp);text-align:center;line-height:1.05}.awrus{background:#fff;padding:4px 22px 8px}.awrus .awpr:first-child{border-top:0}
 .awpl .awrn{width:26px;height:26px;margin:0;vertical-align:0}
 @media(max-width:600px){.awbm{grid-template-columns:auto 1fr}.awbv{grid-column:1/-1;text-align:left;display:flex;gap:12px;align-items:baseline}.awbm .awbn{width:64px;height:64px}.awbl .lg{width:56px;height:56px}.awbtro{width:150px;height:150px}}
 .awpod{background:#fff;border-top:4px solid var(--flag);padding:20px 22px 14px;box-shadow:0 1px 0 var(--rule);display:flex;flex-direction:column}
@@ -7599,6 +7603,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var same=(window._lastP===hit.getAttribute('data-p')); window._lastP=hit.getAttribute('data-p');
     pgs.forEach(function(e){e.hidden=(e!==hit);});
     if(window.SLgo) SLgo(hit);
+    if(!hit._wk){ var pid_=hit.getAttribute('data-p')||''; if(pid_==='standings'||pid_.indexOf('team/')===0){ hit._wk=1; try{ wikiPage(hit); }catch(e){} } }
     if(p[0]==='players'&&p[1]){ var sec=hit.querySelector('.psearch').closest('section');
       sec.querySelector('.psearch').value=''; sec.querySelector('.pown').value='all';
       [].forEach.call(sec.querySelectorAll('.pf'),function(x){x.classList.toggle('nx',x.getAttribute('data-pos')===p[1]);}); pfilter(sec);
@@ -8118,7 +8123,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   function addTeamRecords(){ var m=/^#\/team\/([^\/]+)/.exec(RH()); if(!m) return;
     var pg=document.querySelector('.pg[data-p="team/'+m[1]+'"]'); if(!pg||pg._tr) return; var r=Object.keys(TM).filter(function(k){return TM[k][1]===decodeURIComponent(m[1]);})[0]; if(!r) return; pg._tr=1;
     var v=pg.querySelector('.tview[data-v="all"] .tpanel[data-t="records"]')||pg.querySelector('.tview[data-v="all"] main'); if(!v) return; var box=document.createElement('div'); box.innerHTML=teamRecords(r);
-    var sec_=box.firstChild, first=v.querySelector('section'); if(first&&first.nextSibling) v.insertBefore(sec_, first.nextSibling); else v.appendChild(sec_); wikiRecs(sec_); }
+    var sec_=box.firstChild, first=v.querySelector('section'); if(first&&first.nextSibling) v.insertBefore(sec_, first.nextSibling); else v.appendChild(sec_); wikiRecs(sec_); if(pg._wk) wddOf(sec_,true); }
   window.addEventListener('hashchange',function(){ setTimeout(addTeamRecords,30); }); setTimeout(addTeamRecords,80);
   function wikiRecs(sec){         // records held, as one clean table: what the record is, what kind, the mark, when, and whether it's a high or a low
     if(!sec||sec._wr) return; var R=[].slice.call(sec.querySelectorAll('.hrr')); if(!R.length) return; sec._wr=1;
@@ -8365,6 +8370,31 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     wikiPlayer(el, d, id, yr);
     if(window.chipFold) chipFold(el);
     if(window.SLadv) SLadv(el);
+  }
+  function wddOf(sec,open){        // a section with an h2 becomes a drop-down: the heading is the summary, the rest the body
+    var h2=sec.firstElementChild; if(!h2||h2.tagName!=='H2') return;
+    var det=document.createElement('details'); det.className='wdd'; if(open) det.open=true;
+    var sm=document.createElement('summary'); sm.innerHTML=h2.innerHTML; det.appendChild(sm);
+    var b=document.createElement('div'); b.className='wddb'; sec.removeChild(h2); while(sec.firstChild) b.appendChild(sec.firstChild); det.appendChild(b);
+    sec.appendChild(det); sec.classList.add('wsec1');
+  }
+  function wikiPage(pg){          // standings and team pages in the encyclopedia layout: a fact box up top, every section a drop-down
+    var OPEN=/^(Seasons|By season|Odds tracker|Playoffs|Weekly scores|Schedule|20\d\d roster|20\d\d draft|Head to head|Records held|Trades|Awards)/;
+    if(pg.getAttribute('data-p')==='standings'){
+      var m=pg.querySelector('main'); [].forEach.call(m.children,function(sec){ if(sec.tagName==='SECTION') wddOf(sec,OPEN.test((sec.firstElementChild||{}).textContent||'')); });
+      return; }
+    [].forEach.call(pg.querySelectorAll('.tview'),function(vw){
+      var hs=vw.querySelector('.herostats'), h1=vw.querySelector('.hero h1'), sub=vw.querySelector('.hero .sub'), f=[];
+      if(sub) f.push([vw.getAttribute('data-v')==='all'?'Teams':'Team',esc(sub.textContent.trim())]);
+      if(hs) [].forEach.call(hs.children,function(x){ var b=x.querySelector('b'); if(!b||x.classList.contains('hhon')) return; var k=x.textContent.replace(b.textContent,'').trim(); var KL={'season':'Seasons','seasons':'Seasons','playoffs':'Playoff appearances','playoff record':'Playoff record','titles':'Titles','title':'Title chance','record':'Record','regular season':'Record','seed':'Seed','in points':'Points rank'}; if(/^to the /.test(k)){ f.push(['Playoffs',esc(b.textContent.trim()+(b.textContent.trim()==='Bye'?', straight to the semifinals':''))]); return; } if(k) f.push([KL[k]||(k.charAt(0).toUpperCase()+k.slice(1)),esc(b.textContent.trim())]); });
+      var hon=hs&&hs.querySelectorAll('.hhon .awl > *').length; if(hon) f.push(['Honors',hon]);
+      [].forEach.call(vw.querySelectorAll('.tpanel'),function(tp){
+        var secs=[].slice.call(tp.querySelectorAll('section')).filter(function(x){ var h=x.firstElementChild; return h&&h.tagName==='H2'&&!x.closest('.wdd'); });
+        if(!secs.length) return;
+        var first=tp.getAttribute('data-t')==='overview'?secs.shift():null;
+        if(first&&f.length&&h1){ var box=document.createElement('aside'); box.className='awinfo'; box.innerHTML='<h3>'+esc(h1.textContent)+'</h3><dl>'+f.map(function(x){ return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'; }).join('')+'</dl>';
+          var top=document.createElement('div'); top.className='awtop pwtop twtop'; first.parentNode.insertBefore(top,first); top.appendChild(first); top.appendChild(box); }
+        secs.forEach(function(sec){ wddOf(sec, secs.length===1||OPEN.test(sec.firstElementChild.textContent)); }); }); });
   }
   function wikiPlayer(el, d, id, yr){          // encyclopedia layout: at a glance beside a fact box, then every section as a drop-down
     var main=el.querySelector('main'); if(!main) return;
