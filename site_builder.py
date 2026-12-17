@@ -1564,10 +1564,16 @@ class Site:
         lnk = lambda r: f'<a href="{pre}{r["link"]}">{E(r["name"])}</a>'
         facts = [("Awarded for", E(what)), ("Decided by", "The numbers. No vote."), ("Covers", "The regular season"), ("Group", E(grp) or "-"),
                  ("Lineup", " ".join(lu)), ("First awarded", str(min([int(x) for x in yrs] + [int(cur)])))]
-        if mk and sel[mk[0]] > 1: facts.append(("Most selections", f"{lnk(lk[mk[0]])}, {sel[mk[0]]}"))
-        if tms:
-            top_ = max(tms.values()); who_ = sorted(t for t in tms if tms[t] == top_)
-            facts.append(("Most by team", f'{", ".join(E(t) for t in who_)}, {top_} on the 1st Team'))
+        if mk and sel[mk[0]] > 1: facts.append(("Most by a player", f"{lnk(lk[mk[0]])}, {sel[mk[0]]}"))
+        tot_ = Counter()                       # every selection, 1st and 2nd Team, by manager
+        for x in yrs:
+            for r in hy[x][:2 * n]:
+                if r["id"] == "0": continue
+                for t_ in [t.strip() for t in (r["sub"].split(", ", 1)[1] if ", " in r["sub"] else "").split("/") if t.strip()]: tot_[t_] += 1
+        def lead_(C):
+            top_ = max(C.values()); return f'{", ".join(E(t) for t in sorted(t for t in C if C[t] == top_))}, {top_}'
+        if tot_: facts.append(("Most selections", lead_(tot_)))
+        if tms: facts.append(("Most 1st Team selections", lead_(tms)))
         facts.append(("Seasons", str(len(yrs))))
         info = '<aside class="awinfo"><h3>' + E(aw) + '</h3><dl>' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts) + '</dl></aside>'
         past = [x for x in yrs if not (not live and x == yrs[0])]
@@ -1614,7 +1620,7 @@ class Site:
                                      for r in (rowsY[x][k] if k < len(rowsY[x]) else None, rowsY[x][n + k] if n + k < len(rowsY[x]) else None)) + '</tr>'
                            for x in allY for k in range(n)))
         sec_w = ('<section class="wsecs">'
-                 + drop("Most by team", "Every manager's All-Super League selections, all time. A player traded during a season counts for each manager he played for. Tap a column to sort.", mtab)
+                 + drop("Selections by manager", "Every manager's All-Super League selections, all time. A player traded during a season counts for each manager he played for. Tap a column to sort.", mtab)
                  + drop("Every selection, by player", "Every player ever named to an All-Super League team. Tap a column to sort.", ptab)
                  + drop("Archive: every team by season", "Every All-Super League 1st and 2nd Team, spot by spot, season by season.", arch)
                  + '</section>')
