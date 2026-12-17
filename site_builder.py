@@ -1515,8 +1515,30 @@ class Site:
                 C = {k: v for k, v in C.items() if v}
                 if not C: return None
                 top_ = max(C.values()); return f'{", ".join(E(t) for t in sorted(t for t in C if C[t] == top_))} ({top_})'
+            # who was on the other end (a trade fleeced, a comeback allowed), and which positions win (player awards)
+            OPP = Counter(); POS_ = defaultdict(Counter)
+            for x in allY:
+                if live and x == cur: continue
+                for r in rowsY[x][:3]:
+                    if aw in ("Heist of the Year", "Comeback of the Year") and " over " in r["name"]:
+                        for m_ in [t.strip() for t in re.split(r",| and ", r["name"].split(" over ", 1)[1]) if t.strip()]: OPP[m_] += 1
+                    if r["link"].startswith("player/") and aw not in ("Pickup of the Year", "Worst Drop of the Year", "Steal of the Draft", "Bust of the Draft", "Benchwarmer of the Year"):
+                        POS_[r["sub"].split(",")[0]][r["place"]] += 1
+            def _num(v):
+                m_ = re.search(r"[-+]?\d+(?:\.\d+)?", v or ""); return float(m_.group(0)) if m_ else None
             if lead_({m_: c[1] for m_, c in MP.items()}): facts.append(("Most wins by a manager" if any(r_["link"].startswith("player/") for x in yrs for r_ in hy[x][:1]) else "Most wins", lead_({m_: c[1] for m_, c in MP.items()})))
             if max([sum(c.values()) for c in MP.values()] or [0]) > 1: facts.append(("Most top-3 finishes", lead_({m_: sum(c.values()) for m_, c in MP.items()})))
+            if POS_ and any(c[1] for c in POS_.values()): facts.append(("Wins by position", ", ".join(f"{E(p_)} ({c[1]})" for p_, c in sorted(POS_.items(), key=lambda kv: -kv[1][1]) if c[1])))
+            if OPP and max(OPP.values()) > 1: facts.append(("Most times fleeced" if aw == "Heist of the Year" else "Most comebacks allowed", lead_(OPP)))
+            if len(yrs) > 1:                     # the best winning mark ever, once there's more than one season to compare
+                hi_ = None
+                for x in yrs:
+                    R_ = hy[x]
+                    if len(R_) < 2 or _num(R_[0]["val"]) is None or _num(R_[1]["val"]) is None: continue
+                    up_ = _num(R_[0]["val"]) >= _num(R_[1]["val"])
+                    v_ = _num(R_[0]["val"])
+                    if hi_ is None or (v_ > hi_[0] if up_ else v_ < hi_[0]): hi_ = (v_, R_[0], x)
+                if hi_: facts.append(("Best mark", f'{lnk(hi_[1])}, {E(hi_[1]["val"])} ({hi_[2]})'))
             info = '<aside class="awinfo"><h3>' + E(aw) + '</h3><dl>' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts) + '</dl></aside>'
             # every season: winner up front, the rest of the top 10 a tap away
             def season_row(y, rows, label=None, open_=False):
@@ -1532,27 +1554,48 @@ class Site:
             rep = [k for k in most if wins[k] > 1]
             sec_r = (f'<section><h2>Repeat winners</h2><ul class="awrep">' + "".join(f'<li>{lnk(lk[k])} <b>{wins[k]}x</b> <small>{", ".join(x for x in reversed(yrs) if hy[x] and hy[x][0]["name"] == k)}</small></li>' for k in rep) + '</ul></section>') if rep else ""
             rel = [a for a in next((L for g, L in s_.AW_GROUPS if aw in L), []) if a != aw and (a in H or a in D)]
-            sec_rel = (f'<section class="awrel"><h2>More {E(grp.lower())}</h2><div class="awrelc">' + "".join(f'<a href="{pre}award/{s_.aw_slug(a)}.html">{E(a)}</a>' for a in rel) + f'<a href="{pre}awards.html" class="all">All awards</a></div></section>') if rel else ""
+            sec_rel = (f'<section class="awrel"><h2>More {E(grp.lower())}</h2><div class="awrelc">' + "".join(f'<a href="{pre}award/{s_.aw_slug(a)}.html">{E(a)}</a>' for a in rel) + f'<a href="{pre}award/list-of-award-winners.html">Every winner</a><a href="{pre}awards.html" class="all">All awards</a></div></section>') if rel else ""
             hero = (f'<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="{pre}awards.html">Awards</a>{(" / " + E(grp)) if grp else ""}</p>'
                     f'<h1>{E(aw)}</h1><p class="awlede">{E(lede)}</p></div></section>')
             mr_ = {v_: k_ for k_, v_ in s_.M.items()}
             mcell = lambda m_: (f'<a href="{s_.turl(mr_[m_], pre)}">{E(m_)}</a>' if m_ in mr_ else E(m_))
             fin_y = [x for x in allY if not (live and x == cur)]
             allM = sorted(set(s_.M.values()) | set(MP), key=lambda m_: (-MP[m_][1], -sum(MP[m_].values()), m_))
-            mtab = s_.wtable(["Manager", "Wins", "2nd", "3rd", "Top 3", "Won in"],
+            opp_ = aw in ("Heist of the Year", "Comeback of the Year")
+            mtab = s_.wtable(["Manager", "Wins", "2nd", "3rd", "Top 3"] + (["Fleeced" if aw == "Heist of the Year" else "Allowed"] if opp_ else []) + ["Won in"],
                              "".join(f'<tr><td>{mcell(m_)}</td><td class="r"><b>{MP[m_][1]}</b></td><td class="r">{MP[m_][2]}</td><td class="r">{MP[m_][3]}</td><td class="r">{sum(MP[m_].values())}</td>'
-                                     + f'<td>{", ".join(x for x in fin_y if any(r["place"] == 1 and m_ in s_.aw_mgrs(aw, r) for r in rowsY[x][:1]))}</td></tr>' for m_ in allM))
+                                     + (f'<td class="r">{OPP[m_]}</td>' if opp_ else "")
+                                     + f'<td>{", ".join(x for x in fin_y if any(r["place"] == 1 and m_ in s_.aw_mgrs(aw, r) for r in rowsY[x][:1]))}</td></tr>' for m_ in sorted(set(allM) | set(OPP), key=lambda m_: (-MP[m_][1], -sum(MP[m_].values()), m_))))
+            postab = s_.wtable(["Position", "Wins", "2nd", "3rd", "Top 3"], "".join(f'<tr><td>{E(p_)}</td><td class="r"><b>{c[1]}</b></td><td class="r">{c[2]}</td><td class="r">{c[3]}</td><td class="r">{sum(c.values())}</td></tr>'
+                                                                       for p_, c in sorted(POS_.items(), key=lambda kv: (-kv[1][1], -sum(kv[1].values()))))) if POS_ else ""
             ptab = s_.wtable(["Player", "Wins", "2nd", "3rd", "Top 3", "Seasons", "Managers"],
                              "".join(f'<tr><td><a href="{pre}{q_["r"]["link"]}">{E(re.sub(r"^.*? (?:added|cut) (?:(?:QB|RB|WR|TE|K) )?", "", q_["r"]["name"]).replace(" (R)", ""))}</a></td><td class="r"><b>{q_["c"][1]}</b></td><td class="r">{q_["c"][2]}</td><td class="r">{q_["c"][3]}</td><td class="r">{sum(q_["c"].values())}</td>'
                                      f'<td>{", ".join(sorted(q_["yrs"]))}</td><td>{E(" / ".join(sorted(q_["mg"])))}</td></tr>' for q_ in sorted(PW.values(), key=lambda q_: (-q_["c"][1], -sum(q_["c"].values()), q_["r"]["name"])))) if PW else ""
             drop = lambda t_, line_, inner_: f'<details class="wdd"><summary>{E(t_)}</summary><div class="wddb"><p>{line_}</p>{inner_}</div></details>'
             sec_t = ('<section class="wsecs">'
-                     + (drop("By manager", "Every manager's wins and top-3 finishes, all time." + (" A player traded during a season counts for each manager he played for." if PW else "") + " Tap a column to sort.", mtab) if fin_y else "")
+                     + (drop("By manager", "Every manager's wins and top-3 finishes, all time." + (" Fleeced: times he was on the losing end of a top-3 heist." if aw == "Heist of the Year" else " Allowed: top-3 comebacks made against him." if aw == "Comeback of the Year" else "") + (" A player traded during a season counts for each manager he played for." if PW else "") + " Tap a column to sort.", mtab) if fin_y else "")
                      + (drop("By player", "Every player who has finished in the top 3. Tap a column to sort.", ptab) if ptab else "")
+                     + (drop("By position", "Wins and top-3 finishes by position.", postab) if postab else "")
                      + drop("Archive: every season", "Each season's winner. Tap a season for its full top 10." + (" * Winner known, full vote order still to come." if note else ""), f'<div class="awseasons">{"".join(seas)}</div>')
                      + '</section>')
             body = f'<main class="wrap awpg"><div class="awtop">{feat}{info}</div>{sec_t}{sec_rel}</main>'
             out[f"award/{s_.aw_slug(aw)}.html"] = (aw, hero, body)
+        # every winner of every award, one sortable list
+        aw_rows = []
+        for g_, L_ in s_.AW_GROUPS:
+            for a_ in L_:
+                for y_, R_ in H.get(a_, {}).items():
+                    if not R_: continue
+                    w_ = R_[0] if a_ == "All-Super League Teams" else mzr([R_[0]])[0]
+                    who = f'<a href="{pre}award/{s_.aw_slug(a_)}.html">1st Team</a>' if a_ == "All-Super League Teams" else lnk(w_)
+                    aw_rows.append(f'<tr><td class="r">{y_}</td><td><a href="{pre}award/{s_.aw_slug(a_)}.html">{E(a_)}</a></td><td>{E(g_)}</td><td>{who}</td>'
+                                   f'<td>{E(" / ".join(s_.aw_mgrs(a_, w_))) if a_ != "All-Super League Teams" else ""}</td><td>{E(w_["val"]) if a_ != "All-Super League Teams" else ""}</td></tr>')
+        if aw_rows:
+            out["award/list-of-award-winners.html"] = ("List of award winners",
+                (f'<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="{pre}awards.html">Awards</a></p>'
+                 f'<h1>List of award winners</h1><p class="awlede">Every Super League award, every season.</p></div></section>'),
+                f'<main class="wrap awpg">{s_.wtable(["Season", "Award", "Group", "Winner", "Manager", "Mark"], "".join(aw_rows))}'
+                f'<section class="awrel"><h2>By group</h2><div class="awrelc">' + "".join(f'<a href="{pre}award/list-of-{s_.aw_slug(x_)}.html">{E(x_)}</a>' for x_, _ in s_.AW_GROUPS) + f'<a href="{pre}awards.html" class="all">All awards</a></div></section></main>')
         # one list page per group, wiki style: every award in it, what it measures, and who holds it
         for g_, L_ in s_.AW_GROUPS:
             rows_ = []
@@ -1568,7 +1611,7 @@ class Site:
             nm_ = "List of " + {"Draft": "draft awards", "Moves": "move awards", "Games": "game awards", "Luck and regrets": "luck and regret awards"}.get(g_, g_.lower())
             hero = (f'<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="{pre}awards.html">Awards</a></p>'
                     f'<h1>{E(nm_[0].upper() + nm_[1:])}</h1><p class="awlede">What each one measures and who won it last.</p></div></section>')
-            oth = "".join(f'<a href="{pre}award/list-of-{s_.aw_slug(x_)}.html">{E(x_)}</a>' for x_, _ in s_.AW_GROUPS if x_ != g_)
+            oth = "".join(f'<a href="{pre}award/list-of-{s_.aw_slug(x_)}.html">{E(x_)}</a>' for x_, _ in s_.AW_GROUPS if x_ != g_) + f'<a href="{pre}award/list-of-award-winners.html">Every winner</a>'
             body = (f'<main class="wrap awpg">{s_.wtable(["Award", "Measured by", "First awarded", "Most recent winner", "Season"], "".join(rows_))}'
                     f'<section class="awrel"><h2>Other groups</h2><div class="awrelc">{oth}<a href="{pre}awards.html" class="all">All awards</a></div></section></main>')
             out[f"award/list-of-{s_.aw_slug(g_)}.html"] = (nm_[0].upper() + nm_[1:], hero, body)
@@ -1607,7 +1650,7 @@ class Site:
             for k, r in enumerate(rr[:n]):
                 if r["id"] == "0": continue
                 tm_ = s_.asl_mgr(r["sub"].split(", ", 1)[1] if ", " in r["sub"] else ""); pos_ = r["sub"].split(",")[0]
-                tr.append(f'<tr><td class="aslk">{E(lu[k])}</td><td><a href="{pre}{r["link"]}"><b>{E(r["name"])}</b></a>{f" <small class=muted>{E(pos_)}</small>" if lu[k] == "FLEX" else ""}<small class="asltm">{E(tm_)}</small></td><td class="r aslv">{E(r["val"])}</td></tr>')
+                tr.append(f'<tr><td class="aslk">{E(lu[k])}</td><td><a href="{pre}{r["link"]}"><b>{E(r["name"])}</b></a><small class="asltm">{E(tm_)}</small></td><td class="r aslv">{E(r["val"])}</td></tr>')
             return f'<table class="asltb{" big" if big else ""}" data-t="{t}"{"" if t == "1" else " hidden"}><tbody>{"".join(tr)}</tbody></table>'
         two = len(rows) > n
         sw = ('<div class="slseg asltg" role="group" aria-label="Team"><button type="button" data-t="1" aria-pressed="true">1st Team</button><button type="button" data-t="2" aria-pressed="false">2nd Team</button></div>') if two else ""
@@ -1623,7 +1666,7 @@ class Site:
             sl = lu[k]; opts = spots.get(sl, ["fx"]); area = opts[min(used.get(sl, 0), len(opts) - 1)]; used[sl] = used.get(sl, 0) + 1
             if r["id"] == "0": continue
             tm_ = s_.asl_mgr(r["sub"].split(", ", 1)[1] if ", " in r["sub"] else ""); pos_ = r["sub"].split(",")[0]
-            cards.append(f'<a class="aslc" style="grid-area:{area}" href="{pre}{r["link"]}"><span class="aslp">{E(sl if sl != "FLEX" else "FLEX " + pos_)}</span>'
+            cards.append(f'<a class="aslc" style="grid-area:{area}" href="{pre}{r["link"]}"><span class="aslp">{E(sl)}</span>'
                          f'<b>{E(r["name"])}</b><small>{E(tm_)}</small><em>{E(r["val"])}</em></a>')
         return f'<div class="aslf {cls}">{f"<h3>{E(tag)}</h3>" if tag else ""}<div class="aslg">{"".join(cards)}</div></div>'
 
@@ -1638,7 +1681,7 @@ class Site:
                 if r["id"] == "0": continue
                 tm_ = r["sub"].split(", ", 1)[1] if ", " in r["sub"] else ""
                 pos_ = r["sub"].split(",")[0]
-                cards.append(f'<a class="aslc" style="grid-area:{area}" href="{pre}{r["link"]}"><span class="aslp">{E(sl if sl != "FLEX" else "FLEX " + pos_)}</span>'
+                cards.append(f'<a class="aslc" style="grid-area:{area}" href="{pre}{r["link"]}"><span class="aslp">{E(sl)}</span>'
                              f'<b>{E(r["name"])}</b><small>{E(tm_)}</small><em>{E(r["val"])}</em></a>')
             return f'<div class="aslf {cls}"><h3>{E(tag)}</h3><div class="aslg">{"".join(cards)}</div></div>'
         def season(y, rows, label):
@@ -1675,7 +1718,7 @@ class Site:
         rep = [k for k in mk if sel[k] > 1]
         sec_r = (f'<section><h2>Repeat first-teamers</h2><ul class="awrep">' + "".join(f'<li>{lnk(lk[k])} <b>{sel[k]}x</b></li>' for k in rep) + '</ul></section>') if rep else ""
         rel = [a for a in next((L for g, L in s_.AW_GROUPS if aw in L), []) if a != aw]
-        sec_rel = (f'<section class="awrel"><h2>More {E(grp.lower())}</h2><div class="awrelc">' + "".join(f'<a href="{pre}award/{s_.aw_slug(a)}.html">{E(a)}</a>' for a in rel) + f'<a href="{pre}awards.html" class="all">All awards</a></div></section>') if rel else ""
+        sec_rel = (f'<section class="awrel"><h2>More {E(grp.lower())}</h2><div class="awrelc">' + "".join(f'<a href="{pre}award/{s_.aw_slug(a)}.html">{E(a)}</a>' for a in rel) + f'<a href="{pre}award/list-of-award-winners.html">Every winner</a><a href="{pre}awards.html" class="all">All awards</a></div></section>') if rel else ""
         hero = (f'<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="{pre}awards.html">Awards</a>{(" / " + E(grp)) if grp else ""}</p>'
                 f'<h1>{E(aw)}</h1><p class="awlede">{E(lede)}</p></div></section>')
         # ---- all time, wiki style: a short line, then a sortable table, each in its own drop-down
@@ -8382,7 +8425,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
             "Biggest deficit overcome": "The most points the winner trailed by at any point in the game (play by play), and still won.",
             "Pick grade": "His WAR minus the bar for his draft spot: the average WAR of the players ranked around that spot in a redraft."}
     TIPS.update({"WAR here": TIPS["WAR"], "Total WAR": TIPS["WAR"]})
-    js = js.replace("@@AWL@@", __import__("json").dumps([[a_, Site.aw_slug(a_), g_] for g_, L_ in Site.AW_GROUPS for a_ in L_] + [["List of " + {"Draft": "draft awards", "Moves": "move awards", "Games": "game awards", "Luck and regrets": "luck and regret awards"}.get(g_, g_.lower()), "list-of-" + Site.aw_slug(g_), "award group"] for g_, _ in Site.AW_GROUPS]))
+    js = js.replace("@@AWL@@", __import__("json").dumps([[a_, Site.aw_slug(a_), g_] for g_, L_ in Site.AW_GROUPS for a_ in L_] + [["List of award winners", "list-of-award-winners", "award group"]] + [["List of " + {"Draft": "draft awards", "Moves": "move awards", "Games": "game awards", "Luck and regrets": "luck and regret awards"}.get(g_, g_.lower()), "list-of-" + Site.aw_slug(g_), "award group"] for g_, _ in Site.AW_GROUPS]))
     out = head + f"<style>{ff}{lg}.pg[hidden]{{display:none}}</style></head><body>\n" + "\n".join(pages) + pdata + js + "\n</body></html>"
     for k, v in TIPS.items():
         out = out.replace(f">{k}<", f'><span class="tip" tabindex="0" data-tip="{E(v)}">{k}</span><')
