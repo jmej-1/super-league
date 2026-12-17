@@ -597,7 +597,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .aslcard h3{font:800 26px/1.1 var(--disp);margin:0 0 10px}
 .agw{display:flex;flex-direction:column;text-decoration:none;color:inherit;min-width:0}
 .agw .ag{border-radius:12px 12px 0 0}.agw .ag:only-child{border-radius:12px}
-.agw:hover .ag{background:#13244d}
+.ag a{color:inherit;text-decoration:none}.ag a:hover{text-decoration:underline}.ag a.agl{font:700 11.5px var(--body);color:#E8C55A}.agru a{color:inherit;text-decoration:none}.agru a:hover{text-decoration:underline}.agt2 .aglul a{color:#fff}
 .agru{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--rule);border-top:0;border-radius:0 0 12px 12px;padding:7px 14px 8px}
 .agru i{font:italic 500 13.5px/1.35 var(--body);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .agru i b{font-style:normal;font-weight:700;color:var(--mute);margin-right:3px}
@@ -1511,7 +1511,9 @@ class Site:
                              f'<b>{E(r["name"])}</b><small>{E(tm_)}</small><em>{E(r["val"])}</em></a>')
             return f'<div class="aslf {cls}"><h3>{E(tag)}</h3><div class="aslg">{"".join(cards)}</div></div>'
         def season(y, rows, label):
-            return f'<div class="aslcard"><h3>{E(label)} All-Super League Teams</h3>{s_.asl_chart(rows, pre, True)}</div>'
+            two = len(rows) > n
+            t1 = s_.asl_chart(rows[:n], pre, True); t2 = s_.asl_chart(rows[n:2 * n], pre, True) if two else ""
+            return f'<div class="aslcard"><h3>{E(label)} All-Super League 1st Team</h3>{t1}</div>' + (f'<div class="aslcard" style="margin-top:16px;border-top-color:#B8C2D6"><h3>{E(label)} All-Super League 2nd Team</h3>{t2}</div>' if two else "")
         main = []
         if live: main.append(f'<p class="awhint">If the season ended today, through Week {s.last}.</p>' + season(cur, d["rows"], cur))
         elif yrs: main.append(season(yrs[0], hy[yrs[0]], yrs[0]))
@@ -1538,7 +1540,7 @@ class Site:
         sec_rel = (f'<section class="awrel"><h2>More {E(grp.lower())}</h2><div class="awrelc">' + "".join(f'<a href="{pre}award/{s_.aw_slug(a)}.html">{E(a)}</a>' for a in rel) + f'<a href="{pre}awards.html" class="all">All awards</a></div></section>') if rel else ""
         hero = (f'<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="{pre}awards.html">Awards</a>{(" / " + E(grp)) if grp else ""}</p>'
                 f'<h1>{E(aw)}</h1><p class="awlede">{E(lede)}</p></div></section>')
-        body = f'<main class="wrap awpg"><div class="asltop"><div class="aslmain">{"".join(main)}</div>{info}</div>{sec_p}{sec_r}{sec_rel}</main>'
+        body = f'<main class="wrap awpg"><div class="asltop"><div class="aslmain">{"".join(main)}</div>{info}</div>{sec_p}</main>'
         return (aw, hero, body)
 
     def awards_page(s_, pre=""):
@@ -1590,18 +1592,19 @@ class Site:
                 hy = H.get(aw, {})
                 if aw == "All-Super League Teams" and y in hy and hy[y]:          # a whole lineup, not one winner: its own wide tile, both teams, at the end
                     lu_g = _lst(s.L.get("lineup", "QB,RB,RB,WR,WR,TE,FLEX,K,DEF")); n_g = len(lu_g)
-                    def team_(rr, lab): return (f'<span>{E(lab)}</span><div class="aglul">' + "".join(f'<i><em>{E(lu_g[k])}</em>{E(r["name"])}</i>' for k, r in enumerate(rr[:n_g]) if r["id"] != "0") + '</div>')
-                    asl_g = (f'<div class="agw aglu"><a class="ag" href="{pre}award/all-super-league-teams.html">{team_(hy[y][:n_g], "All-Super League 1st Team")}'
-                             + (f'<div class="agt2">{team_(hy[y][n_g:2 * n_g], "2nd Team")}</div>' if len(hy[y]) > n_g else "") + '</a></div>')
+                    def team_(rr, lab, hd): return (hd + '<div class="aglul">' + "".join(f'<i><em>{E(lu_g[k])}</em><a href="{pre}{r["link"]}">{E(r["name"])}</a></i>' for k, r in enumerate(rr[:n_g]) if r["id"] != "0") + '</div>')
+                    asl_g = (f'<div class="agw aglu"><div class="ag">{team_(hy[y][:n_g], "", f"<a class=agl href={pre}award/all-super-league-teams.html>All-Super League 1st Team</a>")}'
+                             + (f'<div class="agt2">{team_(hy[y][n_g:2 * n_g], "", "<span>2nd Team</span>")}</div>' if len(hy[y]) > n_g else "") + '</div></div>')
                     continue
                 url_ = f"{pre}award/{s_.aw_slug(aw)}.html"
-                if y in hy and hy[y]:          # the winner on the card, the next two underneath; the whole thing opens the award's page
+                lk_ = lambda r: (f'<a href="{pre}{r["link"]}">{E(r["name"])}</a>' if r.get("link") else E(r["name"]))
+                if y in hy and hy[y]:          # award name opens the award's page, a name opens that player's (or team's, or game's) page
                     w_ = hy[y][0]; ru_ = [r for r in hy[y][1:3]]
-                    sub_ = "".join(f'<i><b>{k}.</b> {E(r["name"])}</i>' for k, r in enumerate(ru_, 2))
-                    glance.append(f'<a class="agw" href="{url_}"><span class="ag"><span>{E(aw)}</span><b>{E(w_["name"])}</b><small>{E(w_["sub"])}</small></span>'
-                                  + (f'<span class="agru">{sub_}</span>' if ru_ else ('<span class="agru"><i>Full vote order to come</i></span>' if aw == "MVP" else "")) + '</a>')
+                    sub_ = "".join(f'<i><b>{k}.</b> {lk_(r)}</i>' for k, r in enumerate(ru_, 2))
+                    glance.append(f'<div class="agw"><div class="ag"><a class="agl" href="{url_}">{E(aw)}</a><b>{lk_(w_)}</b><small>{E(w_["sub"])}</small></div>'
+                                  + (f'<div class="agru">{sub_}</div>' if ru_ else ('<div class="agru"><i>Full vote order to come</i></div>' if aw == "MVP" else "")) + '</div>')
                 elif aw == "MVP" and final and (D.get(aw) or {}).get("rows"):
-                    glance.append(f'<a class="agw" href="{url_}"><span class="ag pend"><span>MVP</span><b>Voting</b><small>{len(D[aw]["rows"])} finalists</small></span></a>')
+                    glance.append(f'<div class="agw"><div class="ag pend"><a class="agl" href="{url_}">MVP</a><b>Voting</b><small>{len(D[aw]["rows"])} finalists</small></div></div>')
         if asl_g: glance.append(asl_g)
         out = (f'<section class="aw-g"><h2>{y} winners</h2><div class="ags">{"".join(glance)}</div></section>' if glance else "")
         if glance and final: return out          # decided: the winners are the page (every award's full standings is a tap away)
