@@ -1432,7 +1432,7 @@
 11049|Jovaughn Gwyn|OL|BAL|IR|3|
 11050|DeMarcco Hellams|DB|ATL||3|
 11051|Ethan Evans|P|LAR|IR|3|
-11052|Jaylon Jones|DB|||3|
+11052|Jaylon Jones|DB|TEN||3|
 11056|Jared Wayne|WR||Questionable|3|
 11058|Blake Grupe|K|LAR|IR|3|
 11062|Ali Gaye|DE|HOU|IR|3|
@@ -1633,7 +1633,7 @@
 11687|Edgerrin Cooper|LB|GB|IR|2|
 11688|Kris Jenkins Jr.|DL|CIN||2|
 11689|Ennis Rakestraw Jr.|DB|DET|Questionable|2|
-11690|Zach Frazier|OL|PIT|Doubtful|2|
+11690|Zach Frazier|OL|PIT|Questionable|2|
 11691|T'Vondre Sweat|DL|NYJ||2|
 11692|Mike Hall Jr.|DT|CLE||2|
 11693|Max Melton|DB|ARI|Questionable|2|
@@ -1804,7 +1804,7 @@
 12045|Jack Westover|TE|WAS||2|
 12048|George Holani|RB|SEA|IR|2|
 12051|Jackson Sirmon|LB|NO||2|
-12054|Jimmy Ciarlo|LB|TEN||2|
+12054|Jimmy Ciarlo|LB|||2|
 12057|Maema Njongmeta|LB|JAX||2|
 12058|PJ Jules|DB|CIN||2|
 12062|Cam Grandy|TE|CIN||2|
@@ -1823,7 +1823,7 @@
 12110|Frank Crum|OT|DEN|IR|2|
 12111|Levelle Bailey|LB|DEN|IR|2|
 12113|Thomas Yassmin|TE|GB|IR|2|
-12115|Dell Pettus|DB||Questionable|2|
+12115|Dell Pettus|DB|BUF||2|
 12125|Mark Perry|DB|SEA||2|
 12131|Bryan Hudson|OL|NYG|Doubtful|2|
 12132|Josh Wallace|DB|LAR|Questionable|2|
@@ -2713,7 +2713,7 @@
 13825|Malik McClain|WR|NYJ||0|
 13827|Tanner Arkin|TE|GB||0|
 13828|Channing Canada|CB|NE||0|
-13829|David Blay Jr.|DT|||0|
+13829|David Blay Jr.|DT|TB||0|
 13830|Kyle Dixon|WR|NE||0|
 13832|Ben Mann|LS|NYG||0|
 13833|Dominic Zvada|K|NYG||0|
