@@ -1367,11 +1367,11 @@ class Site:
 
     AW_MGR = {"Manager of the Year", "GM of the Year", "Executive of the Year", "Waiver King of the Year", "Luckiest Manager", "Unluckiest Manager", "Best Draft"}
     AW_SHORT = {          # only where the name doesn't already say it, and then what it measures
-        "Most Efficient Player": "points above average per start", "Sixth Man of the Year": "best started half the time or less",
-        "Benchwarmer of the Year": "wins lost by benching him", "Manager of the Year": "start/sit calls vs projections",
-        "GM of the Year": "wins added via draft, trades, pickups", "Executive of the Year": "wins added via trades",
-        "Waiver King of the Year": "wins added via pickups", "Luckiest Manager": "actual wins over deserved wins",
-        "Unluckiest Manager": "actual wins under deserved wins"}
+        "Most Efficient Player": "PAA per start", "Sixth Man of the Year": "Started half or fewer games",
+        "Benchwarmer of the Year": "Wins he'd have added if started", "Manager of the Year": "Start/sit calls vs projections",
+        "GM of the Year": "Wins via all moves, combined", "Executive of the Year": "Wins added via trades",
+        "Waiver King of the Year": "Wins added via pickups", "Luckiest Manager": "Actual wins over deserved wins",
+        "Unluckiest Manager": "Actual wins under deserved wins"}
 
     AW_LONG = {
         "MVP": "The league's most valuable player of the regular season. The ten best by points above replacement go to a vote of all ten managers: 3 points for a first-place vote, 2 for second, 1 for third.",
