@@ -3715,6 +3715,13 @@ class Site:
                             if x_["place"] <= nlu_: s_._paw.setdefault(x_["id"], []).append([y_, aw_])
                             else: s_._pru.setdefault(x_["id"], []).append([y_, "All-Super League 2nd team", 2, (x_["val"] + " " + x_["sub"]).strip()])
                         continue
+                    if rr_ and aw_ in ("Pickup of the Year", "Worst Drop of the Year"):      # a move award counts for the manager and the player both
+                        for x_ in rr_[:3]:
+                            if not x_["link"].startswith("player/"): continue
+                            pid_ = x_["link"].split("/")[-1][:-5]
+                            if x_["place"] == 1: s_._paw.setdefault(pid_, []).append([y_, aw_])
+                            else: s_._pru.setdefault(pid_, []).append([y_, aw_, x_["place"], (x_["val"] + " " + x_["sub"]).strip()])
+                        continue
                     if rr_ and rr_[0]["link"].startswith("player/") and aw_ == "Bust of the Draft":      # the one that isn't an honor: shown, but as a dubious one
                         s_._pdb.setdefault(rr_[0]["link"].split("/")[-1][:-5], []).append([y_, aw_, (rr_[0]["val"] + " WAR vs his draft spot").strip()]); continue
                     if rr_ and rr_[0]["link"].startswith("player/") and (aw_.endswith("of the Year") or aw_ in ("MVP", "Most Efficient Player", "Championship MVP", "Steal of the Draft")) and aw_ not in ("Pickup of the Year", "Worst Drop of the Year", "Benchwarmer of the Year") or (rr_ and aw_ == "Benchwarmer of the Year"):
@@ -4463,6 +4470,8 @@ class Site:
                 if x_["link"].startswith(f"team/{M[r]}.") or ((aw_ in ("Best Draft", "Heist of the Year") and x_["id"].split(":")[0] == str(r)) or (aw_ == "Pickup of the Year" and x_["id"].split(":")[1:2] == [str(r)])):
                     (taw_.append(aw_) if x_["place"] == 1 else tru_.append((x_["place"], aw_, (x_["val"] + " " + x_["sub"]).strip())))
                 elif x_["place"] == 1 and aw_ == "Steal of the Draft" and dpick_.get(x_["id"]) == r: taw_.append(aw_)
+                elif x_["place"] == 1 and aw_ == "Benchwarmer of the Year" and s_.TN(r) in [t_.strip() for t_ in x_["sub"].split("/")]:
+                    tdb_.append((aw_, f'benched {x_["name"]}, {x_["val"]}'))
                 elif x_["place"] == 1 and ((aw_ == "Bust of the Draft" and dpick_.get(x_["id"]) == r) or (aw_ == "Worst Drop of the Year" and x_["id"].split(":")[1:2] == [str(r)])):
                     tdb_.append((aw_, f'{x_["name"]}, {x_["val"]}'))
         if pp and pp["title"]: taw_.insert(0, "Champion")
