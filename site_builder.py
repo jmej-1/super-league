@@ -585,6 +585,16 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .aw li{display:grid;grid-template-columns:24px 36px 1fr auto;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--rule)}
 .aw li .rk{font-size:15px} .aw li .v{font:800 19px var(--disp);white-space:nowrap} .aw li small{color:var(--mute);font-size:13px}
 .aw li a{text-decoration:none;min-width:0} .aw li.lead{box-shadow:inset 4px 0 0 var(--flag);background:#fff}.hrk2{display:flex;flex-direction:column;gap:5px}.hrkl{display:flex;align-items:center;gap:8px;font:600 12px var(--body);color:#8E9AB3}.hrkl i{font-style:normal;font:700 11px var(--body);padding:2px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:#B8C2D6}.hrkv{display:flex;align-items:baseline;gap:16px}.hrkv a{display:flex;align-items:baseline;gap:5px;text-decoration:none}.hrkv a+a{padding-left:16px;border-left:1px solid rgba(255,255,255,.22)}.hrkv b{font:900 30px/1 var(--disp);color:var(--flag)}.hrkv small{font:600 13px var(--body);color:#B8C2D6}.hrkv a:hover b{text-decoration:underline}.hrk2.hw1 b{color:#F2CF5B;text-shadow:0 0 18px rgba(242,207,91,.45)}.hrk2.hw1 .hrkl i{border-color:#C9A227;color:#F2CF5B}.hrk2.hw2 .hrkl i{border-color:rgba(201,162,39,.6);color:#E8C55A}.hrk2.hw0 b{color:#E08A7A}.hrk2.hw0 .hrkl i{border-color:rgba(224,138,122,.5);color:#E08A7A}.phero .herostats,.thero .herostats{display:flex;flex-wrap:nowrap;align-items:flex-end;gap:clamp(12px,3.2vw,30px);grid-template-columns:none}.phero .herostats>*,.thero .herostats>*{flex:none;min-width:0}.phero .herostats b,.thero .herostats b,.hrkv b{font-size:clamp(19px,5.4vw,30px)}.phero .herostats span,.thero .herostats span,.thero .herostats a.hsl{font-size:clamp(10px,2.7vw,13px);white-space:nowrap}.thero .herostats>*{flex:0 1 auto}.thero .herostats b{white-space:nowrap}@media(max-width:700px){.thero .herostats a.hsl,.thero .herostats>span{white-space:normal;line-height:1.15}.thero .hmx{display:none!important}.thero .herostats{gap:10px}.thero .herostats b{font-size:clamp(17px,5vw,30px)}}.hhon{flex:1 1 auto!important;min-width:0}.hhon .awl{margin-top:5px;gap:5px;flex-wrap:wrap}.hhon .awc{font-size:clamp(10.5px,2.6vw,13px);padding:3px 8px 3px 6px;gap:5px}.hhon .awc svg{width:12px;height:12px}.hrkv{gap:clamp(8px,2.4vw,16px)}.hrkv a+a{padding-left:clamp(8px,2.4vw,16px)}.hrkv small{font-size:clamp(10.5px,2.8vw,13px)}.hrkl{white-space:nowrap}.thero .herostats .tawc{display:flex;flex-direction:column;gap:5px}.hhon .awc,.herostats .hhon span.awc{display:inline-flex;flex-direction:row;white-space:nowrap}.hhon .awc b{font:inherit;color:#fff}.hmini{display:none;text-decoration:none;color:#E8C55A;align-items:baseline;gap:5px;margin-top:4px}.hmini b{color:#F2CF5B!important}.hmini small{font:600 clamp(10.5px,2.8vw,13px) var(--body);color:#E8C55A;white-space:normal;line-height:1.2}@media(max-width:700px){.hhon .awl{display:none}.hmini{display:flex}.hhon{flex:1 1 0!important}}.awr i{font-style:normal;font-weight:800;padding:1px 6px;border-radius:999px;font-size:.85em}.corr{background:#FFF8E6;border-left:4px solid var(--flag);padding:4px 16px 8px;margin-top:20px}.corr h2{font-size:24px;margin:10px 0 4px}.corr p{margin:0 0 8px}.corr ul{margin:0;padding-left:18px}.corr li{margin:3px 0}
+.aslchart .asltg{margin:2px 0 10px}
+.asltb{width:100%;border-collapse:collapse;min-width:0}
+.asltb td{padding:8px 6px;border-top:1px solid var(--rule);vertical-align:baseline}
+.asltb tr:first-child td{border-top:2px solid var(--ink)}
+.asltb .aslk{font:800 15px var(--disp);color:var(--mute);width:52px}
+.asltb a{color:var(--ink)}.asltb .asltm{display:block;color:var(--mute);font-size:12.5px}
+.asltb .aslv{font-weight:700;color:#1E7B4A;white-space:nowrap}
+.asltb.big td{padding:11px 8px}.asltb.big .aslk{font-size:18px}.asltb.big a b{font-size:16.5px}
+.aslcard{background:#fff;border-top:4px solid var(--flag);padding:18px 20px 14px}
+.aslcard h3{font:800 26px/1.1 var(--disp);margin:0 0 10px}
 .asltop{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;margin-top:30px;align-items:start}
 .aslf{background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 40%),repeating-linear-gradient(180deg,transparent 0 46px,rgba(255,255,255,.07) 46px 48px),#123A2A;border-radius:14px;padding:16px 16px 18px;margin-bottom:16px;position:relative;box-shadow:inset 0 0 0 3px rgba(255,255,255,.08)}
 .aslf.asl1{box-shadow:inset 0 0 0 3px #C9A227}
@@ -635,6 +645,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .awrelc{display:flex;flex-wrap:wrap;gap:8px}.awrelc a{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:7px 14px;font:600 14px var(--body);color:var(--ink);text-decoration:none}
 .awrelc a:hover{border-color:var(--turf)}.awrelc a.all{background:var(--turf);color:#fff;border-color:var(--turf)}
 @media(max-width:760px){.awpg .awtop{grid-template-columns:1fr}.awseas>summary{grid-template-columns:54px minmax(0,1fr) auto;padding:11px 8px}.awsm{display:none}.awlist{padding-left:12px}.awsy{font-size:19px}}
+.awc.awm{border-color:rgba(255,255,255,.32)!important;color:#D7DCE6!important;background:rgba(255,255,255,.05)!important}.awc.awm b{color:#fff!important}.awc.awm:hover{background:rgba(255,255,255,.12)!important}
 .awc.awd{background:transparent!important;border:1px solid rgba(214,120,104,.65)!important;color:#F0B2A6!important}
 .awc.awr2{border-color:#B8C2D6!important;color:#DDE3EE!important;background:rgba(184,194,214,.08)}.awc.awr2 i{background:#C9D1DF;color:#0B1A3A}.awc.awr2:hover{background:rgba(184,194,214,.2)}.awc.awr3{border-color:#C08A5B!important;color:#E2B48C!important;background:rgba(192,138,91,.08)}.awc.awr3 i{background:#C08A5B;color:#fff}.awc.awr3:hover{background:rgba(192,138,91,.2)}.hwl{align-self:flex-end;font:600 12px var(--body);color:#8E9AB3;padding-bottom:4px}.hwar i{display:block;font-style:normal;font:700 12px var(--body);color:#B8C2D6;margin-top:3px}.hwar.hw1 b{color:#F2CF5B;text-shadow:0 0 18px rgba(242,207,91,.45)}.hwar.hw1 i{color:#F2CF5B}.hwar.hw2 i{color:#E8C55A}.hwar.hw0 b{color:#E08A7A}.hwar.hw0 i{color:#E08A7A}.awm{border-color:rgba(255,255,255,.35);color:#E6EAF2;background:rgba(255,255,255,.05)}.awm b{color:#fff}.phero.ptier1{background:radial-gradient(120% 90% at 12% 0%,rgba(201,162,39,.22),transparent 55%),var(--field,#0b1a3a);box-shadow:inset 0 -3px 0 #C9A227}.phero .jers{box-shadow:0 10px calc(14px + 30px*var(--gl,0)) rgba(255,240,210,calc(.62*var(--gl,0)))}.phero .jers{box-shadow:0 10px calc(14px + 30px*var(--gl,0)) rgba(255,240,210,calc(.62*var(--gl,0)))}
 .phero.ptier1 .jers{box-shadow:0 0 0 3px #C9A227,0 10px calc(14px + 30px*var(--gl,0)) rgba(255,240,210,calc(.62*var(--gl,0)))}
@@ -1447,6 +1458,21 @@ class Site:
         return (f'<section class="corr"><h2>Stat correction</h2><p>The NFL changed some stats after this game was final{(": " + sumtxt) if sumtxt else ", but only for bench players"}.'
                 f'{" <b>It flipped the result.</b>" if flip else " The result stands."}</p><ul>{items}</ul></section>')
 
+    def asl_chart(s_, rows, pre, big=False):
+        """All-Super League as a plain chart: spot, player, his team(s), PAA. A switch flips between the 1st and 2nd team."""
+        lu = _lst(s_.s.L.get("lineup", "QB,RB,RB,WR,WR,TE,FLEX,K,DEF")); n = len(lu)
+        def tbl(rr, t):
+            tr = []
+            for k, r in enumerate(rr[:n]):
+                if r["id"] == "0": continue
+                tm_ = r["sub"].split(", ", 1)[1] if ", " in r["sub"] else ""; pos_ = r["sub"].split(",")[0]
+                tr.append(f'<tr><td class="aslk">{E(lu[k])}</td><td><a href="{pre}{r["link"]}"><b>{E(r["name"])}</b></a>{f" <small class=muted>{E(pos_)}</small>" if lu[k] == "FLEX" else ""}<small class="asltm">{E(tm_)}</small></td><td class="r aslv">{E(r["val"])}</td></tr>')
+            return f'<table class="asltb{" big" if big else ""}" data-t="{t}"{"" if t == "1" else " hidden"}><tbody>{"".join(tr)}</tbody></table>'
+        two = len(rows) > n
+        sw = ('<div class="slseg asltg" role="group" aria-label="Team"><button type="button" data-t="1" aria-pressed="true">1st Team</button><button type="button" data-t="2" aria-pressed="false">2nd Team</button></div>') if two else ""
+        js = "var b=event.target.closest(`button[data-t]`);if(!b)return;[].forEach.call(this.querySelectorAll(`button[data-t]`),function(x){x.setAttribute(`aria-pressed`,x===b?`true`:`false`)});[].forEach.call(this.querySelectorAll(`table[data-t]`),function(t){t.hidden=t.getAttribute(`data-t`)!==b.getAttribute(`data-t`)})"
+        return f'<div class="aslchart" onclick="{js}">{sw}{tbl(rows[:n], "1")}{tbl(rows[n:2 * n], "2") if two else ""}</div>'
+
     def asl_field(s_, rows, tag, cls, pre):
         """One All-Super League team as a lineup on a field: receivers wide, the tight end inside, QB behind, backs and flex behind him, kicker and defense in the corners."""
         lu = _lst(s_.s.L.get("lineup", "QB,RB,RB,WR,WR,TE,FLEX,K,DEF")); n = len(lu)
@@ -1475,7 +1501,7 @@ class Site:
                              f'<b>{E(r["name"])}</b><small>{E(tm_)}</small><em>{E(r["val"])}</em></a>')
             return f'<div class="aslf {cls}"><h3>{E(tag)}</h3><div class="aslg">{"".join(cards)}</div></div>'
         def season(y, rows, label):
-            return field(rows[:n], f"{label} first team", "asl1") + (field(rows[n:2 * n], f"{label} second team", "asl2") if len(rows) > n else "")
+            return f'<div class="aslcard"><h3>{E(label)} All-Super League</h3>{s_.asl_chart(rows, pre, True)}</div>'
         main = []
         if live: main.append(f'<p class="awhint">If the season ended today, through Week {s.last}.</p>' + season(cur, d["rows"], cur))
         elif yrs: main.append(season(yrs[0], hy[yrs[0]], yrs[0]))
@@ -1495,7 +1521,7 @@ class Site:
         facts.append(("Seasons", str(len(yrs))))
         info = '<aside class="awinfo"><h3>' + E(aw) + '</h3><dl>' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts) + '</dl></aside>'
         past = [x for x in yrs if not (not live and x == yrs[0])]
-        sec_p = (f'<section><h2>Past teams</h2><div class="awseasons">' + "".join(f'<details class="awseas"><summary><span class="awsy">{x}</span><span class="awsw"><b>{", ".join(E(r["name"]) for r in hy[x][:3] if r["id"] != "0")} ...</b></span><span></span><span class="awsm">Lineups</span></summary><div class="aslpast">{season(x, hy[x], x)}</div></details>' for x in past) + '</div></section>') if past else ""
+        sec_p = (f'<section><h2>Past teams</h2><div class="awseasons">' + "".join(f'<details class="awseas"><summary><span class="awsy">{x}</span><span class="awsw"><b>{", ".join(E(r["name"]) for r in hy[x][:3] if r["id"] != "0")} ...</b></span><span></span><span class="awsm">Teams</span></summary><div class="aslpast">{season(x, hy[x], x)}</div></details>' for x in past) + '</div></section>') if past else ""
         rep = [k for k in mk if sel[k] > 1]
         sec_r = (f'<section><h2>Repeat first-teamers</h2><ul class="awrep">' + "".join(f'<li>{lnk(lk[k])} <b>{sel[k]}x</b></li>' for k in rep) + '</ul></section>') if rep else ""
         rel = [a for a in next((L for g, L in s_.AW_GROUPS if aw in L), []) if a != aw]
@@ -1535,8 +1561,8 @@ class Site:
             pod = "".join(ent(r, k) for k, r in enumerate(rows, 1))
             if aw == "All-Super League":          # a lineup, not a podium: the first team, spot by spot
                 full_ = hy.get(y) or d.get("rows", []); lu_ = _lst(s.L.get("lineup", "QB,RB,RB,WR,WR,TE,FLEX,K,DEF"))
-                pod = "</ol>" + s_.asl_field(full_, "", "asl1 aslmini", pre) + "<ol hidden>"
-                lab = f"{y} first team" if y in hy else (f"First team if it ended today, through Week {s.last}" if not final else f"{y} first team")
+                pod = "</ol>" + s_.asl_chart(full_, pre) + "<ol hidden>"
+                lab = f"{y} All-Super League" if y in hy else (f"If it ended today, through Week {s.last}" if not final else f"{y} All-Super League")
             won = y in hy
             past = [x for x in yrs if x != y]
             last_ = (f'<p class="aw-last">Last winner: <b>{E(hy[past[0]][0]["name"])}</b> ({past[0]})</p>' if past and not won else "")
@@ -7116,7 +7142,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var AR=["Champion", "Championship MVP", "MVP", "Runner-up", "3rd place", "#1 seed", "All-Super League", "Rookie of the Year", "Manager of the Year", "GM of the Year", "Most Efficient Player", "Undrafted Player of the Year", "Sixth Man of the Year", "Executive of the Year", "Waiver King of the Year", "Best Draft", "Heist of the Year", "Pickup of the Year", "Steal of the Draft", "Benchwarmer of the Year", "Luckiest Manager", "Unluckiest Manager"], ar=function(k){ var i=AR.indexOf(k); return i<0?99:i; };
     L.sort(function(a,b){ return ar(a)-ar(b)||by[b].length-by[a].length||(Math.max.apply(null,by[b])-Math.max.apply(null,by[a])); });      // biggest award first, then most won, then newest
     L=L.map(function(k){ return [by[k].length>1?by[k].length+'x':by[k][0], k]; });      // won once: the year; more than once: 2x, 3x
-    return '<div class="awl">'+L.map(function(x){ return '<a href="'+(x[1]==='Champion'?'#/playoffs':'#/award/'+x[1].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))+'" class="awc"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v2h2v2a3 3 0 0 1-3 3h-.2A3.5 3.5 0 0 1 9 10.9V12h2v2H5v-2h2v-1.1A3.5 3.5 0 0 1 5.2 9H5a3 3 0 0 1-3-3V4h2zm0 3H3v1a1.5 1.5 0 0 0 1 1.4zm8 0v2.4A1.5 1.5 0 0 0 13 6V5z" fill="currentColor"/></svg>'+esc(x[0]+' '+x[1])+'</a>'; }).join('')+'</div>'; }
+    return '<div class="awl">'+L.map(function(x){ return '<a href="'+(x[1]==='Champion'?'#/playoffs':'#/award/'+x[1].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))+'" class="awc"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v2h2v2a3 3 0 0 1-3 3h-.2A3.5 3.5 0 0 1 9 10.9V12h2v2H5v-2h2v-1.1A3.5 3.5 0 0 1 5.2 9H5a3 3 0 0 1-3-3V4h2zm0 3H3v1a1.5 1.5 0 0 0 1 1.4zm8 0v2.4A1.5 1.5 0 0 0 13 6V5z" fill="currentColor"/></svg>'+esc(x[0]+' '+(x[1]==='All-Super League'?'All-Super League 1st Team':x[1]))+'</a>'; }).join('')+'</div>'; }
   function canStart(S,x){ return x[1]&&!(x[8]===1&&!(x[2]&&x[3]!=null)); }      // this week counts once it's settled for him: a start once it's on, otherwise once his game is over
   function stintsHTML(d, ys, id, car){
     // reference-site style: one row per Super League team each season; a season with 2+ teams gets a total row on top
@@ -7528,7 +7554,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var AW=awl(id,yr), hon=AW?AW.replace('</div>',''):'<div class="awl">';
     var AR2=["Champion", "Championship MVP", "MVP", "Runner-up", "3rd place", "#1 seed", "All-Super League", "Rookie of the Year", "Manager of the Year", "GM of the Year", "Most Efficient Player", "Undrafted Player of the Year", "Sixth Man of the Year", "Executive of the Year", "Waiver King of the Year", "Best Draft", "Heist of the Year", "Pickup of the Year", "Steal of the Draft", "Benchwarmer of the Year", "Luckiest Manager", "Unluckiest Manager"], ar2=function(k){ var i=AR2.indexOf(k); return i<0?99:i; };
     var RU=(PRU[id]||[]).filter(function(x){ return !yr||String(x[0])===String(yr); }).sort(function(a,b){ return a[2]-b[2]||ar2(a[1])-ar2(b[1])||(b[0]-a[0]); });      // 2nds before 3rds, bigger awards first
-    RU.forEach(function(x){ if(x[1]==='All-Super League 2nd team'){ hon+='<a href="#/award/all-super-league" class="awc awr awr2" title="'+esc(x[3])+'">'+esc(x[0]+' All-Super League, 2nd team')+'</a>'; return; } if(x[1]==='Runner-up'){ hon+='<a href="#/playoffs" class="awc awr awr2" title="'+esc(x[3])+'">'+esc(x[0]+' Runner-up')+'</a>'; return; } hon+='<a href="#/award/'+x[1].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'" class="awc awr awr'+x[2]+'" title="'+esc(x[3])+'"><i>'+(x[2]===2?'2nd':'3rd')+'</i>'+esc(x[0]+' '+x[1])+'</a>'; });
+    RU.forEach(function(x){ if(x[1]==='All-Super League 2nd team'){ hon+='<a href="#/award/all-super-league" class="awc awr awr2" title="'+esc('2nd Team: '+x[3])+'"><i>2nd</i>'+esc(x[0]+' All-Super League')+'</a>'; return; } if(x[1]==='Runner-up'){ hon+='<a href="#/playoffs" class="awc awr awr2" title="'+esc(x[3])+'">'+esc(x[0]+' Runner-up')+'</a>'; return; } hon+='<a href="#/award/'+x[1].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'" class="awc awr awr'+x[2]+'" title="'+esc(x[3])+'"><i>'+(x[2]===2?'2nd':'3rd')+'</i>'+esc(x[0]+' '+x[1])+'</a>'; });
     ((window.PDB||{})[id]||[]).filter(function(x){ return !yr||String(x[0])===String(yr); }).forEach(function(x){ hon+='<a href="#/award/'+x[1].toLowerCase().replace(/[^a-z0-9]+/g,'-')+'" class="awc awd" title="'+esc(x[2])+'">'+esc(x[0]+' '+x[1])+'</a>'; });
     if(nmv) hon+='<span class="awc awm"><b>'+nmv+'x</b> Weekly MVP</span>';
     if(ngm) hon+='<span class="awc awm"><b>'+ngm+'x</b> Game MVP</span>';
