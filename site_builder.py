@@ -3110,10 +3110,10 @@ class Site:
                 u = s_.turl(r, "") + f"#{yr}"; rec = s_.rec_str(r)
                 if r in outt:
                     add("s_pfmiss", s_.PF[r], fp(s_.PF[r]), r, [r], u=u, x=rec)
-                    add("s_pctmiss", s_.W0[r] / n, rec, r, [r], u=u, x=f"finished {s_.stand.index(r) + 1}{'th' if 10 <= (s_.stand.index(r) + 1) % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get((s_.stand.index(r) + 1) % 10, 'th')}")
+                    add("s_pctmiss", s_.W0[r] / n, rec, r, [r], u=u)
                 else:
                     add("s_pfmake", -s_.PF[r], fp(s_.PF[r]), r, [r], u=u, x=rec)
-                    add("s_pctmake", -s_.W0[r] / n, rec, r, [r], u=u, x=f"{s_.stand.index(r) + 1}{'th' if 10 <= (s_.stand.index(r) + 1) % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get((s_.stand.index(r) + 1) % 10, 'th')} seed")
+                    add("s_pctmake", -s_.W0[r] / n, rec, r, [r], u=u)
             # the odds tracker's extremes: the highest chance a team let go of, and the lowest one a team came back from
             OL_ = os.path.join(os.path.dirname(s_.logo_dir), "odds_log.txt"); hi_ = {}; lo_ = {}
             if os.path.exists(OL_):
