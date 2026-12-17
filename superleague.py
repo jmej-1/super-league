@@ -52,7 +52,7 @@ def load(D):
         if not l or l.startswith("#"): continue
         k, v = l.split("=", 1)
         if k == "roster":
-            r, real, user, team = v.split("|"); L["rosters"][int(r)] = dict(name=real, user=user, team=team)
+            f_ = v.split("|") + [""]; r, real, user, team, uid = f_[:5]; L["rosters"][int(r)] = dict(name=real, user=user, team=team, uid=uid)
         else: L[k] = v
     for k in ("teams", "regular_season_weeks", "playoff_teams", "playoff_byes", "playoff_week_start", "trade_deadline"):
         L[k] = int(L[k])

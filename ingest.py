@@ -420,16 +420,46 @@ if sw and os.path.exists(f"{D}/matchups.txt"):
         f.write("# week|player_id|stat=value;... (box-score lines for league-rostered players)\n")
         for r in sorted(old + new, key=lambda r: (int(r[0]), r[1])): f.write("|".join(r) + "\n")
 
+# managers are tied to their Sleeper account (user id), not their display name: a new username, a new team name or a
+# new season's league all still point at the same person. league.txt keeps the id as the 5th field of each roster line;
+# data/managers.txt is the permanent list (user id|real name), so a returning manager keeps his name and history.
+if "rosters.json" in files and "users.json" in files and os.path.exists(f"{D}/league.txt"):
+    own_ = {r_["roster_id"]: r_.get("owner_id") for r_ in json.load(open(files["rosters.json"]))}
+    usr_ = {u["user_id"]: u for u in json.load(open(files["users.json"]))}
+    reg_ = {}
+    if os.path.exists(f"{D}/managers.txt"):
+        for l_ in open(f"{D}/managers.txt"):
+            if "|" in l_ and not l_.startswith("#"): u_, n_ = l_.rstrip("\n").split("|", 1); reg_[u_] = n_
+    L_ = open(f"{D}/league.txt").read().split("\n"); ch_ = False; add_ = []
+    for k_, l_ in enumerate(L_):
+        if not l_.startswith("roster="): continue
+        f_ = l_.split("|") + [""] * (5 - len(l_.split("|"))); r_ = int(f_[0].split("=")[1]); uid = own_.get(r_)
+        if not uid: continue
+        if f_[4] and f_[4] != uid:                       # someone else took over this team: his own name if we know him
+            print(f"roster {r_}: new owner {uid} (was {f_[4]})"); f_[1] = reg_.get(uid, (usr_.get(uid) or {}).get("display_name") or f_[1])
+        f_[4] = uid
+        dn_ = (usr_.get(uid) or {}).get("display_name")
+        if dn_ and dn_ != f_[2]: print(f"roster {r_}: Sleeper username {f_[2]} -> {dn_}"); f_[2] = dn_
+        if uid not in reg_: reg_[uid] = f_[1]; add_.append(f"{uid}|{f_[1]}")
+        new_l = "|".join(f_[:5])
+        if new_l != l_: L_[k_] = new_l; ch_ = True
+    if ch_: open(f"{D}/league.txt", "w").write("\n".join(L_))
+    if add_:
+        hdr_ = "" if os.path.exists(f"{D}/managers.txt") else "# sleeper user id|real name (one per person, kept across seasons)\n"
+        with open(f"{D}/managers.txt", "a") as fh: fh.write(hdr_ + "\n".join(add_) + "\n")
+
 # team names follow Sleeper: a rename shows up everywhere, and data/team_names.txt keeps the history (UTC date|roster|old name|new name)
 if "users.json" in files and os.path.exists(f"{D}/league.txt"):
     import datetime as _dt
     tn_ = {u.get("display_name"): ((u.get("metadata") or {}).get("team_name") or "").strip() for u in json.load(open(files["users.json"]))}
+    tn_.update({u.get("user_id"): ((u.get("metadata") or {}).get("team_name") or "").strip() for u in json.load(open(files["users.json"]))})
     L_ = open(f"{D}/league.txt").read().split("\n"); hist = []
     for k_, l_ in enumerate(L_):
         if l_.startswith("roster="):
             f_ = l_.split("|")
-            if len(f_) >= 4 and f_[2] in tn_ and tn_[f_[2]] != f_[3]:
-                hist.append(f"{_dt.datetime.utcnow():%Y-%m-%dT%H:%MZ}|{f_[0].split('=')[1]}|{f_[3]}|{tn_[f_[2]]}"); f_[3] = tn_[f_[2]]; L_[k_] = "|".join(f_)
+            key_ = f_[4] if len(f_) >= 5 and f_[4] in tn_ else f_[2]
+            if len(f_) >= 4 and key_ in tn_ and tn_[key_] != f_[3]:
+                hist.append(f"{_dt.datetime.utcnow():%Y-%m-%dT%H:%MZ}|{f_[0].split('=')[1]}|{f_[3]}|{tn_[key_]}"); f_[3] = tn_[key_]; L_[k_] = "|".join(f_)
     if hist:
         open(f"{D}/league.txt", "w").write("\n".join(L_))
         new_ = not os.path.exists(f"{D}/team_names.txt")
