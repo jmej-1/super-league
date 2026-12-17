@@ -3,7 +3,7 @@
 import { ImageResponse } from '@vercel/og';
 import { SLC } from '../statlab_core.js';
 
-export const config = { runtime: 'edge' };
+// Runs as a regular (Node) function: the image library is too big for an edge function on this plan.
 
 const PCOL = { QB: '#B6412E', RB: '#1F7A52', WR: '#2F6DB5', TE: '#C98A12', K: '#7A5AA6', DEF: '#5D6576' };
 const h = (type, style, children) => ({ type, props: { style, children } });
@@ -53,7 +53,7 @@ function bars(P, A_, low) {
     ])));
 }
 
-export default async function handler(req) {
+export async function GET(req) {
   const url = new URL(req.url);
   const d = await (await fetch(new URL('/gp/statlab.json', url))).json();
   const ST = SLC.dec(url.searchParams.get('s') || '', d.cur);
