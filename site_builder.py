@@ -1574,7 +1574,7 @@ class Site:
         then one slot per award with its podium (frozen once final) or live race, and its history, wiki style."""
         s = s_.s; H = s_.aw_hist(); cur = str(s_.yr)
         years = sorted({x for d_ in H.values() for x in d_} | {cur}, reverse=True)
-        return ((f'<label class="aw-ys">Season <select onchange="var y=this.value;document.querySelectorAll(`.aw-yr`).forEach(function(d){{d.hidden=d.dataset.y!==y}})">' + "".join(f'<option value="{x}"{" selected" if x == cur else ""}>{x}</option>' for x in years) + '</select></label>') if len(years) > 1 else "") + "".join(
+        return ((f'<label class="aw-ys">Season <select autocomplete="off" onchange="var y=this.value;document.querySelectorAll(`.aw-yr`).forEach(function(d){{d.hidden=d.dataset.y!==y}})">' + "".join(f'<option value="{x}"{" selected" if x == cur else ""}>{x}</option>' for x in years) + '</select></label>') if len(years) > 1 else "") + "".join(
             f'<div class="aw-yr" data-y="{x}"{"" if x == cur else " hidden"}>{s_.awards_year(pre, x)}</div>' for x in years) + (
             "" if len(years) > 1 else "")
 
@@ -3110,10 +3110,10 @@ class Site:
                 u = s_.turl(r, "") + f"#{yr}"; rec = s_.rec_str(r)
                 if r in outt:
                     add("s_pfmiss", s_.PF[r], fp(s_.PF[r]), r, [r], u=u, x=rec)
-                    add("s_pctmiss", s_.W0[r] / n, rec, r, [r], u=u, x=f"{pct(s_.W0[r] / n)} wins")
+                    add("s_pctmiss", s_.W0[r] / n, rec, r, [r], u=u, x=f"finished {s_.stand.index(r) + 1}{'th' if 10 <= (s_.stand.index(r) + 1) % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get((s_.stand.index(r) + 1) % 10, 'th')}")
                 else:
                     add("s_pfmake", -s_.PF[r], fp(s_.PF[r]), r, [r], u=u, x=rec)
-                    add("s_pctmake", -s_.W0[r] / n, rec, r, [r], u=u, x=f"{pct(s_.W0[r] / n)} wins")
+                    add("s_pctmake", -s_.W0[r] / n, rec, r, [r], u=u, x=f"{s_.stand.index(r) + 1}{'th' if 10 <= (s_.stand.index(r) + 1) % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get((s_.stand.index(r) + 1) % 10, 'th')} seed")
             # the odds tracker's extremes: the highest chance a team let go of, and the lowest one a team came back from
             OL_ = os.path.join(os.path.dirname(s_.logo_dir), "odds_log.txt"); hi_ = {}; lo_ = {}
             if os.path.exists(OL_):
@@ -3633,7 +3633,7 @@ class Site:
         panels = "".join((f'<div class="wkp" data-w="{w}">{pocards(w)}</div>') if w in POW else (f'<div class="wkp" data-w="{w}">{pweek(w)}</div>') if w > RSw_ else (f'<div class="wkp" data-w="{w}"><div class="gcards">' +
                          "".join(gcard(w, a, b, w in s.G) for a, b in s_.sched_order(w, s.G[w]["pairs"] if w in s.G else s.fut.get(w, []))) + f"</div>{s_.week_extras(w, pre)}</div>") for w in allw)
         sched_ui = (f'<div class="wkbar"><button type="button" class="wstep" data-d="-1" aria-label="Previous week">&lsaquo;</button>'
-                    f'<label class="wlab"><span class="sr">Week</span><select class="wsel" data-default="{wk0}">{opts}</select></label>'
+                    f'<label class="wlab"><span class="sr">Week</span><select autocomplete="off" class="wsel" data-default="{wk0}">{opts}</select></label>'
                     f'<button type="button" class="wstep" data-d="1" aria-label="Next week">&rsaquo;</button></div>{panels}')
         F["schedule"] = sched_ui
         tot, gs, pts, teams, best = s_.season_pm(s, None, "par")      # MVP, Rookie and Undrafted mix positions: points above replacement (position awards stay PAA)
@@ -4001,8 +4001,8 @@ class Site:
               "g": [[w, a, b, round(s.G[w]["scores"][a], 2), round(s.G[w]["scores"][b], 2), "#/" + s_.gurl(w, a, b, "").replace(".html", ""), 1 if w > RSW else 0]
                     for w in s.weeks for a, b in s.G[w]["pairs"]]}
         ropt = "".join(f'<option value="{r}">{E(s_.M[r])}</option>' for r in order_)
-        cmp_ = (f'<section class="cmp"><h2>Compare two managers</h2><div class="cmpbar"><select class="cmpa" aria-label="First manager">{ropt}</select><span class="vsx">vs</span>'
-                f'<select class="cmpb" aria-label="Second manager">{ropt}</select></div><div class="cmpo"></div>'
+        cmp_ = (f'<section class="cmp"><h2>Compare two managers</h2><div class="cmpbar"><select autocomplete="off" class="cmpa" aria-label="First manager">{ropt}</select><span class="vsx">vs</span>'
+                f'<select autocomplete="off" class="cmpb" aria-label="Second manager">{ropt}</select></div><div class="cmpo"></div>'
                 f'<script type="application/json" class="cmpdata">{_jc.dumps(CD, separators=(",", ":"))}</script></section>')
         P["h2h.html"] = page(f"Head to head, Super League {yr}", s_.head("Head to head", "Every manager against every other, all time. Read across a row: that manager's record against each column.") +
                              f'<main class="wrap">{cmp_}<section><h2>Regular season</h2><div class="scroll"><table class="grid h2hg"><colgroup><col class="h2n">{"<col>" * len(order_)}<col class="h2t"></colgroup><thead><tr><th></th>{head_}<th class="r">Total</th></tr></thead><tbody>{grid}</tbody></table></div>'
@@ -4044,7 +4044,7 @@ class Site:
         opts = '<option value="L">Whole league</option>' + "".join(f'<option value="{r}">{E(s_.M[r])}</option>' for r in sorted(s.R, key=lambda r: s_.M[r].lower()))
         ctrl = (f'<div class="rbar"><div class="wrap"><nav class="rbooks" aria-label="Record book">'
                 f'<button type="button" data-b="team" aria-pressed="true">Team</button><button type="button" data-b="player" aria-pressed="false">Players</button><button type="button" data-b="mgr" aria-pressed="false">Managers</button><button type="button" data-b="po" aria-pressed="false">Playoffs</button></nav>'
-                f'<div class="rfilt"><label><span class="sr">Whose records</span><select class="rscope">{opts}</select></label>'
+                f'<div class="rfilt"><label><span class="sr">Whose records</span><select autocomplete="off" class="rscope">{opts}</select></label>'
                 f'<div class="rper" role="group" aria-label="Period"><button type="button" data-v="all" aria-pressed="true">All-time</button><button type="button" data-v="{yr}" aria-pressed="false">{yr}</button></div></div></div></div>')
         hero = (f'<section class="field rhero"><div class="wrap"><i class="brandlogo rbig" aria-hidden="true"></i><div><h1>Record Book</h1>'
                 f'<p class="lede">Super League, since {yr}</p></div></div></section>')
@@ -4079,14 +4079,14 @@ class Site:
         heads = [("Player", "s"), ("Pos", "s"), ("NFL", "s"), ("Current team", "s"), ("Starts", "n"), ("Record", "n"), ("Pts started", "n"), ("Total pts", "n"), ("Bench pts", "n"), ("FA pts", "n"), ("Left on bench", "n"), ("PPG", "n"), ("WAR", "n"), ("PAA", "n"), ("PAA/start", "n"), ("Win Impact", "n"), ("Support", "n"), ("Week MVPs", "n"), ("Game MVPs", "n"), ("Drafted", "n"), ("Wks rostered", "n"), ("Wks on IR", "n")]
         thead = "".join(f'<th class="{"" if o in (0, 3) else "c" if o in (1, 2, 5) else "r"} sortable"{" aria-sort=descending" if o == 6 else ""} data-k="{k}" data-t="{heads[o][1]}" tabindex="0" role="button">{heads[o][0]}</th>' for k, o in enumerate(PORD))
         filt = ('<div class="pfilt"><div class="chips">' + "".join(f'<a href="#" class="pf{" nx" if p_ == "All" else ""}" data-pos="{p_}">{p_}</a>' for p_ in ["All", "QB", "RB", "WR", "TE", "K", "DEF"]) + '</div>'
-                '<select class="pown" aria-label="Roster status"><option value="all">Everyone</option><option value="1">On a roster</option><option value="0">Free agents</option></select></div>')
+                '<select autocomplete="off" class="pown" aria-label="Roster status"><option value="all">Everyone</option><option value="1">On a roster</option><option value="0">Free agents</option></select></div>')
         P["players.html"] = page(f"Players, Super League {yr}", s_.head("Players", "Everyone who has been on a Super League roster this season.") +
                                  f'<main class="wrap"><section class="pbar-top"><div class="rtog chips pmode" role="group" aria-label="View"><button type="button" data-m="season" aria-pressed="true">Season</button><button type="button" data-m="week" aria-pressed="false">By week</button></div></section>'
                                  f'<section class="pm-season"><input class="psearch" type="search" placeholder="Search players, positions, NFL or fantasy teams" aria-label="Search players">'
                                  f'{filt}<div class="scroll"><table class="ptable"><thead><tr>{thead}</tr></thead><tbody>{prow}</tbody></table></div>'
                                  f'<p class="note">Total pts = every point he scored this season, started or not. It splits into Pts started, Bench pts (on a Super League bench, IR weeks left out) and FA pts (on no roster). Left on bench = points his teams missed by benching him in weeks he should have started.</p></section>'
-                                 f'<section class="pm-week" hidden><div class="wkctl"><select class="wk-w" aria-label="Week">{"".join(f'<option value="{w}"{" selected" if w == s.weeks[-1] else ""}>Week {w}</option>' for w in reversed(s.weeks))}</select>'
-                                 f'<select class="wk-s" aria-label="Status"><option value="all">Everyone</option><option value="2">Started</option><option value="1">Bench</option><option value="3">IR</option><option value="0">Free agents</option></select>'
+                                 f'<section class="pm-week" hidden><div class="wkctl"><select autocomplete="off" class="wk-w" aria-label="Week">{"".join(f'<option value="{w}"{" selected" if w == s.weeks[-1] else ""}>Week {w}</option>' for w in reversed(s.weeks))}</select>'
+                                 f'<select autocomplete="off" class="wk-s" aria-label="Status"><option value="all">Everyone</option><option value="2">Started</option><option value="1">Bench</option><option value="3">IR</option><option value="0">Free agents</option></select>'
                                  f'<div class="chips wk-p">' + "".join(f'<a href="#" class="pf{" nx" if p_ == "All" else ""}" data-pos="{p_}">{p_}</a>' for p_ in ["All", "QB", "RB", "WR", "TE", "K", "DEF"]) + '</div></div>'
                                  f'<div class="scroll"><table class="wktab" style="min-width:0"><thead><tr><th class="c">#</th><th class="srt" data-k="n">Player</th><th class="c srt" data-k="p">Pos</th><th class="c">NFL</th><th class="srt" data-k="t">Team</th><th class="c srt" data-k="st">Status</th><th class="r srt" data-k="pts" aria-sort="descending">Pts</th><th class="r srt" data-k="e">PAA</th><th class="r srt" data-k="war">WAR</th><th class="wst">Stats</th></tr></thead><tbody></tbody></table></div>'
                                  f'<p class="note">PAA and WAR are what that week\'s points were worth, whether or not he started. Free agents are players on no roster that week.</p></section></main>{s_.footer(pre)}', pre, "players")
@@ -5150,7 +5150,7 @@ class Site:
                 f'<button type="button" data-f="trade" aria-pressed="false">Trades {n_tr}</button><button type="button" data-f="waiver" aria-pressed="false">Waivers {n_w}</button>'
                 f'<button type="button" data-f="fa" aria-pressed="false">Free agents {n_f}</button></div>'
                 f'<input type="search" class="txq" placeholder="Search players or teams" aria-label="Search moves">'
-                f'<select class="txteam" aria-label="Team"><option value="">All teams</option>{opts}</select>'
+                f'<select autocomplete="off" class="txteam" aria-label="Team"><option value="">All teams</option>{opts}</select>'
                 f'<label class="txl"><input type="checkbox" class="txlost"> Show lost claims</label></div>'
                 f'<div class="txlist">{"".join(cards)}</div><p class="muted txnone" hidden>No moves match.</p>' + top)
 
@@ -7863,12 +7863,14 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var pb=pg.querySelector('.pobook'), rg=pg.querySelector('.rgroups'), rf=pg.querySelector('.rfilt');
     if(pb){ pb.hidden=RBOOK!=='po'; if(rg) rg.hidden=RBOOK==='po'; if(rf) rf.style.visibility=RBOOK==='po'?'hidden':''; }
     if(RBOOK==='po') return;      // the postseason book is plain HTML, built with the page
-    var D=recData(pg), sc=pg.querySelector('.rscope').value, per=pg.querySelector('.rper [aria-pressed="true"]').getAttribute('data-v'); RPER=per; RSC=sc;
+    var sel_=pg.querySelector('.rscope'); if(sel_.selectedIndex<0||!sel_.value) sel_.value='L';      // a browser restoring an old form state can leave it blank: back to the whole league
+    var D=recData(pg), sc=sel_.value, per=pg.querySelector('.rper [aria-pressed="true"]').getAttribute('data-v'); RPER=per; RSC=sc;
+    if(!D[sc]){ sc='L'; sel_.value='L'; RSC='L'; }
     var X=D[sc][per]; if(X==='=') X=D[sc][Object.keys(D[sc]).filter(function(k){return k!=='all';})[0]];
     if(RPOS==='ROOKDEF') RPOS='ROOK';       // there are no rookie defenses
     var rk_=RPOS.indexOf('ROOK')===0, bp_=rk_?(RPOS.slice(4)||'ALL'):RPOS, nreal=0;        // the rookie filter sits on top of the position one
     var PN_={ALL:'All positions',QB:'Quarterbacks',RB:'Running backs',WR:'Wide receivers',TE:'Tight ends',K:'Kickers',DEF:'Defenses'};
-    var h=RBOOK==='player'?'<div class="rposc"><label class="rposl"><span class="sr">Position</span><select class="rposs">'+['ALL','QB','RB','WR','TE','K','DEF'].filter(function(p){ return !(rk_&&p==='DEF'); }).map(function(p){return '<option value="'+p+'"'+(p===bp_?' selected':'')+'>'+PN_[p]+'</option>';}).join('')+'</select></label>'
+    var h=RBOOK==='player'?'<div class="rposc"><label class="rposl"><span class="sr">Position</span><select autocomplete="off" class="rposs">'+['ALL','QB','RB','WR','TE','K','DEF'].filter(function(p){ return !(rk_&&p==='DEF'); }).map(function(p){return '<option value="'+p+'"'+(p===bp_?' selected':'')+'>'+PN_[p]+'</option>';}).join('')+'</select></label>'
       +'<button type="button" class="rrook" role="switch" aria-checked="'+(rk_?'true':'false')+'"><span class="sw" aria-hidden="true"><i></i></span>Rookies only</button></div>':'';
     BOOK[RBOOK].forEach(function(g){ var rows='';
       if(g[3]&&per!=='all') return;
