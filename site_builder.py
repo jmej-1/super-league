@@ -402,7 +402,6 @@ a.hrank{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px;text-dec
 .ryears .ryear{align-items:flex-start} .rtie .rlg,.rtie .rhold{grid-area:auto!important}
 .tiepill{align-self:flex-start;margin-left:68px;font:700 11px/1 var(--body);color:var(--flag);border:1px solid var(--flag);border-radius:999px;padding:4px 9px}
 .rlg{width:52px;height:52px;box-shadow:0 0 0 2px var(--flag)}
-.hrpo{font-style:normal;font-weight:700;font-size:11px;color:#6B4E00;background:#F1D98A;border-radius:3px;padding:0 5px}
 .nfl.rlg{border-radius:50%;background-color:#fff;background-size:72%;box-shadow:0 0 0 1px var(--line,#d5d9e0)}
 .rhold{min-width:0} .rhold b{display:block;font:800 24px/1.05 var(--disp);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .rhold small{display:block;color:#B8C2D6;font-size:13px;margin-top:3px}
 .rrow.rties .rholds{grid-column:2/4;grid-row:1} .rrow.rties .rval{grid-column:4;grid-row:1} .rrow.rties .rtie{grid-template-columns:52px minmax(0,1fr) 150px} .ryear{display:inline-flex!important;flex-direction:column;align-items:center!important;justify-self:start;justify-content:center} .ryear small{display:block;color:#fff;font:600 12px var(--body);margin-top:5px;text-align:center}
@@ -3459,7 +3458,8 @@ class Site:
         DL_ = s_.decided_live()          # this week's matchups that are already decided count now
         P_po = s.L.get("playoff_teams", 6); sd_ = getattr(s_, "stand", None) or []
         po_g = [(w, s.G[w]) for w in getattr(s, "pweeks", []) if w in s.G]      # every postseason game (playoffs and consolation) counts for single-game records
-        for w, g in [(w, s.G[w]) for w in s.weeks] + (po_g if not _po else []) + ([(s.nxt, dict(pairs=list(DL_), scores={r: v for sc0 in DL_.values() for r, v in sc0.items()}))] if DL_ and not _po else []):      # regular season and playoffs are separate books now
+        if _po: DL_ = {k: v for k, v in DL_.items() if set(k) <= s_._poT.get(s.nxt, set())}      # the playoff book: only a decided playoff game this week
+        for w, g in [(w, s.G[w]) for w in s.weeks] + (po_g if not _po else []) + ([(s.nxt, dict(pairs=list(DL_), scores={r: v for sc0 in DL_.values() for r, v in sc0.items()}))] if DL_ else []):      # regular season and playoffs are separate books now
             sc = g["scores"]
             for a, b in g["pairs"]:
                 wi, lo = (a, b) if sc[a] > sc[b] else (b, a); m = sc[wi] - sc[lo]; u = G_(w, a, b); res = f"{fp(sc[wi])} to {fp(sc[lo])}"
@@ -3588,6 +3588,7 @@ class Site:
                         if i in ROOK_ and p == rb_: toprk[i][r] += 1
         if yr == s_.yr:                                   # single plays: what each play did to the win chance (WPA) and the title odds (CPA)
             for w, r, o, _u, when, clk, txt, who, wpa, cpa, *_x in list(s_.play_impacts()) + list(s_.live_plays()):   # points marks count this week's plays as they happen
+                if _po and r not in s_._poT.get(w, ()): continue          # the playoff book: plays from playoff games only
                 a_, b_ = s_.game_of[(w, r)]; pid = who[0][0]
                 raw_ = _x[4] if len(_x) > 4 else txt
                 tx_ = f"{clk}, {s_.play_simple(raw_)}"
@@ -3666,11 +3667,12 @@ class Site:
                     for X in (agg_t[(i, r)], agg_p[i]):
                         X["ben"] += p; X["bn"] = X.get("bn", 0) + (0 if s_.team_at(w, i) in s.byes.get(w, []) else 1); X["by"][r] += 0; X.setdefault("bby", {})[r] = 1     # the teams that benched him
                         if s_.team_at(w, i) not in s.byes.get(w, []): X.setdefault("bseq", []).append(s_.team_at(w, i))      # bye weeks don't count as bench weeks
-        if not _po:
-            # ---- the week in progress: anything that only needs a player's own finished game counts now
+        if not _po or s.nxt in s_._poT:
+            # ---- the week in progress: anything that only needs a player's own finished game counts now (a playoff game in the playoff book too)
             LW = s.nxt; PMv = s_.prov_median(s)
             if s_.wk_live(LW):
                 for r in s.R:
+                    if _po and r not in s_._poT[LW]: continue
                     lv = s_.live_of(LW, r)
                     if not lv: continue
                     a, b = s_.game_of.get((LW, r), (r, r)); o = b if r == a else a; u = G_(LW, a, b)
@@ -3984,12 +3986,15 @@ class Site:
             if out[sc_]["all"] == out[sc_][str(yr)]: out[sc_]["all"] = "="
         if not _po:                 # the playoffs, as their own book: the same records, built from playoff-bracket games only
             PWK_ = [w for w in getattr(s, "pweeks", []) if w in s.G]
-            if PWK_:
-                Pn_ = s.L.get("playoff_teams", 6); inb_ = set(sd_[:Pn_])
+            PS_ = int(s.L.get("playoff_week_start", s.L["regular_season_weeks"] + 1)); BR_ = getattr(s, "bracket", {}) or {}
+            s_._poT = {w: {r for a_, b_ in BR_.get(w, [])[:{0: 2, 1: 2, 2: 1}.get(w - PS_, 0)] for r in (a_, b_)} for w in BR_}      # playoff games: the Wild Card, the semifinals, the final (no byes, no placement or consolation games)
+            s_._poT = {w: t for w, t in s_._poT.items() if t and (w in PWK_ or (w == s.nxt and s_.wk_live(w)))}
+            if not s_.wk_live(s.nxt): s_._poT.pop(s.nxt, None)
+            if s_._poT:
                 sv_ = (s.weeks, s.W)
                 try:
-                    inw_ = {w: {r for a_, b_ in s.G[w]["pairs"] if a_ in inb_ and b_ in inb_ for r in (a_, b_)} for w in PWK_}      # teams with a playoff-bracket game that week (no byes, no consolation)
-                    s.weeks = PWK_; s.W = dict(sv_[1]); s.W.update({w: {r: d for r, d in sv_[1][w].items() if r in inw_[w]} for w in PWK_})
+                    inw_ = {w: s_._poT[w] for w in PWK_ if w in s_._poT}      # teams with a playoff game that week, live ones counted as they go
+                    s.weeks = [w for w in PWK_ if w in inw_]; s.W = dict(sv_[1]); s.W.update({w: {r: d for r, d in sv_[1][w].items() if r in inw_[w]} for w in s.weeks})
                     for k_ in ("_mvpc",): s_.__dict__.pop(k_, None)
                     po_out = s_.records_data(_po=True)
                 except Exception as ex_:
@@ -4005,7 +4010,8 @@ class Site:
                             if not isinstance(M_, dict): continue
                             for k_, L_ in Y_.items():
                                 if k_.startswith(("p_", "t_")) and not k_.startswith(("py_", "pc_")):
-                                    M_[k_] = sorted((M_.get(k_) or []) + L_, key=lambda e: -e[8])[:10]
+                                    sn_ = {(e[1], e[2], e[4], e[5], e[7], e[8]) for e in (M_.get(k_) or [])}       # a live playoff game or a play may already be in the main book: once
+                                    M_[k_] = sorted((M_.get(k_) or []) + [e for e in L_ if (e[1], e[2], e[4], e[5], e[7], e[8]) not in sn_], key=lambda e: -e[8])[:10]
                         if out[sc_].get("all") != "=" and out[sc_].get("all") == out[sc_].get(str(yr)): out[sc_]["all"] = "="
                         A_ = po_out[sc_]; Y_ = A_.get(str(yr)) or {}; AL_ = Y_ if A_.get("all") == "=" else (A_.get("all") or {})
                         out[sc_]["po"] = dict(AL_, **ext_); out[sc_]["po" + str(yr)] = dict(Y_, **ext_)
@@ -8066,7 +8072,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var rows=recRows(function(e){ return +e[4]===w&&String(e[5])===String(YR); }); if(rows===null) return; el.setAttribute('data-done','1');
       el.innerHTML=recSection(rows,'Records from this week','No league records from this week are in the all-time top 3.'); }); }
   window.addEventListener('hashchange',function(){ setTimeout(addWeekRecords,30); }); setTimeout(addWeekRecords,80);
-  var RGO=['Single game','Single play','Season','Career'];
+  var RGO=['Single game','Single play','Season','Career','Playoff game','Playoff play','Postseason','Playoff career'], RGP={'Single game':'Playoff game','Single play':'Playoff play','Season':'Postseason','Career':'Playoff career','Playoff career':'Playoff career'};      // the playoff book: its own kinds, shown like any other record
   function subBoxes(L){        // [{g,h}] -> one dropdown per kind (single game, single play, season, career), closed to start
     var tn=function(h){ var m=/class="hrr[^"]* (rg|rb|rn|rc)"/.exec(h); return m?m[1]:'rg'; };       // the last split is always good, then bad, then neither
     var split=function(M){ return [['rg','Highs'],['rb','Lows'],['rc','Lineup calls'],['rn','Other']].map(function(t){ var K=M.filter(function(x){ return tn(x.h)===t[0]; });
@@ -8081,7 +8087,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var scanT=function(X,isPo){ ['mgr','team'].forEach(function(book){ if(!BOOK[book]) return; BOOK[book].forEach(function(g){ g[1].forEach(function(c){ var L=X[c[0]]; if(!L||!L.length) return;
       L.forEach(function(e){ if(tv(e)!==tv(L[0])||+e[1]!==+r) return; var nT_=L.filter(function(x){return tv(x)===tv(L[0]);}).length, shared=nT_>1?nT_:0;
         var when=e[4]?wkl(e[4])+(e[5]?', '+e[5]:''):(e[5]||''); if(seen[c[1]+'|'+e[0]]) return; seen[c[1]+'|'+e[0]]=1;   // one season so far: season and all-time are the same record; a playoff game already in the main book: one row
-        rows.push({sh:shared, mg:book==='mgr', g:(RGO.indexOf(g[0])>=0?g[0]:'Season'), h:'<a class="hrr '+rtone(c[1])+'" data-rk="1" href="#/records/'+book+'/'+c[0]+(isPo?'/po':'')+'"><span class="hrn"><b>'+esc(c[1])+'</b><small>'+esc(g[0])+(when||isPo?', ':'')+(isPo?'<i class="hrpo">Playoffs</i> ':'')+esc(when)+(shared?'<i class="hrtie">'+shared+'-way tie</i>':'')+'</small></span><span class="hrv">'+esc(e[0])+'</span></a>'}); }); }); }); }); };
+        rows.push({sh:shared, mg:book==='mgr', g:isPo?(RGP[g[0]]||'Postseason'):(RGO.indexOf(g[0])>=0?g[0]:'Season'), h:'<a class="hrr '+rtone(c[1])+'" data-rk="1" href="#/records/'+book+'/'+c[0]+(isPo?'/po':'')+'"><span class="hrn"><b>'+esc(c[1])+'</b><small>'+esc(isPo?(RGP[g[0]]||'Postseason'):g[0])+(when?', ':'')+esc(when)+(shared?'<i class="hrtie">'+shared+'-way tie</i>':'')+'</small></span><span class="hrv">'+esc(e[0])+'</span></a>'}); }); }); }); }); };
     scanT(X,false); if(XP) scanT(XP,true);
     // and every player record set for this team: one row per record, the same record in another book (RB, rookie) as a tag on it
     var LONG={ALL:'league',QB:'quarterback',RB:'running back',WR:'receiver',TE:'tight end',K:'kicker',DEF:'defense',ROOK:'rookie'}, BYA={QB:'QB',RB:'RB',WR:'WR',TE:'TE',K:'K',DEF:'DEF',ROOK:'rookie'};
@@ -8116,12 +8122,12 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   window.addEventListener('hashchange',function(){ setTimeout(addTeamRecords,30); }); setTimeout(addTeamRecords,80);
   function wikiRecs(sec){         // records held, as one clean table: what the record is, what kind, the mark, when, and whether it's a high or a low
     if(!sec||sec._wr) return; var R=[].slice.call(sec.querySelectorAll('.hrr')); if(!R.length) return; sec._wr=1;
-    var KO={'Single game':0,'Single play':1,'Season':2,'Career':3}, TN={rg:['High','hi'],rb:['Low','lo'],rc:['Lineup call','lc'],rn:['Other','ot']};
+    var KO={'Single game':0,'Single play':1,'Season':2,'Career':3,'Playoff game':4,'Playoff play':5,'Postseason':6,'Playoff career':7}, TN={rg:['High','hi'],rb:['Low','lo'],rc:['Lineup call','lc'],rn:['Other','ot']};
     var rows=R.map(function(r,i){ var sb=r.closest('details.hrsb'), kind=sb?sb.querySelector('summary span').textContent:'', sm=r.querySelector('small'), when='', tie='';
-      var po=0; if(sm){ var c_=sm.cloneNode(true), ti=c_.querySelector('.hrtie'), pc_=c_.querySelector('.hrpo'); if(ti){ tie=ti.textContent; ti.remove(); } if(pc_){ po=1; pc_.remove(); } when=c_.textContent.trim(); }
-      var mm=/(?:^|, )(Single game|Single play|Single week|Season|Career|All-time)(?:, |$)/.exec(when); if(!kind) kind=mm&&mm[1]!=='Single week'&&mm[1]!=='All-time'?mm[1]:(mm&&mm[1]==='Single week'?'Single game':'Season');
+      var po=0; if(sm){ var c_=sm.cloneNode(true), ti=c_.querySelector('.hrtie'); if(ti){ tie=ti.textContent; ti.remove(); } when=c_.textContent.trim(); }
+      var mm=/(?:^|, )(Playoff game|Playoff play|Postseason|Playoff career|Single game|Single play|Single week|Season|Career|All-time)(?:, |$)/.exec(when); if(!kind) kind=mm&&mm[1]!=='Single week'&&mm[1]!=='All-time'?mm[1]:(mm&&mm[1]==='Single week'?'Single game':'Season');
       var gp=r.closest('details.hrgp'), who=gp?gp.querySelector('summary b').textContent:'';
-      when=when.replace(/(^|, )(Single game|Single play|Single week|Season|Career)(, |$)/,'$1').replace(/^, |, $/g,'').replace(who?who+', ':'#!#','').replace(/^Career$/,'All time').trim();
+      when=when.replace(/(^|, )(Playoff game|Playoff play|Postseason|Playoff career|Single game|Single play|Single week|Season|Career)(, |$)/,'$1').replace(/^, |, $/g,'').replace(who?who+', ':'#!#','').replace(/^Career$/,'All time').trim();
       if(tie) when+=(when?' ':'')+'('+tie+')';
       var nm=r.querySelector('.hrm b, .hrn b'), href=(r.querySelector('a.hrm')||r).getAttribute('href')||'#', v=r.querySelector('.hrv'), tn=(/(?:^| )(rg|rb|rc|rn)(?: |$)/.exec(r.className)||[])[1]||'rg';
       var tags=[].map.call(r.querySelectorAll('.hrx'),function(a){ return '<a href="'+a.getAttribute('href')+'">'+esc(a.textContent)+'</a>'; }).join(' · ');
@@ -8133,7 +8139,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     rows.sort(function(a,b){ return (a.ko-b.ko)||(a.i-b.i); });
     var srt="var th=event.target.closest(`th`);if(!th)return;var tb=this.tBodies[0],i=[].indexOf.call(th.parentNode.children,th),d=th.dataset.d===`a`?`d`:`a`;[].forEach.call(th.parentNode.children,function(x){x.removeAttribute(`data-d`)});th.dataset.d=d;var rs=[].slice.call(tb.rows),v=function(r){var c=r.cells[i];return (c.dataset.v!==undefined?c.dataset.v:c.textContent).toLowerCase()};rs.sort(function(a,b){var x=v(a),y=v(b),nx=parseFloat(x),ny=parseFloat(y);if(!isNaN(nx)&&!isNaN(ny)){x=nx;y=ny;}return (x<y?-1:x>y?1:0)*(d===`a`?1:-1)});rs.forEach(function(r){tb.appendChild(r)})";
     var table=function(L,wp){ return '<div class="wtw"><table class="wtab rhtab" onclick="'+srt+'"><thead><tr><th>Record</th>'+(wp?'<th>Player</th>':'')+'<th>Kind</th><th>Value</th><th>When</th><th></th></tr></thead><tbody>'+L.map(function(x){
-      return '<tr class="'+TN[x.tn][1]+'"><td><a href="'+x.href+'">'+esc(x.lab)+'</a>'+(x.tags?'<small class="rhtg">'+x.tags+'</small>':'')+'</td>'+(wp?'<td>'+esc(x.who)+'</td>':'')+'<td data-v="'+x.ko+'">'+esc(x.k)+'</td><td class="r"><b>'+esc(x.v)+'</b></td><td>'+(x.po?'<i class="hrpo">Playoffs</i> ':'')+esc(x.when)+'</td><td data-v="'+x.tn+'"><span class="rhb '+TN[x.tn][1]+'">'+TN[x.tn][0]+'</span></td></tr>'; }).join('')+'</tbody></table></div>'; };
+      return '<tr class="'+TN[x.tn][1]+'"><td><a href="'+x.href+'">'+esc(x.lab)+'</a>'+(x.tags?'<small class="rhtg">'+x.tags+'</small>':'')+'</td>'+(wp?'<td>'+esc(x.who)+'</td>':'')+'<td data-v="'+x.ko+'">'+esc(x.k)+'</td><td class="r"><b>'+esc(x.v)+'</b></td><td>'+esc(x.when)+'</td><td data-v="'+x.tn+'"><span class="rhb '+TN[x.tn][1]+'">'+TN[x.tn][0]+'</span></td></tr>'; }).join('')+'</tbody></table></div>'; };
     var own=rows.filter(function(x){return !x.who;}), pls=rows.filter(function(x){return x.who;});
     var tb=pls.length?(own.length?'<h3 class="rhh">His own records</h3>'+table(own,0):'')+'<h3 class="rhh">Records by players on his team</h3>'+table(pls,1):table(own,0);
     var h2=sec.querySelector('h2'); sec.innerHTML=''; if(h2) sec.appendChild(h2); sec.insertAdjacentHTML('beforeend',strip+tb); sec.classList.remove('hrsec','grec'); sec.classList.add('rhsec'); }
@@ -8197,7 +8203,6 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var top=got[0], m=top.e, sc_=top.k, one_=g[0]==='Single game'||g[0]==='Single play', sk_=c[0]+'|'+m[4]+'|'+m[5];
       if(isPo&&one_&&bySame[sk_]){ bySame[sk_].h=bySame[sk_].h.replace('</span>TGS','<a class="hrx" href="#/records/player/'+c[0]+'_'+sc_+'/po">Also the playoff record</a></span>TGS'); return; }      // already an all-games record: the same game, one row
       var when=one_?wkl(m[4])+', '+m[5]:g[0]==='Season'?m[5]+(isPo?'':' season'):(m[7]||(isPo?'All playoffs':'All seasons'));
-      if(isPo) when='<i class="hrpo">Playoffs</i> '+when;
       if(rtone(c[1],1)==='rc'&&g[0]==='Single game'&&+m[1]&&TM[m[1]]) when=esc(TM[m[1]][1])+'\\'s call, '+when;      // whose decision it was      // the section heading says which kind      // the type is said once, here
       var nm=function(k){ if(k==='ALL') return c[1]; var who_=k==='ROOK'?'rookie':k.indexOf('ROOK')===0?'rookie '+d.p:d.p;       // a position or rookie record says so in its name
         return /the #1 at his position/.test(c[1])?c[1].replace('the #1 at his position','the #1 '+who_):(/ a player$/.test(c[1])?c[1].replace(/ a player$/,' a '+who_):c[1]+' by a '+who_); };
@@ -8205,7 +8210,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var lng=function(l){ return LONG[l]||l.split(' ').map(function(w){ return LONG[w]||w; }).join(' '); };      // 'Rookie RB' -> 'rookie running back'
       var also=got.slice(1).map(function(x){ return '<a class="hrx" href="#/records/player/'+c[0]+'_'+x.k+(isPo?'/po':'')+'" title="The same record, in the '+esc(lng(x.lab))+' book">Also the '+esc(lng(x.lab))+' record</a>'; }).join('');
       var pq_=isPo?'/po':'';
-      rows.push({k:sc_, ks:got.map(function(x){return x.k;}), po:PO[g[0]]!=null?PO[g[0]]:9, n:n, fam:RFAM[c[0]]?RFAM[c[0]]+'|'+sc_+'|'+m[4]+'|'+m[5]:'', lab:nm(sc_), val:m[0], href:'#/records/player/'+c[0]+'_'+sc_+pq_,
+      rows.push({k:sc_, ks:got.map(function(x){return x.k;}), po:isPo?RGO.indexOf(RGP[g[0]]):PO[g[0]]!=null?PO[g[0]]:9, n:n, fam:RFAM[c[0]]?RFAM[c[0]]+'|'+sc_+'|'+m[4]+'|'+m[5]:'', lab:nm(sc_), val:m[0], href:'#/records/player/'+c[0]+'_'+sc_+pq_,
         tone:rtone(c[1],1), h:'<div class="hrr hrw '+rtone(c[1],1)+'" data-rk="1"><span class="hrn"><a class="hrm" href="#/records/player/'+c[0]+'_'+sc_+pq_+'"><b>'+esc(nm(sc_))+'</b></a><span class="hrsub"><small>'+when+(top.tie?'<i class="hrtie">'+top.tie+'-way tie</i>':'')+'</small>'+also+'</span>TGS</span>'
           +'<a class="hrv" href="#/records/player/'+c[0]+'_'+sc_+pq_+'">'+esc(m[0])+'</a></div>'}); if(!isPo&&one_) bySame[sk_]=rows[rows.length-1]; }); }); };
     run(X,false); if(XP&&typeof XP==='object') run(XP,true);
