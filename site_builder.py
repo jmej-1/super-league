@@ -1590,16 +1590,18 @@ class Site:
         """The manager(s) behind one award finish: his own team for manager awards and moves, the teams a player played for."""
         M = s_.M; ids_ = str(r.get("id", "")); lk_ = r.get("link", "")
         tn = {s_.TN(x): M[x] for x in s_.s.R}; tn.update({M[x]: M[x] for x in s_.s.R})
+        if " over " in r.get("name", "") and aw in ("Game of the Year", "Comeback of the Year", "Heist of the Year"):
+            # a game or a trade belongs to both sides: the winner and everyone on the other end of it
+            sides_ = [r["name"].split(" over ", 1)[0]] + re.split(r",| and ", r["name"].split(" over ", 1)[1])
+            return [tn[t.strip()] for t in sides_ if t.strip() in tn]
         if lk_.startswith("team/"):
             m_ = lk_.split("/")[1].split(".")[0]
             if m_ in tn: return [tn[m_]]
         if aw in ("Pickup of the Year", "Worst Drop of the Year") and ids_.count(":") == 2:
             r_ = ids_.split(":")[1]; return [M[int(r_)]] if r_.isdigit() and int(r_) in M else []
-        if aw in ("Heist of the Year", "Best Draft") and ids_.isdigit() and int(ids_) in M: return [M[int(ids_)]]
+        if aw == "Best Draft" and ids_.isdigit() and int(ids_) in M: return [M[int(ids_)]]
         if aw in ("Steal of the Draft", "Bust of the Draft"):
             dp_ = {str(d_["pick"]): d_["r"] for d_ in s_.s.draft}; return [M[dp_[ids_]]] if ids_ in dp_ else []
-        if " over " in r.get("name", "") and aw in ("Game of the Year", "Comeback of the Year", "Heist of the Year"):
-            w_ = r["name"].split(" over ")[0].strip(); return [tn[w_]] if w_ in tn else []        # the side that won it, never the one it happened to
         if aw == "Comeback of the Year":
             w_ = r.get("name", "").split(" over ")[0].strip(); return [tn[w_]] if w_ in tn else []
         sub_ = re.sub(r",\s*\d+ of \d+ weeks started", "", r.get("sub", "")); part = sub_.split(", ", 1)[1] if (", " in sub_ and lk_.startswith("player/") and aw != "Benchwarmer of the Year") else sub_
