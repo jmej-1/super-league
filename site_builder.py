@@ -8677,7 +8677,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     return R.concat(L.slice(12)); }
   // a season chip only where the record belongs to one season (a game, a season, a trade, a draft); never on all-time totals, and not inside a one-season view
   function yrOf(k){ return RPER==='all' && !/^(pc_|f_|c_)/.test(k); }
-  function hold(k,e){ var r=e[1], p=e[2], o=e[3], d=p&&PD[p], tn=function(x){ var nm_=(e[5]==YR&&e[4])?tmAt(x,e[4])[0]:TM[x][0]; return RBOOK==='mgr'?TM[x][1]:nm_+' ('+TM[x][1]+')'; };          // manager records: just the manager
+  function hold(k,e){ var r=e[1], p=e[2], o=e[3], d=p&&PD[p], tn=function(x){ return TM[x][1]; };          // holders by manager name only
     var pair=!d&&OVER[k]&&o;
     var main = d ? ((RPOS==='ALL'||RPOS==='ROOK')&&d.p&&d.p!=='DEF'?(d.pd||d.p).replace(', ','/')+' ':'')+d.n : (pair ? TM[r][1]+(SYM[k]||VSK[k]?' vs. ':' over ')+TM[o][1] : tn(r));
     var st=yrOf(k)&&/^\\d+ starts?$/.test(e[7]||'') ? e[7] : '';
