@@ -201,6 +201,18 @@ def parse_game(g, cands, rank=None):
                     else: pick = opts[0]
                     hits.append((m.start(), (pick or opts[0])[0], (pick or opts[0])[1]))
         yd_m = YDS.search(txt); yd = int(yd_m.group(1)) if (yd_m and yd_m.group(1)) else 0
+        fum_ = re.search(r"FUMBLES", txt); yd_q = None
+        if fum_ and off and yd_m and "Lateral" not in txt[:fum_.start()] and "No Play" not in txt:
+            # A fumble: the yards are measured to where the ball was first touched or recovered, not to where he lost it
+            # (the official way: a ball that squirts back costs him those yards, one that rolls forward gains them)
+            fq3_ = lambda tm, yl: int(yl) if (not tm or TCODE.get(tm, tm) == off) else 100 - int(yl)
+            s1_ = re.search(r" (?:to|ob at|pushed ob at|ran ob at|at) (?:([A-Z]{2,3}) )?(-?\d+) for (?:-?\d+ yards?|no gain)", txt[:fum_.start()])
+            r1_ = re.search(r"(?:touched at|RECOVERED by [A-Z]{2,3}-\S+ at|recovered by [A-Z]{2,3}-\S+ at|and recovers at|ball out of bounds at) (?:([A-Z]{2,3}) )?(-?\d+)", txt[fum_.start():])
+            if s1_ and r1_ and not re.search(r"End Zone|in End Zone", txt[fum_.start():fum_.start() + r1_.end()]):
+                b_ = yd + fq3_(r1_.group(1), r1_.group(2)) - fq3_(s1_.group(1), s1_.group(2))
+                own3_ = re.search(r"(?:RECOVERED|recovered) by ([A-Z]{2,3})-", txt[fum_.start():])
+                if own3_ and TCODE.get(own3_.group(1), own3_.group(1)) == off and "touched at" not in txt and not re.search(r" for (?:-?\d+ yards?|no gain)", txt[fum_.start() + r1_.end():]): yd_q = yd      # a teammate fell on it: the throw still gained what it gained
+                yd = b_ if (b_ < yd or "and recovers at" in txt) else min(b_, max(yd, 0))     # backward (or he fell on it himself): to the recovery; forward: only back up to the line of scrimmage
         pen_ = re.search(r"PENALTY on ([A-Z]{2,3})-[^,]*, [^,]*, (?:\d+ yards?, )?enforced at ([A-Z]{2,3}) (\d+)", txt)
         if pen_ and yd > 0 and off and "declined" not in pen_.group(0) and "No Play" not in txt and TCODE.get(pen_.group(1), pen_.group(1)) == off:
             # a foul by the offense during the play, enforced at the spot: he keeps only the yards he'd gained by that spot
@@ -231,7 +243,7 @@ def parse_game(g, cands, rank=None):
             # laterals: the catcher gets the catch and his yards up to the lateral; each man after gets receiving yards for what he
             # ran (no catch); the last one gets the touchdown; the passer gets passing yards for the whole play
             ch = [(st_, yd)] + [(st_l, ly) for st_l, ly in LAT(main_)]
-            if qb: run[qb] += sum(v for _, v in ch) * 0.04 + (4 if td else 0)
+            if qb: run[qb] += (sum(v for _, v in ch) + ((yd_q - yd) if yd_q is not None else 0)) * 0.04 + (4 if td else 0)
             for k_, (pos_, v) in enumerate(ch):
                 who_ = next((h[1] for h in hits if pos_ is not None and abs(h[0] - pos_) <= 1), None) if k_ else rc
                 if not who_ or (k_ == 0 and who_ == qb): continue
@@ -343,7 +355,13 @@ def fumbler(txt, hits, at=None):
     seg0 = max(txt.rfind(". ", 0, lost) + 2 if txt.rfind(". ", 0, lost) >= 0 else 0, 0)
     seg = txt[:lost]
     m = re.search("(" + NM_ + r")\s+$", seg)
+    pr_ = max(seg.rfind("recovered by"), seg.rfind("RECOVERED by"))
+    after_ = [h for h in hits if pr_ >= 0 and pr_ < h[0] < lost]
     if m: pos = m.start(1)
+    elif pr_ >= 0 and after_ is not None:      # he'd picked up an earlier fumble and lost it again: the last man to carry it (not a tackler)
+        nm_ = [x for x in re.finditer(NM_, seg) if x.start() > pr_ and seg.rfind("(", 0, x.start()) <= seg.rfind(")", 0, x.start())]
+        if nm_: return next((h[1] for h in hits if abs(h[0] - nm_[-1].start()) <= 1), None)
+        return None
     else:
         c = [x for x in re.finditer(r"(?:pass [^.]*? to|[Ll]ateral to) (" + NM_ + ")", seg)]
         if c: pos = c[-1].start(1)
