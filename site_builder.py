@@ -698,7 +698,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .awinfo h3{font:800 20px/1.1 var(--disp);margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--flag)}
 .awinfo dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0;font-size:14px;line-height:1.4}
 .awinfo dt{font-weight:700;color:var(--mute)}.awinfo dd{margin:0;color:var(--ink)}
-.zk.zby::before{height:9px;background:#EEF1F6;border:1.5px dashed #9AA3B5;box-sizing:border-box}
+.zk.zby::before{background:#C3CEE3}
 .awc.awp small{margin-left:5px;font-weight:600;opacity:.75}
 .thero .hhonp,.herostats .hhonp{display:none}
 .awhint{font:500 13.5px var(--body);color:var(--mute);margin:2px 0 10px}
@@ -8400,10 +8400,10 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var bye=function(x){ return x[7]===1; };     // his NFL team that week was on bye (not just his current team)
       var isMv=function(L,x){ return (L||[]).some(function(m){ return m[0]===x[0]&&m[1]===x[1]; }); };      // [week, team] he won it for
       var anyG=S.w.some(function(x){ return isMv(S.g,x); }), anyW=S.w.some(function(x){ return isMv(S.m,x); });
-      S.w.forEach(function(x,k){ var v=Math.max(0,x[3]||0), hh=v/mx*(Hd-30), X=k*bw+bw*.18, gm_=x[2]&&isMv(S.g,x), wm_=isMv(S.m,x), col=x[2]?(gm_||wm_?'url(#mvg)':'var(--turf)'):(x[8]===5?'#EEF1F6':(x[1]?'#9AA3B5':'#D3DACF')), tby_=x[8]===5;      // his fantasy team on a bye: an outlined bar, points that don't count
+      S.w.forEach(function(x,k){ var v=Math.max(0,x[3]||0), hh=v/mx*(Hd-30), X=k*bw+bw*.18, gm_=x[2]&&isMv(S.g,x), wm_=isMv(S.m,x), col=x[2]?(gm_||wm_?'url(#mvg)':'var(--turf)'):(x[8]===5?'#C3CEE3':(x[1]?'#9AA3B5':'#D3DACF')), tby_=x[8]===5;      // his fantasy team on a bye: an outlined bar, points that don't count
         if(!bye(x)&&x[13]===0){ bars+='<rect x="'+(X-2).toFixed(1)+'" y="'+(Hd-36)+'" width="'+(bw*.64+4).toFixed(1)+'" height="16" rx="3" fill="#F3E8E6"/><text x="'+(X+bw*.32).toFixed(1)+'" y="'+(Hd-24.5)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#9A3A2E">DNP</text><text x="'+(X+bw*.32).toFixed(1)+'" y="'+(Hd-5)+'" text-anchor="middle" font-size="11" fill="var(--mute)">W'+x[0]+'</text>'; return; }
         if(bye(x)){ bars+='<rect x="'+(X-2).toFixed(1)+'" y="'+(Hd-36)+'" width="'+(bw*.64+4).toFixed(1)+'" height="16" rx="3" fill="#E3E9F5"/><text x="'+(X+bw*.32).toFixed(1)+'" y="'+(Hd-24.5)+'" text-anchor="middle" font-size="10" font-weight="700" fill="var(--turf)">BYE</text><text x="'+(X+bw*.32).toFixed(1)+'" y="'+(Hd-5)+'" text-anchor="middle" font-size="11" fill="var(--mute)">W'+x[0]+'</text>'; return; }
-        bars+='<rect x="'+X.toFixed(1)+'" y="'+(Hd-20-hh).toFixed(1)+'" width="'+(bw*.64).toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="3" fill="'+col+'"'+(tby_?' stroke="#9AA3B5" stroke-width="1.5" stroke-dasharray="4 3"':'')+'><title>Week '+x[0]+': '+fpt(x[3])+(tby_?', team on bye':'')+'</title></rect>';
+        bars+='<rect x="'+X.toFixed(1)+'" y="'+(Hd-20-hh).toFixed(1)+'" width="'+(bw*.64).toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="3" fill="'+col+'"'+'><title>Week '+x[0]+': '+fpt(x[3])+(tby_?', team on bye':'')+'</title></rect>';
         bars+='<text x="'+(X+bw*.32).toFixed(1)+'" y="'+(Hd-5)+'" text-anchor="middle" font-size="11" fill="var(--mute)">W'+x[0]+'</text>';
         if(x[3]!==null) bars+='<text x="'+(X+bw*.32).toFixed(1)+'" y="'+(Hd-24-hh).toFixed(1)+'" text-anchor="middle" font-size="10" fill="'+(gm_||wm_?'#8A6D12':'var(--mute)')+'"'+(gm_||wm_?' font-weight="700"':'')+'>'+fpt(x[3])+'</text>';
         if(wm_){ var cx_=(X+bw*.32).toFixed(1), y_=hh>=36?Hd-20-hh+13:Hd-52-hh, fc_='#4A3A08';      // set into the top of the gold bar: a script 'Week' over the display-face MVP
@@ -8481,7 +8481,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if(Y) f.push(['Drafted',dr?pk_(dr):'Undrafted']);          // a season: where he went that year
     else { var dl_=ys.map(function(y){ return [y,(d.sea[y]||{}).d]; }).filter(function(x){ return x[1]; });      // a career: how often he's been drafted, and his highest pick
       f.push(['Times drafted',dl_.length+' of '+ys.length+' season'+(ys.length===1?'':'s')]);
-      if(dl_.length){ var hi_=dl_.slice().sort(function(a,b){ return (a[1][0]-b[1][0])||(a[1][1]-b[1][1]); })[0]; f.push([dl_.length>1?'Highest pick':'Drafted',pk_(hi_[1])+', '+hi_[0]]); } }
+      if(dl_.length){ var hi_=dl_.slice().sort(function(a,b){ return (a[1][0]-b[1][0])||(a[1][1]-b[1][1]); })[0]; f.push(['Highest pick',pk_(hi_[1])+', '+hi_[0]]); } }
     if(ord.length) f.push(['Super League teams',ord.map(function(r){ return '<a href="#/team/'+TM[r][1]+'/'+YR+'">'+esc(TM[r][1])+'</a>'; }).join(', ')]);
     f.push(['Now with',d.o?'<a href="#/team/'+TM[d.o][1]+'/'+YR+'">'+esc(TM[d.o][1])+'</a>':'Free agent']);
     if(gold||ru) f.push(['Honors',(gold?gold+' award'+(gold===1?'':'s'):'')+(gold&&ru?', ':'')+(ru?ru+' runner-up':'')]);
