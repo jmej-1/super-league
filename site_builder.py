@@ -709,6 +709,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .awinfo dt{font-weight:700;color:var(--mute)}.awinfo dd{margin:0;color:var(--ink)}
 .zk.zby::before{background:#C3CEE3}
 .grnd{display:block;font-size:11px;color:var(--mute);margin-top:2px;white-space:nowrap}
+.chn{display:block;font-size:11.5px;color:var(--mute);margin-top:4px}
 .glsec th{text-align:left;font:800 15px/1 var(--disp);color:var(--ink);background:#E8ECF3;padding:9px 14px!important;letter-spacing:.02em}
 .awc.awp small{margin-left:5px;font-weight:600;opacity:.75}
 .thero .hhonp,.herostats .hhonp{display:none}
@@ -8568,7 +8569,14 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       if(dl_.length){ var hi_=dl_.slice().sort(function(a,b){ return (a[1][0]-b[1][0])||(a[1][1]-b[1][1]); })[0]; f.push(['Highest pick',pk_(hi_[1])+', '+hi_[0]]); } }
     // playoff appearances: a season counts once he's on a roster for at least one playoff game (Wild Card, semifinal or final; not a bye or consolation)
     if(!Y){ var pa_=ys.filter(function(y){ return ((d.sea[y]||{}).pgr||[]).length; }).length; f.push(['Playoff appearances',pa_+(pa_?' ('+ys.filter(function(y){ return ((d.sea[y]||{}).pgr||[]).length; }).join(', ')+')':'')]); }
-    if(ord.length) f.push(['Super League teams',ord.map(function(r){ return '<a href="#/team/'+TM[r][1]+'/'+YR+'">'+esc(TM[r][1])+'</a>'; }).join(', ')]);
+    // career history, wiki style: each team and its years in the order he joined; a team that had him but never for a game gets an asterisk
+    var CH_=[], chk_={};
+    ys.forEach(function(y){ if(Y&&y!==Y) return; var S_=d.sea[y]||{}, g_={};
+      (S_.w||[]).forEach(function(q){ if(q[1]) g_[q[1]]=1; });
+      var ev_=[]; (S_.x||[]).forEach(function(t){ if(t[1]&&(t[2]==='+'||t[3]==='Draft'||t[3]==='Trade')) ev_.push([t[0]||0,t[1]]); }); (S_.w||[]).forEach(function(q){ if(q[1]) ev_.push([q[0],q[1]]); });
+      ev_.sort(function(a,b){ return a[0]-b[0]; }).forEach(function(e2){ var k_=e2[1]; if(!chk_[k_]){ chk_[k_]={r:k_,ys:[],g:0}; CH_.push(chk_[k_]); } var c_=chk_[k_]; if(c_.ys.indexOf(y)<0) c_.ys.push(y); if(g_[k_]) c_.g=1; }); });
+    if(CH_.length){ var anyA_=CH_.some(function(c){ return !c.g; });
+      f.push([CH_.length>1?'Super League teams':'Super League team',CH_.map(function(c){ return '<a href="#/team/'+TM[c.r][1]+'/'+c.ys[c.ys.length-1]+'">'+esc(TM[c.r][1])+'</a> ('+c.ys.join(', ')+')'+(c.g?'':'*'); }).join('<br>')+(anyA_?'<small class="chn">* never on his roster for a game</small>':'')]); }
     f.push(['Now with',d.o?'<a href="#/team/'+TM[d.o][1]+'/'+YR+'">'+esc(TM[d.o][1])+'</a>':'Free agent']);
     if(gold||ru) f.push(['Honors',(gold?gold+' award'+(gold===1?'':'s'):'')+(gold&&ru?', ':'')+(ru?ru+' runner-up':'')]);
     if(!Y) f.push(['Seasons',ys.length]);
