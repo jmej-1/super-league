@@ -2541,3 +2541,7 @@
 14|SF|sack=4;int=2;pts_allow=12;yds_allow=323
 14|TB|sack=1;int=1;fum_rec=2;def_td=1;pts_allow=32;yds_allow=407
 14|WAS|sack=1;int=1;pts_allow=19;yds_allow=333
+15|12507|rush_att=3;rush_yd=18
+15|6797|pass_att=2;pass_cmp=2;pass_yd=26
+15|9754|rec_tgt=1;rec=1;rec_yd=7
+15|SF|yds_allow=44
