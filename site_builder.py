@@ -1023,14 +1023,14 @@ def nfl_sched(s):
     return out
 
 
-NAV = [("index.html", "Home", "home"), ("news.html", "Stories", "news"), ("standings.html", "Standings", "standings"), ("schedule.html", "Schedule", "schedule"), ("playoffs.html", "Playoffs", "playoffs"),
+NAV = [("index.html", "Home", "home"), ("standings.html", "Standings", "standings"), ("schedule.html", "Schedule", "schedule"), ("playoffs.html", "Playoffs", "playoffs"),
        ("teams.html", "Teams", "teams"), ("players.html", "Players", "players"), ("statlab.html", "Stat Lab", "statlab"),
        ("races.html", "Awards", "races"), ("records.html", "Records", "records"), ("h2h.html", "Head to head", "h2h"),
        ("transactions.html", "Transactions", "transactions"), ("trades.html", "Trades", "trades"), ("analyzer.html", "Analyzer", "analyzer"), ("draft.html", "Draft", "draft"),
        ("about.html", "League info", "about"), ("glossary.html", "Glossary", "glossary")]   # this week, then people, then honors, then the front office
 
 
-PRIMARY = ("home", "standings", "schedule", "teams", "players", "records", "news", "transactions")
+PRIMARY = ("home", "standings", "schedule", "teams", "players", "records", "transactions")
 ICON_S = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
 ICON_M = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
 
@@ -2912,7 +2912,7 @@ class Site:
 <h3 class="pgh3">Kicking</h3><table class="pt"><tbody>{rows(kick)}</tbody></table></div>
 <div><h3 class="pgh3">Defense</h3><table class="pt"><tbody>{rows(dfn)}</tbody></table>
 <h3 class="pgh3">Points allowed (defense)</h3><table class="pt"><tbody>{pa_rows}</tbody></table></div></div></section>
-{s_.tend_html()}<section><h2>Around the site</h2><p class="intro"><a class="go" href="{pre}glossary.html">What the stats mean</a> explains WAR, xWins, luck, start/sit and the rest. The <a class="go" href="{pre}records.html">Record Book</a> keeps every record, and <a class="go" href="{pre}news.html">Stories</a> has the weekly coverage.</p></section>"""
+{s_.tend_html()}<section><h2>Around the site</h2><p class="intro"><a class="go" href="{pre}glossary.html">What the stats mean</a> explains WAR, xWins, luck, start/sit and the rest. The <a class="go" href="{pre}records.html">Record Book</a> keeps every record.</p></section>"""
 
     def glossary_page(s_, pre):
         """Plain-language definitions for every stat the site uses."""
@@ -3503,6 +3503,7 @@ class Site:
         return out
     def news_pages(s_):
         s = s_.s; P = {}; NL = s_.news_list(); yr = s_.yr
+        if not NL: return P                  # no stories: no Stories pages
         for n in s_.features():
             pre = "../"
             try: s_._at = datetime.datetime.strptime(str(n.get("date", ""))[:16], "%Y-%m-%d %H:%M") + datetime.timedelta(hours=5)   # ET story time to UTC
@@ -7937,6 +7938,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var h=decodeURIComponent(RH().replace(/^#\\/?/,'')), p=h.split('/'), id, sub;
     var tmn=TMN[(p[0]||'').toLowerCase()]; if(tmn){ p=['team',tmn].concat(p.slice(1)); }
     if(p[0]==='news'&&p[1]&&window.NG&&NG[p[1]]){ nav('#/'+NG[p[1]],true); return; }
+    if(p[0]==='news'&&!(window.NWS||[]).length){ nav('#/',true); return; }      // stories are gone: old links land on the home page
     if(p[0]==='player'&&window.PD){ renderPlayer(p[1],p[2]); id='player'; }
     else if(p[0]==='nfl'&&window.PD){ var nsame=(window._lastNFL===p[1]); window._lastNFL=p[1]; renderNFL(p[1],p[2]); id='nfl'; if(nsame) window._keepY=1; }
     else if(p[0]==='team'||p[0]==='game'||p[0]==='award'||(p[0]==='news'&&p[1])){id=p[0]+'/'+p[1];sub=p[2];}else{id=p[0]||'home';sub=p[1];}
@@ -9324,7 +9326,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   })();
 
   (function(){   // menu and search: every page in one panel, plus teams, players, NFL teams, stories and records
-    var GR=[['This week',[['','Home'],['news','Stories'],['schedule','Schedule'],['playoffs','Playoffs']]],
+    var GR=[['This week',[['','Home'],['schedule','Schedule'],['playoffs','Playoffs']]],
             ['Standings and honors',[['standings','Standings'],['races','Awards'],['mvp','Weekly and Game MVPs'],['records','Records'],['excitement','Excitement']]],
             ['Teams and players',[['teams','Teams'],['players','Players'],['statlab','Stat Lab'],['nfl','NFL teams'],['h2h','Head to head']]],
             ['Front office',[['transactions','Transactions'],['trades','Trades'],['analyzer','Trade analyzer'],['draft','Draft']]]];

@@ -17,5 +17,4 @@ python3 -c "import re;h=open('out/site/index.html').read();open('/tmp/a.js','w')
 node --check /tmp/a.js
 grep -h "^done=\|^week=" data/live.txt | tr '\n' ' '
 echo; echo "OK $P/out/site/index.html"
-python3 desk_due.py data || true
 [ -n "$CI" ] || { mkdir -p site && cp out/site/index.html site/index.html; }
