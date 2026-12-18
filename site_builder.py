@@ -743,18 +743,14 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .lghr>div>b{display:block;font:900 28px/1 var(--disp)}.lghr .lghi>b{color:#1E7B4A}.lghr .lglo>b{color:#B5483A}.lghr small{display:block;margin-top:4px;font-size:12.5px;color:var(--mute);line-height:1.35}
 @media(max-width:600px){.lghh{display:none}.lghr{grid-template-columns:1fr 1fr;row-gap:8px}.lghr .lgk{grid-column:1/-1;grid-row:1;text-align:left;padding:0}.lghr>div>b{font-size:24px}}
 .lgsea .yr{display:block;font:900 30px/1 var(--disp);color:var(--ink);text-decoration:none;margin-bottom:8px}.lgsea .v{font-size:24px}.lgsea .m .tn{margin-right:6px}
-.lgrg{border:1px solid var(--rule);border-radius:10px;background:#fff;padding:6px 18px}
-.lgrr{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:center;padding:16px 0;border-top:1px solid #EEF1F5}.lgrr:first-child{border-top:0}
-.lgrl{font:800 15px/1.25 var(--disp)}.lgrl small{display:block;font:500 12px var(--body);color:var(--mute);margin-top:4px}
-.lgrv,.lgrw{display:flex;justify-content:space-between;gap:12px}
-.lgrv span{font:900 26px/1 var(--disp);display:flex;align-items:baseline;gap:6px}.lgrv small{font:700 11px var(--body);color:var(--mute)}.lgrv .lo{color:#B5483A}.lgrv .hi{color:#1E7B4A}
-.lgrw{font-size:12.5px;color:var(--mute);margin-top:6px}.lgrw a{color:inherit}
-.lgrt{position:relative;height:26px;margin:8px 7px 0}
-.lgrt:before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:linear-gradient(90deg,#E8B4AC,#D9DEE7 50%,#A9D6BC)}
-.lgrt .tk{position:absolute;top:5px;width:2px;height:16px;margin-left:-1px;border-radius:1px;background:#8C97AB;opacity:.55}
-.lgrt .av{position:absolute;top:6px;width:12px;height:12px;margin-left:-6px;transform:rotate(45deg);background:var(--turf);border:2px solid #fff;box-shadow:0 0 0 1px var(--turf)}
-.lgrt .dl,.lgrt .dh{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;border:3px solid #fff}.lgrt .dl{left:-9px;background:#C9574A;box-shadow:0 0 0 1px #C9574A}.lgrt .dh{right:-9px;background:#2E9D62;box-shadow:0 0 0 1px #2E9D62}
-@media(max-width:600px){.lgrr{grid-template-columns:1fr;gap:8px}.lgrv span{font-size:22px}}
+.lgrg{border:1px solid var(--rule);border-radius:10px;background:#fff;padding:4px 16px}
+.lgrr{display:grid;grid-template-columns:150px minmax(0,1fr) 90px minmax(0,1fr);align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEF1F5}.lgrr:first-child{border-top:0}
+.lgrl{font:800 14px/1.2 var(--disp)}
+.lgrs b{display:block;font:900 22px/1 var(--disp)}.lgrs small{display:block;margin-top:3px;font-size:12px;color:var(--mute);line-height:1.3}.lgrs small a{color:inherit}
+.lgrs.lo{text-align:right}.lgrs.lo b{color:#B5483A}.lgrs.hi b{color:#1E7B4A}
+.lgrb{position:relative;height:14px}.lgrb i{position:absolute;left:7px;right:7px;top:6px;height:2px;border-radius:2px;background:linear-gradient(90deg,#D9867A,#D9DEE7 50%,#7CC39B)}
+.lgrb:before,.lgrb:after{content:"";position:absolute;top:1px;width:12px;height:12px;border-radius:50%;border:2px solid #fff}.lgrb:before{left:0;background:#C9574A;box-shadow:0 0 0 1px #C9574A}.lgrb:after{right:0;background:#2E9D62;box-shadow:0 0 0 1px #2E9D62}
+@media(max-width:600px){.lgrr{grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);row-gap:6px}.lgrl{grid-column:1/-1}.lgrs b{font-size:19px}}
 .lgcd .w{display:block}.lgcd .w .go{font-weight:800}.lgcd .w .vs{display:block;margin-top:3px;color:var(--mute);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lgcd .chips_{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.lgcd .chips_ span{font:700 12px var(--body);padding:3px 8px;border-radius:999px;background:#F1F3F7;color:#3D4A61}
 .lgcd .tx{font-weight:600}
@@ -1771,7 +1767,31 @@ class Site:
                     v_ = _num(R_[0]["val"])
                     if hi_ is None or (v_ > hi_[0] if up_ else v_ < hi_[0]): hi_ = (v_, R_[0], x)
                 if hi_: facts.append(("Record", f'{lnk(hi_[1])}, {E(hi_[1]["val"])} ({hi_[2]})'))
-            info = '<aside class="awinfo"><h3>' + E(AWD(aw)) + '</h3><dl>' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts) + '</dl></aside>'
+            # the fact box in parts, like the player pages: what the award is, who's won it, how close it's been, every winner
+            FD_ = dict(facts); ABOUT_ = ("Measured by", "Voters", "Group", "First awarded")
+            mg_ = []                       # each season's margin between 1st and 2nd, when the marks are numbers
+            for x in yrs:
+                R_ = hy[x]
+                if len(R_) >= 2 and _num(R_[0]["val"]) is not None and _num(R_[1]["val"]) is not None:
+                    d_ = abs(_num(R_[0]["val"]) - _num(R_[1]["val"])); mg_.append((d_, x, R_[0], R_[1]))
+            fmtm_ = lambda d_, v_: (f"{d_:.2f}" if re.search(r"\.\d\d", v_ or "") else f"{d_:.1f}") + ("%" if "%" in (v_ or "") else "")
+            win_rows = []
+            if yrs:
+                r0_ = hy[yrs[0]][0]; win_rows.append(("Reigning winner" if not live else "Last winner", f'{lnk(r0_)} ({yrs[0]}, {E(r0_["val"])}{" vote points" if vote else ""})'))
+                m0_ = next((m for m in mg_ if m[1] == yrs[0]), None)
+                if m0_: win_rows.append(("Won by", f'{fmtm_(m0_[0], m0_[2]["val"])}{" points" if vote else ""} over {lnk(m0_[3])}'))
+            if len(yrs) > 1: win_rows.append(("Different winners", str(len(set(hy[x][0]["name"] for x in yrs if hy[x])))))
+            win_rows += [(k, v) for k, v in facts if k not in ABOUT_ and k != "Most recent"]
+            mar_rows = []
+            if len(mg_) > 1:
+                c_ = min(mg_, key=lambda m: m[0]); b_ = max(mg_, key=lambda m: m[0])
+                mar_rows = [("Closest race", f'{lnk(c_[2])} by {fmtm_(c_[0], c_[2]["val"])} ({c_[1]})'), ("Biggest margin", f'{lnk(b_[2])} by {fmtm_(b_[0], b_[2]["val"])} ({b_[1]})')]
+            dlh_ = lambda rows: "<dl>" + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows) + "</dl>"
+            past_li = "".join(f'<li>{x}: {lnk(hy[x][0])} <span class="muted">({E(hy[x][0]["val"])})</span></li>' for x in yrs if hy[x])
+            info = ('<aside class="awinfo"><h3>' + E(AWD(aw)) + '</h3>' + dlh_([(k, FD_[k]) for k in ABOUT_ if k in FD_])
+                    + (f'<div class="aih">Winners</div>{dlh_(win_rows)}' if win_rows else "")
+                    + (f'<div class="aih">Margins</div>{dlh_(mar_rows)}' if mar_rows else "")
+                    + (f'<div class="aih">Every winner</div><ul class="chl">{past_li}</ul>' if len(yrs) > 1 else "") + '</aside>')
             # every season: winner up front, the rest of the top 10 a tap away
             def season_row(y, rows, label=None, open_=False):
                 w_ = rows[0]; more = rows[1:10]
@@ -2001,7 +2021,12 @@ class Site:
             top_ = max(C.values()); return f'{", ".join(E(t) for t in sorted(t for t in C if C[t] == top_))} ({top_})'
         if tot_: facts.append(("Most selections", lead_(tot_)))
         if tms: facts.append(("Most 1st Team selections", lead_(tms)))
-        info = '<aside class="awinfo"><h3>' + E(AWD(aw)) + '</h3><dl>' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts) + '</dl></aside>'
+        ab_ = [f for f in facts if f[0] in ("Measured by", "Group", "First awarded")]; sl_ = [f for f in facts if f not in ab_]
+        if yrs:
+            s1_ = [r for r in hy[yrs[0]][:n] if r["id"] != "0"]
+            if s1_: sl_.insert(0, ("Latest 1st Team", f'{yrs[0]}, led by {lnk(max(s1_, key=lambda r: float(re.sub(r"[^0-9.-]", "", r["val"]) or 0)))}'))
+        dlh_ = lambda rows: "<dl>" + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows) + "</dl>"
+        info = '<aside class="awinfo"><h3>' + E(AWD(aw)) + '</h3>' + dlh_(ab_) + (f'<div class="aih">Selections</div>{dlh_(sl_)}' if sl_ else "") + '</aside>'
         past = [x for x in yrs if not (not live and x == yrs[0])]
         sec_p = (f'<section><h2>Past teams</h2><div class="awseasons">' + "".join(f'<details class="awseas"><summary><span class="awsy">{x}</span><span class="awsw"><b>{", ".join(E(r["name"]) for r in hy[x][:3] if r["id"] != "0")} ...</b></span><span></span><span class="awsm">Teams</span></summary><div class="aslpast">{season(x, hy[x], x)}</div></details>' for x in past) + '</div></section>') if past else ""
         rep = [k for k in mk if sel[k] > 1]
@@ -5222,11 +5247,71 @@ class Site:
         else:
             season_stats = (f'<div class="stats">{stat("Bye chance", pct(o["bye"]))}{stat("Projected wins", f"{o['pw']:.1f}", "end of regular season")}{stat("Points for", f"{s_.PF[r]:.1f}", f"{s_.PF[r] / n:.1f} per week")}{stat("Points against", f"{PA_:.1f}", f"{PA_ / n:.1f} per week")}{mvp_stat}</div>')
             seed_or_post = f'<section><h2>Where they\'ll finish <small>seed odds</small></h2><div class="panel"><div class="seeds">{seeds}</div></div></section>'
+        # ---- the career fact box: what matters about this manager, in the order it matters (same look as the player pages)
+        RS_ = s.L.get("regular_season_weeks", 14); res_ = []; h2_ = defaultdict(lambda: [0, 0, 0])
+        for w_, a_, b_, _f in s_.games:
+            if r not in (a_, b_) or w_ not in s.G: continue
+            o_ = b_ if a_ == r else a_; sc_ = s.G[w_]["scores"]; mine, theirs = sc_.get(r), sc_.get(o_)
+            if mine is None or theirs is None: continue
+            k_ = 0 if mine > theirs else 1 if mine < theirs else 2
+            h2_[o_][k_] += 1
+            if w_ <= RS_: res_.append((w_, k_))
+        res_.sort()
+        def streak_(kind):
+            best = (0, None, None); cur = 0; st = None
+            for w_, k_ in res_:
+                if k_ == kind: cur += 1; st = w_ if cur == 1 else st
+                else: cur = 0
+                if cur > best[0]: best = (cur, st, w_)
+            return best
+        wsk_, lsk_ = streak_(0), streak_(1)
+        wkr_ = lambda b: f"Week {b[1]}" if b[1] == b[2] else f"Weeks {b[1]}\u2013{b[2]}"
+        def h2s_(o_): v = h2_[o_]; return f"{v[0]}-{v[1]}" + (f"-{v[2]}" if v[2] else "")
+        h2k_ = [o_ for o_ in h2_ if sum(h2_[o_]) > 0]
+        pctk_ = lambda o_: (h2_[o_][0] + h2_[o_][2] / 2) / sum(h2_[o_])
+        best_o = max(h2k_, key=lambda o_: (pctk_(o_), sum(h2_[o_]), h2_[o_][0]), default=None)
+        worst_o = min(h2k_, key=lambda o_: (pctk_(o_), -sum(h2_[o_]), -h2_[o_][1]), default=None)
+        stc_ = Counter(); wsum_ = defaultdict(float)
+        for x in s_.starts_pm(s):
+            if x["r"] == r: stc_[x["i"]] += 1; wsum_[x["i"]] += x["war"]
+        ms_ = max(stc_, key=lambda i: (stc_[i], wsum_[i])) if stc_ else None
+        mine_d = [d for d in s.draft if d["r"] == r]
+        bp_ = max(mine_d, key=lambda d: wsum_.get(d["id"], -99)) if mine_d else None
+        T_ = len(s.R)
+        pk_ = lambda d: f'{(d["pick"] - 1) // T_ + 1}.{(d["pick"] - 1) % T_ + 1:02d}'
+        ntr_ = sum(1 for t in s.tx if t["type"] == "trade" and t["status"] == "complete" and r in t["rosters"])
+        nad_ = sum(1 for t in s.tx if t["type"] in ("waiver", "free_agent") and t["status"] == "complete" for i_, rr_ in (t["adds"] or []) if rr_ == r)
+        dl__ = lambda rows: "<dl>" + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows if v not in (None, "")) + "</dl>"
+        sec__ = lambda h, inner: f'<div class="aih">{h}</div>{inner}' if inner and inner != "<dl></dl>" else ""
+        ty_ = [str(yr)] if ttl_n else []
+        rec_all = s_.rec_str(r); wl_ = [int(x) for x in rec_all.split("-")] + [0]
+        wp_ = (wl_[0] + wl_[2] / 2) / max(1, wl_[0] + wl_[1] + wl_[2])
+        fin_ = sum(1 for g in (pp["games"] if pp else []) if g.get("lab") == "Championship" and g.get("op"))
+        lg_rows = [("Seasons", f"{len(seasons)} ({', '.join(str(y) for y in sorted(seasons))})"),
+                   ("Titles", f"{len(ty_)}" + (f" ({', '.join(ty_)})" if ty_ else "")),
+                   ("Finals", str(fin_)),
+                   ("Playoff appearances", f"{papp_}" + (f" ({yr})" if papp_ else "")),
+                   ("Playoff record", f"{pp['pw']}-{pp['pl']}" if pp else "0-0"),
+                   ("Regular season", f"{rec_all} ({wp_:.3f})".replace("(0.", "(.").replace("(1.000)", "(1.000)"))]
+        sea_li = "".join(f'<li><a href="{tu}#{y}">{y}</a>: {s_.rec_str(r)}' + (f', {ordn(pp["seed"])} seed' if pp else "") + (f', {E(pp["status"])}' if pp and pp.get("status") else "") + '</li>' for y in sorted(seasons, reverse=True))
+        sk_rows = [("Longest win streak", f"{wsk_[0]} ({wkr_(wsk_)})" if wsk_[0] else "0"), ("Longest losing streak", f"{lsk_[0]} ({wkr_(lsk_)})" if lsk_[0] else "0")]
+        h2_rows = ([("Best against", f'<a href="{tu}#h2h">{E(M[best_o])}</a> ({h2s_(best_o)})')] if best_o else []) + ([("Worst against", f'<a href="{tu}#h2h">{E(M[worst_o])}</a> ({h2s_(worst_o)})')] if worst_o and worst_o != best_o else [])
+        ro_rows = [("Most starts", f'<a href="{pre}player/{ms_}.html">{E(s.nm(ms_))}</a> ({stc_[ms_]})' if ms_ else ""),
+                   ("Best draft pick", f'<a href="{pre}player/{bp_["id"]}.html">{E(s.nm(bp_["id"]))}</a> ({pk_(bp_)}, {wsum_.get(bp_["id"], 0):+.2f} WAR)' if bp_ and bp_["id"] in wsum_ else ""),
+                   ("Trades", str(ntr_)), ("Pickups", str(nad_))]
+        aw_li = "".join(f'<li>{(str(c_) + "&times; ") if c_ > 1 else ""}<a href="{awu_(a_)}">{E(AWD(a_))}</a> ({tally_y[a_]})</li>' for a_, c_ in sorted(tall_.items(), key=lambda kv: (rk_(kv[0]), -kv[1])))
+        aw_li += "".join(f'<li>{(str(c_) + "&times; ") if c_ > 1 else ""}<a href="{awu_(a_)}">{E(a_)}</a> ({tdy_[a_]})</li>' for a_, c_ in sorted(tdall_.items(), key=lambda kv: rk_(kv[0])))
+        nph_ = _ph(False).count('class="awc awp"')
+        if nph_: aw_li += f'<li><a href="{tu}#records">{nph_} player award{"" if nph_ == 1 else "s"}</a> won by his players</li>'
+        tinfo_ = (f'<h3>{E(M[r])}</h3>' + sec__("Super League", dl__(lg_rows)) + sec__("Season by season", f'<ul class="chl">{sea_li}</ul>' if sea_li else "")
+                  + sec__("Streaks", dl__(sk_rows)) + sec__("Head to head", dl__(h2_rows)) + sec__("Roster", dl__(ro_rows))
+                  + sec__("Awards and highlights", f'<ul class="chl">{aw_li}</ul>' if aw_li else ""))
         body = f"""<div class="tview" data-v="all">
 {hero_all}
 {chips("all")}
 <main class="wrap">
 <div class="tpanel" data-t="overview">
+<template class="tinfo">{tinfo_}</template>
 <section><h2>Career</h2>{fr}</section>
 <section><h2>Seasons</h2>{byseason}</section>
 {s_.story_list(s_.stories_for(team=r)[:3], "")}
@@ -8376,7 +8461,15 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   function addTeamRecords(){ var m=/^#\/team\/([^\/]+)/.exec(RH()); if(!m) return;
     var pg=document.querySelector('.pg[data-p="team/'+m[1]+'"]'); if(!pg||pg._tr) return; var r=Object.keys(TM).filter(function(k){return TM[k][1]===decodeURIComponent(m[1]);})[0]; if(!r) return; pg._tr=1;
     var v=pg.querySelector('.tview[data-v="all"] .tpanel[data-t="records"]')||pg.querySelector('.tview[data-v="all"] main'); if(!v) return; var box=document.createElement('div'); box.innerHTML=teamRecords(r);
-    var sec_=box.firstChild, first=v.querySelector('section'); if(first&&first.nextSibling) v.insertBefore(sec_, first.nextSibling); else v.appendChild(sec_); wikiRecs(sec_); if(pg._wk) wddOf(sec_,true); }
+    var sec_=box.firstChild, first=v.querySelector('section'); if(first&&first.nextSibling) v.insertBefore(sec_, first.nextSibling); else v.appendChild(sec_); wikiRecs(sec_); if(pg._wk) wddOf(sec_,true);
+    var ib_=pg.querySelector('.tview[data-v="all"] .awinfo');      // and the short list in the fact box, like the player pages
+    if(ib_&&!ib_.querySelector('.recl')){ var nys_=pg.querySelectorAll('.ttabs .tvw').length-1, RL2=[].map.call(sec_.querySelectorAll('.rhtab tbody tr.hi'),function(tr){ var c=tr.cells, a=c[0].querySelector('a'), k_=c[1]&&c[1].textContent; if(!a||c.length<5) return '';
+        if(/:/.test(k_||'')) return '';                 // his players' records live on their own pages; the box keeps the team's own
+        if(nys_<=1&&/^career/i.test(k_||'')) return '';
+        var w_=c[3].textContent.replace(/\s*\((\d+)-way tie\)/,', tied').replace(/ season(?=,|$)/,'').replace(/^(of )?\d+ (starts?|games?)$/,'').trim();
+        return '<li><a href="'+a.getAttribute('href')+'">'+esc(a.textContent)+'</a>, '+esc((k_||'').toLowerCase())+': '+esc(c[2].textContent)+(w_?' ('+esc(w_)+')':'')+'</li>'; }).filter(Boolean);
+      var tu_=(pg.querySelector('.ttabs .tvw')||{}).getAttribute?pg.querySelector('.ttabs .tvw').getAttribute('href'):'';
+      if(RL2.length) ib_.insertAdjacentHTML('beforeend','<div class="aih">Super League records</div><ul class="chl recl">'+RL2.slice(0,10).join('')+'</ul>'+(RL2.length>10?'<p style="margin:6px 0 0;font-size:13px"><a href="'+tu_+'#records">Every record</a></p>':'')); } }
   window.addEventListener('hashchange',function(){ setTimeout(addTeamRecords,30); }); setTimeout(addTeamRecords,80);
   function wikiRecs(sec){         // records held, as one clean table: what the record is, what kind, the mark, when, and whether it's a high or a low
     if(!sec||sec._wr) return; var R=[].slice.call(sec.querySelectorAll('.hrr')); if(!R.length) return; sec._wr=1;
@@ -8565,11 +8658,10 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var X=function(v){ var f=(v-mn)/sp; return ((inv?1-f:f)*100).toFixed(2); };
       var loA=L.filter(function(e){ return e[0]===(inv?mx:mn); }), hiA=L.filter(function(e){ return e[0]===(inv?mn:mx); }), lo=loA[0], hi=hiA[0];
       var many=function(A){ return A.length>1?A.length+' times: '+A.map(function(e){ return when(e[1],2); }).join(', '):when(A[0][1]); };      // hit more than once (a #1 week, say): every time it happened
-      var ticks=L.map(function(e){ return '<i class="tk" style="left:'+X(e[0])+'%" title="'+esc(when(e[1],1))+': '+esc(String(fmt(e[0])))+'"></i>'; }).join('');
-      return '<div class="lgrr"><div class="lgrl">'+lab+'<small>'+L.length+' starts, average '+fmt(inv?Math.round(av):av)+'</small></div>'
-        +'<div class="lgrc"><div class="lgrv"><span class="lo">'+fmt(lo[0])+'<small>Low</small></span><span class="hi"><small>High</small>'+fmt(hi[0])+'</span></div>'
-        +'<div class="lgrt">'+ticks+'<i class="av" style="left:'+X(av)+'%" title="Average '+esc(String(fmt(av)))+'"></i><i class="dl"></i><i class="dh"></i></div>'
-        +'<div class="lgrw"><span>'+many(loA)+'</span><span>'+many(hiA)+'</span></div></div></div>'; };
+      return '<div class="lgrr"><div class="lgrl">'+lab+'</div>'
+        +'<div class="lgrs lo"><b>'+fmt(lo[0])+'</b><small>'+many(loA)+'</small></div>'
+        +'<div class="lgrb" aria-hidden="true"><i></i></div>'
+        +'<div class="lgrs hi"><b>'+fmt(hi[0])+'</b><small>'+many(hiA)+'</small></div></div>'; };
     var wk=function(g,plain){ var x=g[1], t='Week '+x[0]+(yrs.length>1?', '+g[0]:''); if(plain===2) return x[4]?glink(x[0],x[1],x[4],'Wk '+x[0]+(yrs.length>1?' '+g[0]:'')):'Wk '+x[0]; if(plain) return t+(x[4]?' vs. '+TM[x[4]][1]:'');
       return (x[4]?glink(x[0],x[1],x[4],t):t)+(x[4]?' vs. '+esc(TM[x[4]][1]):''); };
     var PTS=G.map(function(g){ return [g[1][3],g]; }), RKS=G.filter(function(g){ return g[1][11]; }).map(function(g){ return [+String(g[1][11]).replace('T-',''),g]; });
@@ -8781,7 +8873,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         var secs=[].slice.call(tp.querySelectorAll('section')).filter(function(x){ var h=x.firstElementChild; return h&&h.tagName==='H2'&&!x.closest('.wdd'); });
         if(!secs.length) return;
         var first=tp.getAttribute('data-t')==='overview'?secs.shift():null;
-        if(first&&f.length&&h1){ var box=document.createElement('aside'); box.className='awinfo'; box.innerHTML='<h3>'+esc(h1.textContent)+'</h3><dl>'+f.map(function(x){ return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'; }).join('')+'</dl>';
+        var tpl_=tp.querySelector('template.tinfo');
+        if(first&&(tpl_||f.length)&&h1){ var box=document.createElement('aside'); box.className='awinfo'; box.innerHTML=tpl_?tpl_.innerHTML:'<h3>'+esc(h1.textContent)+'</h3><dl>'+f.map(function(x){ return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'; }).join('')+'</dl>';
+
           var top=document.createElement('div'); top.className='awtop pwtop twtop'; first.parentNode.insertBefore(top,first); top.appendChild(first); top.appendChild(box); }
         secs.forEach(function(sec){ wddOf(sec, secs.length===1||OPEN.test(sec.firstElementChild.textContent)); }); }); });
   }
