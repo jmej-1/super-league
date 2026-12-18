@@ -710,7 +710,8 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .zk.zby::before{background:#C3CEE3}
 .grnd{display:block;font-size:11px;color:var(--mute);margin-top:2px;white-space:nowrap}
 .chn{font-size:12px;color:var(--mute);margin:6px 0 0}
-.chtab td a{display:inline-flex;align-items:center;gap:8px;font-weight:700}.chtab tr.chx td{color:var(--mute)}.chtab tr.chx td a{font-weight:600;color:var(--mute)}
+.chl{list-style:none;margin:4px 0 0;padding:0;max-width:420px}.chl li{display:flex;align-items:center;gap:16px;padding:7px 0;border-bottom:1px solid var(--rule)}.chl li:last-child{border-bottom:0}
+.chy{min-width:64px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}.chl a{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink)}.chs{color:var(--mute);margin-left:-12px}
 .glsec th{text-align:left;font:800 15px/1 var(--disp);color:var(--ink);background:#E8ECF3;padding:9px 14px!important;letter-spacing:.02em}
 .awc.awp small{margin-left:5px;font-weight:600;opacity:.75}
 .thero .hhonp,.herostats .hhonp{display:none}
@@ -8593,9 +8594,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var top=document.createElement('div'); top.className='awtop pwtop'; main.insertBefore(top,secs[0]); top.appendChild(secs[0]); top.appendChild(box);
     if(CH_.length&&!Y){          // career history, its own part right under the top: every team in the order he joined, and what he did there
       var anyA_=CH_.some(function(c){ return !c.g; }), chs=document.createElement('section'); chs.className='wsec1 chsec';
-      chs.innerHTML='<details class="wdd" open><summary>Super League history</summary><div class="wddb"><div class="wtw"><table class="wtab chtab"><thead><tr><th>Team</th><th>Seasons</th><th class="r">Weeks</th><th class="r">Starts</th><th class="r">Record</th><th class="r">Pts started</th></tr></thead><tbody>'
-        +CH_.map(function(c){ return '<tr'+(c.g?'':' class="chx"')+'><td><a href="#/team/'+TM[c.r][1]+'/'+c.ys[c.ys.length-1]+'"><i class="im lgs L'+c.r+'"></i>'+esc(TM[c.r][1])+'</a>'+(c.g?'':'*')+'</td><td>'+c.ys.join(', ')+'</td><td class="r">'+c.wk+'</td><td class="r">'+c.st+'</td><td class="r">'+(c.w+c.l?c.w+'-'+c.l:'-')+'</td><td class="r">'+(c.st?fpt(c.pts):'-')+'</td></tr>'; }).join('')
-        +'</tbody></table></div>'+(anyA_?'<p class="chn">* Never rostered for a game</p>':'')+'</div></details>';
+      chs.innerHTML='<details class="wdd" open><summary>Super League history</summary><div class="wddb"><ul class="chl">'
+        +CH_.map(function(c){ return '<li><span class="chy">'+(c.ys.length>1&&(+c.ys[c.ys.length-1]-(+c.ys[0])===c.ys.length-1)?c.ys[0]+'\u2013'+c.ys[c.ys.length-1]:c.ys.join(', '))+'</span><a href="#/team/'+TM[c.r][1]+'/'+c.ys[c.ys.length-1]+'"><i class="im lgs L'+c.r+'"></i>'+esc(TM[c.r][1])+'</a>'+(c.g?'':'<span class="chs">*</span>')+'</li>'; }).join('')
+        +'</ul>'+(anyA_?'<p class="chn">* Never rostered for a game</p>':'')+'</div></details>';
       main.insertBefore(chs,top.nextSibling); }
     var OPEN=/^(Where he ranks|Where they rank|By season|Season|Game log|Week by week)/;
     secs.slice(1).forEach(function(sec){ var h2=sec.firstElementChild, t=h2.textContent;
