@@ -8604,7 +8604,6 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         if(q&&q[8]!==5&&!(q[8]>=3)){ cur_.g=1; cur_.wk++; TT_[r_]=(TT_[r_]||0)+1; if(q[2]){ cur_.st++; cur_.pts+=q[3]||0; if(q[6]===1) cur_.w++; else if(q[6]===0) cur_.l++; } } }); });
     if(Y){ var TL_=Object.keys(TT_).sort(function(a,b){ return TT_[b]-TT_[a]; });       // one season: his teams, most weeks rostered first
       if(TL_.length) f.push([TL_.length>1?'Super League teams':'Super League team',TL_.map(function(r_){ return '<a href="#/team/'+TM[r_][1]+'/'+Y+'">'+esc(TM[r_][1])+'</a>'; }).join(', ')]); }
-    if(ru) f.push(['Award runner-up',ru+' time'+(ru===1?'':'s')]);
     var SKM={'Starts':'st','Record':'won','Points':'fp','PPG':'ppg','WAR':'war','PAA':'paa','TDs':'ttd'};      // every number at a glance opens its Stat Lab ranking with him picked out
     [].forEach.call(secs[0].querySelectorAll('.ovs .stat'),function(t){ var k=t.querySelector('.k'), key=k&&SKM[k.textContent.trim()]; if(!key||t.tagName==='A') return;
       var a=document.createElement('a'); a.className=t.className+' stl'; a.href='#/statlab/a.'+key+'~b.~'+(Y?'yr.'+Y:'m.car')+'~f.'+id; a.innerHTML=t.innerHTML; t.parentNode.replaceChild(a,t); });
