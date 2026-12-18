@@ -2082,7 +2082,7 @@
 12691|Tim Smith|DL|IND||1|
 12692|Hayden Conner|OL|ARI||1|
 12693|Jeremy Crawshaw|P|DEN||1|
-12694|RJ Mickens|DB|LAC||1|
+12694|RJ Mickens|DB|LAC|Questionable|1|
 12695|Robert Longerbeam|DB|ATL||1|
 12696|Aeneas Peebles|DT|BAL||1|
 12698|Ajani Cornelius|OL|PHI||1|
