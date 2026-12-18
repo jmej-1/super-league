@@ -2548,9 +2548,9 @@
 15|4034|rush_att=15;rush_yd=39;rec_tgt=7;rec=7;rec_yd=113;rec_td=1
 15|4217|rec_tgt=6;rec=4;rec_yd=38;rec_td=1
 15|5872|rush_att=1;rush_yd=4;rec_tgt=5;rec=4;rec_yd=51
-15|6797|pass_att=43;pass_cmp=28;pass_yd=277;pass_td=1;rush_att=3;rush_yd=8
+15|6797|pass_att=45;pass_cmp=29;pass_yd=291;pass_td=2;pass_2pt=1;rush_att=3;rush_yd=8
 15|8183|pass_att=33;pass_cmp=24;pass_yd=327;pass_td=3;pass_int=1;rush_att=2;rush_yd=15;fum_lost=1
 15|8259|fga=1;xpm=1;xpa=1
-15|9754|rec_tgt=8;rec=6;rec_yd=62
-15|LAC|sack=2;int=1;fum_rec=1;pts_allow=31;yds_allow=414
-15|SF|sack=4;fum_rec=2;pts_allow=7;yds_allow=305
+15|9754|rec_tgt=9;rec=6;rec_yd=62
+15|LAC|sack=2;int=1;fum_rec=1;def_st_td=1;pts_allow=31;yds_allow=436;blk_kick=1
+15|SF|sack=4;fum_rec=2;pts_allow=21;yds_allow=319
