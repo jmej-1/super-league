@@ -710,9 +710,9 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .zk.zby::before{background:#C3CEE3}
 .grnd{display:block;font-size:11px;color:var(--mute);margin-top:2px;white-space:nowrap}
 .chn{font-size:12px;color:var(--mute);margin:6px 0 0}
-.aih{font:800 15px/1.2 var(--disp);margin:14px 0 4px;padding-top:10px;border-top:2px solid var(--flag);text-align:center}
-.chl{list-style:none;margin:4px 0 0;padding:0;font-size:14px}.chl li{display:flex;align-items:center;gap:14px;padding:5px 0;border-bottom:1px solid var(--rule)}.chl li:last-child{border-bottom:0}
-.chy{min-width:44px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}.chl a{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink)}.chs{color:var(--mute);margin-left:-12px}
+.aih{font:700 14px/1.2 var(--body);margin:14px -16px 6px;padding:7px 16px;background:#E8ECF3;color:var(--ink);text-align:center}
+.chl{list-style:disc;margin:4px 0 0;padding:0 0 0 20px;font-size:14px;line-height:1.6}.chl li{padding:1px 0}.chl li a{color:#2F5FB3;text-decoration:none}.chl li a:hover{text-decoration:underline}
+.chy{min-width:44px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}.chs{color:var(--mute);margin-left:-12px}
 .glsec th{text-align:left;font:800 15px/1 var(--disp);color:var(--ink);background:#E8ECF3;padding:9px 14px!important;letter-spacing:.02em}
 .awc.awp small{margin-left:5px;font-weight:600;opacity:.75}
 .thero .hhonp,.herostats .hhonp{display:none}
@@ -5848,8 +5848,8 @@ class Site:
         try:
             for l in open(os.path.join(os.path.dirname(s_.logo_dir), "bio.txt")):
                 if l.startswith("#") or "|" not in l: continue
-                i, bd, ex, no = (l.rstrip("\n").split("|") + ["", "", ""])[:4]
-                out[i] = (bd, int(ex) if ex.strip().isdigit() else None, no.strip())
+                i, bd, ex, no, co, ht, wt = (l.rstrip("\n").split("|") + [""] * 6)[:7]
+                out[i] = (bd, int(ex) if ex.strip().isdigit() else None, no.strip(), co.strip(), ht.strip(), wt.strip())
         except OSError: pass
         s_._bio = out; return out
     def age_of(s_, i):
@@ -7212,7 +7212,7 @@ class Site:
                     if s.pos(j_) in ("QB", "RB", "WR", "TE", "K", "DEF"): s_._agv[s.pos(j_)].append([j_, round(v_, 1)])
                 s_._agn = {j_: s.nm(j_) for j_ in at_}
             out[i] = dict(ns=[[n["title"], n["slug"], n["week"], s_.tlabel(n)] for n in s_.stories_for(player=i)], n=s.nm(i), p=s.pos(i), pd=s_.posd(i, ", "), t=(P_.get("team") or "FA") if i.isdigit() else i, tf=(f"{NFL_CITY[ab]} {NFL_NICK[ab]}" if ab in NFL_NICK else ("Free agent" if i.isdigit() else "")),
-                          wr=sum(1 for x in wk if x[1]), j=P_.get("inj") or "", rk=1 if P_.get("rook") else 0, ag=s_.age_of(i), ex=s_.bio().get(i, ("", None))[1], no=(s_.bio().get(i, ("", None, ""))[2:] or [""])[0],
+                          wr=sum(1 for x in wk if x[1]), j=P_.get("inj") or "", rk=1 if P_.get("rook") else 0, ag=s_.age_of(i), ex=s_.bio().get(i, ("", None))[1], bi=[x for x in (list(s_.bio().get(i, ()))[0:1] + list(s_.bio().get(i, ()))[3:6])] if i in s_.bio() else [], no=(s_.bio().get(i, ("", None, ""))[2:] or [""])[0],
                           o=owner.get(i, 0), ir=1 if i in set().union(*[set(v) for v in getattr(s, "reserve", {}).values()]) else 0,
                           sea={str(yr): dict(
                               d=[dx["rd"], dx["slot"], dx["r"], round(dx["gap"], 2), s_.now_str(dx)] if dx else None, ar=AGR_.get(i),
@@ -8564,9 +8564,12 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var ys=Object.keys(d.sea).sort(), Y=yr||null, rs={}, ord=[];
     ys.forEach(function(y){ if(Y&&y!==Y) return; (d.sea[y].w||[]).forEach(function(q){ if(q[1]&&!rs[q[1]]){ rs[q[1]]=1; ord.push(q[1]); } }); });
     var dr=(d.sea[Y||ys[0]]||{}).d, gold=(window.PAW&&PAW[id]||[]).filter(function(x){ return !Y||String(x[0])===String(Y); }).length, ru=(window.PRU&&PRU[id]||[]).filter(function(x){ return !Y||String(x[0])===String(Y); }).length;
-    var f=[['Position',esc(d.pd||d.p)]];
-    if(d.t&&NFLN[d.t]) f.push(['NFL team','<a href="#/nfl/'+d.t+'"><i class="nfl N'+d.t+'"></i>'+esc(NFLN[d.t])+'</a>']);
-    if(d.ag!=null) f.push(['Age',d.ag]); if(d.ex!=null&&d.ex>=0) f.push(['NFL year',d.ex===0?'Rookie':(d.ex+1)]);
+    // the fact box holds what the page doesn't already say (position, NFL team, age, NFL year and his team now are all up top):
+    // who he is off the field, how he came into the league here, his history, and what he's won
+    var f=[], fP=[], bi=d.bi||[], MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var bm_=/^(\d{4})-(\d\d)-(\d\d)$/.exec(bi[0]||''); if(bm_) fP.push(['Born',MON[+bm_[2]-1]+' '+(+bm_[3])+', '+bm_[1]]);
+    var ht_=String(bi[2]||''), hm_=/^(\d+)'\s*(\d+)"?$/.exec(ht_), hi2_=/^\d+$/.test(ht_)?Math.floor(+ht_/12)+' ft '+(+ht_%12)+' in':(hm_?hm_[1]+' ft '+hm_[2]+' in':esc(ht_)); if(ht_) fP.push(['Height',hi2_]);
+    if(bi[3]) fP.push(['Weight',esc(String(bi[3]))+' lb']); if(bi[1]) fP.push(['College',esc(bi[1])]);
     var pk_=function(q){ return q[0]+'.'+(q[1]<10?'0':'')+q[1]+' by '+esc(TM[q[2]][1]); };
     if(Y) f.push(['Drafted',dr?pk_(dr):'Undrafted']);          // a season: where he went that year
     else { var dl_=ys.map(function(y){ return [y,(d.sea[y]||{}).d]; }).filter(function(x){ return x[1]; });      // a career: how often he's been drafted, and his highest pick
@@ -8585,16 +8588,23 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         if(q&&q[8]!==5&&!(q[8]>=3)){ cur_.g=1; cur_.wk++; TT_[r_]=(TT_[r_]||0)+1; if(q[2]){ cur_.st++; cur_.pts+=q[3]||0; if(q[6]===1) cur_.w++; else if(q[6]===0) cur_.l++; } } }); });
     if(Y){ var TL_=Object.keys(TT_).sort(function(a,b){ return TT_[b]-TT_[a]; });       // one season: his teams, most weeks rostered first
       if(TL_.length) f.push([TL_.length>1?'Super League teams':'Super League team',TL_.map(function(r_){ return '<a href="#/team/'+TM[r_][1]+'/'+Y+'">'+esc(TM[r_][1])+'</a>'; }).join(', ')]); }
-    f.push(['Now with',d.o?'<a href="#/team/'+TM[d.o][1]+'/'+YR+'">'+esc(TM[d.o][1])+'</a>':'Free agent']);
-    if(gold||ru) f.push(['Honors',(gold?gold+' award'+(gold===1?'':'s'):'')+(gold&&ru?', ':'')+(ru?ru+' runner-up':'')]);
-    if(!Y) f.push(['Seasons',ys.length]);
+    if(ru) f.push(['Award runner-up',ru+' time'+(ru===1?'':'s')]);
     var SKM={'Starts':'st','Record':'won','Points':'fp','PPG':'ppg','WAR':'war','PAA':'paa','TDs':'ttd'};      // every number at a glance opens its Stat Lab ranking with him picked out
     [].forEach.call(secs[0].querySelectorAll('.ovs .stat'),function(t){ var k=t.querySelector('.k'), key=k&&SKM[k.textContent.trim()]; if(!key||t.tagName==='A') return;
       var a=document.createElement('a'); a.className=t.className+' stl'; a.href='#/statlab/a.'+key+'~b.~'+(Y?'yr.'+Y:'m.car')+'~f.'+id; a.innerHTML=t.innerHTML; t.parentNode.replaceChild(a,t); });
     var chH_='';          // career history, wiki style: its own part of the fact box, every stint in order (years, then team)
     if(CH_.length&&!Y){ var anyA_=CH_.some(function(c){ return !c.g; });
-      chH_='<h4 class="aih">Super League history</h4><ul class="chl">'+CH_.map(function(c){ return '<li><span class="chy">'+(c.ys.length>1&&(+c.ys[c.ys.length-1]-(+c.ys[0])===c.ys.length-1)?c.ys[0]+'\u2013'+c.ys[c.ys.length-1]:c.ys.join(', '))+'</span><a href="#/team/'+TM[c.r][1]+'/'+c.ys[c.ys.length-1]+'"><i class="im lgs L'+c.r+'"></i>'+esc(TM[c.r][1])+'</a>'+(c.g?'':'<span class="chs">*</span>')+'</li>'; }).join('')+'</ul>'+(anyA_?'<p class="chn">* Never rostered for a game</p>':''); }
-    var box=document.createElement('aside'); box.className='awinfo'; box.innerHTML='<h3>'+esc(d.n)+'</h3><dl>'+f.map(function(x){ return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'; }).join('')+'</dl>'+chH_;
+      var yr_=function(c){ var a=c.ys, rg=a.length>1&&(+a[a.length-1]-(+a[0])===a.length-1); return rg?'<a href="#/team/'+TM[c.r][1]+'/'+a[0]+'">'+a[0]+'</a>\u2013<a href="#/team/'+TM[c.r][1]+'/'+a[a.length-1]+'">'+a[a.length-1]+'</a>':a.map(function(y){ return '<a href="#/team/'+TM[c.r][1]+'/'+y+'">'+y+'</a>'; }).join(', '); };
+      chH_='<div class="aih">Super League history</div><ul class="chl">'+CH_.map(function(c){ return '<li><a href="#/team/'+TM[c.r][1]+'">'+esc(TM[c.r][1])+'</a> ('+yr_(c)+')'+(c.g?'':'*')+'</li>'; }).join('')+'</ul>'+(anyA_?'<p class="chn">* Never rostered for a game</p>':''); }
+    var dl_=function(L){ return L.length?'<dl>'+L.map(function(x){ return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'; }).join('')+'</dl>':''; };
+    var AWL_=(window.PAW&&PAW[id]||[]).filter(function(x){ return !Y||String(x[0])===String(Y); }), AB_={}, AO_=[];      // highlights and awards, wiki style: each award once, with its years
+    AWL_.forEach(function(x){ if(!AB_[x[1]]){ AB_[x[1]]=[]; AO_.push(x[1]); } AB_[x[1]].push(x[0]); });
+    var AR_=['Champion','Championship MVP','MVP','All-Super League Teams','Rookie of the Year','Sixth Man of the Year','Most Efficient Player','Undrafted Player of the Year','Pickup of the Year','Steal of the Draft','Benchwarmer of the Year'];
+    AO_.sort(function(a,b){ var x=AR_.indexOf(a), y=AR_.indexOf(b); return (x<0?99:x)-(y<0?99:y); });      // biggest award first
+    var awH_=AO_.length?'<div class="aih">Highlights and awards</div><ul class="chl">'+AO_.map(function(a){ var n_=a==='All-Super League Teams'?'All-Super League 1st Team':a, sl_=a.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+      return '<li>'+(AB_[a].length>1?AB_[a].length+'\u00d7 ':'')+'<a href="#/award/'+sl_+'">'+esc(n_)+'</a> ('+AB_[a].join(', ')+')</li>'; }).join('')+'</ul>':'';
+    var box=document.createElement('aside'); box.className='awinfo'; box.innerHTML='<h3>'+esc(d.n)+'</h3>'+(fP.length?'<div class="aih">Personal information</div>'+dl_(fP):'')
+      +(f.length?'<div class="aih">'+(Y?Y+' season':'Super League')+'</div>'+dl_(f):'')+chH_+awH_;
     var top=document.createElement('div'); top.className='awtop pwtop'; main.insertBefore(top,secs[0]); top.appendChild(secs[0]); top.appendChild(box);
     var OPEN=/^(Where he ranks|Where they rank|By season|Season|Game log|Week by week)/;
     secs.slice(1).forEach(function(sec){ var h2=sec.firstElementChild, t=h2.textContent;

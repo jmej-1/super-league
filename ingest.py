@@ -379,11 +379,11 @@ if "players.json" in files or os.path.exists(f"{D}/players.txt"):
         keep = [l for l in open(f"{D}/inj_snap.txt") if l.strip() and not l.startswith("#") and not l.startswith(ts + "|")] if os.path.exists(f"{D}/inj_snap.txt") else []
         new = [f"{ts}|*|\n"] + [f"{ts}|{k}|{v.get('injury_status')}\n" for k, v in sorted(nfl.items()) if v.get("injury_status") and v.get("team")]
         open(f"{D}/inj_snap.txt", "w").write("# utc_time|player_id|injury_status   (one block per export; '*' marks a snapshot with no tag = healthy)\n" + "".join(sorted(keep + new)))
-    bio = ["# player_id|birth_date|years_exp|jersey_number   (from Sleeper players file)"]
+    bio = ["# player_id|birth_date|years_exp|jersey_number|college|height_in|weight_lb   (from Sleeper players file)"]
     for i in sorted(ids):
         p = nfl.get(i) if i.isdigit() else None
         if p and (p.get("birth_date") or p.get("years_exp") is not None or p.get("number") is not None):
-            bio.append(f"{i}|{p.get('birth_date') or ''}|{'' if p.get('years_exp') is None else p.get('years_exp')}|{'' if p.get('number') is None else p.get('number')}")
+            bio.append(f"{i}|{p.get('birth_date') or ''}|{'' if p.get('years_exp') is None else p.get('years_exp')}|{'' if p.get('number') is None else p.get('number')}|{(p.get('college') or '').replace('|', ' ')}|{p.get('height') or ''}|{p.get('weight') or ''}")
     open(f"{D}/bio.txt", "w").write("\n".join(bio) + "\n")
 # ---- box-score stat lines for every league-rostered player each week -> nfl_stats.txt
 KEEP = ["pass_att", "pass_cmp", "pass_yd", "pass_td", "pass_int", "pass_2pt", "rush_att", "rush_yd", "rush_td", "rush_2pt", "rec_tgt", "rec", "rec_yd", "rec_td", "rec_2pt",
