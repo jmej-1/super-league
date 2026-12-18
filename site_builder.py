@@ -7132,11 +7132,22 @@ class Site:
                            round(s_.wi(pts - PM_[s.pos(i)]), 3) if started and fin and pts is not None and s.pos(i) in PM_ else None])
             po_ = []                                 # playoff starts (bracket games only, not the consolation bracket): [week, team, pts, won, opponent]
             P_n = s.L.get("playoff_teams", 6)
+            if "POG_" not in locals():          # the teams in a playoff game each postseason week: Wild Card, semifinals, final (no byes, consolation or placement games)
+                PL_ = getattr(s_, "plab", None); PLY_ = ("Wild Card", "Semifinal", "Championship")
+                POG_ = {w: {x for a, b in L_ for x in (a, b) if PL_ and PL_(w, a, b) in PLY_} for w, L_ in (getattr(s, "bracket", {}) or {}).items()}
+                PGR_ = defaultdict(list)          # player -> [week, team] for every playoff game he was on a roster for (the week in progress once it's under way)
+                for w, T_ in POG_.items():
+                    for r in T_:
+                        if w in getattr(s, "pweeks", []) and w in s.W and r in s.W[w]: ids_ = {j for j, _ in s.W[w][r]["S"] + s.W[w][r]["B"]}
+                        elif w == s.nxt and s_.wk_live(w): ids_ = set((s_.TEAM.get((w, r)) or {}).get("all") or [])
+                        else: continue
+                        for j in ids_:
+                            if j and j != "0": PGR_[j].append([w, r])
             for w in getattr(s, "pweeks", []):
                 for r, d in s.W.get(w, {}).items():
                     if not any(j == i for j, _ in d["S"]): continue
                     op_ = next((b if a == r else a for a, b in s.G[w]["pairs"] if r in (a, b)), 0)
-                    if not op_ or s_.stand.index(r) >= P_n or s_.stand.index(op_) >= P_n: continue
+                    if not op_ or r not in POG_.get(w, ()) or op_ not in POG_.get(w, ()): continue
                     me_, th_ = s.G[w]["scores"][r], s.G[w]["scores"][op_]
                     po_.append([w, r, round(next(p for j, p in d["S"] if j == i), 2), 1 if (me_ > th_ or (me_ == th_ and s_.stand.index(r) < s_.stand.index(op_))) else 0, op_])
             st_ = [x for x in wk if x[2] and x[3] is not None]                      # starts and points count the moment his game is on
@@ -7164,7 +7175,7 @@ class Site:
                           o=owner.get(i, 0), ir=1 if i in set().union(*[set(v) for v in getattr(s, "reserve", {}).values()]) else 0,
                           sea={str(yr): dict(
                               d=[dx["rd"], dx["slot"], dx["r"], round(dx["gap"], 2), s_.now_str(dx)] if dx else None, ar=AGR_.get(i),
-                              fs=sum(1 for x in st_ if x[8] not in (1, 3, 4)), w=wk, po=po_, irw=[w for w in sorted(getattr(s, "reserve_wk", {})) if any(i in v for v in s.reserve_wk[w].values())], nt=[t for t in dict.fromkeys(s_.team_at(x[0], i) for x in wk) if t in NFL_NICK],
+                              fs=sum(1 for x in st_ if x[8] not in (1, 3, 4)), w=wk, po=po_, pgr=sorted(PGR_.get(i, [])), irw=[w for w in sorted(getattr(s, "reserve_wk", {})) if any(i in v for v in s.reserve_wk[w].values())], nt=[t for t in dict.fromkeys(s_.team_at(x[0], i) for x in wk) if t in NFL_NICK],
                               x=([[0, dx["r"], "+", "Draft", f'{dx["rd"]}.{dx["slot"]:02d}']] if dx else []) + tx.get(i, []), m=[[a["w"], a["mvp"][1]] for a in s.awards if a["mvp"][0] == i], g=s_.mvp_counts()[4].get(i, []),
                               td={str(w_): int(v_[i].get("pass_td", 0) + v_[i].get("rush_td", 0) + v_[i].get("rec_td", 0)) for w_, v_ in getattr(s, "NS", {}).items() if i in v_ and (v_[i].get("pass_td", 0) + v_[i].get("rush_td", 0) + v_[i].get("rec_td", 0))},
                               s=[len(st_), round(sum(x[3] or 0 for x in st_), 2), round(var), round(var * wpp, 2) + 0.0, round(tot.get(i, 0), 1), mvp_rank.get(i, 0), wk_mvps.get(i, 0)] + s_.split_pts(wk, i)
@@ -8436,8 +8447,12 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var PR_=window.PRND||{}, CON_={'Consolation':1,'5th place':1,'7th place':1,'9th place':1};
       var glSec=function(x){ var b_=PR_[x[0]]; if(!b_) return 'Regular season'; var l_=b_[x[1]]; return l_?(CON_[l_]?'Consolation':'Playoffs'):(x[8]===5?'Playoffs':null); };      // null: on no roster that week, the same as any week he wasn't rostered: no part of its own      // the game log in parts: regular season, playoffs, consolation
       var anyPS_=S.w.some(function(x){ return PR_[x[0]]&&x[1]; }), lastSec_=null;
-      S.w.slice().reverse().forEach(function(x){ var dead=x[2]&&x[13]===0&&!bye(x);     // started, then never took a snap: a dead start
-        var sc_=glSec(x); if(!sc_){ sc_=lastSec_; if(!sc_){ var rv_=S.w.slice().reverse(); for(var q_=0;q_<rv_.length&&!sc_;q_++) sc_=glSec(rv_[q_]); sc_=sc_||'Regular season'; } }
+      // each row's part, newest first (a week on no roster sits with the week next to it); then the parts grouped: playoffs, consolation, regular season,
+      // so a player who moves between a playoff team and a consolation team in the same postseason still reads as two clean parts
+      var GR_=[], pv_=null; S.w.slice().reverse().forEach(function(x){ var g_=glSec(x); GR_.push([x,g_]); if(g_) pv_=g_; });
+      for(var q_=0;q_<GR_.length;q_++) if(!GR_[q_][1]){ var a_=null; for(var z_=q_-1;z_>=0&&!a_;z_--) a_=GR_[z_][1]; for(z_=q_+1;z_<GR_.length&&!a_;z_++) a_=GR_[z_][1]; GR_[q_][1]=a_||'Regular season'; }
+      var SR_={'Playoffs':0,'Consolation':1,'Regular season':2}; GR_=GR_.map(function(g,k){ return [g[0],g[1],k]; }).sort(function(a,b){ return (SR_[a[1]]-SR_[b[1]])||(a[2]-b[2]); });
+      GR_.forEach(function(gx){ var x=gx[0], sc_=gx[1], dead=x[2]&&x[13]===0&&!bye(x);     // started, then never took a snap: a dead start
         var rl_=(PR_[x[0]]||{})[x[1]]||(PR_[x[0]]&&x[8]===5?'Bye':'');
         if(anyPS_&&sc_!==lastSec_){ h+='<tr class="glsec"><th colspan="10">'+sc_+'</th></tr>'; lastSec_=sc_; }
         var stt=x[2]?'<b class="pos">Started</b>':((S.irw||[]).indexOf(x[0])>=0?'IR':(x[1]?'Bench':'<span class="muted">Not rostered</span>'));
@@ -8506,6 +8521,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     else { var dl_=ys.map(function(y){ return [y,(d.sea[y]||{}).d]; }).filter(function(x){ return x[1]; });      // a career: how often he's been drafted, and his highest pick
       f.push(['Times drafted',dl_.length+' of '+ys.length+' season'+(ys.length===1?'':'s')]);
       if(dl_.length){ var hi_=dl_.slice().sort(function(a,b){ return (a[1][0]-b[1][0])||(a[1][1]-b[1][1]); })[0]; f.push(['Highest pick',pk_(hi_[1])+', '+hi_[0]]); } }
+    // playoff appearances: a season counts once he's on a roster for at least one playoff game (Wild Card, semifinal or final; not a bye or consolation)
+    if(Y){ var pg_=((d.sea[Y]||{}).pgr)||[]; if(pg_.length) f.push(['Playoff games',pg_.length+' on a roster ('+pg_.map(function(q){ var l_=(window.PRND&&PRND[q[0]]||{})[q[1]]||('Week '+q[0]); return esc(l_)+', '+esc(TM[q[1]][1]); }).join('; ')+')']); }
+    else { var pa_=ys.filter(function(y){ return ((d.sea[y]||{}).pgr||[]).length; }).length; f.push(['Playoff appearances',pa_+(pa_?' ('+ys.filter(function(y){ return ((d.sea[y]||{}).pgr||[]).length; }).join(', ')+')':'')]); }
     if(ord.length) f.push(['Super League teams',ord.map(function(r){ return '<a href="#/team/'+TM[r][1]+'/'+YR+'">'+esc(TM[r][1])+'</a>'; }).join(', ')]);
     f.push(['Now with',d.o?'<a href="#/team/'+TM[d.o][1]+'/'+YR+'">'+esc(TM[d.o][1])+'</a>':'Free agent']);
     if(gold||ru) f.push(['Honors',(gold?gold+' award'+(gold===1?'':'s'):'')+(gold&&ru?', ':'')+(ru?ru+' runner-up':'')]);
