@@ -157,12 +157,17 @@ def parse_game(g, cands, rank=None):
             txt = (f"{qb_} pass INTERCEPTED by {ret_}. " if qb_ else "") + f"{ret_} for {rt_.group(2)} yards, TOUCHDOWN." + _xtra(rt_.group(4))
         # A fumble his own team falls on, then someone else carries it on: the last man to run it gets the yards from the line of
         # scrimmage to where he was stopped (the official way to credit it); the man who fumbled keeps what he'd gained before it.
-        ow2_ = re.search(r"FUMBLES(?: \([^)]*\))?, recovered by ([A-Z]{2,3})-\S+ at [^.]*?\d+\.\s+(.*)$", txt)
+        ow2_ = re.search(r"FUMBLES(?: \([^)]*\))?(?: at (?:[A-Z]{2,3} )?\d+)?, recovered by ([A-Z]{2,3})-\S+ at [^.]*?\d+\.\s+(.*)$", txt)
         if ow2_ and off and TCODE.get(ow2_.group(1), ow2_.group(1)) == off and " pass " not in txt and "Lateral" not in txt:
             pre2_ = txt[:ow2_.start()]; fq2_ = lambda tm, yl: int(yl) if (not tm or TCODE.get(tm, tm) == off) else 100 - int(yl)
             m1_ = re.search(r" to (?:([A-Z]{2,3}) )?(\d+) for (-?\d+) yards?", pre2_)
             ls_ = list(re.finditer(r"(?:Handoff to |Lateral to )?([A-Z][a-z]{0,3}\.\s?[A-Z][A-Za-z'\-]+)(?: [a-z ]+?)? (?:to|ob at|pushed ob at|ran ob at) (?:([A-Z]{2,3}) )?(\d+) for (-?\d+) yards?", ow2_.group(2)))
-            if m1_ and ls_:
+            los3_ = last_spot[1] if last_spot[0] == off else None
+            ab_ = "(Aborted)" in txt[:ow2_.start() + 20] and not m1_ and los3_ is not None      # a dropped snap a teammate picked up and ran with
+            if ab_ and ls_:
+                L_ = ls_[-1]; net_ = max(0, (100 if "TOUCHDOWN" in ow2_.group(2) else fq2_(L_.group(2), L_.group(3))) - los3_)
+                txt = f"{L_.group(1)} up the middle to {(L_.group(2) + ' ') if L_.group(2) else ''}{L_.group(3)} for {net_} yards." + (" TOUCHDOWN." if "TOUCHDOWN" in ow2_.group(2) else ""); typ = "Rush"
+            elif m1_ and ls_:
                 los2_ = fq2_(m1_.group(1), m1_.group(2)) - int(m1_.group(3)); L_ = ls_[-1]
                 net_ = (100 if "TOUCHDOWN" in ow2_.group(2) else fq2_(L_.group(2), L_.group(3))) - los2_
                 txt = pre2_.rstrip() + f" Lateral to {L_.group(1)} to {(L_.group(2) + ' ') if L_.group(2) else ''}{L_.group(3)} for {net_} yards." + (" TOUCHDOWN." if "TOUCHDOWN" in ow2_.group(2) else "")
