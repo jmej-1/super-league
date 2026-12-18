@@ -391,7 +391,12 @@ main.book{background:var(--turf);color:var(--chalk);padding:6px 0 60px}
 .rrow{display:grid;grid-template-columns:200px 52px minmax(0,1fr) 150px 150px;align-items:center;gap:16px;width:100%;padding:16px 4px;border:0;border-bottom:1px solid var(--yard);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;text-decoration:none}
 .rrow:hover{background:rgba(255,255,255,.04)}
 .rrow.flash,.ptable tr.flash td{animation:rflash 2.2s ease-out}
-a.hrank{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px;text-decoration:none} a.hrank b{font:900 30px/1 var(--disp);color:var(--flag)} a.hrank:hover b{text-decoration:underline} .hrank.hall{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px} .hrank.hall b{font:900 30px/1 var(--disp);color:#fff} .hsep{width:1px;align-self:stretch;background:rgba(255,255,255,.22)} .rkst{border:1px solid var(--line,#D9DEE7);background:#fff;padding:14px 16px 8px}.rkst h3{margin:0 0 4px;font-size:18px}.rkr{padding:12px 0 10px;border-top:1px solid #EEF1F5}.rkr:first-of-type{border-top:0}.rkr.rka{border-top:2px solid #0B1A3A;margin-top:8px;padding-top:16px}.rkh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:8px}.rkn{font-weight:700}.rkh b{font:900 24px/1 var(--disp)}.rkh a{color:inherit;text-decoration:none}.rkh small{color:#7A8599}.rkt{position:relative;height:30px;margin:22px 8px 0;border-radius:15px;background:rgba(11,26,58,.05)}.rkt .iqr{position:absolute;top:4px;bottom:4px;background:rgba(11,26,58,.1);border-radius:0 11px 11px 0}.rkt .med{position:absolute;top:3px;bottom:3px;width:2px;margin-left:-1px;background:#0B1A3A;opacity:.55}.rkt .dt{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#7F8CA3;opacity:.55;transition:transform .12s}.rkt .dt:hover,.rkt .dt:focus{opacity:1;transform:scale(1.7);z-index:2;outline:none}.rkt .dt.me{width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--flag,#E2AE2A);opacity:1;border:3px solid #0B1A3A;box-shadow:0 0 0 4px rgba(226,174,42,.3);z-index:3}.mev{position:absolute;top:-21px;white-space:nowrap;font:800 13px/1 var(--disp);color:#0B1A3A;background:var(--flag,#E2AE2A);padding:3px 6px;border-radius:4px}.rke{display:flex;justify-content:space-between;align-items:baseline;margin:6px 8px 0;font-size:12px;color:#7A8599}.rke .rkm{font:800 15px/1 var(--disp);color:#0B1A3A}.rkst .note{white-space:normal;margin:10px 0 4px}.hrtd{margin:8px 0 0;border-left:3px solid #C9CFD9}.hrtd.rg{border-left-color:#3F7D5A}.hrtd.rb{border-left-color:#A84B3C}.hrtd>summary{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;list-style:none;font-size:14px;font-weight:800;background:rgba(11,26,58,.035)}.hrtd>summary::-webkit-details-marker{display:none}.hrtd.rg>summary{background:rgba(63,125,90,.08);color:#2F6448}.hrtd.rb>summary{background:rgba(168,75,60,.08);color:#8E3B2E}.hrtd.rc{border-left-color:#4F6A9A}.hrtd.rc>summary{background:rgba(79,106,154,.09);color:#34507F}.hrtd>summary span{flex:1}.hrtd>summary b{color:#7A8599;font-weight:700}.hrtd>.hrr,.hrtd>.hrgp{margin-left:10px}.crw{list-style:none}.crw .cr{position:relative;padding-right:78px}.crp{position:absolute;top:0;right:0;bottom:0;width:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:1px solid #DDE2EA;font:800 16px/1.1 var(--disp);color:#0B1A3A}.crp small{font:600 10px/1.2 var(--body);color:var(--mute);margin-top:2px}.hrtone{display:flex;gap:18px;margin:10px 0 4px;font-size:14px;color:#5E6A80}.hrtone b{color:#0B1A3A;font-weight:800}.hrtone span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}.hrtone .tg:before{background:#3F7D5A}.hrtone .tb:before{background:#A84B3C}.hrtone .tc:before{background:#4F6A9A}.hrtn{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 0;padding:6px 0 4px;border-bottom:2px solid #C9CFD9;font-size:13px;font-weight:800;color:#0B1A3A}.hrtn:first-child{margin-top:2px}.hrtn b{font-weight:700;color:#7A8599}.hrtn.rg{border-bottom-color:#3F7D5A}.hrtn.rb{border-bottom-color:#A84B3C}.hrtn.rg span{color:#2F6448}.hrtn.rb span{color:#8E3B2E}.rktip.pinned{pointer-events:auto}.rktip a{color:#fff}.rktip .rkgo{display:block;margin-top:6px;color:#F2CF5B;font-weight:700;text-decoration:none}.rktip .rkgo:hover{text-decoration:underline}.rktip{position:absolute;z-index:999;display:none;background:#0B1A3A;color:#fff;padding:7px 10px;border-radius:8px;font-size:13px;line-height:1.35;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}.rktip b{display:block}.rktip span{display:block;color:#C9D2E3} @keyframes rflash{0%,35%{background:rgba(226,174,42,.28)}100%{background:transparent}}
+a.hrank{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px;text-decoration:none} a.hrank b{font:900 30px/1 var(--disp);color:var(--flag)} a.hrank:hover b{text-decoration:underline} .hrank.hall{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px} .hrank.hall b{font:900 30px/1 var(--disp);color:#fff} .hsep{width:1px;align-self:stretch;background:rgba(255,255,255,.22)} .rkst{border:1px solid var(--line,#D9DEE7);background:#fff;padding:14px 16px 8px}.rkst h3{margin:0 0 4px;font-size:18px}.rkr{padding:12px 0 10px;border-top:1px solid #EEF1F5}
+.awx{display:contents}.awx[hidden]{display:none}.awmore{cursor:pointer;background:transparent;color:#C9D2E3;border:1px dashed rgba(255,255,255,.35);font:700 13px var(--body)}
+.rkst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.rkst .rkr{background:var(--paper,#fff);border:1px solid var(--rule);border-radius:8px;padding:12px 14px 10px!important;margin:0!important}
+.rkst .rkt{height:14px;margin:10px 4px 0;border-radius:7px}.rkst .rkt .dt{width:6px;height:6px;margin:-3px 0 0 -3px}.rkst .rkt .dt.me{width:14px;height:14px;margin:-7px 0 0 -7px;border-width:2px;box-shadow:0 0 0 3px rgba(226,174,42,.3)}
+.rkst .mev{display:none}.rkst .rkr.rka{border-top:1px solid var(--rule)}.rkst .rkh{flex-direction:column;align-items:flex-start;gap:4px;margin:0}.rkst .rkn{font-size:13px;color:var(--mute)}.rkst .rke{margin:6px 4px 0}
+@media (max-width:640px){.rkst{grid-template-columns:1fr}}.rkr:first-of-type{border-top:0}.rkr.rka{border-top:2px solid #0B1A3A;margin-top:8px;padding-top:16px}.rkh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:8px}.rkn{font-weight:700}.rkh b{font:900 24px/1 var(--disp)}.rkh a{color:inherit;text-decoration:none}.rkh small{color:#7A8599}.rkt{position:relative;height:30px;margin:22px 8px 0;border-radius:15px;background:rgba(11,26,58,.05)}.rkt .iqr{position:absolute;top:4px;bottom:4px;background:rgba(11,26,58,.1);border-radius:0 11px 11px 0}.rkt .med{position:absolute;top:3px;bottom:3px;width:2px;margin-left:-1px;background:#0B1A3A;opacity:.55}.rkt .dt{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#7F8CA3;opacity:.55;transition:transform .12s}.rkt .dt:hover,.rkt .dt:focus{opacity:1;transform:scale(1.7);z-index:2;outline:none}.rkt .dt.me{width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--flag,#E2AE2A);opacity:1;border:3px solid #0B1A3A;box-shadow:0 0 0 4px rgba(226,174,42,.3);z-index:3}.mev{position:absolute;top:-21px;white-space:nowrap;font:800 13px/1 var(--disp);color:#0B1A3A;background:var(--flag,#E2AE2A);padding:3px 6px;border-radius:4px}.rke{display:flex;justify-content:space-between;align-items:baseline;margin:6px 8px 0;font-size:12px;color:#7A8599}.rke .rkm{font:800 15px/1 var(--disp);color:#0B1A3A}.rkst .note{white-space:normal;margin:10px 0 4px}.hrtd{margin:8px 0 0;border-left:3px solid #C9CFD9}.hrtd.rg{border-left-color:#3F7D5A}.hrtd.rb{border-left-color:#A84B3C}.hrtd>summary{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;list-style:none;font-size:14px;font-weight:800;background:rgba(11,26,58,.035)}.hrtd>summary::-webkit-details-marker{display:none}.hrtd.rg>summary{background:rgba(63,125,90,.08);color:#2F6448}.hrtd.rb>summary{background:rgba(168,75,60,.08);color:#8E3B2E}.hrtd.rc{border-left-color:#4F6A9A}.hrtd.rc>summary{background:rgba(79,106,154,.09);color:#34507F}.hrtd>summary span{flex:1}.hrtd>summary b{color:#7A8599;font-weight:700}.hrtd>.hrr,.hrtd>.hrgp{margin-left:10px}.crw{list-style:none}.crw .cr{position:relative;padding-right:78px}.crp{position:absolute;top:0;right:0;bottom:0;width:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:1px solid #DDE2EA;font:800 16px/1.1 var(--disp);color:#0B1A3A}.crp small{font:600 10px/1.2 var(--body);color:var(--mute);margin-top:2px}.hrtone{display:flex;gap:18px;margin:10px 0 4px;font-size:14px;color:#5E6A80}.hrtone b{color:#0B1A3A;font-weight:800}.hrtone span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}.hrtone .tg:before{background:#3F7D5A}.hrtone .tb:before{background:#A84B3C}.hrtone .tc:before{background:#4F6A9A}.hrtn{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 0;padding:6px 0 4px;border-bottom:2px solid #C9CFD9;font-size:13px;font-weight:800;color:#0B1A3A}.hrtn:first-child{margin-top:2px}.hrtn b{font-weight:700;color:#7A8599}.hrtn.rg{border-bottom-color:#3F7D5A}.hrtn.rb{border-bottom-color:#A84B3C}.hrtn.rg span{color:#2F6448}.hrtn.rb span{color:#8E3B2E}.rktip.pinned{pointer-events:auto}.rktip a{color:#fff}.rktip .rkgo{display:block;margin-top:6px;color:#F2CF5B;font-weight:700;text-decoration:none}.rktip .rkgo:hover{text-decoration:underline}.rktip{position:absolute;z-index:999;display:none;background:#0B1A3A;color:#fff;padding:7px 10px;border-radius:8px;font-size:13px;line-height:1.35;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}.rktip b{display:block}.rktip span{display:block;color:#C9D2E3} @keyframes rflash{0%,35%{background:rgba(226,174,42,.28)}100%{background:transparent}}
 @media (prefers-reduced-motion:reduce){.rrow.flash{animation:none;background:rgba(226,174,42,.2)}} .rrow:hover .rval{color:#fff}
 .rlab{font:600 14px var(--body);color:#B8C2D6}.rhold small.rwho{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:3px}.rhold small.rwho span{white-space:nowrap}.rhold small.rwho b{color:#EEF2F8;font:700 12.5px var(--body);margin-left:2px}.rlab .rhelp{display:block;margin-top:4px;font:500 12px/1.35 var(--body);color:#8C99B3;max-width:220px}
 .rcols{display:grid;grid-template-columns:200px 52px minmax(0,1fr) 150px 150px;gap:16px;padding:12px 4px 6px;font:600 12px var(--body);color:#8792A8;border-bottom:1px solid var(--yard)}
@@ -4247,6 +4252,12 @@ class Site:
         s_._pru = {}
         if HH_:          # frozen results win: every season's player awards, as saved
             s_._paw = {}; s_._pdb = {}
+            PS_c = int(s.L.get("playoff_week_start", s.L["regular_season_weeks"] + 1)); FW_ = PS_c + 2; BRc_ = (getattr(s, "bracket", {}) or {}).get(FW_, [])
+            if FW_ in s.G and BRc_:          # champion: everyone on the title team's roster for the final (started or not)
+                a_, b_ = BRc_[0]; sc_ = s.G[FW_]["scores"]
+                wn_ = a_ if sc_[a_] > sc_[b_] else b_ if sc_[b_] > sc_[a_] else (a_ if s_.stand.index(a_) < s_.stand.index(b_) else b_)
+                for j_, _ in s.W[FW_][wn_]["S"] + s.W[FW_][wn_]["B"]:
+                    if j_ and j_ != "0": s_._paw.setdefault(j_, []).append([str(s_.yr), "Champion"])
             for aw_, yy_ in HH_.items():
                 for y_, rr_ in yy_.items():
                     if aw_ == "All-Super League Teams":
@@ -5848,8 +5859,8 @@ class Site:
         try:
             for l in open(os.path.join(os.path.dirname(s_.logo_dir), "bio.txt")):
                 if l.startswith("#") or "|" not in l: continue
-                i, bd, ex, no, co, ht, wt = (l.rstrip("\n").split("|") + [""] * 6)[:7]
-                out[i] = (bd, int(ex) if ex.strip().isdigit() else None, no.strip(), co.strip(), ht.strip(), wt.strip())
+                i, bd, ex, no = (l.rstrip("\n").split("|") + ["", "", ""])[:4]
+                out[i] = (bd, int(ex) if ex.strip().isdigit() else None, no.strip())
         except OSError: pass
         s_._bio = out; return out
     def age_of(s_, i):
@@ -7180,7 +7191,9 @@ class Site:
                 for w, T_ in POG_.items():
                     for r in T_:
                         if w in getattr(s, "pweeks", []) and w in s.W and r in s.W[w]: ids_ = {j for j, _ in s.W[w][r]["S"] + s.W[w][r]["B"]}
-                        elif w == s.nxt and s_.wk_live(w): ids_ = set((s_.TEAM.get((w, r)) or {}).get("all") or [])
+                        elif w == s.nxt and s_.wk_live(w):          # the week in progress: only once his NFL game has kicked off (until then he can still be dropped)
+                            LVk_ = s.LIVE or {}; ko_t = set(LVk_.get("done", ())) | set(LVk_.get("prog") or ())
+                            ids_ = {j for j in ((s_.TEAM.get((w, r)) or {}).get("all") or []) if s_.team_at(w, j) in ko_t}
                         else: continue
                         for j in ids_:
                             if j and j != "0": PGR_[j].append([w, r])
@@ -7212,7 +7225,7 @@ class Site:
                     if s.pos(j_) in ("QB", "RB", "WR", "TE", "K", "DEF"): s_._agv[s.pos(j_)].append([j_, round(v_, 1)])
                 s_._agn = {j_: s.nm(j_) for j_ in at_}
             out[i] = dict(ns=[[n["title"], n["slug"], n["week"], s_.tlabel(n)] for n in s_.stories_for(player=i)], n=s.nm(i), p=s.pos(i), pd=s_.posd(i, ", "), t=(P_.get("team") or "FA") if i.isdigit() else i, tf=(f"{NFL_CITY[ab]} {NFL_NICK[ab]}" if ab in NFL_NICK else ("Free agent" if i.isdigit() else "")),
-                          wr=sum(1 for x in wk if x[1]), j=P_.get("inj") or "", rk=1 if P_.get("rook") else 0, ag=s_.age_of(i), ex=s_.bio().get(i, ("", None))[1], bi=[x for x in (list(s_.bio().get(i, ()))[0:1] + list(s_.bio().get(i, ()))[3:6])] if i in s_.bio() else [], no=(s_.bio().get(i, ("", None, ""))[2:] or [""])[0],
+                          wr=sum(1 for x in wk if x[1]), j=P_.get("inj") or "", rk=1 if P_.get("rook") else 0, ag=s_.age_of(i), ex=s_.bio().get(i, ("", None))[1], no=(s_.bio().get(i, ("", None, ""))[2:] or [""])[0],
                           o=owner.get(i, 0), ir=1 if i in set().union(*[set(v) for v in getattr(s, "reserve", {}).values()]) else 0,
                           sea={str(yr): dict(
                               d=[dx["rd"], dx["slot"], dx["r"], round(dx["gap"], 2), s_.now_str(dx)] if dx else None, ar=AGR_.get(i),
@@ -7976,7 +7989,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
           if((t[6]||[]).length) sub='<div class="mvd"><span>Dropped</span>'+plist(t[6])+'</div>'; }
         items.push('<li class="mvx '+cls+'"><div class="mvh"><span class="mvc">'+chip+'</span><span class="mvw">'+(t[0]?wkl(t[0]):'Preseason')+', '+y+'</span>'+(t[4]&&K!=='Draft'?'<time>'+esc(t[4])+'</time>':'')+'</div><div class="mvm">'+main+'</div>'+sub+stint+'</li>');
       }); });
-    return items.length?'<section><h2>Moves</h2><ol class="mvl">'+items.reverse().join('')+'</ol></section>':'';
+    return items.length?'<section><h2>Transaction history</h2><ol class="mvl">'+items.reverse().join('')+'</ol></section>':'';
   }
   var INJ={Questionable:'Q',Doubtful:'D',Out:'O',Sus:'SUS'}; function ij(j){return j?' <span class="stg inj">'+esc(INJ[j]||j)+'</span>':'';}
   function ngame(ab,x){ var g=x.y===YR&&window.NSCH&&NSCH[ab]&&NSCH[ab][x.w]; if(!g) return '<span class="muted">-</span>';
@@ -8135,8 +8148,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var lab='<b>'+P+rk+'</b><small> of '+n+'</small>';
       return '<div class="rkr'+(r[0]==='Total points'?' rka':'')+'"><div class="rkh"><span class="rkn">'+r[0]+'</span>'+(r[4]?'<a href="'+r[4]+'">'+lab+'</a>':'<span>'+lab+'</span>')+'</div>'
         +'<div class="rkt" aria-label="'+r[0]+': '+P+rk+' of '+n+'">'+band+dots+mine+'</div>'
-        +'<div class="rke"><span>'+r[3](lo)+'</span><span>'+r[3](hi)+'</span></div></div>'; }).join('');
-    return '<div class="rkst">'+out+'<p class="note">Each dot is a player, from worst on the left to best on the right. The gold dot is him. Tap a dot to see who it is, then tap the name to open his page.</p></div>'; }
+        +'<div class="rke"><span class="rkm">'+r[3](v)+'</span><span>best \u2192</span></div></div>'; }).join('');
+    return '<div class="rkst">'+out+'</div>'; }
   (function(){        // rank strips: one tooltip for every dot. Hover or focus previews it; a click or tap pins it, and the name then opens that player
     var tip=null, pin=null, show=function(el,pinIt){ var t=el.getAttribute('data-t'); if(!t) return; if(!tip){ tip=document.createElement('div'); tip.className='rktip'; document.body.appendChild(tip); }
       var p=t.split('|'), pid=el.getAttribute('data-id'), nm_=pid&&PD[pid]?'<a href="#/player/'+pid+'">'+p[0]+'</a>':p[0];
@@ -8421,6 +8434,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if(nmv) hon+='<span class="awc awm"><b>'+nmv+'x</b> Weekly MVP</span>';
     if(ngm) hon+='<span class="awc awm"><b>'+ngm+'x</b> Game MVP</span>';
     hon+='</div>'; if(hon==='<div class="awl"></div>') hon='';
+    if(hon){ var tq_=document.createElement('div'); tq_.innerHTML=hon; var al_=tq_.firstChild, ch_=[].slice.call(al_.children);      // up top: the two biggest, the rest a tap away (the fact box lists them all)
+      if(ch_.length>2){ var mo_=document.createElement('span'); mo_.className='awx'; mo_.hidden=true; ch_.slice(2).forEach(function(c){ mo_.appendChild(c); }); al_.appendChild(mo_);
+        al_.insertAdjacentHTML('beforeend','<button type="button" class="awc awmore" aria-expanded="false">+'+(ch_.length-2)+' more</button>'); hon=tq_.innerHTML; } }
     if(hon){ var nAw=((AW||'').match(/class="awc"/g)||[]).length, mv=[]; if(nmv) mv.push(nmv+'x Wk MVP'); if(ngm) mv.push(ngm+'x Gm MVP');
       var ru=RU.length?RU.length+' runner-up':'', mini=nAw?'<b>'+nAw+'</b><small>'+['award'+(nAw>1?'s':'')+(ru?',':'')].concat(ru?[ru+(mv.length?',':'')]:[]).join(' ')+(mv.length?(ru?' ':', ')+mv.join(', '):'')+'</small>'
         :RU.length?'<b>'+RU.length+'</b><small>runner-up'+(mv.length?', '+mv.join(', '):'')+'</small>':'<small>'+mv.join(', ')+'</small>';
@@ -8522,6 +8538,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if(window.chipFold) chipFold(el);
     if(window.SLadv) SLadv(el);
   }
+  document.addEventListener('click',function(e){
+    var mb=e.target.closest&&e.target.closest('.awmore'); if(mb){ var x_=mb.parentNode.querySelector('.awx'), op=x_.hidden; x_.hidden=!op; mb.setAttribute('aria-expanded',op?'true':'false'); mb.textContent=op?'Show less':'+'+x_.children.length+' more'; return; }
+    var ib=e.target.closest&&e.target.closest('.ibrec'); if(ib){ e.preventDefault(); var pg_=ib.closest('.pg'), sec_=pg_&&pg_.querySelector('.rhsec'); if(sec_){ var dd_=sec_.closest('details')||sec_.querySelector('details'); if(dd_) dd_.open=true; sec_.scrollIntoView({behavior:'smooth',block:'start'}); } return; } });
   document.addEventListener('click',function(e){          // power rank chart: tap teams (or their lines) to show just them; tap again to take them away
     var b=e.target.closest&&(e.target.closest('.pwtg button.ohb')||e.target.closest('svg.pwch g.pwl')), cl=e.target.closest&&e.target.closest('.pwclr'), hd=e.target.closest&&e.target.closest('.pwhide');
     if(!b&&!cl&&!hd) return; var box=(b||cl||hd).closest('section,.wddb,div.panel')||document, tg=box.querySelector('.pwtg'); if(!tg) return;
@@ -8565,11 +8584,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     ys.forEach(function(y){ if(Y&&y!==Y) return; (d.sea[y].w||[]).forEach(function(q){ if(q[1]&&!rs[q[1]]){ rs[q[1]]=1; ord.push(q[1]); } }); });
     var dr=(d.sea[Y||ys[0]]||{}).d, gold=(window.PAW&&PAW[id]||[]).filter(function(x){ return !Y||String(x[0])===String(Y); }).length, ru=(window.PRU&&PRU[id]||[]).filter(function(x){ return !Y||String(x[0])===String(Y); }).length;
     // the fact box holds what the page doesn't already say (position, NFL team, age, NFL year and his team now are all up top):
-    // who he is off the field, how he came into the league here, his history, and what he's won
-    var f=[], fP=[], bi=d.bi||[], MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
-    var bm_=/^(\d{4})-(\d\d)-(\d\d)$/.exec(bi[0]||''); if(bm_) fP.push(['Born',MON[+bm_[2]-1]+' '+(+bm_[3])+', '+bm_[1]]);
-    var ht_=String(bi[2]||''), hm_=/^(\d+)'\s*(\d+)"?$/.exec(ht_), hi2_=/^\d+$/.test(ht_)?Math.floor(+ht_/12)+' ft '+(+ht_%12)+' in':(hm_?hm_[1]+' ft '+hm_[2]+' in':esc(ht_)); if(ht_) fP.push(['Height',hi2_]);
-    if(bi[3]) fP.push(['Weight',esc(String(bi[3]))+' lb']); if(bi[1]) fP.push(['College',esc(bi[1])]);
+    // how he came into the league here, his history, what he's won and the records he holds
+    var f=[];
     var pk_=function(q){ return q[0]+'.'+(q[1]<10?'0':'')+q[1]+' by '+esc(TM[q[2]][1]); };
     if(Y) f.push(['Drafted',dr?pk_(dr):'Undrafted']);          // a season: where he went that year
     else { var dl_=ys.map(function(y){ return [y,(d.sea[y]||{}).d]; }).filter(function(x){ return x[1]; });      // a career: how often he's been drafted, and his highest pick
@@ -8593,17 +8609,32 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     [].forEach.call(secs[0].querySelectorAll('.ovs .stat'),function(t){ var k=t.querySelector('.k'), key=k&&SKM[k.textContent.trim()]; if(!key||t.tagName==='A') return;
       var a=document.createElement('a'); a.className=t.className+' stl'; a.href='#/statlab/a.'+key+'~b.~'+(Y?'yr.'+Y:'m.car')+'~f.'+id; a.innerHTML=t.innerHTML; t.parentNode.replaceChild(a,t); });
     var chH_='';          // career history, wiki style: its own part of the fact box, every stint in order (years, then team)
-    if(CH_.length&&!Y){ var anyA_=CH_.some(function(c){ return !c.g; });
-      var yr_=function(c){ var a=c.ys, rg=a.length>1&&(+a[a.length-1]-(+a[0])===a.length-1); return rg?'<a href="#/team/'+TM[c.r][1]+'/'+a[0]+'">'+a[0]+'</a>\u2013<a href="#/team/'+TM[c.r][1]+'/'+a[a.length-1]+'">'+a[a.length-1]+'</a>':a.map(function(y){ return '<a href="#/team/'+TM[c.r][1]+'/'+y+'">'+y+'</a>'; }).join(', '); };
-      chH_='<div class="aih">Super League history</div><ul class="chl">'+CH_.map(function(c){ return '<li><a href="#/team/'+TM[c.r][1]+'">'+esc(TM[c.r][1])+'</a> ('+yr_(c)+')'+(c.g?'':'*')+'</li>'; }).join('')+'</ul>'+(anyA_?'<p class="chn">* Never rostered for a game</p>':''); }
+    if(CH_.length&&!Y){ var anyA_=CH_.some(function(c){ return !c.g&&!(c===CH_[CH_.length-1]&&d.o&&String(d.o)===String(c.r)); });
+      var yr_=function(c){ var a=c.ys; if(c===CH_[CH_.length-1]&&d.o&&String(d.o)===String(c.r)) return '<a href="#/team/'+TM[c.r][1]+'/'+a[0]+'">'+a[0]+'</a>\u2013present';      // still with him: the stint runs to now
+        var rg=a.length>1&&(+a[a.length-1]-(+a[0])===a.length-1); return rg?'<a href="#/team/'+TM[c.r][1]+'/'+a[0]+'">'+a[0]+'</a>\u2013<a href="#/team/'+TM[c.r][1]+'/'+a[a.length-1]+'">'+a[a.length-1]+'</a>':a.map(function(y){ return '<a href="#/team/'+TM[c.r][1]+'/'+y+'">'+y+'</a>'; }).join(', '); };
+      chH_='<div class="aih">Super League history</div><ul class="chl">'+CH_.map(function(c){ return '<li><a href="#/team/'+TM[c.r][1]+'">'+esc(TM[c.r][1])+'</a> ('+yr_(c)+')'+(c.g||yr_(c).indexOf('present')>=0?'':'*')+'</li>'; }).join('')+'</ul>'+(anyA_?'<p class="chn">* Never rostered for a game</p>':''); }
     var dl_=function(L){ return L.length?'<dl>'+L.map(function(x){ return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'; }).join('')+'</dl>':''; };
     var AWL_=(window.PAW&&PAW[id]||[]).filter(function(x){ return !Y||String(x[0])===String(Y); }), AB_={}, AO_=[];      // highlights and awards, wiki style: each award once, with its years
     AWL_.forEach(function(x){ if(!AB_[x[1]]){ AB_[x[1]]=[]; AO_.push(x[1]); } AB_[x[1]].push(x[0]); });
     var AR_=['Champion','Championship MVP','MVP','All-Super League Teams','Rookie of the Year','Sixth Man of the Year','Most Efficient Player','Undrafted Player of the Year','Pickup of the Year','Steal of the Draft','Benchwarmer of the Year'];
     AO_.sort(function(a,b){ var x=AR_.indexOf(a), y=AR_.indexOf(b); return (x<0?99:x)-(y<0?99:y); });      // biggest award first
-    var awH_=AO_.length?'<div class="aih">Highlights and awards</div><ul class="chl">'+AO_.map(function(a){ var n_=a==='All-Super League Teams'?'All-Super League 1st Team':a, sl_=a.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-      return '<li>'+(AB_[a].length>1?AB_[a].length+'\u00d7 ':'')+'<a href="#/award/'+sl_+'">'+esc(n_)+'</a> ('+AB_[a].join(', ')+')</li>'; }).join('')+'</ul>':'';
-    var box=document.createElement('aside'); box.className='awinfo'; box.innerHTML='<h3>'+esc(d.n)+'</h3>'+(fP.length?'<div class="aih">Personal information</div>'+dl_(fP):'')
+    var sl2_=function(a){ return a.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }, inY_=function(x){ return !Y||String(x[0])===String(Y); };
+    var LI_=AO_.map(function(a){ var n_=a==='All-Super League Teams'?'All-Super League 1st Team':a;
+      return '<li>'+(AB_[a].length>1?AB_[a].length+'\u00d7 ':'')+'<a href="#/award/'+sl2_(a)+'">'+esc(n_)+'</a> ('+AB_[a].join(', ')+')</li>'; });
+    ((window.PRU&&PRU[id])||[]).filter(inY_).sort(function(a,b){ return a[2]-b[2]; }).forEach(function(x){      // the runner-up finishes, then the ones nobody wants
+      LI_.push(x[1]==='All-Super League 2nd team'?'<li><a href="#/award/all-super-league-teams">All-Super League 2nd Team</a> ('+x[0]+')</li>':'<li><a href="'+(x[1]==='Runner-up'?'#/playoffs':'#/award/'+sl2_(x[1]))+'">'+esc(x[1])+'</a>, '+(x[2]===2?'2nd':'3rd')+' ('+x[0]+')</li>'); });
+    ((window.PDB||{})[id]||[]).filter(inY_).forEach(function(x){ LI_.push('<li><a href="#/award/'+sl2_(x[1])+'">'+esc(x[1])+'</a> ('+x[0]+')</li>'); });
+    var mvW_=0, mvG_=0; ys.forEach(function(y){ if(Y&&y!==Y) return; var S_=d.sea[y]||{}; mvW_+=(S_.s||[])[6]||0; mvG_+=(S_.g||[]).length; });
+    var mvY_=function(k){ return ys.filter(function(y){ return (!Y||y===Y)&&(k?((d.sea[y]||{}).s||[])[6]:((d.sea[y]||{}).g||[]).length); }).join(', '); };
+    if(mvW_) LI_.push('<li>'+(mvW_>1?mvW_+'\u00d7 ':'')+'<a href="#/mvp">Weekly MVP</a> ('+mvY_(1)+')</li>'); if(mvG_) LI_.push('<li>'+(mvG_>1?mvG_+'\u00d7 ':'')+'<a href="#/mvp">Game MVP</a> ('+mvY_(0)+')</li>');
+    var awH_=LI_.length?'<div class="aih">Awards and highlights</div><ul class="chl">'+LI_.join('')+'</ul>':'';
+    // his records, wiki style: each one he holds (the highs; the full table with the lows is further down the page)
+    var RL_=[].map.call(el.querySelectorAll('.rhtab tbody tr.hi'),function(tr){ var c=tr.cells, a=c[0].querySelector('a'), k_=c[1]&&c[1].textContent; if(!a||c.length<5) return '';
+      if(ys.length===1&&/career/i.test(k_)) return '';      // one season so far: his career records are the same as his season ones
+      var w_=c[3].textContent.replace(/\\s*\\((\\d+)-way tie\\)/,', tied').replace(/ season(?=,|$)/,'').replace(/^\\d+ starts?$/,'').replace(/^of \\d+ starts?$/,'').trim();
+      return '<li><a href="'+a.getAttribute('href')+'">'+esc(a.textContent)+'</a>, '+esc(k_.toLowerCase())+': '+esc(c[2].textContent)+(w_?' ('+esc(w_)+')':'')+'</li>'; }).filter(Boolean);
+    if(RL_.length) awH_+='<div class="aih">Super League records</div><ul class="chl">'+RL_.join('')+'</ul>';
+    var box=document.createElement('aside'); box.className='awinfo'; box.innerHTML='<h3>'+esc(d.n)+'</h3>'
       +(f.length?'<div class="aih">'+(Y?Y+' season':'Super League')+'</div>'+dl_(f):'')+chH_+awH_;
     var top=document.createElement('div'); top.className='awtop pwtop'; main.insertBefore(top,secs[0]); top.appendChild(secs[0]); top.appendChild(box);
     var OPEN=/^(Where he ranks|Where they rank|By season|Season|Game log|Week by week)/;
