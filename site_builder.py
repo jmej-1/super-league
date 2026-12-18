@@ -1598,8 +1598,8 @@ class Site:
         if aw in ("Heist of the Year", "Best Draft") and ids_.isdigit() and int(ids_) in M: return [M[int(ids_)]]
         if aw in ("Steal of the Draft", "Bust of the Draft"):
             dp_ = {str(d_["pick"]): d_["r"] for d_ in s_.s.draft}; return [M[dp_[ids_]]] if ids_ in dp_ else []
-        if aw == "Game of the Year" and ids_.count(":") == 2:
-            return [M[int(x)] for x in ids_.split(":")[1:] if x.isdigit() and int(x) in M]
+        if " over " in r.get("name", "") and aw in ("Game of the Year", "Comeback of the Year", "Heist of the Year"):
+            w_ = r["name"].split(" over ")[0].strip(); return [tn[w_]] if w_ in tn else []        # the side that won it, never the one it happened to
         if aw == "Comeback of the Year":
             w_ = r.get("name", "").split(" over ")[0].strip(); return [tn[w_]] if w_ in tn else []
         sub_ = re.sub(r",\s*\d+ of \d+ weeks started", "", r.get("sub", "")); part = sub_.split(", ", 1)[1] if (", " in sub_ and lk_.startswith("player/") and aw != "Benchwarmer of the Year") else sub_
@@ -1757,7 +1757,7 @@ class Site:
             if len(yrs) > 1 and lead_({m_: c[1] for m_, c in MP.items()}): facts.append(("Most wins by a manager" if any(r_["link"].startswith("player/") for x in yrs for r_ in hy[x][:1]) else "Most wins", lead_({m_: c[1] for m_, c in MP.items()})))
             T3_ = {m_: c[1] + c[2] + c[3] for m_, c in MP.items()}      # 1st, 2nd and 3rd only (a vote counts everyone who got one)
             two_ = any(" over " in r_["name"] for x in yrs for r_ in hy[x][:3])      # a game or a trade names both sides: the losing side didn't finish anywhere
-            if not two_ and max(list(T3_.values()) or [0]) > 1: facts.append(("Most top-3 finishes", lead_(T3_)))
+            if max(list(T3_.values()) or [0]) > 1: facts.append(("Most top-3 finishes", lead_(T3_)))
             if POS_ and any(c[1] for c in POS_.values()): facts.append(("Wins by position", ", ".join(f"{E(p_)} ({c[1]})" for p_, c in sorted(POS_.items(), key=lambda kv: -kv[1][1]) if c[1])))
             if OPP and max(OPP.values()) > 1: facts.append(("Most times fleeced" if aw == "Heist of the Year" else "Most comebacks allowed", lead_(OPP)))
             if len(yrs) > 1:                     # the best winning mark ever, once there's more than one season to compare
