@@ -60,6 +60,34 @@ def frac_of(period, clock):
 
 AMBIG = set()          # (game, short name, players) the build couldn't tell apart, for the check log
 
+FULL_ = r"[A-Z][A-Za-z'\.\-]+(?: [A-Z][A-Za-z'\.\-]+)+?"
+def _xtra(ex):
+    """The try after a touchdown, from ESPN's short summary form, in the long form the parser reads."""
+    ex = (ex or "").strip()
+    m = re.match(r"(" + FULL_ + r") Kick$", ex)
+    if m: return f" {key_of(m.group(1))} extra point is GOOD."
+    m = re.match(r"(" + FULL_ + r") PAT (failed|blocked)$", ex)
+    if m: return f" {key_of(m.group(1))} extra point is {'BLOCKED' if m.group(2) == 'blocked' else 'No Good'}."
+    m = re.match(r"(" + FULL_ + r") Pass to (" + FULL_ + r") for Two-Point Conversion$", ex)
+    if m: return f" TWO-POINT CONVERSION ATTEMPT. {key_of(m.group(1))} pass to {key_of(m.group(2))} is complete. ATTEMPT SUCCEEDS."
+    m = re.match(r"(" + FULL_ + r") (?:Run|Rush) for Two-Point Conversion$", ex)
+    if m: return f" TWO-POINT CONVERSION ATTEMPT. {key_of(m.group(1))} rushes up the middle. ATTEMPT SUCCEEDS."
+    return ""
+
+def norm_text(txt):
+    """ESPN writes some plays in a short summary form with full names ('Jalen Coker 26 Yd pass from Bryce Young (X Kick)',
+    'Kirk Cousins Pass Complete for 5 Yds to Michael Mayer'). Rewrite those in the long play-by-play form so they score like any other."""
+    t = txt.strip().rstrip(".")
+    m = re.match(r"^(" + FULL_ + r") (\d+) Yd pass from (" + FULL_ + r")\s*(?:\((.*)\))?$", t)
+    if m: return f"{key_of(m.group(3))} pass short to {key_of(m.group(1))} for {m.group(2)} yards, TOUCHDOWN." + _xtra(m.group(4))
+    m = re.match(r"^(" + FULL_ + r") (\d+) Yd Run\s*(?:\((.*)\))?$", t)
+    if m: return f"{key_of(m.group(1))} up the middle for {m.group(2)} yards, TOUCHDOWN." + _xtra(m.group(3))
+    m = re.match(r"^(" + FULL_ + r") Pass Complete for (-?\d+) Yds? to (" + FULL_ + r")$", t)
+    if m: return f"{key_of(m.group(1))} pass short to {key_of(m.group(3))} for {m.group(2)} yards."
+    m = re.search(r"(?:^|Pnlty )(" + FULL_ + r") (-?\d+) Yd Rush$", t)
+    if m and " Yd Rush" in t: return f"{key_of(m.group(1))} up the middle for {m.group(2)} yards."
+    return txt
+
 def parse_game(g, cands, rank=None):
     """cands: {team: [(pid, key)]}. Returns (times, fracs, cum) with cum[pid] = running fantasy points after each play."""
     away, home = g["away"], g["home"]
@@ -92,9 +120,13 @@ def parse_game(g, cands, rank=None):
     for p in plays:
         r0 = dict(run)
         wc, per, clk, typ, txt, asc, hsc, ofid = p[:8]; tov = p[8] if len(p) > 8 else 0
+        txt = norm_text(txt)
         if re.search(r"the play was REVERSED\.", txt):                # a replay reversal: ESPN writes the original call, then the real one
             txt = re.split(r"the play was REVERSED\.\s*", txt, 1)[1] or txt
         off = g["tid"].get(str(ofid)); dfn = home if off == away else away if off == home else None
+        om_ = re.search(r"FUMBLES[^.]*?(?:recovered|RECOVERED) by ([A-Z]{2,3})-[A-Za-z'\.\- ]+? at (?:[A-Z]{2,3} )?\d+\.\s+(\S.*)$", txt)
+        if om_ and off and TCODE.get(om_.group(1), om_.group(1)) == off and " pass " in om_.group(2):
+            txt = om_.group(2)                     # a botched snap the offense fell on, then a pass: the pass is the play
         if "No Play" in txt or typ in ("Penalty", "Timeout", "Official Timeout", "End Period", "End of Half", "End of Game", "Two-minute warning"):
             hits = []
         else:
@@ -119,7 +151,19 @@ def parse_game(g, cands, rank=None):
                     else: pick = opts[0]
                     hits.append((m.start(), (pick or opts[0])[0], (pick or opts[0])[1]))
         yd_m = YDS.search(txt); yd = int(yd_m.group(1)) if (yd_m and yd_m.group(1)) else 0
-        td = "TOUCHDOWN" in txt and "NULLIFIED" not in txt
+        pen_ = re.search(r"PENALTY on ([A-Z]{2,3})-[^,]*, [^,]*, (?:\d+ yards?, )?enforced at ([A-Z]{2,3}) (\d+)", txt)
+        if pen_ and yd > 0 and off and "declined" not in pen_.group(0) and "No Play" not in txt and TCODE.get(pen_.group(1), pen_.group(1)) == off:
+            # a foul by the offense during the play, enforced at the spot: he keeps only the yards he'd gained by that spot
+            fpos = lambda tm, yl: yl if TCODE.get(tm, tm) == off else 100 - yl
+            em_ = re.search(r" (?:to|ob at|out of bounds at|at) ([A-Z]{2,3}) (\d+) for -?\d+ yards?", txt[:pen_.start()])
+            end_ = 100 if "TOUCHDOWN" in txt[:pen_.start()] else (fpos(em_.group(1), int(em_.group(2))) if em_ else None)
+            if end_ is not None:
+                st0_ = end_ - yd; sp_ = fpos(pen_.group(2), int(pen_.group(3)))
+                yd = max(0, min(yd, sp_ - st0_))
+        td = "TOUCHDOWN" in txt and "NULLIFIED" not in txt; td_all = td
+        tdp_ = txt.find("TOUCHDOWN")
+        if td and off and any(TCODE.get(m.group(1), m.group(1)) != off and m.start() < tdp_ for m in re.finditer(r"(?:RECOVERED|recovered) by ([A-Z]{2,3})-", txt)):
+            td = False                             # the other team took it the other way: their touchdown, not the offense's
         names = [h[1] for h in hits]
         main0 = re.split(r"TWO-POINT CONVERSION|extra point|FUMBLES", txt)[0]
         scrim = not re.search(r"\b(kicks|punts|field goal|extra point is|Kickoff)\b", main0) and typ not in ("Kickoff", "Punt", "Field Goal Good", "Field Goal Missed", "Blocked Field Goal", "Extra Point Good", "Extra Point Missed")
@@ -128,7 +172,9 @@ def parse_game(g, cands, rank=None):
         if is_pass and names:
             # the passer is the name before " pass ", the catcher the first name after " to ": either may not be in a matchup
             pm_ = re.search(r" pass ", txt); main_ = re.split(r"TWO-POINT CONVERSION|extra point", txt)[0]
-            qb = next((h[1] for h in reversed(hits) if pm_ and h[0] < pm_.start()), None)
+            cut_q = 0
+            for m_ in re.finditer(r"reported in as eligible\.\s*|Direct snap to [^.]*\.[A-Za-z'\-]*\.?\s*", txt): cut_q = m_.end()
+            qb = next((h[1] for h in reversed(hits) if pm_ and cut_q <= h[0] < pm_.start()), None)      # the passer: never the man the ball was snapped to on a trick play
             m = re.search(r" to ([A-Z][^ ]*)", main_[pm_.end():] if pm_ else main_)
             st_ = (pm_.end() + m.start()) if (pm_ and m) else None
             rc = next((h[1] for h in hits if st_ is not None and abs(h[0] - (st_ + 4)) <= 1), None)   # the name right after " to"
@@ -150,7 +196,9 @@ def parse_game(g, cands, rank=None):
                 who_ = ru if k_ == 0 else next((h[1] for h in hits if abs(h[0] - pos_) <= 1), None)
                 if who_: run[who_] += v * 0.1 + (6 if td and k_ == len(ch) - 1 else 0)
         elif typ in ("Pass Interception Return", "Interception Return Touchdown"):
-            if names: run[names[0]] += -2
+            pm_i = re.search(r" pass ", txt)            # the pick is the passer's: the name before " pass ", never the man it was meant for
+            qb_i = next((h[1] for h in reversed(hits) if pm_i and h[0] < pm_i.start()), None)
+            if qb_i: run[qb_i] += -2
             if dfn: run[dfn] += 2 + (6 if td else 0)
         elif typ in ("Sack",) and dfn:
             run[dfn] += 1
@@ -174,21 +222,24 @@ def parse_game(g, cands, rank=None):
             for x in dict.fromkeys(h2): run[x] += 2
         lost = False
         if "FUMBLES" in txt and typ not in ("Penalty",):
-            # Who lost it is read from the play itself (ESPN's turnover flag misses some): the ball carrier's team is the offense,
-            # or on a kickoff or punt the return team; it's lost when the other team recovers. Scrimmage: recovery 2, forced 1.
-            # Kicks and punts: special teams recovery 1, forced 1. The fumbler is charged 2 either way it's lost.
+            # Every fumble on the play, in order (a play can change hands twice). The team with the ball is the offense, or on a
+            # kickoff or punt the return team; a fumble is lost when the other team recovers, and the ball is then theirs.
+            # Scrimmage: recovery 2, forced 1. Kicks and punts: special teams recovery 1, forced 1. The fumbler is charged 2.
             kick_ = bool(re.search(r"\b(kicks|punts)\b", txt)) and typ not in ("Sack",)
-            carry = (dfn if kick_ else off)                                   # the team that had the ball
-            other = (off if kick_ else dfn)
-            seg = txt[txt.rfind("FUMBLES"):]
-            rm = re.search(r"RECOVERED by ([A-Z]{2,3})-", seg)
-            rec = TCODE.get(rm.group(1), rm.group(1)) if rm else None
-            lost = rec is not None and carry is not None and rec != carry and rec in (away, home)
-            if lost:
-                fb = fumbler(txt, hits)                                           # whoever had the ball, not just the first name on the play
-                if fb: run[fb] += -2
-                if other: run[other] += (1 if kick_ else 2) + (6 if td and rec == other else 0)
-            if other and re.search(r"FUMBLES \((?!Aborted)[^)]*\)", txt): run[other] += 1      # forced fumble, whoever recovers
+            poss = (dfn if kick_ else off)
+            if poss is None and hits: poss = hits[0][2]
+            fz = list(re.finditer(r"FUMBLES(?: \(([^)]*)\))?", txt)); last_rec = None
+            for n_, fm_ in enumerate(fz):
+                end_ = fz[n_ + 1].start() if n_ + 1 < len(fz) else len(txt)
+                rm = re.search(r"RECOVERED by ([A-Z]{2,3})-", txt[fm_.end():end_])
+                rec = TCODE.get(rm.group(1), rm.group(1)) if rm else None
+                oth_ = (home if poss == away else away if poss == home else None)
+                if oth_ and fm_.group(1) is not None and not fm_.group(1).startswith("Aborted"): run[oth_] += 1      # forced fumble, whoever recovers
+                if rec is not None and poss is not None and rec != poss and rec in (away, home):
+                    fb = fumbler(txt, [h for h in hits if h[2] == poss], fm_.start())
+                    if fb: run[fb] += -2
+                    run[rec] += (1 if kick_ and n_ == 0 else 2); lost = True; poss = rec; last_rec = rec
+            if lost and td_all and last_rec and last_rec == poss: run[last_rec] += 6                      # the recovering team took it in
         # the rest of the league's defense / special teams rules
         if dfn and "sacked" in txt.split("TWO-POINT")[0] and typ not in ("Sack", "Safety"): run[dfn] += 1          # a sack logged under another play type (a sack fumble)
         if dfn and (typ.startswith("Blocked") or "extra point is BLOCKED" in txt or re.search(r"[Pp]unt is BLOCKED", txt)) and typ != "Blocked Field Goal":
@@ -224,11 +275,11 @@ def parse_game(g, cands, rank=None):
     return times, fracs, cum, pas
 
 NM_ = r"[A-Z][A-Za-z'\-]*\.[A-Z][A-Za-z'\-\.]*"
-def fumbler(txt, hits):
+def fumbler(txt, hits, at=None):
     """The ball carrier on the fumble the other team recovered: 'X FUMBLES' names him; otherwise the catcher or the man lateraled to
     in that stretch of the play, or else its runner."""
     k = [m.start() for m in re.finditer(r"FUMBLES", txt)]
-    lost = next((x for x in k if "RECOVERED by" in txt[x:x + 120]), k[-1] if k else None)
+    lost = at if at is not None else next((x for x in k if "RECOVERED by" in txt[x:x + 120]), k[-1] if k else None)
     if lost is None: return None
     seg0 = max(txt.rfind(". ", 0, lost) + 2 if txt.rfind(". ", 0, lost) >= 0 else 0, 0)
     seg = txt[:lost]
