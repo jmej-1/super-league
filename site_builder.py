@@ -6464,6 +6464,7 @@ class Site:
         tot = lambda x: (x[3][0] or 0) + (x[3][1] or 0) if x[3] else 0.0
         for k in range(1, len(pts) - 1):
             if k == dec or pts[k][0] != "·": continue         # slot ticks and labelled points stay
+            if len(pts[k]) > 5 and pts[k][5]: continue         # a real play (a turnover can take points away): never a feed error
             km = next((j for j in range(k - 1, -1, -1) if pts[j][0] == "·"), None); kp = next((j for j in range(k + 1, len(pts)) if pts[j][0] == "·"), None)
             if km is None or kp is None: continue
             if tot(pts[km]) == 0 and tot(pts[kp]) == 0: continue   # before anyone scores, moves are news, not feed errors

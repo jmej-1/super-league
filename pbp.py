@@ -74,6 +74,9 @@ def _xtra(ex):
     if m: return f" TWO-POINT CONVERSION ATTEMPT. {key_of(m.group(1))} rushes up the middle. ATTEMPT SUCCEEDS."
     return ""
 
+_NMX = r"[A-Z][a-z]{0,3}\.\s?[A-Z][A-Za-z'\-]+(?:\s(?:Jr|Sr|II|III|IV)\.?)?"
+ELIG_ = re.compile(rf"{_NMX}(?:,\s*{_NMX})*(?:,?\s*and\s+{_NMX})?\s+reported in as eligible\.?\s*")
+
 def norm_text(txt):
     """ESPN writes some plays in a short summary form with full names ('Jalen Coker 26 Yd pass from Bryce Young (X Kick)',
     'Kirk Cousins Pass Complete for 5 Yds to Michael Mayer'). Rewrite those in the long play-by-play form so they score like any other."""
@@ -121,6 +124,7 @@ def parse_game(g, cands, rank=None):
         r0 = dict(run)
         wc, per, clk, typ, txt, asc, hsc, ofid = p[:8]; tov = p[8] if len(p) > 8 else 0
         txt = norm_text(txt)
+        txt = ELIG_.sub("", txt)                    # "L.Borom reported in as eligible.": a lineman's name, never the man on the play
         if re.search(r"the play was REVERSED\.", txt):                # a replay reversal: ESPN writes the original call, then the real one
             txt = re.split(r"the play was REVERSED\.\s*", txt, 1)[1] or txt
         off = g["tid"].get(str(ofid)); dfn = home if off == away else away if off == home else None
