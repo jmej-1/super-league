@@ -726,7 +726,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .lgtr svg{width:22px;height:22px;margin-bottom:4px;color:var(--mute)}.lgtr.g{background:linear-gradient(180deg,#FFF6D8,#fff 70%);border-color:#E7CF7E}.lgtr.g svg{color:#B8901C}
 .lgtr.s{background:linear-gradient(180deg,#EEF1F6,#fff 70%)}.lgtr.s svg{color:#7D889C}.lgtr.d svg{color:#9A3A2E}.lgtr.m{border-color:#E7CF7E}.lgtr.m svg{color:#B8901C}
 .lgtr b{font:800 15px/1.2 var(--disp)}.lgtr small{color:var(--mute);font-size:12.5px;line-height:1.35}.lgtr .n{font:800 12px var(--body);color:#8A6D12}
-.lggr{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.lggr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .lgcd{position:relative;padding:14px 14px 12px;border-radius:8px;border:1px solid var(--rule);background:#fff}
 .lgcd .rk{position:absolute;top:10px;right:12px;font:900 32px/1 var(--disp);color:#E3E7EE}.lgcd:first-child{border-color:#E7CF7E;box-shadow:inset 0 3px 0 #D9B640}.lgcd:first-child .rk{color:#EFD98C}
 .lgcd .v{font:900 34px/1 var(--disp)}.lgcd .v small{font:600 13px var(--body);color:var(--mute);margin-left:5px}
@@ -734,6 +734,15 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .lgcd .tg{display:inline-block;margin-top:8px;font:700 11.5px var(--body);padding:3px 7px;border-radius:4px;background:#FFF1C2;color:#6B5410}
 .lgtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.lgtab{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:6px 12px;font:700 13px var(--body);color:var(--ink);cursor:pointer}.lgtab[aria-pressed="true"]{background:var(--turf);border-color:var(--turf);color:#fff}
 .lgcd.lgneg:first-child{border-color:#E4B9B2;box-shadow:inset 0 3px 0 #B5483A}.lgcd.lgneg:first-child .rk{color:#EBC8C2}
+.lghl{border:1px solid var(--rule);border-radius:10px;background:#fff;overflow:hidden}
+.lghh,.lghr{display:grid;grid-template-columns:1fr minmax(120px,auto) 1fr;align-items:center}
+.lghh{padding:10px 16px;background:var(--paper);border-bottom:1px solid var(--rule);font:800 13px var(--body)}.lghh .lghi{color:#1E7B4A}.lghh .lglo{color:#B5483A;text-align:right}
+.lghr{padding:12px 16px;border-top:1px solid #EEF1F5}.lghr:nth-child(2){border-top:0}
+.lghr .lgk{text-align:center;font:700 13px var(--body);color:var(--mute);padding:0 10px}
+.lghr .lghi{border-left:4px solid #2E9D62;padding-left:12px}.lghr .lglo{border-right:4px solid #C9574A;padding-right:12px;text-align:right}
+.lghr>div>b{display:block;font:900 28px/1 var(--disp)}.lghr .lghi>b{color:#1E7B4A}.lghr .lglo>b{color:#B5483A}.lghr small{display:block;margin-top:4px;font-size:12.5px;color:var(--mute);line-height:1.35}
+@media(max-width:600px){.lghh{display:none}.lghr{grid-template-columns:1fr 1fr;row-gap:8px}.lghr .lgk{grid-column:1/-1;grid-row:1;text-align:left;padding:0}.lghr>div>b{font-size:24px}}
+.lgsea .yr{display:block;font:900 30px/1 var(--disp);color:var(--ink);text-decoration:none;margin-bottom:8px}.lgsea .v{font-size:24px}.lgsea .m .tn{margin-right:6px}
 .lgempty{color:var(--mute);font-style:italic;margin:4px 0}
 .awinfo h3{font:800 20px/1.1 var(--disp);margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--flag)}
 .awinfo dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0;font-size:14px;line-height:1.4}
@@ -8524,22 +8533,30 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       tabs+='<button type="button" class="lgtab" data-m="'+M[0]+'" aria-pressed="'+(tabs?'false':'true')+'">'+M[1]+'</button>';
       grids+='<div class="lggr" data-m="'+M[0]+'"'+(grids?' hidden':'')+'>'+L.map(function(p,k){ return card(p,k,M[0]); }).join('')+'</div>'; });
     h+='<section><h2>Biggest plays</h2>'+(grids?'<div class="lgtabs">'+tabs+'</div>'+grids:'<p class="lgempty">No play has swung one of his games yet.</p>')+'</section>';
-    // career highs
-    var hi=function(f,lab,fmt){ var b=null; G.forEach(function(g){ var v=f(g[1]); if(v!=null&&(b===null||v>b[0])) b=[v,g]; }); if(!b) return '';
-      var x=b[1][1]; return '<tr><td>'+lab+'</td><td class="r"><b>'+fmt(b[0])+'</b></td><td>'+(x[4]?glink(x[0],x[1],x[4],'Week '+x[0]+(yrs.length>1?', '+b[1][0]:'')):'Week '+x[0])+'</td></tr>'; };
-    var sb=null; yrs.forEach(function(y){ var st=d.sea[y].s; if(st&&(sb===null||st[1]>sb[0])) sb=[st[1],y]; });
-    var rows=hi(function(x){ return x[3]; },'Points in a game',fpt)+hi(function(x){ return x[10]; },'PAA in a game',function(v){ return (v>=0?'+':'')+v.toFixed(1); })+hi(function(x){ return x[9]; },'WAR in a game',function(v){ return (v>=0?'+':'')+v.toFixed(2); })
-      +(sb?'<tr><td>Points started in a season</td><td class="r"><b>'+fpt(sb[0])+'</b></td><td><a href="#/player/'+id+'/'+sb[1]+'">'+sb[1]+'</a></td></tr>':'');
-    var lo=function(f,lab,fmt){ return hi(function(x){ var v=f(x); return v==null?null:-v; },lab,function(v){ return fmt(-v); }); };
-    var sw=null; yrs.forEach(function(y){ var st=d.sea[y].s, n_=(d.sea[y].w||[]).filter(function(x){ return x[2]&&[3,4,5,6].indexOf(x[8])<0; }).length; if(st&&n_>=3&&(sw===null||st[1]<sw[0])) sw=[st[1],y]; });
-    var rowsL=lo(function(x){ return x[3]; },'Points in a start',fpt)+lo(function(x){ return x[10]; },'PAA in a start',function(v){ return (v>=0?'+':'')+v.toFixed(1); })+lo(function(x){ return x[9]; },'WAR in a start',function(v){ return (v>=0?'+':'')+v.toFixed(2); })
-      +(sw&&yrs.length>1?'<tr><td>Points started in a season</td><td class="r"><b>'+fpt(sw[0])+'</b></td><td><a href="#/player/'+id+'/'+sw[1]+'">'+sw[1]+'</a></td></tr>':'');
-    if(rows) h+='<section><h2>Career highs</h2><div class="scroll"><table class="wtab"><thead><tr><th>Career high</th><th class="r">Value</th><th>When</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>';
-    if(yrs.length>1){ var BS=yrs.map(function(y){ var S=d.sea[y], st=S.s||[], ns=(S.w||[]).filter(function(x){ return x[2]&&[3,4,5,6].indexOf(x[8])<0; }).length, ww=0, ll=0;     // best seasons: every season side by side, tap a column to rank them
-        (S.w||[]).forEach(function(x){ if(x[2]&&x[6]===1) ww++; else if(x[2]&&x[6]===0) ll++; });
-        return '<tr><td data-v="'+y+'"><a href="#/player/'+id+'/'+y+'">'+y+'</a></td><td class="r" data-v="'+(st[1]||0)+'">'+fpt(st[1]||0)+'</td><td class="r" data-v="'+(ns?(st[1]||0)/ns:0)+'">'+(ns?fpt((st[1]||0)/ns):'-')+'</td><td class="r" data-v="'+(st[3]||0)+'">'+(st[3]>=0?'+':'')+(st[3]||0).toFixed(2)+'</td><td class="r" data-v="'+(st[4]||0)+'">'+(st[4]>=0?'+':'')+(st[4]||0).toFixed(1)+'</td><td class="r" data-v="'+ns+'">'+ns+'</td><td class="r" data-v="'+(ww+ll?ww/(ww+ll):0)+'">'+ww+'-'+ll+'</td></tr>'; }).join('');
-      h+='<section><h2>Best seasons</h2><div class="scroll"><table class="wtab"><thead><tr><th>Season</th><th class="r">Points</th><th class="r">PPG</th><th class="r">WAR</th><th class="r">PAA</th><th class="r">Starts</th><th class="r">Record</th></tr></thead><tbody>'+BS+'</tbody></table></div></section>'; }
-    if(rowsL) h+='<section><h2>Career lows</h2><div class="scroll"><table class="wtab"><thead><tr><th>Career low</th><th class="r">Value</th><th>When</th></tr></thead><tbody>'+rowsL+'</tbody></table></div></section>';
+    // career highs and lows, side by side: the same stat, his best and his worst
+    var ext=function(f){ var hi_=null, lo_=null; G.forEach(function(g){ var v=f(g[1]); if(v==null) return; if(hi_===null||v>hi_[0]) hi_=[v,g]; if(lo_===null||v<lo_[0]) lo_=[v,g]; }); return [hi_,lo_]; };
+    var whenG=function(e){ var x=e[1][1]; return (x[4]?glink(x[0],x[1],x[4],'Week '+x[0]+(yrs.length>1?', '+e[1][0]:'')):'Week '+x[0])+(x[4]?' vs. '+tnm(x[4],x[0]):''); };
+    var sg2=function(dp){ return function(v){ return (v>=0?'+':'')+v.toFixed(dp); }; };
+    var HL=[['Points in a start',ext(function(x){ return x[3]; }),fpt],['PAA in a start',ext(function(x){ return x[10]; }),sg2(1)],['WAR in a start',ext(function(x){ return x[9]; }),sg2(2)]];
+    var hlRows=HL.filter(function(r){ return r[1][0]; }).map(function(r){ var H=r[1][0], L=r[1][1];
+      return '<div class="lghr"><div class="lghi"><b>'+r[2](H[0])+'</b><small>'+whenG(H)+'</small></div><div class="lgk">'+r[0]+'</div><div class="lglo"><b>'+r[2](L[0])+'</b><small>'+whenG(L)+'</small></div></div>'; }).join('');
+    if(yrs.length>1){ var sx=null, sn=null; yrs.forEach(function(y){ var st=d.sea[y].s; if(!st) return; if(sx===null||st[1]>sx[0]) sx=[st[1],y]; if(sn===null||st[1]<sn[0]) sn=[st[1],y]; });
+      if(sx) hlRows+='<div class="lghr"><div class="lghi"><b>'+fpt(sx[0])+'</b><small><a href="#/player/'+id+'/'+sx[1]+'">'+sx[1]+'</a></small></div><div class="lgk">Points started in a season</div><div class="lglo"><b>'+fpt(sn[0])+'</b><small><a href="#/player/'+id+'/'+sn[1]+'">'+sn[1]+'</a></small></div></div>'; }
+    if(hlRows) h+='<section><h2>Career highs and lows</h2><div class="lghl"><div class="lghh"><span class="lghi">High</span><span></span><span class="lglo">Low</span></div>'+hlRows+'</div></section>';
+    // best seasons: once there are enough of them to compare (two full seasons and a third under way), his top three by each stat
+    if(yrs.length>=3||window.LGSEA){
+      var SE=yrs.map(function(y){ var S=d.sea[y], st=S.s||[], ns=(S.w||[]).filter(function(x){ return x[2]&&[3,4,5,6].indexOf(x[8])<0; }), ww=0, ll=0, tw={};
+        ns.forEach(function(x){ if(x[6]===1) ww++; else if(x[6]===0) ll++; tw[x[1]]=(tw[x[1]]||0)+1; });
+        var tm_=Object.keys(tw).sort(function(a,b){ return tw[b]-tw[a]; });
+        return {y:y, pts:st[1]||0, ppg:ns.length?(st[1]||0)/ns.length:null, war:st[3]||0, paa:st[4]||0, st:ns.length, w:ww, l:ll, tm:tm_}; });
+      var SM=[['pts','Points',function(v){ return fpt(v); },'pts'],['ppg','Points per game',function(v){ return fpt(v); },'ppg'],['war','WAR',sg2(2),'WAR'],['paa','PAA',sg2(1),'PAA'],['w','Wins',function(v){ return v; },'wins'],['st','Starts',function(v){ return v; },'starts']];
+      var bt='', bg='';
+      SM.forEach(function(M){ var L=SE.filter(function(e){ return e[M[0]]!=null; }).sort(function(a,b){ return b[M[0]]-a[M[0]]; }).slice(0,3); if(!L.length) return;
+        bt+='<button type="button" class="lgtab" data-m="s'+M[0]+'" aria-pressed="'+(bt?'false':'true')+'">'+M[1]+'</button>';
+        bg+='<div class="lggr" data-m="s'+M[0]+'"'+(bg?' hidden':'')+'>'+L.map(function(e,k){
+          return '<div class="lgcd lgsea"><span class="rk">'+(k+1)+'</span><a class="yr" href="#/player/'+id+'/'+e.y+'">'+e.y+'</a><div class="v">'+M[2](e[M[0]])+'<small>'+M[3]+'</small></div>'
+            +'<div class="m">'+(e.tm.length?e.tm.map(function(r){ return tnm(+r); }).join(' '):'')+'</div><div class="m">'+e.st+' start'+(e.st===1?'':'s')+', '+e.w+'-'+e.l+', '+fpt(e.pts)+' pts</div></div>'; }).join('')+'</div>'; });
+      if(bg) h+='<section><h2>Best seasons</h2><div class="lgtabs">'+bt+'</div>'+bg+'</section>'; }
     h+=heldRecords(id,d);
     return h;
   }

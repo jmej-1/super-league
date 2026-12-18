@@ -85,6 +85,8 @@ def norm_text(txt):
     if m: return f"{key_of(m.group(3))} pass short to {key_of(m.group(1))} for {m.group(2)} yards, TOUCHDOWN." + _xtra(m.group(4))
     m = re.match(r"^(" + FULL_ + r") (\d+) Yd Run\s*(?:\((.*)\))?$", t)
     if m: return f"{key_of(m.group(1))} up the middle for {m.group(2)} yards, TOUCHDOWN." + _xtra(m.group(3))
+    m = re.match(r"^(" + FULL_ + r") Pass Complete for (-?\d+) Yds? to (" + FULL_ + r") \3 Fumble (" + FULL_ + r") -?\d+ Yd Fumble Recovery$", t)
+    if m: return f"{key_of(m.group(1))} pass short to {key_of(m.group(3))} for {m.group(2)} yards. FUMBLES ({key_of(m.group(4))}), RECOVERED by @D-{key_of(m.group(4))}."      # @D: the defense, filled in once the play's teams are known
     m = re.match(r"^(" + FULL_ + r") Pass Complete for (-?\d+) Yds? to (" + FULL_ + r")$", t)
     if m: return f"{key_of(m.group(1))} pass short to {key_of(m.group(3))} for {m.group(2)} yards."
     m = re.search(r"(?:^|Pnlty )(" + FULL_ + r") (-?\d+) Yd Rush$", t)
@@ -119,7 +121,7 @@ def parse_game(g, cands, rank=None):
             shift += tt - prev - _dt.timedelta(minutes=1); tt = prev + _dt.timedelta(minutes=1)
         p[0] = tt.strftime(fmt_); prev = tt
     run = defaultdict(float); times, fracs, cum, pas, info = [], [], [], [], []
-    last_spot = (None, None)                     # (offense, where the last play ended): the line of scrimmage for a dropped snap
+    last_spot = (None, None); last_passer = {}                     # (offense, where the last play ended): the line of scrimmage for a dropped snap
     pa = {away: 0, home: 0}                      # points each defense has allowed
     for p in plays:
         r0 = dict(run)
@@ -135,6 +137,24 @@ def parse_game(g, cands, rank=None):
             txt = om_.group(2)                     # a botched snap the offense fell on, then a pass: the pass is the play
         # A dropped snap he picks back up: not a fumble that matters, and the play is what he did next. A run counts from the line of
         # scrimmage to where he ended (ESPN writes the yards to the drop and then the yards after it); a pass after it is just a pass.
+        if "@D-" in txt: txt = txt.replace("@D-", (dfn or "XX") + "-")
+        mp_ = re.search(r"([A-Z][a-z]{0,3}\.\s?[A-Z][A-Za-z'\-]+) pass ", txt)
+        if mp_ and off: last_passer[off] = mp_.group(1)
+        rt_ = re.match(r"^\s*(" + FULL_ + r") (\d+) Yd (Interception Return|Fumble Recovery|Fumble Return|Punt Return|Kickoff Return|Blocked Punt Return)\s*(?:\((.*)\))?\s*$", txt)
+        if rt_:          # a return touchdown in ESPN's summary form: who took it back, plus the kick after (and, on a pick-six, the passer threw it)
+            ret_ = key_of(rt_.group(1)); qb_ = last_passer.get(off) if "Interception" in rt_.group(3) else None
+            txt = (f"{qb_} pass INTERCEPTED by {ret_}. " if qb_ else "") + f"{ret_} for {rt_.group(2)} yards, TOUCHDOWN." + _xtra(rt_.group(4))
+        # A fumble his own team falls on, then someone else carries it on: the last man to run it gets the yards from the line of
+        # scrimmage to where he was stopped (the official way to credit it); the man who fumbled keeps what he'd gained before it.
+        ow2_ = re.search(r"FUMBLES(?: \([^)]*\))?, recovered by ([A-Z]{2,3})-\S+ at [^.]*?\d+\.\s+(.*)$", txt)
+        if ow2_ and off and TCODE.get(ow2_.group(1), ow2_.group(1)) == off and " pass " not in txt and "Lateral" not in txt:
+            pre2_ = txt[:ow2_.start()]; fq2_ = lambda tm, yl: int(yl) if (not tm or TCODE.get(tm, tm) == off) else 100 - int(yl)
+            m1_ = re.search(r" to (?:([A-Z]{2,3}) )?(\d+) for (-?\d+) yards?", pre2_)
+            ls_ = list(re.finditer(r"(?:Handoff to |Lateral to )?([A-Z][a-z]{0,3}\.\s?[A-Z][A-Za-z'\-]+)(?: [a-z ]+?)? (?:to|ob at|pushed ob at|ran ob at) (?:([A-Z]{2,3}) )?(\d+) for (-?\d+) yards?", ow2_.group(2)))
+            if m1_ and ls_:
+                los2_ = fq2_(m1_.group(1), m1_.group(2)) - int(m1_.group(3)); L_ = ls_[-1]
+                net_ = (100 if "TOUCHDOWN" in ow2_.group(2) else fq2_(L_.group(2), L_.group(3))) - los2_
+                txt = pre2_.rstrip() + f" Lateral to {L_.group(1)} to {(L_.group(2) + ' ') if L_.group(2) else ''}{L_.group(3)} for {net_} yards." + (" TOUCHDOWN." if "TOUCHDOWN" in ow2_.group(2) else "")
         own_ = re.search(r"FUMBLES(?: \(([^)]*)\))?(?: at ([A-Z]{2,3}) (\d+))?, and recovers at (?:[A-Z]{2,3} )?\d+\.\s+(\S.*)$", txt)
         los_ = last_spot[1] if last_spot[0] == off else None
         sm_ = list(re.finditer(r" (?:to|at) (?:([A-Z]{2,3}) )?(\d+)(?=[ .,;])", txt))
