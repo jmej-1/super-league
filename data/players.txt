@@ -597,7 +597,7 @@
 6711|Jalen Thompson|DB|DAL||7|
 6740|Brett Toth|OL||Questionable|7|OL,OT
 6768|Tua Tagovailoa|QB|||6|
-6770|Joe Burrow|QB|CIN|Questionable|6|
+6770|Joe Burrow|QB|CIN||6|
 6781|Isaiah Simmons|DB|CAR|IR|6|DB,LB
 6782|Chase Young|DE|NO||6|
 6783|Jerry Jeudy|WR|CLE||6|
@@ -759,7 +759,7 @@
 7496|Nick Westbrook-Ikhine|WR|IND||6|
 7498|Rex Sunahara|LS|CLE||6|
 7521|Chris Blair|WR|ATL||5|
-7523|Trevor Lawrence|QB|JAX|Questionable|5|
+7523|Trevor Lawrence|QB|JAX|Out|5|
 7525|DeVonta Smith|WR|PHI||5|
 7526|Jaylen Waddle|WR|DEN||5|
 7527|Mac Jones|QB|SF||5|
@@ -1405,7 +1405,7 @@
 11005|Jarrett Patterson|OL|SF||3|
 11006|Ameer Speed|CB|DAL||3|
 11007|Bryce Baringer|P|LAR||3|
-11009|Karl Brooks|DT|GB|Doubtful|3|
+11009|Karl Brooks|DT|GB|Out|3|
 11011|JL Skinner|DB|DEN||3|
 11013|Luke Wypler|OL|CLE||3|
 11014|Kei'Trel Clark|DB|ARI||3|
@@ -1512,7 +1512,7 @@
 11433|Nate Adkins|TE|DEN||3|
 11435|Emanuel Wilson|RB|SEA||3|
 11436|PJ Mustipher|NT|NYG||3|
-11439|Jaleel McLaughlin|RB|LAC||3|
+11439|Jaleel McLaughlin|RB|||3|
 11440|Art Green|CB|NYG||3|
 11441|Thomas Incoom|LB|CAR||3|
 11443|Alex Palczewski|T|DEN||3|
@@ -1555,7 +1555,7 @@
 11581|MarShawn Lloyd|RB|GB||2|
 11582|Carson Steele|RB|PHI||2|
 11583|Jonathon Brooks|RB|CAR||2|
-11584|Bucky Irving|RB|TB|Questionable|2|
+11584|Bucky Irving|RB|TB|Out|2|
 11586|Blake Corum|RB|LAR||2|
 11588|Jawhar Jordan|RB|HOU||2|
 11589|Trey Benson|RB|ARI|IR|2|
