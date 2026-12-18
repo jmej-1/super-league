@@ -8522,7 +8522,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       f.push(['Times drafted',dl_.length+' of '+ys.length+' season'+(ys.length===1?'':'s')]);
       if(dl_.length){ var hi_=dl_.slice().sort(function(a,b){ return (a[1][0]-b[1][0])||(a[1][1]-b[1][1]); })[0]; f.push(['Highest pick',pk_(hi_[1])+', '+hi_[0]]); } }
     // playoff appearances: a season counts once he's on a roster for at least one playoff game (Wild Card, semifinal or final; not a bye or consolation)
-    if(Y){ var pg_=((d.sea[Y]||{}).pgr)||[]; if(pg_.length) f.push(['Playoff games',pg_.length+' on a roster ('+pg_.map(function(q){ var l_=(window.PRND&&PRND[q[0]]||{})[q[1]]||('Week '+q[0]); return esc(l_)+', '+esc(TM[q[1]][1]); }).join('; ')+')']); }
+    if(Y){ var pg_=((d.sea[Y]||{}).pgr)||[]; if(pg_.length) f.push(['Playoff games',pg_.length]); }
     else { var pa_=ys.filter(function(y){ return ((d.sea[y]||{}).pgr||[]).length; }).length; f.push(['Playoff appearances',pa_+(pa_?' ('+ys.filter(function(y){ return ((d.sea[y]||{}).pgr||[]).length; }).join(', ')+')':'')]); }
     if(ord.length) f.push(['Super League teams',ord.map(function(r){ return '<a href="#/team/'+TM[r][1]+'/'+YR+'">'+esc(TM[r][1])+'</a>'; }).join(', ')]);
     f.push(['Now with',d.o?'<a href="#/team/'+TM[d.o][1]+'/'+YR+'">'+esc(TM[d.o][1])+'</a>':'Free agent']);
