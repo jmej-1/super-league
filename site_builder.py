@@ -4103,11 +4103,13 @@ class Site:
             for r in s.R:
                 c_ = ['#0B1F44','#C9A227','#1E7B4A','#B03A2E','#3A6EA5','#8E44AD','#E67E22','#16A085','#7F8C8D','#D35480'][(int(r) - 1) % 10]      # same colors as the odds tracker
                 pts = " ".join(f"{X(j):.1f},{Y(rk_w[w][r]):.1f}" for j, w in enumerate(wks))
-                g += (f'<g class="pwl"><title>{E(s_.TN(r))}</title><polyline class="zl" style="--zw:2.5px" fill="none" stroke="{c_}" stroke-width="2.5" stroke-linejoin="round" points="{pts}"/>'
+                g += (f'<g class="pwl" data-r="{r}" style="cursor:pointer"><title>{E(s_.TN(r))}</title><polyline class="zl" style="--zw:2.5px" fill="none" stroke="{c_}" stroke-width="2.5" stroke-linejoin="round" points="{pts}"/>'
                       f'<text x="{X(len(wks) - 1) + 8:.1f}" y="{Y(rk_w[wks[-1]][r]) + 4:.1f}" font-size="11.5" font-weight="700" fill="{c_}">{E(s_.M[r])}</text></g>')
-            pchart = f'<h3 class="pgh3" style="margin-top:22px">Power rank, week by week</h3><div class="scroll"><svg class="pwch" viewBox="0 0 {Wd} {Hd}" style="width:100%;min-width:560px;height:auto">{g}</svg></div><p class="note">Each week rebuilt with only what was known then: that week\'s rosters, projections and results.</p>'
+            pchart = f'<h3 class="pgh3" style="margin-top:22px">Power rank, week by week</h3><div class="scroll"><svg class="pwch" viewBox="0 0 {Wd} {Hd}" style="width:100%;min-width:560px;height:auto">{g}</svg></div>'
+            pchart += ('<div class="ohl pwtg">' + "".join(f'<button type="button" class="ohb" data-r="{r}" aria-pressed="false"><i style="background:{["#0B1F44","#C9A227","#1E7B4A","#B03A2E","#3A6EA5","#8E44AD","#E67E22","#16A085","#7F8C8D","#D35480"][(int(r) - 1) % 10]}"></i>{s_.logo(r, pre, "lgs")}<span>{E(s_.M[r])}</span><b>{rk_w[wks[-1]][r]}</b></button>' for r in sorted(s.R, key=lambda r: rk_w[wks[-1]][r]))
+                       + '<button type="button" class="ohclr pwclr" hidden>Show all teams</button></div>')
         F["power"] = (f'<div class="scroll"><table class="pwr" style="min-width:0"><thead><tr><th></th><th>Team</th><th>Power <small class="muted">vs avg team</small></th><th class="r"><span class="lgl">Season avg</span><span class="sml">Avg</span><small class="muted" style="display:block">30%</small></th><th class="r"><span class="lgl">Last 3 weeks</span><span class="sml">Last 3</span><small class="muted" style="display:block">20%</small></th><th class="r"><span class="lgl">Projected</span><span class="sml">Proj</span><small class="muted" style="display:block">50%</small></th></tr></thead><tbody>{"".join(prow)}</tbody></table></div>'
-                      '<p class="note">All three columns are points per week. Season avg: every game so far. Last 3 weeks: the three most recent games. Projected: what this roster is projected to score in each game left. Power blends them (30%, 20% and 50%, the percent under each heading) and shows how many points a week that is above or below an average team, so +9.3 means about 9 points a week better than average. Arrows: places up or down since last week&rsquo;s power ranking.</p>' + pchart)
+                      + pchart)
         allw = list(s.weeks) + [w for w in s_.weeks_left if w not in s.weeks]
         pw_ = s.L.get("playoff_week_start", 15); POW = [w for w in range(pw_, pw_ + 3) if w not in s.G and w not in s.fut]; allw = [w for w in allw if w not in POW]
         allw += [w for w in s_.pweeks + s_.pfut if w not in allw]
@@ -5254,6 +5256,38 @@ class Site:
         s_._pbpF[ck] = rows
         s_._pbpR[ck] = _pb.thin(rows, 60) if rows else None
         return s_._pbpR[ck]
+
+    def elim_weeks(s_):
+        """The week each team was officially out of the playoffs, the bye and the title (None while still alive): out once no
+        win/loss result of the games left can get it there. Points-for can break a tie on wins any way, so a tie keeps a team alive.
+        The title: out with the playoffs, or the week it loses a playoff game."""
+        import numpy as np
+        s = s_.s; R = list(s.R); idx = {r: n for n, r in enumerate(R)}; RS = s.L["regular_season_weeks"]; P_ = s.L.get("playoff_teams", 6); B_ = s.L.get("playoff_byes", 2)
+        pairs = lambda w: s.G[w]["pairs"] if w in s.G else s.fut.get(w, [])
+        def best_seed(w):            # best seed each team can still reach after week w
+            W0, _, _ = s.record(w); games = [(idx[a], idx[b]) for w2 in range(w + 1, RS + 1) for a, b in pairs(w2)]
+            if len(games) > 20:
+                left = {r: 0 for r in R}
+                for a, b in games: left[R[a]] += 1; left[R[b]] += 1
+                return {r: 1 + sum(1 for o in R if o != r and W0[o] > W0[r] + left[r]) for r in R}
+            base = np.array([W0[r] for r in R], float); G = len(games); out = np.arange(2 ** G, dtype=np.int64); Wm = np.tile(base, (2 ** G, 1))
+            for k, (a, b) in enumerate(games):
+                bit = (out >> k) & 1; Wm[:, a] += bit; Wm[:, b] += 1 - bit
+            return {r: int(((Wm > Wm[:, idx[r]:idx[r] + 1]).sum(1) + 1).min()) for r in R}
+        E = {r: [None, None, None] for r in R}
+        for w in [w for w in s.weeks if w <= RS]:
+            bs = {r: s_.stand.index(r) + 1 for r in R} if w == RS else best_seed(w)       # the season over: the tiebreak is settled, so the real seeds
+            for r in R:
+                if E[r][0] is None and bs[r] > P_: E[r][0] = w
+                if E[r][1] is None and bs[r] > B_: E[r][1] = w
+                if E[r][2] is None and bs[r] > P_: E[r][2] = w
+        PL_ = getattr(s_, "plab", None)
+        for w in sorted(getattr(s, "pweeks", [])):
+            for a, b in s.G[w]["pairs"]:
+                if PL_ and PL_(w, a, b) in ("Wild Card", "Semifinal", "Championship"):
+                    sc = s.G[w]["scores"]; lo = a if sc[a] < sc[b] else b if sc[b] < sc[a] else None
+                    if lo is not None and E[lo][2] is None: E[lo][2] = w
+        return E
 
     def oh_ext(s_):
         """The odds tracker with every tracked week filled in play by play: at each play, everyone's odds = each way that week's games
@@ -8480,6 +8514,15 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if(window.chipFold) chipFold(el);
     if(window.SLadv) SLadv(el);
   }
+  document.addEventListener('click',function(e){          // power rank chart: tap teams (or their lines) to show just them; tap again to take them away
+    var b=e.target.closest&&(e.target.closest('.pwtg button.ohb')||e.target.closest('svg.pwch g.pwl')), cl=e.target.closest&&e.target.closest('.pwclr');
+    if(!b&&!cl) return; var box=(b||cl).closest('section,.wddb,div.panel')||document, tg=box.querySelector('.pwtg'); if(!tg) return;
+    if(cl){ [].forEach.call(tg.querySelectorAll('button.ohb'),function(x){ x.setAttribute('aria-pressed','false'); }); }
+    else { var r=b.getAttribute('data-r'), bt=tg.querySelector('button.ohb[data-r="'+r+'"]'); bt.setAttribute('aria-pressed',bt.getAttribute('aria-pressed')==='true'?'false':'true'); }
+    var on={}; [].forEach.call(tg.querySelectorAll('button.ohb[aria-pressed="true"]'),function(x){ on[x.getAttribute('data-r')]=1; }); var any=Object.keys(on).length>0;
+    [].forEach.call(tg.querySelectorAll('button.ohb'),function(x){ var o=on[x.getAttribute('data-r')]; x.classList.toggle('on',!!o); x.classList.toggle('off',any&&!o); });
+    [].forEach.call(box.querySelectorAll('svg.pwch g.pwl'),function(gl){ var o=on[gl.getAttribute('data-r')]; gl.style.opacity=any&&!o?'.12':'1'; var pl=gl.querySelector('polyline'); if(pl) pl.setAttribute('stroke-width',any&&o?'3.5':'2.5'); if(any&&o) gl.parentNode.appendChild(gl); });
+    tg.querySelector('.pwclr').hidden=!any; });
   function wddOf(sec,open){        // a section with an h2 becomes a drop-down: the heading is the summary, the rest the body
     var h2=sec.firstElementChild; if(!h2||h2.tagName!=='H2') return;
     var det=document.createElement('details'); det.className='wdd'; if(open) det.open=true;
@@ -8521,8 +8564,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       f.push(['Times drafted',dl_.length+' of '+ys.length+' season'+(ys.length===1?'':'s')]);
       if(dl_.length){ var hi_=dl_.slice().sort(function(a,b){ return (a[1][0]-b[1][0])||(a[1][1]-b[1][1]); })[0]; f.push(['Highest pick',pk_(hi_[1])+', '+hi_[0]]); } }
     // playoff appearances: a season counts once he's on a roster for at least one playoff game (Wild Card, semifinal or final; not a bye or consolation)
-    if(Y){ var pg_=((d.sea[Y]||{}).pgr)||[]; if(pg_.length) f.push(['Playoff games',pg_.length]); }
-    else { var pa_=ys.filter(function(y){ return ((d.sea[y]||{}).pgr||[]).length; }).length; f.push(['Playoff appearances',pa_+(pa_?' ('+ys.filter(function(y){ return ((d.sea[y]||{}).pgr||[]).length; }).join(', ')+')':'')]); }
+    if(!Y){ var pa_=ys.filter(function(y){ return ((d.sea[y]||{}).pgr||[]).length; }).length; f.push(['Playoff appearances',pa_+(pa_?' ('+ys.filter(function(y){ return ((d.sea[y]||{}).pgr||[]).length; }).join(', ')+')':'')]); }
     if(ord.length) f.push(['Super League teams',ord.map(function(r){ return '<a href="#/team/'+TM[r][1]+'/'+YR+'">'+esc(TM[r][1])+'</a>'; }).join(', ')]);
     f.push(['Now with',d.o?'<a href="#/team/'+TM[d.o][1]+'/'+YR+'">'+esc(TM[d.o][1])+'</a>':'Free agent']);
     if(gold||ru) f.push(['Honors',(gold?gold+' award'+(gold===1?'':'s'):'')+(gold&&ru?', ':'')+(ru?ru+' runner-up':'')]);
@@ -8862,7 +8904,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var order=R.slice().sort(function(a,b){ return SD?(VAL(D(n-1)[a])-VAL(D(n-1)[b])):(D(n-1)[b][st.k]-D(n-1)[a][st.k]); }), hit='', lnh='';
       order.slice().reverse().sort(function(a,b){ return (st.iso[a]?1:0)-(st.iso[b]?1:0); }).forEach(function(r){ var c=COL[(r-1)%COL.length], on=st.iso[r], dim=isoOn()&&!on, pts=[];
         for(var k=0;k<n;k++){ var o=D(k)[r], vv=VAL(o); if(vv!==null&&vv!==undefined) pts.push([X(k),Y(vv),vv,k]); }
-        if(!SD){ var lp=-1; pts.forEach(function(p,j){ if(p[2]>0) lp=j; }); if(lp<pts.length-1) pts=pts.slice(0,lp+2); }      // out for good: the line drops to 0 and stops there, so the chart narrows to who's left
+        var ew_=!SD&&window.OHE&&OHE[r]?OHE[r][st.k]:null;      // officially eliminated: the line runs to 0 at the end of that week and stops, so the chart narrows to who's left
+        if(ew_!=null){ var ck_=-1; for(var q=0;q<n;q++) if(OH[q][0]==='W'+ew_){ ck_=q; break; } if(ck_>=0){ pts=pts.filter(function(p){ return p[3]<=ck_; }); if(pts.length&&pts[pts.length-1][2]>0){ var lp_=pts[pts.length-1]; pts.push([lp_[0],Y(0),0,lp_[3]]); } } }
         var op=dim?0.12:1, sw=on?3.5:2.2, pp=pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ');
         g+='<polyline class="zl" style="--zw:'+sw+'px" fill="none" stroke="'+c+'" stroke-width="'+sw+'" stroke-linejoin="round" opacity="'+op+'" points="'+pp+'"/>';
         lnh+='<polyline class="ohln" data-r="'+r+'" fill="none" stroke="transparent" stroke-width="14" stroke-linejoin="round" points="'+pp+'" style="cursor:pointer"/>';      // tap a line to isolate that team
@@ -8876,8 +8919,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     document.addEventListener('click',function(e){
       var b=e.target.closest&&e.target.closest('.ohk button'); if(b){ st.k=+b.getAttribute('data-k'); [].forEach.call(b.parentNode.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');}); draw(b.closest('section')); return; }
       var ln=e.target.closest&&e.target.closest('.ohln'); if(ln){ var rl=+ln.getAttribute('data-r'); if(st.iso[rl]) delete st.iso[rl]; else st.iso[rl]=1; draw(ln.closest('section')); return; }
-      var t=e.target.closest&&e.target.closest('.ohb'); if(t){ var r=+t.getAttribute('data-r'); if(st.iso[r]) delete st.iso[r]; else st.iso[r]=1; draw(t.closest('section')); return; }
-      var cl=e.target.closest&&e.target.closest('.ohclr'); if(cl){ st.iso={}; draw(cl.closest('section')); return; }
+      var t=e.target.closest&&e.target.closest('.ohb'); if(t&&t.closest('.pwtg')) t=null; if(t){ var r=+t.getAttribute('data-r'); if(st.iso[r]) delete st.iso[r]; else st.iso[r]=1; draw(t.closest('section')); return; }
+      var cl=e.target.closest&&e.target.closest('.ohclr'); if(cl&&!cl.closest('.pwtg')){ st.iso={}; draw(cl.closest('section')); return; }
       var pt=e.target.closest&&e.target.closest('.ohp'), tip;
       [].forEach.call(document.querySelectorAll('.ohtip'),function(x){ if(!pt||!x.parentNode.contains(pt)) x.hidden=true; });
       if(pt){ var box=pt.closest('.ohc'), r2=+pt.getAttribute('data-r'), k2=+pt.getAttribute('data-k'), v=+pt.getAttribute('data-v'), lab=['Playoffs','Bye','Title','Forecast seed'][st.k];
@@ -8950,7 +8993,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         import json as _json
         teams = {r: [site.TN(r), s.M[r]] for r in s.R}
         pdata = ("<script>var TA=" + _json.dumps(site.ta_data(), separators=(",", ":")) + ";</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ta.js")).read() + "<script>var SLV='" + datetime.datetime.utcnow().strftime("%Y%m%d%H%M") + "';" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab_core.js")).read().replace("export const SLC", "window.SLC") + "</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab.js")).read() + "<script>var WKD=" + _json.dumps(site.week_data(), separators=(",", ":")) + ";var PD=" + _json.dumps({**site.players_data(), **getattr(site, "_pnr", {})}, separators=(",", ":")) + ";var AGV=" + _json.dumps(getattr(site, "_agv", {}), separators=(",", ":")) + ";var AGN=" + _json.dumps(getattr(site, "_agn", {}), separators=(",", ":")) + ";var PAW=" + _json.dumps(getattr(site, "_paw", {}), separators=(",", ":")) + ";var PRU=" + _json.dumps(getattr(site, "_pru", {}), separators=(",", ":")) + ";var PDB=" + _json.dumps(getattr(site, "_pdb", {}), separators=(",", ":")) + (";var OHRS=" + str(site.s.L.get("regular_season_weeks", 14)) if site.s.last >= site.s.L.get("regular_season_weeks", 14) else "") + ";var TM=" + _json.dumps(teams, separators=(",", ":")) + ";var WKN=" + _json.dumps({w: site.wlab(w) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var TMW=" + _json.dumps(site.names_js(), separators=(",", ":")) +
-                 ";var NG=" + _json.dumps({n["slug"]: "game/w%s-%s-%s" % ((lambda w, a, b: (w, min(a, b), max(a, b)))(*(int(x) for x in n["game"].split("-")))) for n in site.news_list() if n.get("kind") not in ("feature", "cover") and n.get("game")}, separators=(",", ":")) + ";var SU=" + _json.dumps({**{n["url_old"]: n["slug"] for n in site.news_list() if n.get("url_old")}, **{n["url"]: n["slug"] for n in site.news_list() if n.get("url")}}, separators=(",", ":")) + ";var PRND=" + _json.dumps({str(w): {str(x): site.plab(w, a, b) for a, b in L_ for x in (a, b)} for w, L_ in (getattr(site.s, "bracket", {}) or {}).items()} if getattr(site, "plab", None) else {}, separators=(",", ":")) + ";var NFLN=" + _json.dumps({k: f"{NFL_CITY[k]} {NFL_NICK[k]}" for k in NFL_NICK if k in NFL_CITY}, separators=(",", ":")) + ";var NFLK=" + _json.dumps(NFL_NICK, separators=(",", ":")) + ";var OH=" + _json.dumps([[lab, ts, {str(r): [round(v[0], 4), round(v[1], 4), round(v[2], 4)] + ([round(v[3], 3)] if len(v) > 3 and v[3] is not None else []) for r, v in d.items()}] for lab, ts, d in site.oh_ext()], separators=(",", ":")) + ";var NWS=" + _json.dumps([[n["title"], n["slug"], n.get("week")] for n in site.news_list()], separators=(",", ":")) + ";var GOF=" + _json.dumps({str(w): {str(r): (g[1] if g[0] == r else g[0]) for (w_, r), g in site.game_of.items() if w_ == w} for w in sorted({k[0] for k in site.game_of})}, separators=(",", ":")) + ";var NSCH=" + _json.dumps(nfl_sched(s), separators=(",", ":")) + ";var YR=" + _json.dumps(str(site.yr)) + ";var BY=" + _json.dumps({t: 0 for t in NFL_NICK} | {t: w for w, ts in s.byes.items() for t in ts}) + ";</script>")
+                 ";var NG=" + _json.dumps({n["slug"]: "game/w%s-%s-%s" % ((lambda w, a, b: (w, min(a, b), max(a, b)))(*(int(x) for x in n["game"].split("-")))) for n in site.news_list() if n.get("kind") not in ("feature", "cover") and n.get("game")}, separators=(",", ":")) + ";var SU=" + _json.dumps({**{n["url_old"]: n["slug"] for n in site.news_list() if n.get("url_old")}, **{n["url"]: n["slug"] for n in site.news_list() if n.get("url")}}, separators=(",", ":")) + ";var PRND=" + _json.dumps({str(w): {str(x): site.plab(w, a, b) for a, b in L_ for x in (a, b)} for w, L_ in (getattr(site.s, "bracket", {}) or {}).items()} if getattr(site, "plab", None) else {}, separators=(",", ":")) + ";var NFLN=" + _json.dumps({k: f"{NFL_CITY[k]} {NFL_NICK[k]}" for k in NFL_NICK if k in NFL_CITY}, separators=(",", ":")) + ";var NFLK=" + _json.dumps(NFL_NICK, separators=(",", ":")) + ";var OH=" + _json.dumps([[lab, ts, {str(r): [round(v[0], 4), round(v[1], 4), round(v[2], 4)] + ([round(v[3], 3)] if len(v) > 3 and v[3] is not None else []) for r, v in d.items()}] for lab, ts, d in site.oh_ext()], separators=(",", ":")) + ";var OHE=" + _json.dumps({str(r): v for r, v in site.elim_weeks().items()}, separators=(",", ":")) + ";var NWS=" + _json.dumps([[n["title"], n["slug"], n.get("week")] for n in site.news_list()], separators=(",", ":")) + ";var GOF=" + _json.dumps({str(w): {str(r): (g[1] if g[0] == r else g[0]) for (w_, r), g in site.game_of.items() if w_ == w} for w in sorted({k[0] for k in site.game_of})}, separators=(",", ":")) + ";var NSCH=" + _json.dumps(nfl_sched(s), separators=(",", ":")) + ";var YR=" + _json.dumps(str(site.yr)) + ";var BY=" + _json.dumps({t: 0 for t in NFL_NICK} | {t: w for w, ts in s.byes.items() for t in ts}) + ";</script>")
         chrome = first[first.index("<body>") + 6:first.index("</div></div></div>", first.index('class="top"')) + 18]
         chrome = re.sub(r' aria-current=page', '', chrome)
         chrome = re.sub(r'href="(index|news|standings|playoffs|schedule|teams|players|h2h|draft|races|awards|trades|transactions|excitement|analyzer|statlab|records|about|glossary)\.html"', lambda m: f'href="#/{"" if m.group(1) == "index" else m.group(1)}"', chrome)
