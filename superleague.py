@@ -1116,7 +1116,7 @@ def playoff_pairs(s):
         g = s.G.get(w)
         if not g or (a not in g["scores"]) or (b not in g["scores"]): return None
         sa, sb = g["scores"][a], g["scores"][b]
-        return (a, b) if sa >= sb else (b, a)          # (winner, loser); a tie goes to the higher seed (listed first)
+        return (a, b) if sa > sb or (sa == sb and S[a] < S[b]) else (b, a)          # (winner, loser); a tie goes to the higher seed (Sleeper's rule)
     pairs = {}
     pairs[PS] = [(at(3), at(6)), (at(4), at(5)), (at(7), at(10)), (at(8), at(9))]
     r1 = [res(PS, a, b) for a, b in pairs[PS]]
