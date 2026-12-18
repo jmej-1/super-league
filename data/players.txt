@@ -174,7 +174,7 @@
 2133|Davante Adams|WR|LAR|IR|12|
 2172|Jake Matthews|T|ATL||12|OL,OT
 2197|Brandin Cooks|WR|SF|Out|12|
-2216|Mike Evans|WR|SF|Questionable|12|
+2216|Mike Evans|WR|SF|Out|12|
 2227|Aaron Donald|DT|LAR||12|
 2306|Jameis Winston|QB|NYG||11|
 2307|Marcus Mariota|QB|WAS||11|
