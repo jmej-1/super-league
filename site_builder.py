@@ -7176,7 +7176,7 @@ class Site:
             for pid, v in who:
                 if not pid or pid == "0" or not v: continue
                 sh_ = abs(v) / tw_
-                out[pid].append([s_.yr, w, r, o, round((wpa or 0) * sh_, 4), round((cpa or 0) * sh_, 5), round(v, 1), f"{clk}, {s_.play_simple(raw_)}"])
+                out[pid].append([s_.yr, w, r, o, round((wpa or 0) * sh_, 4), round((cpa or 0) * sh_, 5), round(v, 2), f"{clk}, {s_.play_simple(raw_)}"])
         res = {}
         for p, L in out.items():
             pick = []
