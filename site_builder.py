@@ -710,8 +710,9 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .zk.zby::before{background:#C3CEE3}
 .grnd{display:block;font-size:11px;color:var(--mute);margin-top:2px;white-space:nowrap}
 .chn{font-size:12px;color:var(--mute);margin:6px 0 0}
-.chl{list-style:none;margin:4px 0 0;padding:0;max-width:420px}.chl li{display:flex;align-items:center;gap:16px;padding:7px 0;border-bottom:1px solid var(--rule)}.chl li:last-child{border-bottom:0}
-.chy{min-width:64px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}.chl a{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink)}.chs{color:var(--mute);margin-left:-12px}
+.aih{font:800 15px/1.2 var(--disp);margin:14px 0 4px;padding-top:10px;border-top:2px solid var(--flag);text-align:center}
+.chl{list-style:none;margin:4px 0 0;padding:0;font-size:14px}.chl li{display:flex;align-items:center;gap:14px;padding:5px 0;border-bottom:1px solid var(--rule)}.chl li:last-child{border-bottom:0}
+.chy{min-width:44px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}.chl a{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink)}.chs{color:var(--mute);margin-left:-12px}
 .glsec th{text-align:left;font:800 15px/1 var(--disp);color:var(--ink);background:#E8ECF3;padding:9px 14px!important;letter-spacing:.02em}
 .awc.awp small{margin-left:5px;font-weight:600;opacity:.75}
 .thero .hhonp,.herostats .hhonp{display:none}
@@ -8590,14 +8591,11 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var SKM={'Starts':'st','Record':'won','Points':'fp','PPG':'ppg','WAR':'war','PAA':'paa','TDs':'ttd'};      // every number at a glance opens its Stat Lab ranking with him picked out
     [].forEach.call(secs[0].querySelectorAll('.ovs .stat'),function(t){ var k=t.querySelector('.k'), key=k&&SKM[k.textContent.trim()]; if(!key||t.tagName==='A') return;
       var a=document.createElement('a'); a.className=t.className+' stl'; a.href='#/statlab/a.'+key+'~b.~'+(Y?'yr.'+Y:'m.car')+'~f.'+id; a.innerHTML=t.innerHTML; t.parentNode.replaceChild(a,t); });
-    var box=document.createElement('aside'); box.className='awinfo'; box.innerHTML='<h3>'+esc(d.n)+'</h3><dl>'+f.map(function(x){ return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'; }).join('')+'</dl>';
+    var chH_='';          // career history, wiki style: its own part of the fact box, every stint in order (years, then team)
+    if(CH_.length&&!Y){ var anyA_=CH_.some(function(c){ return !c.g; });
+      chH_='<h4 class="aih">Super League history</h4><ul class="chl">'+CH_.map(function(c){ return '<li><span class="chy">'+(c.ys.length>1&&(+c.ys[c.ys.length-1]-(+c.ys[0])===c.ys.length-1)?c.ys[0]+'\u2013'+c.ys[c.ys.length-1]:c.ys.join(', '))+'</span><a href="#/team/'+TM[c.r][1]+'/'+c.ys[c.ys.length-1]+'"><i class="im lgs L'+c.r+'"></i>'+esc(TM[c.r][1])+'</a>'+(c.g?'':'<span class="chs">*</span>')+'</li>'; }).join('')+'</ul>'+(anyA_?'<p class="chn">* Never rostered for a game</p>':''); }
+    var box=document.createElement('aside'); box.className='awinfo'; box.innerHTML='<h3>'+esc(d.n)+'</h3><dl>'+f.map(function(x){ return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'; }).join('')+'</dl>'+chH_;
     var top=document.createElement('div'); top.className='awtop pwtop'; main.insertBefore(top,secs[0]); top.appendChild(secs[0]); top.appendChild(box);
-    if(CH_.length&&!Y){          // career history, its own part right under the top: every team in the order he joined, and what he did there
-      var anyA_=CH_.some(function(c){ return !c.g; }), chs=document.createElement('section'); chs.className='wsec1 chsec';
-      chs.innerHTML='<details class="wdd" open><summary>Super League history</summary><div class="wddb"><ul class="chl">'
-        +CH_.map(function(c){ return '<li><span class="chy">'+(c.ys.length>1&&(+c.ys[c.ys.length-1]-(+c.ys[0])===c.ys.length-1)?c.ys[0]+'\u2013'+c.ys[c.ys.length-1]:c.ys.join(', '))+'</span><a href="#/team/'+TM[c.r][1]+'/'+c.ys[c.ys.length-1]+'"><i class="im lgs L'+c.r+'"></i>'+esc(TM[c.r][1])+'</a>'+(c.g?'':'<span class="chs">*</span>')+'</li>'; }).join('')
-        +'</ul>'+(anyA_?'<p class="chn">* Never rostered for a game</p>':'')+'</div></details>';
-      main.insertBefore(chs,top.nextSibling); }
     var OPEN=/^(Where he ranks|Where they rank|By season|Season|Game log|Week by week)/;
     secs.slice(1).forEach(function(sec){ var h2=sec.firstElementChild, t=h2.textContent;
       var det=document.createElement('details'); det.className='wdd'; if(OPEN.test(t)) det.open=true;
