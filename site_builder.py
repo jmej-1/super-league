@@ -8434,10 +8434,11 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         return '<span class="rkp '+c+'">'+(tie?'T-':'')+d.p+n+'</span>'+(x[12]?'<small class="rks">('+x[12][0]+' of '+x[12][1]+')</small>':''); };
       var sg=function(v,dp){ return v==null?'<td class="r muted">-</td>':'<td class="r '+(v>0.005?'pos':(v<-0.005?'neg':'muted'))+'">'+(v>=0?'+':'')+v.toFixed(dp)+'</td>'; };
       var PR_=window.PRND||{}, CON_={'Consolation':1,'5th place':1,'7th place':1,'9th place':1};
-      var glSec=function(x){ var b_=PR_[x[0]]; if(!b_) return 'Regular season'; var l_=b_[x[1]]; return l_?(CON_[l_]?'Consolation':'Playoffs'):(x[8]===5?'Playoffs':'Not on a roster'); };      // the game log in parts: regular season, playoffs, consolation
-      var anyPS_=S.w.some(function(x){ return PR_[x[0]]; }), lastSec_=null;
+      var glSec=function(x){ var b_=PR_[x[0]]; if(!b_) return 'Regular season'; var l_=b_[x[1]]; return l_?(CON_[l_]?'Consolation':'Playoffs'):(x[8]===5?'Playoffs':null); };      // null: on no roster that week, the same as any week he wasn't rostered: no part of its own      // the game log in parts: regular season, playoffs, consolation
+      var anyPS_=S.w.some(function(x){ return PR_[x[0]]&&x[1]; }), lastSec_=null;
       S.w.slice().reverse().forEach(function(x){ var dead=x[2]&&x[13]===0&&!bye(x);     // started, then never took a snap: a dead start
-        var sc_=glSec(x), rl_=(PR_[x[0]]||{})[x[1]]||(PR_[x[0]]&&x[8]===5?'Bye':'');
+        var sc_=glSec(x); if(!sc_){ sc_=lastSec_; if(!sc_){ var rv_=S.w.slice().reverse(); for(var q_=0;q_<rv_.length&&!sc_;q_++) sc_=glSec(rv_[q_]); sc_=sc_||'Regular season'; } }
+        var rl_=(PR_[x[0]]||{})[x[1]]||(PR_[x[0]]&&x[8]===5?'Bye':'');
         if(anyPS_&&sc_!==lastSec_){ h+='<tr class="glsec"><th colspan="10">'+sc_+'</th></tr>'; lastSec_=sc_; }
         var stt=x[2]?'<b class="pos">Started</b>':((S.irw||[]).indexOf(x[0])>=0?'IR':(x[1]?'Bench':'<span class="muted">Not rostered</span>'));
         if(x[14]&&!bye(x)) stt+=' <span class="stg inj" title="Injury tag going into the game">'+esc(x[14])+'</span>';
