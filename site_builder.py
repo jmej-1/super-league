@@ -8648,7 +8648,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var AR_=['Champion','Championship MVP','MVP','All-Super League Teams','Rookie of the Year','Sixth Man of the Year','Most Efficient Player','Undrafted Player of the Year','Pickup of the Year','Steal of the Draft','Benchwarmer of the Year'];
     AO_.sort(function(a,b){ var x=AR_.indexOf(a), y=AR_.indexOf(b); return (x<0?99:x)-(y<0?99:y); });      // biggest award first
     var sl2_=function(a){ return a.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }, inY_=function(x){ return !Y||String(x[0])===String(Y); };
-    var LI_=AO_.map(function(a){ var n_=a==='All-Super League Teams'?'All-Super League 1st Team':a;
+    var LI_=AO_.map(function(a){ var n_=a==='All-Super League Teams'?'All-Super League 1st Team':a==='MVP'?'Most Valuable Player':a==='Championship MVP'?'Championship Most Valuable Player':a;
       return '<li>'+(AB_[a].length>1?AB_[a].length+'\u00d7 ':'')+'<a href="#/award/'+sl2_(a)+'">'+esc(n_)+'</a> ('+AB_[a].join(', ')+')</li>'; });
     ((window.PRU&&PRU[id])||[]).filter(inY_).sort(function(a,b){ return a[2]-b[2]; }).forEach(function(x){      // the runner-up finishes, then the ones nobody wants
       LI_.push(x[1]==='All-Super League 2nd team'?'<li><a href="#/award/all-super-league-teams">All-Super League 2nd Team</a> ('+x[0]+')</li>':'<li><a href="'+(x[1]==='Runner-up'?'#/playoffs':'#/award/'+sl2_(x[1]))+'">'+esc(x[1])+'</a>, '+(x[2]===2?'2nd':'3rd')+' ('+x[0]+')</li>'); });
