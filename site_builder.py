@@ -743,14 +743,14 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .lghr>div>b{display:block;font:900 28px/1 var(--disp)}.lghr .lghi>b{color:#1E7B4A}.lghr .lglo>b{color:#B5483A}.lghr small{display:block;margin-top:4px;font-size:12.5px;color:var(--mute);line-height:1.35}
 @media(max-width:600px){.lghh{display:none}.lghr{grid-template-columns:1fr 1fr;row-gap:8px}.lghr .lgk{grid-column:1/-1;grid-row:1;text-align:left;padding:0}.lghr>div>b{font-size:24px}}
 .lgsea .yr{display:block;font:900 30px/1 var(--disp);color:var(--ink);text-decoration:none;margin-bottom:8px}.lgsea .v{font-size:24px}.lgsea .m .tn{margin-right:6px}
-.lgrg{border:1px solid var(--rule);border-radius:10px;background:#fff;padding:4px 16px}
-.lgrr{display:grid;grid-template-columns:150px minmax(0,1fr) 90px minmax(0,1fr);align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEF1F5}.lgrr:first-child{border-top:0}
-.lgrl{font:800 14px/1.2 var(--disp)}
-.lgrs b{display:block;font:900 22px/1 var(--disp)}.lgrs small{display:block;margin-top:3px;font-size:12px;color:var(--mute);line-height:1.3}.lgrs small a{color:inherit}
+.lgrg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.lgrr{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center;gap:6px 10px;padding:12px 14px 14px;border:1px solid var(--rule);border-radius:10px;background:#fff}
+.lgrl{grid-column:1/-1;font:800 13px/1.2 var(--disp);color:var(--mute);text-align:center;margin-bottom:2px}
+.lgrs .k{display:block;font:700 11px var(--body);color:var(--mute);margin-bottom:2px}.lgrs.lo .k{color:#C9574A}.lgrs.hi .k{color:#2E9D62}.lgrs b{display:block;font:900 22px/1 var(--disp)}.lgrs small{display:block;margin-top:3px;font-size:12px;color:var(--mute);line-height:1.3}.lgrs small a{color:inherit}
 .lgrs.lo{text-align:right}.lgrs.lo b{color:#B5483A}.lgrs.hi b{color:#1E7B4A}
 .lgrb{position:relative;height:14px}.lgrb i{position:absolute;left:7px;right:7px;top:6px;height:2px;border-radius:2px;background:linear-gradient(90deg,#D9867A,#D9DEE7 50%,#7CC39B)}
 .lgrb:before,.lgrb:after{content:"";position:absolute;top:1px;width:12px;height:12px;border-radius:50%;border:2px solid #fff}.lgrb:before{left:0;background:#C9574A;box-shadow:0 0 0 1px #C9574A}.lgrb:after{right:0;background:#2E9D62;box-shadow:0 0 0 1px #2E9D62}
-@media(max-width:600px){.lgrr{grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);row-gap:6px}.lgrl{grid-column:1/-1}.lgrs b{font-size:19px}}
+@media(max-width:600px){.lgrs b{font-size:19px}}
 .lgcd .w{display:block}.lgcd .w .go{font-weight:800}.lgcd .w .vs{display:block;margin-top:3px;color:var(--mute);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lgcd .chips_{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.lgcd .chips_ span{font:700 12px var(--body);padding:3px 8px;border-radius:999px;background:#F1F3F7;color:#3D4A61}
 .lgcd .tx{font-weight:600}
@@ -1755,7 +1755,9 @@ class Site:
             def _num(v):
                 m_ = re.search(r"[-+]?\d+(?:\.\d+)?", v or ""); return float(m_.group(0)) if m_ else None
             if len(yrs) > 1 and lead_({m_: c[1] for m_, c in MP.items()}): facts.append(("Most wins by a manager" if any(r_["link"].startswith("player/") for x in yrs for r_ in hy[x][:1]) else "Most wins", lead_({m_: c[1] for m_, c in MP.items()})))
-            if max([sum(c.values()) for c in MP.values()] or [0]) > 1: facts.append(("Most top-3 finishes", lead_({m_: sum(c.values()) for m_, c in MP.items()})))
+            T3_ = {m_: c[1] + c[2] + c[3] for m_, c in MP.items()}      # 1st, 2nd and 3rd only (a vote counts everyone who got one)
+            two_ = any(" over " in r_["name"] for x in yrs for r_ in hy[x][:3])      # a game or a trade names both sides: the losing side didn't finish anywhere
+            if not two_ and max(list(T3_.values()) or [0]) > 1: facts.append(("Most top-3 finishes", lead_(T3_)))
             if POS_ and any(c[1] for c in POS_.values()): facts.append(("Wins by position", ", ".join(f"{E(p_)} ({c[1]})" for p_, c in sorted(POS_.items(), key=lambda kv: -kv[1][1]) if c[1])))
             if OPP and max(OPP.values()) > 1: facts.append(("Most times fleeced" if aw == "Heist of the Year" else "Most comebacks allowed", lead_(OPP)))
             if len(yrs) > 1:                     # the best winning mark ever, once there's more than one season to compare
@@ -1774,12 +1776,15 @@ class Site:
                 R_ = hy[x]
                 if len(R_) >= 2 and _num(R_[0]["val"]) is not None and _num(R_[1]["val"]) is not None:
                     d_ = abs(_num(R_[0]["val"]) - _num(R_[1]["val"])); mg_.append((d_, x, R_[0], R_[1]))
-            fmtm_ = lambda d_, v_: (f"{d_:.2f}" if re.search(r"\.\d\d", v_ or "") else f"{d_:.1f}") + ("%" if "%" in (v_ or "") else "")
+            def fmtm_(d_, v_):                    # the margin in the award's own unit: "14.0 PAR", "0.28 wins", "5 votes"
+                u_ = re.sub(r"^[^0-9]*[-+]?\d+(?:\.\d+)?%?\s*", "", v_ or "").strip()
+                u_ = re.sub(r"^(lowest win chance|draft grade)$", "", u_)
+                return (f"{d_:.2f}" if re.search(r"\.\d\d", v_ or "") else f"{d_:.1f}") + ("%" if "%" in (v_ or "") else "") + (f" {u_}" if u_ else "")
             win_rows = []
             if yrs:
-                r0_ = hy[yrs[0]][0]; win_rows.append(("Reigning winner" if not live else "Last winner", f'{lnk(r0_)} ({yrs[0]}, {E(r0_["val"])}{" vote points" if vote else ""})'))
+                r0_ = hy[yrs[0]][0]; win_rows.append(("Reigning winner" if not live else "Last winner", f'{lnk(r0_)} ({yrs[0]}, {E(r0_["val"])}{" votes" if vote else ""})'))
                 m0_ = next((m for m in mg_ if m[1] == yrs[0]), None)
-                if m0_: win_rows.append(("Won by", f'{fmtm_(m0_[0], m0_[2]["val"])}{" points" if vote else ""} over {lnk(m0_[3])}'))
+                if m0_: win_rows.append(("Won by", (f'{int(round(m0_[0]))} vote{"" if int(round(m0_[0])) == 1 else "s"}' if vote else fmtm_(m0_[0], m0_[2]["val"])) + f', ahead of {lnk(m0_[3])}'))
             if len(yrs) > 1: win_rows.append(("Different winners", str(len(set(hy[x][0]["name"] for x in yrs if hy[x])))))
             win_rows += [(k, v) for k, v in facts if k not in ABOUT_ and k != "Most recent"]
             mar_rows = []
@@ -5303,7 +5308,7 @@ class Site:
         aw_li += "".join(f'<li>{(str(c_) + "&times; ") if c_ > 1 else ""}<a href="{awu_(a_)}">{E(a_)}</a> ({tdy_[a_]})</li>' for a_, c_ in sorted(tdall_.items(), key=lambda kv: rk_(kv[0])))
         nph_ = _ph(False).count('class="awc awp"')
         if nph_: aw_li += f'<li><a href="{tu}#records">{nph_} player award{"" if nph_ == 1 else "s"}</a> won by his players</li>'
-        tinfo_ = (f'<h3>{E(M[r])}</h3>' + sec__("Super League", dl__(lg_rows)) + sec__("Season by season", f'<ul class="chl">{sea_li}</ul>' if sea_li else "")
+        tinfo_ = (f'<h3>{E(M[r])}</h3>' + sec__("Super League", dl__(lg_rows)) 
                   + sec__("Streaks", dl__(sk_rows)) + sec__("Head to head", dl__(h2_rows)) + sec__("Roster", dl__(ro_rows))
                   + sec__("Awards and highlights", f'<ul class="chl">{aw_li}</ul>' if aw_li else ""))
         body = f"""<div class="tview" data-v="all">
@@ -8659,13 +8664,13 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var loA=L.filter(function(e){ return e[0]===(inv?mx:mn); }), hiA=L.filter(function(e){ return e[0]===(inv?mn:mx); }), lo=loA[0], hi=hiA[0];
       var many=function(A){ return A.length>1?A.length+' times: '+A.map(function(e){ return when(e[1],2); }).join(', '):when(A[0][1]); };      // hit more than once (a #1 week, say): every time it happened
       return '<div class="lgrr"><div class="lgrl">'+lab+'</div>'
-        +'<div class="lgrs lo"><b>'+fmt(lo[0])+'</b><small>'+many(loA)+'</small></div>'
+        +'<div class="lgrs lo"><span class="k">Low</span><b>'+fmt(lo[0])+'</b><small>'+many(loA)+'</small></div>'
         +'<div class="lgrb" aria-hidden="true"><i></i></div>'
-        +'<div class="lgrs hi"><b>'+fmt(hi[0])+'</b><small>'+many(hiA)+'</small></div></div>'; };
+        +'<div class="lgrs hi"><span class="k">High</span><b>'+fmt(hi[0])+'</b><small>'+many(hiA)+'</small></div></div>'; };
     var wk=function(g,plain){ var x=g[1], t='Week '+x[0]+(yrs.length>1?', '+g[0]:''); if(plain===2) return x[4]?glink(x[0],x[1],x[4],'Wk '+x[0]+(yrs.length>1?' '+g[0]:'')):'Wk '+x[0]; if(plain) return t+(x[4]?' vs. '+TM[x[4]][1]:'');
       return (x[4]?glink(x[0],x[1],x[4],t):t)+(x[4]?' vs. '+esc(TM[x[4]][1]):''); };
-    var PTS=G.map(function(g){ return [g[1][3],g]; }), RKS=G.filter(function(g){ return g[1][11]; }).map(function(g){ return [+String(g[1][11]).replace('T-',''),g]; });
-    var hlRows=rangeRow('Points in a start',PTS,fpt,wk)+rangeRow('Weekly rank at '+d.p,RKS,function(v){ return d.p+Math.round(v); },wk,1);
+    var PTS=G.map(function(g){ return [g[1][3],g]; }), RKS=G.filter(function(g){ return g[1][12]&&g[1][12][0]; }).map(function(g){ return [+String(g[1][12][0]).replace('T-',''),g]; });      // his rank among the league's starters at his spot that week
+    var hlRows=rangeRow('Points in a start',PTS,fpt,wk)+rangeRow('Rank among Super League '+d.p+' starters',RKS,function(v){ return d.p+Math.round(v); },wk,1);
     if(yrs.length>1){ var SL=yrs.map(function(y){ return [(d.sea[y].s||[])[1]||0,[y,[0]]]; });
       hlRows+=rangeRow('Points in a season',SL,fpt,function(g){ return '<a href="#/player/'+id+'/'+g[0]+'">'+g[0]+'</a>'; }); }
     if(hlRows) h+='<section><h2>Career highs and lows</h2><div class="lgrg">'+hlRows+'</div></section>';
