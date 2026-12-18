@@ -699,6 +699,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .awinfo dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0;font-size:14px;line-height:1.4}
 .awinfo dt{font-weight:700;color:var(--mute)}.awinfo dd{margin:0;color:var(--ink)}
 .awc.awp small{margin-left:5px;font-weight:600;opacity:.75}
+.thero .hhonp,.herostats .hhonp{display:none}
 .awhint{font:500 13.5px var(--body);color:var(--mute);margin:2px 0 10px}
 .awseasons{border-top:2px solid var(--ink)}
 .awseas{border-bottom:1px solid var(--rule);background:var(--paper)}
