@@ -478,7 +478,7 @@
 5869|Michael Jordan|G|BAL||7|OG,OL
 5870|Daniel Jones|QB|ATL||7|
 5871|Zach Allen|DE|DEN||7|
-5872|Deebo Samuel Sr.|WR|SF||7|
+5872|Deebo Samuel Sr.|WR|SF|Questionable|7|
 5875|Erik McCoy|OL|NO||7|
 5876|Julian Love|DB|SEA||7|
 5877|Elgton Jenkins|G|CLE|Questionable|7|OG,OL
