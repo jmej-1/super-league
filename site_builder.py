@@ -2145,7 +2145,7 @@ class Site:
         """Record Book, postseason: the playoff bracket and the consolation bracket each keep their own records, apart from the
         regular season. Single game (team and player) and all-time totals."""
         s = s_.s; PS = s.L.get("playoff_week_start", 15); plab = getattr(s_, "plab", None)
-        CONS = ("Consolation", "7th place", "9th place")
+        CONS = ("Consolation", "3rd place", "5th place", "7th place", "9th place")      # placement games are consolation: only the Wild Card, semifinals and final are the playoffs
         gms = {"po": [], "co": []}
         for w in getattr(s, "pweeks", []):
             for a, b in s.G[w]["pairs"]:
@@ -2229,7 +2229,7 @@ class Site:
             nxt = {(4, 5): 1, (3, 6): 2}.get(tuple(sorted((sa, sb))))
             if nxt: stake = f"Winner plays the No. {nxt} seed, {s_.M[s_.stand[nxt - 1]]}, in the semifinals. Loser plays for 5th."
         trophy = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v2h2v2a3 3 0 0 1-3 3h-.2A3.5 3.5 0 0 1 9 10.9V12h2v2H5v-2h2v-1.1A3.5 3.5 0 0 1 5.2 9H5a3 3 0 0 1-3-3V4h2zm0 3H3v1a1.5 1.5 0 0 0 1 1.4zm8 0v2.4A1.5 1.5 0 0 0 13 6V5z" fill="currentColor"/></svg>'
-        return (f'<div class="pbn{" con" if not win else ""}{" fin" if lab == "Championship" else ""}">{trophy}<div><span>{s_.yr} {"Playoffs" if win else "Consolation" if sa > P_ else "Placement game"}</span>'
+        return (f'<div class="pbn{" con" if not win else ""}{" fin" if lab == "Championship" else ""}">{trophy}<div><span>{s_.yr} {"Playoffs" if win else "Consolation"}</span>'
                 f'<b>{E(lab)}</b></div>{trophy}</div>')
 
     def team_honors(s_, r, year=None):
@@ -2288,7 +2288,7 @@ class Site:
         elif nxt: status, sub = (nxt["lab"] if nxt["lab"] != "Consolation" else "Consolation"), f'{"live " if nxt["live"] else ""}vs {s_.M[nxt["op"]]}'
         elif seed <= B_ and PS not in s.G: status, sub = "Bye", "to the semifinals"
         else: status, sub = ("Playoffs" if seed <= P_ else "Consolation"), "waiting on the bracket"
-        po = [g for g in games if g["done"] and g["lab"] in ("Wild Card", "Semifinal", "Championship", "3rd place", "5th place")]      # the playoff record: every bracket game, placement games too (not the consolation bracket)
+        po = [g for g in games if g["done"] and g["lab"] in ("Wild Card", "Semifinal", "Championship")]      # the playoff record: Wild Card, semifinals and final only (placement games are consolation)
         return dict(seed=seed, games=games, finish=finish, alive=alive, status=status, sub=sub, nxt=nxt,
                     pw=sum(1 for g in po if g["win"]), pl=sum(1 for g in po if not g["win"]), title=finish == 1, playoffs=seed <= P_)
 
@@ -4124,12 +4124,11 @@ class Site:
                 po = [card(team(3), team(6), "Wild Card"), card(team(4), team(5), "Wild Card"), card(team(1), tbd("Bye"), "Bye"), card(team(2), tbd("Bye"), "Bye")]
                 co = [card(team(7), team(10), "Consolation"), card(team(8), team(9), "Consolation")]
             elif w == pw_ + 1:
-                po = [card(team(1), tbd("Winner of 4 vs 5"), "Semifinal"), card(team(2), tbd("Winner of 3 vs 6"), "Semifinal"),
-                      card(tbd("Loser of 3 vs 6"), tbd("Loser of 4 vs 5"), "5th place")]
-                co = [card(tbd("Winner of 7 vs 10"), tbd("Winner of 8 vs 9"), "7th place"), card(tbd("Loser of 7 vs 10"), tbd("Loser of 8 vs 9"), "9th place")]
+                po = [card(team(1), tbd("Winner of 4 vs 5"), "Semifinal"), card(team(2), tbd("Winner of 3 vs 6"), "Semifinal")]
+                co = [card(tbd("Loser of 3 vs 6"), tbd("Loser of 4 vs 5"), "5th place"), card(tbd("Winner of 7 vs 10"), tbd("Winner of 8 vs 9"), "7th place"), card(tbd("Loser of 7 vs 10"), tbd("Loser of 8 vs 9"), "9th place")]
             else:
-                po = [card(tbd("Semifinal winner"), tbd("Semifinal winner"), "Championship"), card(tbd("Semifinal loser"), tbd("Semifinal loser"), "3rd place")]
-                co = []
+                po = [card(tbd("Semifinal winner"), tbd("Semifinal winner"), "Championship")]
+                co = [card(tbd("Semifinal loser"), tbd("Semifinal loser"), "3rd place")]
             sec = lambda h, cs: f'<h3 class="poh">{h}</h3><div class="gcards">{"".join(cs)}</div>' if cs else ""
             return (f'<p class="intro">Seeded by the standings as they sit now. The real matchups are set when the regular season ends.</p>'
                     + sec("Playoffs", po) + sec("Consolation", co)
@@ -4160,13 +4159,13 @@ class Site:
                 lab = plab(w, a, b); c_ = gcard(w, a, b, w in s.G)
                 for r_ in (a, b): c_ = c_.replace(f'<b>{E(s_.TN(r_, w) if w in s.G else s_.TN(r_))}</b>', f'<b><span class="muted">{s_.stand.index(r_) + 1}.</span> {E(s_.TN(r_, w) if w in s.G else s_.TN(r_))}</b>', 1)
                 if lab: c_ = c_.replace('">', f'"><div class="gtag"><span class="tagf">{E(lab)}</span></div>', 1)        # the round on top, so the win bar keeps its full width
-                (co if lab in ("Consolation", "7th place", "9th place") else po).append(c_)
+                (co if lab in ("Consolation", "3rd place", "5th place", "7th place", "9th place") else po).append(c_)
             if w == pw_:
                 for k_ in (0, 1):
                     r_ = s_.stand[k_]
                     po.append(f'<a class="gcard fut" href="{s_.turl(r_, pre)}"><div class="gtag"><span class="tagf">Bye</span></div><div class="gr">{s_.logo(r_, pre, "lg")}<span class="t"><b><span class="muted">{k_ + 1}.</span> {E(s_.TN(r_))}</b><small>{E(s_.M[r_])}, {s_.rec_str(r_)}</small></span></div><div class="gbye">Straight to the semifinals</div></a>')
             sec = lambda h, cs: f'<h3 class="poh">{h}</h3><div class="gcards">{"".join(cs)}</div>' if cs else ""
-            return sec("Playoffs", po) + sec("Consolation", co) + ('<p class="note">The consolation bracket finished in Week 16.</p>' if w > pw_ + 1 else "")
+            return sec("Playoffs", po) + sec("Consolation", co)
         panels = "".join((f'<div class="wkp" data-w="{w}">{pocards(w)}</div>') if w in POW else (f'<div class="wkp" data-w="{w}">{pweek(w)}</div>') if w > RSw_ else (f'<div class="wkp" data-w="{w}"><div class="gcards">' +
                          "".join(gcard(w, a, b, w in s.G) for a, b in s_.sched_order(w, s.G[w]["pairs"] if w in s.G else s.fut.get(w, []))) + f"</div>{s_.week_extras(w, pre)}</div>") for w in allw)
         sched_ui = (f'<div class="wkbar"><button type="button" class="wstep" data-d="-1" aria-label="Previous week">&lsaquo;</button>'
@@ -4349,7 +4348,7 @@ class Site:
         closest = lambda ab: abs(s_.win_p(s_.upcoming(wk0, ab[0]), s_.upcoming(wk0, ab[1])) - 0.5)      # closest game first, live or pregame
         gl_ = sorted(s_.game_order(wk0, s.fut.get(wk0, [])), key=closest)
         if wk0 > s.L["regular_season_weeks"] and getattr(s_, "plab", None):      # playoffs: the bracket games first, then consolation, each labeled
-            cons_ = ("Consolation", "7th place", "9th place")
+            cons_ = ("Consolation", "3rd place", "5th place", "7th place", "9th place")
             po_ = [g for g in gl_ if s_.plab(wk0, *g) not in cons_]; co_ = [g for g in gl_ if s_.plab(wk0, *g) in cons_]
             byes_ = [r for r in s_.stand[:s.L["playoff_byes"]] if wk0 == s.L["playoff_week_start"]]
             faces = ((f'<h3 class="foh">Playoffs</h3>' + "".join(s_.faceoff(wk0, a, b, pre) for a, b in po_)) if po_ else "") \
@@ -8444,7 +8443,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var rkc=function(x){ if(!x[11]) return '<span class="muted">-</span>'; var tr=String(x[11]), tie=tr.indexOf('T-')===0, n=+tr.replace('T-',''), c=n<=5?'rk1':(n<=12?'rk2':(n<=24?'rk3':'rk4'));
         return '<span class="rkp '+c+'">'+(tie?'T-':'')+d.p+n+'</span>'+(x[12]?'<small class="rks">('+x[12][0]+' of '+x[12][1]+')</small>':''); };
       var sg=function(v,dp){ return v==null?'<td class="r muted">-</td>':'<td class="r '+(v>0.005?'pos':(v<-0.005?'neg':'muted'))+'">'+(v>=0?'+':'')+v.toFixed(dp)+'</td>'; };
-      var PR_=window.PRND||{}, CON_={'Consolation':1,'5th place':1,'7th place':1,'9th place':1};
+      var PR_=window.PRND||{}, CON_={'Consolation':1,'3rd place':1,'5th place':1,'7th place':1,'9th place':1};
       var glSec=function(x){ var b_=PR_[x[0]]; if(!b_) return 'Regular season'; var l_=b_[x[1]]; return l_?(CON_[l_]?'Consolation':'Playoffs'):(x[8]===5?'Playoffs':null); };      // null: on no roster that week, the same as any week he wasn't rostered: no part of its own      // the game log in parts: regular season, playoffs, consolation
       var anyPS_=S.w.some(function(x){ return PR_[x[0]]&&x[1]; }), lastSec_=null;
       // each row's part, newest first (a week on no roster sits with the week next to it); then the parts grouped: playoffs, consolation, regular season,
