@@ -82,11 +82,12 @@ def load(D):
         latest_ = RK.get(max(RK), set()) if RK else set()
         for i, v in PL.items(): v["rook"] = i in RK.get(season_, set()); v["rook_now"] = i in latest_     # rook: a rookie that season (records); rook_now: today's rookies, the only ones with "(R)"
     # matchups
-    W = defaultdict(dict); FUT = defaultdict(dict)
+    W = defaultdict(dict); BYE = defaultdict(dict); FUT = defaultdict(dict)
     def parse(s):
         return [(a, float(b)) for a, b in (x.split("=") for x in s.split(",") if x)] if s else []
     for wk, r, mid, S, B in rows(f"{D}/matchups.txt"):
         wk, r = int(wk), int(r); mid = int(mid) if str(mid).lstrip("-").isdigit() else None     # None: a playoff bye (Sleeper gives no matchup)
+        if S and mid is None and wk > int(L.get("regular_season_weeks", 14)): BYE[wk][r] = dict(S=parse(S), B=parse(B)); continue      # a playoff bye: his roster that week, but no game
         if S: W[wk][r] = dict(mid=mid, S=parse(S), B=parse(B))
         else: FUT[wk][r] = mid
     # league-vote lineup changes (data/lineup_fix.txt: week|roster_id|player out|player in): the site scores the corrected lineup
@@ -232,7 +233,7 @@ def load(D):
     if os.path.exists(f"{D}/reserve_live.txt"):
         for w, r, i in rows(f"{D}/reserve_live.txt"): reserve_live[int(w)][int(r)].add(i)
     LIVE["reserve_live"] = reserve_live
-    return dict(TW=TW, sched=sched, NEWS=NEWS, LIVE=LIVE, NS=NS, L=L, M=M, PL=PL, W=W, G=G, weeks=weeks, pweeks=pweeks, fut=fut, draft=draft, tx=tx, rost=rost, reserve=reserve, reserve_wk=reserve_wk, byes=byes, vegas=vegas, notes=notes, projlog=projlog, lineslog=lineslog, NP=NP, SP=SP, SP_SL=SP_SL, phist=phist)
+    return dict(TW=TW, sched=sched, NEWS=NEWS, LIVE=LIVE, NS=NS, L=L, M=M, PL=PL, W=W, BYE=BYE, G=G, weeks=weeks, pweeks=pweeks, fut=fut, draft=draft, tx=tx, rost=rost, reserve=reserve, reserve_wk=reserve_wk, byes=byes, vegas=vegas, notes=notes, projlog=projlog, lineslog=lineslog, NP=NP, SP=SP, SP_SL=SP_SL, phist=phist)
 
 # ----------------------------------------------------------------------------- helpers
 class Ctx:

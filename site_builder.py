@@ -447,7 +447,7 @@ b.ldr{font-weight:800;color:var(--ink);box-shadow:inset 0 -3px 0 var(--flag)} i.
 .txg{display:inline-flex;align-items:baseline;gap:4px;margin-left:auto;padding:3px 8px;border-radius:6px;font-size:12px;white-space:nowrap}.txg b{font:800 15px var(--disp)}.txg small{color:var(--mute)}.txg.pos{background:#E7F3EC}.txg.pos b{color:var(--win,#1E7B4A)}.txg.neg{background:#F8E9E6}.txg.neg b{color:var(--loss)}.txg.zero,.txg.na{background:#EEF1F6;color:var(--mute)}.txside .txt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .txbl{list-style:none;margin:0;padding:0}.txbl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule)}.txbl li>b{font:800 18px var(--disp)}.txbw{margin-bottom:6px}
 .psplit{margin:12px 0 0;padding:12px 14px;background:var(--paper);border:1px solid var(--rule);border-radius:8px}.psh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;font-size:14px;margin-bottom:8px}.psh b{font:800 18px var(--disp)}.plob{color:var(--loss);font-weight:700}.plob small{color:var(--mute);font-weight:400;font-size:13px}
-.pbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#E9EDF3;gap:2px}.pbar i{display:block;min-width:3px}.pbar i.zs{background:var(--turf)}.pbar i.zn{background:#9AA3B5}.pbar i.zf{background:#D3DACF}.pbar i.zi{background:#E3A99E}.zk.zi::before{background:#E3A99E}.pkey{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12.5px;color:var(--mute)}
+.pbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#E9EDF3;gap:2px}.pbar i{display:block;min-width:3px}.pbar i.zs{background:var(--turf)}.pbar i.zby{background:#C3CEE3}.pbar i.zn{background:#9AA3B5}.pbar i.zf{background:#D3DACF}.pbar i.zi{background:#E3A99E}.zk.zi::before{background:#E3A99E}.pkey{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12.5px;color:var(--mute)}
 .ovs{grid-template-columns:repeat(8,1fr)}.ovs .stat{padding:12px 14px;min-width:0;border-right:1px solid var(--rule)!important}.ovs .stat:nth-child(8n){border-right:0!important}@media(max-width:900px){.ovs .stat:nth-child(4n){border-right:0!important}}@media(max-width:760px){.ovs .stat:nth-child(4n){border-right:1px solid var(--rule)!important}.ovs .stat:nth-child(2n){border-right:0!important}}.ovs .stat .k{white-space:nowrap;font-size:13px}.ovs .stat .v{white-space:nowrap}.ovs .stat .v small{font:600 13px var(--body);color:var(--mute);margin-left:2px}.ovm:empty{display:none}@media(max-width:900px){.ovs{grid-template-columns:repeat(4,1fr)}}.ovs .stat .v{font-size:30px}
 @media(max-width:760px){.ovw{grid-template-columns:1fr}.ovr{grid-template-columns:104px minmax(0,1fr);padding:9px 10px}.ovs{grid-template-columns:repeat(2,1fr)}}
 .txst{grid-template-columns:repeat(4,1fr);margin-bottom:14px}.txst .stat small{display:block;font-size:11.5px}.txh3{font:700 13px var(--body);color:var(--mute);margin:14px 0 8px}
@@ -7157,6 +7157,22 @@ class Site:
                            1 if i in s.NP.get(w, {}) else 0, INJ_SHORT.get(s_.gday_inj(w, i) or "", s_.gday_inj(w, i) or ""), s_.team_at(w, i) if i.isdigit() else i,
                            s_.bench_gain(w, r_on).get(i) if (r_on and not started) else None,
                            round(s_.wi(pts - s.pos_median(w)[s.pos(i)]), 3) if started and pts is not None and s.pos(i) in s.pos_median(w) else None])
+            for w in getattr(s, "pweeks", []):         # postseason weeks played: in the game log, but not in his season numbers (x[8] 6 = a playoff-week game, 5 = his team's bye)
+                r_on = 0; started = 0; by_ = 0
+                for r, d in s.W[w].items():
+                    if any(j == i for j, _ in d["S"]): r_on, started = r, 1
+                    elif any(j == i for j, _ in d["B"]): r_on = r
+                if not r_on:
+                    for r, d in (getattr(s, "BYE", {}) or {}).get(w, {}).items():
+                        if any(j == i for j, _ in d["S"] + d["B"]): r_on, by_ = r, 1
+                pts = s.NP.get(w, {}).get(i) if (by_ or not r_on) else next(p for j, p in s.W[w][r_on]["S"] + s.W[w][r_on]["B"] if j == i)
+                if not r_on and pts is None: continue
+                g_ = s_.game_of.get((w, r_on)) if r_on and not by_ else None; op_ = (g_[1] if g_[0] == r_on else g_[0]) if g_ else 0
+                sc_ = s.G[w]["scores"]; won_ = (1 if (sc_[r_on] > sc_[op_] or (sc_[r_on] == sc_[op_] and s_.stand.index(r_on) < s_.stand.index(op_))) else 0) if op_ else None
+                wk.append([w, r_on, 0 if by_ else started, None if pts is None else round(pts, 2), op_, s_.stat_short(w, i), won_, 1 if s_.team_at(w, i) in s.byes.get(w, []) else 0, 5 if by_ else 6,
+                           round((pts - s.repl["val"].at(w, s.pos(i))) * s.wpp, 6) if started and not by_ and pts is not None and s.pos(i) in s.repl["val"] else None,
+                           round(pts - s.pos_median(w)[s.pos(i)], 2) if started and not by_ and pts is not None and s.pos(i) in s.pos_median(w) else None,
+                           s_.wk_rank(w, i) if pts is not None else None, None, 1 if i in s.NP.get(w, {}) else 0, "", s_.team_at(w, i) if i.isdigit() else i, None, None])
             LW = s.nxt
             PM_ = s_.prov_median(s) if hasattr(s_, "prov_median") else {}
             if s_.wk_live(LW):          # the week in progress: a start counts once his NFL game is final (PAA against a stand-in median until the week ends); W-L waits
@@ -7204,7 +7220,7 @@ class Site:
                     if not op_ or r not in POG_.get(w, ()) or op_ not in POG_.get(w, ()): continue
                     me_, th_ = s.G[w]["scores"][r], s.G[w]["scores"][op_]
                     po_.append([w, r, round(next(p for j, p in d["S"] if j == i), 2), 1 if (me_ > th_ or (me_ == th_ and s_.stand.index(r) < s_.stand.index(op_))) else 0, op_])
-            st_ = [x for x in wk if x[2] and x[3] is not None]                      # starts and points count the moment his game is on
+            st_ = [x for x in wk if x[2] and x[3] is not None and x[8] != 6]                      # starts and points count the moment his game is on
             var = sum((x[3] or 0) - R.at(x[0], s.pos(i)) for x in st_ if x[8] not in (1, 3, 4))       # value above replacement waits for the final
             dx = dmap.get(i)
             P_ = s.PL.get(i, {})
@@ -7359,10 +7375,12 @@ class Site:
         irw = {w for w in getattr(s_.s, "reserve_wk", {}) if any(i in v for v in s_.s.reserve_wk[w].values())}
         done = [x for x in wk if x[3] is not None]
         tot_ = sum(x[3] for x in done)
-        ben = sum(x[3] for x in done if x[1] and not x[2] and x[0] not in irw)
+        st_ = sum(x[3] for x in done if x[2])
+        by_ = sum(x[3] for x in done if x[8] == 5)          # his fantasy team on a bye: points that count for nobody
+        ben = sum(x[3] for x in done if x[1] and not x[2] and x[8] != 5 and x[0] not in irw)
         fa = sum(x[3] for x in done if not x[1])
         g = [x[16] for x in wk if len(x) > 16 and x[16] is not None]
-        return [round(tot_, 2), round(ben, 2), round(fa, 2), round(sum(v for v in g if v > 0), 2), sum(1 for v in g if v > 0.005)]
+        return [round(tot_, 2), round(ben, 2), round(fa, 2), round(sum(v for v in g if v > 0), 2), sum(1 for v in g if v > 0.005), round(by_, 2), round(st_, 2)]
 
     def pos_key(s_, i):
         order = ["QB", "RB", "WR", "TE", "K", "DEF"]
@@ -8463,12 +8481,12 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var tile=function(k,v,c){ return '<div class="stat"><span class="k">'+k+'</span><span class="v'+(c?' '+c:'')+'">'+v+'</span></div>'; };
       var tiles=tile('Rostered',teams.reduce(function(a,r){return a+per[r].wk;},0)+'<small> wks</small>')+tile('Starts',T[0])+tile('Record',WW+LL?WW+'-'+LL:'-')+(PW_+PL_?tile('Playoff record',PW_+'-'+PL_):'')+tile('Points',fpt(T[1]))+tile('PPG',T[0]?fpt(T[1]/T[0]):'-')
         +(FS?tile('WAR',sgn(T[3].toFixed(2)),T[3]>0?'pos':T[3]<0?'neg':'')+tile('PAA',sgn(T[4].toFixed(1)),T[4]>0?'pos':T[4]<0?'neg':''):tile('WAR','NA','muted')+tile('PAA','NA','muted'))+tile('TDs',ntd)+tile('Game MVPs',ngm).replace('<div class="stat">','<a class="stat stl" href="#/mvp">').replace(/<\/div>$/,'</a>')+(nmv?tile('Weekly MVPs',nmv).replace('<div class="stat">','<a class="stat stl" href="#/mvp">').replace(/<\/div>$/,'</a>'):'');
-      var SP=[0,0,0,0,0,0]; yrs.forEach(function(y){ if(Y&&y!==Y) return; var s_=d.sea[y].s; SP[0]+=s_[7]||0; SP[1]+=s_[1]||0; SP[2]+=s_[8]||0; SP[3]+=s_[9]||0; SP[4]+=s_[10]||0; SP[5]+=s_[11]||0; });
+      var SP=[0,0,0,0,0,0,0]; yrs.forEach(function(y){ if(Y&&y!==Y) return; var s_=d.sea[y].s; SP[0]+=s_[7]||0; SP[1]+=(s_[13]!=null?s_[13]:s_[1])||0; SP[6]+=s_[12]||0; SP[2]+=s_[8]||0; SP[3]+=s_[9]||0; SP[4]+=s_[10]||0; SP[5]+=s_[11]||0; });
       var spl='';
-      if(SP[0]>0){ var oth=Math.max(0,SP[0]-SP[1]-SP[2]-SP[3]), seg=function(v,c,l){ return v>0.05?'<i class="'+c+'" style="flex:'+v.toFixed(2)+'" title="'+l+' '+fpt(v)+'"></i>':''; };
+      if(SP[0]>0){ var oth=Math.max(0,SP[0]-SP[1]-SP[2]-SP[3]-SP[6]), seg=function(v,c,l){ return v>0.05?'<i class="'+c+'" style="flex:'+v.toFixed(2)+'" title="'+l+' '+fpt(v)+'"></i>':''; };
         spl='<div class="psplit"><div class="psh"><span><b>'+fpt(SP[0])+'</b> total pts</span>'+(SP[4]>0.05?'<span class="plob">'+fpt(SP[4])+' left on the bench<small>, should have started '+SP[5]+' time'+(SP[5]===1?'':'s')+'</small></span>':'')+'</div>'
-          +'<div class="pbar">'+seg(SP[1],'zs','Started')+seg(SP[2],'zn','Bench')+seg(SP[3],'zf','Free agent')+seg(oth,'zi','IR')+'</div>'
-          +'<div class="pkey"><span class="zk zs">Started '+fpt(SP[1])+'</span><span class="zk zn">Bench '+fpt(SP[2])+'</span><span class="zk zf">Free agent '+fpt(SP[3])+'</span>'+(oth>0.05?'<span class="zk zi">IR '+fpt(oth)+'</span>':'')+'</div></div>'; }
+          +'<div class="pbar">'+seg(SP[1],'zs','Started')+seg(SP[2],'zn','Bench')+seg(SP[3],'zf','Free agent')+seg(SP[6],'zby','Team on bye')+seg(oth,'zi','IR')+'</div>'
+          +'<div class="pkey"><span class="zk zs">Started '+fpt(SP[1])+'</span><span class="zk zn">Bench '+fpt(SP[2])+'</span><span class="zk zf">Free agent '+fpt(SP[3])+'</span>'+(SP[6]>0.05?'<span class="zk zby">Team on bye '+fpt(SP[6])+'</span>':'')+(oth>0.05?'<span class="zk zi">IR '+fpt(oth)+'</span>':'')+'</div></div>'; }
       h+='<section><h2>'+(Y?Y+' at a glance':'Career at a glance')+'</h2><div class="ovm">'+(Y?meta:'')+'</div><div class="stats ovs">'+tiles+'</div>'+spl+'</section>';
       var rs_=rankStrips(id,d,Y,yrs); if(rs_) h+='<section><h2>Where he ranks among '+RLONG[d.p]+'s</h2>'+rs_+'</section>';
       if(!Y) h+=stintsHTML(d,yrs,id,1);       // a season page already has its game log; the table lives on Career
@@ -8515,8 +8533,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         var stt=x[2]?'<b class="pos">Started</b>':((S.irw||[]).indexOf(x[0])>=0?'IR':(x[1]?'Bench':'<span class="muted">Not rostered</span>'));
         if(x[14]&&!bye(x)) stt+=' <span class="stg inj" title="Injury tag going into the game">'+esc(x[14])+'</span>';
         if(x[8]===5) stt='<span class="muted">Team on bye</span>';
-        else if(x[8]>=3) stt=(x[8]===3?'In lineup':'On bench')+' <span class="stg" title="His game hasn&#39;t started, so the lineup can still change">Not locked</span>';
-        else if(x[8]) stt+=' <span class="stg '+(x[8]===2?'fin':'pk')+'">'+(x[8]===2?'Final':'Live')+'</span>';
+        else if(x[8]===3||x[8]===4) stt=(x[8]===3?'In lineup':'On bench')+' <span class="stg" title="His game hasn&#39;t started, so the lineup can still change">Not locked</span>';
+        else if(x[8]===1||x[8]===2) stt+=' <span class="stg '+(x[8]===2?'fin':'pk')+'">'+(x[8]===2?'Final':'Live')+'</span>';
         var gm_=x[2]&&isMv(S.g,x), wm_=isMv(S.m,x);        // the week's best player in the league, and the best player in his game: the rows that matter most
         if(wm_||gm_) stt+='<span class="mvcs">'+(wm_?'<a class="mvc w" href="#/mvp" title="Best player in the league this week">Weekly MVP</a>':'')+(gm_?'<a class="mvc g" href="#/mvp" title="Best starter on the winning side of this game, by points above average">Game MVP</a>':'')+'</span>';     // under Started, so Started stays put
         h+='<tr class="'+(x[2]?'':'bn')+(wm_?' wmv':gm_?' gmv':'')+'"><td class="c">'+(x[1]&&x[4]?glink(x[0],x[1],x[4],x[0]):x[0])+'</td><td>'+(x[1]?tlink(x[1],x[0]):'<span class="muted">-</span>')+'</td><td class="c">'+(x[6]===1?'<b class="pos">W</b>':x[6]===0?'<b class="neg">L</b>':(x[8]===5?'<span class="muted">Bye</span>':x[8]&&x[1]?'<span class="muted">Live</span>':''))+(rl_&&rl_!=='Bye'?'<small class="grnd">'+esc(rl_)+'</small>':'')+'</td>'
@@ -8594,14 +8612,19 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     // playoff appearances: a season counts once he's on a roster for at least one playoff game (Wild Card, semifinal or final; not a bye or consolation)
     if(!Y){ var pa_=ys.filter(function(y){ return ((d.sea[y]||{}).pgr||[]).length; }).length; f.push(['Playoff appearances',pa_+(pa_?' ('+ys.filter(function(y){ return ((d.sea[y]||{}).pgr||[]).length; }).join(', ')+')':'')]); }
     // stints, in the order they happened: every move onto a roster and every game week, oldest first; a new stint each time his team changes
+    // stints from the moves themselves, in the order they happened (a vetoed trade never happened); then each game goes to the stint
+    // with that team that had started by that week. A team that had him but never for a game keeps an asterisk
     var CH_=[], cur_=null, TT_={};
-    ys.forEach(function(y){ if(Y&&y!==Y) return; var S_=d.sea[y]||{}, ev_=[];
-      (S_.x||[]).forEach(function(t,k){ if(t[1]&&(t[2]==='+'||t[3]==='Draft'||t[3]==='Trade')) ev_.push([t[0]||0,0,k,t[1],null]); });
-      (S_.w||[]).forEach(function(q,k){ if(q[1]) ev_.push([q[0],1,k,q[1],q]); });
-      ev_.sort(function(a,b){ return (a[0]-b[0])||(a[1]-b[1])||(a[2]-b[2]); }).forEach(function(e2){ var r_=e2[3], q=e2[4];
-        if(!cur_||cur_.r!==r_){ cur_={r:r_,ys:[],g:0,wk:0,st:0,w:0,l:0,pts:0}; CH_.push(cur_); }
-        if(cur_.ys.indexOf(y)<0) cur_.ys.push(y);
-        if(q&&q[8]!==5&&!(q[8]>=3)){ cur_.g=1; cur_.wk++; TT_[r_]=(TT_[r_]||0)+1; if(q[2]){ cur_.st++; cur_.pts+=q[3]||0; if(q[6]===1) cur_.w++; else if(q[6]===0) cur_.l++; } } }); });
+    ys.forEach(function(y){ if(Y&&y!==Y) return; var S_=d.sea[y]||{}, ys0_=CH_.length;
+      (S_.x||[]).forEach(function(t){ var r_=t[1]; if(!r_) return;
+        if(t[3]==='Veto undone'&&t[2]==='+'&&cur_&&!cur_.g&&CH_.length>1&&CH_[CH_.length-2].r===r_){ CH_.pop(); cur_=CH_[CH_.length-1]; return; }
+        if(!(t[2]==='+'||t[3]==='Draft'||t[3]==='Trade')) return;
+        if(!cur_||cur_.r!==r_){ cur_={r:r_,ys:[y],g:0,wk:0,st:0,w:0,l:0,pts:0,w0:+y*100+(t[0]||0)}; CH_.push(cur_); } else if(cur_.ys.indexOf(y)<0) cur_.ys.push(y); });
+      (S_.w||[]).forEach(function(q){ if(!q[1]) return; var k_=+y*100+q[0], c_=null;
+        for(var z=CH_.length-1;z>=0;z--) if(CH_[z].r===q[1]&&CH_[z].w0<=k_){ c_=CH_[z]; break; }
+        if(!c_){ c_={r:q[1],ys:[y],g:0,wk:0,st:0,w:0,l:0,pts:0,w0:k_}; CH_.push(c_); cur_=c_; }
+        if(c_.ys.indexOf(y)<0) c_.ys.push(y);
+        if(q[8]!==5&&q[8]!==3&&q[8]!==4){ c_.g=1; c_.wk++; TT_[q[1]]=(TT_[q[1]]||0)+1; if(q[2]){ c_.st++; c_.pts+=q[3]||0; if(q[6]===1) c_.w++; else if(q[6]===0) c_.l++; } } }); });
     if(Y){ var TL_=Object.keys(TT_).sort(function(a,b){ return TT_[b]-TT_[a]; });       // one season: his teams, most weeks rostered first
       if(TL_.length) f.push([TL_.length>1?'Super League teams':'Super League team',TL_.map(function(r_){ return '<a href="#/team/'+TM[r_][1]+'/'+Y+'">'+esc(TM[r_][1])+'</a>'; }).join(', ')]); }
     var SKM={'Starts':'st','Record':'won','Points':'fp','PPG':'ppg','WAR':'war','PAA':'paa','TDs':'ttd'};      // every number at a glance opens its Stat Lab ranking with him picked out
