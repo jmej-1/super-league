@@ -53,6 +53,17 @@ def load(D):
         g["away"] = ESPN.get(g["away"], g["away"]); g["home"] = ESPN.get(g["home"], g["home"])
         g["tid"] = {k: ESPN.get(v, v) for k, v in (g.get("tid") or {}).items()}
         G[g["id"]] = g
+    # Plays the official stats don't count, checked by hand (week|team in the game|quarter|clock m:ss|start of the play text):
+    # ESPN's feed keeps them, so they're dropped here
+    fx = os.path.join(D, "pbp_fix.txt")
+    if os.path.exists(fx):
+        for l in open(fx):
+            if l.startswith("#") or l.count("|") < 4: continue
+            w_, t_, q_, c_, tx_ = l.rstrip("\n").split("|", 4)
+            mm, ss = (c_.split(":") + ["0"])[:2]
+            for g in G.values():
+                if g.get("w") != int(w_) or t_ not in (g["away"], g["home"]): continue
+                g["plays"] = [p for p in g["plays"] if not (p[1] == int(q_) and p[2] == int(mm) * 60 + int(ss) and p[4].strip().startswith(tx_.strip()))]
     return G
 
 def frac_of(period, clock):
@@ -172,6 +183,8 @@ def parse_game(g, cands, rank=None):
                 st_ = (fp_(m1_.group(1), m1_.group(2)) - int(m1_.group(3))) if m1_ else los_ if los_ is not None else (fp_(own_.group(2), own_.group(3)) if own_.group(2) else None)
                 m2_ = list(re.finditer(r" (?:to|ob at|out of bounds at|at) (?:([A-Z]{2,3}) )?(\d+) for (?:-?\d+ yards?|no gain)", rest_))
                 en_ = 100 if "TOUCHDOWN" in rest_ else (fp_(m2_[-1].group(1), m2_[-1].group(2)) if m2_ else None)
+                fs_ = fp_(own_.group(2), own_.group(3)) if own_.group(2) else None
+                if st_ is not None and en_ is not None and en_ < st_ and fs_ is not None and not m1_: st_ = en_      # a dropped snap he couldn't get back past the line: no run (the lost ground is the fumble's), 0 yards
                 txt = re.sub(r"for -?\d+ yards?|for no gain", f"for {en_ - st_} yards", rest_, count=1) if (st_ is not None and en_ is not None) else rest_
                 typ = "Rush"
         if typ == "Penalty" and "No Play" not in txt and re.search(r" pass | for -?\d+ yards?| for no gain|INTERCEPTED|sacked", txt.split("PENALTY")[0]):
@@ -243,7 +256,8 @@ def parse_game(g, cands, rank=None):
             # laterals: the catcher gets the catch and his yards up to the lateral; each man after gets receiving yards for what he
             # ran (no catch); the last one gets the touchdown; the passer gets passing yards for the whole play
             ch = [(st_, yd)] + [(st_l, ly) for st_l, ly in LAT(main_)]
-            if qb: run[qb] += (sum(v for _, v in ch) + ((yd_q - yd) if yd_q is not None else 0)) * 0.04 + (4 if td else 0)
+            fz0_ = txt.find("FUMBLES"); chq_ = ch[:1] if fz0_ >= 0 else ch      # passing yards: the catch and its laterals; if the laterals end in a fumble, the catch alone
+            if qb: run[qb] += (sum(v for _, v in chq_) + ((yd_q - yd) if yd_q is not None else 0)) * 0.04 + (4 if td else 0)
             for k_, (pos_, v) in enumerate(ch):
                 who_ = next((h[1] for h in hits if pos_ is not None and abs(h[0] - pos_) <= 1), None) if k_ else rc
                 if not who_ or (k_ == 0 and who_ == qb): continue

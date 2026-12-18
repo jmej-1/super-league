@@ -1,13 +1,10 @@
 # finished starts with points but no plays found in the play-by-play (should be empty)
 plays don't add up|2|8151|Kenneth Walker|plays 21.1|final 20.8
 plays don't add up|3|4984|Josh Allen|plays 16.36|final 16.96
-plays don't add up|3|13287|Jeremiyah Love (R)|plays 20.3|final 19.4
 plays don't add up|3|6813|Jonathan Taylor|plays 7.8|final 8.2
 plays don't add up|8|5967|Tony Pollard|plays 27.5|final 27.2
 plays don't add up|8|7588|Javonte Williams|plays 6.0|final 6.2
-plays don't add up|10|96|Aaron Rodgers|plays 15.02|final 15.62
-plays don't add up|10|3294|Dak Prescott|plays 34.66|final 34.42
-plays don't add up|14|4984|Josh Allen|plays 34.84|final 35.14
+plays don't add up|10|3294|Dak Prescott|plays 34.22|final 34.42
 same short name, no way to tell|W12 ATL@MIN|A.Terrell|Avieon Terrell (R), A.J. Terrell Jr.
 same short name, no way to tell|W13 DET@ATL|A.Terrell|Avieon Terrell (R), A.J. Terrell Jr.
 same short name, no way to tell|W14 ATL@CLE|A.Terrell|Avieon Terrell (R), A.J. Terrell Jr.
