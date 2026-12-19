@@ -1512,7 +1512,7 @@
 11433|Nate Adkins|TE|DEN||3|
 11435|Emanuel Wilson|RB|SEA||3|
 11436|PJ Mustipher|NT|NYG||3|
-11439|Jaleel McLaughlin|RB|||3|
+11439|Jaleel McLaughlin|RB|LAC||3|
 11440|Art Green|CB|NYG||3|
 11441|Thomas Incoom|LB|CAR||3|
 11443|Alex Palczewski|T|DEN||3|
