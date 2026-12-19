@@ -3224,9 +3224,9 @@ class Site:
             t2, g2, _, _, _ = s_.season_pm(s, pool, "par"); out[t_] = sorted((i for i in t2 if g2.get(i)), key=lambda i: -t2[i])
         bbp_ = s_.bench_by_player(); out["Benchwarmer of the Year"] = sorted(bbp_, key=lambda k: -bbp_[k]["pts"])
         avail = s_.sixth_avail()[0]
-        out["Sixth Man of the Year"] = sorted((i for i in tot if 0 < gs[i] and gs[i] * 2 <= avail.get(i, 0) and tot[i] > 0), key=lambda i: -tot[i])
-        out["Most Efficient Player"] = sorted((i for i in tot if gs[i] >= 1), key=lambda i: -tot[i] / gs[i])
         tp, gp_, _, _, _ = s_.season_pm(s, None, "pm")
+        out["Sixth Man of the Year"] = sorted((i for i in tp if 0 < gp_[i] and gp_[i] * 2 <= avail.get(i, 0) and tp[i] > 0), key=lambda i: -tp[i])
+        out["Most Efficient Player"] = sorted((i for i in tp if gp_[i] >= 1), key=lambda i: -tp[i] / gp_[i])
         for P in ("QB", "RB", "WR", "TE", "K", "DEF"):
             out[f"{P} of the Year"] = sorted((i for i in tp if s.pos(i) == P and gp_.get(i)), key=lambda i: -tp[i])
         s_._prace = out; return out
@@ -4329,10 +4329,11 @@ class Site:
         bench_rows = "".join(f'<tr><td class="rk">{j}</td><td><b>{s_.plink(i, pre)}</b><small>{rlinks([r_ for r_, _ in bbp_[i]["by"].most_common()])}</small></td><td class="r big">{v:+.2f}</td></tr>'
                              for j, (i, v) in enumerate(sorted(((k, x["pts"] * s.wpp) for k, x in bbp_.items()), key=lambda kv: -kv[1])[:10], 1))
         avail, availT = s_.sixth_avail()
-        eff = sorted((i for i in tot if 0 < gs[i] and gs[i] * 2 <= avail.get(i, 0) and tot[i] > 0), key=lambda i: -tot[i])[:10]
-        six_rows = "".join(f'<tr><td class="rk">{j}</td><td><b>{s_.plink(i, pre)}</b><small>{rlinks([r_ for r_, _ in availT[i].most_common()])}</small></td><td class="r muted">{gs[i]}/{avail[i]}</td><td class="r big">{tot[i]:+.1f}</td></tr>' for j, i in enumerate(eff, 1))
+        tpa_, gpa_, _p, _t, _b = s_.season_pm(s, None, "pm")      # Sixth Man and Most Efficient are PAA (points over the average starter), not the PAR above
+        eff = sorted((i for i in tpa_ if 0 < gpa_[i] and gpa_[i] * 2 <= avail.get(i, 0) and tpa_[i] > 0), key=lambda i: -tpa_[i])[:10]
+        six_rows = "".join(f'<tr><td class="rk">{j}</td><td><b>{s_.plink(i, pre)}</b><small>{rlinks([r_ for r_, _ in availT[i].most_common()])}</small></td><td class="r muted">{gpa_[i]}/{avail[i]}</td><td class="r big">{tpa_[i]:+.1f}</td></tr>' for j, i in enumerate(eff, 1))
         nrs = len([w for w in s.weeks if w <= s.L.get("regular_season_weeks", 14)]); emin = 1      # Most Efficient: PAA per start, no minimum
-        effp = sorted((i for i in tot if gs[i] >= emin), key=lambda i: -tot[i] / gs[i])[:10]
+        effp = sorted((i for i in tpa_ if gpa_[i] >= emin), key=lambda i: -tpa_[i] / gpa_[i])[:10]
         def prow_(i, val, sub=None): return dict(id=i, name=s.nm(i), sub=sub if sub is not None else f"{s.pos(i)}, " + (f"{len(teams[i])} teams" if len(teams[i]) > 2 else " / ".join(sorted(teams[i]))), val=val, link=f"player/{i}.html")
         def top_rows(pool, key, k=10, fmt_=None):
             t_, g_, p_, tm_, _ = s_.season_pm(s, pool, key); fmt_ = fmt_ or (lambda v: f"{v:+.1f}")
@@ -4340,8 +4341,8 @@ class Site:
         s_.aw_add("MVP", "League vote of the regular season's top 10 in PAR (points above replacement). Ranked ballots, 3-2-1.", top_rows(None, "par", 10))
         s_.aw_add("Rookie of the Year", "PAR, NFL rookies only.", top_rows(rook, "par"))
         s_.aw_add("Undrafted Player of the Year", "PAR, players nobody drafted.", top_rows(und, "par"))
-        s_.aw_add("Most Efficient Player", "PAA per start.", [prow_(i, f"{tot[i] / gs[i]:+.1f} per start", None) for i in effp[:10]])
-        s_.aw_add("Sixth Man of the Year", "PAA, players who started half their rostered weeks or fewer.", [prow_(i, f"{tot[i]:+.1f} PAA", f"{s.pos(i)}, " + (f"{len(teams[i])} teams" if len(teams[i]) > 2 else " / ".join(sorted(teams[i]))) + f", {gs[i]} of {avail[i]} weeks started") for i in eff[:10]])
+        s_.aw_add("Most Efficient Player", "PAA per start.", [prow_(i, f"{tpa_[i] / gpa_[i]:+.1f} PAA per start", None) for i in effp[:10]])
+        s_.aw_add("Sixth Man of the Year", "PAA, players who started half their rostered weeks or fewer.", [prow_(i, f"{tpa_[i]:+.1f} PAA", f"{s.pos(i)}, " + (f"{len(_t[i])} teams" if len(_t[i]) > 2 else " / ".join(sorted(_t[i]))) + f", {gpa_[i]} of {avail[i]} weeks started") for i in eff[:10]])
         # All-Super League: the season's lineup of the best at each spot, by PAA. First team fills the league's lineup (QB, RB, RB, WR, WR, TE, FLEX, K, DEF),
         # the flex going to the best RB, WR or TE left; the second team does it again with who's left. Stored as 18 places in lineup order.
         tpa_, gpa_, _, tma_, _ = s_.season_pm(s, None, "pm")
@@ -9057,8 +9058,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       // who he is
       var pw_=PW[d.p]?(rk_?'rookie '+PW[d.p]:PW[d.p]):'player', art_=/^[aeiou]/.test(pw_)?'an ':'a ';
       var slT_=d.o&&TM[d.o]?esc(TM[d.o][0]):'';      // his Super League team beside his NFL team, or that no one has him
-      out_.push(DF?nm_+' is the '+(nfl_?esc(nfl_)+' ':'')+'defense and special teams unit'+(slT_?', on '+slT_+' in the Super League':', a free agent in the Super League')+'.'
-        :nm_+' is '+art_+pw_+(nfl_?' for the '+esc(nfl_)+(slT_?' in the NFL and '+slT_+' in the Super League':', and a free agent in the Super League'):(slT_?', a free agent in the NFL, and on '+slT_+' in the Super League':', currently a free agent in the NFL and the Super League'))+'.');
+      out_.push(DF?nm_+' is the '+(nfl_?esc(nfl_)+' ':'')+'defense and special teams unit'+(slT_?', on '+slT_:', unrostered')+'.'
+        :nm_+' is '+art_+pw_+(nfl_?' for the '+esc(nfl_)+(slT_?' and '+slT_:', unrostered'):(slT_?' for '+slT_+', currently a free agent in the NFL':', currently a free agent in the NFL and unrostered'))+'.');
       // every roster week and every start, in order, across the seasons this page covers
       var RW=[], ST={}, stO=[], rsO=[], nSt=0, bench=0, ptsC=0;
       YS.forEach(function(y){ ((d.sea[y]||{}).w||[]).slice().sort(function(a,b){ return a[0]-b[0]; }).forEach(function(q){ if(!q[1]||q[8]===5||q[8]===3||q[8]===4) return;
