@@ -1288,7 +1288,7 @@
 10867|Jake Bobo|WR|SEA|IR|3|
 10871|Luke Schoonmaker|TE|DAL||3|
 10872|Felix Anudike-Uzomah|DE|KC||3|
-10873|Nolan Smith Jr.|LB|PHI||3|DL,LB
+10873|Nolan Smith Jr.|LB|PHI|Questionable|3|DL,LB
 10874|Bryan Bresee|DT|NO|IR|3|
 10875|Myles Murphy|DL|CIN||3|DL,LB
 10876|Anton Harrison|OL|JAX|IR|3|
