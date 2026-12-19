@@ -8571,7 +8571,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         if(/:/.test(k_||'')) return '';                 // his players' records live on their own pages; the box keeps the team's own
         if(nys_<=1&&/^career/i.test(k_||'')) return '';
         var w_=c[3].textContent.replace(/\s*\((\d+)-way tie\)/,', tied').replace(/ season(?=,|$)/,'').replace(/^(of )?\d+ (starts?|games?)$/,'').trim();
-        return '<li><a href="'+a.getAttribute('href')+'">'+esc(a.textContent)+'</a>, '+esc((k_||'').toLowerCase())+': '+esc(c[2].textContent)+(w_?' ('+esc(w_)+')':'')+'</li>'; }).filter(Boolean);
+        return '<li><a href="'+a.getAttribute('href')+'">'+esc(a.textContent)+'</a>'+(/rookie/i.test(a.textContent)&&/^season$/i.test(k_||'')?'':', '+esc((k_||'').toLowerCase()))+': '+esc(c[2].textContent)+(w_?' ('+esc(w_)+')':'')+'</li>'; }).filter(Boolean);
       var tu_=(pg.querySelector('.ttabs .tvw')||{}).getAttribute?pg.querySelector('.ttabs .tvw').getAttribute('href'):'';
       var ld_=pg.querySelector('.tview[data-v="all"] .wlede'); if(ld_&&RL2.length&&!ld_.querySelector('.recn')) ld_.insertAdjacentHTML('beforeend',' <span class="recn">They hold '+RL2.length+' league record'+(RL2.length===1?'':'s')+'.</span>');
       if(RL2.length) ib_.insertAdjacentHTML('beforeend','<div class="aih">Super League records</div><ul class="chl recl">'+RL2.slice(0,10).join('')+'</ul>'+(RL2.length>10?'<p style="margin:6px 0 0;font-size:13px"><a href="'+tu_+'#records">Every record</a></p>':'')); } }
@@ -9110,7 +9110,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var RL_=[].map.call(el.querySelectorAll('.rhtab tbody tr.hi'),function(tr){ var c=tr.cells, a=c[0].querySelector('a'), k_=c[1]&&c[1].textContent; if(!a||c.length<5) return '';
       if(ys.length===1&&/career/i.test(k_)) return '';      // one season so far: his career records are the same as his season ones
       var w_=c[3].textContent.replace(/\\s*\\((\\d+)-way tie\\)/,', tied').replace(/ season(?=,|$)/,'').replace(/^\\d+ starts?$/,'').replace(/^of \\d+ starts?$/,'').trim();
-      return '<li><a href="'+a.getAttribute('href')+'">'+esc(a.textContent)+'</a>, '+esc(k_.toLowerCase())+': '+esc(c[2].textContent)+(w_?' ('+esc(w_)+')':'')+'</li>'; }).filter(Boolean);
+      return '<li><a href="'+a.getAttribute('href')+'">'+esc(a.textContent)+'</a>'+(/rookie/i.test(a.textContent)&&/^season$/i.test(k_||'')?'':', '+esc((k_||'').toLowerCase()))+': '+esc(c[2].textContent)+(w_?' ('+esc(w_)+')':'')+'</li>'; }).filter(Boolean);
     if(RL_.length) awH_+='<div class="aih">Super League records</div><ul class="chl">'+RL_.join('')+'</ul>'+(Y?'':'<p style="margin:6px 0 0;font-size:13px"><a href="#/player/'+id+'/legacy">Full legacy: every record, best games, biggest plays</a></p>');
     var box=document.createElement('aside'); box.className='awinfo'; box.innerHTML='<h3>'+esc(d.n)+'</h3>'
       +(f.length?'<div class="aih">'+(Y?Y+' season':'Super League')+'</div>'+dl_(f):'')+wkH_+chH_+awH_;
