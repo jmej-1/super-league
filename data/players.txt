@@ -2096,7 +2096,7 @@
 12707|Luke Newman|OG|CHI||1|
 12708|Jalen McLeod|DE|JAX|Out|1|
 12710|Jaylen Reed|DB|NE||1|
-12711|Tyler Loop|K|BAL||1|
+12711|Tyler Loop|K|BAL|Questionable|1|
 12712|Marcus Harris|DB|TEN||1|
 12713|Andy Borregales|K|NE||1|
 12714|Bilhal Kone|CB|BAL|IR|1|
