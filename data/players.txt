@@ -780,7 +780,7 @@
 7569|Nico Collins|WR|HOU||5|
 7571|Rashod Bateman|WR|BAL||5|
 7585|Davis Mills|QB|HOU||5|
-7587|Dyami Brown|WR|WAS|Out|5|
+7587|Dyami Brown|WR|WAS|IR|5|
 7588|Javonte Williams|RB|DAL||5|
 7591|Justin Fields|QB|KC||5|
 7593|Trey Sermon|RB|ATL|IR|5|
@@ -1405,7 +1405,7 @@
 11005|Jarrett Patterson|OL|SF||3|
 11006|Ameer Speed|CB|DAL||3|
 11007|Bryce Baringer|P|LAR||3|
-11009|Karl Brooks|DT|GB|Out|3|
+11009|Karl Brooks|DT|GB|IR|3|
 11011|JL Skinner|DB|DEN||3|
 11013|Luke Wypler|OL|CLE||3|
 11014|Kei'Trel Clark|DB|ARI||3|
@@ -1664,7 +1664,7 @@
 11719|Cooper Beebe|OL|DAL||2|
 11720|Marist Liufau|LB|DAL||2|
 11721|Bralen Trice|DE|||2|
-11722|Adisa Isaac|DE|BAL|Questionable|2|
+11722|Adisa Isaac|DE|BAL||2|
 11723|Dominick Puni|OL|SF||2|
 11724|Trevin Wallace|LB|NYJ||2|
 11725|Jarrian Jones|DB|JAX|IR|2|
@@ -1998,7 +1998,7 @@
 12602|Mykel Williams|DL|SF||1|
 12604|Andrew Mukuba|DB|PHI||1|
 12605|Jacob Parrish|DB|TB||1|
-12606|Ozzy Trapilo|OL|CHI|Out|1|
+12606|Ozzy Trapilo|OL|CHI|IR|1|
 12607|Jamon Johnson|LB|MIA||1|
 12608|Tyler Batty|DL|MIN|IR|1|
 12609|Fadil Diggs|DL|NO||1|
@@ -2096,7 +2096,7 @@
 12707|Luke Newman|OG|CHI||1|
 12708|Jalen McLeod|DE|JAX|Out|1|
 12710|Jaylen Reed|DB|NE||1|
-12711|Tyler Loop|K|BAL|IR|1|
+12711|Tyler Loop|K|BAL||1|
 12712|Marcus Harris|DB|TEN||1|
 12713|Andy Borregales|K|NE||1|
 12714|Bilhal Kone|CB|BAL|IR|1|
