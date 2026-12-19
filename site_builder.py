@@ -9056,7 +9056,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var DF=d.p==='DEF', He=DF?'It':'He', he=DF?'it':'he', him=DF?'it':'him', his=DF?'its':'his';
       // who he is
       var pw_=PW[d.p]?(rk_?'rookie '+PW[d.p]:PW[d.p]):'player', art_=/^[aeiou]/.test(pw_)?'an ':'a ';
-      out_.push(DF?nm_+' is the '+(nfl_?esc(nfl_)+' ':'')+'defense and special teams unit.':nm_+' is '+art_+pw_+(nfl_?' for the '+esc(nfl_):', currently a free agent in the NFL')+'.');
+      var slT_=d.o&&TM[d.o]?esc(TM[d.o][0]):'';      // his Super League team beside his NFL team, or that no one has him
+      out_.push(DF?nm_+' is the '+(nfl_?esc(nfl_)+' ':'')+'defense and special teams unit'+(slT_?', on '+slT_+' in the Super League':', a free agent in the Super League')+'.'
+        :nm_+' is '+art_+pw_+(nfl_?' for the '+esc(nfl_)+(slT_?' in the NFL and '+slT_+' in the Super League':', and a free agent in the Super League'):(slT_?', a free agent in the NFL, and on '+slT_+' in the Super League':', currently a free agent in the NFL and the Super League'))+'.');
       // every roster week and every start, in order, across the seasons this page covers
       var RW=[], ST={}, stO=[], rsO=[], nSt=0, bench=0, ptsC=0;
       YS.forEach(function(y){ ((d.sea[y]||{}).w||[]).slice().sort(function(a,b){ return a[0]-b[0]; }).forEach(function(q){ if(!q[1]||q[8]===5||q[8]===3||q[8]===4) return;
@@ -9082,8 +9084,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       else if(stO.length>1){ var tS=stO.slice().sort(function(a,b){ return ST[b]-ST[a]; }); out_.push(He+' has started for '+num(stO.length)+' teams, '+lst(stO.map(who_))+(ST[tS[0]]>ST[tS[1]]?', most often for '+who_(tS[0])+' ('+ST[tS[0]]+' starts)':'')+'.'); }
       // where he is now
       var last_=X0.length?X0[X0.length-1]:null;
-      if(d.o&&!(rsO.length===1&&String(rsO[0])===String(d.o))) out_.push(He+' is now on '+whos_(d.o)+' roster.');
-      else if(d.o&&rsO.length===1&&String(rsO[0])===String(d.o)&&DR.length&&String(dT[dT.length-1])===String(d.o)&&!Y) out_[1]=out_[1].replace(/\.$/,' and has never left.');
+      if(d.o&&rsO.length===1&&String(rsO[0])===String(d.o)&&DR.length&&String(dT[dT.length-1])===String(d.o)&&!Y) out_[1]=out_[1].replace(/\.$/,' and has never left.');
       else if(!d.o&&rsO.length&&last_&&last_[1][2]==='-') out_.push(who_(last_[1][1])+' released '+him+' in Week '+last_[1][0]+(nS>1?', '+last_[0]:'')+'.');
       if(!rsO.length&&!X0.length) out_[1]=He+' has never been on a Super League roster'+(Y?' in '+Y:'')+'.';
       // honors: the biggest first, repeat wins counted; Weekly MVPs when there's nothing bigger
