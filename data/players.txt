@@ -1021,7 +1021,7 @@
 8270|Devonte Wyatt|DL|GB||4|
 8271|Derion Kendrick|DB|DAL||4|
 8273|Phidarian Mathis|DL|BUF||4|
-8275|Josh Jobe|DB|SEA||4|
+8275|Josh Jobe|DB|SEA|Questionable|4|
 8276|Jalyn Armour-Davis|DB|LAC||4|
 8278|Christian Harris|LB|||4|
 8280|Nik Bonitto|LB|DEN||4|DL,LB
