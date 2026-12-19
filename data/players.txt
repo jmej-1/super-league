@@ -764,7 +764,7 @@
 7526|Jaylen Waddle|WR|DEN||5|
 7527|Mac Jones|QB|SF||5|
 7528|Najee Harris|RB|||5|
-7531|Feleipe Franks|TE|CAR|Out|5|
+7531|Feleipe Franks|TE|CAR|IR|5|
 7535|Hunter Long|TE|ARI||5|
 7536|Quintin Morris|TE|JAX||5|
 7537|Jaret Patterson|RB|||5|
@@ -1797,7 +1797,7 @@
 12015|Harrison Mevis|K|||2|
 12030|Braiden McGregor|DE|NYJ|IR|2|
 12031|Leonard Taylor III|DL|NE||2|
-12035|Jamree Kromah|DL|||2|
+12035|Jamree Kromah|DL|CHI||2|
 12036|Ian Wheeler|RB|LAC||2|
 12037|Reddy Steward|CB|NYJ||2|
 12041|Carl Jones Jr.|DL|BAL||2|
