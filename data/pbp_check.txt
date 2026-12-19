@@ -1,8 +1,6 @@
 # finished starts with points but no plays found in the play-by-play (should be empty)
-plays don't add up|3|4984|Josh Allen|plays 16.36|final 16.96
 plays don't add up|8|5967|Tony Pollard|plays 27.5|final 27.2
 plays don't add up|8|7588|Javonte Williams|plays 6.0|final 6.2
-plays don't add up|10|3294|Dak Prescott|plays 34.22|final 34.42
 same short name, no way to tell|W12 ATL@MIN|A.Terrell|Avieon Terrell (R), A.J. Terrell Jr.
 same short name, no way to tell|W13 DET@ATL|A.Terrell|Avieon Terrell (R), A.J. Terrell Jr.
 same short name, no way to tell|W14 ATL@CLE|A.Terrell|Avieon Terrell (R), A.J. Terrell Jr.

@@ -260,12 +260,19 @@ def parse_game(g, cands, rank=None):
             rc = next((h[1] for h in hits if st_ is not None and abs(h[0] - (st_ + 4)) <= 1), None)   # the name right after " to"
             # laterals: the catcher gets the catch and his yards up to the lateral; each man after gets receiving yards for what he
             # ran (no catch); the last one gets the touchdown; the passer gets passing yards for the whole play
-            ch = [(st_, yd)] + [(st_l, ly) for st_l, ly in LAT(main_)]
-            fz0_ = txt.find("FUMBLES"); chq_ = ch[:1] if fz0_ >= 0 else ch      # passing yards: the catch and its laterals; if the laterals end in a fumble, the catch alone
-            if qb: run[qb] += (sum(v for _, v in chq_) + ((yd_q - yd) if yd_q is not None else 0)) * 0.04 + (4 if td else 0)
+            fz0_ = txt.find("FUMBLES")
+            ch = [(st_, yd)] + [(st_l, ly) for st_l, ly in LAT(main_) if fz0_ < 0 or st_l < fz0_]      # laterals after a fumble are a recovery, not part of the pass
+            chq_ = ch[:1] if fz0_ >= 0 else ch      # passing yards: the catch and its laterals; if the laterals end in a fumble, the catch alone
+            pyd_ = sum(v for _, v in chq_) + ((yd_q - yd) if yd_q is not None else 0)
+            if fz0_ >= 0 and len(ch) > 1 and off:          # laterals that end in a fumble: the passer's yards run from the line of scrimmage to where it was recovered
+                fqp_ = lambda tm, yl: int(yl) if (not tm or TCODE.get(tm, tm) == off) else 100 - int(yl)
+                c_ = re.search(r" to (?:([A-Z]{2,3}) )?(-?\d+) for (-?\d+) yards?", main_[pm_.end():] if pm_ else main_)
+                r_ = re.search(r"(?:RECOVERED|recovered) by [A-Z]{2,3}-\S+ at (?:([A-Z]{2,3}) )?(-?\d+)", txt[fz0_:])
+                if c_ and r_: pyd_ = fqp_(r_.group(1), r_.group(2)) - (fqp_(c_.group(1), c_.group(2)) - int(c_.group(3)))
+            if qb: run[qb] += pyd_ * 0.04 + (4 if td else 0)
             for k_, (pos_, v) in enumerate(ch):
                 who_ = next((h[1] for h in hits if pos_ is not None and abs(h[0] - pos_) <= 1), None) if k_ else rc
-                if not who_ or (k_ == 0 and who_ == qb): continue
+                if not who_: continue                    # a passer who catches his own deflected pass gets the catch too
                 run[who_] += (0.5 if k_ == 0 else 0) + v * 0.1 + (6 if td and k_ == len(ch) - 1 else 0)
         elif is_rush and names:
             cut = 0
