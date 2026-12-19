@@ -1,0 +1,4 @@
+# Points the play text can't show, checked by hand against Sleeper's official stats: week|team in the game|quarter|clock m:ss|start of the play text|who|points|why
+2|TEN|2|1:45|(Shotgun) C.Ward pass short right to T.Spears|PHI|1|forced fumble by J.Campbell: the replay overturned "down by contact" and ESPN's text stops there
+7|ATL|2|4:24|K.Black up the middle|SF|1|forced fumble: ESPN names M.Smith, the official stats credit F.Warner (SF)
+13|DEN|4|2:32|(Shotgun) K.McCord sacked at MIA 36|DEN|1|Q.Robinson's sack: ESPN wrote the offside as accepted, the official stats keep the sack

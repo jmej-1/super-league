@@ -186,8 +186,8 @@
 2026|Game of the Year|4|4:7:8|Brew & Bussy over HC13|Week 4, 93.7 to 93.26|84.4|game/w4-7-8.html
 2026|Game of the Year|5|14:6:9|Winners of Oz over Baby Back Gibbs|Week 14, 112.12 to 103.48|80.3|game/w14-6-9.html
 2026|Game of the Year|6|2:8:9|Brew & Bussy over Winners of Oz|Week 2, 113.06 to 102.6|78.6|game/w2-8-9.html
-2026|Game of the Year|7|5:6:9|Baby Back Gibbs over Winners of Oz|Week 5, 115.42 to 108.82|78.6|game/w5-6-9.html
-2026|Game of the Year|8|6:1:8|Katz & Kriminal over Brew & Bussy|Week 6, 91.14 to 87.12|75.0|game/w6-1-8.html
+2026|Game of the Year|7|5:6:9|Baby Back Gibbs over Winners of Oz|Week 5, 115.42 to 108.82|78.5|game/w5-6-9.html
+2026|Game of the Year|8|6:1:8|Katz & Kriminal over Brew & Bussy|Week 6, 91.14 to 87.12|76.4|game/w6-1-8.html
 2026|Game of the Year|9|11:2:10|JesseMej over Chase That Bag|Week 11, 92.86 to 86.1|74.1|game/w11-2-10.html
 2026|Game of the Year|10|13:1:6|Baby Back Gibbs over Katz & Kriminal|Week 13, 84.76 to 78.04|71.1|game/w13-1-6.html
 2026|Luckiest Manager|1|7|HC13|Harrison|+1.9 wins|team/Harrison.html#2026

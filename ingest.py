@@ -387,7 +387,8 @@ if "players.json" in files or os.path.exists(f"{D}/players.txt"):
     open(f"{D}/bio.txt", "w").write("\n".join(bio) + "\n")
 # ---- box-score stat lines for every league-rostered player each week -> nfl_stats.txt
 KEEP = ["pass_att", "pass_cmp", "pass_yd", "pass_td", "pass_int", "pass_2pt", "rush_att", "rush_yd", "rush_td", "rush_2pt", "rec_tgt", "rec", "rec_yd", "rec_td", "rec_2pt",
-        "fum_lost", "fgm", "fga", "fgm_lng", "xpm", "xpa", "sack", "int", "fum_rec", "def_td", "def_st_td", "st_td", "safe", "pts_allow", "yds_allow", "blk_kick"]
+        "fum_lost", "fgm", "fga", "fgm_lng", "xpm", "xpa", "sack", "int", "fum_rec", "def_td", "def_st_td", "st_td", "safe", "pts_allow", "yds_allow", "blk_kick",
+        "ff", "def_st_ff", "def_st_fum_rec", "st_ff", "st_fum_rec", "def_2pt"]      # defenses: every stat the scoring uses, so the play-by-play can be checked against it
 sw = wk(r"stats_(\d+)\.json")
 if sw and os.path.exists(f"{D}/matchups.txt"):
     lg = defaultdict(set)

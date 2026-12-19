@@ -9,6 +9,7 @@ from collections import defaultdict
 from scipy.stats import norm
 
 ESPN = {"WSH": "WAS"}
+XTD_ = {"Interception Return Touchdown", "Fumble Return Touchdown"}        # defensive touchdowns: not charged to the defense that gave them up (return TDs on kicks are)
 TCODE = {"LA": "LAR", "HST": "HOU", "BLT": "BAL", "CLV": "CLE", "ARZ": "ARI", "WSH": "WAS", "JAC": "JAX", "SD": "LAC", "OAK": "LV"}   # team codes inside ESPN's play text
 SUF = re.compile(r"\s+(Jr\.?|Sr\.?|II|III|IV|V)$")
 YDS = re.compile(r" for (-?\d+) yards?| for no gain")
@@ -64,6 +65,16 @@ def load(D):
             for g in G.values():
                 if g.get("w") != int(w_) or t_ not in (g["away"], g["home"]): continue
                 g["plays"] = [p for p in g["plays"] if not (p[1] == int(q_) and p[2] == int(mm) * 60 + int(ss) and p[4].strip().startswith(tx_.strip()))]
+    # Points the play text can't show, checked by hand against the official stats (week|team in the game|quarter|clock m:ss|start of
+    # the play text|who gets them|points|why): ESPN cut the text short, or wrote the wrong tackler
+    ad = os.path.join(D, "pbp_add.txt")
+    if os.path.exists(ad):
+        for l in open(ad):
+            if l.startswith("#") or l.count("|") < 6: continue
+            w_, t_, q_, c_, tx_, who_, pt_ = l.rstrip("\n").split("|")[:7]
+            mm, ss = (c_.split(":") + ["0"])[:2]
+            for g in G.values():
+                if g.get("w") == int(w_) and t_ in (g["away"], g["home"]): g.setdefault("_adds", []).append((int(q_), int(mm) * 60 + int(ss), tx_.strip(), who_, float(pt_)))
     return G
 
 def frac_of(period, clock):
@@ -134,6 +145,7 @@ def parse_game(g, cands, rank=None):
     run = defaultdict(float); times, fracs, cum, pas, info = [], [], [], [], []
     last_spot = (None, None); last_passer = {}                     # (offense, where the last play ended): the line of scrimmage for a dropped snap
     pa = {away: 0, home: 0}                      # points each defense has allowed
+    ex_ = {away: 0, home: 0}                     # of those, scored by the other team's defense or special teams: not the defense's fault
     for p in plays:
         r0 = dict(run)
         wc, per, clk, typ, txt, asc, hsc, ofid = p[:8]; tov = p[8] if len(p) > 8 else 0
@@ -143,6 +155,19 @@ def parse_game(g, cands, rank=None):
         if re.search(r"the play was REVERSED\.", txt):                # a replay reversal: ESPN writes the original call, then the real one
             txt = re.split(r"the play was REVERSED\.\s*", txt, 1)[1] or txt
         off = g["tid"].get(str(ofid)); dfn = home if off == away else away if off == home else None
+        # Forced fumbles, from the play as ESPN wrote it (before any rewrite below folds an own recovery into a run): 1 to the team
+        # that didn't have the ball for every "FUMBLES (tackler)", whoever recovers. The ball changes hands at each recovery by the other team.
+        if "FUMBLES" in txt and "No Play" not in txt and typ != "Penalty" and off in (away, home):
+            sf_ = re.search(r"PENALTY on ([A-Z]{2,3})-.{0,80}?enforced in End Zone, SAFETY", txt)
+            ps_ = dfn if ((re.search(r"\b(kicks|punts)\b", txt) and typ != "Sack") or -1 < txt.find("INTERCEPTED") < txt.find("FUMBLES")) else off      # a pick, then a fumble on the return: the defense had it
+            if not (sf_ and TCODE.get(sf_.group(1), sf_.group(1)) == ps_):
+                fz_ = list(re.finditer(r"FUMBLES(?: \(([^)]*)\))?", txt)); d0_ = off if (re.search(r"\b(kicks|punts)\b", txt) and typ != "Sack") else dfn      # the defense at the snap, or the kicking team
+                for n_, f_ in enumerate(fz_):
+                    ot_ = home if ps_ == away else away if ps_ == home else None
+                    # only the team on defense (or covering the kick) at the snap: the old offense stripping it back on a return isn't a defense stat
+                    if ot_ and ot_ == d0_ and f_.group(1) is not None and not f_.group(1).startswith("Aborted"): run[ot_] += 1
+                    rm_ = re.search(r"(?:RECOVERED|recovered) by ([A-Z]{2,3})-", txt[f_.end():fz_[n_ + 1].start() if n_ + 1 < len(fz_) else len(txt)])
+                    if rm_ and TCODE.get(rm_.group(1), rm_.group(1)) in (away, home): ps_ = TCODE.get(rm_.group(1), rm_.group(1))
         om_ = re.search(r"FUMBLES[^.]*?(?:recovered|RECOVERED) by ([A-Z]{2,3})-[A-Za-z'\.\- ]+? at (?:[A-Z]{2,3} )?\d+\.\s+(\S.*)$", txt)
         if om_ and off and TCODE.get(om_.group(1), om_.group(1)) == off and " pass " in om_.group(2):
             txt = om_.group(2)                     # a botched snap the offense fell on, then a pass: the pass is the play
@@ -155,6 +180,8 @@ def parse_game(g, cands, rank=None):
         if rt_:          # a return touchdown in ESPN's summary form: who took it back, plus the kick after (and, on a pick-six, the passer threw it)
             ret_ = key_of(rt_.group(1)); qb_ = last_passer.get(off) if "Interception" in rt_.group(3) else None
             txt = (f"{qb_} pass INTERCEPTED by {ret_}. " if qb_ else "") + f"{ret_} for {rt_.group(2)} yards, TOUCHDOWN." + _xtra(rt_.group(4))
+            typ = {"Interception Return": "Interception Return Touchdown", "Punt Return": "Punt Return Touchdown", "Kickoff Return": "Kickoff Return Touchdown",
+                   "Blocked Punt Return": "Blocked Punt Touchdown", "Fumble Recovery": "Fumble Recovery (Own) Touchdown"}.get(rt_.group(3), "Fumble Return Touchdown")   # "Fumble Recovery": the offense fell on its own fumble in the end zone      # ESPN's own label on these is sometimes wrong ("Fumble Recovery (Own)" on a pick-six)
         # A fumble his own team falls on, then someone else carries it on: the last man to run it gets the yards from the line of
         # scrimmage to where he was stopped (the official way to credit it); the man who fumbled keeps what he'd gained before it.
         ow2_ = re.search(r"FUMBLES(?: \([^)]*\))?(?: at (?:[A-Z]{2,3} )?\d+)?, recovered by ([A-Z]{2,3})-\S+ at [^.]*?\d+\.\s+(.*)$", txt)
@@ -283,7 +310,7 @@ def parse_game(g, cands, rank=None):
             for k_, (pos_, v) in enumerate(ch):
                 who_ = ru if k_ == 0 else next((h[1] for h in hits if abs(h[0] - pos_) <= 1), None)
                 if who_: run[who_] += v * 0.1 + (6 if td and k_ == len(ch) - 1 else 0)
-        elif typ in ("Pass Interception Return", "Interception Return Touchdown"):
+        elif typ in ("Pass Interception Return", "Interception Return Touchdown") or ("INTERCEPTED" in txt and "No Play" not in txt and typ != "Penalty"):      # a pick ESPN filed under the fumble that followed it
             pm_i = re.search(r" pass ", txt)            # the pick is the passer's: the name before " pass ", never the man it was meant for (or snapped to)
             cut_i = 0
             for m_ in re.finditer(r"reported in as eligible\.\s*|Direct snap to [^.]*\.[A-Za-z'\-]*\.?\s*", txt): cut_i = m_.end()
@@ -291,15 +318,15 @@ def parse_game(g, cands, rank=None):
             if qb_i: run[qb_i] += -2
             if dfn: run[dfn] += 2 + (6 if td else 0)
         elif typ in ("Sack",) and dfn:
-            run[dfn] += 1
-        elif typ == "Safety" and dfn:
+            if "No Play" not in txt: run[dfn] += 1             # a sack wiped out by a defensive foul doesn't count
+        elif typ == "Safety" and dfn and "NULLIFIED" not in txt and "No Play" not in txt:
             run[dfn] += 2 + (1 if "sacked" in txt else 0)
         elif typ == "Field Goal Good" and names:
             m = FGD.search(txt); d_ = int(m.group(1)) if m else 30
             run[names[0]] += 2 + 0.1 * max(0, d_ - 30)
-        elif typ in ("Field Goal Missed", "Blocked Field Goal") and names:
-            run[names[0]] += -1
-            if typ == "Blocked Field Goal" and dfn: run[dfn] += 1
+        elif typ in ("Field Goal Missed", "Blocked Field Goal"):
+            if names: run[names[0]] += -1
+            if typ == "Blocked Field Goal" and dfn: run[dfn] += 1             # the block counts for the defense whether or not the kicker is anyone's
         if "extra point is GOOD" in txt or "extra point is No Good" in txt or "extra point is BLOCKED" in txt:
             m = re.search(r"([A-Z][A-Za-z'\-\. ]{1,25}) extra point is (GOOD|No Good|BLOCKED)", txt)
             kk = next((h[1] for h in hits if m and h[0] >= m.start() - 1 and h[0] <= m.end()), None)
@@ -311,12 +338,17 @@ def parse_game(g, cands, rank=None):
             else: h2 = h2[:1]
             for x in dict.fromkeys(h2): run[x] += 2
         lost = False
-        if "FUMBLES" in txt and typ not in ("Penalty",):
+        mf_ = re.search(r"MUFFS catch,(?: touched at [^,]*,)? RECOVERED by ([A-Z]{2,3})-", txt)
+        if mf_ and "No Play" not in txt and "FUMBLES" not in txt:      # a muffed kick the kicking team falls on: a special teams recovery (1), and a TD if they take it in
+            rcm_ = TCODE.get(mf_.group(1), mf_.group(1))
+            if rcm_ in (away, home) and rcm_ == off:
+                run[rcm_] += 1 + (6 if td_all else 0); lost = True
+        if "FUMBLES" in txt and typ not in ("Penalty",) and "No Play" not in txt:
             # Every fumble on the play, in order (a play can change hands twice). The team with the ball is the offense, or on a
             # kickoff or punt the return team; a fumble is lost when the other team recovers, and the ball is then theirs.
             # Scrimmage: recovery 2, forced 1. Kicks and punts: special teams recovery 1, forced 1. The fumbler is charged 2.
             kick_ = bool(re.search(r"\b(kicks|punts)\b", txt)) and typ not in ("Sack",)
-            poss = (dfn if kick_ else off)
+            poss = (dfn if (kick_ or -1 < txt.find("INTERCEPTED") < txt.find("FUMBLES")) else off)
             if poss is None and hits: poss = hits[0][2]
             fz = list(re.finditer(r"FUMBLES(?: \(([^)]*)\))?", txt)); last_rec = None
             saf_ = re.search(r"PENALTY on ([A-Z]{2,3})-.{0,80}?enforced in End Zone, SAFETY", txt)
@@ -331,14 +363,19 @@ def parse_game(g, cands, rank=None):
                     if fb: run[fb] += -2
                     lost = True; continue
                 oth_ = (home if poss == away else away if poss == home else None)
-                if oth_ and fm_.group(1) is not None and not fm_.group(1).startswith("Aborted"): run[oth_] += 1      # forced fumble, whoever recovers
+                # (forced fumbles are counted above, from the play as written)
                 if rec is not None and poss is not None and rec != poss and rec in (away, home):
                     fb = fumbler(txt, [h for h in hits if h[2] == poss], fm_.start())
                     if fb: run[fb] += -2
                     run[rec] += (1 if kick_ and n_ == 0 else 2); lost = True; poss = rec; last_rec = rec
             if lost and td_all and last_rec and last_rec == poss: run[last_rec] += 6                      # the recovering team took it in
+        if dfn and re.match(r"\s*Team Safety", txt): run[dfn] += 2              # the offense gave up a safety on purpose (ESPN's summary line)
+        if re.search(r"Defensive (?:PAT|2pt|Two-Point) Conversion", txt) or typ == "Defensive 2pt Conversion":      # the defense took back a try for 2
+            up2_ = [t_ for t_, d_ in ((away, asc - pa[home]), (home, hsc - pa[away])) if d_ > 0]
+            sc2_ = up2_[0] if len(up2_) == 1 else dfn
+            if sc2_: run[sc2_] += 2
         # the rest of the league's defense / special teams rules
-        if dfn and "sacked" in txt.split("TWO-POINT")[0] and typ not in ("Sack", "Safety"): run[dfn] += 1          # a sack logged under another play type (a sack fumble)
+        if dfn and "sacked" in txt.split("TWO-POINT")[0] and typ not in ("Sack", "Safety") and "No Play" not in txt: run[dfn] += 1          # a sack logged under another play type (a sack fumble)
         if dfn and (typ.startswith("Blocked") or "extra point is BLOCKED" in txt or re.search(r"[Pp]unt is BLOCKED", txt)) and typ != "Blocked Field Goal":
             run[dfn] += 1                                                                  # blocked punt or extra point (field goals above)
         if typ in ("Kickoff Return Touchdown", "Punt Return Touchdown", "Blocked Punt Touchdown") or (typ.endswith("Return Touchdown") and "Interception" not in typ and not tov and not lost):
@@ -346,8 +383,21 @@ def parse_game(g, cands, rank=None):
             if scr: run[scr] += 6
         # a defense's points-allowed bonus is settled at the final, so it isn't counted mid-game: it rides in with the anchor,
         # spread over the game clock, instead of showing up as +10 at kickoff
+        # points scored by the other team's defense or special teams (a return TD, a safety, a defensive two-point return) don't
+        # count against this team's defense: the Sleeper rule. Found by the kind of play, not the scoreboard, which ESPN sometimes posts a row late.
+        up_ = [t_ for t_, d_ in ((away, asc - pa[home]), (home, hsc - pa[away])) if d_ > 0]
+        xk_ = None
+        kk_ = bool(re.search(r"\b(kicks|punts|punt is BLOCKED)\b", txt))
+        if ((not kk_ and (typ in XTD_ or (td_all and re.search(r"INTERCEPTED", txt)))) or (lost and td_all)) and "No Play" not in txt: xk_ = 6      # a fumble on a kick taken in by the kicking team counts too
+        elif (typ == "Safety" or re.search(r"\bSAFETY\b|Team Safety", txt)) and "No Play" not in txt and "NULLIFIED" not in txt: xk_ = 2
+        if xk_:
+            sc_ = up_[0] if len(up_) == 1 else (off if (xk_ == 2 and re.search(r"INTERCEPTED|RECOVERED by", txt)) else dfn)
+            if sc_ in (away, home): ex_[home if sc_ == away else away] += xk_
+            if __import__("os").environ.get("EXDBG"): print("EXCL", g.get("w"), sc_, xk_, typ, up_, "|", txt[:110])
         pa[home] = asc; pa[away] = hsc                     # points each defense has allowed so far
-        times.append(wc); fracs.append(frac_of(per, clk)); cum.append(dict(run)); pas.append(dict(pa)); info.append((per, clk, txt, asc, hsc, {k: round(v - r0.get(k, 0.0), 2) for k, v in run.items() if abs(v - r0.get(k, 0.0)) > 1e-9}))
+        for q_, c_, tx_, who_, pt_ in g.get("_adds", []):
+            if q_ == per and c_ == clk and (p[4] or "").strip().startswith(tx_): run[who_] += pt_
+        times.append(wc); fracs.append(frac_of(per, clk)); cum.append(dict(run)); pas.append({**pa, **{t_ + "#d": pa[t_] - ex_[t_] for t_ in pa}}); info.append((per, clk, txt, asc, hsc, {k: round(v - r0.get(k, 0.0), 2) for k, v in run.items() if abs(v - r0.get(k, 0.0)) > 1e-9}))
     # ESPN sometimes leads a game with stray rows stamped at kickoff but carrying a later game clock (halftime, end of game).
     # Drop any row whose clock is ahead of a later row's: the clock only moves forward.
     # Keep the longest run of rows where the clock never goes backward (stray rows at the start or end fall out).
@@ -416,7 +466,7 @@ def game_paths(G, w, actual, team_of, name_of, pos_of, extra=(), rank=None):
         for pid in ids:
             seq = [c.get(pid, 0.0) for c in cum]
             if pid in actual and g.get("final"):          # anchor: what the plays miss of his real final goes onto his own plays
-                miss = actual[pid] - seq[-1] - (tier(pas[-1].get(pid, 0)) if not pid.isdigit() else 0)   # a defense's final bonus is added live, below
+                miss = actual[pid] - seq[-1] - (tier(pas[-1].get(pid + "#d", pas[-1].get(pid, 0))) if not pid.isdigit() else 0)   # a defense's final bonus is added live, below
                 if abs(miss) > 1e-9:
                     steps = [abs(seq[0])] + [abs(seq[k] - seq[k - 1]) for k in range(1, len(seq))]; tot_ = sum(steps)
                     if tot_ > 1e-9:                       # in proportion to each of his plays, so the line only moves when he does something
@@ -425,7 +475,7 @@ def game_paths(G, w, actual, team_of, name_of, pos_of, extra=(), rank=None):
                         seq = out_
                     else: seq = seq[:-1] + [seq[-1] + miss]          # no plays found for him: it all lands at the final whistle
             paths[pid] = seq
-        for t_ in (g["away"], g["home"]): paths[("pa", t_)] = [x.get(t_, 0) for x in pas]
+        for t_ in (g["away"], g["home"]): paths[("pa", t_)] = [x.get(t_, 0) for x in pas]; paths[("pad", t_)] = [x.get(t_ + "#d", x.get(t_, 0)) for x in pas]
         paths[("opp", g["away"])] = g["home"]; paths[("opp", g["home"])] = g["away"]
         paths[("info",)] = g.get("_info") or []; paths[("game",)] = (g["away"], g["home"])
         rec = (times, fracs, paths, g.get("final"))
@@ -491,8 +541,8 @@ def wp_timeline(sides, paths, kick, cv, corr, pos_of):
             if not pid.isdigit() and ("pa", pid) in pp:     # a defense: its points-allowed bonus is the expected one at the final, from the real score and time left
                 global E0
                 if E0 is None: E0 = exp_tier(0, 0.0)
-                et = exp_tier(pp[("pa", pid)][k], f)
-                mu += cur + et + (pj - E0) * left; var += (cv.get(pos_of(pid), 0.6) * pj) ** 2 * left; lk += cur + tier(pp[("pa", pid)][k])
+                et = exp_tier(pp[("pad", pid)][k], f)
+                mu += cur + et + (pj - E0) * left; var += (cv.get(pos_of(pid), 0.6) * pj) ** 2 * left; lk += cur + tier(pp[("pad", pid)][k])
             else:
                 o = pp.get(("opp", t)); mg = (pp[("pa", o)][k] - pp[("pa", t)][k]) if o else 0
                 m = script_mult(pos_of(pid), mg, f)
@@ -502,7 +552,7 @@ def wp_timeline(sides, paths, kick, cv, corr, pos_of):
         pp = paths[t][2]
         if k is None: return float(tier(0)) if not pid.isdigit() and ("pa", pid) in pp else 0.0
         v = pp.get(pid, [0.0] * (k + 1))[k]
-        if not pid.isdigit() and ("pa", pid) in pp: v += tier(pp[("pa", pid)][k])
+        if not pid.isdigit() and ("pa", pid) in pp: v += tier(pp[("pad", pid)][k])
         return v
     gid = lambda t: (paths[t][2].get(("game",)) or id(paths[t][2])) if t in paths else t     # the NFL game a team is in
     out = []; prev = None; ev = []; seen_k = {}
@@ -524,7 +574,7 @@ def wp_timeline(sides, paths, kick, cv, corr, pos_of):
                             if tt not in paths or gid(tt) != gid(t): continue
                             d = dl.get(pid, 0.0)                               # what this play itself was worth to him
                             if I is inf[k] and not pid.isdigit() and ("pa", pid) in pp and before is not None:
-                                d += tier(pp[("pa", pid)][k]) - tier(pp[("pa", pid)][before])
+                                d += tier(pp[("pad", pid)][k]) - tier(pp[("pad", pid)][before])
                             if abs(d) > 1e-6: who.append((pid, sd, round(d, 2), tt))
                     if who: ev.append(dict(t=t, q=q, c=clk, txt=txt, aw=aw, hm=hm, asc=asc, hsc=hsc, who=who))
         if j + 1 < len(tl) and tl[j + 1][0] == tm and gid(tl[j + 1][1]) == gid(t): continue   # the same play (same game, same second): one point
