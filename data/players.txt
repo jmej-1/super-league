@@ -979,7 +979,7 @@
 8155|Breece Hall|RB|NYJ||4|
 8157|Bailey Zappe|QB|||4|
 8160|Kenny Pickett|QB|CAR||4|
-8161|Malik Willis|QB|MIA||4|
+8161|Malik Willis|QB|MIA|Questionable|4|
 8162|Sam Howell|QB|DAL||4|
 8167|Christian Watson|WR|GB||4|
 8168|Skyy Moore|WR|GB|Questionable|4|
