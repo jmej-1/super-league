@@ -975,7 +975,7 @@
 8148|Jameson Williams|WR|DET||4|
 8150|Kyren Williams|RB|LAR||4|
 8151|Kenneth Walker III|RB|KC||4|
-8154|Brian Robinson Jr.|RB|ATL|IR|4|
+8154|Brian Robinson Jr.|RB|ATL||4|
 8155|Breece Hall|RB|NYJ||4|
 8157|Bailey Zappe|QB|||4|
 8160|Kenny Pickett|QB|CAR||4|
@@ -1580,7 +1580,7 @@
 11626|Xavier Legette|WR|CAR|IR|2|
 11627|Troy Franklin|WR|DEN||2|
 11628|Marvin Harrison Jr.|WR|HOU||2|
-11629|Devontez Walker|WR|BAL|Out|2|
+11629|Devontez Walker|WR|BAL|IR|2|
 11630|Roman Wilson|WR|PIT||2|
 11631|Brian Thomas Jr.|WR|JAX||2|
 11632|Malik Nabers|WR|NYG||2|
@@ -2650,7 +2650,7 @@
 13706|Aaron Hall|DT|CAR||0|
 13709|Isaia Glass|OL|||0|
 13711|Jayden Loving|DT|CHI||0|
-13712|Hayden Large|TE|CHI|IR|0|
+13712|Hayden Large|TE|CHI|Questionable|0|
 13713|KC Eziomume|DB|CHI||0|
 13714|Caden Barnett|OG|CHI||0|
 13715|Beau Gardner|LS|CHI||0|
