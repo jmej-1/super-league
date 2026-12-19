@@ -7893,6 +7893,7 @@ class Site:
 
     def next_lede(s_, w, a, b, pa, live):
         """A game not yet final, in a sentence or two: who meets whom and in what round, who's favored (and by how much)."""
+        if live: return ""                # a game under way has the live scoreboard: no sentence needed
         s = s_.s; wl_ = s_.wlab(w); rd_ = s_.plab(w, a, b) if getattr(s_, "plab", None) and w > s.L["regular_season_weeks"] else ""
         where_ = (f'the {rd_}' if rd_ in ("Wild Card", "Championship") else "the semifinals" if rd_ == "Semifinal" else f'the {rd_} game' if rd_ else E(wl_))
         fav_, p_ = (a, pa) if pa >= 0.5 else (b, 1 - pa)
