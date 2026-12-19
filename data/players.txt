@@ -341,7 +341,7 @@
 4718|Dare Ogunbowale|RB|||9|
 4771|Greg Van Roten|OG|NE||14|OG,OL
 4848|Christian Kuntz|LS|PIT||9|LB,LS
-4866|Saquon Barkley|RB|PHI||8|
+4866|Saquon Barkley|RB|PHI|Out|8|
 4881|Lamar Jackson|QB|BAL|IR|8|
 4892|Baker Mayfield|QB|TB||8|
 4943|Sam Darnold|QB|SEA||8|
