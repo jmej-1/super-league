@@ -757,7 +757,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 @media(min-width:761px){.pwtop:not(.twtop){align-items:stretch}.pwtop:not(.twtop)>:nth-child(2){align-self:start}.pwtop:not(.twtop)>section:first-child{display:flex;flex-direction:column}}
 .pform{flex:1 1 auto;display:flex;flex-direction:column;min-height:170px;margin-top:22px;padding:14px 16px 12px;border:1px solid var(--rule);border-radius:10px;background:#fff}
 .pform .pfh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:800 14px var(--disp);margin-bottom:10px}.pform .pfh small{font:500 12px var(--body);color:var(--mute)}
-.pform .pfc{position:relative;flex:1 1 auto;min-height:110px}.pform .pfa{position:absolute;right:0;transform:translateY(50%);padding:1px 5px;border-radius:3px;background:#fff;border:1px solid #E8D9A0;font:700 9.5px/1.3 var(--body);color:#8A6D12;pointer-events:none;z-index:1}.pform .pfv{position:absolute;transform:translateX(-50%);margin-top:3px;font:600 9.5px/1 var(--body);color:#fff;pointer-events:none;white-space:nowrap}.pform .pfv.lt{color:#3a4252}.pform .pfv.out{margin:0 0 2px;color:var(--mute)}.pform .pfy{position:relative;height:16px;margin-top:4px;border-top:1px solid var(--rule)}.pform .pfy span{position:absolute;top:3px;text-align:center;font:600 11px var(--body);color:var(--mute)}.pform .pfy span.sep{border-left:1px solid var(--rule)}@media(max-width:640px){.pform .pfv{font-size:8px}}.pform svg{position:absolute;inset:0;width:100%;height:100%}
+.pform .pfc{position:relative;flex:1 1 auto;min-height:110px}.pform .pfa{position:absolute;right:0;transform:translateY(50%);padding:1px 5px;border-radius:3px;background:#fff;border:1px solid #E8D9A0;font:700 9.5px/1.3 var(--body);color:#8A6D12;pointer-events:none;z-index:1}.sstrip{margin:8px 0 26px}.sstrip h2{margin:0 0 4px}.sstrip .intro{margin:0 0 10px}.ssk{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;font-size:13px}.ssk span{padding:4px 10px;border-radius:999px;background:#EEF1F5;color:#3a4252}.ssk .n{background:#F6E4E1;color:#8C2F24}.ssk .v{background:#E1F0E7;color:#1E5E3A}.ssc{background:#fff;border:1px solid #E3E7EE;border-radius:10px;padding:8px 6px}.ssc{overflow-x:auto}.ssc svg{display:block;width:100%;min-width:620px;height:auto}.ssc .zn{fill:#F6E4E1;opacity:.7}.ssc .zw{fill:#E1F0E7;opacity:.8}.ssc .ax{stroke:#9AA5B5;stroke-width:1}.ssc .mk{stroke:#0B1F44;stroke-width:1;stroke-dasharray:3 3}.ssc circle.w{fill:#1E7B4A}.ssc circle.l{fill:#B03A2E}.ssc .tk{font:600 11px var(--body);fill:#7A8496;text-anchor:middle}.ssf{font-size:13px;color:#3a4252;margin:8px 0 0}.ssf span{margin-right:10px;color:var(--mute)}.ssf i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}.ssf i.w{background:#1E7B4A}.ssf i.l{background:#B03A2E}.pform .pfv{position:absolute;transform:translateX(-50%);margin-top:3px;font:600 9.5px/1 var(--body);color:#fff;pointer-events:none;white-space:nowrap}.pform .pfv.lt{color:#3a4252}.pform .pfv.out{margin:0 0 2px;color:var(--mute)}.pform .pfy{position:relative;height:16px;margin-top:4px;border-top:1px solid var(--rule)}.pform .pfy span{position:absolute;top:3px;text-align:center;font:600 11px var(--body);color:var(--mute)}.pform .pfy span.sep{border-left:1px solid var(--rule)}@media(max-width:640px){.pform .pfv{font-size:8px}}.pform svg{position:absolute;inset:0;width:100%;height:100%}
 .pform .pfk{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:12px;color:var(--mute)}.pform .pfk i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
 .lgcd .mu{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;margin-top:10px;padding:8px 6px;border-radius:8px;background:#F4F6F9;text-decoration:none;color:var(--ink)}
 .lgcd .mu .t{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.lgcd .mu .im{width:30px;height:30px;background-size:cover;border-radius:50%}
@@ -4747,10 +4747,11 @@ class Site:
                 f'<div class="rfilt"><label><span class="sr">Whose records</span><select autocomplete="off" class="rscope">{opts}</select></label>'
                 f'<div class="rper" role="group" aria-label="Period"><button type="button" data-v="all" aria-pressed="true">All-time</button><button type="button" data-v="{yr}" aria-pressed="false">{yr}</button></div>'
                 f'<div class="rper rtyp" role="group" aria-label="Games"><button type="button" data-t="" aria-pressed="true">All games</button><button type="button" data-t="po" aria-pressed="false">Playoffs</button></div></div></div></div>')
+        ssc_ = s_.score_strip(pre)
         hero = (f'<section class="field rhero"><div class="wrap"><i class="brandlogo rbig" aria-hidden="true"></i><div><h1>Record Book</h1>'
                 f'<p class="lede">Super League, since {yr}</p></div></div></section>')
         P["records.html"] = page(f"Record Book, Super League", hero + ctrl +
-                                 f'<main class="book"><div class="wrap"><div class="rgroups"></div></div></main>'
+                                 f'<main class="book"><div class="wrap">{ssc_}<div class="rgroups"></div></div></main>'
                                  f'<script>var RMIN={_j.dumps(getattr(s_, "_rmin", {}), separators=(",", ":"))};</script>'
                                  f'<script type="application/json" class="rdata">{_j.dumps(RD, separators=(",", ":")).replace("</", "<\\/")}</script>{s_.footer(pre)}', pre, "records")
         dir_rows = "".join(f'<a href="{s_.turl(r, pre, True)}">{s_.logo(r, pre, "")}<b>{E(s_.M[r])}</b><small>{E(s_.TN(r))}</small></a>'
@@ -7355,6 +7356,42 @@ class Site:
                     if x not in pick: pick.append(x)
             if pick: res[p] = pick
         return res
+
+    def score_strip(s_, pre):
+        """Every score in league history on one line, win or loss. The lowest score that ever won and the highest that ever lost
+        split it into three zones: below one no team has won, above the other no team has lost, and in between it could go either way."""
+        s = s_.s; G_ = []
+        for w in sorted(s.G):
+            if w > s.last: continue
+            for a, b in s.G[w].get("pairs", []):
+                sa, sb = s.G[w]["scores"].get(a), s.G[w]["scores"].get(b)
+                if sa is None or sb is None or abs(sa - sb) < 1e-9: continue
+                G_ += [(sa, sa > sb, a, b, w), (sb, sb > sa, b, a, w)]
+        if len(G_) < 6: return ""
+        wins_ = [g for g in G_ if g[1]]; loss_ = [g for g in G_ if not g[1]]
+        lw_ = min(wins_, key=lambda g: g[0]); hl_ = max(loss_, key=lambda g: g[0])
+        lo_, hi_ = 10 * int(min(g[0] for g in G_) // 10), 10 * (int(max(g[0] for g in G_) // 10) + 1)
+        W_, H_, L_, R_ = 1000, 170, 10, 10; X = lambda v: L_ + (v - lo_) / (hi_ - lo_) * (W_ - L_ - R_)
+        # dots stacked in 2-point bins, wins on top of the line, losses below
+        bins_ = defaultdict(int); dots_ = []
+        for g in G_: bins_[(int(g[0] // 2), g[1])] += 1
+        mw_ = max([v for k, v in bins_.items() if k[1]] or [1]); ml_ = max([v for k, v in bins_.items() if not k[1]] or [1])
+        BY_ = 10 + mw_ * 7 + 4; H_ = BY_ + 4 + ml_ * 7 + 22; bins_ = defaultdict(int)       # as tall as the tallest stacks, no taller
+        for g in sorted(G_, key=lambda g: g[0]):
+            k_ = (int(g[0] // 2), g[1]); n_ = bins_[k_]; bins_[k_] += 1
+            cy_ = BY_ - 7 - n_ * 7 if g[1] else BY_ + 7 + n_ * 7
+            dots_.append(f'<circle cx="{X(g[0]):.1f}" cy="{cy_}" r="3.1" class="{"w" if g[1] else "l"}"><title>{E(s_.TN(g[2], g[4]))} {fp(g[0])} vs {E(s_.TN(g[3], g[4]))}, {"won" if g[1] else "lost"}, {E(s_.wlab(g[4]))}</title></circle>')
+        x1_, x2_ = X(lw_[0]), X(hl_[0]); ov_ = lw_[0] > hl_[0]
+        zones_ = (f'<rect x="{L_}" y="0" width="{max(0, x1_ - L_):.1f}" height="{H_}" class="zn"/>'
+                  f'<rect x="{x2_:.1f}" y="0" width="{max(0, W_ - R_ - x2_):.1f}" height="{H_}" class="zw"/>')
+        ticks_ = "".join(f'<text x="{X(v):.1f}" y="{H_ - 2}" class="tk">{v}</text>' for v in range(lo_, hi_ + 1, 10))
+        marks_ = (f'<line x1="{x1_:.1f}" x2="{x1_:.1f}" y1="0" y2="{H_ - 14}" class="mk"/><line x1="{x2_:.1f}" x2="{x2_:.1f}" y1="0" y2="{H_ - 14}" class="mk"/>')
+        nN_ = sum(1 for g in G_ if g[0] < lw_[0]); nW_ = sum(1 for g in G_ if g[0] > hl_[0]); nB_ = len(G_) - nN_ - nW_
+        who_ = lambda g: f'<a href="{pre}game/w{g[4]}-{min(g[2], g[3])}-{max(g[2], g[3])}.html">{E(s_.TN(g[2], g[4]))}, {E(s_.wlab(g[4]))}</a>'
+        return (f'<section class="sstrip"><h2>Every score</h2><p class="intro">All {len(G_)} scores in league history. Below {fp(lw_[0])} no team has ever won; above {fp(hl_[0])} no team has ever lost.</p>'
+                f'<div class="ssk"><span class="n"><b>Never won</b> under {fp(lw_[0])} ({nN_})</span><span class="b"><b>Either way</b> ({nB_})</span><span class="v"><b>Never lost</b> over {fp(hl_[0])} ({nW_})</span></div>'
+                f'<div class="ssc"><svg viewBox="0 0 {W_} {H_}" role="img" aria-label="Every score in league history, wins above the line and losses below">{zones_}<line x1="{L_}" x2="{W_ - R_}" y1="{BY_}" y2="{BY_}" class="ax"/>{marks_}{"".join(dots_)}{ticks_}</svg></div>'
+                f'<p class="ssf"><span><i class="w"></i>Win</span><span><i class="l"></i>Loss</span> Lowest score to win: <b>{fp(lw_[0])}</b>, {who_(lw_)}. Highest score in a loss: <b>{fp(hl_[0])}</b>, {who_(hl_)}.</p></section>')
 
     def player_slugs(s_):
         """Every player's own short address: superleague.website/purdy. The last name when no one else has it, else first-last;
