@@ -9213,21 +9213,21 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var WK_=[]; Object.keys(d.sea).sort().forEach(function(y){ (d.sea[y].w||[]).slice().sort(function(a,b){ return a[0]-b[0]; }).forEach(function(x){ if(x[8]===3||x[8]===4||x[3]==null||!x[13]) return; WK_.push([y,x]); }); });      // weeks he didn't play in the NFL (his bye, or not one snap) aren't bars; playing and scoring 0 stays
       if(WK_.length>=3){ var mxv=Math.max.apply(null,WK_.map(function(e){ return e[1][3]||0; }).concat([10])), n_=WK_.length, bwd=100/n_, st_=WK_.filter(function(e){ return e[1][2]&&e[1][3]!=null&&e[1][8]!==5; }), avg_=st_.length?st_.reduce(function(a,e){ return a+(e[1][3]||0); },0)/st_.length:null;
         // colored by the part of the season (unlike the season chart, which colors by started or bench): regular season, playoffs, consolation;
-        // a lighter shade when he sat on the bench (or his team had the playoff bye), gray when no one had him
-        var PH_={r:['#26395E','#A3AEC4'],p:['#C9A227','#E8D9A0'],c:['#4F7A73','#AFC9C3']};
+        // (the tooltip still says started, bench or not rostered)
+        var PH_={r:['#26395E'],p:['#C9A227'],c:['#4F7A73']};      // one color per part of the season; started, bench or unrostered all look the same here
         var ph_=function(e){ var x=e[1]; if(!(x[8]===5||x[8]===6)) return 'r'; if(x[8]===5) return 'p'; return ((d.sea[e[0]]||{}).pgr||[]).some(function(g){ return g[0]===x[0]&&String(g[1])===String(x[1]); })?'p':'c'; };
-        var PHS_={}; WK_.forEach(function(e){ if(e[1][1]) PHS_[ph_(e)]=1; });
-        var bars_=WK_.map(function(e,k){ var x=e[1], v=Math.max(0,x[3]||0), hh=v/mxv*92, col=!x[1]?'#D9DED6':PH_[ph_(e)][x[2]&&x[8]!==5?0:1];
+        var PHS_={}; WK_.forEach(function(e){ PHS_[ph_(e)]=1; });
+        var bars_=WK_.map(function(e,k){ var x=e[1], v=Math.max(0,x[3]||0), hh=v/mxv*92, col=PH_[ph_(e)][0];
           return '<rect x="'+(k*bwd+bwd*.16).toFixed(3)+'" y="'+(100-hh).toFixed(2)+'" width="'+(bwd*.68).toFixed(3)+'" height="'+Math.max(hh,.6).toFixed(2)+'" fill="'+col+'"><title>'+(Object.keys(d.sea).length>1?e[0]+' ':'')+'Week '+x[0]+': '+fpt(x[3]||0)+(x[2]?' (started)':x[1]?' (bench)':' (not rostered)')+(x[1]&&ph_(e)!=='r'?(ph_(e)==='p'?', playoffs':', consolation'):'')+'</title></rect>'; }).join('');
         var avl_=avg_!=null?'<line x1="0" x2="100" y1="'+(100-avg_/mxv*92).toFixed(2)+'" y2="'+(100-avg_/mxv*92).toFixed(2)+'" stroke="#C9A227" stroke-width="1" stroke-opacity=".7" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/>':'';
         // each bar's points, small, just inside its top (above it when the bar is too short to hold it); then the seasons along the bottom
         var lab_=WK_.map(function(e,k){ var x=e[1], v=Math.max(0,x[3]||0), hh=v/mxv*92, ins_=hh>=11;
-          return '<span class="pfv'+(ins_?'':' out')+(x[2]&&x[8]!==5&&ph_(e)!=='p'&&x[1]?'':' lt')+'" style="left:'+(k*bwd+bwd/2).toFixed(3)+'%;'+(ins_?'top:'+(100-hh).toFixed(2)+'%':'bottom:'+hh.toFixed(2)+'%')+'">'+(Math.round(v*10)/10)+'</span>'; }).join('');
+          return '<span class="pfv'+(ins_?'':' out')+(ph_(e)!=='p'?'':' lt')+'" style="left:'+(k*bwd+bwd/2).toFixed(3)+'%;'+(ins_?'top:'+(100-hh).toFixed(2)+'%':'bottom:'+hh.toFixed(2)+'%')+'">'+(Math.abs(v*10-Math.round(v*10))<1e-6?v.toFixed(1):v.toFixed(2))+'</span>'; }).join('');      // one decimal, two when the score has two
         var segs_=[]; WK_.forEach(function(e,k){ var L=segs_[segs_.length-1]; if(L&&L.y===e[0]) L.n++; else segs_.push({y:e[0],k:k,n:1}); });
         var yax_='<div class="pfy">'+segs_.map(function(g,j){ return '<span style="left:'+(g.k*bwd).toFixed(3)+'%;width:'+(g.n*bwd).toFixed(3)+'%"'+(j?' class="sep"':'')+'>'+g.y+'</span>'; }).join('')+'</div>';
         var pf_=document.createElement('div'); pf_.className='pform';
         pf_.innerHTML='<div class="pfh">Every week<small>'+n_+' weeks'+(avg_!=null?', '+fpt(avg_)+' per start':'')+'</small></div><div class="pfc"><svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Points every week">'+avl_+bars_+'</svg>'+lab_+'</div>'+yax_
-          +'<div class="pfk"><span><i style="background:#26395E"></i>Regular season</span>'+(PHS_.p?'<span><i style="background:#C9A227"></i>Playoffs</span>':'')+(PHS_.c?'<span><i style="background:#4F7A73"></i>Consolation</span>':'')+'<span><i style="background:#A3AEC4"></i>Lighter: bench</span><span><i style="background:#D9DED6"></i>Not rostered</span>'+(avg_!=null?'<span><i style="background:none;border-top:2px dotted #C9A227;height:0;vertical-align:3px"></i>Average start</span>':'')+'</div>';
+          +'<div class="pfk"><span><i style="background:#26395E"></i>Regular season</span>'+(PHS_.p?'<span><i style="background:#C9A227"></i>Playoffs</span>':'')+(PHS_.c?'<span><i style="background:#4F7A73"></i>Consolation</span>':'')+(avg_!=null?'<span><i style="background:none;border-top:2px dotted #C9A227;height:0;vertical-align:3px"></i>Average start</span>':'')+'</div>';
         secs[0].appendChild(pf_); } }
     var OPEN=/^(Where he ranks|Where they rank|By season|Season|Game log|Week by week)/;
     secs.slice(1).forEach(function(sec){ var h2=sec.firstElementChild, t=h2.textContent;
