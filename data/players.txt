@@ -1301,7 +1301,7 @@
 10883|Will McDonald IV|DE|NYJ||3|DL,LB
 10884|Broderick Jones|OL|DAL||3|
 10885|Lukas Van Ness|DL|GB||3|
-10886|Peter Skoronski|OL|TEN|IR|3|
+10886|Peter Skoronski|OL|TEN|Questionable|3|
 10887|Darnell Wright|OL|CHI||3|
 10888|Jalen Carter|DL|PHI||3|
 10889|Tyree Wilson|LB|NO||3|DL,LB
