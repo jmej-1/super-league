@@ -763,6 +763,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .lgcd .mu .t{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.lgcd .mu .im{width:30px;height:30px;background-size:cover;border-radius:50%}
 .lgcd .mu small{max-width:100%;font:600 11.5px/1.2 var(--body);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lgcd .mu em{font:800 11px var(--body);color:var(--mute);font-style:normal}
 .lgcd .mu:hover{background:#EDF0F5}
+.wlede{font-size:15.5px;line-height:1.6;margin:4px 0 16px;max-width:72ch}.wlede a{color:inherit;text-decoration:underline;text-decoration-color:rgba(0,0,0,.25)}
 .lgempty{color:var(--mute);font-style:italic;margin:4px 0}
 .awinfo h3{font:800 20px/1.1 var(--disp);margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--flag)}
 .awinfo dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0;font-size:14px;line-height:1.4}
@@ -1814,8 +1815,16 @@ class Site:
             sec_r = (f'<section><h2>Repeat winners</h2><ul class="awrep">' + "".join(f'<li>{lnk(lk[k])} <b>{wins[k]}x</b> <small>{", ".join(x for x in reversed(yrs) if hy[x] and hy[x][0]["name"] == k)}</small></li>' for k in rep) + '</ul></section>') if rep else ""
             rel = [a for a in next((L for g, L in s_.AW_GROUPS if aw in L), []) if a != aw and (a in H or a in D)]
             sec_rel = (f'<section class="awrel"><h2>Related awards</h2><div class="awrelc">' + "".join(f'<a href="{pre}award/{s_.aw_slug(a)}.html">{E(a)}</a>' for a in rel) + f'<a href="{pre}award/list-of-award-winners.html">Every winner</a><a href="{pre}awards.html" class="all">All awards</a></div></section>') if rel else ""
+            lead2_ = ""          # one plain sentence on who has won it, from the same numbers as the page
+            if yrs and hy[yrs[0]]:
+                r0n_ = hy[yrs[0]][0]["name"]; m0x_ = next((m for m in mg_ if m[1] == yrs[0]), None)
+                mt_ = ((f', ahead of {m0x_[3]["name"]} by {int(round(m0x_[0]))} vote{"" if int(round(m0x_[0])) == 1 else "s"}' if vote else f', ahead of {m0x_[3]["name"]} by {fmtm_(m0x_[0], m0x_[2]["val"])}') if m0x_ else "")
+                if mt_ and not vote and not re.search(r"[A-Za-z]", fmtm_(m0x_[0], m0x_[2]["val"])): mt_ = ""      # a bare number reads as nothing: only margins with a unit
+                wn_ = Counter(hy[x][0]["name"] for x in yrs if hy[x]); top_ = wn_.most_common(1)[0]
+                lead2_ = (f" The first one went to {r0n_} in {yrs[0]}{mt_}." if len(yrs) == 1 else
+                          f" {r0n_} won it in {yrs[0]}{mt_}." + (f" {top_[0]} has won it the most, {top_[1]} times." if top_[1] > 1 else ""))
             hero = (f'<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="{pre}awards.html">Awards</a>{(" / " + E(grp)) if grp else ""}</p>'
-                    f'<h1>{E(AWD(aw))}</h1><p class="awlede">{E(lede)}</p></div></section>')
+                    f'<h1>{E(AWD(aw))}</h1><p class="awlede">{E(lede + lead2_)}</p></div></section>')
             mr_ = {v_: k_ for k_, v_ in s_.M.items()}
             mcell = lambda m_: (f'<a href="{s_.turl(mr_[m_], pre)}">{E(m_)}</a>' if m_ in mr_ else E(m_))
             fin_y = [x for x in allY if not (live and x == cur)]
@@ -5314,13 +5323,30 @@ class Site:
         tinfo_ = (f'<h3>{E(M[r])}</h3>' + sec__("Super League", dl__(lg_rows)) 
                   + sec__("Streaks", dl__(sk_rows)) + sec__("Head to head", dl__(h2_rows)) + sec__("Roster", dl__(ro_rows))
                   + sec__("Awards and highlights", f'<ul class="chl">{aw_li}</ul>' if aw_li else ""))
+        # the lead: plain sentences from the same facts as the page, each clause only when it's true
+        tl_ = [f'{E(s_.TN(r))} is managed by {E(M[r])} and has played in the Super League since {min(seasons)}.']
+        if pp:
+            lg_ = [g for g in pp["games"] if g["done"] and g["lab"] in ("Wild Card", "Semifinal", "Championship")]; byq_ = any(g["lab"] == "Bye" for g in pp["games"])
+            c2_ = f'In {yr} they went {s_.rec_str(r)}'
+            if pp["title"]: c2_ += f' and won the title as the {ordn(pp["seed"])} seed'
+            elif pp["finish"]: c2_ += f', earned the {ordn(pp["seed"])} seed and finished {ordn(pp["finish"])}'
+            elif pp["playoffs"]:
+                c2_ += f', earning the {ordn(pp["seed"])} seed' + (" and a bye into the semifinals" if byq_ else "")
+                ko_ = next((g for g in lg_ if g["win"] is False), None)
+                if ko_: c2_ += f'; they went out in the {ko_["lab"].lower() if ko_["lab"] != "Wild Card" else "Wild Card round"}'
+                elif pp["nxt"] and pp["nxt"]["lab"] in ("Wild Card", "Semifinal", "Championship"): c2_ += f', and {"are playing" if pp["nxt"]["live"] else "play"} {E(M[pp["nxt"]["op"]])} in the {pp["nxt"]["lab"] if pp["nxt"]["lab"] != "Semifinal" else "semifinals"}'
+            else: c2_ += f' and missed the playoffs as the {ordn(pp["seed"])} seed'
+            tl_.append(c2_ + ".")
+        if ty_: tl_.append(f'They have won {len(ty_)} title{"" if len(ty_) == 1 else "s"} ({", ".join(ty_)}).')
+        if wsk_[0] >= 3: tl_.append(f'Their longest winning streak is {wsk_[0]} games, {wkr_(wsk_)}.')
+        tlede_ = f'<p class="wlede">{" ".join(tl_)}</p>'
         body = f"""<div class="tview" data-v="all">
 {hero_all}
 {chips("all")}
 <main class="wrap">
 <div class="tpanel" data-t="overview">
 <template class="tinfo">{tinfo_}</template>
-<section><h2>Career</h2>{fr}</section>
+<section><h2>Career</h2>{tlede_}{fr}</section>
 <section><h2>Seasons</h2>{byseason}</section>
 {s_.story_list(s_.stories_for(team=r)[:3], "")}
 </div>
@@ -7660,11 +7686,21 @@ class Site:
         extra = {r: [("outscored", f"{outsc(r)} of {n9}"), (f"of best possible ({fp(opt[r])})", shr(round(G["scores"][r], 2) / round(opt[r], 2) if opt[r] else 1))] for r in (a, b)}
         series = s_.series_html(w, a, b, pre)      # every other meeting this season, played or still to come
         mid = f'<span class="tag">Final</span><div style="margin-top:8px">by {fp(abs(sa - sb))}</div>'
+        # the lead: who won, the top scorer, and an upset when it was one (plain sentences from the box score)
+        lo_ = b if win == a else a; wl_ = s_.wlab(w)
+        gl_ = [f'{E(s_.TN(a, w))} and {E(s_.TN(b, w))} tied at {fp(sa)} in {E(wl_)}.' if abs(sa - sb) < 1e-9 else
+               f'{E(s_.TN(win, w))} beat {E(s_.TN(lo_, w))} {fp(max(sa, sb))} to {fp(min(sa, sb))} in {E(wl_)}.']
+        tops_ = sorted([x for x in LA + LB if x[1]], key=lambda x: -x[2])
+        if tops_: gl_.append(f'<a href="{pre}player/{tops_[0][1]}.html">{E(s.nm(tops_[0][1]))}</a> led all players with {fp(tops_[0][2])} points.')
+        if PA_ and PB_ and upset and abs(sa - sb) > 1e-9:
+            pw_ = pa if win == a else 1 - pa
+            gl_.append(f'It was an upset: {E(s_.TN(win, w))} had a {pct(pw_)} chance to win before kickoff.')
+        glede_ = f'<p class="wlede">{" ".join(gl_)}</p>'
         body = f"""<section class="field"><div class="wrap"><a class="back" href="../schedule.html#wk{w}">{E(s_.wlab(w))} schedule</a>
 {s_.board(w, a, b, pre, fp(sa), fp(sb), mid, True, extra)}</div></section>
 {s_.game_nav(w, a, b, pre)}
 <main class="wrap">
-{s_.story_block(w, a, b, pre, "main")}
+{glede_}
 {s_.pbanner(w, a, b)}{s_.corr_note(w, a, b, pre)}<section><h2>Box score</h2>{lu}</section>
 <div class="grid2"><section>{bench(a)}</section><section>{bench(b)}</section></div>
 {(lambda x_, y_: f'<section><h2>Start/sit <small>points each lineup decision gained or lost, judged from the pregame projections</small></h2><div class="grid2"><div>{x_}</div><div>{y_}</div></div><p class="note">Total: for every starter, his points minus who would likely have played instead, times the pregame chance of that swap, added up. Start: a player he put in the lineup, against who would likely have played instead. Sit: a player he left on the bench, against who he would likely have replaced.</p></section>' if x_ or y_ else "")(s_.ss_game(w, a), s_.ss_game(w, b))}
@@ -8949,6 +8985,30 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var mvY_=function(k){ return ys.filter(function(y){ return (!Y||y===Y)&&(k?((d.sea[y]||{}).s||[])[6]:((d.sea[y]||{}).g||[]).length); }).join(', '); };
     if(mvW_) LI_.push('<li>'+(mvW_>1?mvW_+'\u00d7 ':'')+'<a href="#/mvp">Weekly MVP</a> ('+mvY_(1)+')</li>'); if(mvG_) LI_.push('<li>'+(mvG_>1?mvG_+'\u00d7 ':'')+'<a href="#/mvp">Game MVP</a> ('+mvY_(0)+')</li>');
     var awH_=LI_.length?'<div class="aih">Awards and highlights</div><ul class="chl">'+LI_.join('')+'</ul>':'';
+    // the lead: a few plain sentences, built from the same facts as the page (no writing, every clause only when it's true)
+    (function(){ var PW={QB:'quarterback',RB:'running back',WR:'wide receiver',TE:'tight end',K:'kicker'}, nfl_=d.t&&NFLN[d.t];
+      var nm_=esc(d.n), out_=[], yy=Y||ys[ys.length-1], who_=function(r){ return '<a href="#/team/'+TM[r][1]+'">'+esc(TM[r][1])+'</a>'; };
+      var lst=function(L){ return L.length<2?L.join(''):L.slice(0,-1).join(', ')+' and '+L[L.length-1]; };
+      var cnt=function(n){ return n===1?'once':n===2?'twice':n+' times'; };
+      var DF=d.p==='DEF', He=DF?'It':'He', he=DF?'it':'he', his=DF?'its':'his';
+      out_.push(DF?nm_+' is the '+(nfl_?esc(nfl_)+' ':'')+'defense and special teams unit.':nm_+' is '+(PW[d.p]?(/^[aeiou]/.test(PW[d.p])?'an ':'a ')+PW[d.p]:'a player')+(nfl_?' for the '+esc(nfl_):'')+'.');
+      var drs_=(Y?[Y]:ys).map(function(y){ return [y,(d.sea[y]||{}).d]; }), dr1=drs_.filter(function(x){ return x[1]; });
+      var tms_=[]; CH_.forEach(function(c){ if(c.g&&tms_.indexOf(c.r)<0) tms_.push(c.r); });
+      var now_=d.o&&tms_.length&&String(tms_[tms_.length-1])===String(d.o), gone_=!d.o;
+      var s2='', by_=dr1.length?dr1[0][1][2]:(CH_.length?CH_[0].r:null);
+      if(dr1.length) s2=He+' was drafted '+dr1.map(function(x){ return x[1][0]+'.'+(x[1][1]<10?'0':'')+x[1][1]+' by '+who_(x[1][2])+' in '+x[0]; }).join(', and ');
+      else if(CH_.length){ var c0=CH_[0]; s2=He+' went undrafted'+(Y?' in '+Y:'')+' and was picked up by '+who_(c0.r)+' in Week '+(c0.w0%100||1)+(ys.length>1&&!Y?', '+Math.floor(c0.w0/100):''); }
+      if(s2&&tms_.length===1&&String(tms_[0])===String(by_)) s2+=now_?(Y?' and stayed all season':' and has never left'):(gone_?'. '+who_(tms_[0])+' later released '+(DF?'it':'him'):'');
+      else if(s2&&tms_.length===1) s2+='. '+He+' has played for '+who_(tms_[0]);
+      else if(s2&&tms_.length>1) s2+='. '+He+' has played for '+lst(tms_.map(who_));
+      if(s2) out_.push(s2+'.'); else if(!CH_.length) out_.push(He+' has never been on a Super League roster'+(Y?' in '+Y:'')+'.');
+      if(AO_.length){ var a0=AO_[0], an_=a0==='All-Super League Teams'?'named to the '+AB_[a0].join(' and ')+' All-Super League 1st Team':a0==='Champion'?'part of the '+AB_[a0].join(' and ')+' championship team':'the '+AB_[a0].join(' and ')+' '+(a0==='MVP'?'Most Valuable Player':a0==='Championship MVP'?'Championship Most Valuable Player':a0);
+        var more_=AWL_.length-AB_[a0].length; out_.push(He+' was '+an_+(more_?', one of '+AWL_.length+' awards '+he+' has won':'')+'.'); }
+      else if(mvW_) out_.push(He+' was a Weekly MVP '+cnt(mvW_)+'.');
+      var S_=d.sea[yy]||{}, st_=S_.s||[], sw=(S_.w||[]).filter(function(q){ return q[2]&&q[3]!=null&&[3,4,5,6].indexOf(q[8])<0; });
+      if(sw.length){ var tp=sw.filter(function(q){ return q[12]&&+String(q[12][0]).replace('T-','')===1; }).length;
+        out_.push('In '+yy+' '+he+' scored '+fpt(st_[1]||0)+' points in '+sw.length+' start'+(sw.length===1?'':'s')+(sw.length>1?' ('+fpt((st_[1]||0)/sw.length)+' per game)':'')+(tp?', and was the top-scoring '+d.p+' starter in the league '+cnt(tp):'')+'.'); }
+      var h2_=secs[0].querySelector('h2'); if(h2_&&out_.length) h2_.insertAdjacentHTML('afterend','<p class="wlede">'+out_.join(' ')+'</p>'); })();
     // his records, wiki style: each one he holds (the highs; the full table with the lows is further down the page)
     var RL_=[].map.call(el.querySelectorAll('.rhtab tbody tr.hi'),function(tr){ var c=tr.cells, a=c[0].querySelector('a'), k_=c[1]&&c[1].textContent; if(!a||c.length<5) return '';
       if(ys.length===1&&/career/i.test(k_)) return '';      // one season so far: his career records are the same as his season ones
