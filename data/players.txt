@@ -901,7 +901,7 @@
 7828|Noah Gray|TE|KC||5|
 7830|Shaun Wade|CB|PHI||5|
 7833|Isaiahh Loudermilk|DE|||5|
-7834|Jaylon Moore|OL|KC||5|OL,OT
+7834|Jaylon Moore|OL|KC|Questionable|5|OL,OT
 7835|Michael Carter II|CB|PHI||5|
 7836|Tony Fields II|LB|CHI|IR|5|
 7838|Larry Borom|OL|DET||5|OG,OL
