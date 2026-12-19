@@ -1,2 +1,3 @@
 # Plays the official stats don't count (checked by hand): week|team in the game|quarter|clock|start of the play text
 3|ARI|3|0:00|(Shotgun) J.Brissett pass short right to J.Love to SF 22
+2|KC|2|8:55|Kingsley Suamataia 10 Yd Pnlty

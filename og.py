@@ -270,7 +270,9 @@ class Cards:
             if i in own: bits.append(S.TN(own[i]))
             desc = ", ".join(b for b in bits if b) + "."
             img = f"team-{s_.M[own[i]].lower()}" if i in own else "home"
-            s.page(f"player-{i}", dd.get("n", "Player"), desc, img, f"/player/{i}")
+            sl_ = (S.player_slugs() or {}).get(i)
+            s.page(f"player-{i}", dd.get("n", "Player"), desc, img, f"/{sl_}" if sl_ else f"/player/{i}")
+            if sl_: s.page(f"p-{sl_}", dd.get("n", "Player"), desc, img, f"/{sl_}")
 
     def run(s):
         S = s.S; s_ = S.s; O = s.odds()

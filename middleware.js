@@ -29,7 +29,8 @@ export default async function middleware(req) {
   if (sl) {                                                            // a shared Stat Lab chart: its own title, words and picture
     try { return await statlabCard(url, decodeURIComponent(sl[1])); } catch (e) { /* fall back to the plain Stat Lab card */ }
   }
-  for (const k of [keyFor(url.pathname), 'home']) {
+  const seg_ = decodeURIComponent(url.pathname).replace(/\/+$/, '').toLowerCase().split('/')[1] || '';
+  for (const k of [keyFor(url.pathname), ...(seg_ ? [`p-${seg_}`] : []), 'home']) {       // p-: a player at his short address, /purdy
     const r = await fetch(new URL(`/og/${k}.html`, url));
     if (r.ok) return new Response(await r.text(), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
   }
