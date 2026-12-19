@@ -754,10 +754,10 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .lgcd .w{display:block}.lgcd .w .go{font-weight:800}.lgcd .w .vs{display:block;margin-top:3px;color:var(--mute);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lgcd .chips_{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.lgcd .chips_ span{font:700 12px var(--body);padding:3px 8px;border-radius:999px;background:#F1F3F7;color:#3D4A61}
 .lgcd .tx{font-weight:600}
-@media(min-width:761px){.pwtop:not(.twtop){align-items:stretch}.pwtop:not(.twtop)>section:first-child{display:flex;flex-direction:column}}
+@media(min-width:761px){.pwtop:not(.twtop){align-items:stretch}.pwtop:not(.twtop)>:nth-child(2){align-self:start}.pwtop:not(.twtop)>section:first-child{display:flex;flex-direction:column}}
 .pform{flex:1 1 auto;display:flex;flex-direction:column;min-height:170px;margin-top:22px;padding:14px 16px 12px;border:1px solid var(--rule);border-radius:10px;background:#fff}
 .pform .pfh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:800 14px var(--disp);margin-bottom:10px}.pform .pfh small{font:500 12px var(--body);color:var(--mute)}
-.pform .pfc{position:relative;flex:1 1 auto;min-height:110px}.pform svg{position:absolute;inset:0;width:100%;height:100%}
+.pform .pfc{position:relative;flex:1 1 auto;min-height:110px}.pform .pfv{position:absolute;transform:translateX(-50%);margin-top:3px;font:600 9.5px/1 var(--body);color:#fff;pointer-events:none;white-space:nowrap}.pform .pfv.lt{color:#3a4252}.pform .pfv.out{margin:0 0 2px;color:var(--mute)}.pform .pfy{position:relative;height:16px;margin-top:4px;border-top:1px solid var(--rule)}.pform .pfy span{position:absolute;top:3px;text-align:center;font:600 11px var(--body);color:var(--mute)}.pform .pfy span.sep{border-left:1px solid var(--rule)}@media(max-width:640px){.pform .pfv{font-size:8px}}.pform svg{position:absolute;inset:0;width:100%;height:100%}
 .pform .pfk{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:12px;color:var(--mute)}.pform .pfk i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
 .lgcd .mu{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;margin-top:10px;padding:8px 6px;border-radius:8px;background:#F4F6F9;text-decoration:none;color:var(--ink)}
 .lgcd .mu .t{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.lgcd .mu .im{width:30px;height:30px;background-size:cover;border-radius:50%}
@@ -1839,6 +1839,17 @@ class Site:
                 wn_ = Counter(hy[x][0]["name"] for x in yrs if hy[x]); top_ = wn_.most_common(1)[0]
                 lead2_ = (f" The first one went to {r0n_} in {yrs[0]}{mt_}." if len(yrs) == 1 else
                           f" {r0n_} won it in {yrs[0]}{mt_}." + (f" {nat_(top_[0])} has won it the most, {top_[1]} times." if top_[1] > 1 else ""))
+                if len(yrs) >= 2 and hy[yrs[1]]:            # a repeat: back to back (or more in a row), or a winner coming back after a gap
+                    w0_ = hy[yrs[0]][0]["name"]; run_ = 0
+                    for x in yrs:
+                        if hy[x] and hy[x][0]["name"] == w0_: run_ += 1
+                        else: break
+                    if run_ >= 2: lead2_ += f" That made it {['', '', 'two', 'three', 'four', 'five'][min(run_, 5)] if run_ <= 5 else run_} in a row" + (" for " + nat_(w0_) if nat_(w0_) != r0n_ else "") + "."
+                    elif wn_[w0_] >= 2: lead2_ += f" It was {r0n_}'s {ordn_(wn_[w0_])} time winning it."
+                    mgs_ = [m for m in mg_ if m[1] in yrs]
+                    if len(mgs_) >= 2 and m0x_ and not (not vote and not re.search(r"[A-Za-z]", fmtm_(m0x_[0], m0x_[2]["val"]))):
+                        if m0x_[0] == min(m[0] for m in mgs_): lead2_ += " It was the closest race the award has had."
+                        elif m0x_[0] == max(m[0] for m in mgs_): lead2_ += " It was the biggest winning margin the award has had."
             hero = (f'<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="{pre}awards.html">Awards</a>{(" / " + E(grp)) if grp else ""}</p>'
                     f'<h1>{E(AWD(aw))}</h1><p class="awlede">{E(lede + lead2_)}</p></div></section>')
             mr_ = {v_: k_ for k_, v_ in s_.M.items()}
@@ -5373,6 +5384,9 @@ class Site:
             cs_ += 1
         if res_ and cs_ >= 3 and res_[-1][1] in (0, 1) and not (res_[-1][1] == 0 and cs_ == wsk_[0] and wsk_[2] == res_[-1][0]):
             tl_.append(f'They {"won" if res_[-1][1] == 0 else "lost"} their last {cs_} regular-season games.')
+        if ns_ >= 2:            # once there's history: the whole run in one line, from the same numbers as the fact box
+            tl_.append(f'Across {ns_} seasons they are {rec_all} in the regular season ({wp_:.3f}'.replace("(0.", "(.") + f'), with {papp_} playoff appearance{"" if papp_ == 1 else "s"}'
+                       + (f' and {len(ty_)} title{"" if len(ty_) == 1 else "s"}' if ty_ else "") + '.')
         tlede_ = f'<p class="wlede">{" ".join(tl_)}</p>'
         body = f"""<div class="tview" data-v="all">
 {hero_all}
@@ -7763,6 +7777,27 @@ class Site:
             mgs_ = {frozenset(p_): abs(G["scores"][p_[0]] - G["scores"][p_[1]]) for p_ in prs_}; tot_ = {frozenset(p_): G["scores"][p_[0]] + G["scores"][p_[1]] for p_ in prs_}; me_ = frozenset((a, b))
             if me_ in mgs_ and mgs_[me_] == min(mgs_.values()): gl_.append(f'It was the closest game of {E(wl_)}.')
             elif me_ in tot_ and tot_[me_] == max(tot_.values()): gl_.append(f'It was the highest-scoring game of {E(wl_)}.')
+        try:                    # the loser's best possible lineup: would it have won?
+            if mg_ > 1e-9 and w in s.W and lo_ in s.W[w]:
+                dl_ = s.W[w][lo_]; opt_, _x = s.best([(i, s.pos(i), p) for i, p in dl_["S"] + dl_["B"] if i != "0"])
+                if opt_ > max(sa, sb) + 1e-9: gl_.append(f'{E(s_.TN(lo_, w))} left enough on the bench to win: its best possible lineup scored {fp(opt_)}.')
+        except Exception: pass
+        try:                    # league records this game set, that still stand
+            u0_ = f"game/w{w}-{min(a, b)}-{max(a, b)}.html"; LB_ = s_.rec_labels(); rl_ = []
+            for k_, L_ in ((s_.rd().get("L") or {}).get("all") or {}).items():
+                if not L_ or k_ not in LB_ or LB_[k_][0] != "team" or LB_[k_][1] != "Single game": continue
+                if any(e_[6] == u0_ for e_ in L_ if e_[8] == L_[0][8]): rl_.append(LB_[k_][2][0].lower() + LB_[k_][2][1:])
+            if rl_: gl_.append(f'It set the league record{"s" if len(rl_) > 1 else ""} for {(", ".join(rl_[:-1]) + " and " + rl_[-1]) if len(rl_) > 1 else rl_[0]}.')
+        except Exception: pass
+        try:                    # a team that locked something up (or was knocked out) the week of this game
+            CH_ = getattr(s, "chist", None) or {}
+            for t_ in (win, lo_):
+                ch_ = CH_.get(t_, {})
+                if ch_.get("top") == w: gl_.append(f'{E(s_.TN(t_, w))} clinched the No. 1 seed that week.')
+                elif ch_.get("bye") == w: gl_.append(f'{E(s_.TN(t_, w))} clinched a first-round bye that week.')
+                elif ch_.get("po") == w: gl_.append(f'{E(s_.TN(t_, w))} clinched a playoff spot that week.')
+                if ch_.get("out") == w: gl_.append(f'{E(s_.TN(t_, w))} was eliminated from playoff contention that week.')
+        except Exception: pass
         glede_ = f'<p class="wlede">{" ".join(gl_)}</p>'
         body = f"""<section class="field"><div class="wrap"><a class="back" href="../schedule.html#wk{w}">{E(s_.wlab(w))} schedule</a>
 {s_.board(w, a, b, pre, fp(sa), fp(sb), mid, True, extra)}</div></section>
@@ -9138,13 +9173,18 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       +(f.length?'<div class="aih">'+(Y?Y+' season':'Super League')+'</div>'+dl_(f):'')+wkH_+chH_+awH_;
     var top=document.createElement('div'); top.className='awtop pwtop'; main.insertBefore(top,secs[0]); top.appendChild(secs[0]); top.appendChild(box);
     if(!Y){         // beside a long fact box: every week he's been in the league as one quiet bar chart that grows to fill the space
-      var WK_=[]; Object.keys(d.sea).sort().forEach(function(y){ (d.sea[y].w||[]).slice().sort(function(a,b){ return a[0]-b[0]; }).forEach(function(x){ if(x[8]===3||x[8]===4) return; WK_.push([y,x]); }); });
+      var WK_=[]; Object.keys(d.sea).sort().forEach(function(y){ (d.sea[y].w||[]).slice().sort(function(a,b){ return a[0]-b[0]; }).forEach(function(x){ if(x[8]===3||x[8]===4||x[3]==null) return; WK_.push([y,x]); }); });      // weeks he didn't play in the NFL (bye, out) aren't bars
       if(WK_.length>=3){ var mxv=Math.max.apply(null,WK_.map(function(e){ return e[1][3]||0; }).concat([10])), n_=WK_.length, bwd=100/n_, st_=WK_.filter(function(e){ return e[1][2]&&e[1][3]!=null&&e[1][8]!==5; }), avg_=st_.length?st_.reduce(function(a,e){ return a+(e[1][3]||0); },0)/st_.length:null;
         var bars_=WK_.map(function(e,k){ var x=e[1], v=Math.max(0,x[3]||0), hh=v/mxv*92, col=x[8]===5?'#C3CEE3':x[2]?'#26395E':x[1]?'#9AA3B5':'#D9DED6';
           return '<rect x="'+(k*bwd+bwd*.16).toFixed(3)+'" y="'+(100-hh).toFixed(2)+'" width="'+(bwd*.68).toFixed(3)+'" height="'+Math.max(hh,.6).toFixed(2)+'" fill="'+col+'"><title>'+(Object.keys(d.sea).length>1?e[0]+' ':'')+'Week '+x[0]+': '+fpt(x[3]||0)+(x[2]?' (started)':x[1]?' (bench)':' (not rostered)')+'</title></rect>'; }).join('');
         var avl_=avg_!=null?'<line x1="0" x2="100" y1="'+(100-avg_/mxv*92).toFixed(2)+'" y2="'+(100-avg_/mxv*92).toFixed(2)+'" stroke="#D9B640" stroke-width="1.2" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>':'';
+        // each bar's points, small, just inside its top (above it when the bar is too short to hold it); then the seasons along the bottom
+        var lab_=WK_.map(function(e,k){ var x=e[1], v=Math.max(0,x[3]||0), hh=v/mxv*92, ins_=hh>=11;
+          return '<span class="pfv'+(ins_?'':' out')+(x[2]||x[8]===5?'':' lt')+'" style="left:'+(k*bwd+bwd/2).toFixed(3)+'%;'+(ins_?'top:'+(100-hh).toFixed(2)+'%':'bottom:'+hh.toFixed(2)+'%')+'">'+(Math.round(v*10)/10)+'</span>'; }).join('');
+        var segs_=[]; WK_.forEach(function(e,k){ var L=segs_[segs_.length-1]; if(L&&L.y===e[0]) L.n++; else segs_.push({y:e[0],k:k,n:1}); });
+        var yax_='<div class="pfy">'+segs_.map(function(g,j){ return '<span style="left:'+(g.k*bwd).toFixed(3)+'%;width:'+(g.n*bwd).toFixed(3)+'%"'+(j?' class="sep"':'')+'>'+g.y+'</span>'; }).join('')+'</div>';
         var pf_=document.createElement('div'); pf_.className='pform';
-        pf_.innerHTML='<div class="pfh">Every week<small>'+n_+' weeks'+(avg_!=null?', '+fpt(avg_)+' per start':'')+'</small></div><div class="pfc"><svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Points every week">'+bars_+avl_+'</svg></div>'
+        pf_.innerHTML='<div class="pfh">Every week<small>'+n_+' weeks'+(avg_!=null?', '+fpt(avg_)+' per start':'')+'</small></div><div class="pfc"><svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Points every week">'+bars_+avl_+'</svg>'+lab_+'</div>'+yax_
           +'<div class="pfk"><span><i style="background:var(--turf)"></i>Started</span><span><i style="background:#9AA3B5"></i>Bench</span><span><i style="background:#D9DED6"></i>Not rostered</span>'+(avg_!=null?'<span><i style="background:#D9B640;height:2px;vertical-align:3px"></i>Average start</span>':'')+'</div>';
         secs[0].appendChild(pf_); } }
     var OPEN=/^(Where he ranks|Where they rank|By season|Season|Game log|Week by week)/;
@@ -9521,7 +9561,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     function build(){ IDX=[];
       GR.forEach(function(g){ g[1].forEach(function(x){ IDX.push([x[1],'Page','#/'+x[0],'']); }); });
       Object.keys(TM).forEach(function(r){ IDX.push([TM[r][0],'Team, '+TM[r][1],'#/team/'+TM[r][1]+'/'+YR,'<i class="im lgs L'+r+'"></i>',TM[r][1]]); });
-      if(window.PD) Object.keys(PD).forEach(function(i){ var d=PD[i]; IDX.push([d.n,(d.p||'')+(d.t?', '+d.t:''),'#/player/'+i,'']); });
+      var onRo_=function(d){ return !!(d.o||Object.keys(d.sea||{}).some(function(y){ return ((d.sea[y]||{}).w||[]).some(function(x){ return x[1]; }); })); };      // never on anyone's roster for a game: findable on the Players page, not here
+      if(window.PD) Object.keys(PD).forEach(function(i){ var d=PD[i]; if(onRo_(d)) IDX.push([d.n,(d.p||'')+(d.t?', '+d.t:''),'#/player/'+i,'']); });
       if(window.PD) Object.keys(PD).forEach(function(i){ if((PAW[i]||[]).length||((window.PLG||{})[i]||[]).length) IDX.push([PD[i].n+' legacy','Awards, greatest games, biggest plays, records','#/player/'+i+'/legacy','']); });
       if(window.NFLN) Object.keys(NFLN).forEach(function(t){ IDX.push([NFLN[t],'NFL team','#/nfl/'+t,'',t]); });
       if(window.NWS) NWS.forEach(function(n){ IDX.push([n[0],'Story'+(n[2]?', Week '+n[2]:''),'#/news/'+n[1],'']); });
