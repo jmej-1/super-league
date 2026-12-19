@@ -9215,10 +9215,10 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var WK_=[]; Object.keys(d.sea).sort().forEach(function(y){ (d.sea[y].w||[]).slice().sort(function(a,b){ return a[0]-b[0]; }).forEach(function(x){ WK_.push([y,x]); }); });
       if(WK_.length>=3){
         var isMv2=function(L,x){ return (L||[]).some(function(m){ return m[0]===x[0]&&m[1]===x[1]; }); };
-        var mx2=Math.max.apply(null,WK_.map(function(e){ return e[1][3]||0; }).concat([10]))*1.12, bw2=46, Wd2=Math.max(640,WK_.length*bw2), Hd2=186, B2=Hd2-16, bars2='', anyG2=false, anyW2=false, anyB2=false;
+        var mx2=Math.max.apply(null,WK_.map(function(e){ return e[1][3]||0; }).concat([10]))*1.12, bw2=46, Wd2=Math.max(640,WK_.length*bw2), Hd2=176, B2=Hd2+2, bars2='', anyG2=false, anyW2=false, anyB2=false;
         bw2=Wd2/WK_.length;
         WK_.forEach(function(e,k){ var x=e[1], S_=d.sea[e[0]]||{}, v=Math.max(0,x[3]||0), hh=v/mx2*(B2-30), X=k*bw2+bw2*.18, gm_=x[2]&&isMv2(S_.g,x), wm_=isMv2(S_.m,x), tby_=x[8]===5,
-            col=x[2]?(gm_||wm_?'url(#mvg2)':'var(--turf)'):(tby_?'#C3CEE3':(x[1]?'#9AA3B5':'#D3DACF')), cx=(X+bw2*.32).toFixed(1), wl='<text x="'+cx+'" y="'+(B2-5)+'" text-anchor="middle" font-size="11" fill="var(--mute)">W'+x[0]+'</text>';
+            col=x[2]?(gm_||wm_?'url(#mvg2)':'var(--turf)'):(tby_?'#C3CEE3':(x[1]?'#9AA3B5':'#D3DACF')), cx=(X+bw2*.32).toFixed(1), wl='';      // no week numbers here: just the year under each season
           if(gm_) anyG2=true; if(wm_) anyW2=true; if(tby_) anyB2=true;
           if(x[7]!==1&&x[13]===0&&x[3]!=null){ bars2+='<rect x="'+(X-2).toFixed(1)+'" y="'+(B2-36)+'" width="'+(bw2*.64+4).toFixed(1)+'" height="16" rx="3" fill="#F3E8E6"/><text x="'+cx+'" y="'+(B2-24.5)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#9A3A2E">DNP</text>'+wl; return; }
           if(x[7]===1){ bars2+='<rect x="'+(X-2).toFixed(1)+'" y="'+(B2-36)+'" width="'+(bw2*.64+4).toFixed(1)+'" height="16" rx="3" fill="#E3E9F5"/><text x="'+cx+'" y="'+(B2-24.5)+'" text-anchor="middle" font-size="10" font-weight="700" fill="var(--turf)">BYE</text>'+wl; return; }
