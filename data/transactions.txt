@@ -273,6 +273,7 @@
 14|free_agent|complete|5|11729:5|13286:5|2026-12-09T19:13Z
 14|free_agent|complete|1|11603:1|12533:1|2026-12-09T17:00Z
 14|free_agent|complete|6|9480:6|13322:6|2026-12-09T08:18Z
+15|waiver|complete|1|12185:1|5119:1|2026-12-20T00:22Z
 15|free_agent|complete|1|5119:1|7042:1|2026-12-19T01:21Z
 15|free_agent|complete|2|12517:2|12185:2|2026-12-19T01:18Z
 15|free_agent|complete|3|KC:3|CHI:3|2026-12-18T00:51Z

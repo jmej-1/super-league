@@ -1338,7 +1338,7 @@
 10922|Wanya Morris|OL|IND||3|
 10923|Dorian Williams|LB|BUF||3|
 10924|Zacch Pickens|DL|ATL||3|
-10925|Byron Young|DL|PHI||3|
+10925|Byron Young|DL|PHI|Questionable|3|
 10926|Marte Mapu|DB|PIT||3|
 10927|Jordan Battle|DB|CIN||3|
 10930|Riley Moss|DB|DEN||3|
@@ -1676,7 +1676,7 @@
 11731|Malik Mustapha|DB|SF|IR|2|
 11732|Tory Taylor|P|CHI||2|
 11733|Mason McCormick|OL|PIT|IR|2|
-11734|Tyrice Knight|LB|SEA||2|
+11734|Tyrice Knight|LB|SEA|Questionable|2|
 11735|Tanor Bortolini|OL|IND||2|
 11736|Jordan Jefferson|DT|MIA||2|
 11737|Javon Foster|OL|CIN||2|
