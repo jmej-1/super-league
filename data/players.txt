@@ -1043,7 +1043,7 @@
 8303|Roger McCreary|DB|DET||4|
 8305|Montaric Brown|DB|JAX||4|
 8306|John Ridgeway III|DL|NO||4|
-8308|Derek Stingley Jr.|DB|HOU||4|
+8308|Derek Stingley Jr.|DB|HOU|Questionable|4|
 8309|Damone Clark|LB|DET|IR|4|
 8310|Cor'Dale Flott|DB|TEN||4|
 8311|Terrel Bernard|LB|BUF||4|
@@ -1223,7 +1223,7 @@
 8933|Tucker Addington|LS|MIA||4|
 9220|Evan Hull|RB|ARI||3|
 9221|Jahmyr Gibbs|RB|DET||3|
-9224|Chase Brown|RB|CIN||3|
+9224|Chase Brown|RB|CIN|Questionable|3|
 9225|Tank Bigsby|RB|PHI||3|
 9226|De'Von Achane|RB|MIA|IR|3|
 9227|Israel Abanikanda|RB|DAL||3|
@@ -1343,7 +1343,7 @@
 10924|Zacch Pickens|DL|ATL||3|
 10925|Byron Young|DL|PHI|Questionable|3|
 10926|Marte Mapu|DB|PIT||3|
-10927|Jordan Battle|DB|CIN||3|
+10927|Jordan Battle|DB|CIN|Questionable|3|
 10930|Riley Moss|DB|DEN||3|
 10932|Garrett Williams|DB|ARI||3|
 10933|DeMarvion Overshown|LB|DAL||3|
