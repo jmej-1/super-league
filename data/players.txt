@@ -2475,7 +2475,7 @@
 13464|Domonique Orange|DT|MIN||0|
 13465|Markel Bell|OT|PHI||0|
 13466|Keyron Crawford|DE|LV|IR|0|
-13467|Trey Zuhn III|OT|LV||0|
+13467|Trey Zuhn III|OT|LV|Questionable|0|
 13468|Chris McClellan|DT|GB||0|
 13469|Tacario Davis|CB|CIN||0|
 13470|Daylen Everette|CB|PIT||0|
