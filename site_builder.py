@@ -4032,7 +4032,9 @@ class Site:
                 for x in t["sides"]: ntr[x["r"]] += 1
             for t in s.tx:
                 if t["status"] == "complete" and t["type"] in ("waiver", "free_agent"): nmv[t["rosters"][0]] += 1
+            DS1_ = s_.diff_starters().get(yr, {})
             for r in s.R:
+                if r in DS1_: add("m_starters", len(DS1_[r]), str(len(DS1_[r])), r, [r], u=s_.turl(r, "") + "#lineups"); add("m_starterslo", -len(DS1_[r]), str(len(DS1_[r])), r, [r], u=s_.turl(r, "") + "#lineups")
                 add("m_trades", ntr[r], str(ntr[r]), r, [r], u=s_.turl(r, "") + f"#{yr}-moves")
                 add("m_moves", nmv[r], str(nmv[r]), r, [r], u=s_.turl(r, "") + f"#{yr}-moves")
                 if NSM_[r]: add("m_noshow", NSM_[r], str(NSM_[r]), r, [r], u=s_.turl(r, ""))
@@ -4119,7 +4121,7 @@ class Site:
                     while k0 < ng and rs_[k0][2] == want: k0 += 1
                     if k0: E_[key].append(dict(v=k0, e=[f"{k0}-0" if want else f"0-{k0}", r, "", 0, 0, yr, u, lab(rs_[0], rs_[k0 - 1]) + (", still going" if k0 == ng else ""), k0], rs={r}, y="all", only=None))
             # ---- manager all-time totals: each manager's seasons added up (rates averaged). Shown only in the All-time view.
-            for k in ("m_gm", "m_trader", "m_draft", "m_waiver", "m_dropcost", "m_eff", "m_treff", "m_wveff", "m_total", "l_eff", "l_bench", "l_over", "w_high", "w_low", "w_mvp", "m_trades", "m_moves", "m_allmv", "m_noshow", "m_ss", "m_sslo"):
+            for k in ("m_gm", "m_trader", "m_draft", "m_waiver", "m_dropcost", "m_eff", "m_treff", "m_wveff", "m_total", "l_eff", "l_bench", "l_over", "w_high", "w_low", "w_mvp", "m_trades", "m_moves", "m_allmv", "m_noshow", "m_ss", "m_sslo", "m_starters", "m_starterslo"):
                 by = defaultdict(list)
                 for e in E_.get(k, []): by[e["e"][1]].append(e)
                 for r, es in by.items():
@@ -5407,7 +5409,10 @@ class Site:
         sea_li = "".join(f'<li><a href="{tu}#{y}">{y}</a>: {s_.rec_str(r)}' + (f', {ordn(pp["seed"])} seed' if pp else "") + (f', {E(pp["status"])}' if pp and pp.get("status") else "") + '</li>' for y in sorted(seasons, reverse=True))
         sk_rows = [("Longest win streak", f"{wsk_[0]} ({wkr_(wsk_)})" if wsk_[0] else "0"), ("Longest losing streak", f"{lsk_[0]} ({wkr_(lsk_)})" if lsk_[0] else "0")]
         h2_rows = ([("Best against", f'<a href="{tu}#h2h">{E(M[best_o])}</a> ({h2s_(best_o)})')] if best_o else []) + ([("Worst against", f'<a href="{tu}#h2h">{E(M[worst_o])}</a> ({h2s_(worst_o)})')] if worst_o and worst_o != best_o else [])
+        DS_ = s_.diff_starters()
         ro_rows = [("Most starts", f'<a href="{pre}player/{ms_}.html">{E(s.nm(ms_))}</a> ({stc_[ms_]})' if ms_ else ""),
+                   ("Different starters", f"{len(stc_)}" + (f" ({len(DS_[yr][r])} in {yr})" if len(seasons) > 1 and r in DS_.get(yr, {}) else "")
+                    + (f", {ordn(1 + sum(1 for o in s.R if len(DS_.get(yr, {}).get(o, ())) > len(DS_.get(yr, {}).get(r, ()))))} most in {yr}" if DS_.get(yr) else "")),
                    ("Best draft pick", f'<a href="{pre}player/{bp_["id"]}.html">{E(s.nm(bp_["id"]))}</a> ({pk_(bp_)}, {wsum_.get(bp_["id"], 0):+.2f} WAR)' if bp_ and bp_["id"] in wsum_ else ""),
                    ("Trades", str(ntr_)), ("Pickups", str(nad_))]
         aw_li = "".join(f'<li>{(str(c_) + "&times; ") if c_ > 1 else ""}<a href="{awu_(a_)}">{E(AWD(a_))}</a> ({tally_y[a_]})</li>' for a_, c_ in sorted(tall_.items(), key=lambda kv: (rk_(kv[0]), -kv[1])))
@@ -7452,6 +7457,16 @@ class Site:
                 f'<div class="ssc"><svg viewBox="0 0 {W_} {H_}" role="img" aria-label="Every score in league history, wins above the line and losses below">{zones_}<line x1="{L_}" x2="{W_ - R_}" y1="{BY_}" y2="{BY_}" class="ax"/>{marks_}{"".join(dots_)}{ticks_}</svg></div>'
                 f'<p class="ssf"><span><i class="w"></i>Win</span><span><i class="l"></i>Loss</span> Lowest score to win: <b>{fp(lw_[0])}</b>, {who_(lw_)}. Highest score in a loss: <b>{fp(hl_[0])}</b>, {who_(hl_)}.</p></section>')
 
+    def diff_starters(s_):
+        """Every different player each team has started, by season: {year: {roster: set of player ids}} (playoffs and consolation included)."""
+        s = s_.s; out = defaultdict(lambda: defaultdict(set))
+        for w in s.weeks:
+            if w > s.last or w not in s.W: continue
+            for r, d in s.W[w].items():
+                for i, _p in d["S"]:
+                    if i and i != "0": out[str(s_.yr)][r].add(i)
+        return out
+
     def player_slugs(s_):
         """Every player's own short address: superleague.website/purdy. The last name when no one else has it, else first-last;
         a team, a page or another player with the same name never loses its address to it."""
@@ -9376,8 +9391,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       ['Season',[['py_pts','Most points'],['py_ptslo','Fewest points'],['py_ppg','Most points per game'],['py_ppglo','Fewest points per game'],['py_ptd','Most passing touchdowns'],['py_std','Most scrimmage touchdowns'],['py_pm','Best PAA'],['py_pmlo','Worst PAA'],['py_war','Most WAR'],['py_warlo','Fewest WAR'],['py_wpa','Most win probability added'],['py_cpa','Most championship probability added'],['py_poa','Most playoff probability added'],['py_gmvp','Most game MVPs'],['py_top','Most weeks as the #1 at his position'],['py_wins','Most wins'],['py_loss','Most losses'],['py_wpct','Best win %'],['py_wpctlo','Worst win %'],['py_wstreak','Longest win streak'],['py_lstreak','Longest losing streak'],['py_unbeat','Longest perfect start'],['py_winless','Longest winless start'],['py_luck','Best supporting cast'],['py_unluck','Worst supporting cast'],['py_gs','Most starts'],['py_noshow','Most no-show starts'],['py_ss','Best start/sit calls on a player'],['py_sslo','Worst start/sit calls on a player'],['py_ben','Most points on the bench'],['py_fa','Most points as a free agent'],['py_fawar','Most WAR as a free agent'],['py_benppg','Most points per week on the bench']]],
       ['Career',[['pc_pts','Most points'],['pc_ptslo','Fewest points'],['pc_ppg','Most points per game'],['pc_ppglo','Fewest points per game'],['pc_ptd','Most passing touchdowns'],['pc_std','Most scrimmage touchdowns'],['pc_pm','Best PAA'],['pc_pmlo','Worst PAA'],['pc_war','Most WAR'],['pc_warlo','Fewest WAR'],['pc_wpa','Most win probability added'],['pc_cpa','Most championship probability added'],['pc_poa','Most playoff probability added'],['pc_gmvp','Most game MVPs'],['pc_top','Most weeks as the #1 at his position'],['pc_wins','Most wins'],['pc_loss','Most losses'],['pc_wpct','Best win %'],['pc_wpctlo','Worst win %'],['pc_wstreak','Longest win streak'],['pc_lstreak','Longest losing streak'],['pc_unbeat','Longest perfect start'],['pc_winless','Longest winless start'],['pc_luck','Best supporting cast'],['pc_unluck','Worst supporting cast'],['pc_gs','Most starts'],['pc_noshow','Most no-show starts'],['pc_ss','Best start/sit calls on a player'],['pc_sslo','Worst start/sit calls on a player'],['pc_ben','Most points on the bench'],['pc_fa','Most points as a free agent'],['pc_fawar','Most WAR as a free agent'],['pc_benppg','Most points per week on the bench']],0,1]],
     mgr:[['Single move',[['m_pick','Best pickup'],['m_drop','Worst drop'],['m_besttrade','Most wins gained in a trade'],['m_heist','Most lopsided trade']]],['Single week',[['m_stbest','Best start'],['m_stworst','Worst start'],['m_sibest','Best sit'],['m_siworst','Worst sit'],['g_ss','Best start/sit week'],['g_sslo','Worst start/sit week'],['g_bench','Most points short of the best lineup']]],
-      ['Season',[['m_total','Most total wins added'],['m_gm','Best GM'],['m_eff','Most efficient GM'],['m_trader','Best trader'],['m_treff','Most efficient trader'],['m_trades','Most trades'],['m_waiver','Best waiver work'],['m_wveff','Most efficient waiver work'],['m_dropcost','Costliest drops'],['m_moves','Most waiver and free-agent moves'],['m_allmv','Most total moves'],['m_draft','Best draft'],['l_eff','Best lineup efficiency'],['l_bench','Most points short of the best lineup'],['m_ss','Best start/sit decisions'],['m_sslo','Worst start/sit decisions'],['l_over','Most points over projection'],['m_noshow','Most no-shows started'],['w_high','Most weekly high scores'],['w_low','Most weekly low scores'],['w_mvp','Most weekly MVPs']],1],
-      ['All-time',[['c_titles','Most championships'],['c_poapp','Most playoff appearances'],['f_pct','Best win %'],['c_m_total','Most total wins added'],['c_m_gm','Best GM'],['c_m_eff','Most efficient GM'],['c_m_trader','Best trader'],['c_m_treff','Most efficient trader'],['c_m_trades','Most trades'],['c_m_waiver','Best waiver work'],['c_m_wveff','Most efficient waiver work'],['c_m_dropcost','Costliest drops'],['c_m_moves','Most waiver and free-agent moves'],['c_m_allmv','Most total moves'],['c_m_draft','Best drafter'],['c_l_eff','Best lineup efficiency'],['c_l_bench','Most points short of the best lineup'],['c_m_ss','Best start/sit decisions'],['c_m_sslo','Worst start/sit decisions'],['c_l_over','Most points over projection'],['c_m_noshow','Most no-shows started'],['c_w_high','Most weekly high scores'],['c_w_low','Most weekly low scores'],['c_w_mvp','Most weekly MVPs']],1,1]]};
+      ['Season',[['m_total','Most total wins added'],['m_gm','Best GM'],['m_eff','Most efficient GM'],['m_trader','Best trader'],['m_treff','Most efficient trader'],['m_trades','Most trades'],['m_starters','Most different starters'],['m_starterslo','Fewest different starters'],['m_waiver','Best waiver work'],['m_wveff','Most efficient waiver work'],['m_dropcost','Costliest drops'],['m_moves','Most waiver and free-agent moves'],['m_allmv','Most total moves'],['m_draft','Best draft'],['l_eff','Best lineup efficiency'],['l_bench','Most points short of the best lineup'],['m_ss','Best start/sit decisions'],['m_sslo','Worst start/sit decisions'],['l_over','Most points over projection'],['m_noshow','Most no-shows started'],['w_high','Most weekly high scores'],['w_low','Most weekly low scores'],['w_mvp','Most weekly MVPs']],1],
+      ['All-time',[['c_titles','Most championships'],['c_poapp','Most playoff appearances'],['f_pct','Best win %'],['c_m_total','Most total wins added'],['c_m_gm','Best GM'],['c_m_eff','Most efficient GM'],['c_m_trader','Best trader'],['c_m_treff','Most efficient trader'],['c_m_starters','Most different starters'],['c_m_starterslo','Fewest different starters'],['c_m_trades','Most trades'],['c_m_waiver','Best waiver work'],['c_m_wveff','Most efficient waiver work'],['c_m_dropcost','Costliest drops'],['c_m_moves','Most waiver and free-agent moves'],['c_m_allmv','Most total moves'],['c_m_draft','Best drafter'],['c_l_eff','Best lineup efficiency'],['c_l_bench','Most points short of the best lineup'],['c_m_ss','Best start/sit decisions'],['c_m_sslo','Worst start/sit decisions'],['c_l_over','Most points over projection'],['c_m_noshow','Most no-shows started'],['c_w_high','Most weekly high scores'],['c_w_low','Most weekly low scores'],['c_w_mvp','Most weekly MVPs']],1,1]]};
   var OVER={g_blow:1,g_close:1,g_comb:1,g_upset:1,g_improb:1,g_down:1,g_excite:1,g_dull:1,g_flips:1,m_heist:1,g_blown:1,g_choke:1}, VSK=(window.VSK={g_blown:1,g_choke:1}), RBOOK='team', RPOS='ALL';
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[data-goto]'); if(!a) return; var id=a.getAttribute('data-goto');      // a link to a section further down a page
     var sv=a.getAttribute('data-sv');
