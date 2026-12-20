@@ -1153,7 +1153,7 @@
 8501|Nick Zakelj|OL|SF|IR|4|
 8502|Cade Mays|OL|DET|IR|4|
 8505|A.J. Arcuri|OT|BAL||4|
-8509|Elijah Hicks|DB|CHI||4|
+8509|Elijah Hicks|DB|CHI|Questionable|4|
 8510|Russ Yeast|DB|CIN||4|
 8511|Rasheed Walker|OL|CAR||4|
 8517|Rodney Thomas II|LB|SEA||4|DB,LB
