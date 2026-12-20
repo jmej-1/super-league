@@ -439,7 +439,7 @@
 5445|George Odum|DB|HOU||8|
 5454|Coleman Shelton|OL|LAR||8|
 5461|Trent Sieg|LS|DAL||8|
-5466|John Franklin-Myers|DT|TEN||8|DL,LB
+5466|John Franklin-Myers|DT|TEN|Questionable|8|DL,LB
 5493|Charvarius Ward|CB|IND||8|
 5519|Tavierre Thomas|DB|NYG|Out|8|
 5520|Jonathan Owens|DB|IND||8|
@@ -931,7 +931,7 @@
 7973|Foster Sarell|T|SF||5|
 7974|Nick McCloud|CB|||5|
 7979|Ryan Neuzil|OL|BAL||5|
-8000|Zayne Anderson|DB|MIA||5|DB,LB
+8000|Zayne Anderson|DB|MIA|Questionable|5|DB,LB
 8001|Malik Herring|DE|MIA||5|
 8002|Shane Buechele|QB|IND|Out|5|
 8004|Devon Key|DB|DEN||5|
