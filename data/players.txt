@@ -531,7 +531,7 @@
 6060|Sean Murphy-Bunting|CB|PIT|Out|7|
 6065|Cody Barton|LB|TEN||7|
 6083|Matt Gay|K|LV||7|
-6084|Hjalte Froholdt|G|ARI||7|OG,OL
+6084|Hjalte Froholdt|G|ARI|Questionable|7|OG,OL
 6093|Jake Bailey|P|ATL||7|
 6094|Sam Mustipher|OL|JAX|IR|7|
 6105|Joe Giles-Harris|LB|CIN||7|
