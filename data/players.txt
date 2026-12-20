@@ -882,7 +882,7 @@
 7774|Jimmy Morrissey|OL|DET||5|
 7777|Trey Smith|OL|KC||5|OG,OL
 7782|Isaiah McDuffie|LB|GB||5|
-7785|Cole Van Lanen|OL|JAX||5|OG,OL
+7785|Cole Van Lanen|OL|JAX|Questionable|5|OG,OL
 7787|Damar Hamlin|DB|BUF||5|
 7790|Stone Forsythe|T|CAR||5|OL,OT
 7796|Brandin Echols|CB|PIT||5|
@@ -1251,7 +1251,7 @@
 9505|Deuce Vaughn|RB|||3|
 9506|Sean Tucker|RB|TB||3|
 9508|Tyjae Spears|RB|TEN|IR|3|
-9509|Bijan Robinson|RB|ATL||3|
+9509|Bijan Robinson|RB|ATL|Questionable|3|
 9510|Lew Nichols|RB|PIT||3|
 9511|Keaton Mitchell|RB|LAC||3|
 9753|Zach Charbonnet|RB|SEA|Out|3|
