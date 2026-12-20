@@ -2387,7 +2387,7 @@
 13368|Jermod McCoy|DB|LV||0|
 13369|Brandon Cisse|DB|GB|Out|0|
 13370|Chris Johnson|DB|MIA|IR|0|
-13371|Dillon Thieneman|DB|CHI||0|
+13371|Dillon Thieneman|DB|CHI|Out|0|
 13372|R Mason Thomas|DL|KC||0|
 13373|Caden Curry|DL|IND|IR|0|
 13374|Kayden McDonald|DL|HOU||0|
