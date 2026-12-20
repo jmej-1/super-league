@@ -207,7 +207,7 @@
 3155|Laquon Treadwell|WR|IND||10|
 3159|Laremy Tunsil|OL|WAS|IR|10|OL,OT
 3160|Jalen Ramsey|CB|PIT||10|
-3161|Carson Wentz|QB|MIN||10|
+3161|Carson Wentz|QB|MIN|Out|10|
 3162|Ronnie Stanley|T|BAL||10|OL,OT
 3163|Jared Goff|QB|DET||10|
 3172|DeForest Buckner|DT|SF||10|
@@ -352,7 +352,7 @@
 4963|Minkah Fitzpatrick|DB|NYJ||8|
 4964|Denzel Ward|CB|CLE||8|
 4965|Marcus Davenport|DE|||8|
-4966|Mike McGlinchey|T|DEN||8|OL,OT
+4966|Mike McGlinchey|T|DEN|Questionable|8|OL,OT
 4967|Bradley Chubb|LB|BUF||8|DL,LB
 4968|Tremaine Edmunds|LB|NYG|IR|8|
 4969|Vita Vea|DT|TB||8|
@@ -467,7 +467,7 @@
 5847|Dexter Lawrence II|DT|CIN||7|
 5848|Marquise Brown|WR|||7|
 5849|Kyler Murray|QB|MIN||7|
-5850|Josh Jacobs|RB|GB||7|
+5850|Josh Jacobs|RB|GB|Questionable|7|
 5854|Drew Lock|QB|SEA|IR|7|
 5855|Garrett Bradbury|C|CHI||7|
 5857|Noah Fant|TE|NO||7|
