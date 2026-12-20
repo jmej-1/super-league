@@ -756,7 +756,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .lgcd .tx{font-weight:600}
 @media(min-width:761px){.pwtop:not(.twtop){align-items:stretch}.pwtop:not(.twtop)>:nth-child(2){align-self:start}.pwtop:not(.twtop)>section:first-child{display:flex;flex-direction:column}}
 .pform{flex:1 1 auto;display:flex;flex-direction:column;min-height:170px;margin-top:22px;padding:14px 16px 12px;border:1px solid var(--rule);border-radius:10px;background:#fff}
-.pform2{flex:0 0 auto}.pform2 .pf2w{overflow-x:auto}@media(max-width:700px){.pform2 svg.pf2s{min-width:var(--mw)}}.pform .pfh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:800 14px var(--disp);margin-bottom:10px}.pform .pfh small{font:500 12px var(--body);color:var(--mute)}
+.pform2{flex:0 0 auto}.pform2 .pf2w{overflow-x:auto}@media(max-width:700px){.pform2 svg.pf2s{min-width:var(--mw)}}.tmvhd h2{margin:0 0 10px}.tmvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.tmvc{display:grid;grid-template-columns:auto 1fr;grid-template-areas:'t t' 'l b' 'l s' 'l v';column-gap:10px;row-gap:1px;padding:12px 14px;background:#fff;border:1px solid #E3E7EE;border-top:3px solid #C9A227;border-radius:8px;color:inherit;text-decoration:none}.tmvc:hover{border-color:#C9A227}.tmvc .tmvt{grid-area:t;font:700 12px var(--body);color:var(--mute);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tmvc .tmvt small{margin-left:4px;font-weight:500}.tmvc i.nfl{grid-area:l;width:34px;height:34px;align-self:center}.tmvc b{grid-area:b;font:800 17px/1.15 var(--disp)}.tmvc>small{grid-area:s;font-size:12px;color:var(--mute)}.tmvc em{grid-area:v;font:800 15px var(--disp);font-style:normal;color:#8A6D12}.pform .pfh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:800 14px var(--disp);margin-bottom:10px}.pform .pfh small{font:500 12px var(--body);color:var(--mute)}
 .pform .pfc{position:relative;flex:1 1 auto;min-height:110px}.pform .pfa{position:absolute;right:0;transform:translateY(50%);padding:1px 5px;border-radius:3px;background:#fff;border:1px solid #E8D9A0;font:700 9.5px/1.3 var(--body);color:#8A6D12;pointer-events:none;z-index:1}.sstrip{margin:8px 0 26px}.sstrip h2{margin:0 0 4px}.sstrip .intro{margin:0 0 10px}.ssk{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;font-size:13px}.ssk span{padding:4px 10px;border-radius:999px;background:#EEF1F5;color:#3a4252}.ssk .n{background:#F6E4E1;color:#8C2F24}.ssk .v{background:#E1F0E7;color:#1E5E3A}.ssc{background:#fff;border:1px solid #E3E7EE;border-radius:10px;padding:8px 6px}.ssc{overflow-x:auto}.ssc svg{display:block;width:100%;min-width:620px;height:auto}.ssc .zn{fill:#F6E4E1;opacity:.7}.ssc .zw{fill:#E1F0E7;opacity:.8}.ssc .ax{stroke:#9AA5B5;stroke-width:1}.ssc .mk{stroke:#0B1F44;stroke-width:1;stroke-dasharray:3 3}.ssc circle.w{fill:#1E7B4A}.ssc circle.l{fill:#B03A2E}.ssc .tk{font:600 11px var(--body);fill:#7A8496;text-anchor:middle}.ssf{font-size:13px;color:#3a4252;margin:8px 0 0}.ssf span{margin-right:10px;color:var(--mute)}.ssf i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}.ssf i.w{background:#1E7B4A}.ssf i.l{background:#B03A2E}.pform .pfv{position:absolute;transform:translateX(-50%);margin-top:3px;font:600 9.5px/1 var(--body);color:#fff;pointer-events:none;white-space:nowrap}.pform .pfv.lt{color:#3a4252}.pform .pfv.out{margin:0 0 2px;color:var(--mute)}.pform .pfy{position:relative;height:16px;margin-top:4px;border-top:1px solid var(--rule)}.pform .pfy span{position:absolute;top:3px;text-align:center;font:600 11px var(--body);color:var(--mute)}.pform .pfy span.sep{border-left:1px solid var(--rule)}@media(max-width:640px){.pform .pfv{font-size:8px}}.pform svg{position:absolute;inset:0;width:100%;height:100%}
 .pform .pfk{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:12px;color:var(--mute)}.pform .pfk i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
 .lgcd .mu{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;margin-top:10px;padding:8px 6px;border-radius:8px;background:#F4F6F9;text-decoration:none;color:var(--ink)}
@@ -1424,7 +1424,7 @@ class Site:
     # Manager awards next, the all-around job (lineups) before the roster-building ones (GM, then trades, then waivers).
     # The draft and the moves follow in the order they happen in a season. Then the games. Last the ones nobody tries to win:
     # luck, good and bad, and the player whose benching cost the most.
-    AW_GROUPS = [("Player awards", ["MVP", "Championship MVP", "All-Super League Teams", "Rookie of the Year", "Sixth Man of the Year", "Most Efficient Player", "Undrafted Player of the Year", "Benchwarmer of the Year"]),
+    AW_GROUPS = [("Player awards", ["MVP", "Championship MVP", "All-Super League Teams", "Team MVP", "Rookie of the Year", "Sixth Man of the Year", "Most Efficient Player", "Undrafted Player of the Year", "Benchwarmer of the Year"]),
                  ("Manager awards", ["Manager of the Year", "GM of the Year", "Executive of the Year", "Waiver King of the Year"]),
                  ("Draft", ["Best Draft", "Steal of the Draft", "Bust of the Draft"]),
                  ("Moves", ["Heist of the Year", "Pickup of the Year", "Worst Drop of the Year"]),
@@ -1505,7 +1505,7 @@ class Site:
                     ids3 = {x["id"] for x in had}; more = [r for r in d["rows"] if r["id"] not in ids3][:7]
                     new += ["|".join([y, aw, str(k), r["id"], r["name"], r["sub"], r["val"], r["link"]]).replace("\n", " ") for k, r in enumerate(more, 4)]
                 continue
-            for k, r in enumerate(rows[:(len(rows) if aw == "All-Super League Teams" else 10)], 1):
+            for k, r in enumerate(rows[:(len(rows) if aw in ("All-Super League Teams", "Team MVP") else 10)], 1):
                 new.append("|".join([y, aw, str(k), r["id"], r["name"], r["sub"], r["val"], r["link"]]).replace("\n", " "))
         if new:
             hdr = "" if os.path.exists(path) else "# year|award|place|id|name|detail|value|link   (frozen when the season's awards were final; edit by hand only to fix an error)\n"
@@ -1517,7 +1517,7 @@ class Site:
 
     AW_MGR = {"Manager of the Year", "GM of the Year", "Executive of the Year", "Waiver King of the Year", "Luckiest Manager", "Unluckiest Manager", "Best Draft"}
     AW_MEASURE = {          # the infobox's "Measured by": what the award actually uses, in a few words
-        "MVP": "League vote, 3-2-1, of the top 10 in PAR", "Championship MVP": "PAA in the title game", "All-Super League Teams": "PAA at each lineup spot",
+        "MVP": "League vote, 3-2-1, of the top 10 in PAR", "Championship MVP": "PAA in the title game", "Team MVP": "WAR in his regular-season starts for the team", "All-Super League Teams": "PAA at each lineup spot",
         "Rookie of the Year": "PAR, NFL rookies only", "Sixth Man of the Year": "PAA, started half or fewer games", "Most Efficient Player": "PAA per start",
         "Undrafted Player of the Year": "PAR, undrafted players only", "Manager of the Year": "Start/sit calls vs projections",
         "GM of the Year": "Wins added via draft, trades, pickups", "Executive of the Year": "Wins added via trades", "Waiver King of the Year": "Wins added via pickups",
@@ -1527,14 +1527,14 @@ class Site:
         "Unluckiest Manager": "Actual wins under deserved wins", "Benchwarmer of the Year": "Wins he'd have added if started"}
 
     AW_UNIT = {          # the List of winners' number column, named for what the number is
-        "MVP": "Points", "Championship MVP": "PAA", "Rookie of the Year": "PAR", "Undrafted Player of the Year": "PAR", "Sixth Man of the Year": "PAA",
+        "MVP": "Points", "Championship MVP": "PAA", "Team MVP": "WAR", "Rookie of the Year": "PAR", "Undrafted Player of the Year": "PAR", "Sixth Man of the Year": "PAA",
         "Most Efficient Player": "PAA per start", "Benchwarmer of the Year": "Wins", "Manager of the Year": "Points gained", "GM of the Year": "Wins added",
         "Executive of the Year": "Wins added", "Waiver King of the Year": "Wins added", "Best Draft": "Draft grade", "Steal of the Draft": "Pick grade",
         "Bust of the Draft": "Pick grade", "Heist of the Year": "Wins gained", "Pickup of the Year": "Wins added", "Worst Drop of the Year": "Wins lost",
         "Game of the Year": "Excitement", "Comeback of the Year": "Low win chance", "Luckiest Manager": "Wins over deserved", "Unluckiest Manager": "Wins under deserved"}
 
     AW_SHORT = {          # only where the name doesn't already say it, and then what it measures
-        "Most Efficient Player": "PAA per start", "Sixth Man of the Year": "Started half or fewer games",
+        "Most Efficient Player": "PAA per start", "Sixth Man of the Year": "Started half or fewer games", "Team MVP": "Each team's best, by WAR",
         "Benchwarmer of the Year": "Wins he'd have added if started", "Manager of the Year": "Start/sit calls vs projections",
         "GM of the Year": "Wins via all moves, combined", "Executive of the Year": "Wins added via trades",
         "Waiver King of the Year": "Wins added via pickups", "Luckiest Manager": "Actual wins over deserved wins",
@@ -1543,6 +1543,7 @@ class Site:
     AW_LONG = {
         "MVP": "The league's most valuable player of the regular season. The ten best by points above replacement go to a vote of all ten managers: 3 points for a first-place vote, 2 for second, 1 for third.",
         "Championship MVP": "The best player in the title game, from the winning side, by points above average at his position.",
+        "Team MVP": "Every team's most valuable player of the regular season: the most wins above replacement in the games he started for that team. Ten winners a year, one per team.",
         "Rookie of the Year": "The best NFL rookie in Super League lineups, by points above replacement in the weeks he was started.",
         "Undrafted Player of the Year": "The best player nobody took in the draft: found on waivers or in free agency, judged by points above replacement in his starts.",
         "Most Efficient Player": "Points above the average starter at his position, per start. The player who did the most with every start he got.",
@@ -1653,6 +1654,8 @@ class Site:
             vote = aw == "MVP"
             if aw == "All-Super League Teams":
                 out[f"award/{s_.aw_slug(aw)}.html"] = s_.asl_page(aw, grp, lede, what, hy, yrs, d, live, cur, pre); continue
+            if aw == "Team MVP":
+                out[f"award/{s_.aw_slug(aw)}.html"] = s_.tmvp_page(aw, grp, lede, what, hy, yrs, d, live, cur, pre); continue
             # the big card: the latest winner, or this season's leader while it's still being decided
             if yrs and not live:
                 y0 = yrs[0]; R0 = hy[y0]; top = R0[0]
@@ -2012,6 +2015,42 @@ class Site:
             cards.append(f'<a class="aslc" style="grid-area:{area}" href="{pre}{r["link"]}"><span class="aslp">{E(sl)}</span>'
                          f'<b>{E(r["name"])}</b><small>{E(tm_)}</small><em>{E(r["val"])}</em></a>')
         return f'<div class="aslf {cls}">{f"<h3>{E(tag)}</h3>" if tag else ""}<div class="aslg">{"".join(cards)}</div></div>'
+
+    def tmvp_page(s_, aw, grp, lede, what, hy, yrs, d, live, cur, pre):
+        """Team MVP: ten winners a season, one per team, so a wall of ten cards rather than a race with a runner-up."""
+        s = s_.s
+        def nl_(r):
+            i_ = r["link"].split("/")[-1].split(".")[0]; t_ = i_ if not i_.isdigit() else (s.PL.get(i_, {}) or {}).get("team")
+            return f'<i class="nfl awsn N{t_}" role="img" aria-label="{t_}"></i>' if t_ in NFL_NICK else ""
+        def card(r):
+            pos_, rest_ = (r["sub"].split(", ", 1) + [""])[:2]
+            m_ = re.match(r"(.*) \((.*)\), (\d+) starts", rest_); tm_, mg_, st_ = (m_.groups() if m_ else (rest_, "", ""))
+            r_ = next((k for k, v in s_.M.items() if v == mg_), None)
+            if r_: tm_ = s_.TN(r_)          # the team's name (the saved line may carry only the manager's)
+            return (f'<a class="tmvc" href="{pre}{r["link"]}"><span class="tmvt">{E(tm_)}<small>{E(mg_)}</small></span>{nl_(r)}'
+                    f'<b>{E(r["name"].replace(" (R)", ""))}</b><small>{E(pos_)}{", " + st_ + " starts" if st_ else ""}</small><em>{E(r["val"])}</em></a>')
+        y0 = yrs[0] if yrs else cur; rows0 = (d.get("rows") if live or not yrs else hy[yrs[0]]) or []
+        main = (f'<div class="tmvhd"><h2>{E(y0)} Team MVPs</h2>' + ('<p class="awhint">If the regular season ended today.</p>' if live else "") + '</div>'
+                f'<div class="tmvg">{"".join(card(r) for r in rows0 if r["id"] != "0")}</div>')
+        sel = Counter(); lk = {}
+        for x in yrs:
+            for r in hy[x]:
+                if r["id"] != "0": sel[r["id"]] += 1; lk[r["id"]] = r
+        lnk = lambda r: f'<a href="{pre}{r["link"]}">{E(r["name"])}</a>'
+        facts = [("Measured by", E(s_.AW_MEASURE.get(aw, what))), ("Group", f'<a href="{pre}award/list-of-{s_.aw_slug(grp)}.html">{E(grp)}</a>' if grp else "-"),
+                 ("First awarded", str(min([int(x) for x in yrs] + [int(cur)]))), ("Winners each year", str(len(s.R)))]
+        if rows0: facts.append(("Most WAR", f'{lnk(rows0[0])} ({E(rows0[0]["val"])}, {y0})'))
+        mk = sorted(sel, key=lambda k: -sel[k])
+        if mk and sel[mk[0]] > 1: facts.append(("Most by a player", f"{lnk(lk[mk[0]])} ({sel[mk[0]]})"))
+        info = '<aside class="awinfo"><h3>' + E(AWD(aw)) + '</h3><dl>' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts) + '</dl></aside>'
+        past = [x for x in yrs if x != y0]
+        sec_p = (f'<section><h2>Past seasons</h2>' + "".join(f'<details class="awseas"><summary><span class="awsy">{x}</span></summary><div class="tmvg">{"".join(card(r) for r in hy[x] if r["id"] != "0")}</div></details>' for x in past) + '</section>') if past else ""
+        l2_ = (f" The first ones went out in {y0}; {rows0[0]['name'].replace(' (R)', '')} had the most WAR of the ten ({rows0[0]['val']})." if rows0 and len(yrs) <= 1 else
+               f" {rows0[0]['name'].replace(' (R)', '')} led the {y0} winners ({rows0[0]['val']})." if rows0 else "")
+        hero = (f'<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="{pre}awards.html">Awards</a>{(" / " + E(grp)) if grp else ""}</p>'
+                f'<h1>{E(AWD(aw))}</h1><p class="awlede">{E(lede + l2_)}</p></div></section>')
+        body = f'<main class="wrap awpg"><div class="asltop"><div class="aslmain">{main}</div>{info}</div>{sec_p}{s_.aw_navbox(pre, aw)}</main>'
+        return (aw, hero, body)
 
     def asl_page(s_, aw, grp, lede, what, hy, yrs, d, live, cur, pre):
         """All-Super League: each season's first and second team laid out as a lineup on a field."""
@@ -4371,6 +4410,20 @@ class Site:
             return out_
         s_._asl = asl_pick()
         s_.aw_add("All-Super League Teams", "The best player at every lineup spot by PAA, flex included. A first team and a second team.", s_._asl)
+        tmv_ = []; TMR2_ = {}
+        if s.last >= s.L.get("regular_season_weeks", 14):      # Team MVP: each team's most WAR in its regular-season starts, one winner per team
+            mw2_ = defaultdict(float); mg2_ = Counter()
+            for x in s_.starts_pm(s):
+                if x["w"] <= s.L.get("regular_season_weeks", 14): mw2_[(x["r"], x["i"])] += x["war"]; mg2_[(x["r"], x["i"])] += 1
+            for r_ in s.R:
+                c_ = [k for k in mw2_ if k[0] == r_]
+                if c_:
+                    k_ = max(c_, key=lambda k: mw2_[k])
+                    tmv_.append(dict(id=k_[1], name=s.nm(k_[1]), sub=f"{s.pos(k_[1])}, {s_.TN(r_)} ({s_.M[r_]}), {mg2_[k_]} starts", val=f"{mw2_[k_]:+.2f} WAR", link=f"player/{k_[1]}.html", _w=mw2_[k_], _r=r_))
+            tmv_.sort(key=lambda d_: -d_["_w"])
+            for d_ in tmv_: d_.pop("_w")
+            TMR2_ = {d_["id"]: d_.pop("_r") for d_ in tmv_}
+            s_.aw_add("Team MVP", "Each team's most wins above replacement in its regular-season starts.", tmv_)
         s_._paw = {}
         if s.last >= s.L.get("regular_season_weeks", 14):      # regular season over: the player awards are decided (MVP is a vote)
             def top_(pool, key):
@@ -4380,10 +4433,11 @@ class Site:
                     (max(bbp_, key=lambda k: bbp_[k]["pts"]) if bbp_ else None, "Benchwarmer of the Year"),
                     (eff[0] if eff else None, "Sixth Man of the Year"), (effp[0] if effp else None, "Most Efficient Player")]
             won_ += [(r_["id"], "All-Super League Teams") for r_ in s_._asl[:len(lu_)] if r_["id"] != "0"]
+            won_ += [(r_["id"], "Team MVP") for r_ in tmv_]
             vote_w = open(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")).read().split()[0].split("|")[0] if os.path.exists(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")) else ""
             if vote_w in s.PL: won_.insert(0, (vote_w, "MVP"))
             for i, lab in won_:
-                if i: s_._paw.setdefault(i, []).append([s_.yr, lab])
+                if i: s_._paw.setdefault(i, []).append([s_.yr, lab] + ([TMR2_.get(i)] if lab == "Team MVP" and TMR2_.get(i) else []))
         HH_ = s_.aw_hist()
         s_._pru = {}
         if HH_:          # frozen results win: every season's player awards, as saved
@@ -4402,6 +4456,11 @@ class Site:
                             if x_["id"] == "0": continue
                             if x_["place"] <= nlu_: s_._paw.setdefault(x_["id"], []).append([y_, aw_])
                             else: s_._pru.setdefault(x_["id"], []).append([y_, "All-Super League 2nd team", 2, (x_["val"] + " " + x_["sub"]).strip()])
+                        continue
+                    if aw_ == "Team MVP":          # one winner per team, all of them honors
+                        for x_ in rr_:
+                            mm_ = re.search(r"\(([^)]*)\), \d+ starts", x_["sub"]); rr2_ = next((k for k, v in s_.M.items() if mm_ and v == mm_.group(1)), None)
+                            if x_["id"] != "0": s_._paw.setdefault(x_["id"], []).append([y_, aw_] + ([rr2_] if rr2_ else []))
                         continue
                     if rr_ and aw_ == "Pickup of the Year":      # a pickup counts for the manager and the player both (a worst drop stays the manager's alone)
                         for x_ in rr_[:3]:
@@ -9187,7 +9246,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       if(!rsO.length&&!X0.length) out_[1]=He+' has never been on a Super League roster'+(Y?' in '+Y:'')+'.';
       // honors: the biggest first, repeat wins counted; Weekly MVPs when there's nothing bigger
       if(AO_.length){ var a0=AO_[0], yrs0=AB_[a0], k0=yrs0.length, nmA=a0==='MVP'?'Most Valuable Player':a0==='Championship MVP'?'Championship Most Valuable Player':a0;
-        var an_=a0==='Champion'?null:a0==='All-Super League Teams'?(k0>1?'named to the All-Super League 1st Team '+num(k0)+' times ('+yrs0.join(', ')+')':'named to the '+yrs0[0]+' All-Super League 1st Team'):(k0>1?'a '+k0+'-time '+nmA+' ('+yrs0.join(', ')+')':'the '+yrs0[0]+' '+nmA);
+        var tmR_=AWL_.filter(function(x){ return x[1]==='Team MVP'&&x[2]; });      // Team MVP: whose
+        var an_=a0==='Champion'?null:a0==='Team MVP'?(k0>1?'a '+k0+'-time Team MVP ('+tmR_.map(function(x){ return x[0]+', '+who_(x[2]); }).join('; ')+')':(tmR_.length?whos_(tmR_[0][2])+' '+yrs0[0]+' Team MVP':'the '+yrs0[0]+' Team MVP')):a0==='All-Super League Teams'?(k0>1?'named to the All-Super League 1st Team '+num(k0)+' times ('+yrs0.join(', ')+')':'named to the '+yrs0[0]+' All-Super League 1st Team'):(k0>1?'a '+k0+'-time '+nmA+' ('+yrs0.join(', ')+')':'the '+yrs0[0]+' '+nmA);
         if(a0==='Champion'){ var fw_=null; yrs0.forEach(function(y){ ((d.sea[y]||{}).w||[]).forEach(function(q){ if(q[8]===6&&q[1]&&(!fw_||q[0]>fw_[0])) fw_=[q[0],q[1],y]; }); });
           out_.push(He+' won the '+lst(yrs0)+' title'+(k0>1?'s':'')+(fw_?' with '+who_(fw_[1]):'')+'.'); if(AO_.length>1){ a0=AO_[1]; }
         }

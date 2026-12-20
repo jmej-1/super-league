@@ -19,3 +19,4 @@ Comeback of the Year|The lowest win chance a winner came back from.
 Game of the Year|The most exciting games, by excitement score.
 Luckiest Manager|Wins minus xWins: more wins than his scores deserved.
 Unluckiest Manager|Wins minus xWins: fewer wins than his scores deserved.
+Team MVP|Each team's most wins above replacement in its regular-season starts.

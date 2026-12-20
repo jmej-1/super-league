@@ -210,3 +210,13 @@
 2026|Unluckiest Manager|8|6|Baby Back Gibbs|Jason|+0.9 wins|team/Jason.html#2026
 2026|Unluckiest Manager|9|5|benbalshi|Ben|+1.0 wins|team/Ben.html#2026
 2026|Unluckiest Manager|10|7|HC13|Harrison|+1.9 wins|team/Harrison.html#2026
+2026|Team MVP|1|9221|Jahmyr Gibbs|RB, Baby Back Gibbs (Jason), 12 starts|+3.16 WAR|player/9221.html
+2026|Team MVP|2|4034|Christian McCaffrey|RB, HC13 (Harrison), 13 starts|+2.21 WAR|player/4034.html
+2026|Team MVP|3|7594|Chuba Hubbard|RB, Wooh sheisty (Zack), 10 starts|+2.16 WAR|player/7594.html
+2026|Team MVP|4|8138|James Cook|RB, Lamar-a-Lago Files (Nick), 13 starts|+1.96 WAR|player/8138.html
+2026|Team MVP|5|9509|Bijan Robinson|RB, JesseMej (Jesse), 13 starts|+1.87 WAR|player/9509.html
+2026|Team MVP|6|9488|Jaxon Smith-Njigba|WR, Chase That Bag (Thomas), 10 starts|+1.78 WAR|player/9488.html
+2026|Team MVP|7|11584|Bucky Irving|RB, Katz & Kriminal (Sammy), 13 starts|+1.76 WAR|player/11584.html
+2026|Team MVP|8|6786|CeeDee Lamb|WR, benbalshi (Ben), 10 starts|+1.27 WAR|player/6786.html
+2026|Team MVP|9|13345|Jonah Coleman (R)|RB, Winners of Oz (Hamish), 6 starts|+0.85 WAR|player/13345.html
+2026|Team MVP|10|8228|Jaylen Warren|RB, Brew & Bussy (Beck), 9 starts|+0.69 WAR|player/8228.html
