@@ -948,7 +948,7 @@
 8107|Nikola Kalinic|TE|CHI|IR|4|
 8110|Jake Ferguson|TE|DAL|Questionable|4|
 8111|Cade Otton|TE|TB||4|
-8112|Drake London|WR|ATL||4|
+8112|Drake London|WR|ATL|Questionable|4|
 8114|Erik Ezukanma|WR|PHI||4|
 8116|Pierre Strong Jr.|RB|PIT||4|
 8117|Jalen Tolbert|WR|MIA||4|
@@ -1296,7 +1296,7 @@
 10875|Myles Murphy|DL|CIN||3|DL,LB
 10876|Anton Harrison|OL|JAX|IR|3|
 10877|Mazi Smith|DL|GB||3|
-10878|Deonte Banks|DB|NYG||3|
+10878|Deonte Banks|DB|NYG|Questionable|3|
 10879|Calijah Kancey|DL|TB||3|
 10880|Jack Campbell|LB|DET|IR|3|
 10881|Christian Gonzalez|DB|NE||3|
@@ -2020,7 +2020,7 @@
 12622|Nohl Williams|CB|KC||1|
 12623|Ashton Gillotte|DE|KC||1|
 12624|Caleb Rogers|OL|LV||1|
-12625|Justin Walley|CB|IND||1|
+12625|Justin Walley|CB|IND|Questionable|1|
 12626|Jaylin Smith|CB|HOU||1|
 12627|Dylan Fairchild|OL|CIN||1|
 12628|Sai'vion Jones|DE|DEN|IR|1|
