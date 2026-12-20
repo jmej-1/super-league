@@ -157,7 +157,7 @@
 1553|John Jenkins|DT|BAL||13|
 1686|Tony Jefferson|DB|LAC||13|
 1721|Andrew DePaola|LS|MIN||14|
-1737|Case Keenum|QB|CHI||14|
+1737|Case Keenum|QB|CHI|Out|14|
 1785|James Winchester|LS|KC||13|
 1844|Tyler Ott|LS|WAS||12|
 1932|DaQuan Jones|DT|NE||12|
@@ -669,7 +669,7 @@
 6904|Jalen Hurts|QB|PHI|IR|6|
 6905|Matt Peart|T|DEN||6|OL,OT
 6911|Brandon Jones|DB|DEN||6|
-6918|Salvon Ahmed|RB|CHI||6|
+6918|Salvon Ahmed|RB|CHI|Out|6|
 6920|Isaiah Hodgins|WR|PIT||6|
 6921|Josh Uche|LB|MIA||6|DL,LB
 6922|Ezra Cleveland|G|JAX||6|
@@ -797,7 +797,7 @@
 7610|Trey Lance|QB|LAC|IR|5|
 7611|Rhamondre Stevenson|RB|NE||5|
 7626|Odafe Oweh|LB|WAS||5|DL,LB
-7627|Greg Rousseau|DE|BUF|Questionable|5|DL,LB
+7627|Greg Rousseau|DE|BUF|Out|5|DL,LB
 7628|Eric Stokes|CB|LV||5|
 7629|Payton Turner|DE|DET|IR|5|
 7630|Greg Newsome II|CB|NYG|IR|5|
@@ -1699,7 +1699,7 @@
 11756|Hunter Nourzad|OL|KC||2|
 11758|Sedrick Van Pran-Granger|OL|IND||2|
 11759|Javon Solomon|DE|BUF||2|
-11760|Austin Booker|DL|CHI|Questionable|2|
+11760|Austin Booker|DL|CHI|Out|2|
 11761|Tommy Eichenberg|LB|LV||2|
 11762|Anthony Gould|WR|IND||2|
 11763|Kitan Oladapo|DB|GB||2|
@@ -2004,7 +2004,7 @@
 12609|Fadil Diggs|DL|NO||1|
 12610|Princely Umanmielen|DL|CAR||1|
 12611|Lathan Ransom|DB|CAR||1|
-12612|T.J. Sanders|DL|BUF||1|
+12612|T.J. Sanders|DL|BUF|Out|1|
 12613|Tate Ratledge|OL|DET||1|
 12614|Shemar James|LB|DAL||1|
 12615|Omarr Norman-Lott|DT|KC|Questionable|1|
@@ -2416,7 +2416,7 @@
 13399|Genesis Smith|DB|LAC||0|
 13400|Justin Joly|TE|MIA||0|
 13401|Michael Trigg|TE|DAL||0|
-13402|Skyler Bell|WR|BUF||0|
+13402|Skyler Bell|WR|BUF|Out|0|
 13403|Jam Miller|RB|ATL||0|
 13405|Kaytron Allen|RB|MIA||0|
 13406|Kamari Ramsey|DB|HOU||0|
@@ -2509,13 +2509,13 @@
 13502|Febechi Nwaiwu|OL|HOU||0|
 13503|Kaleb Proctor|DT|ARI|IR|0|
 13504|Darrell Jackson Jr.|DT|NYJ||0|
-13505|Jude Bowry|OT|BUF||0|
+13505|Jude Bowry|OT|BUF|Out|0|
 13506|Zane Durant|DT|BUF|IR|0|
 13507|Enrique Cruz Jr.|OL|SF|Out|0|
 13508|Hezekiah Masses|CB|LV||0|
 13509|Lorenzo Styles|DB|NO||0|
 13510|Karon Prunty|DB|NE||0|
-13511|Jalon Kilgore|CB|BUF||0|
+13511|Jalon Kilgore|CB|BUF|Out|0|
 13512|Keyshaun Elliott|LB|CHI||0|
 13513|Charles Demmings|CB|MIN||0|
 13514|Chandler Rivers|CB|BAL||0|
@@ -2543,7 +2543,7 @@
 13537|Micah Morris|G|PHI||0|
 13538|DJ Campbell|G|MIA||0|
 13539|Anez Cooper|G|NYJ|IR|0|
-13540|Jordan van den Berg|DL|CHI||0|
+13540|Jordan van den Berg|DL|CHI|Out|0|
 13541|Lewis Bond|WR|HOU||0|
 13542|Namdi Obiazor|LB|NE||0|
 13543|Dametrious Crownover|OT|NE||0|
@@ -2650,7 +2650,7 @@
 13706|Aaron Hall|DT|CAR||0|
 13709|Isaia Glass|OL|||0|
 13711|Jayden Loving|DT|CHI||0|
-13712|Hayden Large|TE|CHI|Questionable|0|
+13712|Hayden Large|TE|CHI||0|
 13713|KC Eziomume|DB|CHI||0|
 13714|Caden Barnett|OG|CHI||0|
 13715|Beau Gardner|LS|CHI||0|
