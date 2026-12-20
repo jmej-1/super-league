@@ -159,6 +159,7 @@ td small{display:block;color:var(--mute);font-size:13px}
 .big{font:800 20px var(--disp)}
 table.pt{background:var(--paper);border-top:2px solid var(--ink)}
 tr.tstart td{border-top:2px solid var(--rule)}
+tr.trh{display:none}
 
 .stand tr.zb td.rk{box-shadow:inset 4px 0 0 var(--flag)} .stand tr.zp td.rk{box-shadow:inset 4px 0 0 var(--turf)}
 .stand td.rk{padding-left:14px}
@@ -889,7 +890,11 @@ CSS += """
 
 """
 CSS += """
-.gbt{display:inline-block;min-width:84px;text-align:center}.swg{display:block;font-size:11px;color:var(--mute);font-weight:500;white-space:nowrap}.nw{white-space:nowrap}.trm{display:none;font-size:13px;margin-top:4px;color:var(--mute)}@media(max-width:640px){.trtab{min-width:0!important}.trtab .trx{display:none}.trtab .trm{display:block}.trtab td.c,.trtab th.c,.trtab td.rk,.trtab th:first-child{display:none}.trtab td.r{white-space:nowrap}}details.how{margin:-4px 0 18px}details.how summary{cursor:pointer;font-weight:600;font-size:14px}@media(max-width:640px){.exctop .exmb{display:none!important}.exctop td,.exctop th{padding-left:6px;padding-right:6px}.exctop td:nth-child(3){font-size:12px;white-space:nowrap}}
+.gbt{display:inline-block;min-width:84px;text-align:center}.swg{display:block;font-size:11px;color:var(--mute);font-weight:500;white-space:nowrap}.nw{white-space:nowrap}.trm{display:none;font-size:13px;margin-top:4px;color:var(--mute)}@media(max-width:640px){.trtab{min-width:0!important}.trtab .trx{display:none}.trtab .trm{display:block}
+.trtab tr.trh{display:table-row}.trtab tr.trh td{background:var(--turf);color:#fff;font:700 15px var(--disp);letter-spacing:.02em;padding:9px 14px;border-radius:10px 10px 0 0;border-top:14px solid var(--paper,#EEF0F4)}
+.trtab tr.trh td span{float:right;font:600 13px var(--body);color:#C9D2E3}
+.trtab tr.trs td{border-top:1px solid var(--rule)}.trtab tr.trs td.trt{box-shadow:inset 3px 0 0 var(--turf)}
+.trtab tr.trs td:last-child{box-shadow:inset -3px 0 0 var(--turf)}.trtab tr.trl td{border-bottom:3px solid var(--turf)}.trtab td.c,.trtab th.c,.trtab td.rk,.trtab th:first-child{display:none}.trtab td.r{white-space:nowrap}}details.how{margin:-4px 0 18px}details.how summary{cursor:pointer;font-weight:600;font-size:14px}@media(max-width:640px){.exctop .exmb{display:none!important}.exctop td,.exctop th{padding-left:6px;padding-right:6px}.exctop td:nth-child(3){font-size:12px;white-space:nowrap}}
 """
 CSS += """
 /* trade analyzer */
@@ -4548,10 +4553,12 @@ class Site:
         trow = []; net = Counter()
         for t in s.trade_res:
             best_r = max(t["sides"], key=lambda x: x["pts"])["r"]
+            n_ = len(t["sides"])          # on a phone each trade gets its own header, its sides boxed together under it
+            trow.append(f'<tr class="trh"><td colspan="6">Trade {t["k"]}<span>Week {t["w"]}{", " + str(n_) + " teams" if n_ > 2 else ""}</span></td></tr>')
             for j, x in enumerate(t["sides"]):
                 wins = x["pts"] / s.ppw; net[x["r"]] += wins
-                trow.append(f'<tr class="{"tstart" if j == 0 else ""}"><td class="rk">{t["k"] if j == 0 else ""}</td><td class="c">{"Week " + str(t["w"]) if j == 0 else ""}</td>'
-                            f'<td class="trt">{s_.tl(x["r"], pre)}<div class="trm">{("<b>Week " + str(t["w"]) + ":</b> ") if j == 0 else ""}{gotfrom(t, x)}</div></td><td class="muted trx" style="font-size:13px">received</td><td class="trx">{gotfrom(t, x)}</td>{'<td class="r muted" style="font-size:13px">No games yet</td>' if t["w"] > s.last and not (t["w"] == s.nxt and s_.wk_live(s.nxt)) else f'<td class="r big {"pos" if wins > 0 else "neg" if wins < 0 else ""}">{wins:+.1f}</td>'}</tr>')
+                trow.append(f'<tr class="{"tstart " if j == 0 else ""}trs{" trl" if j == n_ - 1 else ""}"><td class="rk">{t["k"] if j == 0 else ""}</td><td class="c">{"Week " + str(t["w"]) if j == 0 else ""}</td>'
+                            f'<td class="trt">{s_.tl(x["r"], pre)}<div class="trm"><span class="muted">received </span>{gotfrom(t, x)}</div></td><td class="muted trx" style="font-size:13px">received</td><td class="trx">{gotfrom(t, x)}</td>{'<td class="r muted" style="font-size:13px">No games yet</td>' if t["w"] > s.last and not (t["w"] == s.nxt and s_.wk_live(s.nxt)) else f'<td class="r big {"pos" if wins > 0 else "neg" if wins < 0 else ""}">{wins:+.1f}</td>'}</tr>')
         vet = [t for t in s.trades if t["vetoed"]]
         def vrow(t):
             tv = dict(w=t["w"], frm=t.get("frm", {}), sides=[dict(r=r, got=got) for r, (got, gave) in t["sides"].items()])
@@ -9319,10 +9326,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         var mn2=Math.min.apply(null,WK_.map(function(e){ return e[1][3]||0; }).concat([0]))*1.12, k2=(B2-30)/(mx2-mn2), b2=B2-20+mn2*k2;      // the zero line; a negative start hangs below it
         WK_.forEach(function(e,k){ var x=e[1], S_=d.sea[e[0]]||{}, v=x[3]||0, hh=Math.abs(v)*k2, X=k*bw2+bw2*.18, wm_=isMv2(S_.m,x), kd=kind_(x), cx=(X+bw2*.32).toFixed(1);
           has_[kd]=1; if(wm_) has_.m=1;
-          bars2+='<rect x="'+X.toFixed(1)+'" y="'+(v<0?b2:b2-hh).toFixed(1)+'" width="'+(bw2*.64).toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="3" fill="'+(wm_?'url(#mvg2)':KC_[kd])+'"'+(KO_[kd]?' stroke="'+(wm_&&kd==='p'?'#8A6D12':KO_[kd])+'" stroke-width="2"':'')+'><title>'+e[0]+' Week '+x[0]+': '+fpt(v)+(wm_?', Week MVP':'')+'</title></rect>';
+          bars2+='<rect x="'+X.toFixed(1)+'" y="'+(v<0?b2:b2-hh).toFixed(1)+'" width="'+(bw2*.64).toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="3" fill="'+(wm_?'url(#mvg2)':KC_[kd])+'"'+(KO_[kd]?' stroke="'+KO_[kd]+'" stroke-width="2"':'')+'><title>'+e[0]+' Week '+x[0]+': '+fpt(v)+(wm_?', Week MVP':'')+'</title></rect>';
           if(bw2>=14) bars2+='<text x="'+cx+'" y="'+(v<0?b2-4:b2-4-hh).toFixed(1)+'" text-anchor="middle" font-size="'+(sm2?8.5:10)+'" fill="'+(v<0?'#B03A2E':'var(--mute)')+'">'+fpt(v)+'</text>';
-          if(wm_&&!sm2&&hh>=36){ var y_=b2-hh+13;
-            bars2+='<text x="'+cx+'" y="'+y_.toFixed(1)+'" text-anchor="middle" style="font-family:Georgia,serif" font-size="9.5" font-style="italic" fill="#4A3A08" fill-opacity=".85">Week</text><text x="'+cx+'" y="'+(y_+13).toFixed(1)+'" text-anchor="middle" style="font-family:var(--disp)" font-size="14" font-weight="900" letter-spacing=".04em" fill="#4A3A08">MVP</text>'; } });
+        });
         bars2='<defs><linearGradient id="mvg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2D46B"/><stop offset="1" stop-color="#B8901C"/></linearGradient></defs>'+bars2;
         bars2+='<line x1="0" x2="'+Wd2+'" y1="'+b2.toFixed(1)+'" y2="'+b2.toFixed(1)+'" stroke="#C9D0DB" stroke-width="1"/>';
         var segs_=[]; WK_.forEach(function(e,k){ var L=segs_[segs_.length-1]; if(L&&L.y===e[0]) L.n++; else segs_.push({y:e[0],k:k,n:1}); });
