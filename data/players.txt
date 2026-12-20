@@ -297,7 +297,7 @@
 4144|Jonnu Smith|TE|GB||9|
 4147|Samaje Perine|RB|CIN||9|
 4148|Carl Lawson|DE|||9|
-4168|Grover Stewart|DT|IND||9|
+4168|Grover Stewart|DT|IND|Questionable|9|
 4170|Samson Ebukam|DE|ATL||9|DL,LB
 4174|Deatrich Wise Jr.|DE|WAS||9|
 4177|Mack Hollins|WR|NE||9|
@@ -449,7 +449,7 @@
 5610|Evan Brown|C|HOU||8|
 5615|Matt Dickerson|DE|JAX|IR|8|
 5668|Aaron Stinnie|G|NYG||8|OG,OL
-5691|Mike Ford Jr.|DB|ATL||8|
+5691|Mike Ford Jr.|DB|ATL|Questionable|8|
 5721|Corey Bojorquez|P|CLE||8|
 5726|Robert Spillane|LB|NE||8|
 5757|Josh Woods|LB|ATL||8|
@@ -491,7 +491,7 @@
 5894|Germaine Pratt|LB|CLE||7|
 5895|Chris Lindstrom|G|ATL||7|OG,OL
 5898|Michael Deiter|OL|DEN|IR|7|
-5901|Tytus Howard|OL|CLE||7|DL,OL,OT
+5901|Tytus Howard|OL|CLE|Questionable|7|DL,OL,OT
 5904|David Edwards|OL|NO||7|OL,OT
 5906|Dawson Knox|TE|BUF||7|
 5908|Amani Hooker|DB|BUF||7|
@@ -566,7 +566,7 @@
 6292|Nick Allegretti|G|WAS||7|OG,OL
 6296|Quinton Bell|LB|NYJ||7|DL,LB
 6301|Nick Scott|DB|CAR||7|
-6302|Kaden Elliss|LB|NO||7|
+6302|Kaden Elliss|LB|NO|Questionable|7|
 6306|Patrick Mekari|OL|JAX||7|LB,OL
 6314|Cam Lewis|CB|CHI|Out|7|
 6315|Tyrel Dodson|LB|CAR||7|
@@ -1592,7 +1592,7 @@
 11636|Johnny Wilson|WR|PHI|IR|2|
 11637|Keon Coleman|WR|BUF||2|
 11638|Ricky Pearsall|WR|SF|IR|2|
-11643|Jaylen Wright|RB|MIA||2|
+11643|Jaylen Wright|RB|MIA|Questionable|2|
 11644|Cody Schrader|RB|DEN||2|
 11646|Jalen Coker|WR|CAR||2|
 11647|Kimani Vidal|RB|LAC|Out|2|
@@ -1859,7 +1859,7 @@
 12234|Shemar Bartholomew|CB|IND||2|
 12238|Eric Watts|DL|MIA||2|
 12252|Laekin Vakalahi|T|LAC||2|
-12255|Swayze Bozeman|LB|CIN||2|
+12255|Swayze Bozeman|LB|CIN|Questionable|2|
 12267|Qadir Ismail|TE|CHI||2|
 12269|Brandon Codrington|DB|SF||2|
 12282|C.J. Ravenell|DL|CAR||2|
@@ -1943,7 +1943,7 @@
 12541|Dont'e Thornton Jr.|WR|LV||1|
 12542|Efton Chism III|WR|NE||1|
 12543|Tahj Brooks|RB|CIN||1|
-12544|LeQuint Allen Jr.|RB|JAX||1|
+12544|LeQuint Allen Jr.|RB|JAX|Questionable|1|
 12545|Tyler Shough|QB|NO|Out|1|
 12547|Kyle Williams|WR|NE||1|
 12548|Lenny Krieg|K|||4|
@@ -2487,7 +2487,7 @@
 13476|Albert Regis|DT|JAX|Out|0|
 13477|Colbie Young|WR|CIN||0|
 13478|Ephesians Prysock|CB|SF||0|
-13479|Kyle Louis|LB|MIA||0|
+13479|Kyle Louis|LB|MIA|Questionable|0|
 13480|LT Overton|DE|DAL|IR|0|
 13481|Bryce Boettcher|LB|IND||0|
 13482|Kendal Daniels|LB|ATL||0|
