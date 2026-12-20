@@ -4831,11 +4831,10 @@ class Site:
                 f'<div class="rfilt"><label><span class="sr">Whose records</span><select autocomplete="off" class="rscope">{opts}</select></label>'
                 f'<div class="rper" role="group" aria-label="Period"><button type="button" data-v="all" aria-pressed="true">All-time</button><button type="button" data-v="{yr}" aria-pressed="false">{yr}</button></div>'
                 f'<div class="rper rtyp" role="group" aria-label="Games"><button type="button" data-t="" aria-pressed="true">All games</button><button type="button" data-t="po" aria-pressed="false">Playoffs</button></div></div></div></div>')
-        ssc_ = s_.score_strip(pre)
         hero = (f'<section class="field rhero"><div class="wrap"><i class="brandlogo rbig" aria-hidden="true"></i><div><h1>Record Book</h1>'
                 f'<p class="lede">Super League, since {yr}</p></div></div></section>')
         P["records.html"] = page(f"Record Book, Super League", hero + ctrl +
-                                 f'<main class="book"><div class="wrap">{ssc_}<div class="rgroups"></div></div></main>'
+                                 f'<main class="book"><div class="wrap"><div class="rgroups"></div></div></main>'
                                  f'<script>var RMIN={_j.dumps(getattr(s_, "_rmin", {}), separators=(",", ":"))};</script>'
                                  f'<script type="application/json" class="rdata">{_j.dumps(RD, separators=(",", ":")).replace("</", "<\\/")}</script>{s_.footer(pre)}', pre, "records")
         dir_rows = "".join(f'<a href="{s_.turl(r, pre, True)}">{s_.logo(r, pre, "")}<b>{E(s_.M[r])}</b><small>{E(s_.TN(r))}</small></a>'
@@ -7454,42 +7453,6 @@ class Site:
                     if x not in pick: pick.append(x)
             if pick: res[p] = pick
         return res
-
-    def score_strip(s_, pre):
-        """Every score in league history on one line, win or loss. The lowest score that ever won and the highest that ever lost
-        split it into three zones: below one no team has won, above the other no team has lost, and in between it could go either way."""
-        s = s_.s; G_ = []
-        for w in sorted(s.G):
-            if w > s.last: continue
-            for a, b in s.G[w].get("pairs", []):
-                sa, sb = s.G[w]["scores"].get(a), s.G[w]["scores"].get(b)
-                if sa is None or sb is None or abs(sa - sb) < 1e-9: continue
-                G_ += [(sa, sa > sb, a, b, w), (sb, sb > sa, b, a, w)]
-        if len(G_) < 6: return ""
-        wins_ = [g for g in G_ if g[1]]; loss_ = [g for g in G_ if not g[1]]
-        lw_ = min(wins_, key=lambda g: g[0]); hl_ = max(loss_, key=lambda g: g[0])
-        lo_, hi_ = 10 * int(min(g[0] for g in G_) // 10), 10 * (int(max(g[0] for g in G_) // 10) + 1)
-        W_, H_, L_, R_ = 1000, 170, 10, 10; X = lambda v: L_ + (v - lo_) / (hi_ - lo_) * (W_ - L_ - R_)
-        # dots stacked in 2-point bins, wins on top of the line, losses below
-        bins_ = defaultdict(int); dots_ = []
-        for g in G_: bins_[(int(g[0] // 2), g[1])] += 1
-        mw_ = max([v for k, v in bins_.items() if k[1]] or [1]); ml_ = max([v for k, v in bins_.items() if not k[1]] or [1])
-        BY_ = 10 + mw_ * 7 + 4; H_ = BY_ + 4 + ml_ * 7 + 22; bins_ = defaultdict(int)       # as tall as the tallest stacks, no taller
-        for g in sorted(G_, key=lambda g: g[0]):
-            k_ = (int(g[0] // 2), g[1]); n_ = bins_[k_]; bins_[k_] += 1
-            cy_ = BY_ - 7 - n_ * 7 if g[1] else BY_ + 7 + n_ * 7
-            dots_.append(f'<circle cx="{X(g[0]):.1f}" cy="{cy_}" r="3.1" class="{"w" if g[1] else "l"}"><title>{E(s_.TN(g[2], g[4]))} {fp(g[0])} vs {E(s_.TN(g[3], g[4]))}, {"won" if g[1] else "lost"}, {E(s_.wlab(g[4]))}</title></circle>')
-        x1_, x2_ = X(lw_[0]), X(hl_[0]); ov_ = lw_[0] > hl_[0]
-        zones_ = (f'<rect x="{L_}" y="0" width="{max(0, x1_ - L_):.1f}" height="{H_}" class="zn"/>'
-                  f'<rect x="{x2_:.1f}" y="0" width="{max(0, W_ - R_ - x2_):.1f}" height="{H_}" class="zw"/>')
-        ticks_ = "".join(f'<text x="{X(v):.1f}" y="{H_ - 2}" class="tk">{v}</text>' for v in range(lo_, hi_ + 1, 10))
-        marks_ = (f'<line x1="{x1_:.1f}" x2="{x1_:.1f}" y1="0" y2="{H_ - 14}" class="mk"/><line x1="{x2_:.1f}" x2="{x2_:.1f}" y1="0" y2="{H_ - 14}" class="mk"/>')
-        nN_ = sum(1 for g in G_ if g[0] < lw_[0]); nW_ = sum(1 for g in G_ if g[0] > hl_[0]); nB_ = len(G_) - nN_ - nW_
-        who_ = lambda g: f'<a href="{pre}game/w{g[4]}-{min(g[2], g[3])}-{max(g[2], g[3])}.html">{E(s_.TN(g[2], g[4]))}, {E(s_.wlab(g[4]))}</a>'
-        return (f'<section class="sstrip"><h2>Every score</h2><p class="intro">All {len(G_)} scores in league history. Below {fp(lw_[0])} no team has ever won; above {fp(hl_[0])} no team has ever lost.</p>'
-                f'<div class="ssk"><span class="n"><b>Never won</b> under {fp(lw_[0])} ({nN_})</span><span class="b"><b>Either way</b> ({nB_})</span><span class="v"><b>Never lost</b> over {fp(hl_[0])} ({nW_})</span></div>'
-                f'<div class="ssc"><svg viewBox="0 0 {W_} {H_}" role="img" aria-label="Every score in league history, wins above the line and losses below">{zones_}<line x1="{L_}" x2="{W_ - R_}" y1="{BY_}" y2="{BY_}" class="ax"/>{marks_}{"".join(dots_)}{ticks_}</svg></div>'
-                f'<p class="ssf"><span><i class="w"></i>Win</span><span><i class="l"></i>Loss</span> Lowest score to win: <b>{fp(lw_[0])}</b>, {who_(lw_)}. Highest score in a loss: <b>{fp(hl_[0])}</b>, {who_(hl_)}.</p></section>')
 
     def diff_starters(s_):
         """Every different player each team has started, by season: {year: {roster: set of player ids}} (playoffs and consolation included)."""
