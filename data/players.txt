@@ -1973,7 +1973,7 @@
 12577|Anthony Belton|OT|GB||1|
 12578|Carson Schwesinger|LB|CLE|IR|1|
 12579|Jordan Burch|DL|ARI|IR|1|
-12580|Landon Jackson|DL|BUF||1|
+12580|Landon Jackson|DL|BUF|Questionable|1|
 12581|Darius Alexander|DL|NYG||1|
 12582|Marcus Mbow|OL|NYG||1|
 12583|Oluwafemi Oladejo|DL|TEN||1|
