@@ -163,7 +163,7 @@ tr.tstart td{border-top:2px solid var(--rule)}
 .stand tr.zb td.rk{box-shadow:inset 4px 0 0 var(--flag)} .stand tr.zp td.rk{box-shadow:inset 4px 0 0 var(--turf)}
 .stand td.rk{padding-left:14px}
 .clz{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;line-height:1;padding:2px 4px;border-radius:3px;background:var(--gold,#C9A227);color:var(--navy,#0B1F44);vertical-align:2px;text-transform:lowercase} .clz.cle{background:none;color:var(--mute);border:1px solid #CBD2DD;padding:1px 3px} .clkey{margin-left:auto;display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center} .clkey>span{white-space:nowrap} .clkey .clz{margin:0 4px 0 0} .zkey{flex-wrap:wrap;row-gap:8px} .tl b .clz{margin-left:5px;vertical-align:1px;font-size:10px;padding:2px 3px} @media(max-width:560px){.clkey{margin-left:0;width:100%;font-size:12px}}
-.zkey{display:flex;gap:16px;margin:0 0 10px;font-size:13px;color:var(--mute)} .zk::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.zkey{display:flex;gap:16px;margin:0 0 10px;font-size:13px;color:var(--mute)} .zk::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}.zk[style]::before{background:var(--zc)}
 .zk.zb::before{background:var(--flag)} .zk.zs::before{background:var(--turf)} .zk.zn::before{background:#9AA3B5} .zk.zf::before{background:#D3DACF} .zk.zp::before{background:var(--turf)}
 .stand tr.out td{color:var(--mute)}
 .b{min-width:130px;white-space:nowrap}
@@ -9344,32 +9344,29 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       +(f.length?'<div class="aih">'+(Y?Y+' season':'Super League')+'</div>'+dl_(f):'')+wkH_+chH_+awH_;
     var top=document.createElement('div'); top.className='awtop pwtop'; main.insertBefore(top,secs[0]); top.appendChild(secs[0]); top.appendChild(box);
     if(!Y){         // beside a long fact box: every week he's been in the league as one quiet bar chart that grows to fill the space
-      // every week of his career, drawn exactly like the one-season Week by week chart (started, bench, not rostered, team bye, BYE, DNP,
-      // Game MVP), one season after another with the year under each run of weeks
-      var WK_=[]; Object.keys(d.sea).sort().forEach(function(y){ (d.sea[y].w||[]).slice().sort(function(a,b){ return a[0]-b[0]; }).forEach(function(x){ WK_.push([y,x]); }); });
+      // every start of his career, one bar each, colored only by the kind of game: regular season, playoffs, consolation.
+      // A start he didn't play (NFL bye, DNP) is still a start: it shows its 0, nothing more. One season after another, the year under each run
+      var WK_=[]; Object.keys(d.sea).sort().forEach(function(y){ (d.sea[y].w||[]).filter(function(x){ return x[2]&&x[3]!==undefined; }).sort(function(a,b){ return a[0]-b[0]; }).forEach(function(x){ WK_.push([y,x]); }); });
       if(WK_.length>=3){
+        var PRc_=window.PRND||{}, CONc_={'Consolation':1,'3rd place':1,'5th place':1,'7th place':1,'9th place':1};
+        var kind_=function(x){ var b_=PRc_[x[0]], l_=b_&&b_[x[1]]; return !b_?'r':(l_&&CONc_[l_]?'c':'p'); }, KC_={r:'var(--turf)',p:'#C9A227',c:'#9AA3B5'};
         var isMv2=function(L,x){ return (L||[]).some(function(m){ return m[0]===x[0]&&m[1]===x[1]; }); };
-        var mx2=Math.max.apply(null,WK_.map(function(e){ return e[1][3]||0; }).concat([10]))*1.12, vw2=window.innerWidth||1000, Wd2=vw2<700?Math.max(260,vw2-60):640, bw2=46, Hd2=176, B2=Hd2+2, bars2='', anyG2=false, anyW2=false, anyB2=false;
-        bw2=Wd2/WK_.length;
-        var mn2=Math.min.apply(null,WK_.map(function(e){ return e[1][3]||0; }).concat([0]))*1.12, k2=(B2-30)/(mx2-mn2), b2=B2-20+mn2*k2;      // the zero line; a negative week hangs below it
-        WK_.forEach(function(e,k){ var x=e[1], S_=d.sea[e[0]]||{}, v=x[3]||0, hh=Math.abs(v)*k2, X=k*bw2+bw2*.18, gm_=x[2]&&isMv2(S_.g,x), wm_=isMv2(S_.m,x), tby_=x[8]===5,
-            col=x[2]?(gm_||wm_?'url(#mvg2)':'var(--turf)'):(tby_?'#C3CEE3':(x[1]?'#9AA3B5':'#D3DACF')), cx=(X+bw2*.32).toFixed(1), wl='';      // no week numbers here: just the year under each season
-          if(gm_) anyG2=true; if(wm_) anyW2=true; if(tby_) anyB2=true;
-          var sm2=bw2<30;      // narrow (a phone, or many seasons): every week still fits, the words get smaller and the numbers go to the tooltip
-          if(x[7]!==1&&x[13]===0&&x[3]!=null){ bars2+='<rect x="'+(X-1).toFixed(1)+'" y="'+(b2-(sm2?8:16))+'" width="'+(bw2*.64+2).toFixed(1)+'" height="'+(sm2?8:16)+'" rx="2" fill="#F3E8E6"><title>'+e[0]+' Week '+x[0]+': did not play</title></rect>'+(sm2?'':'<text x="'+cx+'" y="'+(b2-4.5)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#9A3A2E">DNP</text>')+wl; return; }
-          if(x[7]===1){ bars2+='<rect x="'+(X-1).toFixed(1)+'" y="'+(b2-(sm2?8:16))+'" width="'+(bw2*.64+2).toFixed(1)+'" height="'+(sm2?8:16)+'" rx="2" fill="#E3E9F5"><title>'+e[0]+' Week '+x[0]+': bye</title></rect>'+(sm2?'':'<text x="'+cx+'" y="'+(b2-4.5)+'" text-anchor="middle" font-size="10" font-weight="700" fill="var(--turf)">BYE</text>')+wl; return; }
-          bars2+='<rect x="'+X.toFixed(1)+'" y="'+(v<0?b2:b2-hh).toFixed(1)+'" width="'+(bw2*.64).toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="3" fill="'+col+'"><title>'+e[0]+' Week '+x[0]+': '+fpt(x[3]||0)+(tby_?', team on bye':'')+'</title></rect>'+wl;
-          if(x[3]!==null&&bw2>=22) bars2+='<text x="'+cx+'" y="'+(v<0?b2-4:b2-4-hh).toFixed(1)+'" text-anchor="middle" font-size="'+(sm2?8.5:10)+'" fill="'+(v<0?'#B03A2E':gm_||wm_?'#8A6D12':'var(--mute)')+'"'+(gm_||wm_?' font-weight="700"':'')+'>'+fpt(x[3])+'</text>';
-          if(wm_&&!sm2){ var y_=hh>=36?b2-hh+13:b2-32-hh;
-            bars2+='<text x="'+cx+'" y="'+y_.toFixed(1)+'" text-anchor="middle" style="font-family:Georgia,serif" font-size="9.5" font-style="italic" fill="#4A3A08" fill-opacity=".85">Week</text><text x="'+cx+'" y="'+(y_+13).toFixed(1)+'" text-anchor="middle" style="font-family:var(--disp)" font-size="14" font-weight="900" letter-spacing=".04em" fill="#4A3A08">MVP</text>'; } });
+        var mx2=Math.max.apply(null,WK_.map(function(e){ return e[1][3]||0; }).concat([10]))*1.12, vw2=window.innerWidth||1000, Wd2=vw2<700?Math.max(260,vw2-60):640, Hd2=176, B2=Hd2+2, bars2='', has_={};
+        var bw2=Wd2/WK_.length, sm2=bw2<30;      // narrow (a phone, or many starts): every start still fits, the numbers get smaller
+        var mn2=Math.min.apply(null,WK_.map(function(e){ return e[1][3]||0; }).concat([0]))*1.12, k2=(B2-30)/(mx2-mn2), b2=B2-20+mn2*k2;      // the zero line; a negative start hangs below it
+        WK_.forEach(function(e,k){ var x=e[1], S_=d.sea[e[0]]||{}, v=x[3]||0, hh=Math.abs(v)*k2, X=k*bw2+bw2*.18, wm_=isMv2(S_.m,x), kd=kind_(x), cx=(X+bw2*.32).toFixed(1);
+          has_[kd]=1;
+          bars2+='<rect x="'+X.toFixed(1)+'" y="'+(v<0?b2:b2-hh).toFixed(1)+'" width="'+(bw2*.64).toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="3" fill="'+KC_[kd]+'"><title>'+e[0]+' Week '+x[0]+': '+fpt(v)+'</title></rect>';
+          if(bw2>=14) bars2+='<text x="'+cx+'" y="'+(v<0?b2-4:b2-4-hh).toFixed(1)+'" text-anchor="middle" font-size="'+(sm2?8.5:10)+'" fill="'+(v<0?'#B03A2E':'var(--mute)')+'">'+fpt(v)+'</text>';
+          if(wm_&&!sm2&&hh>=36){ var y_=b2-hh+13;
+            bars2+='<text x="'+cx+'" y="'+y_.toFixed(1)+'" text-anchor="middle" style="font-family:Georgia,serif" font-size="9.5" font-style="italic" fill="#fff" fill-opacity=".9">Week</text><text x="'+cx+'" y="'+(y_+13).toFixed(1)+'" text-anchor="middle" style="font-family:var(--disp)" font-size="14" font-weight="900" letter-spacing=".04em" fill="#fff">MVP</text>'; } });
         bars2+='<line x1="0" x2="'+Wd2+'" y1="'+b2.toFixed(1)+'" y2="'+b2.toFixed(1)+'" stroke="#C9D0DB" stroke-width="1"/>';
         var segs_=[]; WK_.forEach(function(e,k){ var L=segs_[segs_.length-1]; if(L&&L.y===e[0]) L.n++; else segs_.push({y:e[0],k:k,n:1}); });
         segs_.forEach(function(g,j){ var x0=g.k*bw2, x1=(g.k+g.n)*bw2;
           bars2+=(j?'<line x1="'+x0.toFixed(1)+'" x2="'+x0.toFixed(1)+'" y1="0" y2="'+Hd2+'" stroke="#E3E7EE"/>':'')+'<text x="'+((x0+x1)/2).toFixed(1)+'" y="'+(Hd2-1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--mute)">'+g.y+'</text>'; });
-        bars2='<defs><linearGradient id="mvg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2D46B"/><stop offset="1" stop-color="#B8901C"/></linearGradient></defs>'+bars2;
         var pf_=document.createElement('div'); pf_.className='pform pform2';
-        pf_.innerHTML='<div class="pfh">Every week<small>'+WK_.length+' weeks</small></div><div class="pf2w"><svg viewBox="0 0 '+Wd2+' '+Hd2+'" width="100%" class="pf2s" style="position:static;display:block;height:auto" role="img" aria-label="Points every week of his career">'+bars2+'</svg></div>'
-          +'<div class="zkey" style="margin-top:6px"><span class="zk zs">Started</span><span class="zk zn">Bench</span><span class="zk zf">Not rostered</span>'+(anyB2?'<span class="zk zby">Team on bye</span>':'')+(anyG2||anyW2?'<span class="zk zmv">Game MVP</span>':'')+'</div>';
+        pf_.innerHTML='<div class="pfh">Every start<small>'+WK_.length+' starts</small></div><div class="pf2w"><svg viewBox="0 0 '+Wd2+' '+Hd2+'" width="100%" class="pf2s" style="position:static;display:block;height:auto" role="img" aria-label="Points in every start of his career">'+bars2+'</svg></div>'
+          +'<div class="zkey" style="margin-top:6px">'+[['r','Regular season'],['p','Playoffs'],['c','Consolation']].filter(function(q){ return has_[q[0]]; }).map(function(q){ return '<span class="zk" style="--zc:'+KC_[q[0]]+'">'+q[1]+'</span>'; }).join('')+'</div>';
         secs[0].appendChild(pf_); } }
     var OPEN=/^(Where he ranks|Where they rank|By season|Season|Game log|Week by week)/;
     secs.slice(1).forEach(function(sec){ var h2=sec.firstElementChild, t=h2.textContent;
