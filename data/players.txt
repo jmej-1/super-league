@@ -274,7 +274,7 @@
 4065|Derek Barnett|DE|CLE||9|
 4066|Evan Engram|TE|DEN||9|
 4070|T.J. Watt|LB|PIT||9|DL,LB
-4071|Marlon Humphrey|CB|BAL||9|
+4071|Marlon Humphrey|CB|BAL|Questionable|9|
 4072|Tre'Davious White|CB|BUF||9|
 4074|Malik Hooker|DB|DAL||9|
 4077|Jamal Adams|SS|MIN|IR|9|DB,LB
@@ -832,7 +832,7 @@
 7664|Christian Barmore|DT|HOU||5|
 7665|Landon Dickerson|OL|PHI||5|
 7666|Jevón Holland|DB|NYG|Questionable|5|
-7667|Tyson Campbell|CB|CLE||5|
+7667|Tyson Campbell|CB|CLE|Questionable|5|
 7669|Paulson Adebo|CB|NYG||5|
 7670|Joshua Palmer|WR|BUF|IR|5|
 7671|Benjamin St-Juste|DB|GB||5|
