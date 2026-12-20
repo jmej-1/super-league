@@ -1550,7 +1550,7 @@
 11574|Dylan Laube|RB|LV||2|
 11575|Ray Davis|RB|BUF||2|
 11576|Braelon Allen|RB|NYJ||2|
-11577|Will Shipley|RB|PHI||2|
+11577|Will Shipley|RB|PHI|Questionable|2|
 11579|Audric Estime|RB|NO||2|
 11581|MarShawn Lloyd|RB|GB||2|
 11582|Carson Steele|RB|PHI||2|
