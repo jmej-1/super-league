@@ -163,7 +163,7 @@ tr.tstart td{border-top:2px solid var(--rule)}
 .stand tr.zb td.rk{box-shadow:inset 4px 0 0 var(--flag)} .stand tr.zp td.rk{box-shadow:inset 4px 0 0 var(--turf)}
 .stand td.rk{padding-left:14px}
 .clz{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;line-height:1;padding:2px 4px;border-radius:3px;background:var(--gold,#C9A227);color:var(--navy,#0B1F44);vertical-align:2px;text-transform:lowercase} .clz.cle{background:none;color:var(--mute);border:1px solid #CBD2DD;padding:1px 3px} .clkey{margin-left:auto;display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center} .clkey>span{white-space:nowrap} .clkey .clz{margin:0 4px 0 0} .zkey{flex-wrap:wrap;row-gap:8px} .tl b .clz{margin-left:5px;vertical-align:1px;font-size:10px;padding:2px 3px} @media(max-width:560px){.clkey{margin-left:0;width:100%;font-size:12px}}
-.zkey{display:flex;gap:16px;margin:0 0 10px;font-size:13px;color:var(--mute)} .zk::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}.zk[style]::before{background:var(--zc)}
+.zkey{display:flex;gap:16px;margin:0 0 10px;font-size:13px;color:var(--mute)} .zk::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}.zk[style]::before{background:var(--zc);box-shadow:0 0 0 1.5px var(--zo,transparent)}
 .zk.zb::before{background:var(--flag)} .zk.zs::before{background:var(--turf)} .zk.zn::before{background:#9AA3B5} .zk.zf::before{background:#D3DACF} .zk.zp::before{background:var(--turf)}
 .stand tr.out td{color:var(--mute)}
 .b{min-width:130px;white-space:nowrap}
@@ -9349,24 +9349,25 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var WK_=[]; Object.keys(d.sea).sort().forEach(function(y){ (d.sea[y].w||[]).filter(function(x){ return x[2]&&x[3]!==undefined; }).sort(function(a,b){ return a[0]-b[0]; }).forEach(function(x){ WK_.push([y,x]); }); });
       if(WK_.length>=3){
         var PRc_=window.PRND||{}, CONc_={'Consolation':1,'3rd place':1,'5th place':1,'7th place':1,'9th place':1};
-        var kind_=function(x){ var b_=PRc_[x[0]], l_=b_&&b_[x[1]]; return !b_?'r':(l_&&CONc_[l_]?'c':'p'); }, KC_={r:'var(--turf)',p:'#C9A227',c:'#9AA3B5'};
+        var kind_=function(x){ var b_=PRc_[x[0]], l_=b_&&b_[x[1]]; return !b_?'r':(l_&&CONc_[l_]?'c':'p'); }, KC_={r:'var(--turf)',p:'var(--turf)',c:'#9AA3B5'};      // a playoff start is a regular bar with a quiet gold edge; a Week MVP is the full gold
         var isMv2=function(L,x){ return (L||[]).some(function(m){ return m[0]===x[0]&&m[1]===x[1]; }); };
         var mx2=Math.max.apply(null,WK_.map(function(e){ return e[1][3]||0; }).concat([10]))*1.12, vw2=window.innerWidth||1000, Wd2=vw2<700?Math.max(260,vw2-60):640, Hd2=176, B2=Hd2+2, bars2='', has_={};
         var bw2=Wd2/WK_.length, sm2=bw2<30;      // narrow (a phone, or many starts): every start still fits, the numbers get smaller
         var mn2=Math.min.apply(null,WK_.map(function(e){ return e[1][3]||0; }).concat([0]))*1.12, k2=(B2-30)/(mx2-mn2), b2=B2-20+mn2*k2;      // the zero line; a negative start hangs below it
         WK_.forEach(function(e,k){ var x=e[1], S_=d.sea[e[0]]||{}, v=x[3]||0, hh=Math.abs(v)*k2, X=k*bw2+bw2*.18, wm_=isMv2(S_.m,x), kd=kind_(x), cx=(X+bw2*.32).toFixed(1);
-          has_[kd]=1;
-          bars2+='<rect x="'+X.toFixed(1)+'" y="'+(v<0?b2:b2-hh).toFixed(1)+'" width="'+(bw2*.64).toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="3" fill="'+KC_[kd]+'"><title>'+e[0]+' Week '+x[0]+': '+fpt(v)+'</title></rect>';
+          has_[kd]=1; if(wm_) has_.m=1;
+          bars2+='<rect x="'+X.toFixed(1)+'" y="'+(v<0?b2:b2-hh).toFixed(1)+'" width="'+(bw2*.64).toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="3" fill="'+(wm_?'url(#mvg2)':KC_[kd])+'"'+(kd==='p'&&!wm_?' stroke="#E2AE2A" stroke-width="2"':'')+'><title>'+e[0]+' Week '+x[0]+': '+fpt(v)+(wm_?', Week MVP':'')+'</title></rect>';
           if(bw2>=14) bars2+='<text x="'+cx+'" y="'+(v<0?b2-4:b2-4-hh).toFixed(1)+'" text-anchor="middle" font-size="'+(sm2?8.5:10)+'" fill="'+(v<0?'#B03A2E':'var(--mute)')+'">'+fpt(v)+'</text>';
           if(wm_&&!sm2&&hh>=36){ var y_=b2-hh+13;
-            bars2+='<text x="'+cx+'" y="'+y_.toFixed(1)+'" text-anchor="middle" style="font-family:Georgia,serif" font-size="9.5" font-style="italic" fill="#fff" fill-opacity=".9">Week</text><text x="'+cx+'" y="'+(y_+13).toFixed(1)+'" text-anchor="middle" style="font-family:var(--disp)" font-size="14" font-weight="900" letter-spacing=".04em" fill="#fff">MVP</text>'; } });
+            bars2+='<text x="'+cx+'" y="'+y_.toFixed(1)+'" text-anchor="middle" style="font-family:Georgia,serif" font-size="9.5" font-style="italic" fill="#4A3A08" fill-opacity=".85">Week</text><text x="'+cx+'" y="'+(y_+13).toFixed(1)+'" text-anchor="middle" style="font-family:var(--disp)" font-size="14" font-weight="900" letter-spacing=".04em" fill="#4A3A08">MVP</text>'; } });
+        bars2='<defs><linearGradient id="mvg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2D46B"/><stop offset="1" stop-color="#B8901C"/></linearGradient></defs>'+bars2;
         bars2+='<line x1="0" x2="'+Wd2+'" y1="'+b2.toFixed(1)+'" y2="'+b2.toFixed(1)+'" stroke="#C9D0DB" stroke-width="1"/>';
         var segs_=[]; WK_.forEach(function(e,k){ var L=segs_[segs_.length-1]; if(L&&L.y===e[0]) L.n++; else segs_.push({y:e[0],k:k,n:1}); });
         segs_.forEach(function(g,j){ var x0=g.k*bw2, x1=(g.k+g.n)*bw2;
           bars2+=(j?'<line x1="'+x0.toFixed(1)+'" x2="'+x0.toFixed(1)+'" y1="0" y2="'+Hd2+'" stroke="#E3E7EE"/>':'')+'<text x="'+((x0+x1)/2).toFixed(1)+'" y="'+(Hd2-1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--mute)">'+g.y+'</text>'; });
         var pf_=document.createElement('div'); pf_.className='pform pform2';
         pf_.innerHTML='<div class="pfh">Every start<small>'+WK_.length+' starts</small></div><div class="pf2w"><svg viewBox="0 0 '+Wd2+' '+Hd2+'" width="100%" class="pf2s" style="position:static;display:block;height:auto" role="img" aria-label="Points in every start of his career">'+bars2+'</svg></div>'
-          +'<div class="zkey" style="margin-top:6px">'+[['r','Regular season'],['p','Playoffs'],['c','Consolation']].filter(function(q){ return has_[q[0]]; }).map(function(q){ return '<span class="zk" style="--zc:'+KC_[q[0]]+'">'+q[1]+'</span>'; }).join('')+'</div>';
+          +'<div class="zkey" style="margin-top:6px">'+[['r','Regular season'],['p','Playoffs'],['c','Consolation']].filter(function(q){ return has_[q[0]]; }).map(function(q){ return '<span class="zk" style="--zc:'+KC_[q[0]]+(q[0]==='p'?';--zo:#E2AE2A':'')+'">'+q[1]+'</span>'; }).join('')+(has_.m?'<span class="zk zmv">Week MVP</span>':'')+'</div>';
         secs[0].appendChild(pf_); } }
     var OPEN=/^(Where he ranks|Where they rank|By season|Season|Game log|Week by week)/;
     secs.slice(1).forEach(function(sec){ var h2=sec.firstElementChild, t=h2.textContent;

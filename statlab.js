@@ -263,7 +263,9 @@
       P.innerHTML=h+'<div class="slpdone"><button type="button" class="slbig" data-done="1">Done</button></div>'; P.hidden=false; }
 
     // ---------- chart
-    function draw(){ var u=enc(); try{ if(/^\/statlab/.test(location.pathname)) history.replaceState(history.state,'','/statlab'+(u?'/'+u:'')); }catch(_){} LAST_U=u;
+    function draw(){
+      if(ST.focus){ var sg_=JSON.stringify(Object.assign({},ST,{focus:''})); if(box._fsig==null) box._fsig=sg_; else if(box._fsig!==sg_){ ST.focus=''; box._fsig=null; } }      // the player you came from: marked on the chart you landed on, let go once you change it
+      var u=enc(); try{ if(/^\/statlab/.test(location.pathname)) history.replaceState(history.state,'','/statlab'+(u?'/'+u:'')); }catch(_){} LAST_U=u;
       sentence();
       var A_=SD(ST.a), B_=ST.b?SD(ST.b):null, tm=teamsFor(), R_=C_.points(d,ST); PTS=R_.P; PACED=R_.paced; LAST={mn:R_.mn};
       PTS.forEach(function(p){ p.hl=!!((find&&p.n.toLowerCase().indexOf(find)>=0)||(ST.focus&&p.id===ST.focus)); });      // focus: the player you came from
@@ -323,16 +325,22 @@
       var lim_=sm?15:25, fi_=ST.focus?sorted.findIndex(function(p){ return p.id===ST.focus; }):-1; if(fi_>=lim_) box._all=1;      // the player you came from is always on it
       var top=box._all?sorted:sorted.slice(0,lim_); BARN=sorted.length; PTS.forEach(function(p,k){ p.k=k; });
       var RK={}; sorted.forEach(function(p,i){ RK[p.k]=(i&&F(ST.a,p.x)===F(ST.a,sorted[i-1].x))?RK[sorted[i-1].k]:i+1; });      // ties share a rank: 1, 2, 3, 3, 5
-      var W=sm?400:760, rh=sm?22:20, T=8, H=T+top.length*rh+8, Lb=sm?150:190, R=sm?44:60; svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('aria-label',A_.label+' ranked');
-      var lo=Math.min(0,Math.min.apply(null,top.map(function(p){return p.x;}))), hi=Math.max(0,Math.max.apply(null,top.map(function(p){return p.x;}))); if(lo===hi) hi=lo+1;
-      var X=function(v){ return Lb+(W-Lb-R)*(v-lo)/(hi-lo); }, o='';
+      var MD=medOf(sorted), W=sm?400:760, rh=sm?22:20, T=26, H=T+top.length*rh+8, Lb=sm?150:190, R=sm?44:60; svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('aria-label',A_.label+' ranked');
+      var lo=Math.min(0,MD,Math.min.apply(null,top.map(function(p){return p.x;}))), hi=Math.max(0,MD,Math.max.apply(null,top.map(function(p){return p.x;}))); if(lo===hi) hi=lo+1;
+      var gut=Math.max.apply(null,[0].concat(top.filter(function(p){ return p.x<0; }).map(function(p){ return F(ST.a,p.x).length*7.4+8; })));      // a negative bar's number sits left of it: keep that clear of the names
+      var X=function(v){ return Lb+gut+(W-Lb-gut-R)*(v-lo)/(hi-lo); }, o='';
       if(lo<0) o+='<line x1="'+X(0)+'" x2="'+X(0)+'" y1="'+T+'" y2="'+(H-6)+'" stroke="#B8C2D6"/>';
       top.forEach(function(p,i){ var y=T+i*rh, x0=X(Math.min(0,p.x)), x1=X(Math.max(0,p.x)), c=col(p), rank=RK[p.k];
         o+='<g class="pt" tabindex="0" data-k="'+p.k+'"><rect x="0" y="'+y+'" width="'+W+'" height="'+rh+'" fill="'+(p.hl?'#FFF6DC':'transparent')+'"/>'
           +'<text x="'+(Lb-8)+'" y="'+(y+rh/2+4)+'" text-anchor="end" font-size="12.5" font-weight="'+(p.hl?800:600)+'" fill="var(--ink)">'+(ST.low?'':rank+'. ')+esc(p.lb.length>(sm?17:26)?p.lb.slice(0,sm?16:25)+'…':p.lb)+'</text>'
           +'<rect x="'+x0.toFixed(1)+'" y="'+(y+3)+'" width="'+Math.max(1,x1-x0).toFixed(1)+'" height="'+(rh-6)+'" rx="3" fill="'+(p.pd?'#fff':c)+'" stroke="'+c+'" stroke-width="'+(p.pd?2:0)+'"/>'
           +'<text x="'+(p.x<0?x0-5:x1+5).toFixed(1)+'" y="'+(y+rh/2+4)+'" text-anchor="'+(p.x<0?'end':'start')+'" font-size="12" font-weight="700" fill="var(--ink)">'+F(ST.a,p.x)+'</text></g>'; });
+      // the median of everyone on the chart (halfway between the middle two when the count is even): a quiet dashed line, its value on top
+      var xm=X(MD), ml=F(ST.a,MD), mw=(ml.length+7)*6.2, mx_=Math.max(mw/2+2,Math.min(W-mw/2-2,xm));
+      o+='<line x1="'+xm.toFixed(1)+'" x2="'+xm.toFixed(1)+'" y1="'+(T-6)+'" y2="'+(H-6)+'" stroke="#5B6478" stroke-width="1.2" stroke-dasharray="3 3" opacity=".75" pointer-events="none"/>'
+        +'<text x="'+mx_.toFixed(1)+'" y="'+(T-10)+'" text-anchor="middle" font-size="10.5" fill="var(--mute)" pointer-events="none">Median <tspan font-weight="700" fill="var(--ink)">'+ml+'</tspan></text>';
       svg.innerHTML=o; notes1(A_,sorted); }
+    function medOf(arr){ var v=arr.map(function(p){ return p.x; }).sort(function(a,b){ return a-b; }), n=v.length; return !n?0:n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2; }
     // ---------- what jumps out: a few plain-English findings, worked out fresh for every chart
     function lc(l){ return /^[A-Z]{2}/.test(l)?l:l.charAt(0).toLowerCase()+l.slice(1); }
     function nm(p){ return '<a href="#/player/'+esc(p.id)+(p.yr?'/'+p.yr:'')+'">'+esc(p.lb)+'</a>'; }
@@ -352,13 +360,47 @@
       if(PACED) N.push(PACED+' '+(PACED===1?'is':'are')+' on a '+paceG(ST.mode==='yr'?ST.yr:d.cur)+'-game pace (hollow).');
       sel('.slnotes').innerHTML='<h3 class="slh3">What jumps out</h3><ul>'+N.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'; }
     function notes1(A_,sorted){ var N=[], n=sorted.length; if(ST.low) sorted=sorted.slice().reverse();
+      var who=ST.mode==='one'?'player-seasons':ST.unit==='game'?'games':'players', unit=ST.scope==='st'?'start':'game', fa=function(v){ return F(ST.a,v); }, lab=esc(lc(A_.label));
+      var xs=sorted.map(function(p){ return p.x; }), mean=xs.reduce(function(t,v){ return t+v; },0)/(n||1), sd=Math.sqrt(xs.reduce(function(t,v){ return t+(v-mean)*(v-mean); },0)/(n||1))||0, MD=medOf(sorted);
+      var rk=[]; sorted.forEach(function(p,i){ rk[i]=(i&&fa(p.x)===fa(sorted[i-1].x))?rk[i-1]:i+1; });
+      var better=function(a,b){ return A_.low?a<b:a>b; }, ordn=function(k){ var s_=['th','st','nd','rd'], v=k%100; return k+(s_[(v-20)%10]||s_[v]||s_[0]); };
       var a=sorted[0], b=sorted[1];
-      if(a&&b){ var gap=Math.abs(a.x-b.x), sp=Math.abs(sorted[0].x-sorted[Math.min(n-1,9)].x)||1;
-        N.push('<b>'+nm(a)+'</b> leads with '+F(ST.a,a.x)+'. '+(gap/sp>.25?'That is a big gap: '+nm(b)+' is next at '+F(ST.a,b.x)+'.':'It\'s close: '+nm(b)+' has '+F(ST.a,b.x)+'.')); }
-      var md=sorted[Math.floor(n/2)]; if(md) N.push('The middle of '+n+' '+(ST.mode==='one'?'player-seasons':'players')+' is '+F(ST.a,md.x)+'.');
-      var bp={}; sorted.slice(0,10).forEach(function(p){ bp[p.p]=(bp[p.p]||0)+1; }); var tp=Object.keys(bp).sort(function(x,y){return bp[y]-bp[x];})[0];
-      if(tp&&bp[tp]>=5&&Object.keys(ST.pos).length!==1) N.push(bp[tp]+' of the top 10 are '+tp+'s.');
+      // the leader, and how far clear he is
+      if(a&&b){ var gap=Math.abs(a.x-b.x), sp=Math.abs(sorted[0].x-sorted[Math.min(n-1,9)].x)||1, z=sd?Math.abs(a.x-mean)/sd:0;
+        if(rk[1]===1) N.push('<b>A tie at the top:</b> '+nm(a)+' and '+nm(b)+' both have '+fa(a.x)+'.');
+        else N.push('<b>'+nm(a)+'</b> leads with '+fa(a.x)+'. '+(gap/sp>.25?'That is a big gap: '+nm(b)+' is next at '+fa(b.x)+'.':'It\'s close: '+nm(b)+' has '+fa(b.x)+'.'));
+        if(n>=8&&z>=2) N.push('That is '+z.toFixed(1)+' standard deviations from the average, '+(z>=3?'a true outlier.':'the clearest standout on the chart.')); }
+      // where the top tier ends: the biggest drop in the top 10, if it stands out
+      if(n>=8){ var tt=Math.min(10,n), dr=[]; for(var i=1;i<tt;i++) dr.push([Math.abs(sorted[i].x-sorted[i-1].x),i]);
+        var ds=dr.map(function(q){ return q[0]; }).sort(function(x,y){ return x-y; }), dmd=ds[Math.floor(ds.length/2)]||0, big=dr.slice().sort(function(x,y){ return y[0]-x[0]; })[0];
+        if(big&&big[1]>=2&&big[1]<=6&&big[0]>dmd*2.5&&big[0]>0) N.push('<b>A tier of '+big[1]+':</b> the biggest drop in the top 10 comes after '+nm(sorted[big[1]-1])+' ('+fa(sorted[big[1]-1].x)+'), down to '+nm(sorted[big[1]])+' at '+fa(sorted[big[1]].x)+'.'); }
+      // the middle, and which way the average leans
+      if(n>=3){ var even=n%2===0, m1=sorted[n/2-1], m2=sorted[n/2];
+        N.push('The median of '+n+' '+who+' is '+fa(MD)+(even&&m1&&m2&&fa(m1.x)!==fa(m2.x)?', halfway between '+nm(m1)+' ('+fa(m1.x)+') and '+nm(m2)+' ('+fa(m2.x)+')':'')+'.');
+        if(n>=8&&sd&&Math.abs(mean-MD)>sd*.2) N.push('The average ('+fa(mean)+') sits '+(mean>MD?'above':'below')+' the median: '+(mean>MD?'a few big numbers pull it up':'a few low numbers drag it down')+'. The median is the better read on a typical one.'); }
+      // above or below zero, for the stats that can go either way
+      if(A_.signed&&n>=4){ var pos=xs.filter(function(v){ return v>0; }).length, wd=/war/i.test(A_.short)?'better than replacement':/paa/i.test(A_.short)?'better than the average starter':'above zero';
+        N.push(pos===n?'Every one of them is '+wd+'.':pos===0?'Not one of them is '+wd+'.':(pos<=n/2?'Only ':'')+pos+' of '+n+' '+(pos===1?'is':'are')+' '+wd+'.'); }
+      // a counting stat: how much of it the top few hold, and who was best per start
+      if(A_.count&&n>=8&&xs.every(function(v){ return v>=0; })){ var tot=xs.reduce(function(t,v){ return t+v; },0), k3=Math.min(3,n), t3=xs.slice(0,k3).reduce(function(t,v){ return t+v; },0);
+        if(tot>0&&!A_.low){ var sh=t3/tot, fair=k3/n; if(sh>=fair*1.5) N.push('The top '+k3+' hold '+Math.round(sh*100)+'% of all the '+lab+' here, '+(sh>=fair*2.5?'far':'well')+' more than their share ('+Math.round(fair*100)+'%).'); }
+        var gm=sorted.map(function(p){ return p.g||0; }).sort(function(x,y){ return x-y; })[Math.floor(n/2)]||0, el=sorted.filter(function(p){ return p.g&&p.g>=gm&&gm>0; });
+        if(el.length>=3){ var bp=el.slice().sort(function(p,q){ return A_.low?p.x/p.g-q.x/q.g:q.x/q.g-p.x/p.g; })[0];
+          if(bp&&bp!==a) N.push('<b>Per '+unit+'</b>, '+nm(bp)+' is the best of anyone with '+gm+'+ '+unit+'s: '+(bp.x/bp.g).toFixed(A_.kind==='i'?1:2)+' a '+unit+', '+ordn(sorted.indexOf(bp)+1)+' in the total only because of fewer '+unit+'s ('+bp.g+').');
+          else if(bp===a&&a.g&&a.g<gm*1.2) N.push(nm(a)+' also has the best rate: he did it in '+a.g+' '+unit+'s.'); } }
+      // ties in the top 10
+      var tg={}; sorted.slice(0,10).forEach(function(p,i){ if(i&&rk[i]===rk[i-1]&&rk[i]>1){ (tg[rk[i]]=tg[rk[i]]||[sorted[i-1]]).push(p); } });
+      Object.keys(tg).slice(0,2).forEach(function(r){ var L=tg[r]; N.push('<b>Tied for '+ordn(+r)+':</b> '+L.map(nm).join(L.length===2?' and ':', ')+', each with '+fa(L[0].x)+'.'); });
+      // the best rookie on the board
+      var rr=sorted.filter(function(p){ return /\(R\)/.test(p.lb); }); if(rr.length&&rr[0]!==a&&n>=6) N.push('<b>Best rookie:</b> '+nm(rr[0])+', '+ordn(rk[sorted.indexOf(rr[0])])+' of '+n+(rr.length>1?' ('+rr.length+' rookies on the board)':'')+'.');
+      // the one you came from (or searched for)
+      var me=sorted.filter(function(p){ return p.hl; }); if(me.length===1&&n>=4){ var mi=sorted.indexOf(me[0]), pc=Math.round((1-mi/(n-1||1))*100), dv_=me[0].x-MD;
+        N.push('<b>'+nm(me[0])+'</b> is '+ordn(rk[mi])+' of '+n+', better than '+pc+'% of them, '+(Math.abs(dv_)<1e-9?'right at the median':fa(Math.abs(dv_)).replace(/^[+-]/,'')+' '+(better(me[0].x,MD)?'better':'worse')+' than the median')+'.'); }
+      // positions and teams at the top, and who brings up the rear
+      var bp_={}; sorted.slice(0,10).forEach(function(p){ bp_[p.p]=(bp_[p.p]||0)+1; }); var tp=Object.keys(bp_).sort(function(x,y){return bp_[y]-bp_[x];})[0];
+      if(tp&&bp_[tp]>=5&&Object.keys(ST.pos).length!==1) N.push(bp_[tp]+' of the top 10 are '+tp+'s.');
       teamNote(N,sorted.slice(0,10),'in the top 10');
+      if(n>=10){ var z_=sorted[n-1]; N.push('<b>Last:</b> '+nm(z_)+' at '+fa(z_.x)+(sd&&Math.abs(z_.x-mean)/sd>=2?', '+(Math.abs(z_.x-mean)/sd).toFixed(1)+' standard deviations off the average':'')+'.'); }
       if(PACED) N.push(PACED+' on a '+paceG(ST.mode==='yr'?ST.yr:d.cur)+'-game pace (hollow bars).');
       sel('.slnotes').innerHTML='<h3 class="slh3">What jumps out</h3><ul>'+N.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'; }
     function teamNote(N,arr,where){ var tm=teamsFor(), c={}; arr.forEach(function(p){ if(p.tm&&p.tm!=='0') c[p.tm]=(c[p.tm]||0)+1; }); var k=Object.keys(c).sort(function(a,b){return c[b]-c[a];});
