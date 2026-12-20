@@ -1123,7 +1123,7 @@
 8454|Luke Goedeke|OL|TB||4|
 8455|Joshua Ezeudu|OL|KC||4|
 8457|Abraham Lucas|OL|SEA||4|
-8458|Dylan Parham|OL|NYJ||4|
+8458|Dylan Parham|OL|NYJ|Questionable|4|
 8459|Bernhard Raimann|OL|IND||4|
 8460|Sean Rhyan|OL|GB||4|
 8462|Luke Fortner|G|CAR||4|
@@ -1794,7 +1794,7 @@
 11963|Chris Collier|RB||Questionable|2|
 11972|Isaiah Iton|DL|||2|
 11993|Tyrek Funderburk|CB|DAL||2|
-11994|Kameron Johnson|WR|TB||2|
+11994|Kameron Johnson|WR|TB|Questionable|2|
 12001|Lawrence Keys|WR|||2|
 12005|Jack Browning|K/P|MIA||2|
 12015|Harrison Mevis|K|||2|
