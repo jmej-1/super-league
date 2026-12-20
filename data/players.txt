@@ -831,7 +831,7 @@
 7663|Teven Jenkins|OL|CLE|IR|5|OL,OT
 7664|Christian Barmore|DT|HOU||5|
 7665|Landon Dickerson|OL|PHI||5|
-7666|Jevón Holland|DB|NYG||5|
+7666|Jevón Holland|DB|NYG|Questionable|5|
 7667|Tyson Campbell|CB|CLE||5|
 7669|Paulson Adebo|CB|NYG||5|
 7670|Joshua Palmer|WR|BUF|IR|5|
@@ -948,7 +948,7 @@
 8107|Nikola Kalinic|TE|CHI|IR|4|
 8110|Jake Ferguson|TE|DAL|Questionable|4|
 8111|Cade Otton|TE|TB||4|
-8112|Drake London|WR|ATL|Questionable|4|
+8112|Drake London|WR|ATL|Out|4|
 8114|Erik Ezukanma|WR|PHI||4|
 8116|Pierre Strong Jr.|RB|PIT||4|
 8117|Jalen Tolbert|WR|MIA||4|
@@ -2405,7 +2405,7 @@
 13385|Mansoor Delane|DB|KC||0|
 13386|D'Angelo Ponds|DB|NYJ||0|
 13387|Christen Miller|DL|NO|IR|0|
-13388|CJ Allen|LB|IND||0|
+13388|CJ Allen|LB|IND|Questionable|0|
 13389|Avieon Terrell|DB|ATL||0|
 13390|Peter Woods|DL|KC||0|
 13391|Jake Golday|LB|MIN||0|
