@@ -1251,7 +1251,7 @@
 9509|Bijan Robinson|RB|ATL||3|
 9510|Lew Nichols|RB|PIT||3|
 9511|Keaton Mitchell|RB|LAC||3|
-9753|Zach Charbonnet|RB|SEA||3|
+9753|Zach Charbonnet|RB|SEA|Out|3|
 9754|Quentin Johnston|WR|LAC||3|
 9756|Jordan Addison|WR|MIN||3|
 9757|Kendre Miller|RB|DAL||3|
@@ -1534,7 +1534,7 @@
 11533|Brandon Aubrey|K|DAL||3|
 11535|Josh Butler|CB|CHI||3|
 11539|Jake Bates|K|DET||3|
-11557|Joe Milton|QB|PHI||2|
+11557|Joe Milton|QB|PHI|Questionable|2|
 11558|Sam Hartman|QB|WAS||2|
 11559|Michael Penix Jr.|QB|ATL|IR|2|
 11560|Caleb Williams|QB|CHI||2|
