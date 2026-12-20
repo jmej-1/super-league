@@ -472,7 +472,7 @@
 5855|Garrett Bradbury|C|CHI||7|
 5857|Noah Fant|TE|NO||7|
 5859|A.J. Brown|WR|NE|IR|7|
-5861|L.J. Collier|DE|ARI||7|
+5861|L.J. Collier|DE|ARI|Questionable|7|
 5862|Brian Burns|DE|NYG|IR|7|DL,LB
 5864|Byron Murphy Jr.|CB|MIN||7|
 5865|Dre'Mont Jones|DE|NE||7|
@@ -1088,7 +1088,7 @@
 8376|Alex Wright|DL|CLE|IR|4|
 8377|Tycen Anderson|DB|DEN||4|
 8380|Thomas Booker IV|DL|LV||4|
-8381|Cobie Durant|DB|DAL||4|
+8381|Cobie Durant|DB|DAL|Questionable|4|
 8382|Kingsley Enagbare|DL|NYJ||4|
 8383|Cameron Thomas|DL|ATL||4|
 8384|Zyon McCollum|DB|TB||4|
