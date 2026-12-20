@@ -514,7 +514,7 @@
 5981|Greg Gaines|DT|BUF||7|
 5985|Foster Moreau|TE|HOU||7|
 5991|Maxx Crosby|DE|LV||7|
-5995|Justice Hill|RB|BAL||7|
+5995|Justice Hill|RB|BAL|Questionable|7|
 6001|Drew Sample|TE|CIN||7|
 6003|Anthony Nelson|LB|TB||7|
 6004|Andre James|C|||7|OL,OT
