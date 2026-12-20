@@ -7489,7 +7489,7 @@ class Site:
         """Every player's own short address: superleague.website/purdy. The last name when no one else has it, else first-last;
         a team, a page or another player with the same name never loses its address to it."""
         if getattr(s_, "_psl", None): return s_._psl
-        PD = {**s_.players_data(), **getattr(s_, "_pnr", {})}
+        s = s_.s; PD = {**s_.players_data(), **getattr(s_, "_pnr", {})}
         res_ = {m_.lower() for m_ in s_.M.values()} | {"standings", "schedule", "playoffs", "records", "teams", "players", "news", "races", "trades", "transactions",
                 "draft", "h2h", "excitement", "analyzer", "statlab", "awards", "award", "game", "player", "nfl", "story", "team", "home", "search", "legacy", "stats", "power", "odds", "og", "gp", "api"}
         def parts_(n_):
@@ -7499,11 +7499,25 @@ class Site:
             return (cl_("-".join(t_[1:])) if len(t_) > 1 else cl_(t_[0] if t_ else "")), cl_("-".join(t_))
         P_ = {i: parts_(d.get("n", "")) for i, d in PD.items()}
         cl = Counter(v[0] for v in P_.values()); cf = Counter(v[1] for v in P_.values()); out = {}
+        # a shared last name still goes to one player when one of them is clearly the league's: the most Super League starts
+        # (then the most points in them; at least one start). The rest keep first-last.
+        RW_ = Counter(i for w in s.weeks if w in s.W for d in s.W[w].values() for i, _ in d["S"] + d["B"] if i and i != "0")
+        ST_ = Counter(); SP_ = defaultdict(float)            # starts, then points in them, decide who owns a shared last name
+        for w in s.weeks:
+            for d in (s.W.get(w) or {}).values():
+                for i, p_ in d["S"]:
+                    if i and i != "0": ST_[i] += 1; SP_[i] += p_ or 0
+        own_ = {}
+        for l_ in {v[0] for v in P_.values() if v[0] and cl[v[0]] > 1}:
+            c_ = sorted(((ST_.get(i, 0), round(SP_.get(i, 0.0), 2)), i) for i, v in P_.items() if v[0] == l_)
+            if c_[-1][0][0] > 0 and (len(c_) < 2 or c_[-1][0] > c_[-2][0]) and l_ not in res_ and not re.match(r"week\d+$", l_): own_[l_] = c_[-1][1]
+        al_ = {}
         for i, (l_, f_) in P_.items():
             if not l_: continue
-            sl_ = l_ if (cl[l_] == 1 and l_ not in res_ and not re.match(r"week\d+$", l_)) else f_ if (cf[f_] == 1 and f_ not in res_) else f"{f_}-{i}".lower()
+            sl_ = l_ if ((cl[l_] == 1 or own_.get(l_) == i) and l_ not in res_ and not re.match(r"week\d+$", l_)) else f_ if (cf[f_] == 1 and f_ not in res_) else f"{f_}-{i}".lower()
             out[i] = sl_
-        s_._psl = out; return out
+            if sl_ != f_ and cf[f_] == 1 and f_ not in res_ and RW_.get(i): al_[f_] = i          # first-last works too (rostered players: keeps the list short)
+        s_._psl = out; s_._psa = al_; return out
     def players_data(s_):
         """Everything a player page needs, compact (arrays, ints), for every player who was ever on a Super League roster."""
         s = s_.s; R = s.repl["val"]; wpp = s.wpp; yr = s_.yr
@@ -8170,7 +8184,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   // team pages live at the top level: superleague.website/Jesse
   var TMN={}; Object.keys(TM).forEach(function(r){ TMN[TM[r][1].toLowerCase()]=TM[r][1]; });
   var SL={}; Object.keys(window.SU||{}).forEach(function(u){ SL[SU[u]]=u; });      // stories live at /story/<easy name>
-  var PSR={}; Object.keys(window.PSL||{}).forEach(function(i){ PSR[PSL[i]]=i; });      // players live at their own short name: /purdy
+  var PSR={}; Object.keys(window.PSA||{}).forEach(function(k){ PSR[k]=PSA[k]; }); Object.keys(window.PSL||{}).forEach(function(i){ PSR[PSL[i]]=i; });      // short names, plus first-last for anyone whose short name is just the last      // players live at their own short name: /purdy
   function short(path){ return path.replace(/^\/player\/([^\/]+)/,function(m,i){ return (window.PSL||{})[i]?'/'+PSL[i]:m; }).replace(/^\/team\/([^\/]+)/,'/$1').replace(/^\/news\/([\w-]+)$/,function(m,sl){ return SL[sl]?'/story/'+SL[sl]:m; }); }
   if(/^\/player\//.test(location.pathname)){ var sp_=short(location.pathname); if(sp_!==location.pathname) history.replaceState(null,'',sp_+location.search); }      // /player/8183 arrives as /purdy
   var TMR={}; Object.keys(TM).forEach(function(r){ TMR[TM[r][1].toLowerCase()]=r; });
@@ -9757,7 +9771,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if site is not None:
         import json as _json
         teams = {r: [site.TN(r), s.M[r]] for r in s.R}
-        pdata = ("<script>var TA=" + _json.dumps(site.ta_data(), separators=(",", ":")) + ";</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ta.js")).read() + "<script>var SLV='" + datetime.datetime.utcnow().strftime("%Y%m%d%H%M") + "';" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab_core.js")).read().replace("export const SLC", "window.SLC") + "</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab.js")).read() + "<script>var WKD=" + _json.dumps(site.week_data(), separators=(",", ":")) + ";var PD=" + _json.dumps({**site.players_data(), **getattr(site, "_pnr", {})}, separators=(",", ":")) + ";var AGV=" + _json.dumps(getattr(site, "_agv", {}), separators=(",", ":")) + ";var AGN=" + _json.dumps(getattr(site, "_agn", {}), separators=(",", ":")) + ";var PAW=" + _json.dumps(getattr(site, "_paw", {}), separators=(",", ":")) + ";var PRU=" + _json.dumps(getattr(site, "_pru", {}), separators=(",", ":")) + ";var PDB=" + _json.dumps(getattr(site, "_pdb", {}), separators=(",", ":")) + ";var PLG=" + _json.dumps(site.legacy_plays(), separators=(",", ":")) + (";var OHRS=" + str(site.s.L.get("regular_season_weeks", 14)) if site.s.last >= site.s.L.get("regular_season_weeks", 14) else "") + ";var PSL=" + _json.dumps(site.player_slugs(), separators=(",", ":")) + ";var TM=" + _json.dumps(teams, separators=(",", ":")) + ";var WKN=" + _json.dumps({w: site.wlab(w) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var TMW=" + _json.dumps(site.names_js(), separators=(",", ":")) +
+        pdata = ("<script>var TA=" + _json.dumps(site.ta_data(), separators=(",", ":")) + ";</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ta.js")).read() + "<script>var SLV='" + datetime.datetime.utcnow().strftime("%Y%m%d%H%M") + "';" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab_core.js")).read().replace("export const SLC", "window.SLC") + "</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab.js")).read() + "<script>var WKD=" + _json.dumps(site.week_data(), separators=(",", ":")) + ";var PD=" + _json.dumps({**site.players_data(), **getattr(site, "_pnr", {})}, separators=(",", ":")) + ";var AGV=" + _json.dumps(getattr(site, "_agv", {}), separators=(",", ":")) + ";var AGN=" + _json.dumps(getattr(site, "_agn", {}), separators=(",", ":")) + ";var PAW=" + _json.dumps(getattr(site, "_paw", {}), separators=(",", ":")) + ";var PRU=" + _json.dumps(getattr(site, "_pru", {}), separators=(",", ":")) + ";var PDB=" + _json.dumps(getattr(site, "_pdb", {}), separators=(",", ":")) + ";var PLG=" + _json.dumps(site.legacy_plays(), separators=(",", ":")) + (";var OHRS=" + str(site.s.L.get("regular_season_weeks", 14)) if site.s.last >= site.s.L.get("regular_season_weeks", 14) else "") + ";var PSL=" + _json.dumps(site.player_slugs(), separators=(",", ":")) + ";var PSA=" + _json.dumps(getattr(site, "_psa", {}), separators=(",", ":")) + ";var TM=" + _json.dumps(teams, separators=(",", ":")) + ";var WKN=" + _json.dumps({w: site.wlab(w) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var TMW=" + _json.dumps(site.names_js(), separators=(",", ":")) +
                  ";var NG=" + _json.dumps({n["slug"]: "game/w%s-%s-%s" % ((lambda w, a, b: (w, min(a, b), max(a, b)))(*(int(x) for x in n["game"].split("-")))) for n in site.news_list() if n.get("kind") not in ("feature", "cover") and n.get("game")}, separators=(",", ":")) + ";var SU=" + _json.dumps({**{n["url_old"]: n["slug"] for n in site.news_list() if n.get("url_old")}, **{n["url"]: n["slug"] for n in site.news_list() if n.get("url")}}, separators=(",", ":")) + ";var PRND=" + _json.dumps({str(w): {str(x): site.plab(w, a, b) for a, b in L_ for x in (a, b)} for w, L_ in (getattr(site.s, "bracket", {}) or {}).items()} if getattr(site, "plab", None) else {}, separators=(",", ":")) + ";var NFLN=" + _json.dumps({k: f"{NFL_CITY[k]} {NFL_NICK[k]}" for k in NFL_NICK if k in NFL_CITY}, separators=(",", ":")) + ";var NFLK=" + _json.dumps(NFL_NICK, separators=(",", ":")) + ";var OH=" + _json.dumps([[lab, ts, {str(r): [round(v[0], 4), round(v[1], 4), round(v[2], 4)] + ([round(v[3], 3)] if len(v) > 3 and v[3] is not None else []) for r, v in d.items()}] for lab, ts, d in site.oh_ext()], separators=(",", ":")) + ";var OHE=" + _json.dumps({str(r): v for r, v in site.elim_weeks().items()}, separators=(",", ":")) + ";var NWS=" + _json.dumps([[n["title"], n["slug"], n.get("week")] for n in site.news_list()], separators=(",", ":")) + ";var GOF=" + _json.dumps({str(w): {str(r): (g[1] if g[0] == r else g[0]) for (w_, r), g in site.game_of.items() if w_ == w} for w in sorted({k[0] for k in site.game_of})}, separators=(",", ":")) + ";var NSCH=" + _json.dumps(nfl_sched(s), separators=(",", ":")) + ";var YR=" + _json.dumps(str(site.yr)) + ";var BY=" + _json.dumps({t: 0 for t in NFL_NICK} | {t: w for w, ts in s.byes.items() for t in ts}) + ";</script>")
         chrome = first[first.index("<body>") + 6:first.index("</div></div></div>", first.index('class="top"')) + 18]
         chrome = re.sub(r' aria-current=page', '', chrome)
