@@ -2544,7 +2544,7 @@
 15|11435|rush_att=9;rush_yd=49;rec_tgt=4;rec=3;rec_yd=37
 15|11635|rec_tgt=4;rec=3;rec_yd=33;fum_lost=1
 15|12507|rush_att=12;rush_yd=44;rec_tgt=5;rec=4;rec_yd=22;fum_lost=1
-15|13294|rec_tgt=6;rec=4;rec_yd=64
+15|13294|rec_tgt=5;rec=4;rec_yd=64
 15|2216|rec_tgt=7;rec=5;rec_yd=106
 15|2747|fgm=4;fga=4;fgm_lng=45;xpm=1;xpa=1
 15|3286|rec_tgt=1
@@ -2563,5 +2563,5 @@
 15|9754|rec_tgt=9;rec=6;rec_yd=62
 15|LAC|sack=2;int=1;fum_rec=1;def_st_td=1;pts_allow=31;yds_allow=434;blk_kick=1;ff=1
 15|PHI|sack=2;pts_allow=25;yds_allow=332;ff=1
-15|SEA|sack=5;int=1;pts_allow=17;yds_allow=359
+15|SEA|sack=4;int=1;pts_allow=17;yds_allow=363
 15|SF|sack=4;fum_rec=2;pts_allow=21;yds_allow=319;ff=2
