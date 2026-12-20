@@ -199,7 +199,7 @@
 2525|Bobby Hart|T|SEA|Out|11|OL,OT
 2543|Trent Brown|OL|HOU||11|OL,OT
 2592|Grady Jarrett|DT|CHI||11|
-2617|Alex Singleton|LB|DEN||11|
+2617|Alex Singleton|LB|DEN|Questionable|11|
 2747|Jason Myers|K|SEA||11|
 2750|DeAndre Carter|WR|DET|Out|11|
 2993|Rakeem Nunez-Roches|DT|TB||11|
@@ -2585,7 +2585,7 @@
 13578|Miles Scott|DB|DEN||0|
 13579|Red Murdock|LB|DEN||0|
 13580|Carsen Ryan|TE|CLE||0|
-13581|Jayden Williams|OL|ARI||0|
+13581|Jayden Williams|OL|ARI|Questionable|0|
 13582|Anthony Smith|WR|DAL|Out|0|
 13583|Ethan Onianwa|G|ATL||0|
 13584|Rayshaun Benny|DT|BAL||0|
