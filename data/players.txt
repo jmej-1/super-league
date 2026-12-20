@@ -1096,7 +1096,7 @@
 8386|Damarri Mathis|DB|CLE|IR|4|
 8389|Akayleb Evans|DB|CAR|IR|4|
 8390|Martin Emerson Jr.|DB|NO|Out|4|
-8391|Dominique Robinson|DL|HOU||4|
+8391|Dominique Robinson|DL|HOU|Questionable|4|
 8392|Nick Cross|DB|WAS||4|
 8394|Percy Butler|DB|WAS||4|
 8395|Dane Belton|DB|NYJ||4|
@@ -2315,12 +2315,12 @@
 13269|Fernando Mendoza|QB|LV||0|
 13270|CJ Daniels|WR|LAR||0|
 13272|Carson Beck|QB|ARI|Questionable|0|
-13273|Josh Cuevas|TE|BAL||0|
+13273|Josh Cuevas|TE|BAL|Questionable|0|
 13274|Germie Bernard|WR|PIT||0|
 13276|Omar Cooper Jr.|WR|NYJ||0|
 13277|CJ Donaldson|RB|NO|IR|0|
 13278|Max Klare|TE|LAR||0|
-13279|Carnell Tate|WR|TEN||0|
+13279|Carnell Tate|WR|TEN|Questionable|0|
 13281|Jordyn Tyson|WR|NO||0|
 13282|Jack Endries|TE|CIN||0|
 13285|Malachi Fields|WR|NYG||0|
