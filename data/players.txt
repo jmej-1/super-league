@@ -1596,7 +1596,7 @@
 11644|Cody Schrader|RB|DEN||2|
 11646|Jalen Coker|WR|CAR||2|
 11647|Kimani Vidal|RB|LAC|Out|2|
-11648|Kedon Slovis|QB|ARI|Questionable|2|
+11648|Kedon Slovis|QB|ARI|Out|2|
 11649|Kendall Milton|RB|CIN||2|
 11650|Luke McCaffrey|WR|WAS|IR|2|
 11651|Isaac Guerendo|RB|SF|PUP|2|
