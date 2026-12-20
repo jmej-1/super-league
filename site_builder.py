@@ -8,6 +8,13 @@ Output (all relative links, so it works on Netlify, a Claude artifact, or a loca
 """
 import html, datetime, os, math, re, sys
 
+def msn_(n):
+    """A count the way a stars page says it: exact up to five or on a milestone, otherwise the milestone it has passed ("more than 10")."""
+    MS = (5, 10, 15, 20, 25, 30, 40, 50, 75, 100, 150, 200, 250, 300, 400, 500)
+    if n <= 5 or n in MS: return str(n)
+    return "more than " + str(max(m for m in MS if m < n))
+
+
 def andj(xs):
     """A list in plain English: "A", "A and B", "A, B, and C"."""
     xs = list(xs)
@@ -756,7 +763,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .lgcd .tx{font-weight:600}
 @media(min-width:761px){.pwtop:not(.twtop){align-items:stretch}.pwtop:not(.twtop)>:nth-child(2){align-self:start}.pwtop:not(.twtop)>section:first-child{display:flex;flex-direction:column}}
 .pform{flex:1 1 auto;display:flex;flex-direction:column;min-height:170px;margin-top:22px;padding:14px 16px 12px;border:1px solid var(--rule);border-radius:10px;background:#fff}
-.pform2{flex:0 0 auto;min-width:0;max-width:100%}.pwtop>*{min-width:0}.pform2 .pf2w{overflow-x:auto}.awc small.awtm{font-weight:500;opacity:.8;margin-left:3px}.tmvhd h2{margin:0 0 10px}.tmvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.tmvc{display:grid;grid-template-columns:auto 1fr;grid-template-areas:'t t' 'l b' 'l s' 'l v';column-gap:10px;row-gap:1px;padding:12px 14px;background:#fff;border:1px solid #E3E7EE;border-top:3px solid #C9A227;border-radius:8px;color:inherit;text-decoration:none}.tmvc:hover{border-color:#C9A227}.tmvc .tmvt{grid-area:t;font:700 12px var(--body);color:var(--mute);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tmvc .tmvt small{margin-left:4px;font-weight:500}.tmvc i.nfl{grid-area:l;width:34px;height:34px;align-self:center}.tmvc b{grid-area:b;font:800 17px/1.15 var(--disp)}.tmvc>small{grid-area:s;font-size:12px;color:var(--mute)}.tmvc em{grid-area:v;font:800 15px var(--disp);font-style:normal;color:#8A6D12}.pform .pfh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:800 14px var(--disp);margin-bottom:10px}.pform .pfh small{font:500 12px var(--body);color:var(--mute)}
+.pform2{flex:0 0 auto;min-width:0;max-width:100%}.pwtop>*{min-width:0}.pform2 .pf2w{overflow-x:auto}.awc small.awtm{font-weight:500;opacity:.8;margin-left:3px}.zk.zwk::before{background:var(--win)}.zk.zls::before{background:var(--loss)}.wkop,.wkmd{display:inline-flex;align-items:center;gap:6px;margin-left:12px;font-size:13px;color:var(--mute)}.wkop:before{content:'';width:8px;height:8px;border-radius:50%;background:#fff;border:1.6px solid var(--ink)}.wkmd:before{content:'';width:18px;border-top:2px dashed #C9A227}.tmvhd h2{margin:0 0 10px}.tmvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.tmvc{display:grid;grid-template-columns:auto 1fr;grid-template-areas:'t t' 'l b' 'l s' 'l v';column-gap:10px;row-gap:1px;padding:12px 14px;background:#fff;border:1px solid #E3E7EE;border-top:3px solid #C9A227;border-radius:8px;color:inherit;text-decoration:none}.tmvc:hover{border-color:#C9A227}.tmvc .tmvt{grid-area:t;font:700 12px var(--body);color:var(--mute);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tmvc .tmvt small{margin-left:4px;font-weight:500}.tmvc i.nfl{grid-area:l;width:34px;height:34px;align-self:center}.tmvc b{grid-area:b;font:800 17px/1.15 var(--disp)}.tmvc>small{grid-area:s;font-size:12px;color:var(--mute)}.tmvc em{grid-area:v;font:800 15px var(--disp);font-style:normal;color:#8A6D12}.pform .pfh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:800 14px var(--disp);margin-bottom:10px}.pform .pfh small{font:500 12px var(--body);color:var(--mute)}
 .pform .pfc{position:relative;flex:1 1 auto;min-height:110px}.pform .pfa{position:absolute;right:0;transform:translateY(50%);padding:1px 5px;border-radius:3px;background:#fff;border:1px solid #E8D9A0;font:700 9.5px/1.3 var(--body);color:#8A6D12;pointer-events:none;z-index:1}.sstrip{margin:8px 0 26px}.sstrip h2{margin:0 0 4px}.sstrip .intro{margin:0 0 10px}.ssk{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;font-size:13px}.ssk span{padding:4px 10px;border-radius:999px;background:#EEF1F5;color:#3a4252}.ssk .n{background:#F6E4E1;color:#8C2F24}.ssk .v{background:#E1F0E7;color:#1E5E3A}.ssc{background:#fff;border:1px solid #E3E7EE;border-radius:10px;padding:8px 6px}.ssc{overflow-x:auto}.ssc svg{display:block;width:100%;min-width:620px;height:auto}.ssc .zn{fill:#F6E4E1;opacity:.7}.ssc .zw{fill:#E1F0E7;opacity:.8}.ssc .ax{stroke:#9AA5B5;stroke-width:1}.ssc .mk{stroke:#0B1F44;stroke-width:1;stroke-dasharray:3 3}.ssc circle.w{fill:#1E7B4A}.ssc circle.l{fill:#B03A2E}.ssc .tk{font:600 11px var(--body);fill:#7A8496;text-anchor:middle}.ssf{font-size:13px;color:#3a4252;margin:8px 0 0}.ssf span{margin-right:10px;color:var(--mute)}.ssf i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}.ssf i.w{background:#1E7B4A}.ssf i.l{background:#B03A2E}.pform .pfv{position:absolute;transform:translateX(-50%);margin-top:3px;font:600 9.5px/1 var(--body);color:#fff;pointer-events:none;white-space:nowrap}.pform .pfv.lt{color:#3a4252}.pform .pfv.out{margin:0 0 2px;color:var(--mute)}.pform .pfy{position:relative;height:16px;margin-top:4px;border-top:1px solid var(--rule)}.pform .pfy span{position:absolute;top:3px;text-align:center;font:600 11px var(--body);color:var(--mute)}.pform .pfy span.sep{border-left:1px solid var(--rule)}@media(max-width:640px){.pform .pfv{font-size:8px}}.pform svg{position:absolute;inset:0;width:100%;height:100%}
 .pform .pfk{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:12px;color:var(--mute)}.pform .pfk i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
 .lgcd .mu{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;margin-top:10px;padding:8px 6px;border-radius:8px;background:#F4F6F9;text-decoration:none;color:var(--ink)}
@@ -1841,7 +1848,7 @@ class Site:
                 if mt_ and not vote and not re.search(r"[A-Za-z]", fmtm_(m0x_[0], m0x_[2]["val"])): mt_ = ""      # a bare number reads as nothing: only margins with a unit
                 wn_ = Counter(hy[x][0]["name"] for x in yrs if hy[x]); top_ = wn_.most_common(1)[0]
                 lead2_ = (f" The first one went to {r0n_} in {yrs[0]}{mt_}." if len(yrs) == 1 else
-                          f" {r0n_} won it in {yrs[0]}{mt_}." + (f" {nat_(top_[0])} has won it the most, {top_[1]} times." if top_[1] > 1 else ""))
+                          f" {r0n_} won it in {yrs[0]}{mt_}." + (f" {nat_(top_[0])} has won it the most, {msn_(top_[1])} times." if top_[1] > 1 else ""))
                 if len(yrs) >= 2 and hy[yrs[1]]:            # a repeat: back to back (or more in a row), or a winner coming back after a gap
                     w0_ = hy[yrs[0]][0]["name"]; run_ = 0
                     for x in yrs:
@@ -4915,11 +4922,20 @@ class Site:
         hi = max(max(x["me"], x["th"]) for x in res) * 1.08; Wd, Hd = 640, 200; bw = Wd / len(res); bars = ""
         for k, x in enumerate(res):
             h = x["me"] / hi * (Hd - 24); X = k * bw + bw * 0.18; u = s_.gurl_r(x["w"], r, pre)
+            cy_ = Hd - 20 - x["th"] / hi * (Hd - 24); ly_ = Hd - 24 - h
+            if ly_ - 12 < cy_ < Hd - 20 - h + 6: ly_ = cy_ - 7      # the opponent's dot sits where the score would: the score goes above the dot
             bars += (f'<a href="{u}"><rect x="{X:.1f}" y="{Hd - 20 - h:.1f}" width="{bw * 0.64:.1f}" height="{h:.1f}" rx="3" fill="{"var(--win)" if x["win"] else "var(--loss)"}"><title>Week {x["w"]}: {fc(x["me"])} vs {fc(x["th"])}</title></rect></a>'
-                     f'<rect x="{X - 2:.1f}" y="{Hd - 20 - x["med"] / hi * (Hd - 24):.1f}" width="{bw * 0.64 + 4:.1f}" height="2" fill="var(--ink)" opacity=".55"/>'
+                     f'<circle cx="{X + bw * 0.32:.1f}" cy="{Hd - 20 - x["th"] / hi * (Hd - 24):.1f}" r="4.2" fill="#fff" stroke="var(--ink)" stroke-width="1.6"><title>Week {x["w"]}: {E(s_.TN(x["op"], x["w"]))} scored {fc(x["th"])}</title></circle>'
                      f'<text x="{X + bw * 0.32:.1f}" y="{Hd - 5}" text-anchor="middle" font-size="11" fill="var(--mute)">W{x["w"]}</text>'
-                     f'<text x="{X + bw * 0.32:.1f}" y="{Hd - 24 - h:.1f}" text-anchor="middle" font-size="10" fill="var(--mute)">{fc(x["me"])}</text>')
-        chart = f'<div class="panel"><svg viewBox="0 0 {Wd} {Hd}" width="100%" role="img" aria-label="Weekly scores">{bars}</svg><p class="note" style="margin:6px 0 0">Bar = score (green win, red loss), tap one for the box score. The dark tick is the league median that week.</p></div>'
+                     f'<text x="{X + bw * 0.32:.1f}" y="{ly_:.1f}" text-anchor="middle" font-size="10" fill="var(--mute)">{fc(x["me"])}</text>')
+        # the league median, week to week, as one dashed line behind the opponent dots (drawn over the bars so it reads across them)
+        mdl_ = " ".join(f'{k * bw + bw * 0.5:.1f},{Hd - 20 - x["med"] / hi * (Hd - 24):.1f}' for k, x in enumerate(res))
+        bars += f'<polyline points="{mdl_}" fill="none" stroke="#C9A227" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"><title>League median each week</title></polyline>'
+        bars = bars.replace('<circle ', '<circle data-o="1" ')          # (opponent dots stay on top of the median line)
+        dots_ = "".join(re.findall(r'<circle data-o="1" .*?</circle>', bars)); bars = re.sub(r'<circle data-o="1" .*?</circle>', "", bars) + dots_
+        chart = (f'<div class="panel"><svg viewBox="0 0 {Wd} {Hd}" width="100%" role="img" aria-label="Weekly scores, the opponent and the league median">{bars}</svg>'
+                 f'<div class="zkey" style="margin-top:6px"><span class="zk zwk">Win</span><span class="zk zls">Loss</span>'
+                 f'<span class="wkop">Opponent\'s score</span><span class="wkmd">League median</span></div><p class="note" style="margin:4px 0 0">Tap a bar for the box score.</p></div>')
         # schedule (with each week's team MVP / LVP)
         allpm = s_.starts_pm(s); wml = {}
         for w in s.weeks:
@@ -9257,7 +9273,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var rk_=/\s*\(R\)$/.test(d.n), nm_=esc(d.n.replace(/\s*\(R\)$/,'')), out_=[], yy=Y||ys[ys.length-1], YS=Y?[Y]:ys, nS=YS.length;
       var who_=function(r){ return '<a href="#/team/'+TM[r][1]+'">'+esc(TM[r][1])+'</a>'; }, whos_=function(r){ var m=TM[r][1]; return '<a href="#/team/'+m+'">'+esc(m)+(/s$/.test(m)?"'":"'s")+'</a>'; };
       var lst=function(L){ return L.length<2?L.join(''):L.slice(0,-1).join(', ')+' and '+L[L.length-1]; };
-      var cnt=function(n){ return n===1?'once':n===2?'twice':n+' times'; }, num=function(n){ return ['zero','one','two','three','four','five','six','seven','eight','nine','ten'][n]||String(n); };
+      // counts read like a stars page: exact up to five, then the milestone it has passed ("more than 10 times"), exact when it lands on one
+      var MS_=[5,10,15,20,25,30,40,50,75,100,150,200,250,300,400,500], msn=function(n){ if(n<=5||MS_.indexOf(n)>=0) return String(n); var m=5; MS_.forEach(function(x){ if(x<n) m=x; }); return 'more than '+m; };
+      var cnt=function(n){ return n===1?'once':n===2?'twice':msn(n)+' times'; }, num=function(n){ return ['zero','one','two','three','four','five','six','seven','eight','nine','ten'][n]||String(n); };
       var pkS=function(q){ return q[0]+'.'+(q[1]<10?'0':'')+q[1]; };
       var DF=d.p==='DEF', He=DF?'It':'He', he=DF?'it':'he', him=DF?'it':'him', his=DF?'its':'his';
       // who he is
@@ -9296,11 +9314,11 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       // honors: the biggest first, repeat wins counted; Weekly MVPs when there's nothing bigger
       if(AO_.length){ var a0=AO_[0], yrs0=AB_[a0], k0=yrs0.length, nmA=a0==='MVP'?'Most Valuable Player':a0==='Championship MVP'?'Championship Most Valuable Player':a0;
         var tmR_=AWL_.filter(function(x){ return x[1]==='Team MVP'&&x[2]; });      // Team MVP: whose
-        var an_=a0==='Champion'?null:a0==='Team MVP'?(k0>1?'a '+k0+'-time Team MVP ('+tmR_.map(function(x){ return x[0]+', '+who_(x[2]); }).join('; ')+')':(tmR_.length?whos_(tmR_[0][2])+' '+yrs0[0]+' Team MVP':'the '+yrs0[0]+' Team MVP')):a0==='All-Super League Teams'?(k0>1?'named to the All-Super League 1st Team '+num(k0)+' times ('+yrs0.join(', ')+')':'named to the '+yrs0[0]+' All-Super League 1st Team'):(k0>1?'a '+k0+'-time '+nmA+' ('+yrs0.join(', ')+')':'the '+yrs0[0]+' '+nmA);
+        var an_=a0==='Champion'?null:a0==='Team MVP'?(k0>5?'Team MVP '+cnt(k0)+' (':k0>1?'a '+k0+'-time Team MVP ('+tmR_.map(function(x){ return x[0]+', '+who_(x[2]); }).join('; ')+')':(tmR_.length?whos_(tmR_[0][2])+' '+yrs0[0]+' Team MVP':'the '+yrs0[0]+' Team MVP')):a0==='All-Super League Teams'?(k0>1?'named to the All-Super League 1st Team '+(k0>5?cnt(k0):num(k0)+' times')+' ('+yrs0.join(', ')+')':'named to the '+yrs0[0]+' All-Super League 1st Team'):(k0>5?'the '+nmA+' '+cnt(k0)+' ('+yrs0.join(', ')+')':k0>1?'a '+k0+'-time '+nmA+' ('+yrs0.join(', ')+')':'the '+yrs0[0]+' '+nmA);
         if(a0==='Champion'){ var fw_=null; yrs0.forEach(function(y){ ((d.sea[y]||{}).w||[]).forEach(function(q){ if(q[8]===6&&q[1]&&(!fw_||q[0]>fw_[0])) fw_=[q[0],q[1],y]; }); });
           out_.push(He+' won the '+lst(yrs0)+' title'+(k0>1?'s':'')+(fw_?' with '+who_(fw_[1]):'')+'.'); if(AO_.length>1){ a0=AO_[1]; }
         }
-        if(an_){ var more_=AWL_.length-k0; out_.push(He+' was '+an_+(more_>0?', one of '+AWL_.length+' awards '+he+' has won':'')+'.'); } }
+        if(an_){ var more_=AWL_.length-k0; out_.push(He+' was '+an_+(more_>0?', one of '+msn(AWL_.length)+' awards '+he+' has won':'')+'.'); } }
       else if(mvW_) out_.push(He+' was a Weekly MVP '+cnt(mvW_)+'.');
       // the playoffs: on a roster for a playoff game (not a bye), when he didn't win it all
       var pY=YS.filter(function(y){ return ((d.sea[y]||{}).pgr||[]).length; });
@@ -9308,7 +9326,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       // the numbers: his latest season (or this one), his career once there's more than one
       var S_=d.sea[yy]||{}, st_=S_.s||[], sw=(S_.w||[]).filter(function(q){ return q[2]&&q[3]!=null&&[3,4,5,6].indexOf(q[8])<0; }), bw=(S_.w||[]).filter(function(q){ return q[1]&&!q[2]&&[3,4,5,6].indexOf(q[8])<0; }).length;
       if(sw.length){ var tp=sw.filter(function(q){ return q[12]&&+String(q[12][0]).replace('T-','')===1; }).length;
-        out_.push('In '+yy+' '+he+' scored '+fpt(st_[1]||0)+' points in '+sw.length+' start'+(sw.length===1?'':'s')+(sw.length>1?' ('+fpt((st_[1]||0)/sw.length)+' per game)':'')+(tp?', and was the top-scoring '+d.p+' starter in the league '+cnt(tp):'')+'.'); }
+        out_.push('In '+yy+' '+he+' scored '+fpt(st_[1]||0)+' points in '+sw.length+' start'+(sw.length===1?'':'s')+(sw.length>1?' ('+fpt((st_[1]||0)/sw.length)+' per game)':'')+(tp?', and was the top-scoring '+(PW[d.p]||d.p)+' starter of the week '+cnt(tp):'')+'.'); }
       else if(bw) out_.push('In '+yy+' '+he+' spent '+bw+' week'+(bw===1?'':'s')+' on '+(rsO.length>1?'benches':'the bench')+' without a start.');
       if(!Y&&ys.length>1&&nSt) out_.push('Across '+num(ys.length)+' seasons '+he+' has '+fpt(ptsC)+' points in '+nSt+' starts.');
       var h2_=secs[0].querySelector('h2'); if(h2_&&out_.length) h2_.insertAdjacentHTML('afterend','<p class="wlede">'+out_.join(' ')+'</p>'); })();
