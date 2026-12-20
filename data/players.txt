@@ -1378,7 +1378,7 @@
 10966|Robert Beal Jr.|LB|||3|
 10968|Asim Richards|OL|NO|Out|3|
 10969|Owen Pappoe|LB|DET||3|
-10970|Henry To'oTo'o|LB|HOU||3|
+10970|Henry To'oTo'o|LB|HOU|Questionable|3|
 10972|Terell Smith|DB|ATL||3|
 10973|Nick Hampton|LB|CAR||3|
 10974|Antonio Johnson|DB|JAX||3|
