@@ -950,7 +950,7 @@
 8111|Cade Otton|TE|TB||4|
 8112|Drake London|WR|ATL|Out|4|
 8114|Erik Ezukanma|WR|PHI||4|
-8116|Pierre Strong Jr.|RB|PIT||4|
+8116|Pierre Strong|RB|PIT||4|
 8117|Jalen Tolbert|WR|MIA||4|
 8119|Jahan Dotson|WR|ATL||4|
 8121|Romeo Doubs|WR|NE||4|
@@ -1641,7 +1641,7 @@
 11692|Mike Hall Jr.|DT|CLE|Out|2|
 11693|Max Melton|DB|ARI||2|
 11695|Ruke Orhorhoro|DT|JAX||2|
-11696|Roger Rosengarten|OL|BAL||2|
+11696|Roger Rosengarten|OL|BAL|Questionable|2|
 11697|Renardo Green|DB|SF||2|
 11698|Maason Smith|DT|ATL||2|
 11699|Jer'Zhan Newton|DL|WAS||2|
