@@ -5491,7 +5491,7 @@ class Site:
         def gsw_(i, g_):
             if not on[i]: return "-"
             av, by_, ir_ = avail_(i)
-            if not av and not g_: return "-"                   # with him, the team hasn't played yet
+            if not av and not g_: return '0 <small>of 0</small>'          # with him, the team hasn't had a game yet (a playoff bye): nothing to start
             return f'{g_} <small>of {av}</small>'
         for i in sorted(on, key=lambda i: (PO_.index(s.pos(i)) if s.pos(i) in PO_ else 9,) + key_(i)):
             P = s.pos(i); cur = i in s.rost[r]; g_, p_, w_ = st.get(i, [0, 0.0, 0.0]); P_ = s.PL.get(i, {}); inj = P_.get("inj")
@@ -7871,10 +7871,16 @@ class Site:
             if "POG_" not in locals():          # the teams in a playoff game each postseason week: Wild Card, semifinals, final (no byes, consolation or placement games)
                 PL_ = getattr(s_, "plab", None); PLY_ = ("Wild Card", "Semifinal", "Championship")
                 POG_ = {w: {x for a, b in L_ for x in (a, b) if PL_ and PL_(w, a, b) in PLY_} for w, L_ in (getattr(s, "bracket", {}) or {}).items()}
+                BW_ = min(POG_) if POG_ else None          # a first-round bye is still the playoffs: his team was in them that week, he just had no game to start
+                if BW_ is not None:
+                    for r_b in s.R:
+                        pb_ = s_.post_path(r_b)
+                        if pb_["playoffs"] and pb_["seed"] <= s.L.get("playoff_byes", 2): POG_[BW_].add(r_b)
                 PGR_ = defaultdict(list)          # player -> [week, team] for every playoff game he was on a roster for (the week in progress once it's under way)
                 for w, T_ in POG_.items():
                     for r in T_:
                         if w in getattr(s, "pweeks", []) and w in s.W and r in s.W[w]: ids_ = {j for j, _ in s.W[w][r]["S"] + s.W[w][r]["B"]}
+                        elif w in getattr(s, "pweeks", []) and r not in s.W.get(w, {}) and (s_.TEAM.get((w, r)) or {}).get("all"): ids_ = set(s_.TEAM[(w, r)]["all"])      # his team's playoff bye: the roster that week
                         elif w == s.nxt and s_.wk_live(w):          # the week in progress: only once his NFL game has kicked off (until then he can still be dropped)
                             LVk_ = s.LIVE or {}; ko_t = set(LVk_.get("done", ())) | set(LVk_.get("prog") or ())
                             ids_ = {j for j in ((s_.TEAM.get((w, r)) or {}).get("all") or []) if s_.team_at(w, j) in ko_t}
