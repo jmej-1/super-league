@@ -554,7 +554,7 @@
 6183|Andrew Van Ginkel|LB|MIN|IR|7|DL,LB
 6185|Easton Stick|QB|TB|Out|7|
 6213|Trey Pipkins III|T|LAC||7|OL,OT
-6214|Quincy Williams|LB|CLE||7|
+6214|Quincy Williams|LB|CLE|Questionable|7|
 6216|Ugo Amadi|DB|||7|
 6217|Blake Cashman|LB|MIN||7|
 6218|E.J. Speed|LB|HOU|PUP|7|
@@ -610,7 +610,7 @@
 6790|D'Andre Swift|RB|CHI||6|
 6791|C.J. Henderson|CB|ATL||6|
 6792|Javon Kinlaw|DT|WAS|IR|6|
-6793|Tristan Wirfs|T|TB||6|OL,OT
+6793|Tristan Wirfs|T|TB|Questionable|6|OL,OT
 6794|Justin Jefferson|WR|MIN||6|
 6796|Mekhi Becton Sr.|OT|||6|OL,OT
 6797|Justin Herbert|QB|LAC||6|
@@ -882,7 +882,7 @@
 7774|Jimmy Morrissey|OL|DET||5|
 7777|Trey Smith|OL|KC||5|OG,OL
 7782|Isaiah McDuffie|LB|GB||5|
-7785|Cole Van Lanen|OL|JAX|Questionable|5|OG,OL
+7785|Cole Van Lanen|OL|JAX|Out|5|OG,OL
 7787|Damar Hamlin|DB|BUF||5|
 7790|Stone Forsythe|T|CAR||5|OL,OT
 7796|Brandin Echols|CB|PIT||5|
@@ -1794,7 +1794,7 @@
 11963|Chris Collier|RB||Questionable|2|
 11972|Isaiah Iton|DL|||2|
 11993|Tyrek Funderburk|CB|DAL||2|
-11994|Kameron Johnson|WR|TB|Questionable|2|
+11994|Kameron Johnson|WR|TB|Out|2|
 12001|Lawrence Keys|WR|||2|
 12005|Jack Browning|K/P|MIA||2|
 12015|Harrison Mevis|K|||2|
