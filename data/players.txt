@@ -1510,7 +1510,7 @@
 11420|Luke Haggard|OT|TB||3|
 11421|Ryan Miller|WR|NE||3|
 11426|Evan Deckers|LS|TB||3|
-11427|Christian Izien|DB|DET||3|
+11427|Christian Izien|DB|DET|Questionable|3|
 11429|Kaevon Merriweather|DB|JAX|Out|3|
 11433|Nate Adkins|TE|DEN||3|
 11435|Emanuel Wilson|RB|SEA||3|
