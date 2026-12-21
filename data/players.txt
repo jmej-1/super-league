@@ -358,7 +358,7 @@
 4969|Vita Vea|DT|TB||8|
 4970|Quenton Nelson|OL|SEA||8|
 4971|Derwin James Jr.|DB|LAC||8|
-4972|Mason Rudolph|QB|PIT||8|
+4972|Mason Rudolph|QB|PIT|Questionable|8|
 4976|Daron Payne|DT|WAS|IR|8|
 4981|Calvin Ridley|WR|TEN||8|
 4982|Mike Hughes|CB|ATL||8|
