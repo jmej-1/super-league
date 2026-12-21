@@ -1096,7 +1096,7 @@
 8386|Damarri Mathis|DB|CLE|IR|4|
 8389|Akayleb Evans|DB|CAR|IR|4|
 8390|Martin Emerson Jr.|DB|NO|Out|4|
-8391|Dominique Robinson|DL|HOU|Questionable|4|
+8391|Dominique Robinson|DL|HOU|Out|4|
 8392|Nick Cross|DB|WAS||4|
 8394|Percy Butler|DB|WAS||4|
 8395|Dane Belton|DB|NYJ||4|
@@ -1318,7 +1318,7 @@
 10897|Tyrique Stevenson|CB|MIA||3|
 10898|Tuli Tuipulotu|DL|LAC||3|DL,LB
 10899|Gervon Dexter Sr.|DL|ATL||3|
-10901|Keeanu Benton|NT|PIT||3|
+10901|Keeanu Benton|NT|PIT|Questionable|3|
 10902|Cody Mauch|T|TB||3|
 10903|Quan Martin|DB|WAS||3|
 10904|Keion White|DL|SF||3|
@@ -2775,7 +2775,7 @@
 13964|Myles Montgomery|RB|NE|IR|0|
 13965|Kenneth Harris|CB|IND|Out|0|
 13966|Jacob Rizy|OL|||0|
-13968|Drew Stevens|K|WAS||0|
+13968|Drew Stevens|K|WAS|Out|0|
 13970|Riley Wilson III|LB|ARI|Out|0|
 13971|Caden Fordham|LB|TB||0|
 13974|Malcolm DeWalt IV|CB|CAR||0|
