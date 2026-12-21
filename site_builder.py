@@ -5485,11 +5485,13 @@ class Site:
         key_ = lambda i: (-st.get(i, [0, 0.0, 0.0])[2], -st.get(i, [0, 0.0, 0.0])[1], -len(on[i]), nm(i))
         PO_ = ("QB", "RB", "WR", "TE", "K", "DEF"); MC_ = s_.mvp_counts()
         def avail_(i):              # weeks he could have started: on the roster, not on bye, not on IR
-            by_ = [w for w in on[i] if s_.team_at(w, i) in s.byes.get(w, [])]
-            return len(on[i]) - len(by_), len(by_), 0             # IR counts like the bench: the manager could have activated him
+            pl_ = [w for w in on[i] if w in s.G and any(r in pr for pr in s.G[w]["pairs"])]       # only weeks his team had a game: a playoff bye is no start missed
+            by_ = [w for w in pl_ if s_.team_at(w, i) in s.byes.get(w, [])]
+            return len(pl_) - len(by_), len(by_), 0             # IR counts like the bench: the manager could have activated him
         def gsw_(i, g_):
             if not on[i]: return "-"
             av, by_, ir_ = avail_(i)
+            if not av and not g_: return "-"                   # with him, the team hasn't played yet
             return f'{g_} <small>of {av}</small>'
         for i in sorted(on, key=lambda i: (PO_.index(s.pos(i)) if s.pos(i) in PO_ else 9,) + key_(i)):
             P = s.pos(i); cur = i in s.rost[r]; g_, p_, w_ = st.get(i, [0, 0.0, 0.0]); P_ = s.PL.get(i, {}); inj = P_.get("inj")
