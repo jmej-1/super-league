@@ -693,7 +693,7 @@
 6964|Sean McKeon|TE|IND||6|
 6972|DaVon Hamilton|DT|JAX|IR|6|
 6977|Justin Strnad|LB|DEN||6|
-6980|Jon Runyan Jr.|G|NYG||6|
+6980|Jon Runyan Jr.|G|NYG|Questionable|6|
 7002|Juwan Johnson|TE|NO||6|
 7003|Damien Lewis|G|CAR||6|
 7010|Calvin Throckmorton|OL|DEN||6|
