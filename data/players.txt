@@ -462,7 +462,7 @@
 5841|Ed Oliver|DT|BUF||7|
 5842|Clelin Ferrell|DE|||7|
 5843|Devin Bush|LB|CHI|IR|7|
-5844|T.J. Hockenson|TE|MIN|Questionable|7|
+5844|T.J. Hockenson|TE|MIN||7|
 5846|DK Metcalf|WR|PIT||7|
 5847|Dexter Lawrence II|DT|CIN||7|
 5848|Marquise Brown|WR|||7|
