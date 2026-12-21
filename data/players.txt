@@ -772,7 +772,7 @@
 7536|Quintin Morris|TE|JAX||5|
 7537|Jaret Patterson|RB|||5|
 7543|Travis Etienne Jr.|RB|NO||5|
-7547|Amon-Ra St. Brown|WR|DET||5|
+7547|Amon-Ra St. Brown|WR|DET|Questionable|5|
 7553|Kyle Pitts Sr.|TE|ATL||5|
 7559|Ihmir Smith-Marsette|WR|||5|
 7561|Elijah Mitchell|RB|||5|
