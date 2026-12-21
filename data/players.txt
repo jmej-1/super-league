@@ -513,7 +513,7 @@
 5973|Josh Oliver|TE|MIN|IR|7|
 5981|Greg Gaines|DT|BUF||7|
 5985|Foster Moreau|TE|HOU||7|
-5991|Maxx Crosby|DE|LV||7|
+5991|Maxx Crosby|DE|LV|Questionable|7|
 5995|Justice Hill|RB|BAL|Questionable|7|
 6001|Drew Sample|TE|CIN||7|
 6003|Anthony Nelson|LB|TB||7|
@@ -1030,7 +1030,7 @@
 8280|Nik Bonitto|LB|DEN||4|DL,LB
 8282|Delarrin Turner-Yell|DB|ATL|IR|4|
 8283|Brian Asamoah II|LB|ATL||4|
-8285|Josh Ross|LB|MIN||4|
+8285|Josh Ross|LB|MIN|Out|4|
 8286|Dax Hill|DB|CIN||4|
 8287|David Ojabo|DL|NO||4|DL,LB
 8289|Aidan Hutchinson|DL|DET|IR|4|
@@ -1460,7 +1460,7 @@
 11185|Kendell Brooks|DB|TEN|IR|3|
 11186|Carlos Washington Jr.|RB|MIA||3|
 11193|Brenton Cox Jr.|LB|GB||3|
-11194|Keshawn Banks|LB|MIN||3|
+11194|Keshawn Banks|LB|MIN|Out|3|
 11199|Emari Demercado|RB|HOU||3|
 11201|Blake Whiteheart|TE|CLE||3|
 11230|Patrick O'Connell|LB|SEA||3|
@@ -1635,7 +1635,7 @@
 11686|Javon Bullard|DB|GB||2|
 11687|Edgerrin Cooper|LB|GB|IR|2|
 11688|Kris Jenkins Jr.|DL|CIN||2|
-11689|Ennis Rakestraw Jr.|DB|DET|Questionable|2|
+11689|Ennis Rakestraw Jr.|DB|DET|Out|2|
 11690|Zach Frazier|OL|PIT||2|
 11691|T'Vondre Sweat|DL|NYJ||2|
 11692|Mike Hall Jr.|DT|CLE|Out|2|
@@ -1778,7 +1778,7 @@
 11893|Isaiah Stalbird|LB|NO||2|
 11894|Kyler Baugh|DL|PIT||2|
 11895|Mason Tipton|WR|NO|PUP|2|
-11911|Jeshaun Jones|WR|MIN||2|
+11911|Jeshaun Jones|WR|MIN|Out|2|
 11922|Drake Nugent|OL|SF||2|
 11927|Doug Nester|OL|PIT||2|
 11929|Bo Richter|DE|MIN|IR|2|
@@ -2143,7 +2143,7 @@
 12771|Jaden Robinson|CB|NYG||1|
 12773|DJ Uiagalelei|QB|LAC||1|
 12774|Joe Huber|OG|MIN||1|
-12775|Max Brosmer|QB|MIN||1|
+12775|Max Brosmer|QB|MIN|Out|1|
 12780|Xavier Truss|OT|CLE||1|
 12781|Karene Reid|LB|DEN||1|
 12782|Brandon Crenshaw-Dickson|OT|TEN||1|
@@ -2470,7 +2470,7 @@
 13459|Chase Bisontis|G|ARI|IR|0|
 13460|Zion Young|DE|BAL||0|
 13461|Keagen Trost|OL|LAR||0|
-13462|Jakobe Thomas|DB|MIN||0|
+13462|Jakobe Thomas|DB|MIN|Out|0|
 13463|Caleb Tiernan|OT|MIN||0|
 13464|Domonique Orange|DT|MIN||0|
 13465|Markel Bell|OT|PHI||0|
