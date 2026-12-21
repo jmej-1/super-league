@@ -6,6 +6,7 @@ Output (all relative links, so it works on Netlify, a Claude artifact, or a loca
   game/w{week}-{rid}-{rid}.html    one page per matchup (box score if played, preview if not)
   logos/{Manager}.png              copied by superleague.py
 """
+from itertools import combinations
 import html, datetime, os, math, re, sys
 
 def msn_(n):
@@ -891,6 +892,7 @@ CSS += """
 """
 CSS += """
 .gbt{display:inline-block;min-width:84px;text-align:center}.swg{display:block;font-size:11px;color:var(--mute);font-weight:500;white-space:nowrap}.nw{white-space:nowrap}.trm{display:none;font-size:13px;margin-top:4px;color:var(--mute)}@media(max-width:640px){.trtab{min-width:0!important}.trtab .trx{display:none}.trtab .trm{display:block}
+a.rvl{color:inherit;text-decoration:none;display:block}a.rvl:hover{text-decoration:underline}
 .hatnote{font-style:italic;color:var(--mute);margin:-4px 0 10px;padding-left:1.2em}
 .sstab .mh{display:none}.sstab td,.sstab th{padding-left:6px;padding-right:6px}
 .trtab tr.trh{display:table-row}.trtab tr.trh td{background:var(--turf);color:#fff;font:700 15px var(--disp);letter-spacing:.02em;padding:9px 14px;border-radius:10px 10px 0 0;border-top:14px solid var(--paper,#EEF0F4)}
@@ -3098,7 +3100,7 @@ class Site:
         if I["third"]: rows += [("3rd place", tnm(I["third"]))]
         for a in ("Championship MVP", "MVP", "Rookie of the Year"):
             if a in aw: rows.append((AWD(a), lnk(aw[a])))
-        if I["first"]: rows.append(("First pick", f'{s_.pa(I["first"]["id"])}, by {E(s_.M[I["first"]["r"]])}'))
+        if I["first"]: rows.append(("First pick", f'{s_.pa(I["first"]["id"])}, by {E(s_.M[I["first"]["r"]])} (<a href="{pre}season/{yr}-draft.html">draft</a>)'))
         rows.append(("Trades", f'<a href="{pre}trades.html">{I["ntr"]}</a>'))
         ys = sorted({yr} | set((s_.aw_hist().get("MVP") or {}).keys()))
         k = ys.index(yr)
@@ -3143,7 +3145,13 @@ class Site:
                 f'<p class="more"><a class="go" href="{pre}records.html">Record Book</a></p></section>') if rr_ else ""
         hero = (f'<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="{pre}super-league.html">Super League</a> / Seasons</p>'
                 f'<h1>{yr} Super League season</h1></div></section>')
-        body = f'<main class="wrap awpg"><div class="awtop"><div class="sslede"><p class="wlede">{led}</p></div>{info}</div>{stand}{po}{awd}{recs}</main>'
+        p1_ = I["first"]
+        dr = (f'<section><h2>Draft</h2><p class="hatnote">Main article: <a href="{pre}season/{yr}-draft.html">{yr} Super League draft</a></p>'
+              f'<p class="intro">{"The league&#39;s first draft: " if first_ else ""}{s_.pa(p1_["id"])} went first overall to {tn(p1_["r"])}.</p></section>') if p1_ else ""
+        ntx_ = len(getattr(s, "tx", []) or [])
+        txs = (f'<section><h2>Transactions</h2><p class="intro">{I["ntr"]} trades and {ntx_} moves in all, counting every claim and free-agent pickup. '
+               f'<a href="{pre}trades.html">Every trade, judged</a>, and <a href="{pre}transactions.html">every move</a>.</p></section>')
+        body = f'<main class="wrap awpg"><div class="awtop"><div class="sslede"><p class="wlede">{led}</p></div>{info}</div>{stand}{po}{awd}{dr}{txs}{recs}</main>'
         return f"{yr} Super League season", hero, body
 
     def gmvp_(s_, w, a, b):
@@ -3239,6 +3247,106 @@ class Site:
         hero = (f'<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="{pre}season/{yr}.html">{yr} season</a> / <a href="{pre}season/{yr}-playoffs.html">Playoffs</a></p><h1>{yr} Super League Championship</h1></div></section>')
         P2 = (f"{yr} Super League Championship", hero + f'<main class="wrap awpg"><div class="awtop"><div class="sslede"><p class="wlede">{" ".join(led)}</p></div>{info}</div>{road}{box}</main>')
         return P1, P2
+
+    def rv_slug(s_, a, b):
+        x, y = sorted((s_.M[a], s_.M[b]), key=str.lower)
+        return f"{x}-{y}".lower().replace(" ", "-")
+
+    def rivalry_pages(s_, pre):
+        """One page for every pair of managers, Wikipedia-style: the series, every meeting, the extremes. Fills in as they play."""
+        s = s_.s; out = {}; RSW = s.L.get("regular_season_weeks", 14); yr = str(s_.yr)
+        PL_ = getattr(s_, "plab", None)
+        tn = lambda r: f'<a href="{s_.turl(r, pre)}">{E(s_.TN(r))}</a>'
+        gl = lambda w, r, t: (f'<a href="{s_.gurl_r(w, r, pre)}">{t}</a>' if s_.gurl_r(w, r, pre) else t)
+        fx = lambda v: f"{v:.2f}"
+        G_ = defaultdict(list)
+        for w in sorted(set(s.weeks) | set(getattr(s, "pweeks", []))):
+            if w not in s.G or (w > s.last and s_.wk_live(w)): continue
+            for a, b in s.G[w]["pairs"]:
+                sa, sb = s.G[w]["scores"][a], s.G[w]["scores"][b]
+                if not (sa or sb): continue
+                lab = (PL_(w, a, b) if PL_ and w > RSW else "") or ""
+                G_[frozenset((a, b))].append(dict(y=yr, w=w, a=a, b=b, sa=sa, sb=sb, lab=lab))
+        for a, b in combinations(sorted(s.R, key=lambda r: s_.M[r].lower()), 2):
+            ma, mb = s_.M[a], s_.M[b]; gs = G_.get(frozenset((a, b)), [])
+            wa = sum(1 for g in gs if (g["sa"] > g["sb"]) == (g["a"] == a) and g["sa"] != g["sb"]); wb = sum(1 for g in gs if g["sa"] != g["sb"]) - wa; tt = sum(1 for g in gs if g["sa"] == g["sb"])
+            sc = lambda g, r: g["sa"] if g["a"] == r else g["sb"]
+            win = lambda g: (g["a"] if g["sa"] > g["sb"] else g["b"]) if g["sa"] != g["sb"] else None
+            po = [g for g in gs if g["lab"] in ("Wild Card", "Semifinal", "Championship")]
+            rec = lambda x, y: f"{x}-{y}" + (f"-{tt}" if tt else "")
+            # the lead, coded
+            led = [f'The {E(ma)}&ndash;{E(mb)} rivalry is the Super League series between {tn(a)} ({E(ma)}) and {tn(b)} ({E(mb)}).']
+            if not gs: led.append("They have not played each other yet.")
+            else:
+                f0, l0 = gs[0], gs[-1]
+                ld = (f'{E(ma)} leads the series {rec(wa, wb)}' if wa > wb else f'{E(mb)} leads the series {rec(wb, wa)}' if wb > wa else f'The series is tied at {rec(wa, wb)}')
+                led.append(f'{ld} after {len(gs)} meeting{"s" if len(gs) != 1 else ""}' + (f', {len(po)} of them in the playoffs' if po else '') + '.')
+                led.append(f'They first met in Week {f0["w"]} of {f0["y"]}' + (f', and most recently in Week {l0["w"]}' if len(gs) > 1 else '') + '.')
+                # streak
+                st_, k_ = None, 0
+                for g in reversed(gs):
+                    wi = win(g)
+                    if wi is None: break
+                    if st_ is None: st_ = wi
+                    if wi != st_: break
+                    k_ += 1
+                if st_ and k_ >= 3: led.append(f'{E(s_.M[st_])} has won the last {k_}.')
+            big = max(gs, key=lambda g: abs(g["sa"] - g["sb"]), default=None); cls = min((g for g in gs if g["sa"] != g["sb"]), key=lambda g: abs(g["sa"] - g["sb"]), default=None)
+            hi = max(gs, key=lambda g: g["sa"] + g["sb"], default=None)
+            rows = [("Teams", f'{tn(a)}<br>{tn(b)}'), ("Meetings", str(len(gs)))]
+            if gs:
+                rows += [("Series", (f'{E(ma)} {rec(wa, wb)}' if wa > wb else f'{E(mb)} {rec(wb, wa)}' if wb > wa else f'Tied {rec(wa, wb)}')),
+                         ("Points", f'{E(ma)} {sum(sc(g, a) for g in gs):,.2f}<br>{E(mb)} {sum(sc(g, b) for g in gs):,.2f}'),
+                         ("First meeting", gl(gs[0]["w"], a, f'{gs[0]["y"]}, Week {gs[0]["w"]}')), ("Latest", gl(gs[-1]["w"], a, f'{gs[-1]["y"]}, Week {gs[-1]["w"]}')),
+                         ("Playoff meetings", str(len(po)))]
+                if big: rows.append(("Largest margin", gl(big["w"], a, f'{fx(abs(big["sa"] - big["sb"]))}, {E(s_.M[win(big)] if win(big) else "")}')))
+            info = f'<aside class="awinfo"><h3>{E(ma)}&ndash;{E(mb)} rivalry</h3><dl>' + "".join(f"<dt>{x}</dt><dd>{y}</dd>" for x, y in rows) + '</dl></aside>'
+            def grow(g):
+                wi = win(g); A_, B_ = (wi, b if wi == a else a) if wi else (a, b)
+                return (f'<tr><td>{g["y"]}</td><td class="c">{g["w"]}</td><td class="mh">{E(g["lab"] or "Regular season")}</td><td>{tn(A_)}{" won" if wi else ""}</td>'
+                        f'<td class="r">{gl(g["w"], a, f"{fx(sc(g, A_))} to {fx(sc(g, B_))}")}</td></tr>')
+            tbl = (f'<section><h2>Every meeting</h2><div class="scroll"><table class="pt sstab" style="min-width:0"><thead><tr><th>Season</th><th class="c">Week</th><th class="mh">Game</th><th>Winner</th><th class="r">Score</th></tr></thead>'
+                   f'<tbody>{"".join(grow(g) for g in reversed(gs))}</tbody></table></div></section>') if gs else ""
+            ext = []
+            if big: ext.append(("Biggest win", gl(big["w"], a, f'{E(s_.M[win(big)])} by {fx(abs(big["sa"] - big["sb"]))}'), f'{big["y"]}, Week {big["w"]}'))
+            if cls and cls is not big: ext.append(("Closest game", gl(cls["w"], a, f'{E(s_.M[win(cls)])} by {fx(abs(cls["sa"] - cls["sb"]))}'), f'{cls["y"]}, Week {cls["w"]}'))
+            if hi and len(gs) > 1: ext.append(("Most combined points", gl(hi["w"], a, fx(hi["sa"] + hi["sb"])), f'{hi["y"]}, Week {hi["w"]}'))
+            ex = (f'<section><h2>Records</h2><table class="pt sstab" style="min-width:0"><tbody>' + "".join(f'<tr><td>{x}</td><td class="r">{y}</td><td class="mh">{z}</td></tr>' for x, y, z in ext) + '</tbody></table></section>') if ext else ""
+            more = f'<p class="more"><a class="go" href="{pre}h2h.html">Every manager against every other</a></p>'
+            hero = f'<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="{pre}h2h.html">Head to head</a> / Rivalries</p><h1>{E(ma)} vs. {E(mb)}</h1></div></section>'
+            out[s_.rv_slug(a, b)] = (f"{ma} vs. {mb}", hero + f'<main class="wrap awpg"><div class="awtop"><div class="sslede"><p class="wlede">{" ".join(led)}</p></div>{info}</div>{ex}{tbl}{more}</main>')
+        return out
+
+    def draft_article(s_, pre):
+        """The season's draft as an article: who went where, what it turned into. The full board and grades stay on the Draft page."""
+        s = s_.s; yr = str(s_.yr); rows, team, _ = s_.draft_vals(); T = len(s.R); R_ = max(x["rd"] for x in rows); N_ = len(rows)
+        first_ = not any(int(y) < int(yr) for y in s_.season_years())
+        tn = lambda r: f'<a href="{s_.turl(r, pre)}">{E(s_.TN(r))}</a>'
+        pk = lambda x: f'{x["rd"]}.{x["slot"]:02d}'
+        p1 = min(rows, key=lambda x: x["pick"]); best = max(rows, key=lambda x: x["gap"]); worst = min(rows, key=lambda x: x["gap"])
+        tb = max(team, key=lambda r: team[r]); tw = min(team, key=lambda r: team[r])
+        pos1 = Counter(s.pos(x["i"]) for x in rows if x["rd"] == 1)
+        fq = min((x for x in rows if s.pos(x["i"]) == "QB"), key=lambda x: x["pick"], default=None)
+        led = [f'The {yr} Super League draft was {"the first draft in league history" if first_ else "the draft"} before the <a href="{pre}season/{yr}.html">{yr} season</a>: a {R_}-round snake draft, {N_} picks among {T} teams.',
+               f'{tn(p1["r"])} ({E(s_.M[p1["r"]])}) took {s_.pa(p1["i"])} with the first overall pick.']
+        if pos1: led.append(f'The first round went {", ".join(f"{n} {P}{"s" if n != 1 else ""}" for P, n in pos1.most_common())}' + (f'; the first quarterback, {s_.pa(fq["i"])}, went {pk(fq)}.' if fq else '.'))
+        led.append(f'By what the picks produced, {s_.pa(best["i"])} ({pk(best)}, {E(s_.M[best["r"]])}) was the best value and {s_.pa(worst["i"])} ({pk(worst)}, {E(s_.M[worst["r"]])}) the biggest miss; {E(s_.M[tb])} had the best draft overall.')
+        rows_i = [("Season", f'<a href="{pre}season/{yr}.html">{yr}</a>'), ("Format", "Snake"), ("Rounds", str(R_)), ("Picks", str(N_)),
+                  ("First pick", f'{s_.pa(p1["i"])}, by {E(s_.M[p1["r"]])}'), ("Best value", f'{s_.pa(best["i"])} ({pk(best)})'), ("Best draft", tn(tb)), ("Worst draft", tn(tw))]
+        info = f'<aside class="awinfo"><h3>{yr} Super League draft</h3><dl>' + "".join(f"<dt>{x}</dt><dd>{y}</dd>" for x, y in rows_i) + '</dl></aside>'
+        r1 = "".join(f'<tr><td class="rk">{x["pick"]}</td><td>{tn(x["r"])}</td><td>{s_.pa(x["i"])}</td><td class="r">{x["val"]:+.2f}</td><td class="r mh">{x["redraft"]}</td><td class="c">{x["grade"]}</td></tr>'
+                     for x in sorted(rows, key=lambda x: x["pick"]) if x["rd"] == 1)
+        rd1 = (f'<section><h2>First round</h2><p class="intro">WAR in our lineups this season, where he would go in a redraft today, and his pick grade.</p><div class="scroll"><table class="pt sstab" style="min-width:0">'
+               f'<thead><tr><th>Pick</th><th>Team</th><th>Player</th><th class="r">WAR</th><th class="r mh">Redraft</th><th class="c">Grade</th></tr></thead><tbody>{r1}</tbody></table></div></section>')
+        br = "".join(f'<tr><td class="rk">{rd}</td><td>{s_.pa(b_["i"])} <span class="muted">{pk(b_)}, {E(s_.M[b_["r"]])}</span></td><td class="r">{b_["gap"]:+.2f}</td></tr>'
+                     for rd in range(1, R_ + 1) for b_ in [max((x for x in rows if x["rd"] == rd), key=lambda x: x["gap"])])
+        bestr = (f'<section><h2>Best pick of every round</h2><p class="intro">Pick grade: his WAR minus what a pick at his spot should produce.</p><table class="pt sstab" style="min-width:0">'
+                 f'<thead><tr><th>Round</th><th>Player</th><th class="r">Grade</th></tr></thead><tbody>{br}</tbody></table></section>')
+        tg = "".join(f'<tr><td class="rk">{j}</td><td>{s_.tl(r, pre)}</td><td class="r">{v:+.2f}</td></tr>' for j, (r, v) in enumerate(sorted(team.items(), key=lambda kv: -kv[1]), 1))
+        tgs = (f'<section><h2>Team grades</h2><table class="pt sstab" style="min-width:0"><thead><tr><th></th><th>Team</th><th class="r">Draft grade</th></tr></thead><tbody>{tg}</tbody></table>'
+               f'<p class="more"><a class="go" href="{pre}draft.html">Full draft board, steals, busts and the redraft</a></p></section>')
+        hero = f'<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="{pre}season/{yr}.html">{yr} season</a> / Draft</p><h1>{yr} Super League draft</h1></div></section>'
+        return f"{yr} Super League draft", hero + f'<main class="wrap awpg"><div class="awtop"><div class="sslede"><p class="wlede">{" ".join(led)}</p></div>{info}</div>{rd1}{bestr}{tgs}</main>'
 
     def season_years(s_):
         return sorted({str(s_.yr)} | set((s_.aw_hist().get("MVP") or {}).keys()))
@@ -5035,7 +5143,7 @@ class Site:
             if a == b: return '<td class="c muted">·</td>'
             w_, l_ = H[(a, b)]; t_ = H.get(("T", a, b), [0])[0]
             if not w_ + l_ + t_: return '<td class="c muted">0-0</td>'
-            return f'<td class="c {"hw" if w_ > l_ else "hl" if l_ > w_ else ""}">{w_}-{l_}{"-" + str(t_) if t_ else ""}</td>'
+            return f'<td class="c {"hw" if w_ > l_ else "hl" if l_ > w_ else ""}"><a class="rvl" href="{pre}rivalry/{s_.rv_slug(a, b)}.html">{w_}-{l_}{"-" + str(t_) if t_ else ""}</a></td>'
         grid = "".join(f'<tr><th><a class="tl" href="{s_.turl(a, pre)}">{s_.logo(a, pre, "lgs")}<b>{E(s_.M[a])}</b></a></th>' + "".join(cell(a, b) for b in order_) + f'<td class="r big">{sum(H[(a, b)][0] for b in s.R)}-{sum(H[(a, b)][1] for b in s.R)}</td></tr>' for a in order_)
         import json as _jc
         RSW = s.L.get("regular_season_weeks", 14); NG = Counter(); HI = {}; LO = {}
@@ -5079,6 +5187,8 @@ class Site:
                                 f'<main class="wrap">{F["trades"]}</main>{s_.footer(pre)}', pre, "trades")
         t_, h_, b_ = s_.season_page(pre); P[f"season/{yr}.html"] = page(f"{t_}, Super League", h_ + b_ + s_.footer(pre), pre, "about")
         (t1_, b1_), (t2_, b2_) = s_.po_pages(pre); P[f"season/{yr}-playoffs.html"] = page(f"{t1_}, Super League", b1_ + s_.footer(pre), pre, "about"); P[f"season/{yr}-championship.html"] = page(f"{t2_}, Super League", b2_ + s_.footer(pre), pre, "about")
+        t3_, b3_ = s_.draft_article(pre); P[f"season/{yr}-draft.html"] = page(f"{t3_}, Super League", b3_ + s_.footer(pre), pre, "about")
+        for k_, (t4_, b4_) in s_.rivalry_pages(pre).items(): P[f"rivalry/{k_}.html"] = page(f"{t4_}, Super League", b4_ + s_.footer(pre), pre, "about")
         t_, h_, b_ = s_.league_page(pre); P["super-league.html"] = page("Super League", h_ + b_ + s_.footer(pre), pre, "about")
         P["about.html"] = page(f"League info, Super League {yr}", s_.head("League info", "") + f'<main class="wrap">{s_.about_page(pre)}</main>{s_.footer(pre)}', pre, "about")
         P["glossary.html"] = page(f"Glossary, Super League {yr}", s_.head("What the stats mean", "") + f'<main class="wrap">{s_.glossary_page(pre)}</main>{s_.footer(pre)}', pre, "glossary")
@@ -8411,7 +8521,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         title = re.search(r"<title>(.*?)</title>", h).group(1)
         body = re.sub(r'href="(?:\.\./)?player/([\w-]+)\.html"', lambda m: f'href="#/player/{m.group(1)}"', body)
         body = re.sub(r'href="(?:\.\./)?nfl/(\w+)\.html"', lambda m: f'href="#/nfl/{m.group(1)}"', body)
-        body = re.sub(r'href="(?:\.\./)?(team|game|news|award|season)/([\w-]+)\.html(?:#([\w-]+))?"', lambda m: f'href="#/{m.group(1)}/{m.group(2)}' + (f'/{m.group(3)}' if m.group(3) else "") + '"', body)
+        body = re.sub(r'href="(?:\.\./)?(team|game|news|award|season|rivalry)/([\w-]+)\.html(?:#([\w-]+))?"', lambda m: f'href="#/{m.group(1)}/{m.group(2)}' + (f'/{m.group(3)}' if m.group(3) else "") + '"', body)
         body = re.sub(r'href="(?:\.\./)?(index|news|standings|playoffs|schedule|teams|players|h2h|draft|races|awards|trades|transactions|excitement|analyzer|statlab|records|super-league)\.html(?:#([\w-]+))?"', lambda m: f'href="#/{"" if m.group(1) == "index" else m.group(1)}' + (f'/{m.group(2)}' if m.group(2) else "") + '"', body)
         body = re.sub(r'href="#([\w-]+)"', lambda m: f'href="#/{me}/{m.group(1)}"', body)
         body = re.sub(r'id="(wk\d+)"', lambda m: f'id="{me.replace("/", "-")}-{m.group(1)}"', body)
@@ -8441,7 +8551,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   var TMN={}; Object.keys(TM).forEach(function(r){ TMN[TM[r][1].toLowerCase()]=TM[r][1]; });
   var SL={}; Object.keys(window.SU||{}).forEach(function(u){ SL[SU[u]]=u; });      // stories live at /story/<easy name>
   var PSR={}; Object.keys(window.PSA||{}).forEach(function(k){ PSR[k]=PSA[k]; }); Object.keys(window.PSL||{}).forEach(function(i){ PSR[PSL[i]]=i; });      // short names, plus first-last for anyone whose short name is just the last      // players live at their own short name: /purdy
-  function short(path){ return path.replace(/^\/player\/([^\/]+)/,function(m,i){ return (window.PSL||{})[i]?'/'+PSL[i]:m; }).replace(/^\/team\/([^\/]+)/,'/$1').replace(/^\/season\/(\d{4})(?:-(playoffs|championship))?$/,function(m,y,k){ return '/'+y+(k?'/'+k:''); }).replace(/^\/news\/([\w-]+)$/,function(m,sl){ return SL[sl]?'/story/'+SL[sl]:m; }); }
+  function short(path){ return path.replace(/^\/player\/([^\/]+)/,function(m,i){ return (window.PSL||{})[i]?'/'+PSL[i]:m; }).replace(/^\/team\/([^\/]+)/,'/$1').replace(/^\/season\/(\d{4})(?:-(playoffs|championship|draft))?$/,function(m,y,k){ return '/'+y+(k?'/'+k:''); }).replace(/^\/news\/([\w-]+)$/,function(m,sl){ return SL[sl]?'/story/'+SL[sl]:m; }); }
   if(/^\/player\//.test(location.pathname)){ var sp_=short(location.pathname); if(sp_!==location.pathname) history.replaceState(null,'',sp_+location.search); }      // /player/8183 arrives as /purdy
   var TMR={}; Object.keys(TM).forEach(function(r){ TMR[TM[r][1].toLowerCase()]=r; });
   function RH(){ var p=location.pathname.replace(/\/+$/,'');
@@ -8449,7 +8559,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if(wk){ var r=wk[2]&&TMR[decodeURIComponent(wk[2]).toLowerCase()], o=r&&window.GOF&&GOF[wk[1]]&&GOF[wk[1]][r];
       if(o){ var x=Math.min(+r,+o), y=Math.max(+r,+o); return '#/game/w'+wk[1]+'-'+x+'-'+y; }
       return '#/schedule/wk'+wk[1]; }
-    var sy_=/^\/(\d{4})(?:\/(playoffs|championship))?$/.exec(p); if(sy_) return '#/season/'+sy_[1]+(sy_[2]?'-'+sy_[2]:'');          // /2026 = that season's page, /2026/playoffs and /2026/championship its own
+    var sy_=/^\/(\d{4})(?:\/(playoffs|championship|draft))?$/.exec(p); if(sy_) return '#/season/'+sy_[1]+(sy_[2]?'-'+sy_[2]:'');          // /2026 = that season's page, /2026/playoffs and /2026/championship its own
     var st=/^\/story\/([^\/]+)$/i.exec(p); if(st){ var k_=decodeURIComponent(st[1]).toLowerCase(); return '#/news/'+((window.SU||{})[k_]||k_); }
     var m=/^\/team\/(.+)$/.exec(p); if(m) p='/'+m[1]; var q=p.split('/'); if(q[1]&&TMN[q[1].toLowerCase()]) p='/team/'+TMN[q[1].toLowerCase()]+(q.length>2?'/'+q.slice(2).join('/'):'');
     else if(q[1]&&PSR[decodeURIComponent(q[1]).toLowerCase()]) p='/player/'+PSR[decodeURIComponent(q[1]).toLowerCase()]+(q.length>2?'/'+q.slice(2).join('/'):''); return '#'+(p||'/'); }
@@ -8506,7 +8616,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if(p[0]==='news'&&!(window.NWS||[]).length){ nav('#/',true); return; }      // stories are gone: old links land on the home page
     if(p[0]==='player'&&window.PD){ renderPlayer(p[1],p[2]); id='player'; }
     else if(p[0]==='nfl'&&window.PD){ var nsame=(window._lastNFL===p[1]); window._lastNFL=p[1]; renderNFL(p[1],p[2]); id='nfl'; if(nsame) window._keepY=1; }
-    else if(p[0]==='team'||p[0]==='game'||p[0]==='award'||p[0]==='season'||(p[0]==='news'&&p[1])){id=p[0]+'/'+p[1];sub=p[2];}else{id=p[0]||'home';sub=p[1];}
+    else if(p[0]==='team'||p[0]==='game'||p[0]==='award'||p[0]==='season'||p[0]==='rivalry'||(p[0]==='news'&&p[1])){id=p[0]+'/'+p[1];sub=p[2];}else{id=p[0]||'home';sub=p[1];}
     var hit=pgs.filter(function(e){return e.getAttribute('data-p')===id;})[0]||pgs[0];
     if(hit.hasAttribute('data-src')){ pgs.forEach(function(e){e.hidden=(e!==hit);}); document.title=hit.getAttribute('data-t'); window.scrollTo({top:0,left:0,behavior:'instant'});
       gpLoad(hit,function(){ window.dispatchEvent(new Event('hashchange')); }); return; }      // a game page: fetch it, then route again
@@ -9994,7 +10104,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var IDX=null;
     function build(){ IDX=[];
       GR.forEach(function(g){ g[1].forEach(function(x){ IDX.push([x[1],'Page','#/'+x[0],'']); }); });
-      IDX.push(['Super League','The league: every season, every title','#/super-league','']); (window.SEAS||[]).forEach(function(y){ IDX.push([y+' Super League season','Season','#/season/'+y,'',y]); IDX.push([y+' Super League playoffs','Playoffs','#/season/'+y+'-playoffs','',y+' postseason bracket']); IDX.push([y+' Super League Championship','Title game','#/season/'+y+'-championship','',y+' final']); });
+      IDX.push(['Super League','The league: every season, every title','#/super-league','']); (window.SEAS||[]).forEach(function(y){ IDX.push([y+' Super League season','Season','#/season/'+y,'',y]); IDX.push([y+' Super League playoffs','Playoffs','#/season/'+y+'-playoffs','',y+' postseason bracket']); IDX.push([y+' Super League Championship','Title game','#/season/'+y+'-championship','',y+' final']); IDX.push([y+' Super League draft','Draft','#/season/'+y+'-draft','',y+' draft picks']); });
+      (window.RIV||[]).forEach(function(x){ IDX.push([x[0]+' vs. '+x[1],'Rivalry','#/rivalry/'+x[2],'',x[0]+' '+x[1]+' rivalry']); });
       Object.keys(TM).forEach(function(r){ IDX.push([TM[r][0],'Team, '+TM[r][1],'#/team/'+TM[r][1]+'/'+YR,'<i class="im lgs L'+r+'"></i>',TM[r][1]]); });
       var onRo_=function(d){ return !!(d.o||Object.keys(d.sea||{}).some(function(y){ return ((d.sea[y]||{}).w||[]).some(function(x){ return x[1]; }); })); };      // never on anyone's roster for a game: findable on the Players page, not here
       if(window.PD) Object.keys(PD).forEach(function(i){ var d=PD[i]; if(onRo_(d)) IDX.push([d.n,(d.p||'')+(d.t?', '+d.t:''),'#/player/'+i,'']); });
@@ -10046,7 +10157,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         import json as _json
         teams = {r: [site.TN(r), s.M[r]] for r in s.R}
         SEAS_ = sorted({str(site.yr)} | set((site.aw_hist().get("MVP") or {}).keys()))
-        pdata = ("<script>var SEAS=" + _json.dumps(SEAS_) + ";</script><script>var TA=" + _json.dumps(site.ta_data(), separators=(",", ":")) + ";</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ta.js")).read() + "<script>var SLV='" + datetime.datetime.utcnow().strftime("%Y%m%d%H%M") + "';" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab_core.js")).read().replace("export const SLC", "window.SLC") + "</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab.js")).read() + "<script>var WKD=" + _json.dumps(site.week_data(), separators=(",", ":")) + ";var PD=" + _json.dumps({**site.players_data(), **getattr(site, "_pnr", {})}, separators=(",", ":")) + ";var AGV=" + _json.dumps(getattr(site, "_agv", {}), separators=(",", ":")) + ";var AGN=" + _json.dumps(getattr(site, "_agn", {}), separators=(",", ":")) + ";var PAW=" + _json.dumps(getattr(site, "_paw", {}), separators=(",", ":")) + ";var PRU=" + _json.dumps(getattr(site, "_pru", {}), separators=(",", ":")) + ";var PDB=" + _json.dumps(getattr(site, "_pdb", {}), separators=(",", ":")) + ";var PLG=" + _json.dumps(site.legacy_plays(), separators=(",", ":")) + (";var OHRS=" + str(site.s.L.get("regular_season_weeks", 14)) if site.s.last >= site.s.L.get("regular_season_weeks", 14) else "") + ";var PSL=" + _json.dumps(site.player_slugs(), separators=(",", ":")) + ";var PSA=" + _json.dumps(getattr(site, "_psa", {}), separators=(",", ":")) + ";var TM=" + _json.dumps(teams, separators=(",", ":")) + ";var WKN=" + _json.dumps({w: site.wlab(w) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var TMW=" + _json.dumps(site.names_js(), separators=(",", ":")) +
+        RIV_ = [[*sorted((site.M[a], site.M[b]), key=str.lower), site.rv_slug(a, b)] for a, b in combinations(site.s.R, 2)]
+        pdata = ("<script>var SEAS=" + _json.dumps(SEAS_) + ";var RIV=" + _json.dumps(RIV_) + ";</script><script>var TA=" + _json.dumps(site.ta_data(), separators=(",", ":")) + ";</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ta.js")).read() + "<script>var SLV='" + datetime.datetime.utcnow().strftime("%Y%m%d%H%M") + "';" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab_core.js")).read().replace("export const SLC", "window.SLC") + "</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab.js")).read() + "<script>var WKD=" + _json.dumps(site.week_data(), separators=(",", ":")) + ";var PD=" + _json.dumps({**site.players_data(), **getattr(site, "_pnr", {})}, separators=(",", ":")) + ";var AGV=" + _json.dumps(getattr(site, "_agv", {}), separators=(",", ":")) + ";var AGN=" + _json.dumps(getattr(site, "_agn", {}), separators=(",", ":")) + ";var PAW=" + _json.dumps(getattr(site, "_paw", {}), separators=(",", ":")) + ";var PRU=" + _json.dumps(getattr(site, "_pru", {}), separators=(",", ":")) + ";var PDB=" + _json.dumps(getattr(site, "_pdb", {}), separators=(",", ":")) + ";var PLG=" + _json.dumps(site.legacy_plays(), separators=(",", ":")) + (";var OHRS=" + str(site.s.L.get("regular_season_weeks", 14)) if site.s.last >= site.s.L.get("regular_season_weeks", 14) else "") + ";var PSL=" + _json.dumps(site.player_slugs(), separators=(",", ":")) + ";var PSA=" + _json.dumps(getattr(site, "_psa", {}), separators=(",", ":")) + ";var TM=" + _json.dumps(teams, separators=(",", ":")) + ";var WKN=" + _json.dumps({w: site.wlab(w) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var TMW=" + _json.dumps(site.names_js(), separators=(",", ":")) +
                  ";var NG=" + _json.dumps({n["slug"]: "game/w%s-%s-%s" % ((lambda w, a, b: (w, min(a, b), max(a, b)))(*(int(x) for x in n["game"].split("-")))) for n in site.news_list() if n.get("kind") not in ("feature", "cover") and n.get("game")}, separators=(",", ":")) + ";var SU=" + _json.dumps({**{n["url_old"]: n["slug"] for n in site.news_list() if n.get("url_old")}, **{n["url"]: n["slug"] for n in site.news_list() if n.get("url")}}, separators=(",", ":")) + ";var PRND=" + _json.dumps({str(w): {str(x): site.plab(w, a, b) for a, b in L_ for x in (a, b)} for w, L_ in (getattr(site.s, "bracket", {}) or {}).items()} if getattr(site, "plab", None) else {}, separators=(",", ":")) + ";var NFLN=" + _json.dumps({k: f"{NFL_CITY[k]} {NFL_NICK[k]}" for k in NFL_NICK if k in NFL_CITY}, separators=(",", ":")) + ";var NFLK=" + _json.dumps(NFL_NICK, separators=(",", ":")) + ";var OH=" + _json.dumps([[lab, ts, {str(r): [round(v[0], 4), round(v[1], 4), round(v[2], 4)] + ([round(v[3], 3)] if len(v) > 3 and v[3] is not None else []) for r, v in d.items()}] for lab, ts, d in site.oh_ext()], separators=(",", ":")) + ";var OHE=" + _json.dumps({str(r): v for r, v in site.elim_weeks().items()}, separators=(",", ":")) + ";var NWS=" + _json.dumps([[n["title"], n["slug"], n.get("week")] for n in site.news_list()], separators=(",", ":")) + ";var GOF=" + _json.dumps({str(w): {str(r): (g[1] if g[0] == r else g[0]) for (w_, r), g in site.game_of.items() if w_ == w} for w in sorted({k[0] for k in site.game_of})}, separators=(",", ":")) + ";var NSCH=" + _json.dumps(nfl_sched(s), separators=(",", ":")) + ";var YR=" + _json.dumps(str(site.yr)) + ";var BY=" + _json.dumps({t: 0 for t in NFL_NICK} | {t: w for w, ts in s.byes.items() for t in ts}) + ";</script>")
         chrome = first[first.index("<body>") + 6:first.index("</div></div></div>", first.index('class="top"')) + 18]
         chrome = re.sub(r' aria-current=page', '', chrome)
