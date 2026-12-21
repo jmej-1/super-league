@@ -226,7 +226,7 @@
 3236|Maliek Collins|DT|CLE||10|
 3241|Jonathan Bullard|DE|DAL||10|
 3247|Joe Thuney|OL|CHI||10|OG,OL
-3248|Isaac Seumalo|G|ARI||10|
+3248|Isaac Seumalo|G|ARI|Questionable|10|
 3256|Javon Hargrave|DT|GB|IR|10|
 3257|Jacoby Brissett|QB|BAL||10|
 3258|Nick Vannett|TE|BAL||10|
@@ -2077,7 +2077,7 @@
 12682|Cam Jackson|DT|CAR|IR|1|
 12683|Tyrion Ingram-Dawkins|DE|MIN||1|
 12684|Kain Medrano|LB|WAS||1|
-12685|Bryce Cabeldue|OT|LV||1|
+12685|Bryce Cabeldue|OT|LV|Questionable|1|
 12686|Chase Lundt|OL|SEA|Out|1|
 12687|Dorian Strong|CB|BUF|PUP|1|
 12688|Cam Miller|QB|GB||1|
@@ -2557,7 +2557,7 @@
 13548|Gabriel Rubio|DL|PIT||0|
 13549|Jackie Marshall|DE|TEN||0|
 13550|Pat Coogan|C|TEN||0|
-13551|Karson Sharar|LB|ARI||0|
+13551|Karson Sharar|LB|ARI|Questionable|0|
 13552|Anterio Thompson|DT|ATL|PUP|0|
 13553|Ryan Eckley|P|BAL||0|
 13554|CJ Williams|WR|JAX|Out|0|
