@@ -683,7 +683,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .awtop.pwtop.twtop{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
 .twtop .stats,.twtop .tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}
 @media (max-width:760px){.awtop.pwtop.twtop{grid-template-columns:1fr}}
-@media (min-width:761px){.thero .herostats{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:flex-start}.thero .herostats>span,.thero .herostats>a.hsl{white-space:nowrap}}.pwtop .ovs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important}.pwtop>section>h2{margin-top:0}main>section.wsec1{margin:0;padding:0}.wsec1>.wdd>summary small{font:500 13px var(--body);color:var(--mute);margin-left:8px}.nflhd{display:flex;align-items:center;gap:20px}.nflhd .nflbig{width:110px;height:110px;margin:0;flex:none;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}.nflnev{columns:3 220px;margin:0;padding:0;list-style:none}.nflnev li{padding:3px 0;break-inside:avoid}.nflnev a{color:#3366cc;text-decoration:none}.nflnev small{color:var(--mute)}@media(max-width:600px){.nflhd .nflbig{width:70px;height:70px}}.aslbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:16px;position:relative}.aslb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:10px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none}.aslb:hover{background:rgba(255,255,255,.12)}.aslbp{font:800 12px var(--disp);color:#E8C55A}.aslb .awsn{width:40px;height:40px;margin:0}.aslb b{font:800 15px var(--disp);text-align:center;line-height:1.05}.awrus{background:#fff;padding:4px 22px 8px}.awrus .awpr:first-child{border-top:0}
+@media (min-width:761px){.thero .herostats{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:flex-start}.thero .herostats>span,.thero .herostats>a.hsl{white-space:nowrap}}.pwtop .ovs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important}.pwtop>section>h2{margin-top:0}main>section.wsec1{margin:0;padding:0}.wsec1>.wdd>summary small{font:500 13px var(--body);color:var(--mute);margin-left:8px}.nflhd{display:flex;align-items:center;gap:20px}.nflhd .nflbig{width:110px;height:110px;margin:0;flex:none;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}.nflnev{columns:3 220px;margin:0;padding:0;list-style:none}.nflnev li{padding:3px 0;break-inside:avoid}.nflnev a{color:#3366cc;text-decoration:none}.nflnev small{color:var(--mute)}@media(max-width:600px){.nflhd .nflbig{width:70px;height:70px}}.aslbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:16px;position:relative}.aslb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:10px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none}.aslb:hover{background:rgba(255,255,255,.12)}.aslbp{font:800 12px var(--disp);color:#E8C55A}.aslb .awsn{width:40px;height:40px;margin:0}.aslb b{font:800 15px var(--disp);text-align:center;line-height:1.05}.aslb .aslbm{font:600 11.5px var(--body);color:#B8C2D6;text-align:center;line-height:1.15}.aslbs[hidden]{display:none}.aslbtg{margin-top:10px;position:relative;z-index:1}.awrus{background:#fff;padding:4px 22px 8px}.awrus .awpr:first-child{border-top:0}
 .awpl .awrn{width:26px;height:26px;margin:0;vertical-align:0}
 @media(max-width:600px){.awbm{grid-template-columns:auto 1fr}.awbv{grid-column:1/-1;text-align:left;display:flex;gap:12px;align-items:baseline}.awbm .awbn{width:64px;height:64px}.awbl .lg{width:56px;height:56px}.awbtro{width:150px;height:150px}}
 .awpod{background:#fff;border-top:4px solid var(--flag);padding:20px 22px 14px;box-shadow:0 1px 0 var(--rule);display:flex;flex-direction:column}
@@ -891,6 +891,7 @@ CSS += """
 """
 CSS += """
 .gbt{display:inline-block;min-width:84px;text-align:center}.swg{display:block;font-size:11px;color:var(--mute);font-weight:500;white-space:nowrap}.nw{white-space:nowrap}.trm{display:none;font-size:13px;margin-top:4px;color:var(--mute)}@media(max-width:640px){.trtab{min-width:0!important}.trtab .trx{display:none}.trtab .trm{display:block}
+.hatnote{font-style:italic;color:var(--mute);margin:-4px 0 10px;padding-left:1.2em}
 .sstab .mh{display:none}.sstab td,.sstab th{padding-left:6px;padding-right:6px}
 .trtab tr.trh{display:table-row}.trtab tr.trh td{background:var(--turf);color:#fff;font:700 15px var(--disp);letter-spacing:.02em;padding:9px 14px;border-radius:10px 10px 0 0;border-top:14px solid var(--paper,#EEF0F4)}
 .trtab tr.trh td span{float:right;font:600 13px var(--body);color:#C9D2E3}
@@ -2095,10 +2096,15 @@ class Site:
             def nl_(r):
                 i_ = r["link"].split("/")[-1].split(".")[0]; t_ = i_ if not i_.isdigit() else (s.PL.get(i_, {}) or {}).get("team")
                 return f'<i class="nfl awsn N{t_}" role="img" aria-label="{t_}"></i>' if t_ in NFL_NICK else ""
-            cells = "".join(f'<a class="aslb" href="{pre}{r["link"]}"><span class="aslbp">{E(lu[k])}</span>{nl_(r)}<b>{E(r["name"].replace(" (R)", "").split(" ")[-1] if r["name"].split(" ")[-1] != "DEF" else r["name"])}</b></a>'
-                            for k, r in enumerate(rows[:n]) if r["id"] != "0")
-            return (f'<div class="awban aslban"><svg class="awbtro" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v2h2v2a3 3 0 0 1-3 3h-.2A3.5 3.5 0 0 1 9 10.9V12h2v2H5v-2h2v-1.1A3.5 3.5 0 0 1 5.2 9H5a3 3 0 0 1-3-3V4h2zm0 3H3v1a1.5 1.5 0 0 0 1 1.4zm8 0v2.4A1.5 1.5 0 0 0 13 6V5z" fill="currentColor"/></svg>'
-                    f'<div class="awbk">{E(y)} All-Super League</div><div class="awbtag">{"If the season ended today" if live else "1st Team"}</div><div class="aslbs">{cells}</div></div>')
+            mg_ = lambda r: s_.asl_mgr(r["sub"].split(", ", 1)[1] if ", " in r["sub"] else "", only=True)          # the manager(s) who started him
+            cells = lambda rr: "".join(f'<a class="aslb" href="{pre}{r["link"]}"><span class="aslbp">{E(lu[k])}</span>{nl_(r)}<b>{E(r["name"].replace(" (R)", "").split(" ")[-1] if r["name"].split(" ")[-1] != "DEF" else r["name"])}</b><small class="aslbm">{E(mg_(r))}</small></a>'
+                            for k, r in enumerate(rr[:n]) if r["id"] != "0")
+            two = len(rows) > n and not live
+            tg_ = ('<div class="slseg asltg aslbtg" role="group" aria-label="Team"><button type="button" data-t="1" aria-pressed="true">1st Team</button><button type="button" data-t="2" aria-pressed="false">2nd Team</button></div>') if two else f'<div class="awbtag">{"If the season ended today" if live else "1st Team"}</div>'
+            js = "var b=event.target.closest(`button[data-t]`);if(!b)return;[].forEach.call(this.querySelectorAll(`button[data-t]`),function(x){x.setAttribute(`aria-pressed`,x===b?`true`:`false`)});[].forEach.call(this.querySelectorAll(`.aslbs[data-t]`),function(t){t.hidden=t.getAttribute(`data-t`)!==b.getAttribute(`data-t`)})"
+            grids = f'<div class="aslbs" data-t="1">{cells(rows[:n])}</div>' + (f'<div class="aslbs" data-t="2" hidden>{cells(rows[n:2 * n])}</div>' if two else "")
+            return (f'<div class="awban aslban" onclick="{js}"><svg class="awbtro" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v2h2v2a3 3 0 0 1-3 3h-.2A3.5 3.5 0 0 1 9 10.9V12h2v2H5v-2h2v-1.1A3.5 3.5 0 0 1 5.2 9H5a3 3 0 0 1-3-3V4h2zm0 3H3v1a1.5 1.5 0 0 0 1 1.4zm8 0v2.4A1.5 1.5 0 0 0 13 6V5z" fill="currentColor"/></svg>'
+                    f'<div class="awbk">{E(y)} All-Super League</div>{tg_}{grids}</div>')
         main = []
         main.append(banner(cur if live else (yrs[0] if yrs else cur), d["rows"] if live else (hy[yrs[0]] if yrs else [])))
         if live: main.append(f'<p class="awhint">If the season ended today, through Week {s.last}.</p>' + season(cur, d["rows"], cur))
@@ -3075,10 +3081,10 @@ class Site:
         if I["champ"]:
             fin = next((g for g in I["bracket"] if g["lab"] == "Championship"), None)
             sc_ = (f', {fx(max(fin["me"], fin["th"]))} to {fx(min(fin["me"], fin["th"]))}' if fin and fin.get("me") is not None else "")
-            led.append(f'{tnm(I["champ"])} won the championship, beating {tnm(I["ru"])} in the final{sc_}.' + (" It was the league's first title." if first_ else ""))
+            led.append(f'{tnm(I["champ"])} won the <a href="{pre}season/{yr}-championship.html">championship</a>, beating {tnm(I["ru"])} in the final{sc_}.' + (" It was the league's first title." if first_ else ""))
         elif s.last >= RS:
             alive = [r for r in s.R if pp[r]["alive"]]
-            led.append(f'The playoffs are under way: {len(alive)} of {PT} playoff teams are still alive.' if alive else "")
+            led.append(f'The <a href="{pre}season/{yr}-playoffs.html">playoffs</a> are under way: {len(alive)} of {PT} playoff teams are still alive.' if alive else "")
         else:
             led.append(f'The season is in Week {s.nxt}.')
         led = " ".join(x for x in led if x)
@@ -3086,9 +3092,9 @@ class Site:
         aw = dict((a, r) for a, r in I["aw"])
         lnk = lambda r: f'<a href="{pre}{r["link"]}">{E(r["name"])}</a>' if r.get("link") else E(r["name"])
         rows = [("League", f'<a href="{pre}super-league.html">Super League</a>'), ("Season", f'{yr}{" (inaugural)" if first_ else ""}'), ("Teams", str(n_)),
-                ("Regular season", f"Weeks 1 to {RS}"), ("Playoffs", f"Weeks {PW} to {last_po}, {PT} teams")]
+                ("Regular season", f"Weeks 1 to {RS}"), ("Playoffs", f'<a href="{pre}season/{yr}-playoffs.html">Weeks {PW} to {last_po}, {PT} teams</a>')]
         if s.last >= RS: rows += [("#1 seed", tnm(one)), ("Most points", f'{tn(I["pf"])}, {s_.PF[I["pf"]]:,.2f}')]
-        if I["champ"]: rows += [("Champion", tnm(I["champ"])), ("Runner-up", tnm(I["ru"]))]
+        if I["champ"]: rows += [("Champion", tnm(I["champ"])), ("Runner-up", tnm(I["ru"])), ("Final", f'<a href="{pre}season/{yr}-championship.html">{yr} Championship</a>')]
         if I["third"]: rows += [("3rd place", tnm(I["third"]))]
         for a in ("Championship MVP", "MVP", "Rookie of the Year"):
             if a in aw: rows.append((AWD(a), lnk(aw[a])))
@@ -3118,7 +3124,7 @@ class Site:
             if seed[b] < seed[a]: a, b = b, a
             return f'<tr><td>{E(g["lab"])}</td><td class="c mh">{g["w"]}</td><td>({seed[a]}) {tn(a)} vs ({seed[b]}) {tn(b)}</td><td class="r">{gl(g["w"], a, "Live" if g["live"] else "Upcoming")}</td></tr>'
         br_ = "".join(grow(g) for g in I["bracket"])
-        po = (f'<section><h2>Playoffs</h2><p class="intro">Single elimination, one week a round. Seeds 1 and 2 skipped the Wild Card round.</p>'
+        po = (f'<section><h2>Playoffs</h2><p class="hatnote">Main article: <a href="{pre}season/{yr}-playoffs.html">{yr} Super League playoffs</a></p><p class="intro">Single elimination, one week a round. Seeds 1 and 2 skipped the Wild Card round.</p>'
               f'<div class="scroll"><table class="pt sstab" style="min-width:0"><thead><tr><th>Round</th><th class="c mh">Week</th><th>Game</th><th class="r">Score</th></tr></thead><tbody>{br_}</tbody></table></div>'
               f'<p class="more"><a class="go" href="{pre}playoffs.html">Playoff bracket and odds</a></p></section>') if br_ else ""
         # awards
@@ -3139,6 +3145,103 @@ class Site:
                 f'<h1>{yr} Super League season</h1></div></section>')
         body = f'<main class="wrap awpg"><div class="awtop"><div class="sslede"><p class="wlede">{led}</p></div>{info}</div>{stand}{po}{awd}{recs}</main>'
         return f"{yr} Super League season", hero, body
+
+    def gmvp_(s_, w, a, b):
+        """A finished playoff game's Game MVP: the winner's best starter by points above his position's median that week."""
+        s = s_.s
+        try:
+            sc = s.G[w]["scores"]; r_ = a if sc[a] > sc[b] else b; med = s.pos_median(w)
+            st_ = [(i, p) for i, p in s.W[w][r_]["S"] if i and i != "0"]
+            i, p = max(st_, key=lambda t: t[1] - med[s.pos(t[0])]); return i, p, r_
+        except Exception: return None
+
+    def po_pages(s_, pre):
+        """The playoffs and the title game, each a page of its own, Wikipedia-style. Both fill in as the games finish."""
+        s = s_.s; I = s_.season_info(); yr = I["yr"]; L = s.L; seed = I["seed"]; pp = I["pp"]
+        RS = L.get("regular_season_weeks", 14); PT = L.get("playoff_teams", 6); PW = L.get("playoff_week_start", RS + 1); FW = PW + 2; NB = L.get("playoff_byes", 2)
+        tn = lambda r: f'<a href="{s_.turl(r, pre)}">{E(s_.TN(r))}</a>'
+        tnm = lambda r: f'{tn(r)} ({E(s_.M[r])})'
+        gl = lambda w, r, t: (f'<a href="{s_.gurl_r(w, r, pre)}">{t}</a>' if s_.gurl_r(w, r, pre) else t)
+        fx = lambda v: f"{v:.2f}"
+        aw = dict(I["aw"]); cm = aw.get("Championship MVP")
+        lnk = lambda r: f'<a href="{pre}{r["link"]}">{E(r["name"])}</a>' if r.get("link") else E(r["name"])
+        qual = sorted([r for r in s.R if pp[r]["playoffs"]], key=lambda r: seed[r])
+        fin = next((g for g in I["bracket"] if g["lab"] == "Championship"), None)
+        hat = lambda href, t: f'<p class="hatnote">Main article: <a href="{pre}{href}">{t}</a></p>'
+        def game_row(g, mvp=True):
+            a, b = g["r"], g["op"]
+            if g["done"]:
+                sa, sb = s.G[g["w"]]["scores"][a], s.G[g["w"]]["scores"][b]
+                if sb > sa: a, b, sa, sb = b, a, sb, sa
+                m = s_.gmvp_(g["w"], a, b) if mvp else None
+                mv = f'{s_.pa(m[0])}, {fx(m[1])}' if m else ""
+                return f'<tr><td>({seed[a]}) {tn(a)} beat ({seed[b]}) {tn(b)}</td><td class="r">{gl(g["w"], a, f"{fx(sa)} to {fx(sb)}")}</td><td class="mh">{mv}</td></tr>'
+            if seed[b] < seed[a]: a, b = b, a
+            return f'<tr><td>({seed[a]}) {tn(a)} vs ({seed[b]}) {tn(b)}</td><td class="r">{gl(g["w"], a, "Live" if g["live"] else "Upcoming")}</td><td class="mh"></td></tr>'
+        # ---- the playoffs
+        led = [f'The {yr} Super League playoffs {"were" if I["champ"] else "are"} the postseason of the <a href="{pre}season/{yr}.html">{yr} Super League season</a>, played in Weeks {PW} to {FW}.',
+               f'{PT} of the {len(s.R)} teams qualified, seeded by record; the top {NB} skipped the Wild Card round.']
+        if s.last >= RS: led.append(f'{tnm(qual[0])} {"was" if I["champ"] else "is"} the top seed.')
+        if I["champ"]:
+            sa_, sb_ = (max(fin["me"], fin["th"]), min(fin["me"], fin["th"])) if fin and fin.get("me") is not None else (None, None)
+            led.append(f'{tnm(I["champ"])}, the {seed[I["champ"]]} seed, won the <a href="{pre}season/{yr}-championship.html">championship</a>, beating {tnm(I["ru"])}' + (f', {fx(sa_)} to {fx(sb_)}.' if sa_ is not None else '.'))
+        else:
+            alive = [r for r in qual if pp[r]["alive"]]
+            if alive and s.last >= RS: led.append(f'{len(alive)} teams are still alive: ' + ", ".join(tn(r) for r in alive) + '.')
+        rows = [("Season", f'<a href="{pre}season/{yr}.html">{yr}</a>'), ("Weeks", f"{PW} to {FW}"), ("Teams", f"{PT} of {len(s.R)}"), ("Byes", f"Top {NB} seeds")]
+        if qual and s.last >= RS: rows.append(("Top seed", tnm(qual[0])))
+        if I["champ"]: rows += [("Champion", tnm(I["champ"])), ("Runner-up", tnm(I["ru"]))]
+        if I["third"]: rows.append(("3rd place", tnm(I["third"])))
+        if cm: rows.append(("Championship MVP", lnk(cm)))
+        info = f'<aside class="awinfo"><h3>{yr} Super League playoffs</h3><dl>' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows) + '</dl></aside>'
+        qt = "".join(f'<tr><td class="rk">{seed[r]}</td><td>{s_.tl(r, pre)}</td><td class="r">{E(s.rec(r))}</td><td>{"Bye" if seed[r] <= NB else "Wild Card"}</td></tr>' for r in qual)
+        qs = (f'<section><h2>Qualified teams</h2><div class="scroll"><table class="pt sstab" style="min-width:0"><thead><tr><th>Seed</th><th>Team</th><th class="r">Record</th><th>Started in</th></tr></thead><tbody>{qt}</tbody></table></div></section>') if s.last >= RS else ""
+        rnd = ""
+        for lab, h2 in (("Wild Card", "Wild Card round"), ("Semifinal", "Semifinals"), ("Championship", "Championship"), ("3rd place", "3rd place game")):
+            gs = [g for g in I["bracket"] if g["lab"] == lab]
+            if not gs: continue
+            rnd += (f'<section><h2>{h2}</h2>' + (hat(f"season/{yr}-championship.html", f"{yr} Super League Championship") if lab == "Championship" else "") +
+                    f'<p class="intro">Week {gs[0]["w"]}.</p><div class="scroll"><table class="pt sstab" style="min-width:0"><thead><tr><th>Game</th><th class="r">Score</th><th class="mh">Game MVP</th></tr></thead><tbody>'
+                    + "".join(game_row(g) for g in gs) + '</tbody></table></div></section>')
+        if not rnd: rnd = f'<section><h2>Bracket</h2><p class="intro">The bracket is set after Week {RS}.</p></section>'
+        rnd += f'<p class="more"><a class="go" href="{pre}playoffs.html">Live bracket and title odds</a></p>'
+        hero = (f'<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="{pre}season/{yr}.html">{yr} season</a> / Playoffs</p><h1>{yr} Super League playoffs</h1></div></section>')
+        P1 = (f"{yr} Super League playoffs", hero + f'<main class="wrap awpg"><div class="awtop"><div class="sslede"><p class="wlede">{" ".join(led)}</p></div>{info}</div>{qs}{rnd}</main>')
+        # ---- the championship
+        fa_, fb_ = (fin["r"], fin["op"]) if fin else (None, None)
+        led = [f'The {yr} Super League Championship {"was" if fin and fin["done"] else "is"} the final of the <a href="{pre}season/{yr}-playoffs.html">{yr} playoffs</a>, played in Week {FW}' + (" to decide the league's first champion." if len(s_.season_years()) == 1 else ".")]
+        if fin and fin["done"]:
+            a, b = I["champ"], I["ru"]; sa, sb = s.G[FW]["scores"][a], s.G[FW]["scores"][b]; mg = sa - sb
+            led.append(f'{tnm(a)}, the {seed[a]} seed, beat {tnm(b)}, the {seed[b]} seed, {fx(sa)} to {fx(sb)}' + (", the closest finish" if mg < 5 else ", a blowout" if mg > 30 else "") + '.')
+            if cm: led.append(f'{lnk(cm)} was named Championship MVP.')
+        elif fin:
+            a, b = sorted((fa_, fb_), key=lambda r: seed[r]); led.append(f'The {seed[a]} seed, {tnm(a)}, {"plays" if not fin["live"] else "is playing"} the {seed[b]} seed, {tnm(b)}.')
+        else:
+            led.append('The two semifinal winners meet for the title, and the best player in the game from the winning side is named Championship MVP.')
+        rows = [("Season", f'<a href="{pre}season/{yr}.html">{yr}</a>'), ("Week", str(FW))]
+        if fin: rows.append(("Teams", f'{tn(fa_)} and {tn(fb_)}'))
+        if fin and fin["done"]:
+            a, b = I["champ"], I["ru"]; rows += [("Champion", tnm(a)), ("Runner-up", tnm(b)), ("Score", gl(FW, a, f'{fx(s.G[FW]["scores"][a])} to {fx(s.G[FW]["scores"][b])}'))]
+        if cm: rows.append(("Championship MVP", lnk(cm)))
+        info = f'<aside class="awinfo"><h3>{yr} Super League Championship</h3><dl>' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows) + '</dl></aside>'
+        road = ""
+        if fin:
+            for r in sorted((fa_, fb_), key=lambda r: seed[r]):
+                gs = [g for g in pp[r]["games"] if g["lab"] in ("Wild Card", "Semifinal")]
+                road += f'<h3 class="pgh3">{tn(r)}, {seed[r]} seed</h3><table class="pt sstab" style="min-width:0"><tbody>' + ("".join(game_row(dict(g, r=r)) for g in gs if g["op"] is not None) or "") + (f'<tr><td colspan="3">Bye in the Wild Card round</td></tr>' if seed[r] <= NB else "") + '</tbody></table>'
+            road = f'<section><h2>Road to the Championship</h2>{road}</section>'
+        box = ""
+        if fin and fin["done"]:
+            a = I["champ"]; b = I["ru"]
+            tops = sorted([(p, i, r) for r in (a, b) for i, p in s.W[FW][r]["S"] if i and i != "0"], reverse=True)[:6]
+            box = (f'<section><h2>Top performers</h2><table class="pt sstab" style="min-width:0"><tbody>' + "".join(f'<tr><td>{s_.pa(i)}</td><td>{tn(r)}</td><td class="r">{fx(p)}</td></tr>' for p, i, r in tops)
+                   + f'</tbody></table><p class="more">{gl(FW, a, "Full box score")}</p></section>')
+        hero = (f'<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="{pre}season/{yr}.html">{yr} season</a> / <a href="{pre}season/{yr}-playoffs.html">Playoffs</a></p><h1>{yr} Super League Championship</h1></div></section>')
+        P2 = (f"{yr} Super League Championship", hero + f'<main class="wrap awpg"><div class="awtop"><div class="sslede"><p class="wlede">{" ".join(led)}</p></div>{info}</div>{road}{box}</main>')
+        return P1, P2
+
+    def season_years(s_):
+        return sorted({str(s_.yr)} | set((s_.aw_hist().get("MVP") or {}).keys()))
 
     def league_page(s_, pre):
         """The league itself, Wikipedia-style: what it is, every season, every title, every team."""
@@ -4975,6 +5078,7 @@ class Site:
         P["trades.html"] = page(f"Trades, Super League {yr}", s_.head("Trades", "Who has come out ahead on every deal so far.") +
                                 f'<main class="wrap">{F["trades"]}</main>{s_.footer(pre)}', pre, "trades")
         t_, h_, b_ = s_.season_page(pre); P[f"season/{yr}.html"] = page(f"{t_}, Super League", h_ + b_ + s_.footer(pre), pre, "about")
+        (t1_, b1_), (t2_, b2_) = s_.po_pages(pre); P[f"season/{yr}-playoffs.html"] = page(f"{t1_}, Super League", b1_ + s_.footer(pre), pre, "about"); P[f"season/{yr}-championship.html"] = page(f"{t2_}, Super League", b2_ + s_.footer(pre), pre, "about")
         t_, h_, b_ = s_.league_page(pre); P["super-league.html"] = page("Super League", h_ + b_ + s_.footer(pre), pre, "about")
         P["about.html"] = page(f"League info, Super League {yr}", s_.head("League info", "") + f'<main class="wrap">{s_.about_page(pre)}</main>{s_.footer(pre)}', pre, "about")
         P["glossary.html"] = page(f"Glossary, Super League {yr}", s_.head("What the stats mean", "") + f'<main class="wrap">{s_.glossary_page(pre)}</main>{s_.footer(pre)}', pre, "glossary")
@@ -8329,7 +8433,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   var TMN={}; Object.keys(TM).forEach(function(r){ TMN[TM[r][1].toLowerCase()]=TM[r][1]; });
   var SL={}; Object.keys(window.SU||{}).forEach(function(u){ SL[SU[u]]=u; });      // stories live at /story/<easy name>
   var PSR={}; Object.keys(window.PSA||{}).forEach(function(k){ PSR[k]=PSA[k]; }); Object.keys(window.PSL||{}).forEach(function(i){ PSR[PSL[i]]=i; });      // short names, plus first-last for anyone whose short name is just the last      // players live at their own short name: /purdy
-  function short(path){ return path.replace(/^\/player\/([^\/]+)/,function(m,i){ return (window.PSL||{})[i]?'/'+PSL[i]:m; }).replace(/^\/team\/([^\/]+)/,'/$1').replace(/^\/season\/(\d{4})$/,'/$1').replace(/^\/news\/([\w-]+)$/,function(m,sl){ return SL[sl]?'/story/'+SL[sl]:m; }); }
+  function short(path){ return path.replace(/^\/player\/([^\/]+)/,function(m,i){ return (window.PSL||{})[i]?'/'+PSL[i]:m; }).replace(/^\/team\/([^\/]+)/,'/$1').replace(/^\/season\/(\d{4})(?:-(playoffs|championship))?$/,function(m,y,k){ return '/'+y+(k?'/'+k:''); }).replace(/^\/news\/([\w-]+)$/,function(m,sl){ return SL[sl]?'/story/'+SL[sl]:m; }); }
   if(/^\/player\//.test(location.pathname)){ var sp_=short(location.pathname); if(sp_!==location.pathname) history.replaceState(null,'',sp_+location.search); }      // /player/8183 arrives as /purdy
   var TMR={}; Object.keys(TM).forEach(function(r){ TMR[TM[r][1].toLowerCase()]=r; });
   function RH(){ var p=location.pathname.replace(/\/+$/,'');
@@ -8337,7 +8441,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if(wk){ var r=wk[2]&&TMR[decodeURIComponent(wk[2]).toLowerCase()], o=r&&window.GOF&&GOF[wk[1]]&&GOF[wk[1]][r];
       if(o){ var x=Math.min(+r,+o), y=Math.max(+r,+o); return '#/game/w'+wk[1]+'-'+x+'-'+y; }
       return '#/schedule/wk'+wk[1]; }
-    var sy_=/^\/(\d{4})$/.exec(p); if(sy_) return '#/season/'+sy_[1];          // /2026 = that season's page
+    var sy_=/^\/(\d{4})(?:\/(playoffs|championship))?$/.exec(p); if(sy_) return '#/season/'+sy_[1]+(sy_[2]?'-'+sy_[2]:'');          // /2026 = that season's page, /2026/playoffs and /2026/championship its own
     var st=/^\/story\/([^\/]+)$/i.exec(p); if(st){ var k_=decodeURIComponent(st[1]).toLowerCase(); return '#/news/'+((window.SU||{})[k_]||k_); }
     var m=/^\/team\/(.+)$/.exec(p); if(m) p='/'+m[1]; var q=p.split('/'); if(q[1]&&TMN[q[1].toLowerCase()]) p='/team/'+TMN[q[1].toLowerCase()]+(q.length>2?'/'+q.slice(2).join('/'):'');
     else if(q[1]&&PSR[decodeURIComponent(q[1]).toLowerCase()]) p='/player/'+PSR[decodeURIComponent(q[1]).toLowerCase()]+(q.length>2?'/'+q.slice(2).join('/'):''); return '#'+(p||'/'); }
@@ -8382,8 +8486,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ if(!re_.test(n.nodeValue)){ re_.lastIndex=0; return 2; } re_.lastIndex=0;
       var e=n.parentNode; while(e&&e!==root){ var t=e.nodeName; if(t==='A'||t==='BUTTON'||t==='svg'||t==='SVG'||/^H[1-6]$/.test(t)||t==='SELECT'||t==='OPTION'||t==='SUMMARY'||t==='TH'||t==='SCRIPT'||t==='STYLE'||(e.classList&&(e.classList.contains('tabs')||e.classList.contains('subnav')))) return 2;
         if(t==='P'||t==='DD'||t==='LI') return 1; e=e.parentNode; } return 2; }});
-    var L=[], n; while((n=tw.nextNode())) L.push(n);
-    L.forEach(function(n){ var f=document.createDocumentFragment(), v=n.nodeValue, k=0; v.replace(re_,function(m,pf,y,i){ if(me_==='season/'+y) return m; i+=pf.length;
+    var L=[], n, done_={}; while((n=tw.nextNode())) L.push(n);
+    S_.forEach(function(y){ if(root.querySelector('a[href="/'+y+'"],a[href="#/season/'+y+'"]')) done_[y]=1; });      // linked once already: only the first mention gets a link, as on Wikipedia
+    L.forEach(function(n){ var f=document.createDocumentFragment(), v=n.nodeValue, k=0; v.replace(re_,function(m,pf,y,i){ if(me_.indexOf('season/'+y)===0||done_[y]) return m; done_[y]=1; i+=pf.length;
         f.appendChild(document.createTextNode(v.slice(k,i))); var a=document.createElement('a'); a.href='/'+y; a.textContent=y; a.className='yl'; f.appendChild(a); k=i+y.length; return m; });
       if(!k) return; f.appendChild(document.createTextNode(v.slice(k))); n.parentNode.replaceChild(f,n); }); }
   function go(){
@@ -9881,7 +9986,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var IDX=null;
     function build(){ IDX=[];
       GR.forEach(function(g){ g[1].forEach(function(x){ IDX.push([x[1],'Page','#/'+x[0],'']); }); });
-      IDX.push(['Super League','The league: every season, every title','#/super-league','']); (window.SEAS||[]).forEach(function(y){ IDX.push([y+' Super League season','Season','#/season/'+y,'',y]); });
+      IDX.push(['Super League','The league: every season, every title','#/super-league','']); (window.SEAS||[]).forEach(function(y){ IDX.push([y+' Super League season','Season','#/season/'+y,'',y]); IDX.push([y+' Super League playoffs','Playoffs','#/season/'+y+'-playoffs','',y+' postseason bracket']); IDX.push([y+' Super League Championship','Title game','#/season/'+y+'-championship','',y+' final']); });
       Object.keys(TM).forEach(function(r){ IDX.push([TM[r][0],'Team, '+TM[r][1],'#/team/'+TM[r][1]+'/'+YR,'<i class="im lgs L'+r+'"></i>',TM[r][1]]); });
       var onRo_=function(d){ return !!(d.o||Object.keys(d.sea||{}).some(function(y){ return ((d.sea[y]||{}).w||[]).some(function(x){ return x[1]; }); })); };      // never on anyone's roster for a game: findable on the Players page, not here
       if(window.PD) Object.keys(PD).forEach(function(i){ var d=PD[i]; if(onRo_(d)) IDX.push([d.n,(d.p||'')+(d.t?', '+d.t:''),'#/player/'+i,'']); });
