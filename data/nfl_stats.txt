@@ -2566,6 +2566,7 @@
 15|11646|rec_tgt=4;rec=3;rec_yd=18
 15|1166|pass_att=5;pass_cmp=4;pass_yd=45;pass_td=1
 15|11786|fgm=3;fga=3;fgm_lng=47;xpm=1;xpa=1
+15|11792|xpm=1;xpa=1
 15|12185|xpm=2;xpa=2
 15|12469|rush_att=9;rush_yd=48;rec_tgt=3;rec=2;rec_yd=14
 15|12472|rush_att=11;rush_yd=28;rush_td=1;rec_tgt=2;rec=2;rec_yd=14
@@ -2609,7 +2610,7 @@
 15|2216|rec_tgt=7;rec=5;rec_yd=106
 15|2449|rec_tgt=6;rec=5;rec_yd=74
 15|2747|fgm=4;fga=4;fgm_lng=45;xpm=1;xpa=1
-15|3163|pass_att=6;pass_cmp=5;pass_yd=35
+15|3163|pass_att=9;pass_cmp=8;pass_yd=65
 15|3198|rush_att=10;rush_yd=40;rush_td=1;rec_tgt=4;rec=3;rec_yd=4
 15|3286|rec_tgt=1
 15|3294|pass_att=25;pass_cmp=15;pass_yd=181;rush_att=7;rush_yd=48;rush_td=3;fum_lost=1
@@ -2671,7 +2672,7 @@
 15|8138|rush_att=20;rush_yd=115
 15|8144|rec_tgt=6;rec=3;rec_yd=104;rec_td=1
 15|8146|rec_tgt=8;rec=4;rec_yd=77;rec_td=1
-15|8148|rec_tgt=1;rec=1
+15|8148|rec_tgt=2;rec=2;rec_yd=7
 15|8150|rush_att=6;rush_yd=34;rec_tgt=4;rec=3;rec_yd=15;rec_td=1
 15|8155|rush_att=13;rush_yd=40;rec_tgt=2;rec=1;rec_yd=9
 15|8161|pass_att=15;pass_cmp=9;pass_yd=110;pass_td=1;rush_att=5;rush_yd=38
@@ -2680,7 +2681,7 @@
 15|8228|rush_att=13;rush_yd=19;rec_tgt=2;rec=2;rec_yd=10
 15|8259|fga=1;xpm=1;xpa=1
 15|8408|rush_att=3;rush_yd=11
-15|9221|rush_att=5;rush_yd=10;rec_tgt=2;rec=2;rec_yd=14
+15|9221|rush_att=8;rush_yd=18;rec_tgt=2;rec=2;rec_yd=14
 15|9224|rush_att=13;rush_yd=88;rec_tgt=3;rec=2;rec_yd=3
 15|9225|rush_att=4;rush_yd=13;rec_tgt=1
 15|9228|pass_att=31;pass_cmp=23;pass_yd=340;pass_td=4;rush_att=1;rush_yd=9
@@ -2701,7 +2702,7 @@
 15|CLE|sack=1;pts_allow=21;yds_allow=289;blk_kick=1
 15|DAL|pts_allow=30;yds_allow=370
 15|DEN|sack=5;int=1;pts_allow=30;yds_allow=382
-15|DET|pts_allow=6;yds_allow=65
+15|DET|pts_allow=7;yds_allow=65
 15|GB|sack=4;pts_allow=7;yds_allow=161
 15|HOU|sack=1;int=1;pts_allow=16;yds_allow=233;def_st_ff=1
 15|IND|sack=4;pts_allow=20;yds_allow=365
@@ -2709,7 +2710,7 @@
 15|LAC|sack=2;int=1;fum_rec=1;def_st_td=1;pts_allow=31;yds_allow=434;blk_kick=1;ff=1
 15|LAR|sack=3;fum_rec=1;pts_allow=23;yds_allow=276;ff=2
 15|LV|int=2;pts_allow=31;yds_allow=398
-15|MIN|pts_allow=3;yds_allow=45
+15|MIN|pts_allow=3;yds_allow=83
 15|NYJ|sack=2;int=2;fum_rec=1;pts_allow=14;yds_allow=361;blk_kick=1
 15|PHI|sack=2;pts_allow=25;yds_allow=332;ff=1
 15|PIT|sack=3;int=1;pts_allow=13;yds_allow=235
