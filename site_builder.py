@@ -9667,7 +9667,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       if(!isPo&&g[4]==='po') return;      // the playoff career group lives in the Playoffs view only
       if(g[3]&&per!=='all'&&per!=='po') return;
       if(rk_&&g[0]==='Career') return;        // a rookie has one season: rookie seasons, never rookie careers
-      g[1].forEach(function(c){ var k=c[0]+(RBOOK==='player'?'_'+RPOS:''), L=sharp(X[k]);
+      g[1].forEach(function(c){ if(isPo&&g[0]==='Season'&&c[0]==='py_gs') return;      // most starts in one postseason is just who made the deepest run: playoff careers only
+        var k=c[0]+(RBOOK==='player'?'_'+RPOS:''), L=sharp(X[k]);
         if(!L||!L.length){ if(sc!=='L'&&!/(^|_)m_(eff|treff|wveff)$/.test(c[0])) rows+='<div class="rrow rna"><span class="rlab">'+esc(c[1])+'</span><i class="rlg"></i><span class="rhold"><small>Not yet</small></span><span class="ryear"></span><span class="rval">N/A</span></div>'; return; }
         // one team picked: every category shows, even with one season (best and worst record are the same season for now)
         nreal++; rows+=trow(k,RBOOK==='player'&&RPOS!=='ALL'?c[1].replace('the #1 at his position','the #1 '+(RPOS==='ROOK'?'rookie':RPOS.replace('ROOK','rookie '))):c[1],L); });
