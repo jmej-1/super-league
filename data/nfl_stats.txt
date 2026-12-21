@@ -2551,7 +2551,7 @@
 15|11566|pass_att=22;pass_cmp=15;pass_yd=192;pass_td=2;pass_int=2;rush_att=6;rush_yd=21
 15|11576|rush_att=24;rush_yd=86;rush_td=1;rush_2pt=1;rec_tgt=3;rec=3;rec_yd=10
 15|11583|rush_att=10;rush_yd=45
-15|11586|rush_att=27;rush_yd=150;rush_td=1;rec_tgt=2;rec=2;rec_yd=5
+15|11586|rush_att=27;rush_yd=149;rush_td=1;rec_tgt=2;rec=2;rec_yd=5
 15|11604|rec_tgt=10;rec=9;rec_yd=110
 15|11620|rec_tgt=6;rec=5;rec_yd=102
 15|11625|rec_tgt=2;rec=2;rec_yd=49
@@ -2687,7 +2687,7 @@
 15|CHI|sack=3;int=1;pts_allow=34;yds_allow=444
 15|CIN|sack=1;pts_allow=45;yds_allow=500
 15|CLE|sack=1;pts_allow=21;yds_allow=289;blk_kick=1
-15|DAL|pts_allow=30;yds_allow=371
+15|DAL|pts_allow=30;yds_allow=370
 15|DEN|sack=5;int=1;pts_allow=30;yds_allow=382
 15|GB|sack=4;pts_allow=7;yds_allow=161
 15|HOU|sack=1;int=1;pts_allow=16;yds_allow=233;def_st_ff=1
