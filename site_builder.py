@@ -1075,11 +1075,11 @@ def inj_tag(inj): return stg("inj", INJ_SHORT.get(inj, inj)) if inj else ""
 
 
 def nxt_upd(sched=None):
-    """While games are on the site rebuilds about every 10 minutes; the page counts down to the next one. Between game windows
+    """While games are on the site rebuilds about every 15 minutes; the page counts down to the next one. Between game windows
     (the update loop runs from 75 minutes before a kickoff until 4h15 after it) the site still rebuilds once nothing has been pushed for 90 minutes, so the countdown is about 1h40."""
     import time, datetime as _dt
     from zoneinfo import ZoneInfo
-    every = 660                     # in a game window the loop rebuilds about every 10 minutes (plus a minute to publish)
+    every = 960                     # in a game window the loop rebuilds about every 15 minutes (plus a minute to publish)
     if sched:
         now = _dt.datetime.utcnow(); kos = sorted(_dt.datetime.strptime(k, "%Y-%m-%dT%H:%MZ") for L in sched.values() for k, *_ in L)
         if not any(k - _dt.timedelta(minutes=75) <= now <= k + _dt.timedelta(hours=4, minutes=15) for k in kos):

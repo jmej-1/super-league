@@ -36,7 +36,7 @@ jobs:
           cache: pip
       - if: steps.gate.outputs.run == '1'
         run: pip install -r requirements.txt
-      - name: Pull Sleeper + ESPN, rebuild, commit (and keep going about every 10 minutes while a game is on)
+      - name: Pull Sleeper + ESPN, rebuild, commit (and keep going about every 15 minutes while a game is on)
         if: steps.gate.outputs.run == '1'
         env:
           CI: "1"
@@ -54,6 +54,6 @@ jobs:
             fi
             live=$(python3 ci_gate.py | sed -n 's/.*live=\([01]\).*/\1/p')
             [ "$live" = "1" ] && [ $(date +%s) -lt $stop ] || break
-            sleep 540
+            sleep 840
             git pull -q --rebase --autostash -X theirs origin main || true
           done
