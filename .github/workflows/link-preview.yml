@@ -1,0 +1,22 @@
+name: Link preview test
+on: workflow_dispatch
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch pages the way iMessage does
+        run: |
+          UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 facebookexternalhit/1.1 Facebot Twitterbot/1.0"
+          for p in / /standings /Jesse /records /records/players?games=playoffs /2026/playoffs /gibbs; do
+            u="https://superleague.website$p"
+            echo "=== $u"
+            curl -sL -A "$UA" -o page.html -w "status %{http_code}, %{size_download} bytes, final %{url_effective}\n" "$u"
+            grep -oiE '<(title|meta[^>]+(og:|twitter:|name="description")[^>]*)>[^<]{0,0}' page.html | head -12
+            grep -oiE '<title>[^<]*</title>' page.html | head -1
+            img=$(grep -oiE 'property="og:image" content="[^"]+"' page.html | head -1 | sed -E 's/.*content="([^"]+)"/\1/')
+            if [ -n "$img" ]; then
+              case "$img" in http*) ;; *) img="https://superleague.website$img";; esac
+              curl -sL -A "$UA" -o img.bin -w "og:image $img -> status %{http_code}, %{content_type}, %{size_download} bytes\n" "$img"
+              file img.bin
+            else echo "NO og:image"; fi
+          done
