@@ -6,7 +6,7 @@ import { SLC } from './statlab_core.js';
 export const config = { matcher: ['/((?!og/|api/|gp/|favicon|robots|.*\\.(?:jpg|png|ico|txt|xml|js|css|woff2)$).*)'] };
 
 const BOT = /facebookexternalhit|Facebot|Twitterbot|Slackbot|Discordbot|WhatsApp|TelegramBot|LinkedInBot|Applebot|Googlebot|bingbot|Embedly|redditbot|SkypeUriPreview|Pinterest|vkShare|iframely|Snapchat|Iframely/i;
-const PAGES = new Set(['standings', 'schedule', 'playoffs', 'records', 'teams', 'players', 'news', 'races', 'trades', 'transactions', 'draft', 'h2h', 'excitement', 'analyzer', 'statlab']);
+const PAGES = new Set(['super-league', 'standings', 'schedule', 'playoffs', 'records', 'teams', 'players', 'news', 'races', 'trades', 'transactions', 'draft', 'h2h', 'excitement', 'analyzer', 'statlab']);
 
 function keyFor(path) {
   const p = decodeURIComponent(path).replace(/\/+$/, '').toLowerCase();
@@ -17,6 +17,8 @@ function keyFor(path) {
   if ((m = /^\/news\/([^\/]+)/.exec(p))) return `news-${m[1]}`;
   if ((m = /^\/player\/([^\/]+)/.exec(p))) return `player-${m[1]}`;
   if ((m = /^\/game\/w(\d+)-(\d+)-(\d+)/.exec(p))) return `g-${m[1]}-${m[2]}-${m[3]}`;
+  if ((m = /^\/(\d{4})(?:\/(playoffs|championship|draft))?$/.exec(p))) return `season-${m[1]}${m[2] ? '-' + m[2] : ''}`;
+  if ((m = /^\/rivalry\/([^\/]+)/.exec(p))) return `rivalry-${m[1]}`;
   const seg = p.split('/')[1] === 'team' ? p.split('/')[2] : p.split('/')[1];
   if (PAGES.has(seg)) return `page-${seg}`;
   return `team-${seg}`;
@@ -32,7 +34,10 @@ export default async function middleware(req) {
   const seg_ = decodeURIComponent(url.pathname).replace(/\/+$/, '').toLowerCase().split('/')[1] || '';
   for (const k of [keyFor(url.pathname), ...(seg_ ? [`p-${seg_}`] : []), 'home']) {       // p-: a player at his short address, /purdy
     const r = await fetch(new URL(`/og/${k}.html`, url));
-    if (r.ok) return new Response(await r.text(), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
+    if (!r.ok) continue;
+    const t = await r.text();
+    if (t.length > 20000 || t.indexOf('og:title') < 0) continue;          // a missing card comes back as the whole site (the catch-all rewrite): not a card, try the next
+    return new Response(t, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
   }
 }
 
