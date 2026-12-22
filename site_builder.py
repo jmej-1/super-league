@@ -8315,7 +8315,7 @@ class Site:
         # the round, the top scorer and the Game MVP, an upset (under 40% before kickoff), a comeback (under 20% at its lowest), the week's extremes
         lo_ = b if win == a else a; wl_ = s_.wlab(w); mg_ = abs(sa - sb)
         rd_ = s_.plab(w, a, b) if getattr(s_, "plab", None) and w > s.L["regular_season_weeks"] else ""
-        rdt_ = (f' in the {rd_}' if rd_ in ("Wild Card", "Championship") else f' in the semifinals' if rd_ == "Semifinal" else f' in the {rd_} game' if rd_ else "") + (f' ({E(wl_)})' if wl_ != rd_ else "") if rd_ else f' in {E(wl_)}'
+        rdt_ = (f' in the {rd_}' if rd_ in ("Wild Card", "Championship") else f' in the semifinals' if rd_ == "Semifinal" else f' in the {rd_} game' if rd_ else "") + (f' (Week {w})' if rd_ not in ("Wild Card", "Semifinal", "Championship") else "") if rd_ else f' in {E(wl_)}'
         vb_ = "edged" if mg_ < 5 else "routed" if mg_ > 40 else "beat"
         gl_ = [f'{E(s_.TN(a, w))} and {E(s_.TN(b, w))} tied at {fp(sa)}{rdt_}.' if mg_ < 1e-9 else
                f'{E(s_.TN(win, w))} {vb_} {E(s_.TN(lo_, w))} {fp(max(sa, sb))} to {fp(min(sa, sb))}{rdt_}.']
@@ -8418,7 +8418,7 @@ class Site:
         s = s_.s; wl_ = s_.wlab(w); rd_ = s_.plab(w, a, b) if getattr(s_, "plab", None) and w > s.L["regular_season_weeks"] else ""
         where_ = (f'the {rd_}' if rd_ in ("Wild Card", "Championship") else "the semifinals" if rd_ == "Semifinal" else f'the {rd_} game' if rd_ else E(wl_))
         fav_, p_ = (a, pa) if pa >= 0.5 else (b, 1 - pa)
-        t_ = [f'{E(s_.TN(a, w))} and {E(s_.TN(b, w))} {"are playing" if live else "meet"} in {where_}' + (f' ({E(wl_)})' if rd_ and wl_ != rd_ else "") + "."]
+        t_ = [f'{E(s_.TN(a, w))} and {E(s_.TN(b, w))} {"are playing" if live else "meet"} in {where_}' + (f' (Week {w})' if rd_ and rd_ not in ("Wild Card", "Semifinal", "Championship") else "") + "."]
         if p_ < 0.55: t_.append(f'It is close to a coin flip: {E(s_.TN(fav_, w))} {"has" if live else "is favored with"} a {pct(p_)} chance to win{" right now" if live else ""}.')
         else: t_.append(f'{E(s_.TN(fav_, w))} {"leads the way" if live else "is favored"}, with a {pct(p_)} chance to win{" right now" if live else ""}.')
         return f'<p class="wlede">{" ".join(t_)}</p>'
