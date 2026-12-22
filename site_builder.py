@@ -3447,8 +3447,8 @@ class Site:
                           f'<td>{mv(y)}</td></tr>')
         seas = (f'<section><h2>Seasons</h2><div class="scroll"><table class="pt" style="min-width:0"><thead><tr><th>Season</th><th>Champion</th><th>Runner-up</th><th>#1 seed</th><th>MVP</th></tr></thead>'
                 f'<tbody>{"".join(srow(y) for y in reversed(ys))}</tbody></table></div></section>')
-        tms = "".join(f'<tr><td>{s_.tl(r, pre)}</td><td class="r">{len(ys)}</td><td class="r">{ttl[r]}</td></tr>' for r in sorted(s.R, key=lambda r: (-ttl[r], s_.M[r])))
-        teams = (f'<section><h2>Teams</h2><div class="scroll"><table class="pt" style="min-width:0"><thead><tr><th>Team and manager</th><th class="r">Seasons</th><th class="r">Titles</th></tr></thead><tbody>{tms}</tbody></table></div></section>')
+        tms = "".join(f'<tr><td>{s_.tl(r, pre)}</td><td class="r">{len(ys)}</td><td class="r">{s_.rec_all(r)[0]}</td><td class="r">{ttl[r]}</td></tr>' for r in sorted(s.R, key=lambda r: (-ttl[r], -s_.Wa[r], s_.M[r])))
+        teams = (f'<section><h2>Teams</h2><div class="scroll"><table class="pt" style="min-width:0"><thead><tr><th>Team and manager</th><th class="r">Seasons</th><th class="r">Record</th><th class="r">Titles</th></tr></thead><tbody>{tms}</tbody></table></div></section>')
         more = (f'<section><h2>See also</h2><p class="intro"><a class="go" href="{pre}about.html">League info</a> for the full rules and scoring, the <a class="go" href="{pre}records.html">Record Book</a>, '
                 f'<a class="go" href="{pre}award/list-of-award-winners.html">every award winner</a> and the <a class="go" href="{pre}glossary.html">Glossary</a>.</p></section>')
         hero = (f'<section class="field pagehead awhero"><div class="wrap"><h1>Super League</h1></div></section>')
@@ -4470,8 +4470,9 @@ class Site:
             # ---- managers
             for r in s.R:
                 n_ = len(s.weeks); lk = s_.W0[r] - s_.xw[r]; u = s_.turl(r, "")
-                add("f_wins", s_.W0[r], str(s_.W0[r]), r, [r], u=u, x=s_.rec_str(r))
-                add("f_pct", s_.W0[r] / n_ + n_ * 1e-6, pct(s_.W0[r] / n_), r, [r], u=u, x=s_.rec_str(r))
+                ra_ = s_.rec_all(r); ng_ = sum(int(x) for x in ra_[0].split("-"))       # a career counts every game: regular season, playoffs and consolation
+                add("f_wins", s_.Wa[r], str(s_.Wa[r]), r, [r], u=u, x=ra_[0])
+                add("f_pct", s_.Wa[r] / ng_ + ng_ * 1e-6, pct(s_.Wa[r] / ng_), r, [r], u=u, x=ra_[0])
                 add("f_pf", s_.PF[r], fp(s_.PF[r]), r, [r], u=u, x=f"{n_} games")
                 lka = s_.Wa[r] - s_.xwa[r]; add("f_luck", lka, f"{lka:+.1f}", r, [r], u=u, x=f"{s_.Wa[r]} wins, {s_.xwa[r]:.1f} xWins, every game")
             # pickups and drops on their own, graded like trades: best lineup with the move minus without it, every week since
@@ -5202,7 +5203,7 @@ class Site:
                                f'{explain}</main>{s_.footer(pre)}', pre, "draft")
         # all-time head-to-head grid
         H = defaultdict(lambda: [0, 0])
-        for w in s.weeks:
+        for w in list(s.weeks) + [w for w in (getattr(s, "pweeks", []) or []) if w in s.G and not s_.wk_live(w)]:      # every game they've played each other, postseason too
             for a, b in s.G[w]["pairs"]:
                 sa_, sb_ = round(s.G[w]["scores"][a], 2), round(s.G[w]["scores"][b], 2)
                 if sa_ == sb_: H.setdefault(("T", a, b), [0])[0] += 1; H.setdefault(("T", b, a), [0])[0] += 1; continue
@@ -5828,18 +5829,22 @@ class Site:
                           f'<section><h2>Weekly honors <small>all-time</small></h2>{tcounts_}{aw}</section>')
         mvp_stat = (stat("Team MVP", f'<a href="{pre}player/{tmvp_}.html" style="color:inherit;text-decoration:none;font-size:.72em">{E(s.nm(tmvp_))}</a>', f"{mvw_[tmvp_]:+.2f} WAR in {mvg_[tmvp_]} starts") if tmvp_ else "")
         if pp:
-            season_stats = (f'<div class="stats">{stat("Regular season", s_.rec_str(r), ordn(pp["seed"]) + " seed")}{stat("Points for", f"{s_.PF[r]:.1f}", f"{ordn(pf_rk)} in the league, {s_.PF[r] / n:.1f} per week")}'
+            ra_ = s_.rec_all(r)
+            season_stats = (f'<div class="stats">{stat("Regular season", s_.rec_str(r), ordn(pp["seed"]) + " seed")}'
+                            + (stat("Overall", ra_[0], ", ".join(x for x in ((ra_[2] + " playoffs") if ra_[2] else "", (ra_[3] + " consolation") if ra_[3] else "") if x)) if ra_[0] != ra_[1] else "") + f'{stat("Points for", f"{s_.PF[r]:.1f}", f"{ordn(pf_rk)} in the league, {s_.PF[r] / n:.1f} per week")}'
                             f'{stat("Points against", f"{PA_:.1f}", f"{PA_ / n:.1f} per week")}{mvp_stat}</div>')
             def prow(g):
                 if g["lab"] == "Bye": return f'<tr><td>Week {g["w"]}<small class="muted" style="display:block">Wild Card</small></td><td class="muted">Bye</td><td class="r muted">Top-2 seed, straight to the semifinals</td></tr>'
                 if g["op"] is None: return f'<tr><td>Week {g["w"]}<small class="muted" style="display:block">{E(g["lab"])}</small></td><td class="muted"><i>{E(g.get("tbd") or "To be decided")}</i></td><td class="r muted">To be decided</td></tr>'
-                if g["done"]: res_ = f'<b class="{"pos" if g["win"] else "neg"}">{"W" if g["win"] else "L"}</b> {fp(g["me"])}-{fp(g["th"])}'
-                elif g["live"]: res_ = f'<span class="muted">Live</span> {fp(g["me"])}-{fp(g["th"])}'
+                if g["done"]: res_ = f'<b class="{"pos" if g["win"] else "neg"}">{"W" if g["win"] else "L"}</b> {g["me"]:.2f}-{g["th"]:.2f}'
+                elif g["live"]: res_ = f'<span class="muted">Live</span> {g["me"]:.2f}-{g["th"]:.2f}'
                 else: res_ = f'{pct(g["pw"])} to win' if g["pw"] is not None else "Upcoming"
-                return (f'<tr><td>Week {g["w"]}<small class="muted" style="display:block">{E(g["lab"])}</small></td><td>{s_.tl(g["op"], pre)} <span class="muted">({ordn(s_.stand.index(g["op"]) + 1)})</span></td>'
+                lab_ = g["lab"] if g["lab"] in ("Wild Card", "Semifinal", "Championship", "Bye") else g["lab"] + " game"
+                return (f'<tr><td>Week {g["w"]}<small class="muted" style="display:block">{E(lab_)}</small></td><td>{s_.tl(g["op"], pre)} <span class="muted">({s_.stand.index(g["op"]) + 1} seed)</span></td>'
                         f'<td class="r"><a class="go" href="{s_.gurl_r(g["w"], r, pre)}">{res_}</a></td></tr>')
             ttl_ = (f'{pct(o["ti"])} to win the title. ' if pp["alive"] and not pp["finish"] else "")
-            seed_or_post = (f'<section><h2>{"Playoffs" if pp["playoffs"] else "Consolation"} <small>{E(pp["status"])}, {E(pp["sub"])}</small></h2>'
+            kinds_ = {("p" if g["lab"] in ("Wild Card", "Semifinal", "Championship", "Bye") else "c") for g in pp["games"]}
+            seed_or_post = (f'<section><h2>{"Postseason" if len(kinds_) > 1 else "Playoffs" if "p" in kinds_ else "Consolation"} <small>{E(pp["status"])}, {E(pp["sub"])}</small></h2>'
                             f'<div class="scroll"><table class="pt"><tbody>{"".join(prow(g) for g in pp["games"])}</tbody></table></div>'
                             f'<p class="note">{ttl_}<a class="go" href="{pre}playoffs.html">Full bracket</a></p></section>')
         else:
@@ -9468,7 +9473,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var T=[0,0,0,0,0], FS=0, nmv=0, ngm=0, ntd=0, teams=[], per={}, WW=0, LL=0, PW_=0, PL_=0, WO_=0, WT_=0;
     yrs.forEach(function(y){ var S=d.sea[y], st=S.s; if(yr&&y!==yr) return;
       T[0]+=st[0]; T[1]+=st[1]; T[2]+=st[2]; T[3]+=st[3]; T[4]+=st[4]; FS+=(S.fs!=null?S.fs:st[0]); nmv+=st[6]; ngm+=(S.g||[]).length; S.w.forEach(function(x){ if(x[2]) ntd+=(S.td||{})[x[0]]||0; });       // touchdowns in his Super League starts
-      S.w.forEach(function(x){ if(x[2]&&x[6]!==null&&x[6]!==undefined){ if(x[6]) WW++; else LL++; } });
+      var pow_={}; (S.po||[]).forEach(function(x){ pow_[x[0]]=1; });      // a playoff start is counted once, below; consolation starts count here
+      S.w.forEach(function(x){ if(x[2]&&!pow_[x[0]]&&x[6]!==null&&x[6]!==undefined){ if(x[6]) WW++; else LL++; } });
       (S.po||[]).forEach(function(x){ T[0]++; T[1]+=x[2]||0; if(x[3]){ WW++; PW_++; } else { LL++; PL_++; } });       // playoff starts count in his totals and his record, and have their own record too
       S.w.forEach(function(x){ if(!x[1]) return; var k=x[1]; if(!per[k]){per[k]={wk:0,st:0,pts:0,yrs:{}}; teams.push(k);} per[k].wk++; per[k].yrs[y]=1; if(x[2]){per[k].st++; per[k].pts+=x[3]||0;} }); });
     var rl='#/players/'+d.p+'/pts/'+id;
