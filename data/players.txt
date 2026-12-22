@@ -601,7 +601,7 @@
 6711|Jalen Thompson|DB|DAL||7|
 6740|Brett Toth|OL||Questionable|7|OL,OT
 6768|Tua Tagovailoa|QB|||6|
-6770|Joe Burrow|QB|CIN||6|
+6770|Joe Burrow|QB|CIN|Questionable|6|
 6781|Isaiah Simmons|DB|CAR|IR|6|DB,LB
 6782|Chase Young|DE|NO||6|
 6783|Jerry Jeudy|WR|CLE||6|
@@ -1419,7 +1419,7 @@
 11015|Dante Stills|DT|ARI||3|
 11017|Dee Winters|LB|DAL||3|
 11018|Christian Braswell|DB|NO||3|
-11019|Erick Hallett II|DB|||3|
+11019|Erick Hallett II|DB|TEN||3|
 11021|Desjuan Johnson|DT|LAR|Out|3|
 11022|Kendall Williamson|DB|LAC||3|
 11023|Alex Forsyth|OL|DEN||3|
@@ -1728,7 +1728,7 @@
 11782|Beaux Limmer|OL|LAR||2|
 11783|Ryan Flournoy|WR|DAL||2|
 11784|Jarrett Kingston|OL|MIA||2|
-11785|Cedric Johnson|DE|CIN||2|
+11785|Cedric Johnson|DE|CIN|Out|2|
 11786|Cam Little|K|JAX||2|
 11787|Kamal Hadden|DB|GB||2|
 11788|Christian Mahogany|OL|DET||2|
@@ -1863,7 +1863,7 @@
 12234|Shemar Bartholomew|CB|IND||2|
 12238|Eric Watts|DL|MIA||2|
 12252|Laekin Vakalahi|T|LAC||2|
-12255|Swayze Bozeman|LB|CIN|Questionable|2|
+12255|Swayze Bozeman|LB|CIN|Out|2|
 12267|Qadir Ismail|TE|CHI||2|
 12269|Brandon Codrington|DB|SF||2|
 12282|C.J. Ravenell|DL|IND||2|
@@ -2129,7 +2129,7 @@
 12737|Jay Toia|DT|||1|
 12738|Phil Mafah|RB|NYG||1|
 12740|Jack Nelson|OT|MIN||1|
-12741|Garrett Dellinger|OG|||1|
+12741|Garrett Dellinger|OG|TEN||1|
 12742|Connor Colby|OL|SF||1|
 12744|Jonah Monheim|OL|JAX||1|
 12746|JP Richardson|WR|CHI||1|
@@ -2624,7 +2624,7 @@
 13636|Jacob Spomer|C|LAC||0|
 13638|Jay'Viar Suggs|DT|||0|
 13639|Alex Wollschlaeger|OT|NO||0|
-13640|Alan Herron|OT|NO||0|
+13640|Alan Herron|OT|MIA||0|
 13643|Michael Heldman|DE|KC||0|
 13645|Michael Wortham|WR|JAX||0|
 13650|Bryan Thomas Jr.|DE|JAX|Out|0|
@@ -2781,7 +2781,7 @@
 13963|Nick DeGennaro|WR|WAS||0|
 13964|Myles Montgomery|RB|NE|IR|0|
 13965|Kenneth Harris|CB|IND|Out|0|
-13966|Jacob Rizy|OL|||0|
+13966|Jacob Rizy|OL|CHI||0|
 13968|Drew Stevens|K|WAS|IR|0|
 13970|Riley Wilson III|LB|ARI|Out|0|
 13971|Caden Fordham|LB|TB||0|
