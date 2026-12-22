@@ -2550,6 +2550,16 @@ class Site:
         f = lambda w, l, t: f"{w}-{l}-{t}" if t else f"{w}-{l}"
         return f(W, L, T), reg, (f(*part["p"]) if sum(part["p"]) else None), (f(*part["c"]) if sum(part["c"]) else None)
 
+    def rec_at(s_, r, upto=None):
+        """Overall record, every game counted (college style): through week upto, or now. Regular season plus finished postseason games."""
+        RS_ = s_.s.L.get("regular_season_weeks", 14)
+        reg = s_.rec_str(r, None if upto is None or upto >= RS_ else upto)
+        if upto is not None and upto < RS_: return reg
+        p_ = [int(x) for x in reg.split("-")] + [0]
+        for g in s_.pxg.get(r, []):
+            if upto is not None and g["w"] > upto: continue
+            p_[2 if g["tie"] else 0 if g["win"] else 1] += 1
+        return f"{p_[0]}-{p_[1]}-{p_[2]}" if p_[2] else f"{p_[0]}-{p_[1]}"
     def rec_str(s_, r, upto=None):
         """Record now (counting this week's game once it's decided), or going into a game (upto = the week before it)."""
         if upto is not None and upto < 1: return "0-0"
@@ -2651,7 +2661,7 @@ class Site:
             pj = f'<span class="fproj">Proj {mu:.1f}</span>' if live else '<span class="fproj">Projected</span>'
             sd_ = s_.seed_of(r, w)
             return (f'<div class="ft {cls}">{s_.logo(r, pre, "")}<span class="who"><span class="fn">{f'<span class="fseed">{sd_}</span>' if sd_ else ""}{E(s_.TN(r))}</span>'
-                    f'<span class="fm">{E(s_.M[r])}, {s_.rec_str(r)}</span></span><span class="fp">{big}{pj}</span></div>')
+                    f'<span class="fm">{E(s_.M[r])}, {s_.rec_at(r, w - 1)}</span></span><span class="fp">{big}{pj}</span></div>')
         return (f'<a class="fo" href="{s_.gurl(w, a, b, pre)}" aria-label="{E(s_.TN(a))} vs {E(s_.TN(b))}, preview">{side(a, A[0], "a")}'
                 f'<span class="fmid">{(f'<span class="ftype">{E(s_.plab(w, a, b))}</span>') if w > s_.s.L["regular_season_weeks"] and getattr(s_, "plab", None) else ""}{s_.rope(a, b, pa, "to win")}</span>'
                 f'{side(b, B[0], "b")}{s_.sline(w, a, b).replace("class=\"sline\"", "class=\"sline fsl\"")}</a>')
@@ -3623,46 +3633,53 @@ class Site:
 
 
     def over500_chart(s_, rows, label, years=None):
-        """Games over .500, every game in order: a win steps up one, a loss down one, so the zero line is .500 and the height is the record at a glance.
-        The dashed gold line does the same with xWins (each game steps 2 x xWins - 1). Postseason wins are tagged (WC, SF, Title, or the place game).
-        rows: (week, won, xwin_frac, extra dict with optional lab); years: [(index the season starts at, year)] for the dividers."""
+        """Games over .500, every game in order: a win steps up one, a loss down one, so the middle line is .500 and the height is the record at a glance.
+        Gold dashes do the same with xWins. Seasons sit in alternating bands with their record on top; playoff games get a tag, title wins in gold.
+        rows: (week, won, xwin_frac, extra dict with optional lab); years: [(index the season starts at, year)]."""
         n = len(rows); A = [0.0]; X = [0.0]
         for row in rows: A.append(A[-1] + (1 if row[1] else -1)); X.append(X[-1] + 2 * row[2] - 1)
-        top = max(max(A), max(X), 1); bot = min(min(A), min(X), -1); top = math.ceil(top + 0.6); bot = math.floor(bot - 0.6)
-        Wd, Hd, L_, R_, T_, B_ = 680, 300, 50, 138, 22, 44
+        top = math.ceil(max(max(A), max(X), 1) + 0.8); bot = math.floor(min(min(A), min(X), -1) - 0.6)
+        Wd, Hd, L_, R_, T_, B_ = 680, 320, 52, 118, 40, 30
         px = lambda g: L_ + g * (Wd - L_ - R_) / max(n, 1)
         py = lambda v: T_ + (Hd - T_ - B_) * (top - v) / (top - bot)
-        g = ""
+        yrs = years or [(0, "")]; g = ""
+        for q, (k0, y) in enumerate(yrs):          # season bands, record on top
+            k1 = yrs[q + 1][0] if q + 1 < len(yrs) else n
+            if q % 2: g += f'<rect x="{px(k0):.1f}" y="{T_ - 26}" width="{px(k1) - px(k0):.1f}" height="{Hd - B_ - T_ + 26}" fill="var(--ink)" opacity=".035"/>'
+            w_ = sum(1 for r_ in rows[k0:k1] if r_[1]); l_ = (k1 - k0) - w_
+            if y: g += (f'<text x="{px(k0) + 6:.1f}" y="{T_ - 10}" font-size="14" font-weight="700" fill="var(--ink)">{E(y)}'
+                        f'<tspan font-weight="400" fill="var(--mute)"> {w_}-{l_}</tspan></text>')
+        step = 1 if top - bot <= 10 else 2
         for v in range(bot, top + 1):
-            g += (f'<line x1="{L_}" x2="{Wd - R_}" y1="{py(v):.1f}" y2="{py(v):.1f}" stroke="{"var(--ink)" if v == 0 else "var(--rule)"}" stroke-width="{1.6 if v == 0 else 1}"/>'
-                  f'<text x="{L_ - 10}" y="{py(v) + 5:.1f}" text-anchor="end" font-size="15" fill="var(--mute)">{".500" if v == 0 else ("+" if v > 0 else "") + str(v)}</text>')
-        for k0, y in (years or [])[1:]:
-            g += f'<line x1="{px(k0):.1f}" x2="{px(k0):.1f}" y1="{T_}" y2="{Hd - B_}" stroke="var(--mute)" stroke-dasharray="4 4"/>'
-        for k0, y in (years or []):
-            g += f'<text x="{px(k0) + 4:.1f}" y="{Hd - B_ + 22}" font-size="14" font-weight="700" fill="var(--mute)">{y}</text>'
-        g += f'<text x="{(L_ + Wd - R_) / 2:.0f}" y="{Hd - 4}" text-anchor="middle" font-size="14" fill="var(--mute)">Games played</text>'
-        for k in range(n):         # shade between the two lines: green when the record is ahead of what the scores earned, red when behind
-            a0, a1, x0, x1 = A[k], A[k + 1], X[k], X[k + 1]
-            g += (f'<polygon points="{px(k):.1f},{py(a0):.1f} {px(k + 1):.1f},{py(a1):.1f} {px(k + 1):.1f},{py(x1):.1f} {px(k):.1f},{py(x0):.1f}" '
-                  f'fill="{"var(--win)" if (a0 + a1) >= (x0 + x1) else "var(--loss)"}" opacity=".12"/>')
-        pl = lambda arr, col, w, dash="": f'<polyline points="{" ".join(f"{px(k):.1f},{py(v):.1f}" for k, v in enumerate(arr))}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linejoin="round"{dash}/>'
-        g += pl(X, "#C9A21A", 2.5, ' stroke-dasharray="6 4"') + pl(A, "var(--turf)", 3.5)
-        TAG = {"Wild Card": "WC", "Semifinal": "SF", "Championship": "Title"}
+            if v % step and v: continue
+            g += (f'<line x1="{L_}" x2="{Wd - R_}" y1="{py(v):.1f}" y2="{py(v):.1f}" stroke="{"var(--ink)" if v == 0 else "var(--rule)"}" stroke-width="{1.4 if v == 0 else 1}"{"" if v == 0 else " stroke-dasharray=\"2 4\""}/>'
+                  f'<text x="{L_ - 8}" y="{py(v) + 5:.1f}" text-anchor="end" font-size="14" fill="var(--mute)"{" font-weight=\"700\"" if v == 0 else ""}>{".500" if v == 0 else ("+" if v > 0 else "") + str(v)}</text>')
+        pts = " ".join(f"{px(k):.1f},{py(v):.1f}" for k, v in enumerate(A))
+        g += f'<defs><clipPath id="o5a"><rect x="0" y="0" width="{Wd}" height="{py(0):.1f}"/></clipPath><clipPath id="o5b"><rect x="0" y="{py(0):.1f}" width="{Wd}" height="{Hd}"/></clipPath></defs>'
+        area = f'{px(0):.1f},{py(0):.1f} {pts} {px(n):.1f},{py(0):.1f}'
+        g += f'<polygon points="{area}" fill="var(--turf)" opacity=".16" clip-path="url(#o5a)"/><polygon points="{area}" fill="var(--mute)" opacity=".16" clip-path="url(#o5b)"/>'
+        g += f'<polyline points="{" ".join(f"{px(k):.1f},{py(v):.1f}" for k, v in enumerate(X))}" fill="none" stroke="#C9A21A" stroke-width="2.2" stroke-dasharray="5 4" stroke-linejoin="round"/>'
+        g += f'<polyline points="{pts}" fill="none" stroke="var(--turf)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'
+        TAG = {"Wild Card": "WC", "Semifinal": "SF", "Championship": "Final"}
         for k in range(1, n + 1):
-            wk, won, xf = rows[k - 1][:3]; ex_ = rows[k - 1][3] if len(rows[k - 1]) > 3 else {}
-            lab = (ex_ or {}).get("lab", "")
-            if lab: g += f'<circle cx="{px(k):.1f}" cy="{py(A[k]):.1f}" r="5" fill="{"#C9A21A" if lab == "Championship" and won else "var(--turf)"}" stroke="#fff" stroke-width="1.2"><title>Game {k}, {E(lab)}: {"W" if won else "L"}, {A[k]:+.0f} vs .500</title></circle>'          # dots only on the games that matter
-            if lab and won:
-                t_ = TAG.get(lab, lab.replace(" game", "").replace(" place", ""))
-                g += (f'<g transform="translate({px(k):.1f},{py(A[k]) - 16:.1f})"><rect x="-{len(t_) * 4 + 6}" y="-11" width="{len(t_) * 8 + 12}" height="16" rx="8" fill="{"#C9A21A" if lab == "Championship" else "var(--turf)"}"/>'
-                      f'<text y="1" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">{E(t_)}</text></g>')
+            wk, won, xf = rows[k - 1][:3]; lab = ((rows[k - 1][3] if len(rows[k - 1]) > 3 else {}) or {}).get("lab", "")
+            if lab not in TAG: continue          # playoff games only: a consolation game stays a plain step
+            champ = lab == "Championship" and won; t_ = "Champion" if champ else TAG.get(lab, lab.replace(" game", ""))
+            col = "#C9A21A" if champ else ("var(--turf)" if won else "var(--mute)")
+            g += f'<circle cx="{px(k):.1f}" cy="{py(A[k]):.1f}" r="{6 if champ else 4.5}" fill="{col if won else "var(--paper,#fff)"}" stroke="{col}" stroke-width="2"><title>{E(lab)}: {"won" if won else "lost"}</title></circle>'
+            yy = py(A[k]) - 15 if won else py(A[k]) + 22; ww = len(t_) * 6.6 + 14
+            g += (f'<rect x="{px(k) - ww / 2:.1f}" y="{yy - 11:.1f}" width="{ww:.1f}" height="16" rx="8" fill="{col}"/>'
+                  f'<text x="{px(k):.1f}" y="{yy + 1:.1f}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">{E(t_)}</text>')
         ea, ex = py(A[-1]), py(X[-1])
-        if abs(ea - ex) < 20: ea, ex = (ea - 9, ex + 9) if A[-1] > X[-1] else (ea + 9, ex - 9)
+        if abs(ea - ex) < 30: ea, ex = (ea - 15, ex + 15) if A[-1] >= X[-1] else (ea + 15, ex - 15)
         f_ = lambda v: f'{"+" if v > 0 else ""}{v:.0f}' if abs(v - round(v)) < 1e-9 else f'{"+" if v > 0 else ""}{v:.1f}'
-        g += f'<text x="{px(n) + 10:.1f}" y="{ea + 5:.1f}" font-size="16" font-weight="700" fill="var(--turf)">Record {f_(A[-1])}</text>'
-        g += f'<text x="{px(n) + 10:.1f}" y="{ex + 5:.1f}" font-size="16" font-weight="700" fill="#A8860F">xRecord {f_(X[-1])}</text>'
+        W_ = sum(1 for r_ in rows if r_[1]); xw_ = sum(r_[2] for r_ in rows)
+        g += (f'<text x="{px(n) + 12:.1f}" y="{ea:.1f}" font-size="15" font-weight="700" fill="var(--turf)">{W_}-{n - W_}'
+              f'<tspan x="{px(n) + 12:.1f}" dy="16" font-size="12" font-weight="400" fill="var(--mute)">{f_(A[-1])} vs .500</tspan></text>')
+        g += (f'<text x="{px(n) + 12:.1f}" y="{ex:.1f}" font-size="15" font-weight="700" fill="#A8860F">{xw_:.1f} xW'
+              f'<tspan x="{px(n) + 12:.1f}" dy="16" font-size="12" font-weight="400" fill="var(--mute)">{f_(X[-1])} vs .500</tspan></text>')
         return (f'<div class="panel lchart"><svg viewBox="0 0 {Wd} {Hd}" width="100%" role="img" aria-label="{E(label)}">{g}</svg>'
-                f'<p class="note" style="margin:4px 0 0">Games over .500: up one for a win, down one for a loss. Dashed gold: the same with xWins.</p></div>')
+                f'<p class="note" style="margin:4px 0 0">Every game steps the line up one for a win, down one for a loss. Above the middle line is a winning record. Gold dashes: where the scores alone would have it.</p></div>')
 
     def luck_chart(s_, rows, label, post_from=None):
         """rows: list of (week, won(bool), xwin_frac). Cumulative wins vs xWins by games played."""
@@ -5608,7 +5625,7 @@ class Site:
               f'<h3 class="pgh3">Regular season</h3><div class="stats">{stat("All-time record", s_.rec_str(r), "regular season")}{stat("All-time points", f"{s_.PF[r]:.0f}", f"{s_.PF[r] / n:.1f} per week")}'
               f'</div><h3 class="pgh3">Luck</h3><div class="stats" style="grid-template-columns:repeat(3,1fr)">{stat("Wins", str(s_.Wa[r]), "every game")}{stat("xWins", f"{s_.xwa[r]:.1f}")}'
               f'{stat("Luck", f"{s_.Wa[r] - s_.xwa[r]:+.1f}", f"{ordn(sorted(s.R, key=lambda x: -(s_.Wa[x] - s_.xwa[x])).index(r) + 1)} luckiest of {len(s.R)}")}</div>'
-              f'{s_.luck_chart(luck_rows, f"{M[r]} all-time wins and xWins by game")}{s_.over500_chart(luck_rows, f"{M[r]} games over .500, all-time", years=[(0, str(yr))]) if os.environ.get("SL_PREVIEW") else ""}'
+              f'{s_.over500_chart(luck_rows, f"{M[r]} games over .500, all-time", years=[(0, str(yr))])}'
               f'<h3 class="pgh3">Front office</h3><div class="stats">{stat("Trades made", str(n_tr), f"{tr_w:+.1f} wins so far") if n_tr else stat("Trades made", "0", "no trades yet")}'
               f'{stat("Waiver and FA moves", str(n_mv), "completed adds")}{stat("Dead lineup spots", str(sum(len(s_.dead_spots(w, r)) for w in s.weeks)), "empty, on bye or ruled out")}</div>')
         my_picks = sorted([(i, v) for (x, i), v in pick.items() if x == r], key=lambda kv: -kv[1][0])[:5]
@@ -5993,7 +6010,7 @@ class Site:
         tl_ = [f'{E(s_.TN(r))} is managed by {E(M[r])}' + (f', one of the {len(s.R)} teams in the league\'s first season, {min(seasons)}.' if ns_ == 1 else f' and is in its {ordn(ns_)} Super League season.')]
         if pp:
             lg_ = [g for g in pp["games"] if g["done"] and g["lab"] in ("Wild Card", "Semifinal", "Championship")]; byq_ = any(g["lab"] == "Bye" for g in pp["games"])
-            c2_ = f'In {yr} they went {s_.rec_str(r)}'
+            c2_ = f'In {yr} they went {s_.rec_at(r)}'
             if pp["title"]: c2_ += f' and won the title as the {ordn(pp["seed"])} seed'
             elif pp["finish"]: c2_ += f', earned the {ordn(pp["seed"])} seed and finished {ordn(pp["finish"])}'
             elif pp["playoffs"]:
@@ -7761,7 +7778,7 @@ class Site:
         """extra: {r: [(label, value), ...]} shown under each score."""
         def side(r, sc, lost):
             ex = "".join(f'<span><b>{v}</b>{k}</span>' for k, v in (extra or {}).get(r, []))
-            return (f'<div class="tmw"><a class="tm" href="{s_.turl(r, pre)}">{s_.logo(r, pre, "lgh")}<b>{E(s_.TN(r))}</b><small>{E(s_.M[r])}, {s_.rec_str(r, w - 1) if done else s_.rec_str(r)}</small></a>'
+            return (f'<div class="tmw"><a class="tm" href="{s_.turl(r, pre)}">{s_.logo(r, pre, "lgh")}<b>{E(s_.TN(r))}</b><small>{E(s_.M[r])}, {s_.rec_at(r, w - 1)}</small></a>'
                     f'<div class="sc {"l" if lost else ""}">{sc}</div>{f"<div class=bx>{ex}</div>" if ex else ""}</div>')
         la = done and float(sa) < float(sb); lb = done and float(sb) < float(sa)
         return f'<div class="board">{side(a, sa, la)}<div class="mid">{mid}</div>{side(b, sb, lb)}</div>'
