@@ -245,7 +245,7 @@
 3376|Ted Karras|OL|CIN||10|
 3383|Riley Dixon|P|TB||10|
 3388|Jalen Mills|CB|||10|
-3415|Jonathan Jones|DB|PHI||10|
+3415|Jonathan Jones|DB|PHI|Questionable|10|
 3439|Jake Brendel|OL|SF||10|
 3451|Ka'imi Fairbairn|K|HOU||10|
 3526|Roy Robertson-Harris|DE|NYG|IR|10|
@@ -830,7 +830,7 @@
 7661|Levi Onwuzurike|DE|DET||5|
 7663|Teven Jenkins|OL|CLE|IR|5|OL,OT
 7664|Christian Barmore|DT|HOU||5|
-7665|Landon Dickerson|OL|PHI||5|
+7665|Landon Dickerson|OL|PHI|Questionable|5|
 7666|Jevón Holland|DB|NYG|Questionable|5|
 7667|Tyson Campbell|CB|CLE|Questionable|5|
 7669|Paulson Adebo|CB|NYG||5|
@@ -1306,7 +1306,7 @@
 10885|Lukas Van Ness|DL|GB||3|
 10886|Peter Skoronski|OL|TEN||3|
 10887|Darnell Wright|OL|CHI||3|
-10888|Jalen Carter|DL|PHI||3|
+10888|Jalen Carter|DL|PHI|Questionable|3|
 10889|Tyree Wilson|LB|NO||3|DL,LB
 10890|Paris Johnson Jr.|OL|ARI|IR|3|
 10891|Devon Witherspoon|DB|SEA||3|
@@ -1963,7 +1963,7 @@
 12563|Grey Zabel|OT|SEA||1|
 12564|Kenneth Grant|DL|MIA||1|
 12565|Will Johnson|DB|ARI|IR|1|
-12566|Jihaad Campbell|LB|PHI||1|
+12566|Jihaad Campbell|LB|PHI|Questionable|1|
 12567|Malaki Starks|DB|BAL||1|
 12568|Jalon Walker|DL|ATL|IR|1|DL,LB
 12569|Kelvin Banks Jr.|OL|NO||1|
@@ -2373,7 +2373,7 @@
 13346|Denzel Boston|WR|CLE||0|
 13347|Demond Claiborne|RB|MIN|IR|0|
 13348|J'Mari Taylor|RB|JAX||0|
-13349|Eli Stowers|TE|PHI||0|
+13349|Eli Stowers|TE|PHI|Questionable|0|
 13350|Joe Fagnano|QB|BAL||0|
 13353|Chris Brazzell II|WR|CAR|IR|0|
 13355|DJ Rogers|TE|||0|
