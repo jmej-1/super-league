@@ -1284,7 +1284,9 @@ def odds_history(s, T, SIM, path):
         snaps.append(["W9", "seed-9", {r: (o[r]["po"], o[r]["bye"], o[r]["ti"], fseed(o[r])) for r in s.R}])
     now = {r: (SIM[0][r]["po"], SIM[0][r]["bye"], SIM[0][r]["ti"], fseed(SIM[0][r])) for r in s.R}
     live = bool(getattr(s, "LIVE", None) and (s.LIVE or {}).get("done"))
-    lab = f"W{s.nxt} live" if live else (f"Pre-W{s.nxt}" if any(x[0] == f"W{s.last}" for x in snaps) else f"W{s.last}")
+    sch_ = getattr(s, "sched", {}) or {}
+    lf_ = max([s.last] + [w for w in getattr(s, "pweeks", []) if w in s.G and sch_.get(w) and all(x[3] == "STATUS_FINAL" for x in sch_[w])])      # the last finished week, a playoff round included
+    lab = f"W{s.nxt} live" if live else (f"Pre-W{s.nxt}" if any(x[0] == f"W{lf_}" for x in snaps) else f"W{lf_}")
     last = snaps[-1][2] if snaps else {}
     alive_ = sum(1 for r in s.R if now[r][0] > 0)
     sane = not (max(now[r][2] for r in s.R) > 0.999 and alive_ > 1 and s.last < s.L.get("playoff_week_start", 15) + 2)      # a team at 100% title before the final with others still in: a broken run, don't log it

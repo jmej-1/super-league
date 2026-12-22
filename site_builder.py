@@ -10288,8 +10288,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if(window.OHRS&&window.OH&&OH.length&&OH.some(function(o){ return o[0]==='W'+OHRS; })){ st.k=2;          // the regular season is over: the title race is the one that's left
       setTimeout(function(){ [].forEach.call(document.querySelectorAll('.ohk'),function(g_){ var t2=g_.querySelector('button[data-k="2"]'); if(t2) g_.insertBefore(t2,g_.firstChild); [].forEach.call(g_.querySelectorAll('button'),function(x){ x.setAttribute('aria-pressed',x.getAttribute('data-k')==='2'?'true':'false'); }); }); },0); }
     function isoOn(){ return Object.keys(st.iso).length>0; }
-    function wkEnd(lb){ return /^W\d+$/.test(lb)||lb==='Pre-W1'; }          // a finished week (or the preseason start): gets a dot
-    function when(k){ var lb=OH[k][0]; if(lb==='Pre-W1') return 'preseason, before Week 1'; if(/ play$/.test(lb)) return 'during Week '+lb.slice(1,-5)+', '+nice(OH[k][1]); return wkEnd(lb)?'after Week '+lb.slice(1):(lb.replace('Pre-W','before Week ').replace(' live',' (live)'))+', '+nice(OH[k][1]); }
+    function wkEnd(lb){ return /^W\d+$/.test(lb)||lb==='Pre-W1'; }
+    function rnd(lb,long){ var m=/^W(\d+)$/.exec(lb), d=m&&window.OHRS?+m[1]-OHRS:0; if(d>0) return (long?['','the Wild Card round','the semifinals','the championship']:['','WC','SF','Final'])[d]||lb; return long?'Week '+lb.slice(1):lb; }          // playoff weeks by their round          // a finished week (or the preseason start): gets a dot
+    function when(k){ var lb=OH[k][0]; if(lb==='Pre-W1') return 'preseason, before Week 1'; if(/ play$/.test(lb)) return 'during Week '+lb.slice(1,-5)+', '+nice(OH[k][1]); return wkEnd(lb)?'after '+rnd(lb,1):(lb.replace('Pre-W','before Week ').replace(' live',' (live)'))+', '+nice(OH[k][1]); }
     function tms(ts){ var m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(ts); return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5]):null; }
     function nice(ts){ var m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(ts); if(!m) return ts; var h=+m[4], ap=h<12?'AM':'PM'; h=h%12||12;
       return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+' '+(+m[3])+', '+h+':'+m[5]+' '+ap; }
@@ -10317,8 +10318,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var Y=function(v){ return SD?T+(v-1)/(NR-1)*(Hd-T-B):T+(1-v/top)*(Hd-T-B); };
       var g='';
       (SD?[1,2,4,6,8,NR]:tks).forEach(function(v){ g+='<line x1="'+L+'" x2="'+(Wd-Rm)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#E3E7EE"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+(SD?v:Math.round(v*100)+'%')+'</text>'; });
-      anc.forEach(function(k){ if(wkEnd(OH[k][0])) g+='<line x1="'+X(k)+'" x2="'+X(k)+'" y1="'+T+'" y2="'+(Hd-B)+'" stroke="#EEF1F6"/><text x="'+X(k)+'" y="'+(Hd-8)+'" text-anchor="middle" font-size="11" fill="var(--mute)">'+esc(OH[k][0]==='Pre-W1'?'Pre':OH[k][0])+'</text>'; });
-      if(!wkEnd(OH[n-1][0])) g+='<text x="'+X(n-1)+'" y="'+(Hd-8)+'" text-anchor="end" font-size="11" fill="var(--mute)">Now</text>';
+      anc.forEach(function(k){ if(wkEnd(OH[k][0])) g+='<line x1="'+X(k)+'" x2="'+X(k)+'" y1="'+T+'" y2="'+(Hd-B)+'" stroke="#EEF1F6"/><text x="'+X(k)+'" y="'+(Hd-8)+'" text-anchor="middle" font-size="11" fill="var(--mute)">'+esc(OH[k][0]==='Pre-W1'?'Pre':rnd(OH[k][0]))+'</text>'; });
+      if(!wkEnd(OH[n-1][0])&&X(n-1)-X(anc[anc.length-1])>34) g+='<text x="'+X(n-1)+'" y="'+(Hd-8)+'" text-anchor="end" font-size="11" fill="var(--mute)">Now</text>';
       var order=R.slice().sort(function(a,b){ return SD?(VAL(D(n-1)[a])-VAL(D(n-1)[b])):(D(n-1)[b][st.k]-D(n-1)[a][st.k]); }), hit='', lnh='';
       order.slice().reverse().sort(function(a,b){ return (st.iso[a]?1:0)-(st.iso[b]?1:0); }).forEach(function(r){ var c=COL[(r-1)%COL.length], on=st.iso[r], dim=isoOn()&&!on, pts=[];
         if(dim&&st.hide) return;
