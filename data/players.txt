@@ -621,7 +621,7 @@
 6800|K'Lavon Chaisson|LB|WAS||6|DL,LB
 6801|Tee Higgins|WR|CIN||6|
 6802|A.J. Epenesa|DE|PHI||6|
-6803|Brandon Aiyuk|WR|WAS||6|
+6803|Brandon Aiyuk|WR|WAS|Questionable|6|
 6804|Jordan Love|QB|GB||6|
 6806|J.K. Dobbins|RB|JAX||6|
 6807|Patrick Queen|LB|PIT||6|
@@ -688,7 +688,7 @@
 6947|K'Von Wallace|DB|BAL||6|
 6949|Jordyn Brooks|LB|MIA||6|
 6950|Braden Mann|P|PHI||6|
-6952|Jonah Jackson|G|CHI||6|
+6952|Jonah Jackson|G|CHI|Questionable|6|
 6957|James Proche II|WR|TEN||6|
 6958|Mike Danna|DE|BUF||6|
 6960|Tyler Johnson|WR|||6|
@@ -860,7 +860,7 @@
 7697|Brady Christensen|T|CAR|IR|5|OL,OT
 7698|Andre Cisco|DB|DET||5|
 7699|Quinn Meinerz|OL|DEN||5|
-7704|Buddy Johnson|LB|CHI||5|
+7704|Buddy Johnson|LB|CHI|Questionable|5|
 7707|Tre Brown|CB||Questionable|5|
 7708|Marco Wilson|CB|CAR||5|
 7711|Tommy Togiai|DT|HOU|Questionable|5|
@@ -885,7 +885,7 @@
 7774|Jimmy Morrissey|OL|DET||5|
 7777|Trey Smith|OL|KC||5|OG,OL
 7782|Isaiah McDuffie|LB|GB||5|
-7785|Cole Van Lanen|OL|JAX|Out|5|OG,OL
+7785|Cole Van Lanen|OL|JAX|IR|5|OG,OL
 7787|Damar Hamlin|DB|BUF||5|
 7790|Stone Forsythe|T|CAR||5|OL,OT
 7796|Brandin Echols|CB|PIT||5|
@@ -1344,7 +1344,7 @@
 10921|Yaya Diaby|DL|TB||3|DL,LB
 10922|Wanya Morris|OL|IND|Out|3|
 10923|Dorian Williams|LB|BUF||3|
-10924|Zacch Pickens|DL|ATL||3|
+10924|Zacch Pickens|DL|DAL||3|
 10925|Byron Young|DL|PHI|Questionable|3|
 10926|Marte Mapu|DB|PIT||3|
 10927|Jordan Battle|DB|CIN|Questionable|3|
@@ -1520,7 +1520,7 @@
 11435|Emanuel Wilson|RB|SEA||3|
 11436|PJ Mustipher|NT|NYG||3|
 11439|Jaleel McLaughlin|RB|LAC||3|
-11440|Art Green|CB|NYG||3|
+11440|Art Green|CB|SF||3|
 11441|Thomas Incoom|LB|CAR||3|
 11443|Alex Palczewski|T|DEN||3|
 11444|Demontrey Jacobs|T|ARI||3|
@@ -2788,7 +2788,7 @@
 13974|Malcolm DeWalt IV|CB|CAR||0|
 13977|DeVonta Smith|CB|CAR||0|
 13978|Albert Reese|OT|CAR||0|
-13980|Parker Petersen|DT|||0|
+13980|Parker Petersen|DT|CAR||0|
 13981|Kolbe Katsis|WR|DEN||0|
 13982|Gavin Ortega|C|DEN||0|
 13984|Tyler Miller|OL|DEN||0|
