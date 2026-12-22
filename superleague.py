@@ -716,12 +716,13 @@ def doc_awards(s):
          "- **League MVP** = highest +/- among starters on **winning** teams. **LVP** = lowest +/- in the league. **Team MVP / LVP** = highest / lowest on each team. Empty slots excluded.",
          "- **Decisive** = MVP's +/- > his team's margin of victory; LVP's shortfall > his team's margin of defeat.", "", "## League awards", ""]
     lr = []; weekly = []; lm = Counter(); ll = Counter(); tm = Counter(); tl = Counter(); medtab = []
-    for w in s.weeks:
+    fin_ = lambda w: bool((getattr(s, "sched", {}) or {}).get(w)) and all(x[3] == "STATUS_FINAL" for x in s.sched[w])
+    for w in list(s.weeks) + [w for w in getattr(s, "pweeks", []) if w in s.G and fin_(w)]:          # every finished week, postseason too: only the teams that played
         g = s.G[w]; res = {}
         for a, b in g["pairs"]:
             res[a] = (g["scores"][a] - g["scores"][b], b); res[b] = (g["scores"][b] - g["scores"][a], a)
         med = s.pos_median(w); medtab.append([w] + [f"{med.get(p, 0):.1f}" for p in POSLIST])
-        c = [(p - med[s.pos(i)], p, i, r) for r, d in s.W[w].items() for i, p in d["S"] if i != "0"]
+        c = [(p - med[s.pos(i)], p, i, r) for r, d in s.W[w].items() if r in res for i, p in d["S"] if i != "0"]
         cw = [x for x in c if res[x[3]][0] > 0] or [x for x in c if res[x[3]][0] >= 0] or c          # MVP has to come from a winning team
         b = max(cw); l = min(c)
         def tag(x, mvp):
@@ -732,6 +733,7 @@ def doc_awards(s):
         lm[b[3]] += 1; ll[l[3]] += 1; tr = []
         s.awards = getattr(s, "awards", []) + [dict(w=w, mvp=(b[2], b[3], b[1], b[0], tag(b, 1)), lvp=(l[2], l[3], l[1], l[0], tag(l, 0)))]
         for r in s.R:
+            if r not in res: continue
             cc = [x for x in c if x[3] == r]; hi = max(cc); lo = min(cc); mg, opp = res[r]
             tm[(r, hi[2])] += 1; tl[(r, lo[2])] += 1
             tr.append((s.M[r], f"{'W' if mg > 0 else 'L'} {g['scores'][r]:.1f}-{g['scores'][r] - mg:.1f} vs {s.M[opp]}", f"{s.nm(hi[2])} {hi[1]:.1f} ({hi[0]:+.1f})", f"{s.nm(lo[2])} {lo[1]:.1f} ({lo[0]:+.1f})"))
