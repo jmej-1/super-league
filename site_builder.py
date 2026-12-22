@@ -3207,7 +3207,24 @@ class Site:
         ntx_ = len(getattr(s, "tx", []) or [])
         txs = (f'<section><h2>Transactions</h2><p class="intro">{I["ntr"]} trades and {ntx_} moves in all, counting every claim and free-agent pickup. '
                f'<a href="{pre}trades.html">Every trade, judged</a>, and <a href="{pre}transactions.html">every move</a>.</p></section>')
-        body = f'<main class="wrap awpg"><div class="awtop"><div class="sslede"><p class="wlede">{led}</p></div>{info}</div>{stand}{po}{awd}{dr}{txs}{recs}</main>'
+        # final standings: every place is settled by a game (the final, then the 3rd, 5th, 7th and 9th place games); until then, the places still open
+        fin_ = ""
+        PPS_ = {r: s_.post_path(r) for r in s.R}
+        if any(PPS_.values()):
+            od_ = lambda k: f'{k}{"st" if k % 10 == 1 and k != 11 else "nd" if k % 10 == 2 and k != 12 else "rd" if k % 10 == 3 and k != 13 else "th"}'
+            nal_ = sum(1 for r in s.R if (PPS_[r] or {}).get("alive") and not (PPS_[r] or {}).get("finish"))
+            fr_ = []
+            for r in s.R:
+                q_ = PPS_[r] or {}; f_ = q_.get("finish"); nx_ = q_.get("nxt") or {}; lb_ = nx_.get("lab") or ""
+                if f_: lo_, pl_, how_ = f_, od_(f_), ("Won the title" if f_ == 1 else "Final finish")
+                elif q_.get("alive"): lo_, pl_, how_ = 1, f"1st&ndash;{od_(max(nal_, 2))}", (f'{E(lb_)} vs {E(s_.M[nx_["op"]])}, Week {nx_["w"]}' if nx_.get("op") else "Still playing for the title")
+                elif re.match(r"\d+", lb_): k_ = int(re.match(r"\d+", lb_).group()); lo_, pl_, how_ = k_, f"{od_(k_)}&ndash;{od_(k_ + 1)}", f'{E(lb_)} game' + (f' vs {E(s_.M[nx_["op"]])}, Week {nx_["w"]}' if nx_.get("op") else "")
+                else: lo_, pl_, how_ = 99, "-", E(q_.get("status") or "")
+                fr_.append((lo_, s_.stand.index(r), f'<tr><td class="rk">{pl_}</td><td>{s_.tl(r, pre)}</td><td class="r">{s_.rec_all(r)[0]}</td><td class="muted mh">{how_}</td></tr>'))
+            fin_ = (f'<section id="final-standings"><h2>Final standings</h2><p class="intro">Every place is settled by a game: the final, then the 3rd, 5th, 7th and 9th place games. Records count every game.</p>'
+                    f'<div class="scroll"><table class="pt sstab" style="min-width:0"><thead><tr><th>Place</th><th>Team</th><th class="r">Record</th><th class="mh">Decided by</th></tr></thead>'
+                    f'<tbody>{"".join(x[2] for x in sorted(fr_))}</tbody></table></div></section>')
+        body = f'<main class="wrap awpg"><div class="awtop"><div class="sslede"><p class="wlede">{led}</p></div>{info}</div>{stand}{fin_}{po}{awd}{dr}{txs}{recs}</main>'
         return f"{yr} Super League season", hero, body
 
     def gmvp_(s_, w, a, b):
