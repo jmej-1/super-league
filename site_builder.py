@@ -2667,6 +2667,14 @@ class Site:
             if min(ok) > B0_: L_["bye"] = False
         if s.last >= s.L.get("regular_season_weeks", 14) and s_.SIM[0][r]["ti"] <= 0: L_["ti"] = L_["fin"] = False      # knocked out in the playoffs
         if s.last >= s.L.get("regular_season_weeks", 14) and s_.SIM[0][r]["semi"] <= 0: L_["semi"] = False
+        if s.last >= s.L.get("regular_season_weeks", 14):           # a playoff round already won is settled, not 99.9%
+            for g in s_.post_path(r)["games"]:
+                if not g.get("done") or g.get("op") is None: continue
+                sc_ = s.G[g["w"]]["scores"]
+                if sc_[r] > sc_[g["op"]]:
+                    if g["lab"] == "Wild Card": L_["semi"] = True
+                    elif g["lab"] == "Semifinal": L_["semi"] = L_["fin"] = True
+                    elif g["lab"] == "Championship": L_["semi"] = L_["fin"] = L_["ti"] = True
         cd = s_.clinch_data()
         if cd:
             v = cd[0][1].get(r, {})
