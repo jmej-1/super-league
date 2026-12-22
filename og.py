@@ -189,7 +189,7 @@ class Cards:
         img = f"team-{S.s.M[r].lower()}"
         im.save(os.path.join(s.out, f"{img}.jpg"), "JPEG", quality=86, optimize=True)
         for path in (f"/{S.s.M[r]}",):
-            s.page(img, f"{S.TN(r)} ({S.s.M[r]})", desc, img, path)
+            s.page(img, f"Team: {S.TN(r)} ({S.s.M[r]})", desc, img, path)
 
     def gstate(s, w, a, b):
         """(points a, points b, win chance a, label)"""
@@ -230,7 +230,8 @@ class Cards:
             desc = f"{S.s.M[a]} {pa:.1f}, {S.s.M[b]} {pb:.1f}. {S.s.M[a] if p >= .5 else S.s.M[b]} is {max(p, 1 - p) * 100:.0f}% to win."
         else:
             desc = f"Projected {pa:.1f} to {pb:.1f}. {S.s.M[a] if p >= .5 else S.s.M[b]} is {max(p, 1 - p) * 100:.0f}% to win."
-        title = f"{S.s.M[a]} vs {S.s.M[b]}, Week {w}"
+        rl_ = S.plab(w, a, b) if (w > S.s.last and hasattr(S, "plab")) else ""
+        title = f"{rl_ + ' game' if rl_.endswith('place') else rl_ or 'Game'}: {S.s.M[a]} vs {S.s.M[b]}" + ("" if rl_ else f", Week {w}")
         x, y = sorted((a, b))
         s.page(img, title, desc, img, f"/game/w{w}-{x}-{y}")
         for r in (a, b):
@@ -253,7 +254,7 @@ class Cards:
             y += 70
         if st: d.text((W_ - 56, 140), st if st != "Projected" else "Projected", font=s.bold(30), fill=GOLD, anchor="ra")
         desc = "Final scores for every matchup." if st == "Final" else "Every matchup, scores and win chances."
-        s.save(f"week-{w}", im, f"Week {w}", desc, f"/week{w}")
+        s.save(f"week-{w}", im, f"Week {w} scoreboard", desc, f"/week{w}")
 
     def story(s, n):
         S = s.S; im, d = s.base(f"Week {n['week']}" if n.get("week") else "Super League Desk")
@@ -274,6 +275,28 @@ class Cards:
         desc = re.sub(r"\{[tpm]:[^}]*\}", "", n.get("dek", "")).strip() or "From the Super League Desk."
         s.save(key, im, n["title"], desc, f"/story/{n.get('url') or n['slug']}")
 
+    def pcard(s, i, dd, r_own):
+        """A player's own preview picture: name, position and NFL team, whose roster he's on, and his season in four numbers."""
+        S = s.S; sea = (dd.get("sea") or {}).get(str(S.yr)) or {}; sm = sea.get("s") or [0, 0, 0, 0, 0]
+        im, d = s.base(f"Player, {S.yr} season")
+        name, f = s.fit(d, dd.get("n", "Player"), s.disp, 120, W_ - 112)
+        d.text((56, 120), name, font=f, fill=CHALK)
+        d.text((60, 262), ", ".join(x for x in [dd.get("p") or "", dd.get("tf") or dd.get("t") or ""] if x), font=s.bold(36), fill=GOLD)
+        if r_own:
+            lg = s.logo(r_own, None, 64); im.paste(lg, (60, 318), lg)
+            d.text((140, 334), f"On {S.TN(r_own)} ({S.s.M[r_own]})", font=s.reg(32), fill=CHALK)
+        else: d.text((60, 334), "Not on a Super League roster", font=s.reg(32), fill=MUTE)
+        st_, pts_ = int(sm[0] or 0), float(sm[1] or 0)
+        cells = [("Points", f"{pts_:.1f}"), ("Starts", str(st_)), ("WAR", f"{float(sm[3] or 0):+.2f}"), ("PAA", f"{float(sm[4] or 0):+.1f}")]
+        cw = (W_ - 112) / 4
+        for k, (lab, v) in enumerate(cells):
+            x = 56 + k * cw
+            d.text((x, 420), v, font=s.disp(76), fill=CHALK)
+            d.text((x + 2, 520), lab, font=s.reg(28), fill=MUTE)
+        key = f"pl-{i}"
+        im.save(os.path.join(s.out, f"{key}.jpg"), "JPEG", quality=84, optimize=True)
+        return key, (f"{pts_:.1f} points in {st_} start{'s' if st_ != 1 else ''}" if st_ else "")
+
     def players(s):
         S = s.S; s_ = S.s
         try: PD = S.players_data()
@@ -285,12 +308,15 @@ class Cards:
             sea = (dd.get("sea") or {}).get(str(S.yr)) or {}
             sm = sea.get("s") or []
             bits = [dd.get("p") or "", (dd.get("t") or "FA")]
-            if i in own: bits.append(S.TN(own[i]))
-            desc = ", ".join(b for b in bits if b) + "."
-            img = f"team-{s_.M[own[i]].lower()}" if i in own else "home"
-            sl_ = (S.player_slugs() or {}).get(i)
-            s.page(f"player-{i}", dd.get("n", "Player"), desc, img, f"/{sl_}" if sl_ else f"/player/{i}")
-            if sl_: s.page(f"p-{sl_}", dd.get("n", "Player"), desc, img, f"/{sl_}")
+            if i in own: bits.append(f"on {S.TN(own[i])} ({s_.M[own[i]]})")
+            img, line_ = "page-players", ""
+            if (sm and sm[0]) or i in own:          # anyone who has started or is on a roster gets his own card
+                try: img, line_ = s.pcard(i, dd, own.get(i))
+                except Exception as ex: print("og player", i, ex)
+            desc = ", ".join(b for b in bits if b) + "." + (f" {line_} this season." if line_ else "")
+            sl_ = (S.player_slugs() or {}).get(i); t_ = "Player: " + dd.get("n", "Player")
+            s.page(f"player-{i}", t_, desc, img, f"/{sl_}" if sl_ else f"/player/{i}")
+            if sl_: s.page(f"p-{sl_}", t_, desc, img, f"/{sl_}")
 
     def seasons(s):          # the season pages: /2026, its playoffs, championship and draft (pictures shared with the matching pages)
         S = s.S; y = S.yr
@@ -298,7 +324,7 @@ class Cards:
                                  ("playoffs", f"{y} Super League playoffs", f"The {y} playoffs: the bracket, every game and the consolation games.", "page-playoffs"),
                                  ("championship", f"{y} Super League championship", f"The {y} title game.", "page-playoffs"),
                                  ("draft", f"{y} Super League draft", f"The {y} draft, pick by pick, graded.", "page-draft")):
-            s.page(f"season-{y}" + (f"-{sub}" if sub else ""), t, dsc, img, f"/{y}" + (f"/{sub}" if sub else ""))
+            s.page(f"season-{y}" + (f"-{sub}" if sub else ""), "Season: " + t, dsc, img, f"/{y}" + (f"/{sub}" if sub else ""))
 
     def rivalries(s):
         S = s.S
@@ -307,7 +333,7 @@ class Cards:
         for k, (t, body) in RV.items():
             tx = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body))).strip()
             m = re.search(r"The [^.]{3,80} rivalry is [^.]+\.(?: [^.]+\.)?", tx)
-            s.page(f"rivalry-{k.lower()}", t, (m.group(0) if m else f"{t}: every game, the series and the records."), "page-h2h", f"/rivalry/{k}")
+            s.page(f"rivalry-{k.lower()}", "Rivalry: " + t, (m.group(0) if m else f"{t}: every game, the series and the records."), "page-h2h", f"/rivalry/{k}")
 
     def run(s):
         S = s.S; s_ = S.s; O = s.odds()
