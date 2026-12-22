@@ -311,7 +311,7 @@
 4217|George Kittle|TE|SF||9|
 4219|Jeremy McNichols|RB|WAS|IR|9|
 4224|Chuck Clark|DB|DET|Sus|9|
-4227|Harrison Butker|K|KC||9|
+4227|Harrison Butker|K|KC|Out|9|
 4233|Zane Gonzalez|K|||9|
 4238|Xavier Woods|DB|||9|
 4259|Al-Quadin Muhammad|DE|TB||9|
@@ -723,7 +723,7 @@
 7113|Alex Highsmith|LB|PIT||6|DL,LB
 7115|Charlie Heck|T|DET||6|OL,OT
 7116|Kevin Dotson|OL|LAR||6|
-7117|L'Jarius Sneed|CB|KC|Questionable|6|
+7117|L'Jarius Sneed|CB|KC||6|
 7118|Danny Pinter|G|BAL|IR|6|
 7120|Trevis Gipson|LB|CAR||6|DL,LB
 7122|Broderick Washington Jr.|DT|BAL||6|
@@ -904,7 +904,7 @@
 7828|Noah Gray|TE|KC||5|
 7830|Shaun Wade|CB|PHI||5|
 7833|Isaiahh Loudermilk|DE|||5|
-7834|Jaylon Moore|OL|KC|Questionable|5|OL,OT
+7834|Jaylon Moore|OL|KC|Out|5|OL,OT
 7835|Michael Carter II|CB|PHI||5|
 7836|Tony Fields II|LB|CHI|IR|5|
 7838|Larry Borom|OL|DET||5|OG,OL
@@ -2011,7 +2011,7 @@
 12612|T.J. Sanders|DL|BUF|Out|1|
 12613|Tate Ratledge|OL|DET||1|
 12614|Shemar James|LB|DAL||1|
-12615|Omarr Norman-Lott|DT|KC|Questionable|1|
+12615|Omarr Norman-Lott|DT|KC|Out|1|
 12616|Shemar Turner|DE|CHI||1|
 12617|Demetrius Knight Jr.|LB|CIN||1|
 12618|Vernon Broughton|DT|NO||1|
@@ -2065,7 +2065,7 @@
 12669|Collin Oliver|DE|GB|IR|1|
 12670|KeAndre Lambert-Smith|WR|LAC||1|
 12671|Elijah Roberts|DT|TB|Out|1|
-12672|Jeffrey Bassa|LB|KC|Questionable|1|
+12672|Jeffrey Bassa|LB|KC||1|
 12673|Dante Trader Jr.|DB|MIA|Out|1|
 12674|Jalen Rivers|OL|CIN||1|
 12675|Jason Marshall Jr.|CB|MIA||1|
@@ -2630,7 +2630,7 @@
 13660|T.J. Bollers|DL|JAX||0|
 13662|Will Pauling|WR|SF||0|
 13663|Wesley Grimes|WR|SF||0|
-13664|Bryson Eason|DL|KC|Questionable|0|
+13664|Bryson Eason|DL|KC|Out|0|
 13665|Jack Bouwmeester|P|LAR||0|
 13670|Harrison Wallace III|WR|ARI||0|
 13671|Damonic Williams|DT|ARI||0|
@@ -2664,7 +2664,7 @@
 13726|Camden Brown|WR|DAL|Out|0|
 13727|Lardarius Webb Jr.|DB|BAL||0|
 13728|Nick Dawkins|OL|NYJ||0|
-13730|Diego Pounds|OT|KC||0|
+13730|Diego Pounds|OT|KC|Out|0|
 13732|Aaron Graves|DT|||0|
 13733|Ethan Burke|DE|BAL||0|
 13735|Dominic DeLuca|LB|||0|
