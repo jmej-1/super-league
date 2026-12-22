@@ -662,6 +662,7 @@ def tune(s):
     for W in ev:
         mu = make_mu(s, W, wts)
         for r, d in s.W[W].items():
+            if r not in s.G[W]["scores"]: continue          # a playoff bye: no game, nothing to test
             st = [i for i, _ in d["S"] if i != "0"]; m = sum(mu(i) for i in st)
             sd = math.sqrt(sum((cv[s.pos(i)] * mu(i)) ** 2 for i in st)) or 1
             e.append(s.G[W]["scores"][r] - m); z.append((s.G[W]["scores"][r] - m) / sd)
@@ -670,6 +671,7 @@ def tune(s):
     for W in ev:
         if W < 2: continue
         for r in s.R:
+            if r not in s.G[W]["scores"]: continue
             prev = [s.G[w]["scores"][r] for w in s.weeks if w < W]
             if prev: naive.append(s.G[W]["scores"][r] - np.mean(prev))
     return dict(weeks=ev, table=table, wts=wts, cv=cv, rmse=rmse(e), bias=float(np.mean(e)), zsd=float(np.std(z)), naive=rmse(naive),
