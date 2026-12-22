@@ -3678,12 +3678,7 @@ class Site:
               f'<tspan x="{px(n) + 12:.1f}" dy="16" font-size="12" font-weight="400" fill="var(--mute)">record</tspan></text>')
         g += (f'<text x="{px(n) + 12:.1f}" y="{ex:.1f}" font-size="15" font-weight="700" fill="#A8860F">{xw_:.1f}'
               f'<tspan x="{px(n) + 12:.1f}" dy="16" font-size="12" font-weight="400" fill="var(--mute)">xWins</tspan></text>')
-        ly_ = (py(A[-1]) + py(X[-1])) / 2          # the gap between the two ends is the luck: a win in place of a loss moves the line two steps, so the gap reads as twice the luck
-        if abs(py(A[-1]) - py(X[-1])) > 6:
-            g += f'<line x1="{px(n) + 4:.1f}" x2="{px(n) + 4:.1f}" y1="{py(A[-1]):.1f}" y2="{py(X[-1]):.1f}" stroke="var(--mute)" stroke-width="1.2"/>'
-        g += f'<text x="{px(n) + 12:.1f}" y="{ly_ + 5:.1f}" font-size="12" font-weight="700" fill="var(--mute)">Luck {"+" if lk_ >= 0.05 else ""}{lk_:.1f}</text>' if abs(py(A[-1]) - py(X[-1])) > 44 else ""
-        return (f'<div class="panel lchart"><svg viewBox="0 0 {Wd} {Hd}" width="100%" role="img" aria-label="{E(label)}">{g}</svg>'
-                f'<p class="note" style="margin:4px 0 0">Up one for a win, down one for a loss, so above the middle line is a winning record. Gold dashes: the same with xWins. Luck is wins minus xWins; on this scale the gap between the two ends is twice that, since a win in place of a loss is two steps.</p></div>')
+        return (f'<div class="panel lchart"><svg viewBox="0 0 {Wd} {Hd}" width="100%" role="img" aria-label="{E(label)}">{g}</svg></div>')
 
     def luck_chart(s_, rows, label, post_from=None):
         """rows: list of (week, won(bool), xwin_frac). Cumulative wins vs xWins by games played."""
