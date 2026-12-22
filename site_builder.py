@@ -8826,6 +8826,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       if(row){ row.scrollIntoView({block:'center',behavior:'instant'}); row.classList.add('flash'); setTimeout(function(){row.classList.remove('flash');},2200); return; }
       window.scrollTo({top:0,left:0,behavior:'instant'}); return; }
     if(hit.querySelector('.rdata')){
+      if(p[1]) p[1]={players:'player',managers:'mgr'}[p[1]]||p[1];          // /records/players, /records/managers
+      if(p[1]&&BOOK[p[1]]&&!p[2]&&location.search){ RBOOK=p[1]; [].forEach.call(hit.querySelectorAll('.rbooks button'),function(x){x.setAttribute('aria-pressed',x.getAttribute('data-b')===RBOOK?'true':'false');}); recFromUrl(hit); hit._done=1; renderRec(hit); window.scrollTo({top:0,left:0,behavior:'instant'}); return; }
+      if(!p[1]&&location.search){ recFromUrl(hit); hit._done=1; renderRec(hit); window.scrollTo({top:0,left:0,behavior:'instant'}); return; }
       if(p[1]&&BOOK[p[1]]){ RBOOK=p[1]; var key=p[2]||'', m=/_(ALL|QB|RB|WR|TE|K|DEF|ROOK(?:QB|RB|WR|TE|K|DEF)?)$/.exec(key); if(m) RPOS=m[1];
         [].forEach.call(hit.querySelectorAll('.rbooks button'),function(x){x.setAttribute('aria-pressed',x.getAttribute('data-b')===RBOOK?'true':'false');});
         hit.querySelector('.rscope').value='L';
@@ -10067,6 +10070,25 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var hs='', ys='';
     T.forEach(function(e){ var h=hold(k,e); hs+='<span class="rtie">'+rlogo(k,e,h)+'<span class="rhold"><b>'+hname(h)+'</b>'+nflc(h)+rsm(h)+'</span><span class="ryear">'+ychip(k,e,h)+'</span></span>'; });
     return '<button type="button" class="rrow rties" data-k="'+k+'" data-t="'+esc(t)+'"><span class="rlab">'+esc(t)+'</span><span class="rholds">'+hs+'<span class="tiepill">'+nT+more+'-way tie'+(nT>4?', tap for all':'')+'</span></span><span class="rval">'+esc(L[0][0])+'</span></button>'; }
+  function recUrl(pg){          // the view lives in the address: book in the path; whose, season, playoffs, position and rookies as ?options. Replaced, not pushed
+    if(!pg||pg.getAttribute('data-p')!=='records') return;
+    var q=[], sc=pg.querySelector('.rscope'), pv=pg.querySelector('.rper:not(.rtyp) [aria-pressed="true"]'), ty=pg.querySelector('.rtyp [aria-pressed="true"]');
+    if(sc&&sc.value!=='L'&&TM[sc.value]) q.push('team='+encodeURIComponent(TM[sc.value][1].toLowerCase()));
+    if(pv&&pv.getAttribute('data-v')!=='all') q.push('season='+pv.getAttribute('data-v'));
+    if(ty&&ty.getAttribute('data-t')==='po') q.push('games=playoffs');
+    if(RBOOK==='player'){ var bp=RPOS.indexOf('ROOK')===0?(RPOS.slice(4)||'ALL'):RPOS; if(bp!=='ALL') q.push('pos='+bp.toLowerCase()); if(RPOS.indexOf('ROOK')===0) q.push('rookies=1'); }
+    var u='/records'+({team:'',player:'/players',mgr:'/managers'}[RBOOK]||'')+(q.length?'?'+q.join('&'):'');
+    if(u!==location.pathname+location.search) history.replaceState(null,'',u); }
+  function recFromUrl(pg){ var Q=new URLSearchParams(location.search), sc=pg.querySelector('.rscope');
+    var t=(Q.get('team')||'').toLowerCase(), r=t&&Object.keys(TM).filter(function(k){return TM[k][1].toLowerCase()===t;})[0];
+    if(sc){ sc.value=r&&[].some.call(sc.options,function(o){return o.value===r;})?r:'L'; }
+    var sv=Q.get('season')||'all', pb=pg.querySelectorAll('.rper:not(.rtyp) button');
+    if(pb.length) pb[0].textContent='All-time';
+    [].forEach.call(pb,function(x){ x.setAttribute('aria-pressed',x.getAttribute('data-v')===sv?'true':'false'); });
+    if(![].some.call(pb,function(x){return x.getAttribute('aria-pressed')==='true';})&&pb[0]) pb[0].setAttribute('aria-pressed','true');
+    var po=Q.get('games')==='playoffs'; [].forEach.call(pg.querySelectorAll('.rtyp button'),function(x){ x.setAttribute('aria-pressed',(x.getAttribute('data-t')==='po')===po?'true':'false'); });
+    var ps=(Q.get('pos')||'ALL').toUpperCase(); if(['ALL','QB','RB','WR','TE','K','DEF'].indexOf(ps)<0) ps='ALL';
+    RPOS=Q.get('rookies')==='1'?'ROOK'+(ps==='ALL'||ps==='DEF'?'':ps):ps; }
   function renderRec(pg){
     var pb=pg.querySelector('.pobook'), rg=pg.querySelector('.rgroups'), rf=pg.querySelector('.rfilt');
     if(RBOOK==='po') RBOOK='team';
@@ -10084,7 +10106,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       if(!isPo&&g[4]==='po') return;      // the playoff career group lives in the Playoffs view only
       if(g[3]&&per!=='all'&&per!=='po') return;
       if(rk_&&g[0]==='Career') return;        // a rookie has one season: rookie seasons, never rookie careers
-      g[1].forEach(function(c){ if(isPo&&g[0]==='Season'&&c[0]==='py_gs') return;      // most starts in one postseason is just who made the deepest run: playoff careers only
+      g[1].forEach(function(c){ if(isPo&&g[0]==='Season'&&c[0]==='py_gs') return;
+        if(isPo&&/_g?poa$/.test(c[0])) return;          // playoff odds aren't at stake in the playoffs: always 0 there      // most starts in one postseason is just who made the deepest run: playoff careers only
         var k=c[0]+(RBOOK==='player'?'_'+RPOS:''), L=sharp(X[k]);
         if(!L||!L.length){ if(sc!=='L'&&!/(^|_)m_(eff|treff|wveff)$/.test(c[0])) rows+='<div class="rrow rna"><span class="rlab">'+esc(c[1])+'</span><i class="rlg"></i><span class="rhold"><small>Not yet</small></span><span class="ryear"></span><span class="rval">N/A</span></div>'; return; }
         // one team picked: every category shows, even with one season (best and worst record are the same season for now)
@@ -10107,18 +10130,18 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       h+='<li'+(first===0?' class="r1"':'')+'><span class="rk">'+(n>1?'T':'')+(first+1)+'</span>'+rrow(k,'',e,'a')+'</li>'; });
     rm.firstChild.innerHTML=h+'</ol><button type="button" class="x">Close</button>'; rm.hidden=false; rm.querySelector('.x').focus({preventScroll:true}); rm.firstChild.scrollTop=0; }
   document.addEventListener('change',function(e){ var ps=e.target.closest&&e.target.closest('.rposs'); if(!ps) return; var np=ps.value;      // the rookie switch stays as it was
-    RPOS=RPOS.indexOf('ROOK')===0?'ROOK'+(np==='ALL'?'':np):np; renderRec(ps.closest('.pg')); });
+    RPOS=RPOS.indexOf('ROOK')===0?'ROOK'+(np==='ALL'?'':np):np; var pg_=ps.closest('.pg'); renderRec(pg_); recUrl(pg_); });
   document.addEventListener('click',function(e){
     if(!rm.hidden&&(e.target===rm||(e.target.closest&&e.target.closest('.rmod .x')))){rm.hidden=true;return;}
     var c=e.target.closest&&e.target.closest('button.rrow'); if(c){ openRec(c.closest('.pg'),c); return; }
-    var p=e.target.closest&&e.target.closest('.rpos'); if(p){ e.preventDefault(); var np=p.getAttribute('data-p'); RPOS=RPOS.indexOf('ROOK')===0?'ROOK'+(np==='ALL'?'':np):np; renderRec(p.closest('.pg')); return; }
-    var rr=e.target.closest&&e.target.closest('.rrook'); if(rr){ e.preventDefault(); RPOS=RPOS.indexOf('ROOK')===0?(RPOS.slice(4)||'ALL'):'ROOK'+(RPOS==='ALL'?'':RPOS); renderRec(rr.closest('.pg')); return; }
+    var p=e.target.closest&&e.target.closest('.rpos'); if(p){ e.preventDefault(); var np=p.getAttribute('data-p'); RPOS=RPOS.indexOf('ROOK')===0?'ROOK'+(np==='ALL'?'':np):np; var pg_=p.closest('.pg'); renderRec(pg_); recUrl(pg_); return; }
+    var rr=e.target.closest&&e.target.closest('.rrook'); if(rr){ e.preventDefault(); RPOS=RPOS.indexOf('ROOK')===0?(RPOS.slice(4)||'ALL'):'ROOK'+(RPOS==='ALL'?'':RPOS); var pg_=rr.closest('.pg'); renderRec(pg_); recUrl(pg_); return; }
     var bk=e.target.closest&&e.target.closest('.rbooks button'); if(bk){ RBOOK=bk.getAttribute('data-b'); [].forEach.call(bk.parentNode.children,function(x){x.setAttribute('aria-pressed',x===bk?'true':'false');});
       var pg=bk.closest('.pg'), bs=pg.querySelectorAll('.rper:not(.rtyp) button'); bs[0].textContent='All-time';
-      renderRec(pg); return; }
-    var t=e.target.closest&&e.target.closest('.rper button'); if(t){ [].forEach.call(t.parentNode.children,function(x){x.setAttribute('aria-pressed',x===t?'true':'false');}); renderRec(t.closest('.pg')); }
+      renderRec(pg); recUrl(pg); return; }
+    var t=e.target.closest&&e.target.closest('.rper button'); if(t){ [].forEach.call(t.parentNode.children,function(x){x.setAttribute('aria-pressed',x===t?'true':'false');}); var pg_=t.closest('.pg'); renderRec(pg_); recUrl(pg_); }
   });
-  document.addEventListener('change',function(e){ if(e.target.classList&&e.target.classList.contains('rscope')) renderRec(e.target.closest('.pg')); });
+  document.addEventListener('change',function(e){ if(e.target.classList&&e.target.classList.contains('rscope')){ var pg_=e.target.closest('.pg'); renderRec(pg_); recUrl(pg_); } });
   window.addEventListener('resize',function(){ var pg=document.querySelector('.pg[data-p="records"]'), rb_=pg&&pg.querySelector('.rbar'); if(rb_) pg.style.setProperty('--rbh',(rb_.getBoundingClientRect().height-1)+'px'); var rp_=pg&&pg.querySelector('.rposc'); if(pg) pg.style.setProperty('--rph',(rp_?rp_.getBoundingClientRect().height-1:0)+'px'); });
   // ---- compare two managers
   function cmpRender(sec){ var D=JSON.parse(sec.querySelector('.cmpdata').textContent), a=sec.querySelector('.cmpa').value, b=sec.querySelector('.cmpb').value, o=sec.querySelector('.cmpo');
