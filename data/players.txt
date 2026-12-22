@@ -1096,7 +1096,7 @@
 8386|Damarri Mathis|DB|CLE|IR|4|
 8389|Akayleb Evans|DB|CAR|IR|4|
 8390|Martin Emerson Jr.|DB|NO|Out|4|
-8391|Dominique Robinson|DL|HOU|Out|4|
+8391|Dominique Robinson|DL|HOU|IR|4|
 8392|Nick Cross|DB|WAS||4|
 8394|Percy Butler|DB|WAS||4|
 8395|Dane Belton|DB|NYJ||4|
@@ -1245,7 +1245,7 @@
 9494|Marvin Mims Jr.|WR|DEN||3|
 9497|Jalin Hyatt|WR|NYG||3|
 9500|Josh Downs|WR|KC||3|
-9501|DeMario Douglas|WR|NE|Questionable|3|
+9501|DeMario Douglas|WR|NE||3|
 9502|Tank Dell|WR|HOU||3|
 9504|Kayshon Boutte|WR|HOU|Out|3|
 9505|Deuce Vaughn|RB|||3|
@@ -1478,7 +1478,7 @@
 11273|Ben VanSumeren|RB|KC|IR|3|
 11280|Brady Russell|RB|SEA||3|
 11281|Liam Anderson|LB|MIA||3|
-11292|Tommy DeVito|QB|NE|Questionable|3|
+11292|Tommy DeVito|QB|NE||3|
 11299|Zavier Scott|RB|CHI|IR|3|
 11304|E.J. Jenkins|TE|ATL||3|
 11305|Claudin Cherelus|LB|CAR|Out|3|
@@ -2518,7 +2518,7 @@
 13507|Enrique Cruz Jr.|OL|SF|Out|0|
 13508|Hezekiah Masses|CB|LV||0|
 13509|Lorenzo Styles|DB|NO||0|
-13510|Karon Prunty|DB|NE||0|
+13510|Karon Prunty|DB|NE|Out|0|
 13511|Jalon Kilgore|CB|BUF|Out|0|
 13512|Keyshaun Elliott|LB|CHI||0|
 13513|Charles Demmings|CB|MIN||0|
@@ -2550,7 +2550,7 @@
 13540|Jordan van den Berg|DL|CHI|Out|0|
 13541|Lewis Bond|WR|HOU||0|
 13542|Namdi Obiazor|LB|NE||0|
-13543|Dametrious Crownover|OT|NE||0|
+13543|Dametrious Crownover|OT|NE|Out|0|
 13544|Domani Jackson|CB|GB||0|
 13545|Trey Smack|K|GB||0|
 13546|Brian Parker II|OT|CIN||0|
@@ -2716,7 +2716,7 @@
 13824|Joshua Weru|DE|PHI||0|
 13825|Malik McClain|WR|NYJ||0|
 13827|Tanner Arkin|TE|GB|Out|0|
-13828|Channing Canada|CB|NE||0|
+13828|Channing Canada|CB|NE|Out|0|
 13829|David Blay Jr.|DT|TB||0|
 13830|Kyle Dixon|WR|NE||0|
 13832|Ben Mann|LS|NYG||0|
