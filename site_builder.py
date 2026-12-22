@@ -1144,6 +1144,17 @@ class Site:
         opp = len(s.R) - 1
         s_.ap = {r: sum(sum(s.G[w]["scores"][r] > s.G[w]["scores"][o] for o in s.R if o != r) for w in s.weeks) for r in s.R}
         s_.xw = {r: s_.ap[r] / opp for r in s.R}
+        # every finished playoff and consolation game: xWins against everyone who played that week (a bye week has no score to compare)
+        s_.pxg = defaultdict(list)
+        for w in sorted(getattr(s, "pweeks", []) or []):
+            if w not in s.G or s_.wk_live(w): continue
+            pl_ = {x for pr in s.G[w]["pairs"] for x in pr}; sc_ = s.G[w]["scores"]
+            for a, b in s.G[w]["pairs"]:
+                for r_, o_ in ((a, b), (b, a)):
+                    n_ = len(pl_) - 1
+                    s_.pxg[r_].append(dict(w=w, op=o_, me=sc_[r_], th=sc_[o_], win=sc_[r_] > sc_[o_], tie=sc_[r_] == sc_[o_], ap=sum(sc_[r_] > sc_[x] for x in pl_ if x != r_), n=n_))
+        s_.xwa = {r: s_.xw[r] + sum(g["ap"] / g["n"] for g in s_.pxg[r]) for r in s.R}          # career xWins: every game, regular season and after
+        s_.Wa = {r: s_.W0[r] + sum(g["win"] for g in s_.pxg[r]) for r in s.R}
         s_.stand = sorted(s.R, key=lambda r: (-s_.W0[r], -s_.PF[r]))
         s_.has_logo = {r: os.path.exists(f"{logo_dir}/{s.M[r]}.png") for r in s.R}
         s_.lev = {(x["w"], x["r"]): x for x in SIM[3]}
@@ -4438,7 +4449,7 @@ class Site:
                 add("f_wins", s_.W0[r], str(s_.W0[r]), r, [r], u=u, x=s_.rec_str(r))
                 add("f_pct", s_.W0[r] / n_ + n_ * 1e-6, pct(s_.W0[r] / n_), r, [r], u=u, x=s_.rec_str(r))
                 add("f_pf", s_.PF[r], fp(s_.PF[r]), r, [r], u=u, x=f"{n_} games")
-                add("f_luck", s_.W0[r] - s_.xw[r], f"{lk:+.1f}", r, [r], u=u, x=f"{s_.W0[r]} wins, {s_.xw[r]:.1f} xWins")
+                lka = s_.Wa[r] - s_.xwa[r]; add("f_luck", lka, f"{lka:+.1f}", r, [r], u=u, x=f"{s_.Wa[r]} wins, {s_.xwa[r]:.1f} xWins, every game")
             # pickups and drops on their own, graded like trades: best lineup with the move minus without it, every week since
             for x_, r_, i_, sg_, tot_, _rs in (getattr(s, "mparts", []) or []):
                 v_ = tot_ / s.ppw
@@ -5331,6 +5342,7 @@ class Site:
                             ap=sum(me > s.G[w]["scores"][x] for x in s.R if x != r)))
         PA_ = sum(x["th"] for x in res)
         luck_rows = [(x["w"], x["win"], x["ap"] / (len(s.R) - 1), dict(op=s_.TN(x["op"]), me=x["me"], th=x["th"], ap=x["ap"], n=len(s.R) - 1)) for x in res]
+        luck_rows += [(x["w"], x["win"], x["ap"] / x["n"], dict(op=s_.TN(x["op"]), me=x["me"], th=x["th"], ap=x["ap"], n=x["n"])) for x in s_.pxg[r]]      # career: playoff and consolation games count too
         lk = s_.W0[r] - s_.xw[r]
         lrank = sorted(s.R, key=lambda x: -(s_.W0[x] - s_.xw[x])).index(r) + 1
         # chart
@@ -5499,7 +5511,7 @@ class Site:
               f'{stat("Titles", "1" if pp and pp["title"] else "0", str(yr) + " champion" if pp and pp["title"] else "first one decided Week 17")}'
               f'{stat("#1 seeds", "1" if pp and pp["seed"] == 1 else "0", "best regular season")}{stat("Best finish", bestf, "final place" if pp and pp["finish"] else "no season finished yet")}</div>'
               f'<h3 class="pgh3">Regular season</h3><div class="stats">{stat("All-time record", s_.rec_str(r), "regular season")}{stat("All-time points", f"{s_.PF[r]:.0f}", f"{s_.PF[r] / n:.1f} per week")}'
-              f'{stat("All-time xWins", f"{s_.xw[r]:.1f}", f"luck {s_.W0[r] - s_.xw[r]:+.1f} wins")}</div>'
+              f'{stat("Regular-season xWins", f"{s_.xw[r]:.1f}", f"luck {s_.W0[r] - s_.xw[r]:+.1f} wins")}{stat("Career xWins", f"{s_.xwa[r]:.1f}", f"every game, luck {s_.Wa[r] - s_.xwa[r]:+.1f}")}</div>'
               f'<h3 class="pgh3">Front office</h3><div class="stats">{stat("Trades made", str(n_tr), f"{tr_w:+.1f} wins so far") if n_tr else stat("Trades made", "0", "no trades yet")}'
               f'{stat("Waiver and FA moves", str(n_mv), "completed adds")}{stat("Dead lineup spots", str(sum(len(s_.dead_spots(w, r)) for w in s.weeks)), "empty, on bye or ruled out")}</div>')
         my_picks = sorted([(i, v) for (x, i), v in pick.items() if x == r], key=lambda kv: -kv[1][0])[:5]
