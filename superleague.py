@@ -1193,8 +1193,10 @@ def odds_at(s, T, k, sims=200000):
     return simulate(s0, TEAM0, wl0, sims=sims)[0]
 
 def power_of(s, TEAM, weeks_left):
-    """Power: points a week better than an average team. 50% rest-of-season projection, 30% season average, 20% last 3 weeks."""
-    sc = {r: [s.G[w]["scores"][r] for w in s.weeks] for r in s.R}
+    """Power: points a week better than an average team. 50% rest-of-season projection, 30% season average, 20% last 3 games (every game played counts)."""
+    sch_ = getattr(s, "sched", {}) or {}          # every game a team has played counts, playoffs and placement games too (a bye is no game: it neither helps nor hurts)
+    fpw_ = [w for w in getattr(s, "pweeks", []) if w in s.G and sch_.get(w) and all(x[3] == "STATUS_FINAL" for x in sch_[w])]
+    sc = {r: [s.G[w]["scores"][r] for w in list(s.weeks) + fpw_ if r in s.G[w]["scores"]] for r in s.R}
     ppg = {r: np.mean(sc[r]) for r in s.R}; l3 = {r: np.mean(sc[r][-3:]) for r in s.R}
     fw_ = sorted({w for (w, _r) in TEAM if w >= s.nxt}) or list(weeks_left)      # every week still to come, playoffs included
     ros = {r: np.mean([TEAM[(w, r)]["mu"] for w in fw_]) for r in s.R}
@@ -1666,9 +1668,14 @@ def doc_leverage(s, SIM):
 
 def doc_power(s, TEAM, weeks_left, SIM):
     out = SIM[0]; n = len(s.weeks); W0, PF, _ = s.record()
-    sc = {r: [s.G[w]["scores"][r] for w in s.weeks] for r in s.R}
+    sch_ = getattr(s, "sched", {}) or {}          # every game a team has played counts, playoffs and placement games too; a bye is skipped
+    WK_ = list(s.weeks) + [w for w in getattr(s, "pweeks", []) if w in s.G and sch_.get(w) and all(x[3] == "STATUS_FINAL" for x in sch_[w])]
+    sc = {r: [s.G[w]["scores"][r] for w in WK_ if r in s.G[w]["scores"]] for r in s.R}
     ppg = {r: np.mean(sc[r]) for r in s.R}; l3 = {r: np.mean(sc[r][-3:]) for r in s.R}; fw_ = sorted({w for (w, _r) in TEAM if w >= s.nxt}) or list(weeks_left); ros = {r: np.mean([TEAM[(w, r)]["mu"] for w in fw_]) for r in s.R}      # every week still to come, playoffs included
-    opp = len(s.R) - 1; ap = {r: sum(sum(s.G[w]["scores"][r] > s.G[w]["scores"][o_] for o_ in s.R if o_ != r) for w in s.weeks) / (opp * n) for r in s.R}
+    ap = {}
+    for r in s.R:          # all-play over every game played: in a playoff week, against the other teams that played
+        wn_ = sum(sum(s.G[w]["scores"][r] > s.G[w]["scores"][o_] for o_ in s.G[w]["scores"] if o_ != r) for w in WK_ if r in s.G[w]["scores"])
+        tt_ = sum(len(s.G[w]["scores"]) - 1 for w in WK_ if r in s.G[w]["scores"]); ap[r] = wn_ / max(tt_, 1)
     c = lambda d: {k: v - np.mean(list(d.values())) for k, v in d.items()}
     cp, cl, cr = c(ppg), c(l3), c(ros); pw = {r: 0.5 * cr[r] + 0.3 * cp[r] + 0.2 * cl[r] for r in s.R}
     order = sorted(s.R, key=lambda r: -pw[r]); stand = sorted(s.R, key=lambda r: (-W0[r], -PF[r]))

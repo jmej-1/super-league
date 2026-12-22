@@ -3498,7 +3498,7 @@ class Site:
                 ("Win chance", "How often a team wins the matchup, from both lineups' projections and how much players at each position usually swing. It updates play by play during games."),
                 ("Playoff, bye and title odds", "Each team's chances, from playing out the rest of the season thousands of times with every team's projections."),
                 ("y, x, e tags", "y: clinched a bye. x: clinched a playoff spot. e: eliminated."),
-                ("Power", "Points a week better or worse than an average team: 30% season average, 20% the last 3 weeks, 50% projected for the rest of the season.")]),
+                ("Power", "Points a week better or worse than an average team: 30% season average, 20% the last 3 games, 50% projected for the rest of the season. Every game played counts, playoffs included; a bye is skipped.")]),
               ("Team luck", [
                 ("xWins", "Expected wins: how many games a team would have won if it played every other team every week. Scoring the second most points in a week is worth 8 of 9 wins, for example."),
                 ("Luck", "Actual wins minus xWins. Positive: won more than the points deserved, usually by drawing opponents on bad weeks.")]),
@@ -4886,7 +4886,7 @@ class Site:
             pchart = f'<h3 class="pgh3" style="margin-top:22px">Power rank, week by week</h3><div class="scroll"><svg class="pwch" viewBox="0 0 {Wd} {Hd}" style="width:100%;min-width:560px;height:auto">{g}</svg></div>'
             pchart += ('<div class="ohl pwtg">' + "".join(f'<button type="button" class="ohb" data-r="{r}" aria-pressed="false"><i style="background:{["#0B1F44","#C9A227","#1E7B4A","#B03A2E","#3A6EA5","#8E44AD","#E67E22","#16A085","#7F8C8D","#D35480"][(int(r) - 1) % 10]}"></i>{s_.logo(r, pre, "lgs")}<span>{E(s_.M[r])}</span><b>{rk_w[wks[-1]][r]}</b></button>' for r in sorted(s.R, key=lambda r: rk_w[wks[-1]][r]))
                        + '<div class="ohact pwact" hidden><button type="button" class="ohhide pwhide" aria-pressed="false">Hide the rest</button><button type="button" class="ohclr pwclr">Show all teams</button></div></div>')
-        F["power"] = (f'<div class="scroll"><table class="pwr" style="min-width:0"><thead><tr><th></th><th>Team</th><th>Power <small class="muted">vs avg team</small></th><th class="r"><span class="lgl">Season avg</span><span class="sml">Avg</span><small class="muted" style="display:block">30%</small></th><th class="r"><span class="lgl">Last 3 weeks</span><span class="sml">Last 3</span><small class="muted" style="display:block">20%</small></th><th class="r"><span class="lgl">Projected</span><span class="sml">Proj</span><small class="muted" style="display:block">50%</small></th></tr></thead><tbody>{"".join(prow)}</tbody></table></div>'
+        F["power"] = (f'<div class="scroll"><table class="pwr" style="min-width:0"><thead><tr><th></th><th>Team</th><th>Power <small class="muted">vs avg team</small></th><th class="r"><span class="lgl">Season avg</span><span class="sml">Avg</span><small class="muted" style="display:block">30%</small></th><th class="r"><span class="lgl">Last 3 games</span><span class="sml">Last 3</span><small class="muted" style="display:block">20%</small></th><th class="r"><span class="lgl">Projected</span><span class="sml">Proj</span><small class="muted" style="display:block">50%</small></th></tr></thead><tbody>{"".join(prow)}</tbody></table></div>'
                       + pchart)
         allw = list(s.weeks) + [w for w in s_.weeks_left if w not in s.weeks]
         pw_ = s.L.get("playoff_week_start", 15); POW = [w for w in range(pw_, pw_ + 3) if w not in s.G and w not in s.fut]; allw = [w for w in allw if w not in POW]
@@ -8665,7 +8665,7 @@ class Site:
             wa = sum(1 for w2 in ws if s.G[w2]["scores"][a] > s.G[w2]["scores"][b]); wb = sum(1 for w2 in ws if s.G[w2]["scores"][b] > s.G[w2]["scores"][a])
             return f'<div class="a {"better" if wa > wb else ""}">{wa}-{wb}</div><div class="k">{k}</div><div class="b {"better" if wb > wa else ""}">{wb}-{wa}</div>'
         tape = ('<div class="vs">' + f'<div class="a {"better" if s_.Wa[a] > s_.Wa[b] else ""}">{s_.rec_all(a)[0]}</div><div class="k">Record</div><div class="b {"better" if s_.Wa[b] > s_.Wa[a] else ""}">{s_.rec_all(b)[0]}</div>' + tape_row("Standings", rk(a), rk(b), lambda v: f"#{v}", False)
-                + tape_row("Points per week", pw[a]["ppg"], pw[b]["ppg"], lambda v: f"{v:.1f}") + tape_row("Last 3 weeks", pw[a]["l3"], pw[b]["l3"], lambda v: f"{v:.1f}")
+                + tape_row("Points per game", pw[a]["ppg"], pw[b]["ppg"], lambda v: f"{v:.1f}") + tape_row("Last 3 games", pw[a]["l3"], pw[b]["l3"], lambda v: f"{v:.1f}")
                 + tape_row("Power", s_.power[a][0], s_.power[b][0], lambda v: f"#{v}", False) + tape_row("xWins", s_.xwa[a], s_.xwa[b], lambda v: f"{v:.1f}")
                 + tape_row("Playoff odds", out[a]["po"], out[b]["po"], pct) + tape_row("Title odds", out[a]["ti"], out[b]["ti"], pct)
                 + h2h_row("Head-to-head<small>this season</small>", [w2 for w2 in s.weeks if w2 != w and any(set(g) == {a, b} for g in s.G[w2]["pairs"]) and s.G[w2]["scores"]])
@@ -10312,6 +10312,17 @@ def bundle(files, s, logo_dir, font_dir, site=None):
           if(last&&na===0) hi=1;
           for(k=s;k<e;k++){ var f; if(k<=s) f=0; else if(k<p0) f=lo*(k-s)/(p0-s); else if(k<=p1) f=lo+(hi-lo)*((GT[k]-ta)/Math.max(1,tb-ta)); else f=hi+(1-hi)*(k-p1)/Math.max(1,e-p1); XU[k]=a+f*w_; } }
         else for(k=s;k<e;k++) XU[k]=a+(!last?(k-s)/(e-s):(k-s)/Math.max(1,e-s-1)*0.85); }
+      // playoffs only: x is game time. Updates during games keep their real spacing; any quiet stretch (overnight, midweek) shrinks to a sliver.
+      // Each game window (Thu, Sat, Sun 1, Sun 4, SNF, MNF) is a slot: a small label at its start, a dot at its end
+      var SLE={}, SLT=[];
+      if(i0_>=0){ var CAP=12*60000, GAP=90*60000, cum=[0], lv=function(k){ return / (live|play)$/.test(OH[k][0]); };
+        var slab=function(k){ var t=tms(OH[k][1]); if(t==null) return ''; var d=new Date(t-5*3600000), dw=d.getUTCDay(), h=d.getUTCHours()+(d.getUTCHours()<5?24:0), dw2=d.getUTCHours()<5?(dw+6)%7:dw;
+          return dw2===4?'Thu':dw2===5?'Fri':dw2===6?'Sat':dw2===1?'MNF':dw2===0?(h<16?'Sun 1':h<20?'Sun 4':'SNF'):''; };
+        for(k=1;k<n;k++){ var t1=tms(OH[k][1]), t0=tms(OH[k-1][1]), gp=(t1!=null&&t0!=null)?Math.max(0,t1-t0):CAP; cum.push(cum[k-1]+((lv(k)&&lv(k-1)&&gp<=GAP)?gp:(lv(k)||lv(k-1))?Math.min(gp,CAP):Math.min(gp,60000))); }          // between games, updates barely move
+        for(k=0;k<n;k++) XU[k]=cum[k];
+        var cur=null; for(k=0;k<n;k++){ var lb_=lv(k)?slab(k):''; if(!lb_){ cur=null; continue; } var tk=tms(OH[k][1]);
+          if(cur&&cur.lb===lb_&&tk-cur.t<=GAP){ cur.e=k; cur.t=tk; } else { cur={s:k,e:k,t:tk,lb:lb_}; SLT.push(cur); } }
+        SLT=SLT.filter(function(sl){ return sl.e>sl.s; }); SLT.forEach(function(sl){ SLE[sl.e]=1; }); }
       var span=Math.max(1,XU[n-1]);
       var R=Object.keys(D(n-1)).map(Number).filter(function(r){ return !(i0_>=0)||OH.some(function(o){ return (o[2][r]||[])[2]>0; }); }), sm=window.innerWidth<600, Wd=sm?400:720, Hd=sm?330:300, L=38, Rm=14, T=12, B=28,
           X=function(k){ return L+(n>1?XU[k]/span:0.5)*(Wd-L-Rm); }, NR=Object.keys(D(n-1)).length, SD=st.k===3,
@@ -10322,7 +10333,11 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var Y=function(v){ return SD?T+(v-1)/(NR-1)*(Hd-T-B):T+(1-v/top)*(Hd-T-B); };
       var g='';
       (SD?[1,2,4,6,8,NR]:tks).forEach(function(v){ g+='<line x1="'+L+'" x2="'+(Wd-Rm)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#E3E7EE"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+(SD?v:Math.round(v*100)+'%')+'</text>'; });
-      anc.forEach(function(k){ if(wkEnd(OH[k][0])) g+='<line x1="'+X(k)+'" x2="'+X(k)+'" y1="'+T+'" y2="'+(Hd-B)+'" stroke="#EEF1F6"/><text x="'+X(k)+'" y="'+(Hd-8)+'" text-anchor="middle" font-size="11" fill="var(--mute)">'+esc(OH[k][0]==='Pre-W1'?'Pre':(i0_>=0&&k===0)?'Field set':rnd(OH[k][0]))+'</text>'; });
+      if(i0_>=0){          // round ends: a line, the round's name on top; game windows: small labels along the bottom
+        anc.forEach(function(k){ if(k>0&&wkEnd(OH[k][0])) g+='<line x1="'+X(k)+'" x2="'+X(k)+'" y1="'+T+'" y2="'+(Hd-B)+'" stroke="#D5DBE5" stroke-dasharray="3 3"/><text x="'+(X(k)-4)+'" y="'+(T+12)+'" text-anchor="end" font-size="11" font-weight="700" fill="var(--mute)">'+esc(rnd(OH[k][0]))+' final</text>'; });
+        var lx_=-99; if(!SLT.length||X(SLT[0].s)-X(0)>60){ g+='<text x="'+X(0)+'" y="'+(Hd-8)+'" font-size="10" fill="var(--mute)">Field set</text>'; lx_=X(0)+40; }
+        SLT.forEach(function(sl){ var x_=X(sl.s); if(x_-lx_<30) return; lx_=x_; g+='<line x1="'+x_+'" x2="'+x_+'" y1="'+(Hd-B)+'" y2="'+(Hd-B+4)+'" stroke="var(--mute)"/><text x="'+x_+'" y="'+(Hd-8)+'" text-anchor="middle" font-size="10" fill="var(--mute)">'+sl.lb+'</text>'; }); }
+      else anc.forEach(function(k){ if(wkEnd(OH[k][0])) g+='<line x1="'+X(k)+'" x2="'+X(k)+'" y1="'+T+'" y2="'+(Hd-B)+'" stroke="#EEF1F6"/><text x="'+X(k)+'" y="'+(Hd-8)+'" text-anchor="middle" font-size="11" fill="var(--mute)">'+esc(OH[k][0]==='Pre-W1'?'Pre':rnd(OH[k][0]))+'</text>'; });
       if(!wkEnd(OH[n-1][0])&&X(n-1)-X(anc[anc.length-1])>34) g+='<text x="'+X(n-1)+'" y="'+(Hd-8)+'" text-anchor="end" font-size="11" fill="var(--mute)">Now</text>';
       var order=R.slice().sort(function(a,b){ return SD?(VAL(D(n-1)[a])-VAL(D(n-1)[b])):(D(n-1)[b][st.k]-D(n-1)[a][st.k]); }), hit='', lnh='';
       order.slice().reverse().sort(function(a,b){ return (st.iso[a]?1:0)-(st.iso[b]?1:0); }).forEach(function(r){ var c=COL[(r-1)%COL.length], on=st.iso[r], dim=isoOn()&&!on, pts=[];
@@ -10333,7 +10348,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         var op=dim?0.12:1, sw=on?3.5:2.2, pp=pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ');
         g+='<polyline class="zl" style="--zw:'+sw+'px" fill="none" stroke="'+c+'" stroke-width="'+sw+'" stroke-linejoin="round" opacity="'+op+'" points="'+pp+'"/>';
         lnh+='<polyline class="ohln" data-r="'+r+'" fill="none" stroke="transparent" stroke-width="14" stroke-linejoin="round" points="'+pp+'" style="cursor:pointer"/>';      // tap a line to isolate that team
-        pts.forEach(function(p){ var end=wkEnd(OH[p[3]][0])||p[3]===n-1;
+        pts.forEach(function(p){ var end=wkEnd(OH[p[3]][0])||p[3]===n-1||SLE[p[3]];
           if(end) g+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(on?4.5:3)+'" class="zc" style="--zr:'+(on?4.5:3)+'px" fill="'+c+'" opacity="'+op+'" pointer-events="none"/>';
           if(!dim) hit+='<circle class="ohp" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="9" fill="transparent" data-r="'+r+'" data-k="'+p[3]+'" data-v="'+p[2]+'"/>'; }); });
       sec.querySelector('.ohc').innerHTML='<div class="ohtip" hidden></div><svg viewBox="0 0 '+Wd+' '+Hd+'" width="100%" role="img" aria-label="Odds after every site update">'+g+lnh+hit+'</svg>';
