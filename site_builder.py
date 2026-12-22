@@ -4746,6 +4746,7 @@ class Site:
             if s_._poT:
                 sv_ = (s.weeks, s.W)
                 try:
+                    med_ = {w: s.pos_median(w) for w in PWK_}; s.pos_median = lambda w, _o=s.pos_median: med_[w] if w in med_ else _o(w)      # one PAA per game: the week's medians come from every team that played, not just the bracket
                     inw_ = {w: s_._poT[w] for w in PWK_ if w in s_._poT}      # teams with a playoff game that week, live ones counted as they go
                     s.weeks = [w for w in PWK_ if w in inw_]; s.W = dict(sv_[1]); s.W.update({w: {r: d for r, d in sv_[1][w].items() if r in inw_[w]} for w in s.weeks})
                     for k_ in ("_mvpc",): s_.__dict__.pop(k_, None)
@@ -4753,7 +4754,7 @@ class Site:
                 except Exception as ex_:
                     import traceback; traceback.print_exc(); print("playoff records skipped:", ex_); po_out = None
                 finally:
-                    s.weeks, s.W = sv_; s_.__dict__.pop("_mvpc", None)
+                    s.weeks, s.W = sv_; s_.__dict__.pop("_mvpc", None); s.__dict__.pop("pos_median", None)
                 for sc_ in out:
                     ext_ = out[sc_].get("po") or {}
                     if po_out and sc_ in po_out:          # a playoff game is still a game: its single-game and single-play marks go in the main book too
@@ -7088,8 +7089,22 @@ class Site:
                 else: tl_ += pr * O[r][k]; wl += pr
             return (tw / ww if ww else 0.0) - (tl_ / wl if wl else 0.0)
         e_txt = lambda ev: max(ev, key=lambda e: max(abs(q[2]) for q in e["who"]))["txt"] or ""
+        PLV = {}          # a playoff game decided who got a slot in the next round; what it was worth is that slot's title odds right after (the final: the title itself). Placement games: nothing
+        OH_ = getattr(s, "ohist", None) or []
+        for w in getattr(s, "pweeks", []):
+            if w not in s.G or not s_.wk_final(w): continue
+            pre_ = [x for x in OH_ if x[0] == f"Pre-W{w}"]; nxt_ = [x for x in OH_ if x[0] == f"Pre-W{w + 1}"]
+            if not pre_: continue
+            O0 = pre_[-1][2]; O1 = nxt_[0][2] if nxt_ else {r: (0, 0, (s_.SIM[0].get(r) or {}).get("ti", 0)) for r in s.R}
+            sc = s.G[w]["scores"]
+            for a, b in s.G[w]["pairs"]:
+                if not ((O0.get(a) or (0, 0, 0))[2] > 0 and (O0.get(b) or (0, 0, 0))[2] > 0): continue
+                wi = a if sc[a] >= sc[b] else b
+                slot = 1.0 if (getattr(s_, "plab", None) and s_.plab(w, a, b) == "Championship") else (O1.get(wi) or (0, 0, 0))[2]
+                PLV[(w, a)] = PLV[(w, b)] = slot
         for w, a, b, _ in s_.games:
-            if (w > s.last and (w != s.nxt or (min(a, b), max(a, b)) not in {(min(k), max(k)) for k in s_.decided_live()})) or w > reg: continue   # finished games only
+            fin_ = (w <= s.last and w <= reg) or (w > reg and s_.wk_final(w)) or (w == s.nxt and (min(a, b), max(a, b)) in {(min(k), max(k)) for k in s_.decided_live()})
+            if not fin_: continue   # finished games only: the regular season and the postseason alike
             pts = s_.wp_series(w, a, b)
             if not pts or (w, a, b) not in getattr(s_, "_wpos", {}): continue
             prow = None                                              # the last play-by-play row: rows share one projection basis,
@@ -7106,9 +7121,11 @@ class Site:
                             if q[1] == sd: who[q[0]] = who.get(q[0], 0.0) + q[2]
                     if not who: continue
                     g = dp if sd == 0 else -dp
-                    lev = live_lev(w, r, x[2] if hasattr(x[2], "year") else None)
-                    plev = live_lev(w, r, x[2] if hasattr(x[2], "year") else None, 0)          # the same, for playoff odds
-                    lv = TL.get((w, r)) or TL.get((w + 1, r)) or TL.get((2, r))
+                    if w > reg: lev, plev, lv = PLV.get((w, r), 0.0), 0.0, None          # the postseason: the title is what's at stake
+                    else:
+                        lev = live_lev(w, r, x[2] if hasattr(x[2], "year") else None)
+                        plev = live_lev(w, r, x[2] if hasattr(x[2], "year") else None, 0)          # the same, for playoff odds
+                        lv = TL.get((w, r)) or TL.get((w + 1, r)) or TL.get((2, r))
                     if lev is None: lev = (lv[0] - lv[1]) if lv else 0.0
                     if plev is None: plev = (lv[2] - lv[3]) if lv and len(lv) > 3 else 0.0
                     tw = sum(abs(v) for v in who.values()) or 1.0
