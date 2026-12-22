@@ -5257,7 +5257,7 @@ class Site:
                      f'<p class="note">Dot = forecast seed. Gray bar = every seed still mathematically possible; gold = where the simulations land most. Gold dashed line = bye cut, navy = playoff cut. Tap a team to isolate it.</p>')
         RS_ = s.L.get("regular_season_weeks", 14); set_ = s.last >= RS_          # the field is set once the regular season is over
         tracker = (f'<section id="tracker"><h2>Odds tracker <small>the whole season, saved for good</small></h2><p class="intro">Every team\'s chances through the season, play by play during each week\'s games. Dots mark the end of each week. Tap a team or its line to isolate it, and tap a point for the number.</p>'
-                   f'<div class="ohk rtog chips" role="group" aria-label="Odds"><button type="button" data-k="0" aria-pressed="true">Playoffs</button><button type="button" data-k="1" aria-pressed="false">Bye</button><button type="button" data-k="2" aria-pressed="false">Title</button><button type="button" data-k="3" aria-pressed="false">Forecast seed</button></div><div class="panel"><div class="ohc"></div><div class="ohl"></div></div></section>')
+                   f'<div class="ohk rtog chips" role="group" aria-label="Odds"><button type="button" data-k="0" aria-pressed="true">Playoffs</button><button type="button" data-k="1" aria-pressed="false">Bye</button><button type="button" data-k="2" aria-pressed="false">Title</button><button type="button" data-k="3" aria-pressed="false">Forecast seed</button>{'<button type="button" data-k="po" aria-pressed="false">Title, playoffs only</button>' if set_ else ''}</div><div class="panel"><div class="ohc"></div><div class="ohl"></div></div></section>')
         seedsec = ("" if set_ else
             f'<section class="seedsec"><h2>Seed chances</h2><div class="rtog chips sdt" role="group" aria-label="View"><button type="button" data-v="t" aria-pressed="true">Table</button><button type="button" data-v="c" aria-pressed="false">Chart</button></div>'
             f'<div class="sdv" data-v="t"><div class="scroll wide"><table class="seedgrid"><thead><tr><th>Team</th>' + "".join(f'<th class="c">{k}</th>' for k in range(1, len(s.R) + 1)) + f'<th class="c">Forecast</th></tr></thead><tbody>{grid}</tbody></table></div>'
@@ -10294,7 +10294,11 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     function tms(ts){ var m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(ts); return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5]):null; }
     function nice(ts){ var m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(ts); if(!m) return ts; var h=+m[4], ap=h<12?'AM':'PM'; h=h%12||12;
       return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+' '+(+m[3])+', '+h+':'+m[5]+' '+ap; }
-    function draw(sec){ if(!window.OH||!OH.length) return; var n=OH.length, D=function(k){ return OH[k][2]; };
+    function draw(sec){ if(!window.OH||!OH.length) return;
+      if(!window.OHALL) window.OHALL=OH;          // the whole season; "Title, playoffs only" starts the chart where the bracket was set
+      var i0_=-1; if(st.po&&window.OHRS) for(var q0=0;q0<OHALL.length;q0++) if(OHALL[q0][0]==='W'+OHRS){ i0_=q0; break; }
+      OH=i0_>=0?OHALL.slice(i0_):OHALL;
+      var n=OH.length, D=function(k){ return OH[k][2]; };
       if(st.k!==2&&window.OHRS){ for(var q=0;q<OH.length;q++) if(OH[q][0]==='W'+OHRS) n=q+1; }     // the field is set: playoffs, bye and seed end with the regular season; title keeps going
       // x: each finished week is one step; every update in between sits evenly inside its step
       var anc=[]; for(var k=0;k<n;k++) if(wkEnd(OH[k][0])) anc.push(k); if(!anc.length||anc[0]!==0) anc.unshift(0);
@@ -10309,7 +10313,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
           for(k=s;k<e;k++){ var f; if(k<=s) f=0; else if(k<p0) f=lo*(k-s)/(p0-s); else if(k<=p1) f=lo+(hi-lo)*((GT[k]-ta)/Math.max(1,tb-ta)); else f=hi+(1-hi)*(k-p1)/Math.max(1,e-p1); XU[k]=a+f*w_; } }
         else for(k=s;k<e;k++) XU[k]=a+(!last?(k-s)/(e-s):(k-s)/Math.max(1,e-s-1)*0.85); }
       var span=Math.max(1,XU[n-1]);
-      var R=Object.keys(D(n-1)).map(Number), sm=window.innerWidth<600, Wd=sm?400:720, Hd=sm?330:300, L=38, Rm=14, T=12, B=28,
+      var R=Object.keys(D(n-1)).map(Number).filter(function(r){ return !(i0_>=0)||OH.some(function(o){ return (o[2][r]||[])[2]>0; }); }), sm=window.innerWidth<600, Wd=sm?400:720, Hd=sm?330:300, L=38, Rm=14, T=12, B=28,
           X=function(k){ return L+(n>1?XU[k]/span:0.5)*(Wd-L-Rm); }, NR=Object.keys(D(n-1)).length, SD=st.k===3,
           VAL=function(o){ return o&&o.length>st.k?o[st.k]:null; }, FMT=function(v){ return SD?v.toFixed(1):pc1(v); };
       // the % axis fits the data: its top is the highest line of any team, rounded up to a clean step
@@ -10318,7 +10322,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var Y=function(v){ return SD?T+(v-1)/(NR-1)*(Hd-T-B):T+(1-v/top)*(Hd-T-B); };
       var g='';
       (SD?[1,2,4,6,8,NR]:tks).forEach(function(v){ g+='<line x1="'+L+'" x2="'+(Wd-Rm)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#E3E7EE"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+(SD?v:Math.round(v*100)+'%')+'</text>'; });
-      anc.forEach(function(k){ if(wkEnd(OH[k][0])) g+='<line x1="'+X(k)+'" x2="'+X(k)+'" y1="'+T+'" y2="'+(Hd-B)+'" stroke="#EEF1F6"/><text x="'+X(k)+'" y="'+(Hd-8)+'" text-anchor="middle" font-size="11" fill="var(--mute)">'+esc(OH[k][0]==='Pre-W1'?'Pre':rnd(OH[k][0]))+'</text>'; });
+      anc.forEach(function(k){ if(wkEnd(OH[k][0])) g+='<line x1="'+X(k)+'" x2="'+X(k)+'" y1="'+T+'" y2="'+(Hd-B)+'" stroke="#EEF1F6"/><text x="'+X(k)+'" y="'+(Hd-8)+'" text-anchor="middle" font-size="11" fill="var(--mute)">'+esc(OH[k][0]==='Pre-W1'?'Pre':(i0_>=0&&k===0)?'Field set':rnd(OH[k][0]))+'</text>'; });
       if(!wkEnd(OH[n-1][0])&&X(n-1)-X(anc[anc.length-1])>34) g+='<text x="'+X(n-1)+'" y="'+(Hd-8)+'" text-anchor="end" font-size="11" fill="var(--mute)">Now</text>';
       var order=R.slice().sort(function(a,b){ return SD?(VAL(D(n-1)[a])-VAL(D(n-1)[b])):(D(n-1)[b][st.k]-D(n-1)[a][st.k]); }), hit='', lnh='';
       order.slice().reverse().sort(function(a,b){ return (st.iso[a]?1:0)-(st.iso[b]?1:0); }).forEach(function(r){ var c=COL[(r-1)%COL.length], on=st.iso[r], dim=isoOn()&&!on, pts=[];
@@ -10337,7 +10341,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         lg+='<button type="button" class="ohb'+(st.iso[r]?' on':'')+(isoOn()&&!st.iso[r]?' off':'')+'" data-r="'+r+'" aria-pressed="'+(st.iso[r]?'true':'false')+'"><i style="background:'+c+'"></i><i class="im lgs L'+r+'"></i><span>'+esc(sm?TM[r][1]:TM[r][0])+'</span><b>'+(last===null?'-':FMT(last))+'</b></button>'; });
       sec.querySelector('.ohl').innerHTML=lg+(isoOn()?'<div class="ohact"><button type="button" class="ohhide" aria-pressed="'+(st.hide?'true':'false')+'">'+(st.hide?'Fade the rest instead':'Hide the rest')+'</button><button type="button" class="ohclr">Show all teams</button></div>':''); }
     document.addEventListener('click',function(e){
-      var b=e.target.closest&&e.target.closest('.ohk button'); if(b){ st.k=+b.getAttribute('data-k'); [].forEach.call(b.parentNode.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');}); draw(b.closest('section')); return; }
+      var b=e.target.closest&&e.target.closest('.ohk button'); if(b){ var bk_=b.getAttribute('data-k'); st.po=bk_==='po'?1:0; st.k=st.po?2:+bk_; [].forEach.call(b.parentNode.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');}); draw(b.closest('section')); return; }
       var ln=e.target.closest&&e.target.closest('.ohln'); if(ln){ var rl=+ln.getAttribute('data-r'); if(st.iso[rl]) delete st.iso[rl]; else st.iso[rl]=1; draw(ln.closest('section')); return; }
       var t=e.target.closest&&e.target.closest('.ohb'); if(t&&t.closest('.pwtg')) t=null; if(t){ var r=+t.getAttribute('data-r'); if(st.iso[r]) delete st.iso[r]; else st.iso[r]=1; draw(t.closest('section')); return; }
       var hd=e.target.closest&&e.target.closest('.ohhide'); if(hd&&!hd.closest('.pwtg')){ st.hide=st.hide?0:1; draw(hd.closest('section')); return; }
