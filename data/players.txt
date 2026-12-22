@@ -299,7 +299,7 @@
 4144|Jonnu Smith|TE|GB||9|
 4147|Samaje Perine|RB|CIN||9|
 4148|Carl Lawson|DE|||9|
-4168|Grover Stewart|DT|IND|Questionable|9|
+4168|Grover Stewart|DT|IND|IR|9|
 4170|Samson Ebukam|DE|ATL||9|DL,LB
 4174|Deatrich Wise Jr.|DE|WAS||9|
 4177|Mack Hollins|WR|NE||9|
@@ -2410,7 +2410,7 @@
 13385|Mansoor Delane|DB|KC||0|
 13386|D'Angelo Ponds|DB|NYJ||0|
 13387|Christen Miller|DL|NO|IR|0|
-13388|CJ Allen|LB|IND|Questionable|0|
+13388|CJ Allen|LB|IND|IR|0|
 13389|Avieon Terrell|DB|ATL||0|
 13390|Peter Woods|DL|KC||0|
 13391|Jake Golday|LB|MIN||0|
