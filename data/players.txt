@@ -734,7 +734,7 @@
 7153|Kyle Hinton|G|ATL||6|
 7197|Kristian Welch|LB|GB||6|
 7200|Khalil Dorsey|CB|DET||6|
-7204|Reggie Gilliam|RB|NE||6|
+7204|Reggie Gilliam|RB|NE|Questionable|6|
 7215|Corliss Waitman|P|SF||6|
 7222|Myles Adams|DT|LAC||6|
 7224|Sam Franklin Jr.|DB|BUF||6|
