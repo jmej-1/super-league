@@ -783,7 +783,7 @@
 7567|Kenny Gainwell|RB|TB|IR|5|
 7568|Brevin Jordan|TE|HOU||5|
 7569|Nico Collins|WR|HOU||5|
-7571|Rashod Bateman|WR|BAL||5|
+7571|Rashod Bateman|WR|BAL|NA|5|
 7585|Davis Mills|QB|HOU||5|
 7587|Dyami Brown|WR|WAS|IR|5|
 7588|Javonte Williams|RB|DAL||5|
@@ -835,7 +835,7 @@
 7665|Landon Dickerson|OL|PHI|Questionable|5|
 7666|Jevón Holland|DB|NYG|Questionable|5|
 7667|Tyson Campbell|CB|CLE|Questionable|5|
-7669|Paulson Adebo|CB|NYG||5|
+7669|Paulson Adebo|CB|NYG|Questionable|5|
 7670|Joshua Palmer|WR|BUF|IR|5|
 7671|Benjamin St-Juste|DB|GB||5|
 7672|Ernest Jones IV|LB|SEA||5|
@@ -1156,7 +1156,7 @@
 8494|James Houston|LB|DAL||4|DL,LB
 8495|Matt Henningsen|DE|DEN|IR|4|
 8496|Theo Jackson|DB|MIN||4|
-8500|John FitzPatrick|TE|KC||4|
+8500|John FitzPatrick|TE|||4|
 8501|Nick Zakelj|OL|SF|IR|4|
 8502|Cade Mays|OL|DET|IR|4|
 8505|A.J. Arcuri|OT|BAL||4|
@@ -1276,7 +1276,7 @@
 10220|Will Mallory|TE|IND|IR|3|
 10221|Ronnie Bell|WR|ARI||3|
 10222|Jayden Reed|WR|GB|IR|3|
-10223|Eric Gray|RB|IND||3|
+10223|Eric Gray|RB|||3|
 10224|Brayden Willis|TE|SF||3|
 10225|Jonathan Mingo|WR|DAL||3|
 10226|Andrei Iosivas|WR|CIN||3|
@@ -1739,7 +1739,7 @@
 11793|Travis Glover|OT|GB||2|
 11795|Jaden Crumedy|DT|HOU||2|
 11796|Khristian Boyd|DL|NO||2|
-11798|Zion Logue|DL|CLE||2|
+11798|Zion Logue|DL|IND||2|
 11799|Tyler Davis|DT|LAR||2|
 11802|Tejhaun Palmer|WR|LAC||2|
 11803|Dylan McMahon|OL|LAR|IR|2|
@@ -1866,7 +1866,7 @@
 12255|Swayze Bozeman|LB|CIN|Questionable|2|
 12267|Qadir Ismail|TE|CHI||2|
 12269|Brandon Codrington|DB|SF||2|
-12282|C.J. Ravenell|DL|CAR||2|
+12282|C.J. Ravenell|DL|IND||2|
 12356|Jabari Small|RB|DET||2|
 12357|David Martin-Robinson|TE|TEN||2|
 12374|Brenden Bates|TE|JAX||2|
@@ -2210,7 +2210,7 @@
 12918|Valentin Senn|OL|ARI||1|
 12919|Elijah Simmons|DL|TB||1|
 12920|Dean Clark|DB|PHI||1|
-12922|Ja'Markis Weston|DE|CAR||1|
+12922|Ja'Markis Weston|DE|||1|
 12923|Jordan Clark|DB|NYJ||1|
 12925|Jamaal Pritchett|WR|NYJ||1|
 12927|Nazir Stackhouse|DL|TEN||1|
