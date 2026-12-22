@@ -1157,6 +1157,9 @@ class Site:
                     s_.pxg[r_].append(dict(w=w, op=o_, me=sc_[r_], th=sc_[o_], win=sc_[r_] > sc_[o_], tie=sc_[r_] == sc_[o_], ap=sum(sc_[r_] > sc_[x] for x in pl_ if x != r_), n=n_))
         s_.xwa = {r: s_.xw[r] + sum(g["ap"] / g["n"] for g in s_.pxg[r]) for r in s.R}          # career xWins: every game, regular season and after
         s_.Wa = {r: s_.W0[r] + sum(g["win"] for g in s_.pxg[r]) for r in s.R}
+        s_.PFa = {r: s_.PF[r] + sum(g["me"] for g in s_.pxg[r]) for r in s.R}          # points for and against, every game
+        s_.PAa = {r: s_.PA[r] + sum(g["th"] for g in s_.pxg[r]) for r in s.R}
+        s_.NGa = {r: s_.n + len(s_.pxg[r]) for r in s.R}
         s_.stand = sorted(s.R, key=lambda r: (-s_.W0[r], -s_.PF[r]))
         s_.has_logo = {r: os.path.exists(f"{logo_dir}/{s.M[r]}.png") for r in s.R}
         s_.lev = {(x["w"], x["r"]): x for x in SIM[3]}
@@ -3148,7 +3151,7 @@ class Site:
         lnk = lambda r: f'<a href="{pre}{r["link"]}">{E(r["name"])}</a>' if r.get("link") else E(r["name"])
         rows = [("League", f'<a href="{pre}super-league.html">Super League</a>'), ("Season", f'{yr}{" (inaugural)" if first_ else ""}'), ("Teams", str(n_)),
                 ("Regular season", f"Weeks 1 to {RS}"), ("Playoffs", f'<a href="{pre}season/{yr}-playoffs.html">Weeks {PW} to {last_po}, {PT} teams</a>')]
-        if s.last >= RS: rows += [("#1 seed", tnm(one)), ("Most points", f'{tn(I["pf"])}, {s_.PF[I["pf"]]:,.2f}')]
+        if s.last >= RS: rows += [("#1 seed", tnm(one)), ("Most points", (lambda r_: f'{tn(r_)}, {s_.PFa[r_]:,.2f}')(max(s.R, key=lambda r: s_.PFa[r])))]
         if I["champ"]: rows += [("Champion", tnm(I["champ"])), ("Runner-up", tnm(I["ru"])), ("Final", f'<a href="{pre}season/{yr}-championship.html">{yr} Championship</a>')]
         if I["third"]: rows += [("3rd place", tnm(I["third"]))]
         for a in ("Championship MVP", "MVP", "Rookie of the Year"):
@@ -4187,6 +4190,7 @@ class Site:
         for w, g in [(w, s.G[w]) for w in s.weeks] + (po_g if not _po else []) + ([(s.nxt, dict(pairs=list(DL_), scores={r: v for sc0 in DL_.values() for r, v in sc0.items()}))] if DL_ else []):      # regular season and playoffs are separate books now
             sc = g["scores"]
             for a, b in g["pairs"]:
+                if _po and not ({a, b} <= s_._poT.get(w, set())): continue          # the playoff book: bracket games only, never a placement game
                 wi, lo = (a, b) if sc[a] > sc[b] else (b, a); m = sc[wi] - sc[lo]; u = G_(w, a, b); res = f"{fp(sc[wi])} to {fp(sc[lo])}"
                 for r, o in ((a, b), (b, a)):
                     wl_ = f"{'won' if sc[r] > sc[o] else 'lost' if sc[r] < sc[o] else 'tied'} {fp(sc[r])} to {fp(sc[o])}"
@@ -4231,16 +4235,20 @@ class Site:
                 for w in s.weeks:
                     a, b = s_.game_of[(w, r)]; o = b if r == a else a; res.append(s.G[w]["scores"][r] > s.G[w]["scores"][o])
                 pa_ = sum(s.G[w]["scores"][(lambda g: g[0] if g[1] == r else g[1])(s_.game_of[(w, r)])] for w in s.weeks)
+                gw_ = list(s.weeks)          # every game counts: postseason games join the streaks, points and bench totals
+                if not _po:
+                    for g_ in s_.pxg[r]: res.append(bool(g_["win"])); gw_.append(g_["w"]); pa_ += g_["th"]
                 u = s_.turl(r, "") + f"#{yr}"; rec = s_.rec_str(r)
                 ra_ = s_.rec_all(r)[0]; na_ = sum(int(x) for x in ra_.split("-")); lk = s_.Wa[r] - s_.xwa[r]      # a season's record counts every game of it, postseason included
                 add("s_wins", s_.Wa[r], str(s_.Wa[r]), r, [r], u=u, x=ra_)          # the stat is the count; the record is the detail
                 add("s_pct", s_.Wa[r] / na_, ra_, r, [r], u=u, x=f"{pct(s_.Wa[r] / na_)} wins")            # same record = a shared record
                 add("s_pctlo", -s_.Wa[r] / na_, ra_, r, [r], u=u, x=f"{pct(s_.Wa[r] / na_)} wins")
-                add("s_pf", s_.PF[r], fp(s_.PF[r]), r, [r], u=u, x=f"{s_.PF[r] / n:.1f} a week")
-                add("s_pflow", -s_.PF[r], fp(s_.PF[r]), r, [r], u=u, x=f"{s_.PF[r] / n:.1f} a week")
-                add("s_pa", pa_, fp(pa_), r, [r], u=u, x=f"{pa_ / n:.1f} a week")
-                bs_ = sum(p for w in s.weeks for i, p in s.W[w][r]["B"] if i != "0")
-                add("s_bentot", bs_, fp(bs_), r, [r], u=u, x=f"{bs_ / n:.1f} a week")
+                pf_ = s_.PFa[r] if not _po else s_.PF[r]; ng_ = len(gw_)
+                add("s_pf", pf_, fp(pf_), r, [r], u=u, x=f"{pf_ / ng_:.1f} a game")
+                add("s_pflow", -pf_, fp(pf_), r, [r], u=u, x=f"{pf_ / ng_:.1f} a game")
+                add("s_pa", pa_, fp(pa_), r, [r], u=u, x=f"{pa_ / ng_:.1f} a game")
+                bs_ = sum(p for w in gw_ for i, p in s.W.get(w, {}).get(r, {}).get("B", []) if i != "0")
+                add("s_bentot", bs_, fp(bs_), r, [r], u=u, x=f"{bs_ / ng_:.1f} a game")
                 RS_ = s.L.get("regular_season_weeks", 14); ch_ = (getattr(s, "chist", None) or {}).get(r, {})
                 for key_, g_ in (("s_clinch", "po"), ("s_byecl", "bye"), ("s_topcl", "top"), ("s_elim", "out")):      # earliest week it was locked up
                     if g_ in ch_:
@@ -4255,12 +4263,12 @@ class Site:
                     for k_, x in enumerate(res):
                         c = c + 1 if x == want else 0
                         if c > best: best, end = c, k_
-                    if best: add(key, best, str(best), r, [r], u=u, x=f"Weeks {s.weeks[end - best + 1]}-{s.weeks[end]}" if best > 1 else f"Week {s.weeks[end]}")
+                    if best: add(key, best, str(best), r, [r], u=u, x=f"Weeks {gw_[end - best + 1]}-{gw_[end]}" if best > 1 else f"Week {gw_[end]}")
                 for key, want in (("s_unbeat", True), ("s_winless", False)):        # from the first game of the season until the first loss / first win
                     k0 = 0
                     while k0 < len(res) and res[k0] == want: k0 += 1
-                    if k0: add(key, k0, f"{k0}-0" if want else f"0-{k0}", r, [r], u=u, x=(f"Weeks 1-{s.weeks[k0 - 1]}" if k0 > 1 else "Week 1") + (", still going" if k0 == len(res) else ""))
-                TRES_[r] += [(yr, w_, x_) for w_, x_ in zip(s.weeks, res)]
+                    if k0: add(key, k0, f"{k0}-0" if want else f"0-{k0}", r, [r], u=u, x=(f"Weeks 1-{gw_[k0 - 1]}" if k0 > 1 else "Week 1") + (", still going" if k0 == len(res) else ""))
+                TRES_[r] += [(yr, w_, x_) for w_, x_ in zip(gw_, res)]
             RS_ = s.L.get("regular_season_weeks", 14)
             if s.last >= RS_ and getattr(s_, "stand", None):          # regular season done: the playoff field is set
                 P0_ = s.L["playoff_teams"]; inn = s_.stand[:P0_]; outt = s_.stand[P0_:]
@@ -4537,7 +4545,7 @@ class Site:
                 ra_ = s_.rec_all(r); ng_ = sum(int(x) for x in ra_[0].split("-"))       # a career counts every game: regular season, playoffs and consolation
                 add("f_wins", s_.Wa[r], str(s_.Wa[r]), r, [r], u=u, x=ra_[0])
                 add("f_pct", s_.Wa[r] / ng_ + ng_ * 1e-6, pct(s_.Wa[r] / ng_), r, [r], u=u, x=ra_[0])
-                add("f_pf", s_.PF[r], fp(s_.PF[r]), r, [r], u=u, x=f"{n_} games")
+                add("f_pf", s_.PFa[r], fp(s_.PFa[r]), r, [r], u=u, x=f"{ng_} games")
                 lka = s_.Wa[r] - s_.xwa[r]; add("f_luck", lka, f"{lka:+.1f}", r, [r], u=u, x=f"{s_.Wa[r]} wins, {s_.xwa[r]:.1f} xWins, every game")
             # pickups and drops on their own, graded like trades: best lineup with the move minus without it, every week since
             for x_, r_, i_, sg_, tot_, _rs in (getattr(s, "mparts", []) or []):
@@ -4743,7 +4751,7 @@ class Site:
                     for k_ in ("_mvpc",): s_.__dict__.pop(k_, None)
                     po_out = s_.records_data(_po=True)
                 except Exception as ex_:
-                    print("playoff records skipped:", ex_); po_out = None
+                    import traceback; traceback.print_exc(); print("playoff records skipped:", ex_); po_out = None
                 finally:
                     s.weeks, s.W = sv_; s_.__dict__.pop("_mvpc", None)
                 for sc_ in out:
@@ -5297,10 +5305,12 @@ class Site:
                 NG[r] += 1; sc = s.G[w]["scores"][r]; HI[r] = max(HI.get(r, 0), sc); LO[r] = min(LO.get(r, 9e9), sc)
         Tt = s.ties()
         CD = {"t": {str(r): dict(n=s_.TN(r), m=s_.M[r], u="#/team/" + s_.M[r],
-                                 w=int(s_.W0[r] - Tt[r] / 2), l=NG[r] - int(s_.W0[r] - Tt[r] / 2) - Tt[r], ti=Tt[r], pf=round(s_.PF[r], 2), pa=round(s_.PA[r], 2), g=NG[r],
-                                 hi=round(HI.get(r, 0), 2), lo=round(LO.get(r, 0), 2), pw=0, pl=0, pa_=0, ch=0, sz=1) for r in s.R},
+                                 **(lambda ra_, pp_: dict(w=int(ra_[0]), l=int(ra_[1]), ti=int(ra_[2]) if len(ra_) > 2 else 0, pw=pp_["pw"] if pp_ else 0, pl=pp_["pl"] if pp_ else 0,
+                                                          pa_=1 if pp_ and pp_["playoffs"] else 0, ch=1 if pp_ and pp_["title"] else 0))(s_.rec_all(r)[0].split("-"), s_.post_path(r)),
+                                 pf=round(s_.PFa[r], 2), pa=round(s_.PAa[r], 2), g=s_.NGa[r],          # every game, college style
+                                 hi=round(max([HI.get(r, 0)] + [g_["me"] for g_ in s_.pxg[r]]), 2), lo=round(min([LO.get(r, 9e9)] + [g_["me"] for g_ in s_.pxg[r]]), 2), sz=1) for r in s.R},
               "g": [[w, a, b, round(s.G[w]["scores"][a], 2), round(s.G[w]["scores"][b], 2), "#/" + s_.gurl(w, a, b, "").replace(".html", ""), 1 if w > RSW else 0]
-                    for w in s.weeks for a, b in s.G[w]["pairs"]]}
+                    for w in list(s.weeks) + [w for w in getattr(s, "pweeks", []) if w in s.G and s_.wk_final(w)] for a, b in s.G[w]["pairs"]]}
         ropt = "".join(f'<option value="{r}">{E(s_.M[r])}</option>' for r in order_)
         cmp_ = (f'<section class="cmp"><h2>Compare two managers</h2><div class="cmpbar"><select autocomplete="off" class="cmpa" aria-label="First manager">{ropt}</select><span class="vsx">vs</span>'
                 f'<select autocomplete="off" class="cmpb" aria-label="Second manager">{ropt}</select></div><div class="cmpo"></div>'
@@ -5411,15 +5421,15 @@ class Site:
                         if x_["place"] == 1 and (M[r] in s_.aw_mgrs(aw_, x_) or (aw_ == "Benchwarmer of the Year" and s_.TN(r) in [t_.strip() for t_ in x_["sub"].split("/")])): n_ += 1
             return n_ + (1 if s.last >= s.L["regular_season_weeks"] and s_.stand and s_.stand[0] == r else 0)
         HN_ = {r: hon_n(r) for r in s.R}
-        def wl_(r):
-            p_ = [int(x) for x in s.rec(r).split("-")] + [0]; return p_[0], p_[1], p_[2]
+        def wl_(r):          # every game, college style
+            p_ = [int(x) for x in s_.rec_all(r)[0].split("-")] + [0]; return p_[0], p_[1], p_[2]
         trow = "".join((lambda w_, l_, t_: f'<tr><td data-v="{E(M[r].lower())}"><a class="wtm" href="{s_.turl(r, pre, True)}">{s_.logo(r, pre, "")}<b>{E(M[r])}</b></a></td><td>{E(s_.TN(r))}</td>'
-                        f'<td data-v="1">1</td><td data-v="{w_ + t_ / 2:.1f}">{s.rec(r)}</td><td data-v="{(w_ + t_ / 2) / max(1, w_ + l_ + t_):.3f}">{(w_ + t_ / 2) / max(1, w_ + l_ + t_):.3f}</td>'
-                        f'<td data-v="{s_.PF[r]:.2f}">{s_.PF[r]:.1f}</td><td data-v="{s_.stand.index(r) + 1}">{ordn(s_.stand.index(r) + 1)}</td><td data-v="0">0</td><td data-v="{HN_[r]}">{HN_[r]}</td></tr>')(*wl_(r))
+                        f'<td data-v="1">1</td><td data-v="{w_ + t_ / 2:.1f}">{s_.rec_all(r)[0]}</td><td data-v="{(w_ + t_ / 2) / max(1, w_ + l_ + t_):.3f}">{(w_ + t_ / 2) / max(1, w_ + l_ + t_):.3f}</td>'
+                        f'<td data-v="{s_.PFa[r]:.2f}">{s_.PFa[r]:.1f}</td><td data-v="{s_.stand.index(r) + 1}">{ordn(s_.stand.index(r) + 1)}</td><td data-v="0">0</td><td data-v="{HN_[r]}">{HN_[r]}</td></tr>')(*wl_(r))
                        for r in sorted(s.R, key=lambda r: M[r].lower()))
-        bw_ = max(s.R, key=lambda r: (wl_(r)[0] + wl_(r)[2] / 2) / max(1, sum(wl_(r)))); bp_ = max(s.R, key=lambda r: s_.PF[r]); bh_ = max(s.R, key=lambda r: HN_[r])
+        bw_ = max(s.R, key=lambda r: (wl_(r)[0] + wl_(r)[2] / 2) / max(1, sum(wl_(r)))); bp_ = max(s.R, key=lambda r: s_.PFa[r]); bh_ = max(s.R, key=lambda r: HN_[r])
         tbox = (f'<aside class="awinfo"><h3>Super League</h3><dl><dt>Founded</dt><dd>{yr}</dd><dt>Teams</dt><dd>{len(s.R)}</dd><dt>Seasons</dt><dd>1</dd><dt>Format</dt><dd>Redraft, {s.L["regular_season_weeks"]}-week season, top {s.L.get("playoff_teams", 6)} make the playoffs</dd>'
-                f'<dt>Champions</dt><dd>None yet</dd><dt>Best record</dt><dd>{E(M[bw_])} ({s.rec(bw_)})</dd><dt>Most points</dt><dd>{E(M[bp_])} ({fp(s_.PF[bp_])})</dd><dt>Most honors</dt><dd>{E(M[bh_])} ({HN_[bh_]})</dd></dl></aside>')
+                f'<dt>Champions</dt><dd>None yet</dd><dt>Best record</dt><dd>{E(M[bw_])} ({s_.rec_all(bw_)[0]})</dd><dt>Most points</dt><dd>{E(M[bp_])} ({fp(s_.PFa[bp_])})</dd><dt>Most honors</dt><dd>{E(M[bh_])} ({HN_[bh_]})</dd></dl></aside>')
         P["teams.html"] = page(f"Teams, Super League {yr}", s_.head("Teams", "Every manager, A to Z. Each page has their all-time numbers, with a page for every season.") +
                                f'<main class="wrap"><div class="awtop pwtop twtop"><section><div class="teams">{dir_rows}</div></section>{tbox}</div>'
                                f'<section><h2>Every manager <small>all-time, tap a column to sort</small></h2>{s_.wtable(["Manager", "Team", "Seasons", "Record", "Win %", "Points", "Best seed", "Titles", "Honors"], trow)}</section>'
@@ -5600,7 +5610,7 @@ class Site:
         dist = o["dist"]; mx = max(dist) or 1
         seeds = "".join(f'<div class="sd"><span class="sb" style="height:{v / mx * 70:.0f}px;background:{"var(--flag)" if k < s.L["playoff_byes"] else "var(--turf)" if k < s.L["playoff_teams"] else "var(--rule)"}"></span><span class="sv">{pct(v)}</span><span class="sk">{k + 1}</span></div>' for k, v in enumerate(dist))
         pw_k, pwx = s_.power[r]; luck = s_.W0[r] - s_.xw[r]; rk = st_rk = s_.stand.index(r) + 1      # st_rk: rk gets reused further down
-        pp = s_.post_path(r); pf_rk = sorted(s.R, key=lambda x: -s_.PF[x]).index(r) + 1
+        pp = s_.post_path(r); pf_rk = sorted(s.R, key=lambda x: -s_.PFa[x]).index(r) + 1
         stat = lambda k, v, sub="": f'<div class="stat"><span class="k">{k}</span><span class="v">{v}</span><span class="w">{sub}</span></div>'
         ordn = lambda k: f'{k}{"st" if k % 10 == 1 and k != 11 else "nd" if k % 10 == 2 and k != 12 else "rd" if k % 10 == 3 and k != 13 else "th"}'
         # ---- franchise (all-time; one season so far, built to grow)
@@ -5873,23 +5883,21 @@ class Site:
                    + f'</div><a class="hmini" href="{tu}#records"><b>{nha_}</b><small>award{"s" if nha_ != 1 else ""}</small></a></div>') if nha_ else ""
         papp_ = 1 if pp and pp["playoffs"] else 0; ttl_n = 1 if pp and pp["title"] else 0
         def _orec(r):          # overall record: the regular season plus every playoff game
-            p_ = [int(x) for x in s_.rec_str(r).split("-")] + [0]
-            w_, l_, t_ = p_[0] + (pp["pw"] if pp else 0), p_[1] + (pp["pl"] if pp else 0), p_[2]
-            return f"{w_}-{l_}" + (f"-{t_}" if t_ else "")
+            return s_.rec_all(r)[0]          # every game: regular season, playoffs and consolation
         hero_all = (hero_all.replace("@@OREC@@", _orec(r)).replace("@@HONALL@@", hon_all + _ph(False)).replace("@@PAPP@@", str(papp_)).replace("@@PREC@@", f"{pp['pw']}-{pp['pl']}" if pp else "0-0")
                     .replace("@@TTL@@", str(ttl_n)).replace("@@TTLS@@", "" if ttl_n == 1 else "s"))
         if pp:                                   # regular season over: the final record and seed, then where the postseason stands
             nx_ = pp["nxt"]
             st_u = s_.gurl_r(nx_["w"], r, pre) if nx_ else f"{pre}playoffs.html"
             hero_yr = hero_yr.split('<div class="herostats">')[0] + (
-                f'<div class="herostats"><a class="hsl" href="{pre}standings.html"><b>{s_.rec_str(r)}</b>regular season</a>'
+                f'<div class="herostats"><a class="hsl" href="{pre}standings.html#luck"><b>{s_.rec_all(r)[0]}</b>record</a>'
                 f'<a class="hsl" href="{pre}playoffs.html"><b>{ordn(pp["seed"])}</b>seed</a>'
                 f'<a class="hsl" href="{st_u}"><b>{E(pp["status"])}</b>{E(pp["sub"])}</a>'
                 + (f'<a class="hsl" href="{pre}playoffs.html"><b>{pct(o["ti"])}</b>title</a>' if pp["alive"] and not pp["finish"] else "")
                 + f'<a class="hsl hmx" href="{pre}standings.html" data-goto="stand" data-sv="points"><b>{ordn(pf_rk)}</b>in points</a>{hon_t}</div></div></section>')
             hero_yr = hero_yr.replace('<section class="field">', '<section class="field thero">', 1)
         byseason = (f'<div class="scroll"><table><thead><tr><th>Season</th><th>Team</th><th class="c">Record</th><th class="r">Points</th><th class="r">xWins</th><th class="r">Luck</th><th class="c">Finish</th></tr></thead><tbody>'
-                    + "".join(f'<tr><td><a class="go" href="{tu}#{y}">{y}</a></td><td><b>{E(s_.TN(r))}</b></td><td class="c big">{s_.rec_all(r)[0]}</td><td class="r">{s_.PF[r]:.1f}</td>'
+                    + "".join(f'<tr><td><a class="go" href="{tu}#{y}">{y}</a></td><td><b>{E(s_.TN(r))}</b></td><td class="c big">{s_.rec_all(r)[0]}</td><td class="r">{s_.PFa[r]:.1f}</td>'
                               f'<td class="r">{s_.xwa[r]:.1f}</td><td class="r {"pos" if s_.Wa[r] - s_.xwa[r] > 0.25 else "neg" if s_.Wa[r] - s_.xwa[r] < -0.25 else ""}">{s_.Wa[r] - s_.xwa[r]:+.1f}<small class="muted" style="display:block;font-size:11px">{ordn(sorted(s.R, key=lambda x: -(s_.Wa[x] - s_.xwa[x])).index(r) + 1)} of {len(s.R)}</small></td><td class="c">{(ordn(pp["finish"]) + " place" if pp["finish"] else ordn(pp["seed"]) + " seed") if pp else ordn(rk) + f' <span class="muted">(Wk {s.last})</span>'}</td></tr>' for y in sorted(seasons, reverse=True))
                     + "</tbody></table></div>")
         def medal_cards(L, yr_tag):
@@ -6776,10 +6784,11 @@ class Site:
         s = s_.s; wk, wkt, gm, gmt, gml = Counter(), Counter(), Counter(), Counter(), defaultdict(list)
         for a_ in s.awards:
             i_, r_ = a_["mvp"][0], a_["mvp"][1]; wk[i_] += 1; wkt[(i_, r_)] += 1
-        for w in list(s.weeks) + [w for w in getattr(s, "pweeks", []) if w in s.G and s_.wk_final(w)]:          # postseason games have Game MVPs too
+        for w in dict.fromkeys(list(s.weeks) + [w for w in getattr(s, "pweeks", []) if w in s.G and s_.wk_final(w)]):          # postseason games have Game MVPs too
             med = s.pos_median(w); sc = s.G[w]["scores"]
             for a_, b_ in s.G[w]["pairs"]:
                 for r_ in ([a_] if sc[a_] > sc[b_] else [b_] if sc[b_] > sc[a_] else [a_, b_]):
+                    if r_ not in s.W[w]: continue          # the playoff book leaves placement games out
                     st_ = [(i, p) for i, p in s.W[w][r_]["S"] if i != "0"]
                     if not st_: continue
                     b_ = max(p - med[s.pos(i)] for i, p in st_)
@@ -10106,7 +10115,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var h='<div class="chead">'+side(a,A,'a')+'<div class="cser"><b>'+wa+'<span>-</span>'+wb+'</b><small>'+(G.length?(t?t+(t===1?' tie, ':' ties, '):'')+G.length+' meeting'+(G.length===1?'':'s'):'never played')+'</small></div>'+side(b,B,'b')+'</div>';
     h+='<h3 class="csub">Against each other</h3>';
     if(G.length){ h+=row('Wins',wa,wb,wa,wb)+(t?row('Ties',t,t,null,null):'')+row('Total points',f2(pa),f2(pb),pa,pb)+row('Avg points',f1(pa/G.length),f1(pb/G.length),pa,pb);
-      h+='<div class="cgames">'+G.slice().reverse().map(function(g){ var wn=g.sa>g.sb?'a':(g.sb>g.sa?'b':''); return '<a href="'+g.u+'"><span>Week '+g.w+(g.po?' (playoffs)':'')+'</span><b class="'+(wn==='a'?'pos':'')+'">'+f2(g.sa)+'</b><i>-</i><b class="'+(wn==='b'?'pos':'')+'">'+f2(g.sb)+'</b></a>'; }).join('')+'</div>'; }
+      h+='<div class="cgames">'+G.slice().reverse().map(function(g){ var wn=g.sa>g.sb?'a':(g.sb>g.sa?'b':''); return '<a href="'+g.u+'"><span>Week '+g.w+(g.po?' (postseason)':'')+'</span><b class="'+(wn==='a'?'pos':'')+'">'+f2(g.sa)+'</b><i>-</i><b class="'+(wn==='b'?'pos':'')+'">'+f2(g.sb)+'</b></a>'; }).join('')+'</div>'; }
     else h+='<p class="note">No games against each other yet.</p>';
     h+='<h3 class="csub">Against everyone</h3>'+row('Record',rec(A),rec(B),wp(A),wp(B))+row('Win %',(wp(A)*100).toFixed(1)+'%',(wp(B)*100).toFixed(1)+'%',wp(A),wp(B))
       +row('Points for',f2(A.pf),f2(B.pf),A.pf,B.pf)+row('Points against',f2(A.pa),f2(B.pa),A.pa,B.pa,1)+row('Avg points',f1(A.pf/A.g),f1(B.pf/B.g),A.pf/A.g,B.pf/B.g)
