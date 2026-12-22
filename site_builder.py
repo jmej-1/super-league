@@ -3667,19 +3667,23 @@ class Site:
             champ = lab == "Championship" and won; t_ = "Champion" if champ else TAG.get(lab, lab.replace(" game", ""))
             col = "#C9A21A" if champ else ("var(--turf)" if won else "var(--mute)")
             g += f'<circle cx="{px(k):.1f}" cy="{py(A[k]):.1f}" r="{6 if champ else 4.5}" fill="{col if won else "var(--paper,#fff)"}" stroke="{col}" stroke-width="2"><title>{E(lab)}: {"won" if won else "lost"}</title></circle>'
-            yy = py(A[k]) - 15 if won else py(A[k]) + 22; ww = len(t_) * 6.6 + 14
+            yy = py(A[k]) - 15; ww = len(t_) * 6.6 + 14
             g += (f'<rect x="{px(k) - ww / 2:.1f}" y="{yy - 11:.1f}" width="{ww:.1f}" height="16" rx="8" fill="{col}"/>'
                   f'<text x="{px(k):.1f}" y="{yy + 1:.1f}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">{E(t_)}</text>')
         ea, ex = py(A[-1]), py(X[-1])
         if abs(ea - ex) < 30: ea, ex = (ea - 15, ex + 15) if A[-1] >= X[-1] else (ea + 15, ex - 15)
         f_ = lambda v: f'{"+" if v > 0 else ""}{v:.0f}' if abs(v - round(v)) < 1e-9 else f'{"+" if v > 0 else ""}{v:.1f}'
-        W_ = sum(1 for r_ in rows if r_[1]); xw_ = sum(r_[2] for r_ in rows)
+        W_ = sum(1 for r_ in rows if r_[1]); xw_ = sum(r_[2] for r_ in rows); lk_ = W_ - xw_
         g += (f'<text x="{px(n) + 12:.1f}" y="{ea:.1f}" font-size="15" font-weight="700" fill="var(--turf)">{W_}-{n - W_}'
-              f'<tspan x="{px(n) + 12:.1f}" dy="16" font-size="12" font-weight="400" fill="var(--mute)">{f_(A[-1])} vs .500</tspan></text>')
-        g += (f'<text x="{px(n) + 12:.1f}" y="{ex:.1f}" font-size="15" font-weight="700" fill="#A8860F">{xw_:.1f} xW'
-              f'<tspan x="{px(n) + 12:.1f}" dy="16" font-size="12" font-weight="400" fill="var(--mute)">{f_(X[-1])} vs .500</tspan></text>')
+              f'<tspan x="{px(n) + 12:.1f}" dy="16" font-size="12" font-weight="400" fill="var(--mute)">record</tspan></text>')
+        g += (f'<text x="{px(n) + 12:.1f}" y="{ex:.1f}" font-size="15" font-weight="700" fill="#A8860F">{xw_:.1f}-{n - xw_:.1f}'
+              f'<tspan x="{px(n) + 12:.1f}" dy="16" font-size="12" font-weight="400" fill="var(--mute)">xRecord</tspan></text>')
+        ly_ = (py(A[-1]) + py(X[-1])) / 2          # the gap between the two ends is the luck: a win in place of a loss moves the line two steps, so the gap reads as twice the luck
+        if abs(py(A[-1]) - py(X[-1])) > 6:
+            g += f'<line x1="{px(n) + 4:.1f}" x2="{px(n) + 4:.1f}" y1="{py(A[-1]):.1f}" y2="{py(X[-1]):.1f}" stroke="var(--mute)" stroke-width="1.2"/>'
+        g += f'<text x="{px(n) + 12:.1f}" y="{ly_ + 5:.1f}" font-size="12" font-weight="700" fill="var(--mute)">Luck {"+" if lk_ >= 0.05 else ""}{lk_:.1f}</text>' if abs(py(A[-1]) - py(X[-1])) > 44 else ""
         return (f'<div class="panel lchart"><svg viewBox="0 0 {Wd} {Hd}" width="100%" role="img" aria-label="{E(label)}">{g}</svg>'
-                f'<p class="note" style="margin:4px 0 0">Every game steps the line up one for a win, down one for a loss. Above the middle line is a winning record. Gold dashes: where the scores alone would have it.</p></div>')
+                f'<p class="note" style="margin:4px 0 0">Up one for a win, down one for a loss, so above the middle line is a winning record. Gold dashes: the same with xWins. Luck is wins minus xWins; on this scale the gap between the two ends is twice that, since a win in place of a loss is two steps.</p></div>')
 
     def luck_chart(s_, rows, label, post_from=None):
         """rows: list of (week, won(bool), xwin_frac). Cumulative wins vs xWins by games played."""
