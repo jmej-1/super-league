@@ -162,7 +162,7 @@
 1844|Tyler Ott|LS|WAS||12|
 1932|DaQuan Jones|DT|NE||12|
 1945|Chris Boswell|K|PIT|Out|12|
-1947|Jadeveon Clowney|DE|HOU||12|DL,LB
+1947|Jadeveon Clowney|DE|HOU|Questionable|12|DL,LB
 2020|Cairo Santos|K|CHI||12|
 2033|Shelby Harris|DE|NYG||12|
 2036|Khalil Mack|LB|LAC||12|DL,LB
@@ -861,7 +861,7 @@
 7704|Buddy Johnson|LB|CHI||5|
 7707|Tre Brown|CB||Questionable|5|
 7708|Marco Wilson|CB|CAR||5|
-7711|Tommy Togiai|DT|HOU||5|
+7711|Tommy Togiai|DT|HOU|Questionable|5|
 7712|Robert Rochell|DB|||5|
 7714|Dan Moore Jr.|OT|TEN||5|OL,OT
 7715|Cam Bynum|DB|IND||5|
@@ -1105,7 +1105,7 @@
 8398|Jermaine Johnson II|LB|TEN||4|DL,LB
 8399|Markquese Bell|DB|DAL||4|DB,LB
 8400|Travis Jones|DL|BAL||4|
-8406|Reed Blankenship|DB|HOU||4|
+8406|Reed Blankenship|DB|HOU|Questionable|4|
 8408|Jordan Mason|RB|MIN||4|
 8412|Roy Mbaeteka|OL|IND||4|
 8414|Britain Covey|WR|PHI||4|
@@ -1246,7 +1246,7 @@
 9497|Jalin Hyatt|WR|NYG||3|
 9500|Josh Downs|WR|KC||3|
 9501|DeMario Douglas|WR|NE||3|
-9502|Tank Dell|WR|HOU||3|
+9502|Tank Dell|WR|HOU|Questionable|3|
 9504|Kayshon Boutte|WR|HOU|Out|3|
 9505|Deuce Vaughn|RB|||3|
 9506|Sean Tucker|RB|TB||3|
@@ -1267,7 +1267,7 @@
 10213|Tre Tucker|WR|LV||3|
 10214|Davis Allen|TE|LAR|IR|3|
 10215|Jake Haener|QB|NYG||3|
-10218|Xavier Hutchinson|WR|HOU||3|
+10218|Xavier Hutchinson|WR|HOU|Questionable|3|
 10219|Chris Rodriguez Jr.|RB|JAX||3|
 10220|Will Mallory|TE|IND|IR|3|
 10221|Ronnie Bell|WR|ARI||3|
@@ -1310,7 +1310,7 @@
 10889|Tyree Wilson|LB|NO||3|DL,LB
 10890|Paris Johnson Jr.|OL|ARI|IR|3|
 10891|Devon Witherspoon|DB|SEA||3|
-10892|Will Anderson Jr.|DL|HOU||3|DL,LB
+10892|Will Anderson Jr.|DL|HOU|Questionable|3|DL,LB
 10893|Juice Scruggs|OL|DET||3|
 10894|DJ Turner II|DB|CIN||3|
 10895|O'Cyrus Torrence|OL|BUF||3|
