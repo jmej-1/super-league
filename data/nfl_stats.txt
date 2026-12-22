@@ -2717,7 +2717,7 @@
 15|HOU|sack=1;int=1;pts_allow=16;yds_allow=233;def_st_ff=1
 15|IND|sack=4;pts_allow=20;yds_allow=365
 15|JAX|sack=2;int=2;fum_rec=1;pts_allow=10;yds_allow=248;ff=1
-15|KC|sack=1;fum_rec=1;pts_allow=10;yds_allow=204
+15|KC|sack=1;fum_rec=1;pts_allow=13;yds_allow=204
 15|LAC|sack=2;int=1;fum_rec=1;def_st_td=1;pts_allow=31;yds_allow=434;blk_kick=1;ff=1
 15|LAR|sack=3;fum_rec=1;pts_allow=23;yds_allow=276;ff=2
 15|LV|int=2;pts_allow=31;yds_allow=398
