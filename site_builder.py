@@ -3676,8 +3676,8 @@ class Site:
         W_ = sum(1 for r_ in rows if r_[1]); xw_ = sum(r_[2] for r_ in rows); lk_ = W_ - xw_
         g += (f'<text x="{px(n) + 12:.1f}" y="{ea:.1f}" font-size="15" font-weight="700" fill="var(--turf)">{W_}-{n - W_}'
               f'<tspan x="{px(n) + 12:.1f}" dy="16" font-size="12" font-weight="400" fill="var(--mute)">record</tspan></text>')
-        g += (f'<text x="{px(n) + 12:.1f}" y="{ex:.1f}" font-size="15" font-weight="700" fill="#A8860F">{xw_:.1f}-{n - xw_:.1f}'
-              f'<tspan x="{px(n) + 12:.1f}" dy="16" font-size="12" font-weight="400" fill="var(--mute)">xRecord</tspan></text>')
+        g += (f'<text x="{px(n) + 12:.1f}" y="{ex:.1f}" font-size="15" font-weight="700" fill="#A8860F">{xw_:.1f}'
+              f'<tspan x="{px(n) + 12:.1f}" dy="16" font-size="12" font-weight="400" fill="var(--mute)">xWins</tspan></text>')
         ly_ = (py(A[-1]) + py(X[-1])) / 2          # the gap between the two ends is the luck: a win in place of a loss moves the line two steps, so the gap reads as twice the luck
         if abs(py(A[-1]) - py(X[-1])) > 6:
             g += f'<line x1="{px(n) + 4:.1f}" x2="{px(n) + 4:.1f}" y1="{py(A[-1]):.1f}" y2="{py(X[-1]):.1f}" stroke="var(--mute)" stroke-width="1.2"/>'
