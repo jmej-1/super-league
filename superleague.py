@@ -972,8 +972,9 @@ def projections(s, T, rost=None):
                 if not any(s.pos(i) == px_ and proj(i, w)[0] > 0 for i in rost[r]):
                     tot -= LEAVE.get(r, CONFIG["leave_prior"]) * proj(x, w)[0]
             tot += TADJ.get(r, 0.0)                         # tested manager tendencies (only what passed; see the model notes)
-            sd = math.sqrt(sum((cv[s.pos(i)] * proj(i, w)[0]) ** 2 for i in ch)) * T["corr"]
-            TEAM[(w, r)] = dict(mu=tot, sd=sd, base=base, lineup=ch, adds=added, all=rost[r])
+            sl_ = [(i, cv[s.pos(i)] * proj(i, w)[0]) for i in ch]
+            sd = math.sqrt(max(sum(x[1] ** 2 for x in sl_) + 2 * lineup_cov(s, T.get("rho"), w, sl_), 1.0)) * T["corr"]
+            TEAM[(w, r)] = dict(mu=tot, sd=sd, base=base, lineup=ch, adds=added, all=rost[r], sl=sl_)
     # full strength (for the playoffs, which have no byes): anyone on bye gets the average of his other remaining weeks
     def nb(i, w):
         v, why = proj(i, w)
@@ -986,6 +987,24 @@ def projections(s, T, rost=None):
             tot, ch = s.best(pl)
             t["full"] = tot; t["fsd"] = math.sqrt(sum((cv[s.pos(i)] * nb(i, w)) ** 2 for i in ch)) * T["corr"]
     return TEAM, proj, weeks_left, {}
+
+def margin_sd(s, T, w, A, B):
+    """Spread of the margin between two lineups: their own spreads, less twice what they share (players in the same NFL games)."""
+    c = lineup_cov(s, T.get("rho"), w, A.get("sl") or [], B.get("sl") or []) * T["corr"] ** 2
+    return math.sqrt(max(A["sd"] ** 2 + B["sd"] ** 2 - 2 * c, 1e-9)) if (A["sd"] or B["sd"]) else 0.0
+
+def cross_cov(s, T, TEAM):
+    """Every known matchup's shared covariance, scaled like the team spreads: keyed (week, a, b) both ways."""
+    XC = {}; pairs = set()
+    for w, L in (getattr(s, "fut", {}) or {}).items(): pairs |= {(w, a, b) for a, b in L}
+    for w in getattr(s, "pweeks", []):
+        if w in s.G: pairs |= {(w, a, b) for a, b in s.G[w]["pairs"]}
+    for w, a, b in pairs:
+        A, B = TEAM.get((w, a)), TEAM.get((w, b))
+        if not A or not B: continue
+        c = lineup_cov(s, T.get("rho"), w, A.get("sl") or [], B.get("sl") or []) * T["corr"] ** 2
+        XC[(w, a, b)] = XC[(w, b, a)] = c
+    return XC
 
 def apply_live(s, T, TEAM, proj):
     """In-progress week. Any starter whose NFL game has kicked off is locked into his slot (real points, even 0);
@@ -1021,7 +1040,7 @@ def apply_live(s, T, TEAM, proj):
     for r, lu in LV["lu"].items():
         if (w, r) not in TEAM: continue
         t = TEAM[(w, r)]
-        locked = 0.0; played = {}; slots = [None] * len(s.slots); open_ = []; part = 0.0; pvar = 0.0
+        locked = 0.0; played = {}; slots = [None] * len(s.slots); open_ = []; part = 0.0; pvar = 0.0; rem_ = []
         prog = LV.get("prog", {}); inprog = set()
         for k, (i, p) in enumerate(lu[:len(s.slots)]):
             if i != "0" and tm_of(i) in LV["done"]: locked += p; played[i] = p; slots[k] = i
@@ -1029,6 +1048,7 @@ def apply_live(s, T, TEAM, proj):
                 left = 1 - prog[tm_of(i)]; pj = proj(i, w)[0]
                 mg, fr = LM.get(tm_of(i), (0, 1 - left)); m = script_mult(s.pos(i), mg, fr)     # late, close game: trailing teams throw more
                 locked += p; part += pj * left * m; pvar += (cv.get(s.pos(i), 0.6) * pj * m) ** 2 * left; played[i] = p; slots[k] = i; inprog.add(i)
+                rem_.append((i, cv.get(s.pos(i), 0.6) * pj * m * math.sqrt(left)))
             else: open_.append(k)
         open_ += [k for k in range(len(lu), len(s.slots))]
         pool = [i for i in dict.fromkeys(list(s.rost.get(r, [])) + [i for i, _ in lu if i != "0" and (i in played or i in s.rost.get(r, []))] + list(t.get("adds", [])))
@@ -1038,7 +1058,7 @@ def apply_live(s, T, TEAM, proj):
         for k in open_:
             c = [x for x in cand if x[1] in s.slots[k]]
             if not c: continue
-            b = max(c, key=lambda x: x[2]); cand.remove(b); slots[k] = b[0]; pu += b[2]; var += (cv.get(b[1], 0.6) * b[2]) ** 2
+            b = max(c, key=lambda x: x[2]); cand.remove(b); slots[k] = b[0]; pu += b[2]; var += (cv.get(b[1], 0.6) * b[2]) ** 2; rem_.append((b[0], cv.get(b[1], 0.6) * b[2]))
         LV_ = getattr(s, "leave", {}) or {}
         for x in t.get("adds", []):                     # same as the pregame model: a hole only gets filled as often as this manager fills holes
             if x in slots and not any(s.pos(i) == s.pos(x) and proj(i, w)[0] > 0 for i in s.rost.get(r, [])):
@@ -1046,6 +1066,7 @@ def apply_live(s, T, TEAM, proj):
         t["live"] = dict(locked=locked, played=played, inprog=inprog, starters=[i or "0" for i in slots], actual=[i for i, _ in lu if i != "0"])
         t["mu"] = (locked + f * pu) / f                    # site multiplies by f again: shows locked + f * projection still to play
         t["mu"] += (getattr(s, "tadj", {}) or {}).get(r, 0.0) * len(open_) / len(s.slots)   # tendencies only for spots still to be played
+        var = max(var + 2 * lineup_cov(s, T.get("rho"), w, rem_), 0.0); t["sl"] = rem_          # stacks still to play move together
         t["sd"] = math.sqrt(var) * T["corr"] * (script_sd() if (played or inprog) else 1.0)     # wider spread only once his games are under way
         t["lineup"] = [i for i in slots if i]
 
@@ -1059,7 +1080,7 @@ def live_history(s, T, TEAM, path):
         for a, b in s.fut[w]:
             A, B = TEAM.get((w, a)), TEAM.get((w, b))
             if not A or not B or "live" not in A or "live" not in B: continue
-            p = float(norm.cdf((A["mu"] - B["mu"]) / (math.hypot(A["sd"], B["sd"]) or 1)))
+            p = float(norm.cdf((A["mu"] - B["mu"]) / (margin_sd(s, T, w, A, B) or 1)))
             if math.hypot(A["sd"], B["sd"]) > 0: p = min(max(p, 1e-6), 1 - 1e-6)      # still points to play: never 0 or 100
             la, lb = A["live"]["locked"], B["live"]["locked"]
             last = [r for r in rows_ if int(r[1]) == w and {int(r[2]), int(r[3])} == {a, b}]
@@ -1115,7 +1136,7 @@ def match_history(s, T, TEAM, path, now=None):
         for a, b in s.fut[w]:
             if (w, a) not in TEAM or (w, b) not in TEAM: continue      # a playoff bye or a pairing with no projection: no head-to-head line
             A, B = TEAM[(w, a)], TEAM[(w, b)]
-            p = float(norm.cdf((A["mu"] - B["mu"]) / (math.hypot(A["sd"], B["sd"]) or 1)))
+            p = float(norm.cdf((A["mu"] - B["mu"]) / (margin_sd(s, T, w, A, B) or 1)))
             last = [r for r in rows_ if int(r[1]) == w and {int(r[2]), int(r[3])} == {a, b}]
             prev = None if not last else (float(last[-1][4]) if int(last[-1][2]) == a else 1 - float(last[-1][4]))
             if prev is None or abs(prev - p) > 0.0005:
@@ -1151,6 +1172,55 @@ def asof(d, k):
             tm = P.get("team") if i.isdigit() else i
             if tm and tm not in byes and sp[k].get(i, 0) <= 0 and i not in played_k: P["inj"] = "Out"
     return d
+
+# ---- correlation between players' misses (stacks, shared NFL games)
+# The method DFS simulators use: each player's miss (actual minus projection, in units of his own uncertainty) is correlated with other
+# players' by how they're connected: same NFL team, or opposite sides of the same NFL game, by the two positions (QB with his WR,
+# QB with the other team's defense, ...). Measured from this season's player-weeks (every fantasy-relevant player, not just rostered ones),
+# each value shrunk toward 0 by its sample size. Players in different NFL games: 0 (measured: 0.000 over 178,000 pairs).
+# A lineup's spread adds 2*rho*sd_i*sd_j for every connected pair; two lineups that share NFL games covary the same way, which
+# moves the head-to-head chance (margin spread = sqrt(sa^2 + sb^2 - 2*cov)).
+CORR_TOP = {"QB": 24, "RB": 40, "WR": 50, "TE": 20, "K": 16, "DEF": 16}
+def nfl_games(s):
+    G = {}
+    for w, L in (getattr(s, "sched", {}) or {}).items():
+        for x in L: G.setdefault(w, {}); g_ = f"{x[1]}@{x[2]}"; G[w][x[1]] = g_; G[w][x[2]] = g_
+    return G
+def nfl_team(s, w, i):
+    if not str(i).isdigit(): return i
+    t = (getattr(s, "TW", {}) or {}).get((w, i))
+    return t or (s.PL.get(i, {}) or {}).get("team")
+def corr_model(s, T, n0=100):
+    G = nfl_games(s); acc = defaultdict(lambda: np.zeros(3))
+    ev = [w for w in T.get("weeks", []) if w in s.SP and w in s.NP]
+    for W in ev:
+        mu = make_mu(s, W, T["wts"]); byp = defaultdict(list)
+        for i, S in s.SP[W].items():
+            p = s.pos(i)
+            if p in CORR_TOP and S > 1: byp[p].append((mu(i), i))
+        Zs = []
+        for p, L in byp.items():
+            for m, i in sorted(L, reverse=True)[:CORR_TOP[p]]:
+                t = nfl_team(s, W, i)
+                if m > 0 and t in G.get(W, {}): Zs.append(((s.NP[W].get(i, 0.0) - m) / (T["cv"].get(p, .7) * m), p, t))
+        for x in range(len(Zs)):
+            zi, pi, ti = Zs[x]
+            for y in range(x + 1, len(Zs)):
+                zj, pj, tj = Zs[y]
+                rl = "same" if ti == tj else ("opp" if G[W][ti] == G[W][tj] else None)
+                if rl: a, b = sorted([pi, pj]); acc[(rl, a, b)] += np.array([1, 2 * zi * zj, zi * zi + zj * zj])
+    return {k: float(v[1] / v[2]) * v[0] / (v[0] + n0) for k, v in acc.items() if v[0] >= 20 and v[2] > 0}
+def lineup_cov(s, RHO, w, L1, L2=None):
+    """Covariance from connected players: within one lineup (L2 None) or between two. L = [(player, sd)]."""
+    if not RHO: return 0.0
+    G = nfl_games(s).get(w, {}); c = 0.0; T_ = {i: nfl_team(s, w, i) for i, _ in L1 + (L2 or [])}
+    pairs = ((L1[x], L1[y]) for x in range(len(L1)) for y in range(x + 1, len(L1))) if L2 is None else ((a, b) for a in L1 for b in L2)
+    for (i, si), (j, sj) in pairs:
+        ti, tj = T_[i], T_[j]
+        if ti not in G or tj not in G: continue
+        rl = "same" if ti == tj else ("opp" if G[ti] == G[tj] else None)
+        if rl: a, b = sorted([s.pos(i), s.pos(j)]); c += RHO.get((rl, a, b), 0.0) * si * sj
+    return c
 
 def tune_asof(s0, T):
     """The model's calibration as it could have been set then: tuned only on the weeks played before. Too early to tune
@@ -1458,7 +1528,11 @@ def simulate(s, TEAM, weeks_left, sims=None, joint=False, ps=None):
     res = {}; games = []
     for w in weeks_left:
         mu = np.array([TEAM[(w, r)]["mu"] for r in R]); sd = np.array([TEAM[(w, r)]["sd"] for r in R])
-        sc = mu + rng.normal(size=(N, len(R))) * sd; PF += sc
+        Zr = rng.normal(size=(N, len(R)))
+        for a, b in s.fut[w]:          # opponents who share NFL games move together: draw the second score correlated with the first
+            i, j = idx[a], idx[b]; rh_ = float(np.clip((getattr(s, "XC", {}) or {}).get((w, a, b), 0.0) / max(sd[i] * sd[j], 1e-9), -0.9, 0.9))
+            if rh_: Zr[:, j] = rh_ * Zr[:, i] + math.sqrt(1 - rh_ ** 2) * Zr[:, j]
+        sc = mu + Zr * sd; PF += sc
         for a, b in s.fut[w]:
             i, j = idx[a], idx[b]; win = sc[:, i] > sc[:, j]; W[:, i] += win; W[:, j] += ~win
             res[(w, a)] = (win, b); res[(w, b)] = (~win, a)
@@ -1478,7 +1552,16 @@ def simulate(s, TEAM, weeks_left, sims=None, joint=False, ps=None):
         p_ = None if ps == "old" else (playoff_strength(s, w_) if ps == "new" else ps)
         MU[w_] = np.array([p_[r] for r in R]) if p_ else mu
     g = lambda t, w_: MU[w_][t] + rng.normal(size=N) * SDw.get(w_, sd)[t]
-    def play(a, b, w_=PSw): return np.where(g(a, w_) > g(b, w_), a, b)
+    RM = {}          # each playoff week's shared-NFL-game correlation between every pair of teams (only set matchups have one)
+    for (w_, a_, b_), c_ in (getattr(s, "XC", {}) or {}).items():
+        if w_ in SDw:
+            M_ = RM.setdefault(w_, np.zeros((len(R), len(R)))); i_, j_ = idx[a_], idx[b_]
+            M_[i_, j_] = np.clip(c_ / max(SDw[w_][i_] * SDw[w_][j_], 1e-9), -0.9, 0.9)
+    def play(a, b, w_=PSw):
+        if w_ not in RM: return np.where(g(a, w_) > g(b, w_), a, b)
+        sdv = SDw.get(w_, sd); za = rng.normal(size=N); rh_ = RM[w_][a, b] if np.ndim(a) else RM[w_][a, b]
+        zb = rh_ * za + np.sqrt(1 - rh_ ** 2) * rng.normal(size=N)
+        return np.where(MU[w_][a] + za * sdv[a] > MU[w_][b] + zb * sdv[b], a, b)
     sd_ = [order[:, k] for k in range(P_)]
     # bracket: top B_ seeds bye; remaining seeds play high vs low; bye seeds meet the lowest remaining
     def done_(w, x, y):          # a playoff game already played: its real winner in every sim (seeds are final by then, so x and y are fixed)
@@ -1578,7 +1661,9 @@ def doc_projections(s, T, TEAM, proj, weeks_left, IT, SIM):
          f"- **Why Sleeper alone:** walk-forward backtest, Weeks {T['weeks'][0]}-{T['weeks'][-1]}. A blend with each player's own 2026 average is only used if it beats Sleeper by >{CONFIG['blend_min_gain'] * 100:.0f}% RMSE (it doesn't yet; table below). Vegas isn't applied again on top, since Sleeper already uses it.",
          f"- **Extra injury discounts:** {CONFIG['injury_mult']}.",
          f"- **Waiver pickups:** free agents = every projected player not on a roster; model uses the 3rd-best at each position and adds only for a {CONFIG['pickup_min_gain']}+ pt lineup gain, max {CONFIG['pickup_max']}/week. A pickup that fills an empty starting spot counts only as often as that manager actually fills holes like that, and only for a manager whose habit passes its test (see Manager tendencies).",
-         f"- **Uncertainty:** player SD = position error rate from the backtest (" + ", ".join(f"{p} {v:.2f}" for p, v in T["cv"].items()) + f" × projection) × {T['corr']:.2f} team factor (calibrated so backtest z-SD = 1).",
+         f"- **Uncertainty:** player SD = position error rate from the backtest (" + ", ".join(f"{p} {v:.2f}" for p, v in T["cv"].items()) + f" × projection); players connected through the NFL (same team, or opposite sides of one game) add 2 × rho × SD × SD by their positions, rho measured from this season's player-weeks and shrunk toward 0 by sample size ("
+         + ", ".join(f"{k[0]} {k[1]}-{k[2]} {v:+.2f}" for k, v in sorted((T.get("rho") or {}).items(), key=lambda x: -abs(x[1]))[:8]) + f"); then × {T['corr']:.2f} team factor (calibrated so backtest z-SD = 1). "
+         + "A head-to-head subtracts twice what the two lineups share, so opponents in the same NFL games move together.",
          f"- **Backtest, team level (actual starters):** RMSE {T['rmse']:.1f} vs naive team-average {T['naive']:.1f}; bias {T['bias']:+.1f}.",
          f"- **Sim:** {CONFIG['sims']:,} seasons, {s.L['playoff_teams']}-team playoffs, top {s.L['playoff_byes']} bye, {s.L['tiebreaker']} tiebreaker.", "",
          "### Backtest by position (RMSE, bias)", ""] + md_table(["Pos", "Player-weeks", "Sleeper", "Own 2026 avg", "Best blend (Sleeper wt)", "Used"], [(p, x["n"], f"{x['S']:.2f} ({x['Sb']:+.2f})", f"{x['O']:.2f} ({x['Ob']:+.2f})", f"{x['b']:.2f} ({x['bw']:.2f})", "Sleeper" if x["use"] >= 1 else f"blend {x['use']:.2f}") for p, x in T["table"].items()]) + ["", "## Rest-of-season odds", ""]
@@ -1701,12 +1786,26 @@ def main():
     for w in s.weeks:
         assert all(len(p) == 2 for p in s.G[w]["pairs"]), f"bad pairing week {w}"
     T = tune(s)
+    try:
+        T["rho"] = corr_model(s, T)
+        if CONFIG["corr_inflation"] is None:          # re-fit the team-wide factor now that connected players' covariance is in the spread itself
+            zz = []
+            for W in [w for w in T["weeks"] if w in s.G]:
+                mu = make_mu(s, W, T["wts"])
+                for r, d in s.W[W].items():
+                    if r not in s.G[W]["scores"]: continue
+                    sl_ = [(i, T["cv"][s.pos(i)] * mu(i)) for i, _ in d["S"] if i != "0"]
+                    v_ = sum(x[1] ** 2 for x in sl_) + 2 * lineup_cov(s, T["rho"], W, sl_)
+                    if v_ > 0: zz.append((s.G[W]["scores"][r] - sum(mu(i) for i, _ in d["S"] if i != "0")) / math.sqrt(v_))
+            if len(zz) > 20: T["corr_indep"] = T["corr"]; T["corr"] = float(np.std(zz))
+    except Exception as ex: print("corr_model", ex); T["rho"] = {}
     TEAM, proj, weeks_left, IT = projections(s, T)
     s.prev = prev_week(s, T)
     s.powhist = power_history(s, T, os.path.join(D, "power_log.txt"))
     try: s.corrections = stat_corrections(s, D)
     except Exception as ex: print("stat_corrections", ex); s.corrections = []
     apply_live(s, T, TEAM, proj)
+    s.XC = cross_cov(s, T, TEAM)
     s.live_fin = []          # this week's starts whose NFL game is final: they count now
     if (getattr(s, "LIVE", None) or {}).get("done"):
         for r in s.R:

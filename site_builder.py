@@ -2594,8 +2594,10 @@ class Site:
         mus = [s.SP[w].get(i, 0.0) for i in st]
         sd = math.sqrt(sum((T["cv"].get(s.pos(i), 0.6) * m) ** 2 for i, m in zip(st, mus))) * T["corr"]
         return sum(mus), sd
+    class _MS(tuple):          # (mean, spread) that remembers whose and which week, so a head-to-head can add what the two lineups share
+        pass
     def upcoming(s_, w, r):
-        t = s_.TEAM[(w, r)]; return t["mu"] * s_.f, t["sd"] * s_.f
+        t = s_.TEAM[(w, r)]; x = s_._MS((t["mu"] * s_.f, t["sd"] * s_.f)); x.w, x.r = w, r; return x
     def sixth_avail(s_):
         """Sixth Man: every regular-season week each player sat on a Super League roster, and for whom."""
         s = s_.s
@@ -2648,7 +2650,10 @@ class Site:
     def win_p(s_, a_mu_sd, b_mu_sd):
         (ma, sa), (mb, sb) = a_mu_sd, b_mu_sd
         if not math.hypot(sa, sb): return 1.0 if ma > mb else (0.0 if mb > ma else 0.5)     # nothing left to play: decided
-        return ncdf((ma - mb) / math.hypot(sa, sb))
+        c = 0.0          # players the two lineups have in the same NFL games move together: the margin's spread shrinks (or grows) by twice that
+        if getattr(a_mu_sd, "w", None) is not None and getattr(b_mu_sd, "w", None) == a_mu_sd.w:
+            c = (getattr(s_.s, "XC", {}) or {}).get((a_mu_sd.w, a_mu_sd.r, b_mu_sd.r), 0.0) * s_.f ** 2
+        return ncdf((ma - mb) / math.sqrt(max(sa * sa + sb * sb - 2 * c, 1e-9)))
 
     # ---- shared bits
     def rope(s_, a, b, pa, label="to win"):
