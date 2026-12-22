@@ -1695,7 +1695,7 @@
 11749|Cam Hart|CB|LAC||2|
 11750|Dominique Hampton|CB|||2|
 11751|Brennan Jackson|DE|LV|IR|2|
-11752|Jeremiah Trotter Jr.|LB|PHI||2|
+11752|Jeremiah Trotter Jr.|LB|PHI|Questionable|2|
 11753|Nehemiah Pritchett|CB|SEA|Out|2|
 11754|Mohamed Kamara|DL|||2|
 11755|Qwan'tez Stiggers|CB|NYJ||2|
@@ -2056,7 +2056,7 @@
 12658|Jackson Hawes|TE|BUF||1|
 12660|Miles Frazier|OG|DET||1|
 12661|Jordan Hancock|DB|BUF||1|
-12663|Drew Kendall|C|PHI||1|
+12663|Drew Kendall|C|PHI|Questionable|1|
 12664|Jackson Slater|OL|TEN|IR|1|
 12665|Yahya Black|DT|PIT||1|
 12666|Kiko Mauigoa|LB|NYJ|IR|1|
