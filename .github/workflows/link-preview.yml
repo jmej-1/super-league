@@ -7,7 +7,7 @@ jobs:
       - name: Fetch pages the way iMessage does
         run: |
           UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 facebookexternalhit/1.1 Facebot Twitterbot/1.0"
-          for p in / /standings /Jesse /records /records/players?games=playoffs /2026/playoffs /gibbs; do
+          for p in / /Sammy /2026/playoffs /gibbs /rivalry/ben-jesse /super-league /week15/jesse; do
             u="https://superleague.website$p"
             echo "=== $u"
             curl -sL -A "$UA" -o page.html -w "status %{http_code}, %{size_download} bytes, final %{url_effective}\n" "$u"
