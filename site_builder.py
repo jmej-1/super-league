@@ -3485,7 +3485,7 @@ class Site:
         else: led += f' The {yr} season{" is the league&#39;s first" if len(ys) == 1 else ""}' + (", and the first champion will be crowned in the final." if len(ys) == 1 else ".")
         mostT = ", ".join(f'{tn(r)} ({c})' for r, c in ttl.most_common() if c == max(ttl.values())) if ttl else "None yet"
         rows = [("Sport", "Fantasy football"), ("Founded", ys[0]), ("Teams", str(n_)), ("Platform", "Sleeper"), ("Format", "Redraft, half-point PPR"),
-                ("Commissioners", "Jesse and Sammy"), ("Buy-in", f"${BUYIN_}"), ("Prize", f"${BUYIN_ * n_:,}, winner take all"), ("Regular season", f"{RS} weeks"), ("Playoffs", f"{PT} teams"),
+                ("Commissioners", "Jesse and Sammy"), ("Buy-in", f"${BUYIN_}"), ("Prize", f'<a href="{pre}money.html">${BUYIN_ * n_:,}, winner take all</a>'), ("Regular season", f"{RS} weeks"), ("Playoffs", f"{PT} teams"),
                 ("Champion", f'{tn(I["champ"])} ({yr})' if I["champ"] else f"To be decided ({yr})"), ("Most titles", mostT)]
         info = '<aside class="awinfo"><h3>Super League</h3><dl>' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows) + '</dl></aside>'
         def mv(y):
@@ -3503,6 +3503,22 @@ class Site:
         hero = (f'<section class="field pagehead awhero"><div class="wrap"><h1>Super League</h1></div></section>')
         body = f'<main class="wrap awpg"><div class="awtop"><div class="sslede"><p class="wlede">{led}</p></div>{info}</div>{seas}{teams}{more}</main>'
         return "Super League", hero, body
+
+    def money_page(s_, pre):
+        """All-time money: each season every team pays the buy-in, the champion takes the pot. A season still being played shows its buy-in as paid."""
+        s = s_.s; yr = s_.yr; n_ = len(s.R); pot = BUYIN_ * n_
+        champ = next((r for r in s.R if (s_.post_path(r) or {}).get("finish") == 1), None)
+        rows = []
+        for r in s.R:
+            won_ = pot if r == champ else 0; net_ = won_ - BUYIN_
+            rows.append((-net_, s_.M[r], f'<tr><td>{s_.tl(r, pre)}</td><td class="r">1</td><td class="r">${BUYIN_:,}</td><td class="r">${won_:,}</td>'
+                                         f'<td class="r"><b class="{"pos" if net_ > 0 else "neg" if net_ < 0 else ""}">{"+" if net_ > 0 else "-" if net_ < 0 else ""}${abs(net_):,}</b></td><td class="r">{1 if r == champ else 0}</td></tr>'))
+        tab = (f'<section><h2>All-time ledger</h2><div class="scroll"><table class="pt" style="min-width:0"><thead><tr><th>Manager</th><th class="r">Seasons</th><th class="r">Paid in</th><th class="r">Won</th><th class="r">Net</th><th class="r">Titles</th></tr></thead>'
+               f'<tbody>{"".join(x[2] for x in sorted(rows))}</tbody></table></div>'
+               f'<p class="note">{"" if champ else f"The {yr} title is still being played for, so every manager is down the {yr} buy-in for now. "}Ordered by net, best first.</p></section>')
+        seas = (f'<section><h2>By season</h2><div class="scroll"><table class="pt" style="min-width:0"><thead><tr><th>Season</th><th class="r">Buy-in</th><th class="r">Pot</th><th>Champion</th></tr></thead>'
+                f'<tbody><tr><td><a href="{pre}season/{yr}.html">{yr}</a></td><td class="r">${BUYIN_}</td><td class="r">${pot:,}</td><td>{s_.tl(champ, pre) if champ else "To be decided"}</td></tr></tbody></table></div></section>')
+        return tab + seas
 
     def glossary_page(s_, pre):
         """Plain-language definitions for every stat the site uses."""
@@ -5414,6 +5430,7 @@ class Site:
         for k_, (t4_, b4_) in s_.rivalry_pages(pre).items(): P[f"rivalry/{k_}.html"] = page(f"{t4_}, Super League", b4_ + s_.footer(pre), pre, "about")
         if s_.story(): P["story.html"] = page(f'{s_.story()["title"]}, Super League', s_.story_html(pre) + s_.footer(pre), pre, "home")
         t_, h_, b_ = s_.league_page(pre); P["super-league.html"] = page("Super League", h_ + b_ + s_.footer(pre), pre, "about")
+        P["money.html"] = page(f"Money, Super League", s_.head("Money", f"${BUYIN_} buy-in a season, winner takes all. Every manager's all-time ledger.") + f'<main class="wrap">{s_.money_page(pre)}</main>{s_.footer(pre)}', pre, "about")
         P["about.html"] = page(f"League info, Super League {yr}", s_.head("League info", "") + f'<main class="wrap">{s_.about_page(pre)}</main>{s_.footer(pre)}', pre, "about")
         P["glossary.html"] = page(f"Glossary, Super League {yr}", s_.head("What the stats mean", "") + f'<main class="wrap">{s_.glossary_page(pre)}</main>{s_.footer(pre)}', pre, "glossary")
         mvh_, mvb_ = s_.mvp_page(pre)
@@ -8112,7 +8129,7 @@ class Site:
         if getattr(s_, "_psl", None): return s_._psl
         s = s_.s; PD = {**s_.players_data(), **getattr(s_, "_pnr", {})}
         res_ = {m_.lower() for m_ in s_.M.values()} | {"standings", "schedule", "playoffs", "records", "teams", "players", "news", "races", "trades", "transactions",
-                "draft", "h2h", "excitement", "analyzer", "statlab", "awards", "award", "game", "player", "nfl", "story", "team", "home", "search", "legacy", "stats", "power", "odds", "og", "gp", "api", "season", "super-league", "league", "story", "rivalry"}
+                "draft", "h2h", "excitement", "analyzer", "statlab", "awards", "award", "game", "player", "nfl", "story", "team", "home", "search", "legacy", "stats", "power", "odds", "og", "gp", "api", "season", "super-league", "league", "story", "rivalry", "money"}
         def parts_(n_):
             t_ = [x for x in re.sub(r"\s*\(R\)$", "", n_ or "").split() if x.strip(".").upper() not in ("JR", "SR", "II", "III", "IV", "V")]
             cl_ = lambda x: re.sub(r"[^a-z-]", "", x.lower().replace("'", "").replace(".", ""))
@@ -10414,7 +10431,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var IDX=null;
     function build(){ IDX=[];
       GR.forEach(function(g){ g[1].forEach(function(x){ IDX.push([x[1],'Page','#/'+x[0],'']); }); });
-      IDX.push(['Super League','The league: every season, every title','#/super-league','']); if(window.STY) IDX.push([STY.t,'Story','#/story','',STY.d]); (window.SEAS||[]).forEach(function(y){ IDX.push([y+' Super League season','Season','#/season/'+y,'',y]); IDX.push([y+' Super League playoffs','Playoffs','#/season/'+y+'-playoffs','',y+' postseason bracket']); IDX.push([y+' Super League Championship','Title game','#/season/'+y+'-championship','',y+' final']); IDX.push([y+' Super League draft','Draft','#/season/'+y+'-draft','',y+' draft picks']); });
+      IDX.push(['Super League','The league: every season, every title','#/super-league','']); IDX.push(['Money','Buy-ins, winnings and net, all-time','#/money','','ledger winnings prize payout buy-in cash pot']); if(window.STY) IDX.push([STY.t,'Story','#/story','',STY.d]); (window.SEAS||[]).forEach(function(y){ IDX.push([y+' Super League season','Season','#/season/'+y,'',y]); IDX.push([y+' Super League playoffs','Playoffs','#/season/'+y+'-playoffs','',y+' postseason bracket']); IDX.push([y+' Super League Championship','Title game','#/season/'+y+'-championship','',y+' final']); IDX.push([y+' Super League draft','Draft','#/season/'+y+'-draft','',y+' draft picks']); });
       (window.RIV||[]).forEach(function(x){ IDX.push([x[0]+' vs. '+x[1],'Rivalry','#/rivalry/'+x[2],'',x[0]+' '+x[1]+' rivalry']); });
       Object.keys(TM).forEach(function(r){ IDX.push([TM[r][0],'Team, '+TM[r][1],'#/team/'+TM[r][1]+'/'+YR,'<i class="im lgs L'+r+'"></i>',TM[r][1]]); });
       var onRo_=function(d){ return !!(d.o||Object.keys(d.sea||{}).some(function(y){ return ((d.sea[y]||{}).w||[]).some(function(x){ return x[1]; }); })); };      // never on anyone's roster for a game: findable on the Players page, not here

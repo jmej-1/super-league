@@ -29,6 +29,7 @@ PAGES = {
     "analyzer": ("Trade analyzer", "Test a trade before you send it."),
     "statlab": ("Stat Lab", "Any two stats, any stretch of the season."),
     "super-league": ("The Super League", "The league: its history, seasons, champions and rules."),
+    "money": ("Money", "Buy-ins, winnings and every manager's all-time net."),
 }
 
 def _ord(k): return f'{k}{"st" if k % 10 == 1 and k != 11 else "nd" if k % 10 == 2 and k != 12 else "rd" if k % 10 == 3 and k != 13 else "th"}'
