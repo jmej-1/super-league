@@ -1345,7 +1345,7 @@
 10922|Wanya Morris|OL|IND||3|
 10923|Dorian Williams|LB|BUF||3|
 10924|Zacch Pickens|DL|DAL||3|
-10925|Byron Young|DL|PHI|Questionable|3|
+10925|Byron Young|DL|PHI|Out|3|
 10926|Marte Mapu|DB|PIT||3|
 10927|Jordan Battle|DB|CIN||3|
 10930|Riley Moss|DB|DEN||3|
