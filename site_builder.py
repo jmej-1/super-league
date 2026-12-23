@@ -863,6 +863,11 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 """
 
 CSS += """
+/* a team's schedule: each played game's row tinted by the result, the way Wikipedia season schedules read */
+tr.rw>td{background:#E3F4E7}
+tr.rl>td{background:#FBE5E5}
+"""
+CSS += """
 @media(min-width:701px){.dcls .mnow{display:none!important}}
 
 .rlg2{position:relative}@media(max-width:760px){.rlg2{grid-area:lg;align-self:start;width:44px;height:44px}.rlg2 .im{width:29px;height:29px}.rtie .rlg2{width:36px;height:36px}.rtie .rlg2 .im{width:24px;height:24px}}.rtie .rlg2{grid-area:auto!important}.rlgn{position:absolute;right:-6px;bottom:-4px;background:var(--flag,#e0b43a);color:#0B1F44;font:800 11px/1 var(--body,inherit);border-radius:9px;padding:3px 5px;box-shadow:0 0 0 2px var(--field,#0b1a3a)}
@@ -5535,7 +5540,7 @@ class Site:
             return ('<span class="stags">' + "".join(f'<span class="stag{" bad" if n_ in ("Low score", "Most left on bench") else ""}">{n_}</span>' for n_ in L_) + '</span>') if L_ else ""
         for x in res:
             mv_, lv_ = wml.get(x["w"], (None, None)); ssv_ = SSW_.get((x["w"], r), 0.0)
-            sched.append(f'<tr><td class="c">{x["w"]}</td><td>{s_.tl(x["op"], pre)}</td><td class="c"><b class="{"pos" if x["win"] else "neg"}">{"W" if x["win"] else "L"}</b></td>'
+            sched.append(f'<tr class="{"rw" if x["win"] else "rl"}"><td class="c">{x["w"]}</td><td>{s_.tl(x["op"], pre)}</td><td class="c"><b class="{"pos" if x["win"] else "neg"}">{"W" if x["win"] else "L"}</b></td>'
                          f'<td class="r">{fp(x["me"])} - {fp(x["th"])}{wtags(x["w"])}</td><td>{pl(mv_) if mv_ else ""}</td><td class="r {"pos" if ssv_ > 0.05 else "neg" if ssv_ < -0.05 else "muted"}">{ssv_:+.1f}</td><td class="r">{x["ap"]} of {len(s.R) - 1}</td><td class="r"><a class="go gbt" href="{s_.gurl_r(x["w"], r, pre)}">Box score</a></td></tr>')
         for w in s_.weeks_left:
             x = s_.lev[(w, r)]; A, B = s_.upcoming(w, r), s_.upcoming(w, x["opp"])
@@ -5552,7 +5557,7 @@ class Site:
                 if g["op"] is None: sched.append(f'<tr class="fut">{rd_}<td class="muted"><i>{E(g.get("tbd") or "To be decided")}</i></td><td class="c muted">-</td><td></td><td></td><td></td><td></td><td></td></tr>'); continue
                 gu_ = s_.gurl_r(g["w"], r, pre)
                 if g["done"]:
-                    sched.append(f'<tr>{rd_}<td>{s_.tl(g["op"], pre)}</td><td class="c"><b class="{"pos" if g["win"] else "neg"}">{"W" if g["win"] else "L"}</b></td><td class="r">{fp(g["me"])} - {fp(g["th"])}</td><td></td><td></td><td class="r">{(str(pxw_[g["w"]]["ap"]) + " of " + str(pxw_[g["w"]]["n"])) if g["w"] in pxw_ else ""}</td><td class="r"><a class="go gbt" href="{gu_}">Box score</a></td></tr>')
+                    sched.append(f'<tr class="{"rw" if g["win"] else "rl" if not g.get("tie") else ""}">{rd_}<td>{s_.tl(g["op"], pre)}</td><td class="c"><b class="{"pos" if g["win"] else "neg"}">{"W" if g["win"] else "L"}</b></td><td class="r">{fp(g["me"])} - {fp(g["th"])}</td><td></td><td></td><td class="r">{(str(pxw_[g["w"]]["ap"]) + " of " + str(pxw_[g["w"]]["n"])) if g["w"] in pxw_ else ""}</td><td class="r"><a class="go gbt" href="{gu_}">Box score</a></td></tr>')
                 else:
                     mid_ = (f'Live' if g["live"] else (pct(g["pw"]) if g["pw"] is not None else ""))
                     sc_ = f'{fp(g["me"])} - {fp(g["th"])}' if g["live"] else ""
@@ -5840,7 +5845,7 @@ class Site:
                       f'<div class="scroll"><table class="rost" data-m="pos" data-k="war" data-d="-1" style="min-width:0"><thead><tr><th class="pcol srt" data-k="pos" tabindex="0" role="button">Pos</th>{th_("n", "Player", "")}{th_("stint", "Stint", "")}{th_("gs", '<span class="tip" tabindex="0" data-tip="Weeks he started, of the weeks he could have: on this roster, not on bye.">Started</span>')}'
                       f'{th_("war", "WAR")}{th_("pts", "Pts")}{th_("avg", "Avg")}{th_("edge", "PAA", "r xd")}{th_("best", "High", "r xd")}{th_("bench", "Bench pts", "r xd")}{th_("lob", "Left on bench", "r xd")}{th_("wmvp", "Wk MVP", "r xd")}{th_("gmvp", "Gm MVP", "r xd")}</tr></thead><tbody>{"".join(ros_rows)}</tbody></table></div>'
                       f'<p class="note">Everyone on the team for at least one week\'s games in {yr} (started or on the bench). Players added and dropped between games are in Moves. Bold = on the roster now. Pts and Avg are from starts. High = his best single start. Left on bench = points the team missed by benching him in weeks he should have started. Wk MVP = Week MVP awards, Gm MVP = top player on the winning side of a game, both for this team. Started = weeks started of the weeks he was available (on the roster, not on bye or IR). Tap a column to sort.</p>')
-        tabs = [("overview", "Overview"), ("schedule", "Schedule"), ("roster", "Roster"), ("lineups", "Lineups"), ("moves", "Moves"), ("draft", "Draft"), ("awards", "Awards & records")]
+        tabs = [("overview", "Overview"), ("roster", "Roster"), ("lineups", "Lineups"), ("moves", "Moves"), ("draft", "Draft"), ("awards", "Awards & records")]
         ctabs = [("overview", "Overview"), ("records", "Records & awards"), ("lineups", "Lineups"), ("moves", "Moves"), ("h2h", "Head to head"), ("history", "History")]
         tu = s_.turl(r, pre, True)
         def chips(cur):
@@ -6131,11 +6136,11 @@ class Site:
 <section><h2>{yr} season</h2>
 {season_stats}</section>
 {seed_or_post}
+<section id="schedule"><h2>Schedule</h2>{sched_t}</section>
 <section><h2>Weekly scores</h2>{chart}</section>
 <section><h2>Luck <small>wins vs xWins after every game, <a href="{pre}standings.html#luck">compare all teams</a></small></h2><a class="stats" href="{pre}standings.html#luck" style="grid-template-columns:repeat(3,1fr);color:inherit;text-decoration:none">{stat("Wins", str(s_.Wa[r]))}{stat("xWins", f"{s_.xwa[r]:.1f}")}{stat("Luck", f"{lk:+.1f}", f"{ordn(lrank)} luckiest of {len(s.R)}" + (f", {lk_reg:+.1f} in the regular season" if npost_ else ""))}</a>{s_.luck_chart(luck_rows, f"{M[r]} {yr} wins and xWins by game", post_from=len(res) if npost_ else None)}</section>
 {s_.story_list(s_.stories_for(team=r)[:3], "")}
 </div>
-<div class="tpanel" data-t="schedule"><section><h2>Schedule</h2>{sched_t}</section></div>
 <div class="tpanel" data-t="roster"><section><h2>{yr} roster</h2>{roster_all}</section>
 <section><h2>WAR by position</h2>{s_.war_pos_strip(r)}</section></div>
 <div class="tpanel" data-t="draft"><section><h2>{yr} draft</h2>{draft_t}</section></div>
