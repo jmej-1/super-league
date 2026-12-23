@@ -1053,6 +1053,7 @@ def nfl_sched(s):
     return out
 
 
+BUYIN_ = 100          # each team's buy-in; the champion takes the whole pot
 NAV = [("index.html", "Home", "home"), ("standings.html", "Standings", "standings"), ("schedule.html", "Schedule", "schedule"), ("playoffs.html", "Playoffs", "playoffs"),
        ("teams.html", "Teams", "teams"), ("players.html", "Players", "players"), ("statlab.html", "Stat Lab", "statlab"),
        ("races.html", "Awards", "races"), ("records.html", "Records", "records"), ("h2h.html", "Head to head", "h2h"),
@@ -3484,7 +3485,7 @@ class Site:
         else: led += f' The {yr} season{" is the league&#39;s first" if len(ys) == 1 else ""}' + (", and the first champion will be crowned in the final." if len(ys) == 1 else ".")
         mostT = ", ".join(f'{tn(r)} ({c})' for r, c in ttl.most_common() if c == max(ttl.values())) if ttl else "None yet"
         rows = [("Sport", "Fantasy football"), ("Founded", ys[0]), ("Teams", str(n_)), ("Platform", "Sleeper"), ("Format", "Redraft, half-point PPR"),
-                ("Commissioners", "Jesse and Sammy"), ("Regular season", f"{RS} weeks"), ("Playoffs", f"{PT} teams"),
+                ("Commissioners", "Jesse and Sammy"), ("Buy-in", f"${BUYIN_}"), ("Prize", f"${BUYIN_ * n_:,}, winner take all"), ("Regular season", f"{RS} weeks"), ("Playoffs", f"{PT} teams"),
                 ("Champion", f'{tn(I["champ"])} ({yr})' if I["champ"] else f"To be decided ({yr})"), ("Most titles", mostT)]
         info = '<aside class="awinfo"><h3>Super League</h3><dl>' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows) + '</dl></aside>'
         def mv(y):
@@ -5296,7 +5297,10 @@ class Site:
         # playoffs: only the postseason. The bracket (projected until the field is set) and each team's chances round by round
         P["playoffs.html"] = page(f"Playoffs, Super League {yr}", s_.head("Playoffs", f"Weeks {pw0}-{pw0 + 2}") +
             (f'<main class="wrap"><section><h2>Bracket</h2>{s_.bracket_full(pre)}</section>' if set_ else f'<main class="wrap"><section><h2>Projected bracket</h2><div class="zkey"><span>Each seed goes to the team most likely to finish there. Top {B_} get a bye, top {P_} make it</span></div>{bracket}</section>') +
-            f'<section><h2>Title odds</h2><div class="scroll wide"><table class="todds"><thead><tr><th></th><th>Team</th><th class="c">Record</th><th>Title</th><th>Final</th><th><span class="nmf">Semifinals</span><span class="nms">Semis</span></th><th>Bye</th><th><span class="nmf">Playoffs</span><span class="nms">PO</span></th></tr></thead><tbody>{orows}</tbody></table></div>'
+            f'<section><h2>Title odds</h2>'
+            + ((lambda al_: f'<p class="intro">Winner takes all: ${BUYIN_ * len(s.R):,} (a ${BUYIN_} buy-in from each of the {len(s.R)} teams). What each team\'s title chance is worth: '
+               + ", ".join(f'{E(s_.M[r])} ${s_.SIM[0][r]["ti"] * BUYIN_ * len(s.R):,.0f}' for r in al_) + '.</p>')(sorted([r for r in s.R if s_.SIM[0][r]["ti"] > 0], key=lambda r: -s_.SIM[0][r]["ti"])))
+            + f'<div class="scroll wide"><table class="todds"><thead><tr><th></th><th>Team</th><th class="c">Record</th><th>Title</th><th>Final</th><th><span class="nmf">Semifinals</span><span class="nms">Semis</span></th><th>Bye</th><th><span class="nmf">Playoffs</span><span class="nms">PO</span></th></tr></thead><tbody>{orows}</tbody></table></div>'
             f'<p class="more"><a class="go" href="standings.html#tracker">How these odds moved all season</a></p></section>'
             f'</main>{s_.footer(pre)}', pre, "playoffs")
         P["schedule.html"] = page(f"Schedule, Super League {yr}", s_.head("Schedule", "Pick a week. Tap a game for the box score or preview.") +
@@ -5495,7 +5499,7 @@ class Site:
                         f'<td data-v="{s_.PFa[r]:.2f}">{s_.PFa[r]:.1f}</td><td data-v="{s_.stand.index(r) + 1}">{ordn(s_.stand.index(r) + 1)}</td><td data-v="0">0</td><td data-v="{HN_[r]}">{HN_[r]}</td></tr>')(*wl_(r))
                        for r in sorted(s.R, key=lambda r: M[r].lower()))
         bw_ = max(s.R, key=lambda r: (wl_(r)[0] + wl_(r)[2] / 2) / max(1, sum(wl_(r)))); bp_ = max(s.R, key=lambda r: s_.PFa[r]); bh_ = max(s.R, key=lambda r: HN_[r])
-        tbox = (f'<aside class="awinfo"><h3>Super League</h3><dl><dt>Founded</dt><dd>{yr}</dd><dt>Teams</dt><dd>{len(s.R)}</dd><dt>Seasons</dt><dd>1</dd><dt>Format</dt><dd>Redraft, {s.L["regular_season_weeks"]}-week season, top {s.L.get("playoff_teams", 6)} make the playoffs</dd>'
+        tbox = (f'<aside class="awinfo"><h3>Super League</h3><dl><dt>Founded</dt><dd>{yr}</dd><dt>Teams</dt><dd>{len(s.R)}</dd><dt>Seasons</dt><dd>1</dd><dt>Prize</dt><dd>${BUYIN_ * len(s.R):,}, winner take all (${BUYIN_} buy-in)</dd><dt>Format</dt><dd>Redraft, {s.L["regular_season_weeks"]}-week season, top {s.L.get("playoff_teams", 6)} make the playoffs</dd>'
                 f'<dt>Champions</dt><dd>None yet</dd><dt>Best record</dt><dd>{E(M[bw_])} ({s_.rec_all(bw_)[0]})</dd><dt>Most points</dt><dd>{E(M[bp_])} ({fp(s_.PFa[bp_])})</dd><dt>Most honors</dt><dd>{E(M[bh_])} ({HN_[bh_]})</dd></dl></aside>')
         P["teams.html"] = page(f"Teams, Super League {yr}", s_.head("Teams", "Every manager, A to Z. Each page has their all-time numbers, with a page for every season.") +
                                f'<main class="wrap"><div class="awtop pwtop twtop"><section><div class="teams">{dir_rows}</div></section>{tbox}</div>'
