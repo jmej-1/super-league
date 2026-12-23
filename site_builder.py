@@ -4840,6 +4840,7 @@ class Site:
         s = s_.s; M = s_.M; nm = s_.pn; out = s_.SIM[0]; n = s_.n; W0, PF = s_.W0, s_.PF; wk0 = s.nxt; pre = ""
         F = {}
         rows = []; PV = getattr(s, "prev", None)
+        PST_ = any(s_.pxg[r] for r in s.R)          # once postseason games are played: the seeding record, plus the overall one (every game, like a college football table)
         def mvr(r, k):
             if not PV: return ""
             d = PV["rank"][r] - k
@@ -4863,11 +4864,11 @@ class Site:
             o = out[r]; luck = W0[r] - s_.xw[r]
             P_, B_ = s.L["playoff_teams"], s.L["playoff_byes"]
             cls = ("zb " if k <= B_ else "zp " if k <= P_ else "out ") + ("byecut" if k == B_ else "cut" if k == P_ else "")
-            rows.append(f'<tr class="{cls}"><td class="rk">{k}<span class="mv">{mvr(r, k)}</span></td><td>{s_.tl(r, pre).replace("</b><small>", s_.clinch(r) + "</b><small>", 1)}</td><td class="c big">{s_.rec_str(r)}</td>'
+            rows.append(f'<tr class="{cls}"><td class="rk">{k}<span class="mv">{mvr(r, k)}</span></td><td>{s_.tl(r, pre).replace("</b><small>", s_.clinch(r) + "</b><small>", 1)}</td><td class="c big">{s_.rec_str(r)}</td>{f'<td class="c">{s_.rec_all(r)[0]}</td>' if PST_ else ""}'
                         f'<td class="r cp">{PFd[r]:.1f}</td><td class="r cp">{PA0[r]:.1f}</td><td class="r cp">{s_.xw[r]:.1f}</td><td class="r cp {"pos" if luck > 0.25 else "neg" if luck < -0.25 else ""}">{luck:+.1f}</td>'
                         f'<td class="b co">{bmv(r, "po")}</td><td class="b co">{bmv(r, "bye", "b2")}</td><td class="b co">{bmv(r, "ti", "b3")}</td></tr>')
         F["standings"] = (f'<div class="zkey"><span class="zk zb">Bye</span><span class="zk zp">Playoffs</span><span class="clkey"><span><span class="clz cly">y</span>bye</span><span><span class="clz clx">x</span>playoffs</span><span><span class="clz cle">e</span>eliminated</span></span></div><div class="rtog chips stog" role="group" aria-label="Standings view"><button type="button" data-v="odds" aria-pressed="true">Odds</button><button type="button" data-v="points" aria-pressed="false">Points</button></div>'
-                          f'<div class="scroll"><table class="stand" data-v="odds"><thead><tr><th></th><th>Team</th><th class="c">Record</th><th class="r cp">PF</th><th class="r cp">PA</th><th class="r cp">xWins</th>'
+                          f'<div class="scroll"><table class="stand" data-v="odds"><thead><tr><th></th><th>Team</th><th class="c">{'<span class="lgl">Regular season</span><span class="sml">Reg</span>' if PST_ else "Record"}</th>{'<th class="c">Overall</th>' if PST_ else ""}<th class="r cp">PF</th><th class="r cp">PA</th><th class="r cp">xWins</th>'
                           f'<th class="r cp">Luck</th><th class="co">Playoffs</th><th class="co">Bye</th><th class="co">Title</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
                           '')
         # luck over every game, with the parts: the standings above stay regular season, this is the whole record
