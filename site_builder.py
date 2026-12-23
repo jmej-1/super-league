@@ -283,6 +283,7 @@ a.gcard:hover{background:#fff} a.gcard:hover .t b{text-decoration:underline}
 .gr .t{flex:1;min-width:0} .gr .t b{display:block;font:800 21px/1.1 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .gr .t small{color:var(--mute);font-size:13px}
 .gr .s{font:900 32px/1 var(--disp)} .gr.l{color:var(--mute)} .gr.l .s{color:var(--mute)} .gr .s.p{color:var(--ink)}
 .gf{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--mute)}
+.gf .gmvp{flex:1;text-align:center;color:var(--ink);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}.gf .gmvp b{color:#A8860F;font-weight:700;margin-right:4px}
 .gf .tug{flex:1;--cb:#A9B1C2} .gf .tug .pc{color:var(--mute)} .gf .tug .pc .pb{color:#6E7689}
 .tug.favb{--ca:var(--chalk);--cb:var(--flag)} .gf .tug.favb{--ca:#A9B1C2;--cb:var(--flag)}
 .gf .tug.favb .pc .pa{color:#6E7689} .gf .tug.favb .pc .pb{color:var(--flag)}
@@ -3878,6 +3879,14 @@ class Site:
                 gw, ga, gb = (int(x) for x in n["game"].split("-"))
                 if (gw, min(ga, gb), max(ga, gb)) == key: return n
         return None
+    def game_mvp(s_, w, a, b):
+        """A finished game's MVP: the winner's best start by PAA against that week's medians (both, on a tie). (player, points) or None."""
+        s = s_.s; sc = s.G[w]["scores"]
+        if a not in sc or b not in sc or w not in s.W: return None
+        wi = a if sc[a] >= sc[b] else b
+        if wi not in s.W[w]: return None
+        md = s.pos_median(w); c = [(p - md[s.pos(i)], i, p) for i, p in s.W[w][wi]["S"] if i != "0" and s.pos(i) in md]
+        return (max(c)[1], max(c)[2]) if c else None
     def sline(s_, w, a, b):
         n = s_.story_for(w, a, b)
         return f'<span class="sline"><i>{s_.KIND[n["kind"]]}</i>{E(n["title"])}</span>' if n else ""
@@ -4927,7 +4936,9 @@ class Site:
             if done:
                 sa, sb = s.G[w]["scores"][a], s.G[w]["scores"][b]
                 row = lambda r, sc, won: f'<div class="gr {"w" if won else "l"}">{s_.logo(r, pre, "lg", w)}<span class="t"><b>{E(s_.TN(r, w))}</b><small>{E(s_.M[r])}</small></span><span class="s">{fp(sc)}</span></div>'
-                return f'<a class="gcard" href="{s_.gurl(w, a, b, pre)}">{row(a, sa, sa > sb)}{row(b, sb, sb > sa)}<div class="gf"><span class="tagf">Final</span><span>Box score</span></div>{s_.sline(w, a, b)}</a>'
+                gm_ = s_.game_mvp(w, a, b)
+                gmh_ = (f'<span class="gmvp"><b>Game MVP</b> {E(s.pos(gm_[0])) + " " if gm_[0].isdigit() else ""}{E(s.nm(gm_[0]))}, {fp(gm_[1])}</span>') if gm_ else ""
+                return f'<a class="gcard" href="{s_.gurl(w, a, b, pre)}">{row(a, sa, sa > sb)}{row(b, sb, sb > sa)}<div class="gf"><span class="tagf">Final</span>{gmh_}<span>Box score</span></div>{s_.sline(w, a, b)}</a>'
             A, B = s_.upcoming(w, a), s_.upcoming(w, b); pa = s_.win_p(A, B); live = s_.wk_live(w)
             sc = lambda r, mu: f'{fp(s_.now_pts(w, r))}<small>Proj {mu:.1f}</small>' if live else f"{mu:.1f}"
             row = lambda r, mu: f'<div class="gr">{s_.logo(r, pre, "lg")}<span class="t"><b>{E(s_.TN(r))}</b><small>{E(s_.M[r])}, {s_.rec_str(r)}</small></span><span class="s p">{sc(r, mu)}</span></div>'
