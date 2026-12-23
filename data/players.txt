@@ -203,7 +203,7 @@
 2592|Grady Jarrett|DT|CHI||11|
 2617|Alex Singleton|LB|DEN|Questionable|11|
 2747|Jason Myers|K|SEA||11|
-2750|DeAndre Carter|WR|DET|Questionable|11|
+2750|DeAndre Carter|WR||Questionable|11|
 2993|Rakeem Nunez-Roches|DT|TB||11|
 3048|Chris Manhertz|TE|NYG||11|
 3155|Laquon Treadwell|WR|IND||10|
@@ -357,7 +357,7 @@
 4966|Mike McGlinchey|T|DEN|Questionable|8|OL,OT
 4967|Bradley Chubb|LB|BUF||8|DL,LB
 4968|Tremaine Edmunds|LB|NYG|IR|8|
-4969|Vita Vea|DT|TB||8|
+4969|Vita Vea|DT|TB|IR|8|
 4970|Quenton Nelson|OL|SEA|Questionable|8|
 4971|Derwin James Jr.|DB|LAC||8|
 4972|Mason Rudolph|QB|PIT|Out|8|
@@ -401,7 +401,7 @@
 5071|DeShon Elliott|DB|PIT|IR|8|
 5073|Sebastian Joseph-Day|DT|PIT|IR|8|
 5075|Ogbo Okoronkwo|LB|SF||8|DL,LB
-5086|Marquez Valdes-Scantling|WR|DAL||8|
+5086|Marquez Valdes-Scantling|WR|||8|
 5087|JK Scott|P|LAC||8|
 5090|Folorunso Fatukasi|DT|LV||8|
 5095|Daniel Carlson|K|MIA||8|
@@ -443,7 +443,7 @@
 5461|Trent Sieg|LS|DAL||8|
 5466|John Franklin-Myers|DT|TEN|Questionable|8|DL,LB
 5493|Charvarius Ward|CB|IND||8|
-5519|Tavierre Thomas|DB|NYG||8|
+5519|Tavierre Thomas|DB|||8|
 5520|Jonathan Owens|DB|IND||8|
 5532|Daniel Ekuale|DT|WAS||8|
 5534|Elijah Campbell|DB|NYG||8|
@@ -612,7 +612,7 @@
 6790|D'Andre Swift|RB|CHI||6|
 6791|C.J. Henderson|CB|ATL||6|
 6792|Javon Kinlaw|DT|WAS|IR|6|
-6793|Tristan Wirfs|T|TB|Questionable|6|OL,OT
+6793|Tristan Wirfs|T|TB|IR|6|OL,OT
 6794|Justin Jefferson|WR|MIN||6|
 6796|Mekhi Becton Sr.|OT|||6|OL,OT
 6797|Justin Herbert|QB|LAC||6|
@@ -950,7 +950,7 @@
 8081|Jake Curhan|T|CAR||5|
 8104|Dee Alford|DB|BUF|IR|5|
 8107|Nikola Kalinic|TE|CHI|IR|4|
-8110|Jake Ferguson|TE|DAL|Questionable|4|
+8110|Jake Ferguson|TE|DAL|Out|4|
 8111|Cade Otton|TE|TB||4|
 8112|Drake London|WR|ATL|Questionable|4|
 8114|Erik Ezukanma|WR|PHI||4|
@@ -1009,7 +1009,7 @@
 8210|Chig Okonkwo|TE|WAS||4|
 8214|Cole Turner|TE|MIA|IR|4|
 8219|Jelani Woods|TE|NYJ||4|
-8220|Sincere McCormick|RB|SF||4|
+8220|Sincere McCormick|RB|||4|
 8223|Velus Jones Jr.|RB|SEA||4|
 8225|Daniel Bellinger|TE|TEN||4|
 8227|Teagan Quitoriano|TE|ARI|IR|4|
@@ -1346,7 +1346,7 @@
 10923|Dorian Williams|LB|BUF||3|
 10924|Zacch Pickens|DL|DAL||3|
 10925|Byron Young|DL|PHI|Out|3|
-10926|Marte Mapu|DB|PIT||3|
+10926|Marte Mapu|DB|||3|
 10927|Jordan Battle|DB|CIN||3|
 10930|Riley Moss|DB|DEN||3|
 10932|Garrett Williams|DB|ARI||3|
@@ -1481,7 +1481,7 @@
 11263|Lorenz Metz|OL|NE||2|
 11273|Ben VanSumeren|RB|KC|IR|3|
 11280|Brady Russell|RB|SEA||3|
-11281|Liam Anderson|LB|MIA||3|
+11281|Liam Anderson|LB|||3|
 11292|Tommy DeVito|QB|NE||3|
 11299|Zavier Scott|RB|CHI|IR|3|
 11304|E.J. Jenkins|TE|ATL||3|
@@ -1498,7 +1498,7 @@
 11336|Eku Leota|LB|ARI||3|
 11338|Cory Durden|DT|NE||3|
 11343|Starling Thomas V|CB|ARI||3|
-11345|Chris Smith|DL|TEN||3|
+11345|Chris Smith|DL|||3|
 11348|Trevor Nowaske|LB|DET||3|
 11350|Mohamoud Diabate|LB|GB||3|
 11352|Ronnie Hickman|DB|CLE||3|
@@ -1798,7 +1798,7 @@
 11963|Chris Collier|RB||Questionable|2|
 11972|Isaiah Iton|DL|||2|
 11993|Tyrek Funderburk|CB|DAL||2|
-11994|Kameron Johnson|WR|TB|Out|2|
+11994|Kameron Johnson|WR|TB|IR|2|
 12001|Lawrence Keys|WR|||2|
 12005|Jack Browning|K/P|MIA||2|
 12015|Harrison Mevis|K|||2|
@@ -1999,7 +1999,7 @@
 12595|Trey Amos|DB|WAS||1|
 12596|Maxwell Hairston|DB|BUF||1|
 12597|Nick Emmanwori|DB|SEA||1|
-12598|Jonah Savaiinaea|OL|MIA|Questionable|1|
+12598|Jonah Savaiinaea|OL|MIA|Doubtful|1|
 12599|Tyler Booker|OL|DAL||1|
 12600|Aireontae Ersery|OL|HOU||1|
 12601|Azareye'h Thomas|DB|NYJ||1|
@@ -2007,7 +2007,7 @@
 12604|Andrew Mukuba|DB|PHI||1|
 12605|Jacob Parrish|DB|TB||1|
 12606|Ozzy Trapilo|OL|CHI|IR|1|
-12607|Jamon Johnson|LB|MIA||1|
+12607|Jamon Johnson|LB|||1|
 12608|Tyler Batty|DL|MIN|IR|1|
 12609|Fadil Diggs|DL|NO||1|
 12610|Princely Umanmielen|DL|CAR||1|
@@ -2168,7 +2168,7 @@
 12816|Dalton Cooper|OT|GB||1|
 12817|Jake Briningstool|TE|KC||1|
 12819|Kevin Knowles|DB|TB||1|
-12826|Ulysses Bentley IV|RB|CLE||1|
+12826|Ulysses Bentley IV|RB|||1|
 12829|Coleman Owen|WR|GB||1|
 12835|Marlowe Wax|LB|LAC||1|
 12836|Trey Washington|DB|IND||1|
@@ -2309,7 +2309,7 @@
 13213|Lucas Scott|RB|BAL||1|
 13214|Kaimon Rucker|LB|BAL||1|
 13215|Kai Kroeger|P|HOU||1|
-13216|Derrick Canteen|CB|TEN||1|
+13216|Derrick Canteen|CB|||1|
 13224|Anthony Campbell|DT|GB||1|
 13230|Vershon Lee|OL|LV||1|
 13249|Thomas Gordon|TE|DET||1|
