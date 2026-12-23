@@ -4941,7 +4941,7 @@ class Site:
                 return f'<a class="gcard" href="{s_.gurl(w, a, b, pre)}">{row(a, sa, sa > sb)}{row(b, sb, sb > sa)}<div class="gf"><span class="tagf">Final</span>{gmh_}<span>Box score</span></div>{s_.sline(w, a, b)}</a>'
             A, B = s_.upcoming(w, a), s_.upcoming(w, b); pa = s_.win_p(A, B); live = s_.wk_live(w)
             sc = lambda r, mu: f'{fp(s_.now_pts(w, r))}<small>Proj {mu:.1f}</small>' if live else f"{mu:.1f}"
-            row = lambda r, mu: f'<div class="gr">{s_.logo(r, pre, "lg")}<span class="t"><b>{E(s_.TN(r))}</b><small>{E(s_.M[r])}, {s_.rec_str(r)}</small></span><span class="s p">{sc(r, mu)}</span></div>'
+            row = lambda r, mu: f'<div class="gr">{s_.logo(r, pre, "lg")}<span class="t"><b>{E(s_.TN(r))}</b><small>{E(s_.M[r])}, {s_.rec_at(r, w - 1)}</small></span><span class="s p">{sc(r, mu)}</span></div>'
             return f'<a class="gcard fut" href="{s_.gurl(w, a, b, pre)}">{row(a, A[0])}{row(b, B[0])}<div class="gf">{s_.rope(a, b, pa)}</div>{s_.sline(w, a, b)}</a>'
         opts = "".join(f'<option value="{w}"{" selected" if w == wk0 else ""}>{s_.wlab(w)}{"" if w in s.G else ((" (live)" if s_.wk_live(w) else " (up next)") if w == wk0 else " (upcoming)")}</option>' for w in allw)
         RSw_ = s.L["regular_season_weeks"]
@@ -4964,7 +4964,7 @@ class Site:
             if w == pw_:
                 for k_ in (0, 1):
                     r_ = s_.stand[k_]
-                    po.append(f'<a class="gcard fut" href="{s_.turl(r_, pre)}"><div class="gtag"><span class="tagf">Bye</span></div><div class="gr">{s_.logo(r_, pre, "lg")}<span class="t"><b><span class="muted">{k_ + 1}.</span> {E(s_.TN(r_))}</b><small>{E(s_.M[r_])}, {s_.rec_str(r_)}</small></span></div><div class="gbye">Straight to the semifinals</div></a>')
+                    po.append(f'<a class="gcard fut" href="{s_.turl(r_, pre)}"><div class="gtag"><span class="tagf">Bye</span></div><div class="gr">{s_.logo(r_, pre, "lg")}<span class="t"><b><span class="muted">{k_ + 1}.</span> {E(s_.TN(r_))}</b><small>{E(s_.M[r_])}, {s_.rec_at(r_, w - 1)}</small></span></div><div class="gbye">Straight to the semifinals</div></a>')
             sec = lambda h, cs: f'<h3 class="poh">{h}</h3><div class="gcards">{"".join(cs)}</div>' if cs else ""
             return sec("Playoffs", po) + sec("Consolation", co)
         panels = "".join((f'<div class="wkp" data-w="{w}">{pocards(w)}</div>') if w in POW else (f'<div class="wkp" data-w="{w}">{pweek(w)}</div>') if w > RSw_ else (f'<div class="wkp" data-w="{w}"><div class="gcards">' +
