@@ -566,6 +566,13 @@ a.nbox span{font:800 22px var(--disp)} a.nbox .go{margin-left:auto;font:600 14px
 a.readstory{display:flex;flex-direction:column;gap:4px;max-width:640px;margin:22px auto 0;padding:12px 16px;border:1px solid var(--yard);text-decoration:none;color:var(--chalk);font:800 22px/1.1 var(--disp);text-align:center}
 a.readstory:hover{border-color:var(--flag)}
 a.readstory small{font:500 15px/1.35 var(--body);color:var(--mute)}a.readstory small.sty{font:700 12px var(--body);color:var(--flag);letter-spacing:.02em}
+.hstory{margin:26px 0 6px;padding:22px 24px 14px;background:var(--paper,#fff);border:1px solid var(--rule);border-top:4px solid var(--flag)}
+.hstory .hsk{margin:0 0 6px;font-size:13px;font-weight:700;color:#A8860F}
+.hstory h2{margin:0 0 8px;font-size:clamp(26px,3.4vw,38px);line-height:1.08}
+.hstory .hsd{margin:0 0 14px;font-size:17px;color:var(--mute);max-width:70ch}
+.hstory .hsb{max-width:70ch;font-size:17px;line-height:1.6}.hstory .hsb p{margin:0 0 12px}
+.hstory summary{cursor:pointer;font-weight:700;color:var(--ink);margin:4px 0 10px;list-style:none}.hstory summary::-webkit-details-marker{display:none}
+.hstory summary::after{content:" +";color:#A8860F}.hstory details[open] summary::after{content:" \2212"}
 .stwrap a.readstory,a.stcard{background:var(--paper,#fff);color:var(--ink);border-color:var(--rule);margin:22px auto 4px;text-align:left;max-width:none}
 .stwrap a.readstory:hover,a.stcard:hover{border-color:var(--flag)}
 @media (max-width:760px){a.fcover{flex-direction:column;align-items:flex-start} article.story{font-size:17px}}
@@ -3349,7 +3356,49 @@ class Site:
         m["teams"] = [int(x) for x in m.get("teams", "").split(",") if x.strip()]
         m["players"] = [x.strip() for x in m.get("players", "").split(",") if x.strip()]
         m["games"] = [tuple(int(y) for y in x.split(":")) for x in m.get("games", "").split(",") if x.strip()]
+        try: s_.story_live(m)
+        except Exception as ex: print("story live numbers:", ex)
         s_._story = m; return m
+
+    def story_now(s_, kind, args):
+        """Today's value of a number a story quotes. wp:W:a:b = a's chance to beat b in week W (None once that game is final);
+        ti:r = r's title odds; proj:W:r = r's projection for week W. Percentages in points (53.4), projections in points."""
+        s = s_.s
+        if kind == "ti": return s_.SIM[0][args[0]]["ti"] * 100
+        if kind in ("wp", "proj"):
+            w = args[0]
+            if w <= s.last or (w in getattr(s, "pweeks", []) and s_.wk_final(w)): return None          # that game is over: the story's number stands as written
+            if kind == "proj": return s_.upcoming(w, args[1])[0]
+            return s_.win_p(s_.upcoming(w, args[1]), s_.upcoming(w, args[2])) * 100
+        return None
+
+    def story_live(s_, m):
+        """A story's numbers stay current. {{kind:args}} prints today's value. {{kind:args~written}} prints today's value while it's within
+        3 points of what was written (a small drift isn't news), and otherwise keeps the written number and adds a dated line at the end of
+        that paragraph saying where it stands now. Kinds: wp:W:a:b, ti:r, proj:W:r."""
+        s = s_.s; today = datetime.date.today().strftime("%b %-d")
+        def lab(kind, a):
+            if kind == "wp": return f"{s.M[a[1]]}'s chance against {s.M[a[2]]}"
+            if kind == "ti": return f"{s.M[a[0]]}'s title odds"
+            return f"{s.M[a[1]]}'s projection"
+        def fmt(kind, v): return f"{v:.1f}" + ("%" if kind != "proj" else "")
+        def run(t, notes):
+            def sub(x):
+                kind, rest = x.group(1), x.group(2); args, _, said = rest.partition("~"); a = [int(y) for y in args.split(":") if y]
+                now = s_.story_now(kind, a)
+                if not said: return fmt(kind, now) if now is not None else ""
+                said = float(said)
+                if now is None or abs(now - said) <= 3: return fmt(kind, now if now is not None else said)
+                notes.append(f'{lab(kind, a)} {"has since climbed" if now > said else "has since slipped"} to {fmt(kind, now)} ({today}).')
+                return fmt(kind, said)
+            return re.sub(r"\{\{(wp|ti|proj):([\d:.~]+)\}\}", sub, t)
+        m["title"] = run(m["title"], []); m["dek"] = run(m.get("dek", ""), [])
+        out = []
+        for p_ in m["paras"]:
+            notes = []; t = run(p_, notes)
+            if notes: t += " Update: " + " ".join(n[0].upper() + n[1:] for n in notes)
+            out.append(t)
+        m["paras"] = out
 
     def story_html(s_, pre):
         m = s_.story()
@@ -3364,9 +3413,19 @@ class Site:
         return hero + '<main class="wrap"><article class="story">' + "".join(f"<p>{inl(x)}</p>" for x in m["paras"]) + '</article></main>'
 
     def story_card(s_, pre):
+        """The story's one home: on the front page, headline and dek up top, the first paragraph, the rest a tap away."""
         m = s_.story()
         if not m: return ""
-        return f'<a class="readstory" href="{pre}story.html"><small class="sty">The latest</small>{E(m["title"])}<small>{E(m.get("dek", ""))}</small></a>'
+        def inl(t):
+            t = E(t)
+            t = re.sub(r"\[p:([\w]+)\]", lambda x: s_.pa(x.group(1)), t)
+            return re.sub(r"\[t:(\d+)\]", lambda x: f'<a href="{s_.turl(int(x.group(1)), pre)}">{E(s_.TN(int(x.group(1))))}</a>', t)
+        d = datetime.date.fromisoformat(m["date"]) if m.get("date") else None
+        P_ = m["paras"]
+        return (f'<section id="story" class="hstory"><p class="hsk">Story{(", " + d.strftime("%B %-d")) if d else ""}</p><h2>{E(m["title"])}</h2>'
+                f'<p class="hsd">{E(m.get("dek", ""))}</p><div class="hsb"><p>{inl(P_[0])}</p>'
+                + (f'<details><summary>Keep reading</summary>{"".join(f"<p>{inl(x)}</p>" for x in P_[1:])}</details>' if len(P_) > 1 else "")
+                + '</div></section>')
 
     def rv_slug(s_, a, b):
         x, y = sorted((s_.M[a], s_.M[b]), key=str.lower)
@@ -5428,7 +5487,7 @@ class Site:
         (t1_, b1_), (t2_, b2_) = s_.po_pages(pre); P[f"season/{yr}-playoffs.html"] = page(f"{t1_}, Super League", b1_ + s_.footer(pre), pre, "about"); P[f"season/{yr}-championship.html"] = page(f"{t2_}, Super League", b2_ + s_.footer(pre), pre, "about")
         t3_, b3_ = s_.draft_article(pre); P[f"season/{yr}-draft.html"] = page(f"{t3_}, Super League", b3_ + s_.footer(pre), pre, "about")
         for k_, (t4_, b4_) in s_.rivalry_pages(pre).items(): P[f"rivalry/{k_}.html"] = page(f"{t4_}, Super League", b4_ + s_.footer(pre), pre, "about")
-        if s_.story(): P["story.html"] = page(f'{s_.story()["title"]}, Super League', s_.story_html(pre) + s_.footer(pre), pre, "home")
+        pass          # the story has no page of its own: it lives on the home page (/story opens it there)
         t_, h_, b_ = s_.league_page(pre); P["super-league.html"] = page("Super League", h_ + b_ + s_.footer(pre), pre, "about")
         P["money.html"] = page(f"Money, Super League", s_.head("Money", f"${BUYIN_} buy-in a season, winner takes all. Every manager's all-time ledger.") + f'<main class="wrap">{s_.money_page(pre)}</main>{s_.footer(pre)}', pre, "about")
         P["about.html"] = page(f"League info, Super League {yr}", s_.head("League info", "") + f'<main class="wrap">{s_.about_page(pre)}</main>{s_.footer(pre)}', pre, "about")
@@ -8897,6 +8956,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var tmn=TMN[(p[0]||'').toLowerCase()]; if(tmn){ p=['team',tmn].concat(p.slice(1)); }
     if(p[0]==='news'&&p[1]&&window.NG&&NG[p[1]]){ nav('#/'+NG[p[1]],true); return; }
     if(p[0]==='news'&&!(window.NWS||[]).length){ nav('#/',true); return; }      // stories are gone: old links land on the home page
+    if(p[0]==='story'){ nav('#/',true); setTimeout(function(){ var e_=document.getElementById('story'); if(e_){ var d_=e_.querySelector('details'); if(d_) d_.open=true; e_.scrollIntoView({behavior:'instant',block:'start'}); } },120); return; }      // the story lives on the home page
     if(p[0]==='player'&&window.PD){ renderPlayer(p[1],p[2]); id='player'; }
     else if(p[0]==='nfl'&&window.PD){ var nsame=(window._lastNFL===p[1]); window._lastNFL=p[1]; renderNFL(p[1],p[2]); id='nfl'; if(nsame) window._keepY=1; }
     else if(p[0]==='team'||p[0]==='game'||p[0]==='award'||p[0]==='season'||p[0]==='rivalry'||(p[0]==='news'&&p[1])){id=p[0]+'/'+p[1];sub=p[2];}else{id=p[0]||'home';sub=p[1];}
@@ -8906,7 +8966,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var same=(window._lastP===hit.getAttribute('data-p')); window._lastP=hit.getAttribute('data-p');
     pgs.forEach(function(e){e.hidden=(e!==hit);});
     if(window.SLgo) SLgo(hit);
-    setTimeout(function(){ try{ yearLinks(hit); }catch(e){} try{ storyCard(hit, p[0]==='player'?'player/'+p[1]:hit.getAttribute('data-p')); }catch(e){} },90);      // after the page has drawn its text
+    setTimeout(function(){ try{ yearLinks(hit); }catch(e){}  },90);      // after the page has drawn its text
     if(!hit._wk){ var pid_=hit.getAttribute('data-p')||''; if(pid_==='standings'||pid_==='teams'||pid_.indexOf('team/')===0){ hit._wk=1; try{ wikiPage(hit); }catch(e){} } }
     if(p[0]==='players'&&p[1]){ var sec=hit.querySelector('.psearch').closest('section');
       sec.querySelector('.psearch').value=''; sec.querySelector('.pown').value='all';
