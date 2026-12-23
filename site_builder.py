@@ -865,6 +865,8 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 
 CSS += """
 /* a team's schedule: each played game's row tinted by the result, the way Wikipedia season schedules read */
+.stand .sml{display:none}
+@media(max-width:700px){.stand .lgl{display:none}.stand .sml{display:inline}}
 tr.rw>td{background:#E3F4E7}
 tr.rl>td{background:#FBE5E5}
 """
