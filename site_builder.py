@@ -5298,8 +5298,6 @@ class Site:
         P["playoffs.html"] = page(f"Playoffs, Super League {yr}", s_.head("Playoffs", f"Weeks {pw0}-{pw0 + 2}") +
             (f'<main class="wrap"><section><h2>Bracket</h2>{s_.bracket_full(pre)}</section>' if set_ else f'<main class="wrap"><section><h2>Projected bracket</h2><div class="zkey"><span>Each seed goes to the team most likely to finish there. Top {B_} get a bye, top {P_} make it</span></div>{bracket}</section>') +
             f'<section><h2>Title odds</h2>'
-            + ((lambda al_: f'<p class="intro">Winner takes all: ${BUYIN_ * len(s.R):,} (a ${BUYIN_} buy-in from each of the {len(s.R)} teams). What each team\'s title chance is worth: '
-               + ", ".join(f'{E(s_.M[r])} ${s_.SIM[0][r]["ti"] * BUYIN_ * len(s.R):,.0f}' for r in al_) + '.</p>')(sorted([r for r in s.R if s_.SIM[0][r]["ti"] > 0], key=lambda r: -s_.SIM[0][r]["ti"])))
             + f'<div class="scroll wide"><table class="todds"><thead><tr><th></th><th>Team</th><th class="c">Record</th><th>Title</th><th>Final</th><th><span class="nmf">Semifinals</span><span class="nms">Semis</span></th><th>Bye</th><th><span class="nmf">Playoffs</span><span class="nms">PO</span></th></tr></thead><tbody>{orows}</tbody></table></div>'
             f'<p class="more"><a class="go" href="standings.html#tracker">How these odds moved all season</a></p></section>'
             f'</main>{s_.footer(pre)}', pre, "playoffs")
