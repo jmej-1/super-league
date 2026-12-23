@@ -5538,6 +5538,10 @@ class Site:
             L_ = [n_ for n_, ok_ in (("High score", t_["hi"] == r), ("Low score", t_["lo"] == r), ("Upset of the week", t_["up"] == r),
                                      ("Perfect lineup", r in t_["perfect"]), ("Most left on bench", t_["bench"] == r)) if ok_]
             return ('<span class="stags">' + "".join(f'<span class="stag{" bad" if n_ in ("Low score", "Most left on bench") else ""}">{n_}</span>' for n_ in L_) + '</span>') if L_ else ""
+        def pmv_(w):          # a postseason game's Team MVP: his best start by PAA against that week's medians (the teams that played)
+            if w not in s.W or r not in s.W[w]: return ""
+            md_ = s.pos_median(w); c_ = [dict(i=i, p=p, pm=p - md_[s.pos(i)]) for i, p in s.W[w][r]["S"] if i != "0" and s.pos(i) in md_]
+            return pl(max(c_, key=lambda x: x["pm"])) if c_ else ""
         for x in res:
             mv_, lv_ = wml.get(x["w"], (None, None)); ssv_ = SSW_.get((x["w"], r), 0.0)
             sched.append(f'<tr class="{"rw" if x["win"] else "rl"}"><td class="c">{x["w"]}</td><td>{s_.tl(x["op"], pre)}</td><td class="c"><b class="{"pos" if x["win"] else "neg"}">{"W" if x["win"] else "L"}</b></td>'
@@ -5557,7 +5561,7 @@ class Site:
                 if g["op"] is None: sched.append(f'<tr class="fut">{rd_}<td class="muted"><i>{E(g.get("tbd") or "To be decided")}</i></td><td class="c muted">-</td><td></td><td></td><td></td><td></td><td></td></tr>'); continue
                 gu_ = s_.gurl_r(g["w"], r, pre)
                 if g["done"]:
-                    sched.append(f'<tr class="{"rw" if g["win"] else "rl" if not g.get("tie") else ""}">{rd_}<td>{s_.tl(g["op"], pre)}</td><td class="c"><b class="{"pos" if g["win"] else "neg"}">{"W" if g["win"] else "L"}</b></td><td class="r">{fp(g["me"])} - {fp(g["th"])}</td><td></td><td></td><td class="r">{(str(pxw_[g["w"]]["ap"]) + " of " + str(pxw_[g["w"]]["n"])) if g["w"] in pxw_ else ""}</td><td class="r"><a class="go gbt" href="{gu_}">Box score</a></td></tr>')
+                    sched.append(f'<tr class="{"rw" if g["win"] else "rl" if not g.get("tie") else ""}">{rd_}<td>{s_.tl(g["op"], pre)}</td><td class="c"><b class="{"pos" if g["win"] else "neg"}">{"W" if g["win"] else "L"}</b></td><td class="r">{fp(g["me"])} - {fp(g["th"])}</td><td>{pmv_(g["w"])}</td><td class="r {"pos" if SSW_.get((g["w"], r), 0) > 0.05 else "neg" if SSW_.get((g["w"], r), 0) < -0.05 else "muted"}">{(f'{SSW_[(g["w"], r)]:+.1f}') if (g["w"], r) in SSW_ else ""}</td><td class="r">{(str(pxw_[g["w"]]["ap"]) + " of " + str(pxw_[g["w"]]["n"])) if g["w"] in pxw_ else ""}</td><td class="r"><a class="go gbt" href="{gu_}">Box score</a></td></tr>')
                 else:
                     mid_ = (f'Live' if g["live"] else (pct(g["pw"]) if g["pw"] is not None else ""))
                     sc_ = f'{fp(g["me"])} - {fp(g["th"])}' if g["live"] else ""
