@@ -201,7 +201,7 @@
 2525|Bobby Hart|T|SEA||11|OL,OT
 2543|Trent Brown|OL|HOU||11|OL,OT
 2592|Grady Jarrett|DT|CHI||11|
-2617|Alex Singleton|LB|DEN|Questionable|11|
+2617|Alex Singleton|LB|DEN|Out|11|
 2747|Jason Myers|K|SEA||11|
 2750|DeAndre Carter|WR||Questionable|11|
 2993|Rakeem Nunez-Roches|DT|TB||11|
@@ -491,7 +491,7 @@
 5892|David Montgomery|RB|HOU|IR|7|
 5893|C.J. Gardner-Johnson|DB|CHI||7|
 5894|Germaine Pratt|LB|CLE||7|
-5895|Chris Lindstrom|G|ATL|Questionable|7|OG,OL
+5895|Chris Lindstrom|G|ATL||7|OG,OL
 5898|Michael Deiter|OL|DEN|IR|7|
 5901|Tytus Howard|OL|CLE|Questionable|7|DL,OL,OT
 5904|David Edwards|OL|NO||7|OL,OT
@@ -503,7 +503,7 @@
 5914|David Long Jr.|CB|LAR||7|
 5917|Mecole Hardman Jr.|WR|IND||7|
 5927|Terry McLaurin|WR|WAS|IR|7|
-5934|Charles Omenihu|DE|WAS|Questionable|7|
+5934|Charles Omenihu|DE|WAS|Out|7|
 5938|Lil'Jordan Humphrey|WR|DEN||7|
 5944|Bobby Okereke|LB|CAR||7|
 5946|Jamel Dean|CB|PIT||7|
@@ -562,7 +562,7 @@
 6218|E.J. Speed|LB|HOU|PUP|7|
 6220|Cole Holcomb|LB|PIT||7|
 6221|Justin Skule|OT|TB|Questionable|7|OL,OT
-6271|Olamide Zaccheaus|WR|ATL|Questionable|7|
+6271|Olamide Zaccheaus|WR|ATL||7|
 6284|Marcus Epps|DB|PHI||7|
 6290|Scotty Miller|WR|CHI||7|
 6292|Nick Allegretti|G|WAS||7|OG,OL
@@ -610,7 +610,7 @@
 6787|Jedrick Wills|OT|ARI||6|OL,OT
 6788|Xavier McKinney|DB|GB||6|
 6790|D'Andre Swift|RB|CHI||6|
-6791|C.J. Henderson|CB|ATL||6|
+6791|C.J. Henderson|CB|ATL|Questionable|6|
 6792|Javon Kinlaw|DT|WAS|IR|6|
 6793|Tristan Wirfs|T|TB|IR|6|OL,OT
 6794|Justin Jefferson|WR|MIN||6|
@@ -658,7 +658,7 @@
 6867|Malik Harrison|LB|NYG||6|
 6868|DJ Wonnum|DE|DET||6|DL,LB
 6869|Adam Trautman|TE|DEN||6|
-6872|Kyle Dugger|DB|CIN|Questionable|6|
+6872|Kyle Dugger|DB|CIN|Out|6|
 6875|John Simpson|G|BAL||6|
 6881|Matt Hennessy|OL|DAL|IR|6|
 6882|Darnay Holmes|CB|ATL||6|
@@ -968,7 +968,7 @@
 8131|Isaiah Likely|TE|NYG||4|
 8132|Tyler Allgeier|RB|ARI||4|
 8134|Khalil Shakir|WR|BUF||4|
-8135|Treylon Burks|WR|WAS|Doubtful|4|
+8135|Treylon Burks|WR|WAS|Out|4|
 8136|Rachaad White|RB|WAS||4|
 8137|George Pickens|WR|DAL||4|
 8138|James Cook III|RB|BUF||4|
@@ -1094,7 +1094,7 @@
 8380|Thomas Booker IV|DL|LV||4|
 8381|Cobie Durant|DB|DAL|Questionable|4|
 8382|Kingsley Enagbare|DL|NYJ||4|
-8383|Cameron Thomas|DL|ATL||4|
+8383|Cameron Thomas|DL|ATL|Questionable|4|
 8384|Zyon McCollum|DB|TB||4|
 8385|George Karlaftis|DL|KC||4|
 8386|Damarri Mathis|DB|CLE|IR|4|
@@ -1321,10 +1321,10 @@
 10896|John Michael Schmitz Jr.|OL|NYG||3|
 10897|Tyrique Stevenson|CB|MIA||3|
 10898|Tuli Tuipulotu|DL|LAC||3|DL,LB
-10899|Gervon Dexter Sr.|DL|ATL|Questionable|3|
+10899|Gervon Dexter Sr.|DL|ATL||3|
 10901|Keeanu Benton|NT|PIT|IR|3|
 10902|Cody Mauch|T|TB||3|
-10903|Quan Martin|DB|WAS|Doubtful|3|
+10903|Quan Martin|DB|WAS|Out|3|
 10904|Keion White|DL|SF||3|
 10905|Brian Branch|DB|DET||3|
 10906|JuJu Brents|DB|MIA|Questionable|3|
@@ -2025,7 +2025,7 @@
 12622|Nohl Williams|CB|KC||1|
 12623|Ashton Gillotte|DE|KC||1|
 12624|Caleb Rogers|OL|LV||1|
-12625|Justin Walley|CB|IND|Questionable|1|
+12625|Justin Walley|CB|IND|Out|1|
 12626|Jaylin Smith|CB|HOU||1|
 12627|Dylan Fairchild|OL|CIN||1|
 12628|Sai'vion Jones|DE|DEN|IR|1|
