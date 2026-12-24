@@ -616,7 +616,7 @@
 6794|Justin Jefferson|WR|MIN||6|
 6796|Mekhi Becton Sr.|OT|||6|OL,OT
 6797|Justin Herbert|QB|LAC||6|
-6798|Jalen Reagor|WR|MIA|Questionable|6|
+6798|Jalen Reagor|WR|MIA|Doubtful|6|
 6799|Grant Delpit|DB|CLE||6|
 6800|K'Lavon Chaisson|LB|WAS|Questionable|6|DL,LB
 6801|Tee Higgins|WR|CIN||6|
