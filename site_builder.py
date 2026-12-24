@@ -9709,7 +9709,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if(hlRows) h+='<section><h2>Career highs and lows</h2><div class="lgrg">'+hlRows+'</div></section>';
     // best seasons: once there are enough of them to compare (two full seasons and a third under way), his top three by each stat
     if(yrs.length>=3||window.LGSEA){
-      var SE=yrs.map(function(y){ var S=d.sea[y], st=S.s||[], ns=(S.w||[]).filter(function(x){ return x[2]&&[3,4,5,6].indexOf(x[8])<0; }), ww=0, ll=0, tw={};
+      var SE=yrs.map(function(y){ var S=d.sea[y], st=S.s||[], ns=(S.w||[]).filter(function(x){ return x[2]&&[3,4,5].indexOf(x[8])<0; }), ww=0, ll=0, tw={};
         ns.forEach(function(x){ if(x[6]===1) ww++; else if(x[6]===0) ll++; tw[x[1]]=(tw[x[1]]||0)+1; });
         var tm_=Object.keys(tw).sort(function(a,b){ return tw[b]-tw[a]; });
         return {y:y, pts:st[1]||0, ppg:ns.length?(st[1]||0)/ns.length:null, war:st[3]||0, paa:st[4]||0, st:ns.length, w:ww, l:ll, tm:tm_}; });
@@ -10040,11 +10040,11 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         }
         if(an_){ var more_=AWL_.length-k0; out_.push(He+' was '+an_+(more_>0?', one of '+msn(AWL_.length)+' awards '+he+' has won':'')+'.'); } }
       else if(mvW_) out_.push(He+' was a Weekly MVP '+cnt(mvW_)+'.');
-      // the playoffs: on a roster for a playoff game (not a bye), when he didn't win it all
+      // the playoffs: on a playoff roster (a game or his team's bye), when he didn't win it all
       var pY=YS.filter(function(y){ return ((d.sea[y]||{}).pgr||[]).length; });
       if(pY.length&&!(AB_['Champion']||[]).length) out_.push(nS>1&&!Y?He+' has been on a playoff roster in '+num(pY.length)+' of '+num(nS)+' seasons.':He+' was on a playoff roster in '+pY.join(', ')+'.');
       // the numbers: his latest season (or this one), his career once there's more than one
-      var S_=d.sea[yy]||{}, st_=S_.s||[], sw=(S_.w||[]).filter(function(q){ return q[2]&&q[3]!=null&&[3,4,5,6].indexOf(q[8])<0; }), bw=(S_.w||[]).filter(function(q){ return q[1]&&!q[2]&&[3,4,5,6].indexOf(q[8])<0; }).length;
+      var S_=d.sea[yy]||{}, st_=S_.s||[], sw=(S_.w||[]).filter(function(q){ return q[2]&&q[3]!=null&&[3,4,5].indexOf(q[8])<0; }), bw=(S_.w||[]).filter(function(q){ return q[1]&&!q[2]&&[3,4,5].indexOf(q[8])<0; }).length;
       if(sw.length){ var tp=sw.filter(function(q){ return q[12]&&+String(q[12][0]).replace('T-','')===1; }).length;
         out_.push('In '+yy+' '+he+' scored '+fpt(st_[1]||0)+' points in '+sw.length+' start'+(sw.length===1?'':'s')+(sw.length>1?' ('+fpt((st_[1]||0)/sw.length)+' per game)':'')+(tp?', and was the top-scoring '+(PW[d.p]||d.p)+' starter of the week '+cnt(tp):'')+'.'); }
       else if(bw) out_.push('In '+yy+' '+he+' spent '+bw+' week'+(bw===1?'':'s')+' on '+(rsO.length>1?'benches':'the bench')+' without a start.');
