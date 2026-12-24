@@ -566,13 +566,15 @@ a.nbox span{font:800 22px var(--disp)} a.nbox .go{margin-left:auto;font:600 14px
 a.readstory{display:flex;flex-direction:column;gap:4px;max-width:640px;margin:22px auto 0;padding:12px 16px;border:1px solid var(--yard);text-decoration:none;color:var(--chalk);font:800 22px/1.1 var(--disp);text-align:center}
 a.readstory:hover{border-color:var(--flag)}
 a.readstory small{font:500 15px/1.35 var(--body);color:var(--mute)}a.readstory small.sty{font:700 12px var(--body);color:var(--flag);letter-spacing:.02em}
+table.bench small.bsub{display:block;font-size:12px;color:var(--mute);margin-top:2px;font-weight:400}table.bench small.bsub a.nfll{color:var(--mute)}
+.hstory a,article.story a,.wlede a,.awlede a,p.intro a,.sslede a{text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}          /* links in running text are always underlined */
 .hstory{margin:26px 0 6px;padding:22px 24px 14px;background:var(--paper,#fff);border:1px solid var(--rule);border-top:4px solid var(--flag)}
 .hstory .hsk{margin:0 0 6px;font-size:13px;font-weight:700;color:#A8860F}
 .hstory h2{margin:0 0 8px;font-size:clamp(26px,3.4vw,38px);line-height:1.08}
 .hstory .hsd{margin:0 0 14px;font-size:17px;color:var(--mute);max-width:70ch}
 .hstory .hsb{max-width:70ch;font-size:17px;line-height:1.6}.hstory .hsb p{margin:0 0 12px}
 .hstory summary{cursor:pointer;font-weight:700;color:var(--ink);margin:4px 0 10px;list-style:none}.hstory summary::-webkit-details-marker{display:none}
-.hstory summary::after{content:" +";color:#A8860F}.hstory details[open] summary::after{content:" \2212"}
+.hstory summary::after{content:" +";color:#A8860F}.hstory details[open] summary::after{content:" −"}
 .stwrap a.readstory,a.stcard{background:var(--paper,#fff);color:var(--ink);border-color:var(--rule);margin:22px auto 4px;text-align:left;max-width:none}
 .stwrap a.readstory:hover,a.stcard:hover{border-color:var(--flag)}
 @media (max-width:760px){a.fcover{flex-direction:column;align-items:flex-start} article.story{font-size:17px}}
@@ -3376,7 +3378,7 @@ class Site:
         """A story's numbers stay current. {{kind:args}} prints today's value. {{kind:args~written}} prints today's value while it's within
         3 points of what was written (a small drift isn't news), and otherwise keeps the written number and adds a dated line at the end of
         that paragraph saying where it stands now. Kinds: wp:W:a:b, ti:r, proj:W:r."""
-        s = s_.s; today = datetime.date.today().strftime("%b %-d")
+        s = s_.s; today = datetime.datetime.now(__import__("zoneinfo").ZoneInfo("America/New_York")).strftime("%b %-d")          # the league's clock (Eastern), not the build server's
         def lab(kind, a):
             if kind == "wp": return f"{s.M[a[1]]}'s chance against {s.M[a[2]]}"
             if kind == "ti": return f"{s.M[a[0]]}'s title odds"
@@ -3389,7 +3391,7 @@ class Site:
                 if not said: return fmt(kind, now) if now is not None else ""
                 said = float(said)
                 if now is None or abs(now - said) <= 3: return fmt(kind, now if now is not None else said)
-                notes.append(f'{lab(kind, a)} {"has since climbed" if now > said else "has since slipped"} to {fmt(kind, now)} ({today}).')
+                notes.append(f'{lab(kind, a)} {"have" if kind == "ti" else "has"} since {"climbed" if now > said else "slipped"} to {fmt(kind, now)} ({today}).')
                 return fmt(kind, said)
             return re.sub(r"\{\{(wp|ti|proj):([\d:.~]+)\}\}", sub, t)
         m["title"] = run(m["title"], []); m["dek"] = run(m.get("dek", ""), [])
@@ -3418,7 +3420,7 @@ class Site:
         if not m: return ""
         def inl(t):
             t = E(t)
-            t = re.sub(r"\[p:([\w]+)\]", lambda x: s_.pa(x.group(1)), t)
+            t = re.sub(r"\[p:([\w]+)(?:\|([^\]]+))?\]", lambda x: s_.pa(x.group(1), x.group(2) or re.sub(r" \(R\)$", "", s_.s.nm(x.group(1)))), t)          # in prose: just the name (or the words given), no position tag
             return re.sub(r"\[t:(\d+)\]", lambda x: f'<a href="{s_.turl(int(x.group(1)), pre)}">{E(s_.TN(int(x.group(1))))}</a>', t)
         d = datetime.date.fromisoformat(m["date"]) if m.get("date") else None
         P_ = m["paras"]
@@ -8040,10 +8042,14 @@ class Site:
                       '<span class="byec dnp" title="Did not play (0 snaps), 0 points">DNP</span>' if wk is not None and s_.dnp(wk, x[0]) else x[1]) + tuple(x[2:]) for x in items]
             reg = [x for x in items if x[0] not in ir]; irs = [x for x in items if x[0] in ir]
         dm = s_.dropped_mid(wk, r) if wk is not None else {}; V_ = "C"
+        def bsub(i):          # before and during the week: his NFL team and kickoff under the name, like the starters' rows
+            if bw is None or not str(i).isdigit() and len(str(i)) > 3: return ""
+            tm_ = s_.team_at(bw, i); k_ = s_.kick_str(bw, tm_)
+            return f'<small class="bsub">{s_.nl(tm_)}{(" <i class=ksep aria-hidden=true></i> " + E(k_)) if k_ else ""}</small>' if tm_ else ""
         reg = [x for x in reg if x[0] not in dm] + [x for x in reg if x[0] in dm]
         dcls = lambda i, k: (f' dropx{" dropfirst" if k == 0 and V_ != "A" else ""}') if i in dm else ""
         dtag = lambda i: f'<span class="drb">{dm[i]}</span>' if i in dm else ""
-        rows_ = "".join(f'<tr{ca(x[0]).replace(' class="tap"', '')} class="{"tap" if ca(x[0]) else ""}{dcls(x[0], sum(1 for y in reg[:k] if y[0] in dm))}"><td class="bp">{E(s_.posd(x[0]))}</td><td><b>{s_.pa(x[0], s.nm(x[0]))}</b>{dtag(x[0])}{inj_tag(s_.gday_inj(wk, x[0])) if wk is not None and x[0] not in dm else ""}</td><td class="r big">{x[1]}</td><td class="r">{x[2]}</td>{xc(x)}</tr>' for k, x in enumerate(reg))
+        rows_ = "".join(f'<tr{ca(x[0]).replace(' class="tap"', '')} class="{"tap" if ca(x[0]) else ""}{dcls(x[0], sum(1 for y in reg[:k] if y[0] in dm))}"><td class="bp">{E(s_.posd(x[0]))}</td><td><b>{s_.pa(x[0], s.nm(x[0]))}</b>{dtag(x[0])}{bsub(x[0])}{inj_tag(s_.gday_inj(wk, x[0])) if wk is not None and x[0] not in dm else ""}</td><td class="r big">{x[1]}</td><td class="r">{x[2]}</td>{xc(x)}</tr>' for k, x in enumerate(reg))
         rows_ += "".join(f'<tr class="ir{" irfirst" if k == 0 else ""}"><td class="bp">{E(s_.posd(x[0]))}</td><td><b>{s_.pa(x[0], s.nm(x[0]))}</b><span class="irb">IR</span>{dtag(x[0])}</td><td class="r big">{x[1]}</td><td class="r"></td>{"<td></td>" if ex else ""}</tr>' for k, x in enumerate(irs))
         return f'<h3>{E(title)}</h3><table class="pt bench"><tbody>{rows_ or "<tr><td class=muted>Empty</td></tr>"}</tbody></table>'
 
