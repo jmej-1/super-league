@@ -567,6 +567,7 @@ a.readstory{display:flex;flex-direction:column;gap:4px;max-width:640px;margin:22
 a.readstory:hover{border-color:var(--flag)}
 a.readstory small{font:500 15px/1.35 var(--body);color:var(--mute)}a.readstory small.sty{font:700 12px var(--body);color:var(--flag);letter-spacing:.02em}
 table.bench small.bsub{display:block;font-size:12px;color:var(--mute);margin-top:2px;font-weight:400}table.bench small.bsub a.nfll{color:var(--mute)}
+.rwho .rplus{font-style:normal;color:var(--mute);margin:0 8px 0 -2px;font-weight:700}
 .hstory a,article.story a,.wlede a,.awlede a,p.intro a,.sslede a{text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}          /* links in running text are always underlined */
 .hstory{margin:26px 0 6px;padding:22px 24px 14px;background:var(--paper,#fff);border:1px solid var(--rule);border-top:4px solid var(--flag)}
 .hstory .hsk{margin:0 0 6px;font-size:13px;font-weight:700;color:#A8860F}
@@ -4323,10 +4324,11 @@ class Site:
                 add("g_comblo", -(sc[a] + sc[b]), fp(sc[a] + sc[b]), wi, [a, b], o=lo, w=w, u=u, x=res)
                 add("g_hiloss", sc[lo], fp(sc[lo]), lo, [lo], o=wi, w=w, u=u, x=f"lost {fp(sc[lo])} to {fp(sc[wi])}")
                 add("g_lowin", -sc[wi], fp(sc[wi]), wi, [wi], o=lo, w=w, u=u, x=f"won {res}")
-                PA_, PB_ = (s_.pregame(w, a), s_.pregame(w, b)) if w in s.weeks else (None, None)
+                PA_, PB_ = (s_.pregame(w, a), s_.pregame(w, b)) if (w in s.weeks or w in getattr(s, "pweeks", [])) and w in s.W and a in s.W[w] and b in s.W[w] else (None, None)
                 if PA_ and PB_:
                     pa = s_.win_p(PA_, PB_); pw = pa if wi == a else 1 - pa
-                    if pw < 0.5: add("g_upset", -pw, pct(pw), wi, [wi, lo], o=lo, w=w, u=u, x=f"won {res}")
+                    PW_, PL_ = (PA_, PB_) if wi == a else (PB_, PA_)
+                    if pw < 0.5: add("g_upset", -pw, pct(pw), wi, [wi, lo], o=lo, w=w, u=u, x=f"won {res} as a {PL_[0] - PW_[0]:.1f}-point underdog (projected {fp(PW_[0])} to {fp(PL_[0])})")
         for w, a, b, sc_ in s_.rec_games():
             if w in s.weeks and (not _po or (a in s.W.get(w, {}) and b in s.W.get(w, {}))):
                 ev = s_.excitement(w, a, b)
@@ -4360,11 +4362,11 @@ class Site:
                 add("s_pct", s_.Wa[r] / na_, ra_, r, [r], u=u, x=f"{pct(s_.Wa[r] / na_)} wins")            # same record = a shared record
                 add("s_pctlo", -s_.Wa[r] / na_, ra_, r, [r], u=u, x=f"{pct(s_.Wa[r] / na_)} wins")
                 pf_ = s_.PFa[r] if not _po else s_.PF[r]; ng_ = len(gw_)
-                add("s_pf", pf_, fp(pf_), r, [r], u=u, x=f"{pf_ / ng_:.1f} a game")
-                add("s_pflow", -pf_, fp(pf_), r, [r], u=u, x=f"{pf_ / ng_:.1f} a game")
-                add("s_pa", pa_, fp(pa_), r, [r], u=u, x=f"{pa_ / ng_:.1f} a game")
+                add("s_pf", pf_, fp(pf_), r, [r], u=u)
+                add("s_pflow", -pf_, fp(pf_), r, [r], u=u)
+                add("s_pa", pa_, fp(pa_), r, [r], u=u)
                 bs_ = sum(p for w in gw_ for i, p in s.W.get(w, {}).get(r, {}).get("B", []) if i != "0")
-                add("s_bentot", bs_, fp(bs_), r, [r], u=u, x=f"{bs_ / ng_:.1f} a game")
+                add("s_bentot", bs_, fp(bs_), r, [r], u=u)
                 RS_ = s.L.get("regular_season_weeks", 14); ch_ = (getattr(s, "chist", None) or {}).get(r, {})
                 for key_, g_ in (("s_clinch", "po"), ("s_byecl", "bye"), ("s_topcl", "top"), ("s_elim", "out")):      # earliest week it was locked up
                     if g_ in ch_:
@@ -4383,7 +4385,7 @@ class Site:
                 for key, want in (("s_unbeat", True), ("s_winless", False)):        # from the first game of the season until the first loss / first win
                     k0 = 0
                     while k0 < len(res) and res[k0] == want: k0 += 1
-                    if k0: add(key, k0, f"{k0}-0" if want else f"0-{k0}", r, [r], u=u, x=(f"Weeks 1-{gw_[k0 - 1]}" if k0 > 1 else "Week 1") + (", still going" if k0 == len(res) else ""))
+                    if k0: add(key, k0, f"{k0}-0" if want else f"0-{k0}", r, [r], u=u, x=("Still going" if k0 == len(res) else None))          # a start is self-explanatory: no week range
                 TRES_[r] += [(yr, w_, x_) for w_, x_ in zip(gw_, res)]
             RS_ = s.L.get("regular_season_weeks", 14)
             if s.last >= RS_ and getattr(s_, "stand", None):          # regular season done: the playoff field is set
@@ -10170,27 +10172,31 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   function toHash(u){ var m;
     if((m=/^game\\/(.+)\\.html$/.exec(u))) return '#/game/'+m[1];
     if((m=/^player\\/(.+)\\.html$/.exec(u))) return '#/player/'+m[1];
-    if((m=/^team\\/([^.#]+)\\.html(?:#(.+))?$/.exec(u))) return '#/team/'+m[1]+(m[2]?'/'+m[2]:'');
+    if((m=/^team\\/([^.#]+)\\.html(?:#(.+))?$/.exec(u))) return '#/team/'+m[1]+(m[2]?'/'+m[2].split('#')[0]:'');
     return '#/'+u.replace(/\\.html$/,''); }
   function recData(pg){ if(!pg._rd) pg._rd=JSON.parse(pg.querySelector('.rdata').textContent); return pg._rd; }
   var SYM={g_comb:1,g_close:1,g_flips:1}, RPER='all', RSC='L'; function tv(e){ return e.length>8?e[8]:e[0]; }
   // two different values that show the same number get just enough extra decimals to tell them apart, judged on the list as shown
   // (a team or season view has different neighbours than the league list). Only those entries change; real ties stay ties.
-  function sharp(L){ if(!L||L.length<2) return L; var re=/^([+\-\u2212]?)([\d,]+(?:\.(\d+))?)(%?)$/, R=L.slice(0,12).map(function(e){ return e.slice(); });
-    var val=function(e){ var m=re.exec(String(e[0])); return m?parseFloat(m[2].replace(/,/g,''))*(m[1]&&m[1]!=='+'?-1:1):null; };
-    R.forEach(function(e,i){ var m=re.exec(String(L[i][0])); if(!m||L[i].length<9||!L[i][8]) return; var n=val(L[i]), d0=(m[3]||'').length;
-      var q=n/L[i][8]; q=(Math.abs(Math.abs(q)-1)<Math.abs(Math.abs(q)-100)?1:100)*(q>0?1:-1);
-      if(Math.abs(L[i][8]*q).toFixed(d0)!==Math.abs(n).toFixed(d0)) return;
-      var nb=[L[i-1],L[i+1]].filter(function(x){ return x&&x[0]===L[i][0]&&x.length>8&&Math.abs(x[8]-L[i][8])>1e-6; }); if(!nb.length) return;
-      for(var d=d0+1; d<=d0+3; d++){ var me=(L[i][8]*q).toFixed(d);
-        if(nb.every(function(x){ return (x[8]*q).toFixed(d)!==me; })){ var y=L[i][8]*q; e[0]=(m[1]?(y>0?'+':m[1]==='+'?'-':m[1]):(y<0?'-':''))+Math.abs(y).toFixed(d)+m[4]; break; } } });
+  function sharp(L){ if(!L||L.length<2) return L; var re=/^([+\\-\\u2212]?)([\\d,]+(?:\\.(\\d+))?)(%?)$/, R=L.slice(0,12).map(function(e){ return e.slice(); });
+    // a run of entries that show the same number but aren't equal: the whole run gets the same, smallest number of extra decimals that tells them apart
+    var n=R.length, i=0;
+    while(i<n){ var j=i; while(j+1<n&&L[j+1][0]===L[i][0]) j++;
+      var m=re.exec(String(L[i][0]));
+      if(j>i&&m&&L.slice(i,j+1).every(function(x){ return x.length>8&&x[8]!=null&&x[8]!==''; })){
+        var d0=(m[3]||'').length, shown=parseFloat(m[2].replace(/,/g,'')), q=L[i][8]?Math.abs(shown/L[i][8]):1; q=Math.abs(q-1)<Math.abs(q-100)?1:100;
+        var V=L.slice(i,j+1).map(function(x){ return Math.abs(x[8]*q); }), dist={}; V.forEach(function(v){ dist[v.toFixed(8)]=1; });
+        if(Object.keys(dist).length>1){
+          for(var d=d0+1; d<=d0+4; d++){ var S={}, ok=true; V.forEach(function(v){ var k=v.toFixed(d); if(S[k]!==undefined&&Math.abs(S[k]-v)>1e-9) ok=false; S[k]=v; });
+            if(ok||d===d0+4){ for(var k=i;k<=j;k++){ var y=L[k][8]*q; R[k][0]=(m[1]?(y>0?'+':m[1]==='+'?'-':m[1]):(y<0?'-':''))+Math.abs(y).toFixed(d)+m[4]; } break; } } } }
+      i=j+1; }
     return R.concat(L.slice(12)); }
   // a season chip only where the record belongs to one season (a game, a season, a trade, a draft); never on all-time totals, and not inside a one-season view
-  function yrOf(k){ return RPER==='all' && !/^(pc_|f_|c_)/.test(k); }
+  function yrOf(k,e){ return RPER==='all' && (!/^(pc_|f_|c_)/.test(k) || !!(e&&/^Weeks? \\d/.test(e[7]||''))); }          // career records tied to specific weeks (a streak) say which season
   function hold(k,e){ var r=e[1], p=e[2], o=e[3], d=p&&PD[p], tn=function(x){ return TM[x][1]; };          // holders by manager name only
     var pair=!d&&OVER[k]&&o;
     var main = d ? ((RPOS==='ALL'||RPOS==='ROOK')&&d.p&&d.p!=='DEF'?(d.pd||d.p).replace(', ','/')+' ':'')+d.n : (pair ? TM[r][1]+(SYM[k]||VSK[k]?' vs. ':' over ')+TM[o][1] : tn(r));
-    var st=yrOf(k)&&/^\\d+ starts?$/.test(e[7]||'') ? e[7] : '';
+    var st=yrOf(k,e)&&/^\\d+ starts?$/.test(e[7]||'') ? e[7] : '';
     var det=[], ym=false;
     if(RSC!=='L'&&!d){          // one manager picked: his name is a given, so lead with when it happened and who it was against
       if(e[4]){ var me=String(r)===String(RSC), x7=e[7]||'', opp=pair?(me?o:r):o;
@@ -10200,10 +10206,10 @@ def bundle(files, s, logo_dir, font_dir, site=None):
           x7=(pair&&!me)?sm[3]+' to '+sm[2]:sm[2]+' to '+sm[3];
           x7=(tie?'Tied ':won?'Won ':'Lost ')+x7; }
         if(x7) det.push(x7); }
-      else { ym=yrOf(k)||RPER!=='all'; main=ym?String(e[5]):'All-time'; if(e[7]) det.push(e[7]); }
+      else { ym=yrOf(k,e)||RPER!=='all'; main=ym?String(e[5]):'All-time'; if(e[7]) det.push(e[7]); }
       return {main:main, short:main, sub:'', det:det.join(', '), pair:false, st:'', nfl:'', ym:ym, one:1}; }
     var rsl=(d&&e[10]&&e[10].length>1)?e[10]:null;
-    if(d&&RSC==='L'&&String(r)!=='0') det.push(rsl?(rsl.length>2?rsl.length+' teams':rsl.map(function(x){return tn(x);}).join(' / ')):tn(r)); if(e[4]) det.push(wkl(e[4])+(o&&!pair?' vs '+TM[o][1]:'')); if(e[7]&&!st&&!(e[4]&&/^(won |lost |tied )?[\d.]+ to [\d.]+$/.test(e[7]))) det.push(e[7]);     // whole league: the week and opponent are enough, no final score
+    if(d&&RSC==='L'&&String(r)!=='0') det.push(rsl?(rsl.length>2?rsl.length+' teams':rsl.map(function(x){return tn(x);}).join(' / ')):tn(r)); if(e[4]) det.push(wkl(e[4])+(o&&!pair?' vs '+TM[o][1]:'')); if(e[7]&&!st) det.push(e[7].replace(/^([\d.]+ to [\d.]+)/,'Final $1').replace(/^won /,'Won ').replace(/^lost /,'Lost '));     // the final score, and for an upset how big an underdog he was
     var nf=d&&e[9]&&e[9]!=='FA'?e[9]:'';
     var sh=main; if(d&&d.p!=='DEF'){ var nn=d.n.split(' '); if(nn.length>1) sh=main.replace(d.n, nn[0].charAt(0)+'. '+nn.slice(1).join(' ')); }
     return {main:main, short:sh, sub:'', det:det.join(', '), pair:pair, st:st, nfl:nf, rsl:(RSC==='L'?rsl:null)}; }
@@ -10211,11 +10217,11 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   function nflc(h){ if(!h.nfl) return ''; var ts=String(h.nfl).split(',');
     if(ts.length>1) return '<span class="rnfl" title="'+esc(ts.join(', then '))+'">'+ts.map(function(x){ return '<i class="nfl N'+x+'" aria-hidden="true"></i>'; }).join('')+'</span>';
     return '<span class="rnfl">'+(BY[h.nfl]!==undefined?'<i class="nfl N'+h.nfl+'" aria-hidden="true"></i>':'')+esc(h.nfl)+'</span>'; }
-  function ychip(k,e,h){ return yrOf(k)&&!h.ym?'<b>'+e[5]+'</b>'+(h.st?'<small>'+esc(h.st)+'</small>':''):''; }
+  function ychip(k,e,h){ return yrOf(k,e)&&!h.ym?'<b>'+e[5]+'</b>'+(h.st?'<small>'+esc(h.st)+'</small>':''):''; }
   function rlogo(k,e,h){ if(String(e[1])==='0') return e[9]&&BY[String(e[9]).split(',')[0]]!==undefined?'<i class="nfl rlg N'+String(e[9]).split(',')[0]+'" aria-hidden="true"></i>':'<i class="im rlg"></i>'; if(h.one) return e[4]&&e[3]?'<i class="im rlg L'+(String(e[1])===String(RSC)?e[3]:e[1])+'"></i>':'<i class="im rlg L'+e[1]+'"></i>'; if(h.rsl) return '<span class="rlg2">'+h.rsl.slice(0,2).map(function(x){return '<i class="im L'+x+'"></i>';}).join('')+(h.rsl.length>2?'<b class="rlgn" title="'+h.rsl.length+' teams">+'+(h.rsl.length-2)+'</b>':'')+'</span>';
     return h.pair?'<span class="rlg2"><i class="im L'+e[1]+'"></i><i class="im L'+e[3]+'"></i></span>':'<i class="im rlg L'+e[1]+'"></i>'; }
   function rsm(h){ var dd=(h.det||'').split('\\n');
-    return (h.sub?'<small>'+esc(h.sub)+'</small>':'')+(dd[0]?'<small>'+esc(dd[0])+'</small>':'')+(dd[1]?'<small class="rwho">'+dd[1].split(', ').map(function(x){ var m=/^(.*) (-?[\\d.]+)$/.exec(x); return m?'<span>'+esc(m[1])+' <b>'+esc(m[2])+'</b></span>':''; }).join('')+'</small>':''); }
+    return (h.sub?'<small>'+esc(h.sub)+'</small>':'')+(dd[0]?'<small>'+esc(dd[0])+'</small>':'')+(dd[1]?'<small class="rwho">'+dd[1].split(', ').map(function(x){ var m=/^(.*) (-?[\\d.]+)$/.exec(x); return m?'<span>'+esc(m[1])+' <b>'+esc(m[2])+'</b></span>':''; }).filter(Boolean).join('<i class="rplus">+</i>')+'</small>':''); }
   function rrow(k,t,e,tag){ var h=hold(k,e);
     return '<'+tag+' class="rrow"'+(tag==='button'?' type="button" data-k="'+k+'" data-t="'+esc(t)+'"':' href="'+toHash(e[6])+'"')+'><span class="rlab">'+esc(t)+(RHELP[rbase(k)]?'<small class="rhelp">'+esc(RHELP[rbase(k)])+'</small>':'')+'</span>'+rlogo(k,e,h)
       +'<span class="rhold"><b>'+hname(h)+'</b>'+nflc(h)+rsm(h)+'</span><span class="ryear">'+ychip(k,e,h)+'</span><span class="rval">'+esc(e[0])+(RUNIT[rbase(k)]?'<small class="runit">'+RUNIT[rbase(k)]+'</small>':'')+'</span></'+tag+'>'; }
