@@ -8334,6 +8334,7 @@ class Site:
                 for w, T_ in POG_.items():
                     for r in T_:
                         if w in getattr(s, "pweeks", []) and w in s.W and r in s.W[w]: ids_ = {j for j, _ in s.W[w][r]["S"] + s.W[w][r]["B"]}
+                        elif w in getattr(s, "pweeks", []) and r not in s.W.get(w, {}) and r in (getattr(s, "BYE", {}) or {}).get(w, {}): ids_ = {j for j, _ in s.BYE[w][r]["S"] + s.BYE[w][r]["B"]}      # his team's playoff bye, once it's over: the roster that week
                         elif w in getattr(s, "pweeks", []) and r not in s.W.get(w, {}) and (s_.TEAM.get((w, r)) or {}).get("all"): ids_ = set(s_.TEAM[(w, r)]["all"])      # his team's playoff bye: the roster that week
                         elif w == s.nxt and s_.wk_live(w):          # the week in progress: only once his NFL game has kicked off (until then he can still be dropped)
                             LVk_ = s.LIVE or {}; ko_t = set(LVk_.get("done", ())) | set(LVk_.get("prog") or ())
@@ -9940,7 +9941,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     else { var dl_=ys.map(function(y){ return [y,(d.sea[y]||{}).d]; }).filter(function(x){ return x[1]; });      // a career: how often he's been drafted, and his highest pick
       f.push(['Times drafted',dl_.length+' of '+ys.length+' season'+(ys.length===1?'':'s')]);
       if(dl_.length){ var hi_=dl_.slice().sort(function(a,b){ return (a[1][0]-b[1][0])||(a[1][1]-b[1][1]); })[0]; f.push(['Highest pick',pk_(hi_[1])+', '+hi_[0]]); } }
-    // playoff appearances: a season counts once he's on a roster for at least one playoff game (Wild Card, semifinal or final; not a bye or consolation)
+    // playoff appearances: a season counts once he's on a playoff team's roster for a playoff round (a Wild Card, semifinal or final game, or his team's first-round bye; not consolation)
     if(!Y){ var pa_=ys.filter(function(y){ return ((d.sea[y]||{}).pgr||[]).length; }).length; f.push(['Playoff appearances',pa_+(pa_?' ('+ys.filter(function(y){ return ((d.sea[y]||{}).pgr||[]).length; }).join(', ')+')':'')]); }
     // stints, in the order they happened: every move onto a roster and every game week, oldest first; a new stint each time his team changes
     // stints from the moves themselves, in the order they happened (a vetoed trade never happened); then each game goes to the stint
