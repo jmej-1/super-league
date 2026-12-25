@@ -1888,7 +1888,7 @@
 12471|DJ Giddens|RB|IND||1|
 12472|Raheim Sanders|RB|CLE||1|
 12473|Mitchell Evans|TE|CAR||1|
-12474|Woody Marks|RB|HOU||1|
+12474|Woody Marks|RB|HOU|Questionable|1|
 12475|Ricky White III|WR|SEA||1|
 12476|Devin Neal|RB|WAS||1|
 12480|Moliki Matavao|TE|NO|IR|1|
