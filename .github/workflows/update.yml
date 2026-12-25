@@ -52,8 +52,8 @@ jobs:
               git commit -q -m "Auto update $(date -u +%Y-%m-%dT%H:%MZ)"
               for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin main && git push -q && break; sleep 5; done
             fi
-            live=$(python3 ci_gate.py | sed -n 's/.*live=\([01]\).*/\1/p')
-            [ "$live" = "1" ] && [ $(date +%s) -lt $stop ] || break
+            g=$(python3 ci_gate.py); live=$(echo "$g" | sed -n 's/.*live=\([01]\).*/\1/p'); soon=$(echo "$g" | sed -n 's/.*soon=\([01]\).*/\1/p')
+            { [ "$live" = "1" ] || [ "$soon" = "1" ]; } && [ $(date +%s) -lt $stop ] || break          # stay on through games, and wait for one starting soon
             sleep 840
             git pull -q --rebase --autostash -X theirs origin main || true
           done

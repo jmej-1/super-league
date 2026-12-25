@@ -4,12 +4,13 @@ otherwise when nothing has been pushed for 90+ minutes. Prints run=1 or run=0 (a
 import os, sys
 from datetime import datetime, timedelta, timezone
 now = datetime.now(timezone.utc)
-live = False
+live = False; soon = False
 try:
     for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "schedule.txt")):
         if l.startswith("#") or not l.strip(): continue
         f = l.split("|"); k = datetime.strptime(f[1], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
-        if k - timedelta(minutes=75) <= now <= k + timedelta(hours=4, minutes=15): live = True; break   # from an hour before kickoff (inactives) to final
+        if k - timedelta(minutes=75) <= now <= k + timedelta(hours=4, minutes=15): live = True   # from an hour before kickoff (inactives) to final
+        if now < k <= now + timedelta(hours=4, minutes=30): soon = True   # a game starts within a few hours: a running job waits for it (GitHub's schedule can go quiet for hours)
 except Exception:
     live = True
 # Off game days: only when nobody has pushed anything (Jesse and Claude included) for 90+ minutes.
@@ -22,6 +23,6 @@ try:
 except Exception:
     pass
 run = live or stale or os.environ.get("FORCE") == "1"
-print(f"run={int(run)} live={int(live)}")
+print(f"run={int(run)} live={int(live)} soon={int(soon)}")
 if os.environ.get("GITHUB_OUTPUT"):
     open(os.environ["GITHUB_OUTPUT"], "a").write(f"run={int(run)}\nlive={int(live)}\n")
