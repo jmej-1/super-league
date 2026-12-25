@@ -10077,14 +10077,14 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var WK_=[]; Object.keys(d.sea).sort().forEach(function(y){ (d.sea[y].w||[]).filter(function(x){ return x[2]&&x[3]!==undefined; }).sort(function(a,b){ return a[0]-b[0]; }).forEach(function(x){ WK_.push([y,x]); }); });
       if(WK_.length>=3){
         var PRc_=window.PRND||{}, CONc_={'Consolation':1,'3rd place':1,'5th place':1,'7th place':1,'9th place':1};
-        var kind_=function(x){ var b_=PRc_[x[0]], l_=b_&&b_[x[1]]; return !b_?'r':(l_&&CONc_[l_]?'c':'p'); }, KC_={r:'var(--turf)',p:'var(--turf)',c:'var(--turf)'}, KO_={p:'#E2AE2A',c:'#C3CCDB'};      // playoff and consolation starts are regular bars with a quiet edge (gold, silver); a Week MVP is the full gold
+        var kind_=function(x){ var b_=PRc_[x[0]], l_=b_&&b_[x[1]]; return !b_?'r':(l_&&CONc_[l_]?'c':'p'); }, KC_={r:'var(--turf)',p:'var(--turf)',c:'var(--turf)'}, KO_={r:'#05070D',p:'#E2AE2A',c:'#C3CCDB'};      // playoff and consolation starts are regular bars with a quiet edge (gold, silver); a Week MVP is the full gold
         var isMv2=function(L,x){ return (L||[]).some(function(m){ return m[0]===x[0]&&m[1]===x[1]; }); };
         var mx2=Math.max.apply(null,WK_.map(function(e){ return e[1][3]||0; }).concat([10]))*1.12, vw2=window.innerWidth||1000, Wd2=vw2<700?Math.max(260,vw2-60):640, Hd2=176, B2=Hd2+2, bars2='', has_={};
         var bw2=Wd2/WK_.length, sm2=bw2<30;      // narrow (a phone, or many starts): every start still fits, the numbers get smaller
         var mn2=Math.min.apply(null,WK_.map(function(e){ return e[1][3]||0; }).concat([0]))*1.12, k2=(B2-30)/(mx2-mn2), b2=B2-20+mn2*k2;      // the zero line; a negative start hangs below it
         WK_.forEach(function(e,k){ var x=e[1], S_=d.sea[e[0]]||{}, v=x[3]||0, hh=Math.abs(v)*k2, X=k*bw2+bw2*.18, wm_=isMv2(S_.m,x), kd=kind_(x), cx=(X+bw2*.32).toFixed(1);
           has_[kd]=1; if(wm_) has_.m=1;
-          bars2+='<rect x="'+X.toFixed(1)+'" y="'+(v<0?b2:b2-hh).toFixed(1)+'" width="'+(bw2*.64).toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="3" fill="'+(wm_?'url(#mvg2)':KC_[kd])+'"'+(KO_[kd]?' stroke="'+KO_[kd]+'" stroke-width="3"':'')+'><title>'+e[0]+' Week '+x[0]+': '+fpt(v)+(wm_?', Week MVP':'')+'</title></rect>';
+          bars2+='<rect x="'+X.toFixed(1)+'" y="'+(v<0?b2:b2-hh).toFixed(1)+'" width="'+(bw2*.64).toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="3" fill="'+(wm_?'url(#mvg2)':KC_[kd])+'"'+(KO_[kd]?' stroke="'+KO_[kd]+'" stroke-width="1.5"':'')+'><title>'+e[0]+' Week '+x[0]+': '+fpt(v)+(wm_?', Week MVP':'')+'</title></rect>';
           if(bw2>=14) bars2+='<text x="'+cx+'" y="'+(v<0?b2-4:b2-4-hh).toFixed(1)+'" text-anchor="middle" font-size="'+(sm2?8.5:10)+'" fill="'+(v<0?'#B03A2E':'var(--mute)')+'">'+fpt(v)+'</text>';
         });
         bars2='<defs><linearGradient id="mvg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2D46B"/><stop offset="1" stop-color="#B8901C"/></linearGradient></defs>'+bars2;
