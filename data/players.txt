@@ -775,7 +775,7 @@
 7537|Jaret Patterson|RB|||5|
 7543|Travis Etienne Jr.|RB|NO||5|
 7547|Amon-Ra St. Brown|WR|DET|Questionable|5|
-7553|Kyle Pitts Sr.|TE|ATL|Questionable|5|
+7553|Kyle Pitts Sr.|TE|ATL||5|
 7559|Ihmir Smith-Marsette|WR|||5|
 7561|Elijah Mitchell|RB|||5|
 7562|Tutu Atwell|WR|LAR||5|
@@ -952,7 +952,7 @@
 8107|Nikola Kalinic|TE|CHI|IR|4|
 8110|Jake Ferguson|TE|DAL|IR|4|
 8111|Cade Otton|TE|TB||4|
-8112|Drake London|WR|ATL|Questionable|4|
+8112|Drake London|WR|ATL|Out|4|
 8114|Erik Ezukanma|WR|PHI||4|
 8116|Pierre Strong|RB|PIT||4|
 8117|Jalen Tolbert|WR|MIA||4|
@@ -1255,7 +1255,7 @@
 9505|Deuce Vaughn|RB|||3|
 9506|Sean Tucker|RB|TB||3|
 9508|Tyjae Spears|RB|TEN|IR|3|
-9509|Bijan Robinson|RB|ATL|Questionable|3|
+9509|Bijan Robinson|RB|ATL|Out|3|
 9510|Lew Nichols|RB|PIT||3|
 9511|Keaton Mitchell|RB|LAC||3|
 9753|Zach Charbonnet|RB|SEA|Out|3|
