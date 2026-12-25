@@ -1562,7 +1562,7 @@
 11581|MarShawn Lloyd|RB|GB||2|
 11582|Carson Steele|RB|PHI||2|
 11583|Jonathon Brooks|RB|CAR||2|
-11584|Bucky Irving|RB|TB|Doubtful|2|
+11584|Bucky Irving|RB|TB|Out|2|
 11586|Blake Corum|RB|LAR||2|
 11588|Jawhar Jordan|RB|HOU||2|
 11589|Trey Benson|RB|ARI|IR|2|
