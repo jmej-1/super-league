@@ -818,7 +818,11 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .awrep{list-style:none;padding:0;margin:0}.awrep li{padding:8px 0;border-bottom:1px solid var(--rule)}.awrep small{color:var(--mute);margin-left:6px}
 .awrelc{display:flex;flex-wrap:wrap;gap:8px}.awrelc a{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:7px 14px;font:600 14px var(--body);color:var(--ink);text-decoration:none}
 .awrelc a:hover{border-color:var(--turf)}.awrelc a.all{background:var(--turf);color:#fff;border-color:var(--turf)}
-@media(max-width:760px){.awpg .awtop{grid-template-columns:1fr}.awseas>summary{grid-template-columns:54px minmax(0,1fr) auto;padding:11px 8px}.awsm{display:none}.awlist{padding-left:12px}.awsy{font-size:19px}}
+.awkeys{margin:22px 0 8px}.awkeys h2{margin:0 0 2px}.awkg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.awk{display:flex;gap:12px;align-items:flex-start;background:var(--card,#fff);border:1px solid var(--line,#E3E7EE);border-top:3px solid var(--gold,#E2AE2A);border-radius:10px;padding:14px}
+.awkn{font:700 22px/1 var(--disp,inherit);color:var(--gold,#C9A227);min-width:16px}.awkb{flex:1;min-width:0}.awkw{font-size:12px;font-weight:700;color:var(--mute);text-decoration:none}
+.awkt{font-size:14px;line-height:1.35;margin-top:3px}.awkv{text-align:right;white-space:nowrap}.awkv b{display:block;font:700 22px/1 var(--disp,inherit)}.awkv small{color:var(--mute);font-size:11px}
+@media(max-width:760px){.awkg{grid-template-columns:1fr}.awpg .awtop{grid-template-columns:1fr}.awseas>summary{grid-template-columns:54px minmax(0,1fr) auto;padding:11px 8px}.awsm{display:none}.awlist{padding-left:12px}.awsy{font-size:19px}}
 .awc.awm{border-color:rgba(255,255,255,.32)!important;color:#D7DCE6!important;background:rgba(255,255,255,.05)!important}.awc.awm b{color:#fff!important}.awc.awm:hover{background:rgba(255,255,255,.12)!important}
 .awc i.awt1{font-style:normal;font-weight:800;padding:1px 6px;border-radius:999px;font-size:.85em;background:#E2AE2A;color:#0B1A3A;margin-right:5px}
 .awc.awd{background:transparent!important;border:1px solid rgba(214,120,104,.65)!important;color:#F0B2A6!important}
@@ -1994,7 +1998,8 @@ class Site:
                 TH_ = (s_.aw_hist().get("Team MVP") or {}); ty_ = max(TH_) if TH_ else None
                 if ty_: tmx_ = (f'<section><h2>{ty_} Team MVPs</h2><p class="intro">Every team\'s most valuable player: the most WAR in his regular-season starts for that team. '
                                 f'<a href="{pre}award/team-mvp.html">Team MVP</a></p><div class="tmvg">{"".join(s_.tmvp_card(r_, pre) for r_ in TH_[ty_] if r_["id"] != "0")}</div></section>')
-            body = f'<main class="wrap awpg"><div class="awtop">{feat}{info}</div>{tmx_}{sec_t}{s_.aw_navbox(pre, aw)}</main>'
+            keys_ = s_.aw_keys_html(aw, hy[y0][0], pre) if y0 in hy and hy[y0] and not live else ""
+            body = f'<main class="wrap awpg"><div class="awtop">{feat}{info}</div>{keys_}{tmx_}{sec_t}{s_.aw_navbox(pre, aw)}</main>'
             out[f"award/{s_.aw_slug(aw)}.html"] = (aw, hero, body)
         # every winner of every award, one sortable list
         aw_rows = []
@@ -4122,6 +4127,44 @@ class Site:
         pairs = [dict(w=c["w"], r=c["r"], a=x["a"], ap=x["ap"], b=c["b"], bp=c["bp"], p=x["p"], out=c["out"]) for c in calls if c["kind"] == "sit" or c["out"] for x in c["parts"]]
         s_._ss = dict(calls=calls, pairs=pairs, wk=dict(wk), adj=adj, season=season, n={r: sum(1 for c in calls if c["r"] == r and not c["dup"]) for r in s.R}, k=k, stc=stc, sic=sic, pr=pr)
         return s_._ss
+    AW_PAR = {"MVP", "Rookie of the Year", "Undrafted Player of the Year", "QB of the Year", "RB of the Year", "WR of the Year", "TE of the Year", "K of the Year", "DEF of the Year", "Sixth Man of the Year", "Most Efficient Player"}
+    def aw_keys(s_, aw, top):
+        """The winner's three biggest contributions, for awards that add up a season: (week, what, value), best first. Regular season."""
+        s = s_.s; RS = s.L.get("regular_season_weeks", 14); out = []
+        opp = lambda w, r: next((b if a == r else a for a, b in s.G[w]["pairs"] if r in (a, b)), None) if w in s.G else None
+        vs_ = lambda w, r: (f" vs {s.M[opp(w, r)]}" if opp(w, r) else "")
+        if aw == "Manager of the Year":
+            r = int(top["id"]) if str(top.get("id", "")).isdigit() else None
+            if r not in s.R: return []
+            cs = [c for c in s_.startsit()["calls"] if c["r"] == r and not c.get("dup") and c["w"] <= RS and c["v"] > 0.05]
+            for c in sorted(cs, key=lambda c: -c["v"])[:3]:
+                x_ = c["parts"][0] if c.get("parts") else c
+                t_ = (f'Benched {s_.pn(c["b"])} ({fp(c["bp"])}) for {s.nm(x_["a"])} ({fp(x_["ap"])})' if c["kind"] == "sit"
+                      else f'Started {s_.pn(c["a"])} ({fp(c["ap"])}) over {s.nm(x_["b"])} ({fp(x_["bp"])})')
+                out.append((c["w"], t_, f'{c["v"]:+.1f}', "pts gained", vs_(c["w"], r)))
+        elif aw in s_.AW_PAR or aw == "Benchwarmer of the Year":
+            i = str(top.get("id", ""))
+            if not i or i == "0": return []
+            G_ = []
+            for w in sorted(s.W):
+                if w > RS: continue
+                md = s.pos_median(w)
+                for r, d in s.W[w].items():
+                    for j, p in (d["B"] if aw == "Benchwarmer of the Year" else d["S"]):
+                        if j == i:
+                            if aw == "Benchwarmer of the Year": G_.append((p, w, f"{fp(p)} points on {s.M[r]}'s bench", fp(p), "points", vs_(w, r)))
+                            elif s.pos(i) in md: G_.append((p - md[s.pos(i)], w, f"{fp(p)} points for {s.M[r]}", f"{p - md[s.pos(i)]:+.1f}", "PAA", vs_(w, r)))
+            out = [g[1:] for g in sorted(G_, key=lambda g: -g[0])[:3]]
+        return out
+    def aw_keys_html(s_, aw, top, pre):
+        K_ = s_.aw_keys(aw, top)
+        if not K_: return ""
+        who = re.sub(r"\s*\(R\)$", "", top["name"]) if top["link"].startswith("player/") else (s_.s.M.get(int(top["id"]), top["name"]) if str(top["id"]).isdigit() else top["name"])
+        hd = {"Manager of the Year": "His best calls", "Benchwarmer of the Year": "His best weeks on a bench"}.get(aw, "His best games")
+        return (f'<section class="awkeys"><h2>{E(hd)}</h2><p class="intro">{E(who)}\'s three {"best lineup calls" if aw == "Manager of the Year" else "biggest weeks on a bench" if aw == "Benchwarmer of the Year" else "best games"} of the season.</p><div class="awkg">'
+                + "".join(f'<div class="awk"><span class="awkn">{k}</span><div class="awkb"><a href="{pre}week{w}.html" class="awkw">Week {w}{E(o)}</a><div class="awkt">{t}</div></div>'
+                          f'<div class="awkv"><b>{E(v)}</b><small>{E(u)}</small></div></div>' for k, (w, t, v, u, o) in enumerate(K_, 1))
+                + '</div></section>')
     def pair_line(s_, c):
         if c["out"]: return f'Started {s_.s.nm(c["a"])} (no game or projection) over {s_.s.nm(c["b"])} ({fp(c["bp"])})'
         return f'Started {s_.s.nm(c["a"])} ({fp(c["ap"])}) over {s_.s.nm(c["b"])} ({fp(c["bp"])}): {(1 - c["p"]) * 100:.0f}% against the odds'
