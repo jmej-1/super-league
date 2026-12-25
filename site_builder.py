@@ -1513,6 +1513,14 @@ class Site:
                 if len(f) >= 5 and f[0].isdigit(): out[f[0]].append((f[1], [x for x in f[2:5] if x]))
         return out
 
+    def mvp_closed(s_, y):
+        """The commissioner closed the vote ("year|closed" in data/mvp_ballots.txt): the ballots in decide it, even if not every manager voted."""
+        p_ = os.path.join(os.path.dirname(s_.logo_dir), "mvp_ballots.txt")
+        return os.path.exists(p_) and any(l.strip().replace(" ", "") == f"{y}|closed" for l in open(p_))
+
+    def mvp_done(s_, y, B_):
+        return bool(B_) and (len(B_) >= len(s_.s.R) or s_.mvp_closed(y))
+
     def aw_freeze(s_):
         """Season over: save this year's top 3 of every decided award (MVP only once the vote is in)."""
         s = s_.s
@@ -1525,7 +1533,7 @@ class Site:
         if addw:
             with open(wpath, "a") as fh: fh.write("\n".join(addw) + "\n")
         B_ = s_.mvp_ballots().get(y)
-        if B_ and len(B_) >= len(s.R):           # every manager has voted: the ballots decide the order, 3-2-1, ties to first-place votes
+        if s_.mvp_done(y, B_):           # every manager has voted, or the vote was closed: the ballots decide the order, 3-2-1, ties to first-place votes
             P_ = Counter(); F_ = defaultdict(lambda: [0, 0, 0])
             for _v, picks in B_:
                 for k_, i_ in enumerate(picks[:3]): P_[i_] += 3 - k_; F_[i_][k_] += 1
@@ -1546,7 +1554,7 @@ class Site:
                     r = dict(byid[f[0]])
                     if len(f) >= 5:
                         if float(f[1]) <= 0: continue
-                        r["val"] = f"{f[1]} pts, {f[2]} first-place vote{'' if f[2] == '1' else 's'}"
+                        r["val"] = f"{f[1]} pt{'' if f[1] == '1' else 's'}, {f[2]} first-place vote{'' if f[2] == '1' else 's'}"
                     rows.append(r)
                 had = H.get(aw, {}).get(y)
                 if had and len(had) >= len(rows[:10]): continue
@@ -1690,7 +1698,7 @@ class Site:
                     for _v, picks in B_:
                         for k_, i_ in enumerate(picks[:3]): P_[i_] += 3 - k_; F_[i_] += (k_ == 0)
                     hy[y_] = [dict(r, val=f'{P_[r["id"]]}', vf=F_[r["id"]]) for r in L_]
-                    if y_ == cur and len(B_) < len(s.R): nb_ = len(B_)
+                    if y_ == cur and not s_.mvp_done(y_, B_): nb_ = len(B_)
                     if y_ == cur:                        # the card lists everyone who got a vote, in vote order, not just a top 3
                         fin_ = {r["id"]: r for r in (d.get("rows") or []) + L_}
                         S_ = Counter(); T_ = Counter()
@@ -1779,7 +1787,9 @@ class Site:
             glk = f'<a href="{pre}award/list-of-{s_.aw_slug(grp)}.html">{E(grp)}</a>' if grp else "-"
             facts = [("Measured by", E(s_.AW_MEASURE.get(aw, what))), ("Group", glk),
                      ("First awarded", str(min([int(x) for x in yrs] + [int(cur)])))]
-            if vote: facts.insert(1, ("Voters", f"All {len(s.R)} managers" + (f" ({nb_} ballots in)" if nb_ else "")))
+            nv_ = len(s_.mvp_ballots().get(cur, [])) if s_.mvp_closed(cur) else 0
+            if vote: facts.insert(1, ("Voters", (f"{nv_} of {len(s.R)} managers (vote closed)" if nv_ and nv_ < len(s.R) else f"All {len(s.R)} managers") + (f" ({nb_} ballots in)" if nb_ else "")))
+            if vote: facts.insert(2, ("Tiebreaker", "First-place votes"))
             if yrs: facts.append(("Most recent", f'{lnk(hy[yrs[0]][0])} ({yrs[0]})'))
             if most and wins[most[0]] > 1 and lk[most[0]]["link"].startswith("player/"): facts.append(("Most wins by a player", f'{lnk(lk[most[0]])} ({wins[most[0]]})'))
             # every finish credited to its manager(s), for the fact box and the tables below
@@ -1846,9 +1856,9 @@ class Site:
                 return (f"{d_:.2f}" if re.search(r"\.\d\d", v_ or "") else f"{d_:.1f}") + ("%" if "%" in (v_ or "") else "") + (f" {u_}" if u_ else "")
             win_rows = []
             if yrs:
-                r0_ = hy[yrs[0]][0]; win_rows.append(("Reigning winner" if not live else "Last winner", f'{lnk(r0_)} ({yrs[0]}, {E(r0_["val"])}{" votes" if vote else ""})'))
+                r0_ = hy[yrs[0]][0]; win_rows.append(("Reigning winner" if not live else "Last winner", f'{lnk(r0_)} ({yrs[0]}, {E(r0_["val"])}{" pts" if vote else ""})'))
                 m0_ = next((m for m in mg_ if m[1] == yrs[0]), None)
-                if m0_: win_rows.append(("Won by", (f'{int(round(m0_[0]))} vote{"" if int(round(m0_[0])) == 1 else "s"}' if vote else fmtm_(m0_[0], m0_[2]["val"])) + f', ahead of {lnk(m0_[3])}'))
+                if m0_: win_rows.append(("Won by", (f'{int(round(m0_[0]))} pt{"" if int(round(m0_[0])) == 1 else "s"}' if vote else fmtm_(m0_[0], m0_[2]["val"])) + f', ahead of {lnk(m0_[3])}'))
             if len(yrs) > 1: win_rows.append(("Different winners", str(len(set(hy[x][0]["name"] for x in yrs if hy[x])))))
             win_rows += [(k, v) for k, v in facts if k not in ABOUT_ and k != "Most recent"]
             mar_rows = []
@@ -1891,7 +1901,7 @@ class Site:
                 lead2_ = " It will be awarded for the first time after the championship game." if "Championship" in aw else " It has not been awarded yet."
             if yrs and hy[yrs[0]]:
                 r0n_ = nat_(hy[yrs[0]][0]["name"]); m0x_ = next((m for m in mg_ if m[1] == yrs[0]), None)
-                mt_ = ((f', ahead of {nat_(m0x_[3]["name"])} by {int(round(m0x_[0]))} vote{"" if int(round(m0x_[0])) == 1 else "s"}' if vote else f', ahead of {nat_(m0x_[3]["name"])} by {fmtm_(m0x_[0], m0x_[2]["val"])}') if m0x_ else "")
+                mt_ = ((f', ahead of {nat_(m0x_[3]["name"])} by {int(round(m0x_[0]))} pt{"" if int(round(m0x_[0])) == 1 else "s"}' if vote else f', ahead of {nat_(m0x_[3]["name"])} by {fmtm_(m0x_[0], m0x_[2]["val"])}') if m0x_ else "")
                 if mt_ and not vote and not re.search(r"[A-Za-z]", fmtm_(m0x_[0], m0x_[2]["val"])): mt_ = ""      # a bare number reads as nothing: only margins with a unit
                 wn_ = Counter(hy[x][0]["name"] for x in yrs if hy[x]); top_ = wn_.most_common(1)[0]
                 lead2_ = (f" The first one went to {r0n_} in {yrs[0]}{mt_}." if len(yrs) == 1 else
@@ -1931,7 +1941,7 @@ class Site:
             def hyear_vote(x):
                 R_ = rowsY[x]; B_ = s_.mvp_ballots().get(x, [])
                 if live and x == cur: return None
-                wait_ = len(B_) < len(s.R) if B_ else False
+                wait_ = not s_.mvp_done(x, B_) if B_ else False
                 P_ = Counter(); F_ = defaultdict(lambda: [0, 0, 0])
                 for _v, picks in B_:
                     for k_, i_ in enumerate(picks[:3]): P_[i_] += 3 - k_; F_[i_][k_] += 1

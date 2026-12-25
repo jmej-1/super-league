@@ -1,4 +1,4 @@
-# year|voter (manager)|1st|2nd|3rd  (player ids; 3-2-1 points; the order is decided once every manager has voted)
+# year|voter (manager)|1st|2nd|3rd  (player ids; 3-2-1 points, ties to first-place votes; the order is decided once every manager has voted, or the commissioner closes the vote with "year|closed")
 2026|Jesse|9221|4034|7594
 2026|Beck|9221|9488|7594
 2026|Jason|9221|7594|9488
@@ -8,3 +8,4 @@
 2026|Harrison|9221|4034|9488
 2026|Ben|9221|7594|9488
 2026|Nick|8138|9488|9221
+2026|closed

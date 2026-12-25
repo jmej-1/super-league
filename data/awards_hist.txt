@@ -1,7 +1,4 @@
 # year|award|place|id|name|detail|value|link   (frozen when the season's awards were final; edit by hand only to fix an error)
-2026|MVP|1|9221|Jahmyr Gibbs|RB, Jason|+248.5 PAR|player/9221.html
-2026|MVP|2|9488|Jaxon Smith-Njigba|WR, Sammy / Thomas|+180.8 PAR|player/9488.html
-2026|MVP|3|7594|Chuba Hubbard|RB, Nick / Zack|+183.9 PAR|player/7594.html
 2026|Rookie of the Year|1|13345|Jonah Coleman (R)|RB, Hamish|+67.1 PAR|player/13345.html
 2026|Rookie of the Year|2|13337|Emmett Johnson (R)|RB, Jesse|+52.8 PAR|player/13337.html
 2026|Rookie of the Year|3|13279|Carnell Tate (R)|WR, Beck|+44.6 PAR|player/13279.html
@@ -220,3 +217,9 @@
 2026|Team MVP|8|6786|CeeDee Lamb|WR, benbalshi (Ben), 10 starts|+1.27 WAR|player/6786.html
 2026|Team MVP|9|13345|Jonah Coleman (R)|RB, Winners of Oz (Hamish), 6 starts|+0.85 WAR|player/13345.html
 2026|Team MVP|10|8228|Jaylen Warren|RB, Brew & Bussy (Beck), 9 starts|+0.69 WAR|player/8228.html
+2026|MVP|1|9221|Jahmyr Gibbs|RB, Jason|19 pts, 6 first-place votes|player/9221.html
+2026|MVP|2|9488|Jaxon Smith-Njigba|WR, Sammy / Thomas|14 pts, 2 first-place votes|player/9488.html
+2026|MVP|3|7594|Chuba Hubbard|RB, Nick / Zack|10 pts, 0 first-place votes|player/7594.html
+2026|MVP|4|8138|James Cook|RB, Nick|5 pts, 1 first-place vote|player/8138.html
+2026|MVP|5|4034|Christian McCaffrey|RB, Harrison|5 pts, 0 first-place votes|player/4034.html
+2026|MVP|6|11584|Bucky Irving|RB, Sammy|1 pt, 0 first-place votes|player/11584.html
