@@ -2763,3 +2763,10 @@
 15|SF|sack=4;fum_rec=2;pts_allow=21;yds_allow=319;ff=2
 15|TB|sack=4;int=1;pts_allow=32;yds_allow=346
 15|WAS|sack=2;int=1;fum_rec=1;def_td=1;pts_allow=22;yds_allow=400;ff=1
+16|11628|rec_tgt=2;rec=1;rec_yd=11
+16|12474|rush_att=3;rush_yd=18
+16|7569|rec_tgt=1;rec=1;rec_yd=3
+16|9225|rush_att=1;rush_yd=2;rec_tgt=1;rec=1;rec_yd=-6
+16|9758|pass_att=3;pass_cmp=2;pass_yd=14
+16|HOU|yds_allow=-4
+16|PHI|yds_allow=30
