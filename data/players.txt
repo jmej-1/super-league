@@ -1348,7 +1348,7 @@
 10925|Byron Young|DL|PHI|IR|3|
 10926|Marte Mapu|DB|||3|
 10927|Jordan Battle|DB|CIN||3|
-10930|Riley Moss|DB|DEN||3|
+10930|Riley Moss|DB|DEN|Questionable|3|
 10932|Garrett Williams|DB|ARI||3|
 10933|DeMarvion Overshown|LB|DAL||3|
 10934|Zach Harrison|DE|ATL||3|
