@@ -1202,7 +1202,7 @@
 8756|Brandon Johnson|WR|PIT||4|
 8774|Alec Anderson|OL|BUF||4|
 8776|Kingsley Jonathan|DT|NYJ|IR|4|
-8784|Devin Cochran|OL|DET|Out|4|
+8784|Devin Cochran|OL|DET|Questionable|4|
 8785|Cal Adomitis|LS|||4|
 8787|Ben Brown|OG|NE||4|
 8790|Brock Hoffman|C|PIT||4|
