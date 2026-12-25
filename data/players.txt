@@ -383,7 +383,7 @@
 5025|Ronnie Harrison Jr.|DB|MIA|IR|8|
 5027|Geron Christian Sr.|OL|JAX||8|OL,OT
 5030|Harold Landry III|LB|NE|PUP|8|DL,LB
-5031|Oren Burks|LB|CIN|IR|8|
+5031|Oren Burks|LB|CIN|Questionable|8|
 5036|Justin Reid|DB|||8|
 5041|Fred Warner|LB|SF||8|
 5043|Nathan Shepherd|DT|NO||8|
@@ -651,14 +651,14 @@
 6853|Van Jefferson|WR|WAS||6|
 6855|Ashtyn Davis|DB|SF||6|
 6858|James Lynch|DT|CHI||6|
-6860|Akeem Davis-Gaither|LB|IND|IR|6|
+6860|Akeem Davis-Gaither|LB|IND||6|
 6862|Saahdiq Charles|T|CAR||6|OL,OT
 6864|Khalid Kareem|DE|SF||6|
 6865|Colby Parkinson|TE|LAR||6|
 6867|Malik Harrison|LB|NYG||6|
 6868|DJ Wonnum|DE|DET||6|DL,LB
 6869|Adam Trautman|TE|DEN||6|
-6872|Kyle Dugger|DB|CIN|Out|6|
+6872|Kyle Dugger|DB|CIN|IR|6|
 6875|John Simpson|G|BAL||6|
 6881|Matt Hennessy|OL|DAL|IR|6|
 6882|Darnay Holmes|CB|ATL||6|
