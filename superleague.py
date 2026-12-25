@@ -1032,11 +1032,7 @@ def apply_live(s, T, TEAM, proj):
             src = frm[i]
             if (w, to) in TEAM and i in TEAM[(w, to)]["all"]: TEAM[(w, to)]["all"] = [j for j in TEAM[(w, to)]["all"] if j != i]
             if (w, src) in TEAM and i not in TEAM[(w, src)]["all"]: TEAM[(w, src)]["all"] = TEAM[(w, src)]["all"] + [i]
-        added = {i for i, _ in x["adds"]}
-        for i, src in x["drops"]:                                       # dropped after his game: still on that bench for this week
-            ko = KO.get(tm_of(i))
-            if i in added or not ko or ko >= x["when"]: continue
-            if (w, src) in TEAM and i not in TEAM[(w, src)]["all"]: TEAM[(w, src)]["all"] = TEAM[(w, src)]["all"] + [i]
+    # a player cut to free agency mid-week shows wherever Sleeper's API has him (off the roster), even if his game had kicked off
     for r, lu in LV["lu"].items():
         if (w, r) not in TEAM: continue
         t = TEAM[(w, r)]

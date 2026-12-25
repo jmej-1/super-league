@@ -8307,7 +8307,6 @@ class Site:
                         r_on, started = r, 1
                         if i in lv["played"]: pts = round(lv["played"][i], 2); fin = 0 if i in lv.get("inprog", ()) else 1
                 if not r_on: r_on = owner.get(i, 0)
-                if not r_on: r_on = next((r for r in s.R if i in (s_.TEAM.get((LW, r)) or {}).get("all", ())), 0)          # dropped after his game kicked off: still on that bench this week, like the matchup page
                 t_ = s_.team_at(LW, i)
                 LVd_ = s.LIVE or {}; ko_ = t_ in LVd_.get("done", ()) or t_ in (LVd_.get("prog") or {})      # his NFL game has kicked off: the lineup spot is locked
                 if r_on and LW > s.L["regular_season_weeks"] and (LW, r_on) not in s_.game_of:      # his team has no game (a bye): his points show, nothing counts
