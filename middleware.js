@@ -6,7 +6,7 @@ import { SLC } from './statlab_core.js';
 export const config = { matcher: ['/((?!og/|api/|gp/|favicon|robots|.*\\.(?:jpg|png|ico|txt|xml|js|css|woff2)$).*)'] };
 
 const BOT = /facebookexternalhit|Facebot|Twitterbot|Slackbot|Discordbot|WhatsApp|TelegramBot|LinkedInBot|Applebot|Googlebot|bingbot|Embedly|redditbot|SkypeUriPreview|Pinterest|vkShare|iframely|Snapchat|Iframely/i;
-const PAGES = new Set(['super-league', 'money', 'standings', 'schedule', 'playoffs', 'records', 'teams', 'players', 'news', 'races', 'trades', 'transactions', 'draft', 'h2h', 'excitement', 'analyzer', 'statlab']);
+const PAGES = new Set(['super-league', 'money', 'standings', 'schedule', 'playoffs', 'records', 'teams', 'players', 'news', 'races', 'trades', 'transactions', 'draft', 'h2h', 'excitement', 'analyzer', 'statlab', 'awards']);
 
 function keyFor(path) {
   const p = decodeURIComponent(path).replace(/\/+$/, '').toLowerCase();
@@ -19,6 +19,7 @@ function keyFor(path) {
   if ((m = /^\/game\/w(\d+)-(\d+)-(\d+)/.exec(p))) return `g-${m[1]}-${m[2]}-${m[3]}`;
   if ((m = /^\/(\d{4})(?:\/(playoffs|championship|draft))?$/.exec(p))) return `season-${m[1]}${m[2] ? '-' + m[2] : ''}`;
   if ((m = /^\/rivalry\/([^\/]+)/.exec(p))) return `rivalry-${m[1]}`;
+  if ((m = /^\/award\/([^\/]+?)(?:\.html)?$/.exec(p))) return `award-${m[1]}`;
   const seg = p.split('/')[1] === 'team' ? p.split('/')[2] : p.split('/')[1];
   if (PAGES.has(seg)) return `page-${seg}`;
   return `team-${seg}`;
