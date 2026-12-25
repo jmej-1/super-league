@@ -2325,7 +2325,7 @@
 13276|Omar Cooper Jr.|WR|NYJ||0|
 13277|CJ Donaldson|RB|NO|IR|0|
 13278|Max Klare|TE|LAR||0|
-13279|Carnell Tate|WR|TEN|Questionable|0|
+13279|Carnell Tate|WR|TEN|Out|0|
 13281|Jordyn Tyson|WR|NO||0|
 13282|Jack Endries|TE|CIN||0|
 13285|Malachi Fields|WR|NYG||0|
