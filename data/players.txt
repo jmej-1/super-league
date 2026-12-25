@@ -2047,7 +2047,7 @@
 12645|David Walker|LB|TB||1|DL,LB
 12646|Barrett Carter|LB|CIN||1|
 12647|Billy Bowman Jr.|DB|ATL|Out|1|
-12648|Cody Simon|LB|ARI|Questionable|1|
+12648|Cody Simon|LB|ARI||1|
 12649|C.J. West|DT|SF|IR|1|
 12650|Danny Stutsman|LB|NO||1|
 12651|Ty Robinson|DT|PHI||1|
