@@ -646,7 +646,7 @@
 6839|Jaylon Johnson|DB|CHI||6|
 6841|Jordan Elliott|DT|||6|
 6847|Devin Duvernay|WR|BAL||6|
-6848|Anfernee Jennings|LB|NO|Questionable|6|DL,LB
+6848|Anfernee Jennings|LB|NO|Out|6|DL,LB
 6850|Harrison Bryant|TE|IND||6|
 6853|Van Jefferson|WR|WAS||6|
 6855|Ashtyn Davis|DB|SF||6|
@@ -818,7 +818,7 @@
 7643|Penei Sewell|T|DET|IR|5|OL,OT
 7644|Creed Humphrey|OL|KC|Questionable|5|
 7645|Josh Myers|OL|NYJ||5|
-7647|Pete Werner|LB|NO|Questionable|5|
+7647|Pete Werner|LB|NO||5|
 7648|Nick Bolton|LB|KC||5|
 7649|Dayo Odeyingbo|DE|CHI|IR|5|
 7650|Dillon Radunz|OL|NO|IR|5|
@@ -1099,7 +1099,7 @@
 8385|George Karlaftis|DL|KC||4|
 8386|Damarri Mathis|DB|CLE|IR|4|
 8389|Akayleb Evans|DB|CAR|IR|4|
-8390|Martin Emerson Jr.|DB|NO|Questionable|4|
+8390|Martin Emerson Jr.|DB|NO|Out|4|
 8391|Dominique Robinson|DL|HOU|IR|4|
 8392|Nick Cross|DB|WAS||4|
 8394|Percy Butler|DB|WAS||4|
@@ -1418,7 +1418,7 @@
 11014|Kei'Trel Clark|DB|ARI||3|
 11015|Dante Stills|DT|ARI||3|
 11017|Dee Winters|LB|DAL||3|
-11018|Christian Braswell|DB|NO|Questionable|3|
+11018|Christian Braswell|DB|NO||3|
 11019|Erick Hallett II|DB|TEN||3|
 11021|Desjuan Johnson|DT|LAR||3|
 11022|Kendall Williamson|DB|LAC||3|
