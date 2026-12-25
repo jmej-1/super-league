@@ -135,7 +135,7 @@
 957|Cameron Jordan|DE|NO||15|
 965|Jake McQuaide|LS|||15|
 1052|Demario Davis|LB|NYJ||14|
-1074|Kevin Zeitler|OG|GB||14|OG,OL
+1074|Kevin Zeitler|OG|GB|Questionable|14|OG,OL
 1088|Kelvin Beachum|OL|DET||14|OL,OT
 1113|Bryan Anger|P|DAL||14|
 1166|Kirk Cousins|QB|MIN||14|
@@ -176,7 +176,7 @@
 2133|Davante Adams|WR|LAR|IR|12|
 2172|Jake Matthews|T|ATL||12|OL,OT
 2197|Brandin Cooks|WR|SF||12|
-2216|Mike Evans|WR|SF|Questionable|12|
+2216|Mike Evans|WR|SF|Out|12|
 2227|Aaron Donald|DT|LAR||12|
 2306|Jameis Winston|QB|NYG||11|
 2307|Marcus Mariota|QB|WAS||11|
@@ -482,7 +482,7 @@
 5869|Michael Jordan|G|BAL||7|OG,OL
 5870|Daniel Jones|QB|ATL||7|
 5871|Zach Allen|DE|DEN||7|
-5872|Deebo Samuel Sr.|WR|SF|Questionable|7|
+5872|Deebo Samuel Sr.|WR|SF|Out|7|
 5875|Erik McCoy|OL|NO||7|
 5876|Julian Love|DB|SEA||7|
 5877|Elgton Jenkins|G|CLE||7|OG,OL
@@ -1939,7 +1939,7 @@
 12530|Travis Hunter|WR|JAX|Questionable|1|DB,WR
 12531|Trevor Etienne|RB|CAR||1|
 12533|Jacory Croskey-Merritt|RB|WAS||1|
-12534|Kyle Monangai|RB|CHI||1|
+12534|Kyle Monangai|RB|CHI|Out|1|
 12535|Isaac TeSlaa|WR|DET||1|
 12536|Jaylin Noel|WR|HOU|IR|1|
 12538|Brady Cook|QB|MIA||1|
