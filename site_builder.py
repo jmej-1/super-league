@@ -4964,7 +4964,7 @@ class Site:
         F["finals"] = "".join(f'<li>{s_.tn(a, pre)} vs {s_.tn(b, pre)} <span class="muted">happens {pct(c, 1)} of the time; {E(s_.TN(a))} wins it {pct(p)}</span></li>' for a, b, c, p in s_.SIM[2][:4])
         prow = []; pmx = max([abs(x["pw"]) for x in s.power] + [1])
         PH_ = getattr(s, "powhist", None) or {}
-        pw_l = max([w for w in PH_ if w < s.last] or [0])          # last week's power ranking, to show movement
+        pw_l = max([w for w in PH_ if w < max(PH_)] or [0]) if PH_ else 0          # the ranking before the last finished week (playoff weeks too), to show movement
         prk = {r: j for j, r in enumerate(sorted(PH_[pw_l], key=lambda r: -PH_[pw_l][r]["pw"]), 1)} if pw_l else {}
         for k, x in enumerate(s.power, 1):
             mv = (prk[x["r"]] - k) if prk else 0

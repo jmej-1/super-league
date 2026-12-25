@@ -1275,14 +1275,16 @@ def power_of(s, TEAM, weeks_left):
     return {r: dict(pw=0.5 * cr[r] + 0.3 * cp[r] + 0.2 * cl[r], ros=ros[r], ppg=ppg[r], l3=l3[r]) for r in s.R}
 
 def power_history(s, T, path):
-    """Power after every finished regular-season week, rebuilt once with only what was known then and kept in power_log.txt."""
+    """Power after every finished week, playoffs included (a bye week leaves that team's results alone), rebuilt once with only what was known then and kept in power_log.txt."""
     have = {}
     if os.path.exists(path):
         for l in open(path):
             if l.startswith("#") or "|" not in l: continue
             w, r, pw, ros, ppg, l3 = l.strip().split("|"); have.setdefault(int(w), {})[int(r)] = dict(pw=float(pw), ros=float(ros), ppg=float(ppg), l3=float(l3))
     reg = s.L.get("regular_season_weeks", 14); new = False
-    for k in [w for w in s.weeks if w <= reg]:
+    sch_ = getattr(s, "sched", {}) or {}
+    fpw_ = [w for w in getattr(s, "pweeks", []) if w in s.G and sch_.get(w) and all(x[3] == "STATUS_FINAL" for x in sch_[w])]          # playoff weeks count too: power keeps moving
+    for k in [w for w in s.weeks if w <= reg] + fpw_:
         if k in have and len(have[k]) == len(s.R): continue
         d = {kk: v for kk, v in s.__dict__.items() if kk in ("NS", "L", "M", "PL", "draft", "tx", "reserve", "reserve_wk", "byes", "vegas", "notes", "projlog", "lineslog", "NP", "SP")}
         d["LIVE"] = None; d["weeks"] = [w for w in s.weeks if w <= k]
@@ -1290,8 +1292,12 @@ def power_history(s, T, path):
         d["fut"] = dict(s.fut)
         for w in s.weeks:
             if w > k: d["fut"][w] = [tuple(p) for p in s.G[w]["pairs"]]
-        d["rost"] = {r: [i for i, _ in s.W[k][r]["S"] + s.W[k][r]["B"] if i != "0"] for r in s.R}
+        wk_ = lambda r: s.W[k].get(r) or (getattr(s, "BYE", {}) or {}).get(k, {}).get(r) or {"S": [], "B": []}          # a team on a playoff bye: its roster that week
+        d["rost"] = {r: [i for i, _ in wk_(r)["S"] + wk_(r)["B"] if i != "0"] for r in s.R}
         d["tx"] = [t for t in s.tx if t["w"] <= k]
+        if k > reg:          # a playoff week: its games so far, and which teams had a bye
+            d["pweeks"] = [w for w in s.pweeks if w <= k]; d["sched"] = {w: v for w, v in sch_.items() if w <= k}; d["BYE"] = {w: v for w, v in (getattr(s, "BYE", {}) or {}).items() if w <= k}
+            d["weeks"] = [w for w in s.weeks if w <= reg]
         try:
             s0 = Ctx(asof(d, k + 1)); TEAM0, _, wl0, _ = projections(s0, tune_asof(s0, T)); have[k] = power_of(s0, TEAM0, wl0); new = True
         except Exception as ex: print("power_history", k, ex)
