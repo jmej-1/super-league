@@ -1427,7 +1427,7 @@
 11027|Alex Austin|DB|DAL||3|
 11028|Spencer Anderson|OL|PIT||3|
 11029|Nic Jones|CB|NYG||3|
-11030|Moro Ojomo|DE|PHI||3|
+11030|Moro Ojomo|DE|PHI|Questionable|3|
 11032|DJ Ivey|CB|CIN||3|
 11034|Jalen Brooks|WR|ARI|IR|3|
 11035|Jordon Riley|DL|GB||3|
