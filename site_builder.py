@@ -5168,13 +5168,7 @@ class Site:
                             mm_ = re.search(r"\(([^)]*)\), \d+ starts", x_["sub"]); rr2_ = next((k for k, v in s_.M.items() if mm_ and v == mm_.group(1)), None)
                             if x_["id"] != "0": s_._paw.setdefault(x_["id"], []).append([y_, aw_] + ([rr2_] if rr2_ else []))
                         continue
-                    if rr_ and aw_ == "Pickup of the Year":      # a pickup counts for the manager and the player both (a worst drop stays the manager's alone)
-                        for x_ in rr_[:3]:
-                            if not x_["link"].startswith("player/"): continue
-                            pid_ = x_["link"].split("/")[-1][:-5]
-                            if x_["place"] == 1: s_._paw.setdefault(pid_, []).append([y_, aw_])
-                            else: s_._pru.setdefault(pid_, []).append([y_, aw_, x_["place"], (x_["val"] + " " + x_["sub"]).strip()])
-                        continue
+                    if aw_ == "Pickup of the Year": continue          # a move award: the manager's alone (the player's side is Undrafted Player of the Year)
                     if rr_ and rr_[0]["link"].startswith("player/") and aw_ == "Bust of the Draft":      # the one that isn't an honor: shown, but as a dubious one
                         s_._pdb.setdefault(rr_[0]["link"].split("/")[-1][:-5], []).append([y_, aw_, (rr_[0]["val"] + " WAR vs his draft spot").strip()]); continue
                     if rr_ and rr_[0]["link"].startswith("player/") and (aw_.endswith("of the Year") or aw_ in ("MVP", "Most Efficient Player", "Championship MVP", "Steal of the Draft")) and aw_ not in ("Pickup of the Year", "Worst Drop of the Year", "Benchwarmer of the Year") or (rr_ and aw_ == "Benchwarmer of the Year"):
