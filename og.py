@@ -337,43 +337,55 @@ class Cards:
             m = re.search(r"The [^.]{3,80} rivalry is [^.]+\.(?: [^.]+\.)?", tx)
             s.page(f"rivalry-{k.lower()}", "Rivalry: " + t, (m.group(0) if m else f"{t}: every game, the series and the records."), "page-h2h", f"/rivalry/{k}")
 
-    def awards(s):          # each award page: the award, and its winner front and center
+    def awards(s):          # each award page: the award, its winner big, 2nd and 3rd smaller
         S = s.S; s_ = S.s; f_ = os.path.join(s.D, "awards_hist.txt")
         if not os.path.exists(f_): return
         byn = {v.lower(): k for k, v in s_.M.items()}
-        W = {}
+        R = {}
         for l in open(f_):
             if l.startswith("#") or not l.strip(): continue
             p = l.rstrip("\n").split("|")
-            if len(p) < 8 or p[2] != "1": continue
-            if p[1] not in W or int(p[0]) > int(W[p[1]][0]): W[p[1]] = p
+            if len(p) < 8 or not p[2].isdigit(): continue
+            R.setdefault(p[1], {}).setdefault(int(p[0]), {})[int(p[2])] = p
         slug = lambda a: re.sub(r"[^a-z0-9]+", "-", a.lower()).strip("-")
-        what = getattr(S, "AW_MEASURE", {}) or {}
-        names = set(W) | set(what)
-        for aw in sorted(names):
-            p = W.get(aw); key = f"award-{slug(aw)}"
-            im, d = s.base(f"Award, {p[0]}" if p else "Award")
-            t_, f = s.fit(d, aw, s.disp, 104, W_ - 112, 56)
-            d.text((56, 122), t_, font=f, fill=CHALK)
-            d.rectangle((58, 250, 178, 256), fill=GOLD)
-            if p:
-                y_, _, _, id_, nm, sub, val, link = p[:8]
-                if link.startswith("team/"):
-                    r = int(id_) if id_.isdigit() and int(id_) in s_.M else byn.get(sub.lower()); who = s_.M.get(r, sub) if r else sub; line2 = nm if r and nm != who else ""
-                else:
-                    own = (sub.split(", ", 1)[1] if ", " in sub else "").split(" / ")[0].strip().lower(); r = byn.get(own); who = re.sub(r"\s*\(R\)$", "", nm); line2 = sub
+        what = getattr(S, "AW_MEASURE", {}) or {}; lng = getattr(S, "AW_LONG", {}) or {}
+
+        def who_of(p):
+            _, _, _, id_, nm, sub, val, link = p[:8]
+            if link.startswith("team/"):
+                r = int(id_) if id_.isdigit() and int(id_) in s_.M else byn.get(sub.lower())
+                who = s_.M.get(r, sub) if r else sub
+                return r, who, (nm if r and nm != who else "")
+            own = (sub.split(", ", 1)[1] if ", " in sub else "").split(" / ")[0].strip().lower()
+            return byn.get(own), re.sub(r"\s*\(R\)$", "", nm), sub
+
+        for aw in sorted(set(R) | set(what)):
+            ys = R.get(aw, {}); y = max(ys) if ys else None; rows = ys.get(y, {}) if y else {}
+            key = f"award-{slug(aw)}"
+            im, d = s.base(f"{y} season" if y else "")
+            t_, f = s.fit(d, aw, s.disp, 96, W_ - 112, 56)
+            d.text((56, 112), t_, font=f, fill=CHALK)
+            if rows.get(1):
+                r, who, line2 = who_of(rows[1]); val = rows[1][6]
                 x = 56
-                if r:
-                    lg = s.logo(r, None, 150); im.paste(lg, (56, 300), lg); x = 56 + 150 + 32
-                d.text((x, 300), f"{y_} winner", font=s.bold(30), fill=GOLD)
-                wn, wf = s.fit(d, who, s.disp, 92, W_ - 56 - x, 48); d.text((x, 338), wn, font=wf, fill=CHALK)
-                if line2: d.text((x, 444), s.fit(d, line2, s.reg, 32, W_ - 56 - x)[0], font=s.reg(32), fill=MUTE)
-                d.text((W_ - 56, H_ - 76), val, font=s.disp(54), fill=GOLD, anchor="rs")
-                desc = f"{who} won the {y_} {aw}" + (f" ({val})" if val else "") + "." + (f" Measured by {(what[aw][0].lower() + what[aw][1:] if what[aw][1:2].islower() else what[aw])}." if aw in what else "")
+                if r: lg = s.logo(r, None, 132); im.paste(lg, (56, 236), lg); x = 56 + 132 + 28
+                d.text((x, 236), f"{y} winner", font=s.bold(28), fill=GOLD)
+                wn, wf = s.fit(d, who, s.disp, 80, W_ - 56 - x, 44); d.text((x, 270), wn, font=wf, fill=CHALK)
+                sub_ = ", ".join(z for z in (line2, val) if z)
+                if sub_: d.text((x, 362), s.fit(d, sub_, s.reg, 30, W_ - 56 - x)[0], font=s.reg(30), fill=MUTE)
+                d.line((56, 430, W_ - 56, 430), fill=NAVY2, width=2)
+                cw = (W_ - 112) / 2
+                for k, pl in enumerate((2, 3)):
+                    if not rows.get(pl): continue
+                    r2, w2, _ = who_of(rows[pl]); x0 = 56 + k * cw; xx = x0
+                    if r2: lg = s.logo(r2, None, 64); im.paste(lg, (int(x0), 458), lg); xx = x0 + 80
+                    d.text((xx, 456), _ord(pl), font=s.bold(24), fill=GOLD)
+                    d.text((xx, 486), s.fit(d, w2, s.bold, 32, cw - (xx - x0) - 20)[0], font=s.bold(32), fill=CHALK)
+                    d.text((xx, 528), s.fit(d, rows[pl][6], s.reg, 24, cw - (xx - x0) - 20)[0], font=s.reg(24), fill=MUTE)
             else:
-                d.text((56, 320), "Winner to be decided", font=s.bold(40), fill=MUTE)
-                desc = f"The Super League {aw}: every winner and finalist." + (f" Measured by {(what[aw][0].lower() + what[aw][1:] if what[aw][1:2].islower() else what[aw])}." if aw in what else "")
-            s.save(key, im, "Award: " + aw, desc, f"/award/{slug(aw)}")
+                d.text((56, 260), "Winner to be decided", font=s.bold(40), fill=MUTE)
+            desc = lng.get(aw) or (f"Measured by {what[aw]}." if aw in what else f"The Super League {aw}.")
+            s.save(key, im, aw, desc, f"/award/{slug(aw)}")
 
     def run(s):
         S = s.S; s_ = S.s; O = s.odds()
