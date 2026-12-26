@@ -701,7 +701,7 @@
 7010|Calvin Throckmorton|OL|DEN||6|
 7012|Mykal Walker|LB|||6|
 7014|Joe Bachie|LB|DET|IR|6|
-7016|Jeremy Chinn|DB|LV|Questionable|6|DB,LB
+7016|Jeremy Chinn|DB|LV|Out|6|DB,LB
 7018|Malcolm Roach|DT|DEN||6|
 7021|Rico Dowdle|RB|PIT||6|
 7023|Willie Gay Jr.|LB|MIA||6|
@@ -1237,7 +1237,7 @@
 9479|Darnell Washington|TE|PIT||3|
 9480|Brenton Strange|TE|JAX||3|
 9481|Luke Musgrave|TE|GB|PUP|3|
-9482|Michael Mayer|TE|LV|Questionable|3|
+9482|Michael Mayer|TE|LV|Out|3|
 9484|Tucker Kraft|TE|GB|IR|3|
 9486|Dontayvion Wicks|WR|PHI|IR|3|
 9487|Parker Washington|WR|JAX||3|
