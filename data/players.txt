@@ -364,7 +364,7 @@
 4976|Daron Payne|DT|WAS|IR|8|
 4981|Calvin Ridley|WR|TEN||8|
 4982|Mike Hughes|CB|ATL||8|
-4983|DJ Moore|WR|BUF||8|
+4983|DJ Moore|WR|BUF|Questionable|8|
 4984|Josh Allen|QB|BUF||8|
 4986|Kolton Miller|T|LV||8|OL,OT
 4989|Austin Corbett|OL|BUF||8|
