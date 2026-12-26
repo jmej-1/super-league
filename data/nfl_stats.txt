@@ -2815,4 +2815,4 @@
 16|HOU|sack=3;pts_allow=13;yds_allow=217;def_st_ff=1;def_st_fum_rec=1
 16|LAR|pts_allow=10;yds_allow=131
 16|PHI|pts_allow=17;yds_allow=256;def_st_ff=1
-16|SEA|int=1;pts_allow=7;yds_allow=151
+16|SEA|int=1;pts_allow=10;yds_allow=151
