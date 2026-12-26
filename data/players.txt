@@ -383,7 +383,7 @@
 5025|Ronnie Harrison Jr.|DB|MIA|IR|8|
 5027|Geron Christian Sr.|OL|JAX||8|OL,OT
 5030|Harold Landry III|LB|NE|PUP|8|DL,LB
-5031|Oren Burks|LB|CIN|Questionable|8|
+5031|Oren Burks|LB|CIN||8|
 5036|Justin Reid|DB|||8|
 5041|Fred Warner|LB|SF||8|
 5043|Nathan Shepherd|DT|NO||8|
@@ -937,7 +937,7 @@
 7979|Ryan Neuzil|OL|BAL||5|
 8000|Zayne Anderson|DB|MIA|Out|5|DB,LB
 8001|Malik Herring|DE|MIA||5|
-8002|Shane Buechele|QB|IND||5|
+8002|Shane Buechele|QB|IND|Out|5|
 8004|Devon Key|DB|DEN||5|
 8013|Tim Jones|WR|JAX||5|
 8014|Ryan McCollum|C|PIT||5|
@@ -1227,7 +1227,7 @@
 8933|Tucker Addington|LS|MIA||4|
 9220|Evan Hull|RB|ARI||3|
 9221|Jahmyr Gibbs|RB|DET||3|
-9224|Chase Brown|RB|CIN|Questionable|3|
+9224|Chase Brown|RB|CIN|Out|3|
 9225|Tank Bigsby|RB|PHI||3|
 9226|De'Von Achane|RB|MIA|IR|3|
 9227|Israel Abanikanda|RB|DAL||3|
@@ -1342,7 +1342,7 @@
 10919|Sydney Brown|DB|ATL||3|
 10920|Tyler Steen|OL|PHI||3|
 10921|Yaya Diaby|DL|TB||3|DL,LB
-10922|Wanya Morris|OL|IND||3|
+10922|Wanya Morris|OL|IND|Out|3|
 10923|Dorian Williams|LB|BUF||3|
 10924|Zacch Pickens|DL|DAL||3|
 10925|Byron Young|DL|PHI|IR|3|
@@ -1866,7 +1866,7 @@
 12255|Swayze Bozeman|LB|CIN|Out|2|
 12267|Qadir Ismail|TE|CHI||2|
 12269|Brandon Codrington|DB|SF||2|
-12282|C.J. Ravenell|DL|IND||2|
+12282|C.J. Ravenell|DL|IND|Out|2|
 12356|Jabari Small|RB|DET||2|
 12357|David Martin-Robinson|TE|TEN||2|
 12374|Brenden Bates|TE|JAX||2|
