@@ -2767,6 +2767,7 @@
 16|10236|rec_tgt=8;rec=7;rec_yd=51;rec_td=1
 16|11560|pass_att=28;pass_cmp=17;pass_yd=120;pass_td=1;rush_att=5;rush_yd=6;fum_lost=1
 16|11563|pass_att=46;pass_cmp=28;pass_yd=311;pass_td=1;rush_att=1;rush_2pt=1
+16|11586|rush_att=1;rush_yd=5;rec_tgt=1;rec=1;rec_yd=4
 16|11620|rec_tgt=2;rec=2;rec_yd=16;rec_td=1
 16|11628|rec_tgt=8;rec=6;rec_yd=66;rec_td=1
 16|11637|rec_tgt=4;rec=1;rec_yd=12
@@ -2783,6 +2784,7 @@
 16|13545|fgm=2;fga=2;fgm_lng=49;xpm=1;xpa=1
 16|2020|xpm=3;xpa=3
 16|3451|fgm=1;fga=3;fgm_lng=42;xpm=2;xpa=2
+16|421|pass_att=2;pass_cmp=1;pass_yd=4
 16|4983|rec_tgt=4;rec=3;rec_yd=70;rec_td=1;fum_lost=1
 16|4984|pass_att=39;pass_cmp=26;pass_yd=291;pass_td=3;rush_att=4;rush_yd=25
 16|5001|rec_tgt=1
@@ -2806,3 +2808,4 @@
 16|GB|sack=3;fum_rec=1;pts_allow=21;yds_allow=230;ff=1
 16|HOU|sack=3;pts_allow=13;yds_allow=217;def_st_ff=1;def_st_fum_rec=1
 16|PHI|pts_allow=17;yds_allow=256;def_st_ff=1
+16|SEA|yds_allow=9
