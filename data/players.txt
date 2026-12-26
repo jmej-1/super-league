@@ -1304,7 +1304,7 @@
 10879|Calijah Kancey|DL|TB||3|
 10880|Jack Campbell|LB|DET|IR|3|
 10881|Christian Gonzalez|DB|NE||3|
-10882|Emmanuel Forbes Jr.|CB|LAR||3|
+10882|Emmanuel Forbes Jr.|CB|LAR|Questionable|3|
 10883|Will McDonald IV|DE|NYJ||3|DL,LB
 10884|Broderick Jones|OL|DAL||3|
 10885|Lukas Van Ness|DL|GB||3|
