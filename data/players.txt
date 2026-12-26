@@ -1287,7 +1287,7 @@
 10232|Michael Wilson|WR|ARI|IR|3|
 10234|Derius Davis|WR|LAC||3|
 10235|Roschon Johnson|RB|CHI||3|
-10236|Dalton Kincaid|TE|BUF||3|
+10236|Dalton Kincaid|TE|BUF|Questionable|3|
 10444|Cedric Tillman|WR|NO||3|
 10857|Stetson Bennett IV|QB|LAR||3|
 10859|Sam LaPorta|TE|DET||3|
