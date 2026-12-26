@@ -21,6 +21,7 @@ function keyFor(path) {
   if ((m = /^\/rivalry\/([^\/]+)/.exec(p))) return `rivalry-${m[1]}`;
   if ((m = /^\/award\/([^\/]+?)(?:\.html)?$/.exec(p))) return `award-${m[1]}`;
   const seg = p.split('/')[1] === 'team' ? p.split('/')[2] : p.split('/')[1];
+  if (seg === 'legacy-managers') return 'page-legacy';
   if (PAGES.has(seg)) return `page-${seg}`;
   return `team-${seg}`;
 }

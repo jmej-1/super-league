@@ -1,26 +1,29 @@
 """Legacy score: everything a player has done in the Super League, as one number that adds up over his career.
 
 Fixed points per achievement, set on principle and the same every season, so seasons stack and any two careers compare.
-The yardstick: an MVP award is worth 30, a championship as a starter about the same, and 1 WAR 20."""
+The yardstick: an MVP award is worth 30, a championship as a starter about the same, and 1 WAR 15.
+Nothing can push a score below zero: every low only takes back part of the good thing it's the opposite of (a cut takes back half a
+pickup, a bust most of his draft spot, a dreadful start just that start)."""
 import json, math, os, re
 from collections import Counter
 
 PARTS = [("prod", "Production", "#16305F"), ("dom", "Dominance", "#4A7BC8"), ("hon", "Honors", "#D9A51F"), ("post", "Postseason", "#3E9A63"),
-         ("mom", "Big moments", "#D96B3B"), ("rec", "Records", "#7D5BB0"), ("win", "Winning", "#2BA0A0"), ("lon", "Longevity", "#97A1B4"), ("low", "Lows", "#B5483A")]
+         ("mom", "Big moments", "#D96B3B"), ("rec", "Records", "#7D5BB0"), ("win", "Winning", "#2BA0A0"), ("dem", "Demand", "#C9608F"), ("lon", "Longevity", "#97A1B4"), ("low", "Lows", "#B5483A")]
 TIERS = [(1000, "Immortal"), (600, "Legend"), (400, "Icon"), (200, "Superstar"), (100, "Star"), (50, "Standout"), (15, "Contributor"), (0, "Rostered")]
 AWARD = {"MVP": 30, "Championship MVP": 30, "All-Super League Teams": 14, "Rookie of the Year": 12, "Most Efficient Player": 10, "Undrafted Player of the Year": 8,
          "Team MVP": 8, "Sixth Man of the Year": 6, "Steal of the Draft": 5, "Benchwarmer of the Year": 2}
 SKIP = re.compile(r"^(p_bench|p[yc]_(ben|benppg|fa|fawar|luck|unluck|ss|sslo))$")          # not his doing: bench and free-agent points, his supporting cast, his manager's calls
 BAD = re.compile(r"(lo|_loss|_lstreak|_winless|_noshow)$")
-WHAT = [("Production", "20 a WAR, every start counted. A season below replacement counts zero, so a bad year never erases a good one."),
+WHAT = [("Production", "Every start adds up its points (0.75 for a typical start at his position, so a kicker and a quarterback count the same), 15 a WAR and 0.05 a point of PAA. A bad start is worth nothing, and it never costs him another one."),
         ("Dominance", "5 a Weekly MVP, 2 a Game MVP, 2 a week as the top starter at his position, 0.75 a week in the top three. 1 for a 30-point start, 3 for a 40."),
-        ("Honors", "Most Valuable Player and Championship MVP 30, All-Super League 14 (second team 7), Rookie of the Year 12, Most Efficient 10, Undrafted Player and Team MVP 8, Sixth Man 6, Steal of the Draft 5, Benchwarmer 2. Second place earns 40% of the award, third 20%, other MVP votes 10%."),
+        ("Honors", "Most Valuable Player and Championship MVP 30, All-Super League 14 (second team 7), Rookie of the Year 12, Most Efficient 10, Undrafted Player and Team MVP 8, Sixth Man 6, Steal of the Draft 5, Benchwarmer 2. Second place earns 40% of the award, third 20%. MVP votes pay by the share of the vote he got."),
         ("Postseason", "Championship 10, plus 15 for starting the final. 5 for starting and losing it. Playoff appearance 3, playoff start 2, playoff win as a starter 3, and 0.3 a point of PAA in playoff starts."),
         ("Big moments", "1 for every 1% of championship probability his plays added, and 3 for every full win of win probability."),
-        ("Records", "Every record he holds now: league records count most, then his position, then rookie books. Each extra one counts a little less. Losing a record loses its points."),
-        ("Winning", "0.75 a win as a starter."),
-        ("Longevity", "1 a season, 0.25 a start, 0.1 a week on a roster, 1 per 100 points started, and up to 3 for his draft spot."),
-        ("Lows", "Bust of the Draft costs 8, being the league's worst starter in a week 2, and holding a bad record a little.")]
+        ("Records", "Every record he holds now: league records count most, then his position, then rookie books. Each extra one counts a little less."),
+        ("Winning", "0.75 a win as a starter. A loss takes back 0.25."),
+        ("Demand", "Being drafted is worth 2 to 14, more the earlier he goes. A trade for him 2, a pickup 1. Getting cut takes back 0.5."),
+        ("Longevity", "1 a season, 0.25 a start, 0.1 a week on a roster."),
+        ("Lows", "Bust of the Draft takes back three quarters of his draft spot. Bad records take back up to a quarter of his production. The league's worst starter in a week gets nothing for that start. No score goes below zero.")]
 
 
 def tier(v): return next(n for t, n in TIERS if v >= t)
@@ -42,25 +45,47 @@ def records(RD, seasons):
     return hi, lo
 
 
-def season_line(i, y, S, cred, lvp, dpick, fw):
-    """One season's points in every part that adds up year by year (honors and records come from the all-time lists)."""
+def season_line(i, y, S, cred, lvw, dpick, fw, med):
+    """One season's points in every part that adds up year by year (honors and records come from the all-time lists).
+    lvw: the weeks he was the league's worst starter; med: a typical start at his position this season."""
     c = dict.fromkeys([k for k, _, _ in PARTS], 0.0)
-    W = [x for x in S["w"] if x[2] and x[3] is not None and x[8] not in (3, 4, 5) and x[13] != 0 and x[9] is not None]
+    W0 = [x for x in S["w"] if x[2] and x[3] is not None and x[8] not in (3, 4, 5) and x[13] != 0 and x[9] is not None]
+    W = [x for x in W0 if x[0] not in lvw]
     ros = [x for x in S["w"] if x[1] and x[1] != -1]
-    if not ros: return c, {}
+    if not ros and not S.get("x"): return c, {}
     rk = lambda x: int(str(x[12][0]).replace("T-", "")) if x[12] else 99
-    war = sum(x[9] for x in W); pts = sum(x[3] for x in W); wins = sum(x[6] == 1 for x in W); losses = sum(x[6] == 0 for x in W)
+    war = sum(x[9] for x in W0); pts = sum(x[3] for x in W0); wins = sum(x[6] == 1 for x in W0); losses = sum(x[6] == 0 for x in W0)
     n1 = sum(rk(x) == 1 for x in W); n3 = sum(2 <= rk(x) <= 3 for x in W); m, g = len(S.get("m", [])), len(S.get("g", []))
-    c["prod"] = 20 * max(0.0, war)
+    c["prod"] = sum(max(0.0, .75 * max(0.0, x[3]) / med + 15 * x[9] + .05 * (x[10] or 0)) for x in W)
     c["dom"] = 5 * m + 2 * g + 2 * n1 + .75 * n3 + sum(3 if x[3] >= 40 else 1 if x[3] >= 30 else 0 for x in W)
-    c["win"] = .75 * wins
-    c["lon"] = 1 + .25 * len(W) + .1 * len(ros) + pts / 100 + (3 * max(0, 131 - dpick) / 130 if dpick else 0)
+    c["win"] = max(0.0, .75 * wins - .25 * losses)
+    c["lon"] = 1 + .25 * len(W) + .1 * len(ros)
+    un = sum(1 for t in S.get("x", []) if t[2] == "+" and t[3] == "Veto undone")
+    pk = sum(1 for t in S.get("x", []) if t[2] == "+" and t[3] in ("Waiver", "Free agent")); tr = max(0, sum(1 for t in S.get("x", []) if t[2] == "+" and t[3] == "Trade") - un)
+    dr = min(sum(1 for t in S.get("x", []) if t[2] == "-" and t[3] in ("Waiver", "Free agent")), pk + tr + (1 if dpick else 0))
+    dv = 2 + 12 * (max(0, 131 - dpick) / 130) ** 1.5 if dpick else 0
+    c["dem"] = dv + pk + 2 * tr - .5 * dr
     po = S.get("po", [])
     c["post"] = (3 if S.get("pgr") else 0) + sum(2 + (3 if x[3] else 0) + .3 * max(0.0, next((z[10] or 0 for z in W if z[0] == x[0]), 0.0)) for x in po)
-    wpa = sum(v[0] for (w, r, j), v in cred.items() if j == i); cpa = sum(v[1] for (w, r, j), v in cred.items() if j == i)
+    wpa = sum(v[0] for v in cred.values()); cpa = sum(v[1] for v in cred.values())
     c["mom"] = max(0.0, 100 * cpa) + 3 * max(0.0, wpa)
-    c["low"] = -2.0 * lvp
-    return c, dict(fin=1 if any(x[0] == fw and x[3] for x in po) else 0, war=war, pts=pts, st=len(W), w=wins, l=losses, n1=n1, m=m, g=g, wpa=wpa, cpa=cpa, pa=1 if S.get("pgr") else 0, po=len(po), pw=sum(1 for x in po if x[3]), ros=len(ros))
+    return c, dict(fin=1 if any(x[0] == fw and x[3] for x in po) else 0, war=war, pts=pts, st=len(W0), w=wins, l=losses, n1=n1, m=m, g=g, wpa=wpa, cpa=cpa, pa=1 if S.get("pgr") else 0, po=len(po), pw=sum(1 for x in po if x[3]),
+                   ros=len(ros), dv=dv, pk=pk, tr=tr, dr=dr, dn=1 if dpick else 0, lv=len([x for x in W0 if x[0] in lvw]))
+
+
+def ballots(S):
+    b = S.mvp_ballots(); return lambda y: 3 * len(b.get(str(y), [])) or 30
+
+
+def honors(S, i):
+    """His awards and top finishes, in points. MVP votes pay by the share of the vote."""
+    v = sum(AWARD.get(x[1], 3) for x in S._paw.get(i, []) if x[1] != "Champion"); mx = ballots(S)
+    for x in S._pru.get(i, []):
+        if x[1] == "Runner-up": continue
+        if x[1] == "MVP":
+            m = re.match(r"(\d+) pts?", x[3] if len(x) > 3 else ""); v += 30 * (int(m.group(1)) if m else 1) / mx(x[0])
+        else: v += 7 if "2nd team" in x[1] else AWARD.get(x[1], 3) * {2: .4, 3: .2}.get(x[2], .1)
+    return v
 
 
 def compute(S, PD):
@@ -71,9 +96,11 @@ def compute(S, PD):
     cred = S._pcred or {}; byp = {}
     for k, v in cred.items(): byp.setdefault(k[2], {})[k] = v
     if getattr(S, "_RD", None) is None: S._RD = S.records_data()
-    lv = Counter(a["lvp"][0] for a in s.awards); now = {}
+    lvw = {}
+    for a in s.awards: lvw.setdefault(a["lvp"][0], set()).add(a["w"])
+    wm = [s.pos_median(w) for w in s.weeks]; med = {p: sum(m[p] for m in wm if p in m) / max(1, sum(p in m for m in wm)) for p in ("QB", "RB", "WR", "TE", "K", "DEF")}; now = {}
     for i, d in PD.items():
-        c, ln = season_line(i, yr, (d["sea"] or {}).get(yr) or {"w": []}, byp.get(i, {}), lv[i], s.dpick.get(i), s.L.get("playoff_week_start", 15) + 2)
+        c, ln = season_line(i, yr, (d["sea"] or {}).get(yr) or {"w": []}, byp.get(i, {}), lvw.get(i, set()), s.dpick.get(i), s.L.get("playoff_week_start", 15) + 2, med.get(d["p"], 10.0))
         if ln: now[i] = [c, ln, d["p"], d["n"]]
     yrs = sorted({y for y in hist if y != yr} | {yr}); hi, lo = records(S._RD, len(yrs)); out = []
     for i in set(now) | {j for y in yrs if y != yr for j in hist[y]}:
@@ -84,18 +111,15 @@ def compute(S, PD):
             T.update(x[1])
         won = [x[1] for x in S._paw.get(i, [])]; ru = S._pru.get(i, [])
         rings = {str(x[0]) for x in S._paw.get(i, []) if x[1] == "Champion"}; c["post"] += 10 * len(rings)
-        for a in won:
-            if a != "Champion": c["hon"] += AWARD.get(a, 3)
+        c["hon"] = honors(S, i)
         rs = {str(x[0]) for x in ru if x[1] == "Runner-up"}; c["post"] += 5 * len(rs)
         for y, x in rows:          # started the final and won it, not just on the team
             if y in rings and x[1].get("fin"): c["post"] += 15
-        for x in ru:
-            if x[1] == "Runner-up": continue
-            c["hon"] += 7 if "2nd team" in x[1] else AWARD.get(x[1], 3) * {2: .4, 3: .2}.get(x[2], .1)
         c["rec"] = 3 * hi[i] ** .65 if hi[i] else 0.0
-        c["low"] -= .5 * lo[i] + 8 * len(S._pdb.get(i, []))
+        bust = {str(x[0]) for x in S._pdb.get(i, []) if x[1] == "Bust of the Draft"}
+        c["low"] = -min(.5 * lo[i], .25 * c["prod"]) - sum(.75 * x[1].get("dv", 0) for y, x in rows if y in bust)
         v = max(0.0, sum(c.values())); x = rows[-1][1]
-        out.append(dict(id=i, v=v, c=c, T=dict(T), p=x[2], n=re.sub(r"\s*\(R\)$", "", x[3]), won=won, ru=len(ru), y=[a for a, _ in rows]))
+        out.append(dict(id=i, v=v, c=c, T=dict(T), p=x[2], n=re.sub(r"\s*\(R\)$", "", x[3]), won=won, ru=len([x for x in ru if x[1] != "MVP"]), mv=[x for x in ru if x[1] == "MVP"], bust=len(bust), lo=lo[i], y=[a for a, _ in rows]))
     out.sort(key=lambda e: (-e["v"], e["n"])); pr = Counter()
     for k, e in enumerate(out, 1): pr[e["p"]] += 1; e["k"], e["pk"], e["t"] = k, pr[e["p"]], tier(e["v"])
     for k, _, _ in PARTS:
@@ -110,10 +134,12 @@ def notes(e):
     """What's behind each part, in a few words."""
     T = e["T"]; pl = lambda n, a, b=None: f"{n:g} {a if n == 1 else (b or a + 's')}"
     aw = Counter("Most Valuable Player" if a == "MVP" else a for a in e["won"] if a != "Champion")
-    return dict(prod=f"{T.get('war', 0):+.2f} WAR", dom=", ".join(x for x in (f"{T['m']}x Weekly MVP" if T.get("m") else "", f"{T['g']}x Game MVP" if T.get("g") else "", pl(T["n1"], f"week as {e['p']}1", f"weeks as {e['p']}1") if T.get("n1") else "") if x),
-                hon=", ".join(x for x in (pl(sum(aw.values()), "award") if aw else "", pl(e["ru"], "runner-up", "runners-up") if e["ru"] else "") if x),
+    return dict(prod=f"{T.get('pts', 0):,.1f} points, {T.get('war', 0):+.2f} WAR", dom=", ".join(x for x in (f"{T['m']}x Weekly MVP" if T.get("m") else "", f"{T['g']}x Game MVP" if T.get("g") else "", pl(T["n1"], f"week as {e['p']}1", f"weeks as {e['p']}1") if T.get("n1") else "") if x),
+                hon=", ".join(x for x in (pl(sum(aw.values()), "award") if aw else "", (f"{len(e['mv'])}x MVP votes" if len(e["mv"]) > 1 else "MVP votes") if e["mv"] else "", pl(e["ru"], "runner-up", "runners-up") if e["ru"] else "") if x),
                 post=", ".join(x for x in ("Champion" if "Champion" in e["won"] else "", pl(T["pa"], "appearance") if T.get("pa") else "", f"{T['pw']}-{T['po'] - T['pw']} as a starter" if T.get("po") else "") if x),
-                mom=f"{100 * T.get('cpa', 0):+.1f}% title odds, {T.get('wpa', 0):+.2f} wins of WPA", rec="", win=f"{T.get('w', 0):g}-{T.get('l', 0):g} as a starter", lon=f"{pl(T.get('st', 0), 'start')}, {pl(T.get('ros', 0), 'week')} rostered", low="")
+                mom=f"{100 * T.get('cpa', 0):+.1f}% title odds, {T.get('wpa', 0):+.2f} wins of WPA", rec="", win=f"{T.get('w', 0):g}-{T.get('l', 0):g} as a starter", lon=f"{pl(T.get('st', 0), 'start')}, {pl(T.get('ros', 0), 'week')} rostered",
+                dem=", ".join(x for x in (("Drafted" if T.get("dn") == 1 and len(e["y"]) == 1 else f"Drafted {T['dn']:g} times") if T.get("dn") else "", f"traded for {'once' if T['tr'] == 1 else str(int(T['tr'])) + ' times'}" if T.get("tr") else "", pl(T["pk"], "pickup") if T.get("pk") else "", pl(T["dr"], "cut") if T.get("dr") else "") if x),
+                low=", ".join(x for x in ("Bust of the Draft" if e["bust"] else "", "bad records" if e["lo"] else "") if x))
 
 
 CSS = """
@@ -125,6 +151,7 @@ CSS = """
 .lspt{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 30px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
 .lsp{align-content:start;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:baseline}.lsp span{font:700 14px var(--body)}.lsp b{font:800 19px/1 var(--disp)}.lsp i{grid-column:1/-1;height:7px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.lsp i u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#C9A227,#F2D46B)}
 .lsp small{grid-column:1/-1;font-size:12px;color:rgba(255,255,255,.62);min-height:15px}.lsp.neg b{color:#FFAE9F}.lsp.neg i u{background:#D8674F}
+.lstb{margin:22px 0 0}
 .lspod{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px;margin:26px 0 22px;align-items:stretch}
 .lspc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:180px;padding:18px;border-radius:14px;text-decoration:none;color:#fff;background:radial-gradient(120% 140% at 0 0,#223f7c 0,#0e1d41 50%,#081128 100%);overflow:hidden}
 .lspc .no{position:absolute;right:14px;top:2px;font:900 118px/1 var(--disp);color:rgba(255,255,255,.08)}.lspc strong{font:900 27px/1.05 var(--disp)}.lspc small{color:rgba(255,255,255,.72);font-size:13px;margin-top:4px}.lspc .sc{font:900 54px/1 var(--disp);color:#D7DEEA;margin-bottom:auto}
@@ -161,7 +188,7 @@ def page(S, L, pre, E):
     how = ('<details class="wdd"><summary>How it adds up</summary><div class="wddb"><p>Nothing resets. Every season adds to the last.</p><div class="wtw"><table class="wtab"><thead><tr><th>Part</th><th>What counts</th></tr></thead><tbody>'
            + "".join(f"<tr><td><b>{a}</b></td><td style=\"white-space:normal\">{b}</td></tr>" for a, b in WHAT) + '</tbody></table></div>'
            + '<div class="wtw"><table class="wtab"><thead><tr><th>Tier</th><th>Score</th><th>Players</th></tr></thead><tbody>' + "".join(f"<tr><td><b>{n}</b></td><td>{t:,}+</td><td>{CN[n]}</td></tr>" for t, n in TIERS) + "</tbody></table></div></div></details>")
-    return (f'<main class="wrap"><div class="lspod">{pod}</div><section>{filt}{leg}<div class="lsl">{rows}<button type="button" class="lsmore" onclick="{more}">Show everyone</button></div></section><section class="wsecs">{how}</section></main>')
+    return (f'<main class="wrap">{tabs(pre, 0)}<div class="lspod">{pod}</div><section>{filt}{leg}<div class="lsl">{rows}<button type="button" class="lsmore" onclick="{more}">Show everyone</button></div></section><section class="wsecs">{how}</section></main>')
 
 
 def client(L):
@@ -179,4 +206,124 @@ JS = r"""<script>window.lgScore=function(id,d){ var G=window.LGS, x=G&&G.p[id]; 
   var o=function(n){ var a=n%100,b=n%10; return n+(a>10&&a<14?'th':b===1?'st':b===2?'nd':b===3?'rd':'th'); }, C=2*Math.PI*88;
   return '<section class="lsx"><div class="lsring" role="img" aria-label="Legacy score '+x[0]+'"><svg viewBox="0 0 196 196"><circle cx="98" cy="98" r="88" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="11"/><circle cx="98" cy="98" r="88" fill="none" stroke="#E9C04A" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+(C*Math.max(.01,x[4])).toFixed(1)+' '+C.toFixed(1)+'"/></svg><div class="in"><b>'+x[0]+'</b><em>'+x[3]+'</em></div></div>'
     +'<div><h2>Legacy score</h2><div class="lsrk"><div><b>'+o(x[1])+'</b><small>all time, of '+G.n+'</small></div><div><b>'+o(x[2])+'</b><small>among '+d.p+(d.p==='DEF'?'':'s')+'</small></div></div><p class="lsnx">'+(x[5]?x[5][0]+' from '+x[5][1]+'. ':'')+'<a href="#/legacy">All-time rankings</a></p></div>'
-    +'<div class="lspt">'+x[6].map(function(p,k){ if(k===8&&!p[0]) return ''; var neg=p[0]<0; return '<div class="lsp'+(neg?' neg':'')+'"><span>'+G.nm[k]+'</span><b>'+(neg?'\u2212':'')+Math.abs(p[0])+'</b><i><u style="width:'+(G.mx[k]?Math.min(100,100*Math.abs(p[0])/G.mx[k]):0).toFixed(1)+'%"></u></i><small>'+[p[2],!neg&&p[0]>0&&p[1]<=10?o(p[1])+' all time':''].filter(Boolean).join('. ')+'</small></div>'; }).join('')+'</div></section>'; };</script>"""
+    +'<div class="lspt">'+x[6].map(function(p,k){ if(k===9&&!p[0]) return ''; var neg=p[0]<0; return '<div class="lsp'+(neg?' neg':'')+'"><span>'+G.nm[k]+'</span><b>'+(neg?'\u2212':'')+Math.abs(p[0])+'</b><i><u style="width:'+(G.mx[k]?Math.min(100,100*Math.abs(p[0])/G.mx[k]):0).toFixed(1)+'%"></u></i><small>'+[p[2],!neg&&p[0]>0&&p[1]<=10?o(p[1])+' all time':''].filter(Boolean).join('. ')+'</small></div>'; }).join('')+'</div></section>'; };</script>"""
+
+
+# ---------------------------------------------------------------- managers
+MPARTS = [("win", "Winning", "#16305F"), ("sco", "Scoring", "#4A7BC8"), ("post", "Postseason", "#3E9A63"), ("hon", "Honors", "#D9A51F"), ("roster", "Roster moves", "#D96B3B"),
+          ("line", "Lineups", "#2BA0A0"), ("rec", "Records", "#7D5BB0"), ("ply", "His players", "#C9608F"), ("lon", "Longevity", "#97A1B4"), ("low", "Lows", "#B5483A")]
+MAWARD = {"Manager of the Year": 30, "GM of the Year": 30, "Executive of the Year": 15, "Waiver King of the Year": 15, "Best Draft": 15, "Heist of the Year": 10, "Pickup of the Year": 10,
+          "Comeback of the Year": 8, "Game of the Year": 5, "Steal of the Draft": 5, "Luckiest Manager": 2, "Unluckiest Manager": 2}
+MTIERS = [(1000, "Immortal"), (600, "Legend"), (400, "Icon"), (200, "Powerhouse"), (100, "Contender"), (50, "Established"), (0, "Newcomer")]
+MWHAT = [("Winning", "4 a win in any game, 2 a tie. A loss takes back 1."),
+         ("Scoring", "2 for scoring the league average in a week, more for more and less for less. 3 extra for the week's high score. The week's low score earns nothing."),
+         ("Postseason", "Championship 75, runner-up 30, 3rd 15, 5th 6. No. 1 seed 15, the other bye 8, playoff appearance 10, playoff win 8."),
+         ("Honors", "Manager of the Year and GM of the Year 30. Executive of the Year, Waiver King and Best Draft 15. Heist and Pickup of the Year 10, Comeback 8, Game of the Year and Steal of the Draft 5, Luckiest and Unluckiest 2. Second place earns 40%, third 20%."),
+         ("Roster moves", "10 a win added by his draft, 10 a win added by trades, 10 a win added by pickups. A part that lost him wins counts zero."),
+         ("Lineups", "0.4 for every point his start/sit calls gained."),
+         ("Records", "Every team and manager record he holds now. Each extra one counts a little less."),
+         ("His players", "8 when his player wins Most Valuable Player, 3 for any other player award, 2 an All-Super League first team (second team 1), 2 a Weekly MVP."),
+         ("Longevity", "5 a season and 0.25 a game."),
+         ("Lows", "Worst Drop and Bust of the Draft take back 5 each, bad records a little, and never more than half of what his roster moves and lineups earned.")]
+MBAD = re.compile(r"^(Worst|Fewest|Lowest score|Longest losing|Longest winless|Most losses|Most no-show|Most points against|Most points short|Most weekly low|Unluckiest|Biggest lead blown|Highest win chance lost|Earliest elimination|Costliest|Most points to miss|Best record to miss|Highest playoff odds to miss|Highest bye odds to miss|Most bench points)")
+MSKIP = re.compile(r"^(g_comb|g_comblo|g_close|g_dull|g_excite|g_flips|(c_)?m_(trades|moves|allmv|starters|starterslo)|(c_)?s_(bentot|lucky|unlucky|pa)|f_luck|c_poapp|c_titles)$")          # shared by both sides, plain activity, or already counted
+
+
+def managers(S):
+    s = S.s; yr = str(S.yr); f_ = os.path.join(os.path.dirname(S.logo_dir), "legacy_mgr.json"); hist = json.load(open(f_)) if os.path.exists(f_) else {}
+    A = S._RD["L"]; A = A["all"] if A["all"] != "=" else A[max(k for k in A if k.isdigit())]; val = lambda k, r: next((float(e[8]) for e in A.get(k, []) if e[1] == r), 0.0)
+    if any(y != yr for y in hist): A = A if S._RD["L"].get(yr, "=") == "=" else S._RD["L"][yr]          # this season's own numbers; earlier seasons come from the file
+    pick = lambda k, r: next((float(e[8]) for e in A.get(k, []) if e[1] == r), 0.0)
+    LB = S.rec_labels(); ALL = S._RD["L"]; ALL = ALL["all"] if ALL["all"] != "=" else ALL[max(k for k in ALL if k.isdigit())]
+    hi, lo = Counter(), Counter()
+    for k, E in ALL.items():
+        if k not in LB or LB[k][0] == "player" or not isinstance(E, list) or not E or MSKIP.search(k) or re.match(r"(s_|m_|l_|w_)", k) and "c_" + k in ALL: continue
+        top = {e[1] for e in E if abs(float(e[8]) - float(E[0][8])) < 1e-9}
+        if len(top) > 3: continue
+        for r in top: (lo if MBAD.search(LB[k][2]) else hi)[r] += 1 / len(top)
+    weeks = [w for w in list(s.weeks) + [w for w in getattr(s, "pweeks", []) if S.wk_final(w)] if w in s.G]
+    now, out = {}, []
+    dp = {str(d["pick"]): d["r"] for d in s.draft}; dpi = {d["id"]: d["r"] for d in s.draft}
+    for r in s.R:
+        c = dict.fromkeys([k for k, _, _ in MPARTS], 0.0); rec = S.rec_all(r)[0]; w, l, t = ([int(x) for x in rec.split("-")] + [0])[:3]
+        c["win"] = max(0, 4 * w + 2 * t - l); hs = 0
+        for wk in weeks:
+            sc = {a: v for a, v in s.G[wk]["scores"].items() if any(a in p for p in s.G[wk]["pairs"])}
+            if r not in sc: continue
+            if len(sc) > 2 and sc[r] == min(sc.values()): continue
+            c["sco"] += 2 * sc[r] / (sum(sc.values()) / len(sc))
+            if len(sc) > 2 and sc[r] == max(sc.values()): c["sco"] += 3; hs += 1
+        pp = S.post_path(r) or {}; fin = pp.get("finish")
+        if pp:
+            c["post"] = {1: 75, 2: 30, 3: 15, 5: 6}.get(fin, 0) + (15 if pp["seed"] == 1 else 8 if pp["seed"] <= s.L.get("playoff_byes", 2) else 0) + (10 if pp["playoffs"] else 0) + 8 * (pp.get("pw") or 0)
+        dr, tr, wv, ss = (pick(k, r) for k in ("c_m_draft", "c_m_trader", "c_m_waiver", "c_m_ss"))
+        c["roster"] = 10 * (max(0, dr) + max(0, tr) + max(0, wv)); c["line"] = .4 * max(0, ss); c["lon"] = 5 + .25 * (w + l + t)
+        now[s.M[r]] = [c, dict(w=w, l=l, t=t, hs=hs, dr=dr, tr=tr, wv=wv, ss=ss, pa=1 if pp.get("playoffs") else 0, ti=1 if fin == 1 else 0, pw=pp.get("pw") or 0, pl=pp.get("pl") or 0)]
+    if S.title_game(): json.dump({**hist, yr: {m: [{k: round(float(a), 3) for k, a in x[0].items()}, {k: round(float(a), 4) for k, a in x[1].items()}] for m, x in now.items()}}, open(f_, "w"), separators=(",", ":"))
+    yrs = sorted({y for y in hist if y != yr} | {yr})
+    for r in s.R:
+        m = s.M[r]; rows = [(now if y == yr else hist[y]).get(m) for y in yrs]; rows = [x for x in rows if x]; c = dict.fromkeys([k for k, _, _ in MPARTS], 0.0); T = Counter()
+        for x in rows:
+            for k in c: c[k] += x[0].get(k, 0)
+            T.update(x[1])
+        aw = ru = pa = bad = 0
+        for a, ys in S.aw_hist().items():
+            for y, L in ys.items():
+                for x in L:
+                    mg = S.aw_mgrs(a, x); pl = x["place"]
+                    if a in MAWARD:
+                        if a in ("Game of the Year", "Comeback of the Year", "Heist of the Year"): mg = mg[:1]          # the winner's
+                        if a == "Steal of the Draft" and pl != 1: continue
+                        if m in mg and pl <= 3: c["hon"] += MAWARD[a] * {1: 1, 2: .4, 3: .2}[pl]; aw += pl == 1; ru += pl > 1
+                    elif a in ("Worst Drop of the Year", "Bust of the Draft"):
+                        if pl == 1 and m in mg: bad += 1
+                    elif a == "All-Super League Teams":
+                        if m in mg: c["ply"] += 2 if pl <= len(L) // 2 else 1; pa += 1
+                    elif a == "Team MVP" or a == "Benchwarmer of the Year": continue
+                    elif pl == 1 and m in mg and x.get("link", "").startswith("player/"): c["ply"] += 8 if a == "MVP" else 3; pa += 1
+        wm = sum(1 for a in s.awards if a["mvp"][1] == r); c["ply"] += 2 * wm
+        c["rec"] = 3 * (2 * hi[r]) ** .65 if hi[r] else 0.0
+        c["low"] = -min(5 * bad + .5 * lo[r], .5 * (c["roster"] + c["line"]))
+        out.append(dict(id=r, v=max(0.0, sum(c.values())), c=c, T=dict(T), aw=aw, ru=ru, pa=pa, wm=wm, bad=bad, lo=lo[r], hi=hi[r], n=m))
+    out.sort(key=lambda e: (-e["v"], e["n"]))
+    for k, e in enumerate(out, 1): e["k"] = k; e["t"] = next(n for t, n in MTIERS if e["v"] >= t)
+    for k, _, _ in MPARTS:
+        for e in out: e.setdefault("r", {})[k] = 1 + sum(x["c"][k] > e["c"][k] + 1e-9 for x in out)
+    return out
+
+
+def mnotes(e):
+    T = e["T"]; pl = lambda n, a: f"{n:g} {a}" + ("" if n == 1 else "s"); j = lambda *x: ", ".join(y for y in x if y)
+    return dict(win=f"{T['w']:g}-{T['l']:g}" + (f"-{T['t']:g}" if T.get("t") else ""), sco=pl(T["hs"], "weekly high") if T.get("hs") else "", hon=j(pl(e["aw"], "award") if e["aw"] else "", f"{e['ru']} top-3 finish" + ("" if e["ru"] == 1 else "es") if e["ru"] else ""),
+                post=j(pl(T["ti"], "title") if T.get("ti") else "", pl(T["pa"], "appearance") if T.get("pa") else "", f"{T['pw']:g}-{T['pl']:g}" if T.get("pw") or T.get("pl") else ""),
+                roster=f"Draft {T['dr']:+.1f} wins, trades {T['tr']:+.1f}, pickups {T['wv']:+.1f}", line=f"{T['ss']:+.1f} points from start/sit", rec="", ply=j(pl(e["pa"], "honor") if e["pa"] else "", f"{e['wm']}x Weekly MVP" if e["wm"] else ""),
+                lon=pl(T["w"] + T["l"] + T.get("t", 0), "game"), low=j("Worst Drop or Bust of the Draft" if e["bad"] else "", "bad records" if e["lo"] else ""))
+
+
+def mpanel(e, L, pre):
+    """The score card on a manager's page: the same look as a player's."""
+    o = lambda n: f"{n}{'th' if 10 < n % 100 < 14 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"; C = 2 * math.pi * 88
+    nx = next(((t, n) for t, n in reversed(MTIERS) if t > e["v"]), None); b = max(t for t, _ in MTIERS if t <= e["v"]); f = (e["v"] - b) / (nx[0] - b) if nx else 1; nt = mnotes(e); h = ""
+    for k, n, _ in MPARTS:
+        v = e["c"][k]
+        if k == "low" and v > -.05: continue
+        mx = max(abs(x["c"][k]) for x in L) or 1
+        h += f'<div class="lsp{" neg" if v < 0 else ""}"><span>{n}</span><b>{"−" if v < 0 else ""}{abs(v):.1f}</b><i><u style="width:{100 * abs(v) / mx:.1f}%"></u></i><small>' + ". ".join(x for x in (nt[k], f"{o(e['r'][k])} of {len(L)}" if v > 0 else "") if x) + "</small></div>"
+    return (f'<section class="lsx"><div class="lsring" role="img" aria-label="Legacy score {e["v"]:.0f}"><svg viewBox="0 0 196 196"><circle cx="98" cy="98" r="88" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="11"/><circle cx="98" cy="98" r="88" fill="none" stroke="#E9C04A" stroke-width="11" stroke-linecap="round" stroke-dasharray="{C * max(.01, f):.1f} {C:.1f}"/></svg><div class="in"><b>{e["v"]:.0f}</b><em>{e["t"]}</em></div></div>'
+            f'<div><h2>Legacy score</h2><div class="lsrk"><div><b>{o(e["k"])}</b><small>all time, of {len(L)} managers</small></div></div><p class="lsnx">' + (f'{math.ceil(nx[0] - e["v"])} from {nx[1]}. ' if nx else "") + f'<a href="#/legacy-managers">All-time rankings</a></p></div><div class="lspt">{h}</div></section>')
+
+
+def mpage(S, L, pre, E):
+    top = max(e["v"] for e in L); M = {e["id"]: S.TN(e["id"]) for e in L}; u = lambda e: S.turl(e["id"], pre)
+    rk = lambda e: f"{e['T']['w']:g}-{e['T']['l']:g}"
+    pod = "".join(f'<a class="lspc k{k}" href="{u(e)}"><span class="no">{k}</span><span class="sc">{e["v"]:.0f}</span><strong>{E(e["n"])}</strong><small>{E(M[e["id"]])}, {rk(e)}. {e["t"]}</small></a>' for k, e in enumerate(L[:3], 1))
+    rows = "".join(f'<a class="lsr" href="{u(e)}"><span class="rk">{e["k"]}</span><span class="nm"><b>{E(e["n"])}</b><small>{E(M[e["id"]])}, {rk(e)}</small></span><span class="lsb">'
+                   + "".join(f'<i style="width:{100 * e["c"][k] / top:.2f}%;background:{c}" title="{n} {e["c"][k]:.1f}"></i>' for k, n, c in MPARTS if e["c"][k] > .05) + f'</span><span class="sc">{e["v"]:.0f}</span></a>' for e in L)
+    leg = '<div class="lsleg">' + "".join(f'<span><i style="background:{c}"></i>{n}</span>' for k, n, c in MPARTS if k != "low") + "</div>"
+    how = ('<details class="wdd"><summary>How it adds up</summary><div class="wddb"><p>Nothing resets. Every season adds to the last.</p><div class="wtw"><table class="wtab"><thead><tr><th>Part</th><th>What counts</th></tr></thead><tbody>'
+           + "".join(f'<tr><td><b>{a}</b></td><td style="white-space:normal">{b}</td></tr>' for a, b in MWHAT) + '</tbody></table></div></div></details>')
+    return f'<main class="wrap">{tabs(pre, 1)}<div class="lspod">{pod}</div><section>{leg}<div class="lsl">{rows}</div></section><section class="wsecs">{how}</section></main>'
+
+
+def tabs(pre, k):
+    return f'<nav class="lstb chips" aria-label="Rankings"><a href="#/legacy"{"" if k else " class=nx aria-current=page"}>Players</a><a href="#/legacy-managers"{" class=nx aria-current=page" if k else ""}>Managers</a></nav>'

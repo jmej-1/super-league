@@ -2534,7 +2534,7 @@ class Site:
         for aw_, ys_ in s_.aw_hist().items():
             for y_, L_ in ys_.items():
                 if year and y_ != str(year): continue
-                for x_ in L_[:3]:
+                for x_ in (L_ if aw_ == "MVP" else L_[:3]):          # everyone who got an MVP vote has it for good
                     own = x_["link"].startswith(f"team/{M[r]}.") or ((aw_ in ("Best Draft", "Heist of the Year") and x_["id"].split(":")[0] == str(r)) or (aw_ == "Pickup of the Year" and x_["id"].split(":")[1:2] == [str(r)]))
                     pl = x_["link"].startswith("player/") and M[r] in [t.strip() for t in re.split(r"[,/]", x_["sub"])[1:]]
                     if own or pl: out.append((y_, x_["place"], aw_, x_["name"], (x_["val"] + ("" if pl or x_["sub"] == M[r] else " " + x_["sub"])).strip(), x_["link"], "team" if own else "player"))
@@ -5588,6 +5588,8 @@ class Site:
         import legacy as LG_
         s_._lgPD = s_.players_data(); s_._legacy = LG_.compute(s_, s_._lgPD)
         P["legacy.html"] = page("All-time legacy, Super League", s_.head("All-time legacy", "Every player in Super League history, ranked by everything he has done in it.") + "<style>" + LG_.CSS + "</style>" + LG_.page(s_, s_._legacy, pre, E) + s_.footer(pre), pre, "players")
+        s_._lgm = LG_.managers(s_)
+        P["legacy-managers.html"] = page("All-time legacy, managers, Super League", s_.head("All-time legacy", "Every manager in Super League history, ranked by everything he has done in it.") + LG_.mpage(s_, s_._lgm, pre, E) + s_.footer(pre), pre, "teams")
         P["about.html"] = page(f"League info, Super League {yr}", s_.head("League info", "") + f'<main class="wrap">{s_.about_page(pre)}</main>{s_.footer(pre)}', pre, "about")
         P["glossary.html"] = page(f"Glossary, Super League {yr}", s_.head("What the stats mean", "") + f'<main class="wrap">{s_.glossary_page(pre)}</main>{s_.footer(pre)}', pre, "glossary")
         mvh_, mvb_ = s_.mvp_page(pre)
@@ -6150,7 +6152,7 @@ class Site:
         def medal_cards(L, yr_tag):
             if not L: return ""
             return '<div class="tmc">' + "".join(
-                f'<a class="tm{pl_}" href="{pre}{lk_}"><span class="tmk"><i>{"1st" if pl_ == 1 else "2nd" if pl_ == 2 else "3rd"}</i>{E(AWD(aw_))}{(" " + y_) if yr_tag else ""}</span><b>{E(nm_)}</b><small>{E(dt_)}</small></a>'
+                f'<a class="tm{pl_}" href="{pre}{lk_}"><span class="tmk"><i>{ordn(pl_)}</i>{E("MVP voting" if aw_ == "MVP" and pl_ > 1 else AWD(aw_))}{(" " + y_) if yr_tag else ""}</span><b>{E(nm_)}</b><small>{E(dt_)}</small></a>'
                 for y_, pl_, aw_, nm_, dt_, lk_, kd_ in L) + '</div>'
         hs_y = s_.team_honors(r, yr); hs_all = s_.team_honors(r)
         weekly_h = ('<h3 class="pgh3">Weekly honors</h3>' + tcounts_ + aw)
@@ -6306,6 +6308,7 @@ class Site:
 <div class="tpanel" data-t="records" hidden>
 <section><h2>Team bests <small>this manager's best and worst games, all-time</small></h2>{trecs}</section>
 {career_aw_html}
+@@LGM{r}@@
 </div>
 <div class="tpanel" data-t="h2h" hidden>
 <section><h2>Head to head</h2><div class="scroll"><table>{h2h}</table></div></section>
@@ -9242,6 +9245,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     return h+'</tbody></table></div></section>';
   }
   // a week he could have been started: on the roster and not on bye (IR counts like the bench). 'Started X of Y' counts these everywhere.
+  function ord_(n){ return n+(n%100>10&&n%100<14?'th':n%10===1?'st':n%10===2?'nd':n%10===3?'rd':'th'); }
   function awl(id,yr){ var L0=(PAW[id]||[]).filter(function(x){ return !yr||String(x[0])===String(yr); });      // awards he won: one quiet gold line under the team
     if(!L0.length) return '';
     var by={}, L=[]; L0.forEach(function(x){ if(!by[x[1]]){ by[x[1]]=[]; L.push(x[1]); } by[x[1]].push(x[0]); });
@@ -9738,7 +9742,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     // what he won
     var won={}, wonL=[]; (PAW[id]||[]).forEach(function(x){ if(!won[x[1]]){ won[x[1]]=[]; wonL.push(x[1]); } won[x[1]].push(x[0]); });
     wonL.sort(function(a,b){ return ar(a)-ar(b); });
-    var RU=(PRU[id]||[]).slice().sort(function(a,b){ return a[2]-b[2]||ar(a[1])-ar(b[1]); }), DB=(window.PDB||{})[id]||[];
+    var RU=(PRU[id]||[]).slice().sort(function(a,b){ return (b[1]==='MVP')-(a[1]==='MVP')||a[2]-b[2]||ar(a[1])-ar(b[1]); }), DB=(window.PDB||{})[id]||[];
     var mW=[], mG=[]; yrs.slice().reverse().forEach(function(y){ var S=d.sea[y]; (S.m||[]).forEach(function(m){ mW.push([y,m[0]]); }); (S.g||[]).forEach(function(m){ mG.push([y,m[0]]); }); });
     var yl=function(L){ var u=[]; L.forEach(function(y){ if(u.indexOf(String(y))<0) u.push(String(y)); }); return u.join(', '); };
     // his games: every start that counted
@@ -9759,7 +9763,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     wonL.forEach(function(a){ var n=won[a].length; cs+='<a class="lgtr g" href="'+AH(a)+'">'+TRO+(n>1?'<span class="n">'+n+'x</span>':'')+'<b>'+esc(AN(a))+'</b><small>'+(a==='Team MVP'?(PAW[id]||[]).filter(function(x){ return x[1]==='Team MVP'; }).map(function(x){ return x[0]+(x[2]&&TM[x[2]]?' '+esc(TM[x[2]][0]):''); }).join(', '):yl(won[a]))+'</small></a>'; });
     if(mW.length) cs+='<a class="lgtr m" href="#/mvp">'+STAR+(mW.length>1?'<span class="n">'+mW.length+'x</span>':'')+'<b>Weekly MVP</b><small>'+mW.map(function(x){ return 'Week '+x[1]+(yrs.length>1?' '+x[0]:''); }).join(', ')+'</small></a>';
     if(mG.length) cs+='<a class="lgtr m" href="#/mvp">'+STAR+(mG.length>1?'<span class="n">'+mG.length+'x</span>':'')+'<b>Game MVP</b><small>'+mG.map(function(x){ return 'Week '+x[1]+(yrs.length>1?' '+x[0]:''); }).join(', ')+'</small></a>';
-    RU.forEach(function(x){ var nm=x[1]==='All-Super League 2nd team'?'All-Super League 2nd Team':x[1]==='Runner-up'?'Runner-up':AN(x[1])+', '+(x[2]===2?'2nd':x[2]===3?'3rd':x[2]+'th'); cs+='<a class="lgtr s" href="'+(x[1]==='Runner-up'?'#/playoffs':x[1]==='All-Super League 2nd team'?'#/award/all-super-league-teams':AH(x[1]))+'">'+TRO+'<b>'+esc(nm)+'</b><small>'+esc(String(x[0]))+'</small></a>'; });
+    RU.forEach(function(x){ var nm=x[1]==='All-Super League 2nd team'?'All-Super League 2nd Team':x[1]==='Runner-up'?'Runner-up':(x[1]==='MVP'?'Most Valuable Player voting':AN(x[1]))+', '+ord_(x[2]); cs+='<a class="lgtr s" href="'+(x[1]==='Runner-up'?'#/playoffs':x[1]==='All-Super League 2nd team'?'#/award/all-super-league-teams':AH(x[1]))+'">'+TRO+'<b>'+esc(nm)+'</b><small>'+esc(String(x[0]))+'</small></a>'; });
     DB.forEach(function(x){ cs+='<a class="lgtr d" href="'+AH(x[1])+'">'+TRO+'<b>'+esc(x[1])+'</b><small>'+esc(String(x[0]))+'</small></a>'; });
     h+='<section><h2>Trophy case</h2>'+(cs?'<div class="lgcase">'+cs+'</div>':'<p class="lgempty">Nothing on the shelf yet.</p>')+'</section>';
     // greatest games
@@ -9857,8 +9861,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     // honors: awards, then MVP counts. A decorated player shows it before anything else
     var AW=awl(id,yr), hon=AW?AW.replace('</div>',''):'<div class="awl">';
     var AR2=["Champion", "Championship MVP", "MVP", "Runner-up", "3rd place", "#1 seed", "All-Super League Teams", "Rookie of the Year", "Sixth Man of the Year", "Most Efficient Player", "Undrafted Player of the Year", "Manager of the Year", "GM of the Year", "Executive of the Year", "Waiver King of the Year", "Best Draft", "Steal of the Draft", "Heist of the Year", "Pickup of the Year", "Game of the Year", "Comeback of the Year", "Luckiest Manager", "Unluckiest Manager", "Benchwarmer of the Year"], ar2=function(k){ var i=AR2.indexOf(k); return i<0?99:i; };
-    var RU=(PRU[id]||[]).filter(function(x){ return !yr||String(x[0])===String(yr); }).sort(function(a,b){ return a[2]-b[2]||ar2(a[1])-ar2(b[1])||(b[0]-a[0]); });      // 2nds before 3rds, bigger awards first
-    RU.forEach(function(x){ if(x[1]==='All-Super League 2nd team'){ hon+='<a href="#/award/all-super-league-teams" class="awc awr awr2" title="'+esc(x[3])+'"><i>2nd Team</i>'+esc(x[0]+' All-Super League')+'</a>'; return; } if(x[1]==='Runner-up'){ hon+='<a href="#/playoffs" class="awc awr awr2" title="'+esc(x[3])+'">'+esc(x[0]+' Runner-up')+'</a>'; return; } hon+='<a href="#/award/'+x[1].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'" class="awc awr awr'+x[2]+'" title="'+esc(x[3])+'"><i>'+(x[2]===2?'2nd':'3rd')+'</i>'+esc(x[0]+' '+x[1])+'</a>'; });
+    var RU=(PRU[id]||[]).filter(function(x){ return !yr||String(x[0])===String(yr); }).sort(function(a,b){ return (b[1]==='MVP')-(a[1]==='MVP')||a[2]-b[2]||ar2(a[1])-ar2(b[1])||(b[0]-a[0]); });      // 2nds before 3rds, bigger awards first
+    RU.forEach(function(x){ if(x[1]==='All-Super League 2nd team'){ hon+='<a href="#/award/all-super-league-teams" class="awc awr awr2" title="'+esc(x[3])+'"><i>2nd Team</i>'+esc(x[0]+' All-Super League')+'</a>'; return; } if(x[1]==='Runner-up'){ hon+='<a href="#/playoffs" class="awc awr awr2" title="'+esc(x[3])+'">'+esc(x[0]+' Runner-up')+'</a>'; return; } hon+='<a href="#/award/'+x[1].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'" class="awc awr awr'+x[2]+'" title="'+esc(x[3])+'"><i>'+ord_(x[2])+'</i>'+esc(x[0]+' '+(x[1]==='MVP'?'MVP voting':x[1]))+'</a>'; });
     ((window.PDB||{})[id]||[]).filter(function(x){ return !yr||String(x[0])===String(yr); }).forEach(function(x){ hon+='<a href="#/award/'+x[1].toLowerCase().replace(/[^a-z0-9]+/g,'-')+'" class="awc awd" title="'+esc(x[2])+'">'+esc(x[0]+' '+x[1])+'</a>'; });
     if(nmv) hon+='<span class="awc awm"><b>'+nmv+'x</b> Weekly MVP</span>';
     if(ngm) hon+='<span class="awc awm"><b>'+ngm+'x</b> Game MVP</span>';
@@ -10073,8 +10077,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var LI_=AO_.map(function(a){ var n_=a==='All-Super League Teams'?'All-Super League 1st Team':a==='MVP'?'Most Valuable Player':a==='Championship MVP'?'Championship Most Valuable Player':a;
       var yl_=a==='Team MVP'?AWL_.filter(function(x){ return x[1]==='Team MVP'; }).map(function(x){ return x[0]+(x[2]&&TM[x[2]]?', '+esc(TM[x[2]][0]):''); }).join('; '):AB_[a].join(', ');
       return '<li>'+(AB_[a].length>1?AB_[a].length+'\u00d7 ':'')+'<a href="#/award/'+sl2_(a)+'">'+esc(n_)+'</a> ('+yl_+')</li>'; });
-    ((window.PRU&&PRU[id])||[]).filter(inY_).sort(function(a,b){ return a[2]-b[2]; }).forEach(function(x){      // the runner-up finishes, then the ones nobody wants
-      LI_.push(x[1]==='All-Super League 2nd team'?'<li><a href="#/award/all-super-league-teams">All-Super League 2nd Team</a> ('+x[0]+')</li>':'<li><a href="'+(x[1]==='Runner-up'?'#/playoffs':'#/award/'+sl2_(x[1]))+'">'+esc(x[1])+'</a>, '+(x[2]===2?'2nd':'3rd')+' ('+x[0]+')</li>'); });
+    ((window.PRU&&PRU[id])||[]).filter(inY_).sort(function(a,b){ return (b[1]==='MVP')-(a[1]==='MVP')||a[2]-b[2]; }).forEach(function(x){      // the runner-up finishes, then the ones nobody wants
+      LI_.push(x[1]==='All-Super League 2nd team'?'<li><a href="#/award/all-super-league-teams">All-Super League 2nd Team</a> ('+x[0]+')</li>':'<li><a href="'+(x[1]==='Runner-up'?'#/playoffs':'#/award/'+sl2_(x[1]))+'">'+esc(x[1]==='MVP'?'Most Valuable Player voting':x[1])+'</a>, '+ord_(x[2])+' ('+x[0]+')</li>'); });
     ((window.PDB||{})[id]||[]).filter(inY_).forEach(function(x){ LI_.push('<li><a href="#/award/'+sl2_(x[1])+'">'+esc(x[1])+'</a> ('+x[0]+')</li>'); });
     var mvW_=0, mvG_=0; ys.forEach(function(y){ if(Y&&y!==Y) return; var S_=d.sea[y]||{}; mvW_+=(S_.s||[])[6]||0; mvG_+=(S_.g||[]).length; });
     var mvY_=function(k){ return ys.filter(function(y){ return (!Y||y===Y)&&(k?((d.sea[y]||{}).s||[])[6]:((d.sea[y]||{}).g||[]).length); }).join(', '); };
@@ -10134,6 +10138,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       else if(mvW_) out_.push(He+' was a Weekly MVP '+cnt(mvW_)+'.');
       // the playoffs: on a playoff roster (a game or his team's bye), when he didn't win it all
       var pY=YS.filter(function(y){ return ((d.sea[y]||{}).pgr||[]).length; });
+      ((window.PRU&&PRU[id])||[]).filter(function(x){ return x[1]==='MVP'&&inY_(x); }).slice(0,3).forEach(function(x){ out_.push(He+' finished '+ord_(x[2])+' in the '+x[0]+' <a href="#/award/mvp">Most Valuable Player</a> vote.'); });
       if(pY.length&&!(AB_['Champion']||[]).length) out_.push(nS>1&&!Y?He+' has been on a playoff roster in '+num(pY.length)+' of '+num(nS)+' seasons.':He+' was on a playoff roster in '+pY.join(', ')+'.');
       // the numbers: his latest season (or this one), his career once there's more than one
       var S_=d.sea[yy]||{}, st_=S_.s||[], sw=(S_.w||[]).filter(function(q){ return q[2]&&q[3]!=null&&[3,4,5].indexOf(q[8])<0; }), bw=(S_.w||[]).filter(function(q){ return q[1]&&!q[2]&&[3,4,5].indexOf(q[8])<0; }).length;
@@ -10735,7 +10740,8 @@ def build_site(s, T, TEAM, SIM, L, weeks_left, starts_pm, season_pm, logo_dir="d
     global LAST_SITE
     S = Site(s, T, TEAM, SIM, weeks_left, starts_pm, season_pm, logo_dir, proj); LAST_SITE = S
     files = S.site_pages()
-    for r in s.R: files[f"team/{s.M[r]}.html"] = S.team(r)
+    import legacy as LG_
+    for r in s.R: files[f"team/{s.M[r]}.html"] = S.team(r).replace(f"@@LGM{r}@@", next((LG_.mpanel(e, S._lgm, "../") for e in getattr(S, "_lgm", []) if e["id"] == r), ""))
     files.update(S.news_pages())
     for w, a, b, done in S.games:
         x, y = sorted((a, b))
