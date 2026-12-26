@@ -205,7 +205,7 @@
 2747|Jason Myers|K|SEA||11|
 2750|DeAndre Carter|WR||Questionable|11|
 2993|Rakeem Nunez-Roches|DT|TB||11|
-3048|Chris Manhertz|TE|NYG|Questionable|11|
+3048|Chris Manhertz|TE|NYG||11|
 3155|Laquon Treadwell|WR|IND||10|
 3159|Laremy Tunsil|OL|WAS|IR|10|OL,OT
 3160|Jalen Ramsey|CB|PIT||10|
@@ -577,7 +577,7 @@
 6348|Del'Shawn Phillips|LB|LAC||7|
 6353|Troy Reeder|LB|NYJ||7|
 6386|Alex Bachman|WR|LAR||7|
-6416|Andrew Wingard|DB|ARI|IR|7|
+6416|Andrew Wingard|DB|ARI|Questionable|7|
 6419|P.J. Locke|DB|DAL||7|
 6427|Ashton Dulin|WR|IND||7|
 6451|Stephen Carlson|TE|CHI|IR|7|
@@ -695,7 +695,7 @@
 6964|Sean McKeon|TE|IND||6|
 6972|DaVon Hamilton|DT|JAX|IR|6|
 6977|Justin Strnad|LB|DEN||6|
-6980|Jon Runyan Jr.|G|NYG|Questionable|6|
+6980|Jon Runyan Jr.|G|NYG|Out|6|
 7002|Juwan Johnson|TE|NO||6|
 7003|Damien Lewis|G|CAR||6|
 7010|Calvin Throckmorton|OL|DEN||6|
@@ -721,7 +721,7 @@
 7077|Jacob Bobenmoyer|LS|SEA||6|
 7083|Tyler Huntley|QB|BAL|IR|6|
 7087|Jonathan Ward|RB|||6|
-7090|Darnell Mooney|WR|NYG|Questionable|6|
+7090|Darnell Mooney|WR|NYG|Out|6|
 7113|Alex Highsmith|LB|PIT||6|DL,LB
 7115|Charlie Heck|T|DET||6|OL,OT
 7116|Kevin Dotson|OL|LAR||6|
@@ -835,7 +835,7 @@
 7665|Landon Dickerson|OL|PHI||5|
 7666|Jevón Holland|DB|NYG||5|
 7667|Tyson Campbell|CB|CLE|Out|5|
-7669|Paulson Adebo|CB|NYG|Questionable|5|
+7669|Paulson Adebo|CB|NYG|Out|5|
 7670|Joshua Palmer|WR|BUF|IR|5|
 7671|Benjamin St-Juste|DB|GB||5|
 7672|Ernest Jones IV|LB|SEA||5|
@@ -1072,7 +1072,7 @@
 8348|Kerby Joseph|DB|DET||4|
 8349|Jake Hansen|LB|HOU||4|
 8351|Drake Jackson|DL|||4|
-8355|Kayvon Thibodeaux|DL|NYG|Questionable|4|DL,LB
+8355|Kayvon Thibodeaux|DL|NYG||4|DL,LB
 8359|Marcus Jones|DB|NE||4|
 8360|Logan Hall|DL|HOU||4|
 8361|Damarion Williams|DB|LAR||4|
@@ -1099,7 +1099,7 @@
 8385|George Karlaftis|DL|KC||4|
 8386|Damarri Mathis|DB|CLE|IR|4|
 8389|Akayleb Evans|DB|CAR|IR|4|
-8390|Martin Emerson Jr.|DB|NO|Out|4|
+8390|Martin Emerson Jr.|DB|NO|IR|4|
 8391|Dominique Robinson|DL|HOU|IR|4|
 8392|Nick Cross|DB|WAS||4|
 8394|Percy Butler|DB|WAS||4|
@@ -1300,7 +1300,7 @@
 10875|Myles Murphy|DL|CIN||3|DL,LB
 10876|Anton Harrison|OL|JAX|IR|3|
 10877|Mazi Smith|DL|GB||3|
-10878|Deonte Banks|DB|NYG|Questionable|3|
+10878|Deonte Banks|DB|NYG|Out|3|
 10879|Calijah Kancey|DL|TB||3|
 10880|Jack Campbell|LB|DET|IR|3|
 10881|Christian Gonzalez|DB|NE|Questionable|3|
@@ -1499,7 +1499,7 @@
 11338|Cory Durden|DT|NE||3|
 11343|Starling Thomas V|CB|ARI||3|
 11345|Chris Smith|DL|||3|
-11348|Trevor Nowaske|LB|DET||3|
+11348|Trevor Nowaske|LB|DET|Questionable|3|
 11350|Mohamoud Diabate|LB|GB||3|
 11352|Ronnie Hickman|DB|CLE||3|
 11353|Tanner McCalister|DB|||3|
@@ -1972,7 +1972,7 @@
 12568|Jalon Walker|DL|ATL|IR|1|DL,LB
 12569|Kelvin Banks Jr.|OL|NO||1|
 12570|Will Campbell|OT|NE||1|
-12571|Mike Green|DL|BAL|Out|1|DL,LB
+12571|Mike Green|DL|BAL|IR|1|DL,LB
 12572|Armand Membou|OL|NYJ||1|
 12573|Mason Graham|DL|CLE||1|
 12574|Abdul Carter|DL|NYG||1|DL,LB
