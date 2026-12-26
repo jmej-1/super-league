@@ -30,6 +30,7 @@ PAGES = {
     "analyzer": ("Trade analyzer", "Test a trade before you send it."),
     "statlab": ("Stat Lab", "Any two stats, any stretch of the season."),
     "super-league": ("The Super League", "The league: its history, seasons, champions and rules."),
+    "legacy": ("All-time legacy", "Every player in Super League history, ranked."),
     "money": ("Money", "Buy-ins, winnings and every manager's all-time net."),
 }
 
