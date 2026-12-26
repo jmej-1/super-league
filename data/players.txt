@@ -1092,7 +1092,7 @@
 8376|Alex Wright|DL|CLE|IR|4|
 8377|Tycen Anderson|DB|DEN||4|
 8380|Thomas Booker IV|DL|LV||4|
-8381|Cobie Durant|DB|DAL|Questionable|4|
+8381|Cobie Durant|DB|DAL||4|
 8382|Kingsley Enagbare|DL|NYJ||4|
 8383|Cameron Thomas|DL|ATL||4|
 8384|Zyon McCollum|DB|TB||4|
@@ -1385,7 +1385,7 @@
 10970|Henry To'oTo'o|LB|HOU|Out|3|
 10972|Terell Smith|DB|ATL||3|
 10973|Nick Hampton|LB|CAR||3|
-10974|Antonio Johnson|DB|JAX|Questionable|3|
+10974|Antonio Johnson|DB|JAX||3|
 10975|Daniel Scott|DB|IND||3|
 10976|Kyu Blu Kelly|CB|LAC||3|
 10977|Jordan McFadden|OL|CHI||3|
@@ -1900,7 +1900,7 @@
 12486|Dillon Gabriel|QB|CLE||1|
 12487|Terrance Ferguson|TE|LAR|IR|1|
 12489|RJ Harvey|RB|DEN||1|
-12490|Bhayshul Tuten|RB|JAX|Questionable|1|
+12490|Bhayshul Tuten|RB|JAX||1|
 12491|Corey Kiner|RB|NE||1|
 12492|Pat Bryant|WR|DEN||1|
 12493|Oronde Gadsden|TE|LAC||1|
@@ -1910,7 +1910,7 @@
 12497|Tory Horton|WR|SEA||1|
 12498|Mason Taylor|TE|NYJ||1|
 12499|Elic Ayomanor|WR|TEN||1|
-12500|Quinn Ewers|QB|JAX|Questionable|1|
+12500|Quinn Ewers|QB|JAX||1|
 12501|Matthew Golden|WR|GB||1|
 12502|Gunnar Helm|TE|TEN||1|
 12503|Isaiah Bond|WR|CLE||1|
@@ -1948,7 +1948,7 @@
 12541|Dont'e Thornton Jr.|WR|LV||1|
 12542|Efton Chism III|WR|NE||1|
 12543|Tahj Brooks|RB|CIN||1|
-12544|LeQuint Allen Jr.|RB|JAX|Questionable|1|
+12544|LeQuint Allen Jr.|RB|JAX|Out|1|
 12545|Tyler Shough|QB|NO|Out|1|
 12547|Kyle Williams|WR|NE||1|
 12548|Lenny Krieg|K|||4|
@@ -1960,7 +1960,7 @@
 12556|Donovan Ezeiruaku|DL|DAL||1|DL,LB
 12557|Jahdae Barron|DB|DEN||1|
 12558|Josh Conerly Jr.|OL|WAS||1|
-12559|Shavon Revel Jr.|DB|DAL|Questionable|1|
+12559|Shavon Revel Jr.|DB|DAL||1|
 12560|Shemar Stewart|DL|CIN||1|
 12561|Derrick Harmon|DL|PIT|IR|1|
 12562|Nic Scourton|DL|CAR|IR|1|
@@ -2102,7 +2102,7 @@
 12705|Graham Mertz|QB|HOU|IR|1|
 12706|Ahmed Hassanein|DE|DET||1|
 12707|Luke Newman|OG|CHI||1|
-12708|Jalen McLeod|DE|JAX|Questionable|1|
+12708|Jalen McLeod|DE|JAX||1|
 12710|Jaylen Reed|DB|NE||1|
 12711|Tyler Loop|K|BAL||1|
 12712|Marcus Harris|DB|TEN||1|
@@ -2666,7 +2666,7 @@
 13719|Corey Robinson II|OL|||0|
 13721|Jack Dingle|LB|DEN||0|
 13722|Isaiah Nwokobia|DB|||0|
-13726|Camden Brown|WR|DAL|Questionable|0|
+13726|Camden Brown|WR|DAL|Out|0|
 13727|Lardarius Webb Jr.|DB|BAL||0|
 13728|Nick Dawkins|OL|NYJ||0|
 13730|Diego Pounds|OT|KC||0|
