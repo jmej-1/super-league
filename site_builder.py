@@ -822,7 +822,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .awk{display:flex;gap:12px;align-items:flex-start;background:var(--card,#fff);border:1px solid var(--line,#E3E7EE);border-top:3px solid var(--gold,#E2AE2A);border-radius:10px;padding:14px}
 .awkn{font:700 22px/1 var(--disp,inherit);color:var(--gold,#C9A227);min-width:16px}.awkb{flex:1;min-width:0}.awkw{font-size:12px;font-weight:700;color:var(--mute);text-decoration:none}
 .awkt{font-size:14px;line-height:1.35;margin-top:3px}.awkv{text-align:right;white-space:nowrap}.awkv b{display:block;font:700 22px/1 var(--disp,inherit)}.awkv small{color:var(--mute);font-size:11px}
-@media(max-width:760px){.awkg{grid-template-columns:1fr}.awpg .awtop{grid-template-columns:1fr}.awseas>summary{grid-template-columns:54px minmax(0,1fr) auto;padding:11px 8px}.awsm{display:none}.awlist{padding-left:12px}.awsy{font-size:19px}}
+@media(max-width:760px){.awkg{grid-template-columns:1fr}.awpg .awtop{grid-template-columns:minmax(0,1fr)}.awpg .awtop>*{min-width:0}.awseas>summary{grid-template-columns:54px minmax(0,1fr) auto;padding:11px 8px}.awsm{display:none}.awlist{padding-left:12px}.awsy{font-size:19px}}
 .awc.awm{border-color:rgba(255,255,255,.32)!important;color:#D7DCE6!important;background:rgba(255,255,255,.05)!important}.awc.awm b{color:#fff!important}.awc.awm:hover{background:rgba(255,255,255,.12)!important}
 .awc i.awt1{font-style:normal;font-weight:800;padding:1px 6px;border-radius:999px;font-size:.85em;background:#E2AE2A;color:#0B1A3A;margin-right:5px}
 .awc.awd{background:transparent!important;border:1px solid rgba(214,120,104,.65)!important;color:#F0B2A6!important}
@@ -3014,9 +3014,11 @@ class Site:
         opp = lambda w, r: next(b if a == r else a for a, b in s.G[w]["pairs"] if r in (a, b))
         AW = {a["w"]: a for a in getattr(s, "awards", [])}
         games = defaultdict(list)                           # week -> [(player, team, pts, paa, opp)]
-        for w in s.weeks:
+        WKS = sorted(set(s.weeks) | {w for w in getattr(s, "pweeks", []) if w in s.G and s_.wk_final(w)})          # postseason weeks too, the same games the counts use
+        for w in WKS:
             med = s.pos_median(w); sc = s.G[w]["scores"]
             for a_, b_ in s.G[w]["pairs"]:
+                if a_ not in s.W[w] or b_ not in s.W[w]: continue
                 for r_ in ([a_] if sc[a_] > sc[b_] else [b_] if sc[b_] > sc[a_] else [a_, b_]):
                     st_ = dict((i, p) for i, p in s.W[w][r_]["S"] if i != "0")
                     for i in s_.gmvp_ids(w, r_, med): games[w].append((i, r_, st_[i], st_[i] - med[s.pos(i)], opp(w, r_)))
@@ -3031,7 +3033,6 @@ class Site:
         for (i, r), c in gmt.items(): mg[r] += c
         mrows = "".join(f'<tr><td>{s_.tl(r, pre)}</td><td class="r big">{mt[r]}</td><td class="r big">{mg[r]}</td></tr>' for r in sorted(s.R, key=lambda r: (-mt[r], -mg[r], s.M[r])))
         ordn = lambda k: f'{k}{"st" if k % 10 == 1 and k != 11 else "nd" if k % 10 == 2 and k != 12 else "rd" if k % 10 == 3 and k != 13 else "th"}'
-        WKS = sorted(s.weeks)
         wwon = defaultdict(list)                            # player -> weeks he was Weekly MVP
         big = None
         for w in WKS:
@@ -3056,7 +3057,7 @@ class Site:
         # this season's Weekly MVP list as a strip, newest first
         strip = "".join(f'<a class="mv2w" href="#wk{w}"><span>Wk {w}</span><b>{E(s.nm(AW[w]["mvp"][0]).replace(" (R)", "").split(" ")[-1])}</b><small>{E(s.pos(AW[w]["mvp"][0]))}, {E(s_.M[AW[w]["mvp"][1]])}</small></a>' for w in reversed(WKS) if AW.get(w))
         rows = []
-        for w in sorted(s.weeks, reverse=True):
+        for w in reversed(WKS):
             a = AW.get(w); top = ""; wi = None
             if a:
                 i, r, p, pm, tg = a["mvp"]; wi = i
@@ -3077,7 +3078,7 @@ class Site:
         how = ('<div class="mvhow"><h2>How they work</h2>'
                '<p><b>Weekly MVP</b> goes to the best player in the league that week, among starters whose team won. "Best" is measured by PAA, points above the median starter at his position, '
                'so a 30-point receiver week can beat a 32-point quarterback week. One per week.</p>'
-               '<p><b>Game MVP</b> goes to the best starter on the winning side of every game, by the same measure, plus 1 point for every 10% of win probability he added. That settles near-ties in favor of the player who swung the game; a big scoring edge still wins. That makes five a week, and the Weekly MVP is always one of them.</p>'
+               '<p><b>Game MVP</b> goes to the best starter on the winning side of every game, by the same measure, plus 1 point for every 10% of win probability he added. That settles near-ties in favor of the player who swung the game; a big scoring edge still wins. The Weekly MVP is always one of them.</p>'
                '<p>Both count for the team that started him that week. They are weekly honors, separate from the season\'s <a href="' + pre + 'award/mvp.html">MVP award</a>, which is a league vote.</p></div>')
         wtab = s_.wtable(["Week", "Weekly MVP", "Pos", "Manager", "Pts", "PAA"], "".join(
             f'<tr><td class="r">{w}</td><td>{s_.plink(AW[w]["mvp"][0], pre)}</td><td>{E(s.pos(AW[w]["mvp"][0]))}</td><td>{E(s_.M[AW[w]["mvp"][1]])}</td><td class="r">{fp(AW[w]["mvp"][2])}</td><td class="r"><b>{AW[w]["mvp"][3]:+.1f}</b></td></tr>'
@@ -3093,7 +3094,7 @@ class Site:
         body = (f'<main class="wrap awpg"><div class="awtop"><div><div class="mv2cs">{"".join(cards)}</div><h3 class="pgh3">Every Weekly MVP</h3><div class="mv2st">{strip}</div></div>{info}</div>'
                 + how + '<section class="wsecs">'
                 + drop("Weekly MVP winners", "Every week's Weekly MVP. Tap a column to sort.", wtab)
-                + drop("Game MVPs by week", "Every week's five Game MVPs, newest first. The Weekly MVP is highlighted.", f'<div class="mvws">{"".join(rows)}</div>')
+                + drop("Game MVPs by week", "Every game's MVP, newest week first. The Weekly MVP is highlighted.", f'<div class="mvws">{"".join(rows)}</div>')
                 + drop("By player", "Everyone who has won either, this season. Tap a column to sort.", ptab)
                 + drop("By manager", "Counted for the team that started him that week. Tap a column to sort.", mtab)
                 + '</section>' + s_.aw_navbox(pre) + '</main>')
