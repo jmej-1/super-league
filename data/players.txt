@@ -530,7 +530,7 @@
 6039|Ty Johnson|RB|BUF||7|
 6045|Gary Jennings|WR|||7|
 6056|Dre Greenlaw|LB|SF|Questionable|7|
-6060|Sean Murphy-Bunting|CB|PIT|Out|7|
+6060|Sean Murphy-Bunting|CB|PIT|IR|7|
 6065|Cody Barton|LB|TEN||7|
 6083|Matt Gay|K|LV||7|
 6084|Hjalte Froholdt|G|ARI|IR|7|OG,OL
@@ -736,7 +736,7 @@
 7153|Kyle Hinton|G|ATL||6|
 7197|Kristian Welch|LB|GB||6|
 7200|Khalil Dorsey|CB|DET||6|
-7204|Reggie Gilliam|RB|NE|Out|6|
+7204|Reggie Gilliam|RB|NE|IR|6|
 7215|Corliss Waitman|P|SF||6|
 7222|Myles Adams|DT|LAC||6|
 7224|Sam Franklin Jr.|DB|BUF||6|
@@ -2497,7 +2497,7 @@
 13481|Bryce Boettcher|LB|IND||0|
 13482|Kendal Daniels|LB|ATL||0|
 13483|Jeremiah Wright|G|NO||0|
-13484|Trey Moore|LB|MIA|IR|0|
+13484|Trey Moore|LB|MIA|Questionable|0|
 13485|Will Lee III|CB|CAR||0|
 13486|Connor Lew|C|CIN||0|
 13487|Carver Willis|OL|SF||0|
