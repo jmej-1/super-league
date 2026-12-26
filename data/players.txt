@@ -1004,7 +1004,7 @@
 8204|Bo Melton|WR|GB||4|
 8205|Isiah Pacheco|RB|DET|Questionable|4|
 8206|Skylar Thompson|QB|BAL|IR|4|
-8207|Tyler Goodson|RB|DAL|IR|4|
+8207|Tyler Goodson|RB|DAL|Questionable|4|
 8208|Tyler Badie|RB|DEN||4|
 8210|Chig Okonkwo|TE|WAS||4|
 8214|Cole Turner|TE|MIA|IR|4|
@@ -2666,7 +2666,7 @@
 13719|Corey Robinson II|OL|||0|
 13721|Jack Dingle|LB|DEN||0|
 13722|Isaiah Nwokobia|DB|||0|
-13726|Camden Brown|WR|DAL|Out|0|
+13726|Camden Brown|WR|DAL|IR|0|
 13727|Lardarius Webb Jr.|DB|BAL||0|
 13728|Nick Dawkins|OL|NYJ||0|
 13730|Diego Pounds|OT|KC||0|
