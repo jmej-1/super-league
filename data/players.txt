@@ -163,7 +163,7 @@
 1785|James Winchester|LS|KC||13|
 1844|Tyler Ott|LS|WAS||12|
 1932|DaQuan Jones|DT|NE||12|
-1945|Chris Boswell|K|PIT|Questionable|12|
+1945|Chris Boswell|K|PIT||12|
 1947|Jadeveon Clowney|DE|HOU||12|DL,LB
 2020|Cairo Santos|K|CHI||12|
 2033|Shelby Harris|DE|NYG||12|
@@ -415,7 +415,7 @@
 5154|Trent Sherfield|WR|BUF||8|
 5158|Dennis Gardeck|LB|JAX||8|
 5189|Eddy Pineiro|K|SF||8|
-5222|Jalen Davis|CB|CIN||8|
+5222|Jalen Davis|CB|||8|
 5226|Poona Ford|DT|LAR|IR|8|
 5230|Michael Badgley|K|PIT||8|
 5297|Zach Sieler|DT|MIA|IR|8|
@@ -556,7 +556,7 @@
 6183|Andrew Van Ginkel|LB|MIN|IR|7|DL,LB
 6185|Easton Stick|QB|TB||7|
 6213|Trey Pipkins III|T|LAC||7|OL,OT
-6214|Quincy Williams|LB|CLE|Questionable|7|
+6214|Quincy Williams|LB|CLE||7|
 6216|Ugo Amadi|DB|||7|
 6217|Blake Cashman|LB|MIN||7|
 6218|E.J. Speed|LB|HOU|PUP|7|
@@ -794,7 +794,7 @@
 7596|Elijah Moore|WR|PHI||5|
 7597|Kenny Yeboah|TE||Questionable|5|
 7599|Jermar Jefferson|RB|||5|
-7600|Pat Freiermuth|TE|PIT|Questionable|5|
+7600|Pat Freiermuth|TE|PIT|Out|5|
 7602|Kylen Granson|TE|TEN||5|
 7605|Kyle Trask|QB|DAL||5|
 7607|Michael Carter|RB|TEN||5|
@@ -1831,7 +1831,7 @@
 12111|Levelle Bailey|LB|DEN|IR|2|
 12113|Thomas Yassmin|TE|GB|IR|2|
 12115|Dell Pettus|DB|BUF||2|
-12125|Mark Perry|DB|SEA||2|
+12125|Mark Perry|DB|||2|
 12131|Bryan Hudson|OL|NYG|IR|2|
 12132|Josh Wallace|DB|LAR||2|
 12137|Charles Woods|CB|NE||2|
