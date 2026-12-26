@@ -713,7 +713,7 @@
 7049|Jauan Jennings|WR|||6|
 7050|Josiah Deguara|TE|SF||6|
 7053|Daniel Thomas|DB|CLE||6|
-7058|Jaylinn Hawkins|SS|BAL||6|
+7058|Jaylinn Hawkins|SS|BAL|Out|6|
 7060|Ben Bartch|OL|DET|IR|6|
 7066|K.J. Osborn|WR|TEN||6|
 7069|Alohi Gilman|DB|KC||6|
@@ -1606,7 +1606,7 @@
 11651|Isaac Guerendo|RB|SF|PUP|2|
 11653|Charlie Smyth|K|NO||2|
 11655|Tyrone Tracy Jr.|RB|NYG||2|
-11656|Nate Wiggins|CB|BAL|Doubtful|2|
+11656|Nate Wiggins|CB|BAL|Out|2|
 11657|Tyler Guyton|OL|DAL||2|
 11658|Darius Robinson|DL|ARI||2|
 11659|Graham Barton|OL|TB||2|
