@@ -263,7 +263,7 @@
 3976|Mitchell Trubisky|QB|TEN||9|
 4017|Deshaun Watson|QB|CLE|IR|9|
 4018|Joe Mixon|RB|SEA||9|
-4032|Jonathan Allen|DT|CIN|Questionable|9|
+4032|Jonathan Allen|DT|CIN||9|
 4033|David Njoku|TE|LAC|Questionable|9|
 4034|Christian McCaffrey|RB|SF||9|
 4035|Alvin Kamara|RB|NO||9|
@@ -2490,7 +2490,7 @@
 13474|Jalen Huskey|DB|JAX||0|
 13475|Emmanuel Pregnon|G|JAX||0|
 13476|Albert Regis|DT|JAX||0|
-13477|Colbie Young|WR|CIN|Questionable|0|
+13477|Colbie Young|WR|CIN|Out|0|
 13478|Ephesians Prysock|CB|SF||0|
 13479|Kyle Louis|LB|MIA||0|
 13480|LT Overton|DE|DAL|IR|0|
