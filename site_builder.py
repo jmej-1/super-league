@@ -3048,7 +3048,7 @@ class Site:
         mgr_of = defaultdict(set)
         for (i, r), c in list(wkt.items()) + list(gmt.items()): mgr_of[i].add(s_.M[r])
         lead_ = lambda L, n: (", ".join(s_.plink(i, pre) for i in L[:3]) + (f" and {len(L) - 3} more" if len(L) > 3 else "") + f" ({n})") if L else "-"
-        facts = [("Weekly MVP", "One a week: the league's best starter, on a winning team"), ("Game MVP", "One per game: the winner's best starter, with clutch plays as the tiebreaker"),
+        facts = [("Weekly MVP", "One a week: the league's best starter, on a winning team"), ("Game MVP", "One per game: the winner's best starter"),
                  ("Measured by", f'<a href="{pre}glossary.html">PAA</a>, points above the median starter at his position'), ("Weeks so far", str(len(WKS))),
                  ("Season award", f'<a href="{pre}award/mvp.html">MVP</a>, a league vote')]
         info = '<aside class="awinfo"><h3>Weekly and Game MVPs</h3><dl>' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts) + '</dl></aside>'
