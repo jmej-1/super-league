@@ -2996,11 +2996,8 @@ class Site:
             med = s.pos_median(w); sc = s.G[w]["scores"]
             for a_, b_ in s.G[w]["pairs"]:
                 for r_ in ([a_] if sc[a_] > sc[b_] else [b_] if sc[b_] > sc[a_] else [a_, b_]):
-                    st_ = [(i, p) for i, p in s.W[w][r_]["S"] if i != "0"]
-                    if not st_: continue
-                    bm = max(p - med[s.pos(i)] for i, p in st_)
-                    for i, p in st_:
-                        if abs((p - med[s.pos(i)]) - bm) < 1e-9: games[w].append((i, r_, p, bm, opp(w, r_)))
+                    st_ = dict((i, p) for i, p in s.W[w][r_]["S"] if i != "0")
+                    for i in s_.gmvp_ids(w, r_, med): games[w].append((i, r_, st_[i], st_[i] - med[s.pos(i)], opp(w, r_)))
         wk, wkt, gm, gmt, _ = s_.mvp_counts()
         def lead(C, n=8):
             L = sorted(C.items(), key=lambda kv: (-kv[1], s.nm(kv[0]) if isinstance(kv[0], str) else ""))
@@ -3051,14 +3048,14 @@ class Site:
         mgr_of = defaultdict(set)
         for (i, r), c in list(wkt.items()) + list(gmt.items()): mgr_of[i].add(s_.M[r])
         lead_ = lambda L, n: (", ".join(s_.plink(i, pre) for i in L[:3]) + (f" and {len(L) - 3} more" if len(L) > 3 else "") + f" ({n})") if L else "-"
-        facts = [("Weekly MVP", "One a week: the league's best starter, on a winning team"), ("Game MVP", "One per game: the winner's best starter"),
+        facts = [("Weekly MVP", "One a week: the league's best starter, on a winning team"), ("Game MVP", "One per game: the winner's best starter, with clutch plays as the tiebreaker"),
                  ("Measured by", f'<a href="{pre}glossary.html">PAA</a>, points above the median starter at his position'), ("Weeks so far", str(len(WKS))),
                  ("Season award", f'<a href="{pre}award/mvp.html">MVP</a>, a league vote')]
         info = '<aside class="awinfo"><h3>Weekly and Game MVPs</h3><dl>' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts) + '</dl></aside>'
         how = ('<div class="mvhow"><h2>How they work</h2>'
                '<p><b>Weekly MVP</b> goes to the best player in the league that week, among starters whose team won. "Best" is measured by PAA, points above the median starter at his position, '
                'so a 30-point receiver week can beat a 32-point quarterback week. One per week.</p>'
-               '<p><b>Game MVP</b> goes to the best starter on the winning side of every game, by the same measure. That makes five a week, and the Weekly MVP is always one of them.</p>'
+               '<p><b>Game MVP</b> goes to the best starter on the winning side of every game, by the same measure, plus 1 point for every 10% of win probability he added. That settles near-ties in favor of the player who swung the game; a big scoring edge still wins. That makes five a week, and the Weekly MVP is always one of them.</p>'
                '<p>Both count for the team that started him that week. They are weekly honors, separate from the season\'s <a href="' + pre + 'award/mvp.html">MVP award</a>, which is a league vote.</p></div>')
         wtab = s_.wtable(["Week", "Weekly MVP", "Pos", "Manager", "Pts", "PAA"], "".join(
             f'<tr><td class="r">{w}</td><td>{s_.plink(AW[w]["mvp"][0], pre)}</td><td>{E(s.pos(AW[w]["mvp"][0]))}</td><td>{E(s_.M[AW[w]["mvp"][1]])}</td><td class="r">{fp(AW[w]["mvp"][2])}</td><td class="r"><b>{AW[w]["mvp"][3]:+.1f}</b></td></tr>'
@@ -3271,8 +3268,7 @@ class Site:
         s = s_.s
         try:
             sc = s.G[w]["scores"]; r_ = a if sc[a] > sc[b] else b; med = s.pos_median(w)
-            st_ = [(i, p) for i, p in s.W[w][r_]["S"] if i and i != "0"]
-            i, p = max(st_, key=lambda t: t[1] - med[s.pos(t[0])]); return i, p, r_
+            i = s_.gmvp_ids(w, r_, med)[0]; return i, dict(s.W[w][r_]["S"])[i], r_
         except Exception: return None
 
     def po_pages(s_, pre):
@@ -3975,14 +3971,32 @@ class Site:
                 gw, ga, gb = (int(x) for x in n["game"].split("-"))
                 if (gw, min(ga, gb), max(ga, gb)) == key: return n
         return None
+    def gmvp_ids(s_, w, r, med=None):
+        """The Game MVP(s) on winning side r in week w: the best start by points above his position's median that week, plus 1 point
+        for every 10% of win chance he added (WPA), so a near-tie goes to the guy who swung the game but a big scoring edge always
+        wins out. The week's MVP is always his own game's MVP. Ties share it."""
+        s = s_.s
+        st_ = [(i, p) for i, p in s.W[w][r]["S"] if i != "0"] if r in s.W.get(w, {}) else []
+        if not st_: return []
+        wa_ = next((a_["mvp"] for a_ in getattr(s, "awards", []) if a_["w"] == w), None)
+        if wa_ and wa_[1] == r and any(i == wa_[0] for i, _ in st_): return [wa_[0]]
+        if getattr(s_, "_pcred", None) is None and not getattr(s_, "_pc_busy", False):
+            s_._pc_busy = True
+            try: s_.play_impacts()
+            except Exception: s_._pcred = {}
+            s_._pc_busy = False
+        cr = getattr(s_, "_pcred", None) or {}; med = med or s.pos_median(w)
+        sc_ = {i: p - med.get(s.pos(i), 0.0) + 10 * (cr.get((w, r, i)) or [0.0])[0] for i, p in st_}
+        b_ = max(sc_.values())
+        return [i for i, v in sc_.items() if abs(v - b_) < 1e-9]
     def game_mvp(s_, w, a, b):
-        """A finished game's MVP: the winner's best start by PAA against that week's medians (both, on a tie). (player, points) or None."""
+        """A finished game's MVP (see gmvp_ids). (player, points) or None."""
         s = s_.s; sc = s.G[w]["scores"]
         if a not in sc or b not in sc or w not in s.W: return None
         wi = a if sc[a] >= sc[b] else b
         if wi not in s.W[w]: return None
-        md = s.pos_median(w); c = [(p - md[s.pos(i)], i, p) for i, p in s.W[w][wi]["S"] if i != "0" and s.pos(i) in md]
-        return (max(c)[1], max(c)[2]) if c else None
+        ids = s_.gmvp_ids(w, wi)
+        return (ids[0], dict(s.W[w][wi]["S"])[ids[0]]) if ids else None
     def sline(s_, w, a, b):
         n = s_.story_for(w, a, b)
         return f'<span class="sline"><i>{s_.KIND[n["kind"]]}</i>{E(n["title"])}</span>' if n else ""
@@ -6989,11 +7003,7 @@ class Site:
             for a_, b_ in s.G[w]["pairs"]:
                 for r_ in ([a_] if sc[a_] > sc[b_] else [b_] if sc[b_] > sc[a_] else [a_, b_]):
                     if r_ not in s.W[w]: continue          # the playoff book leaves placement games out
-                    st_ = [(i, p) for i, p in s.W[w][r_]["S"] if i != "0"]
-                    if not st_: continue
-                    b_ = max(p - med[s.pos(i)] for i, p in st_)
-                    for i_, p_ in st_:
-                        if abs((p_ - med[s.pos(i_)]) - b_) < 1e-9: gm[i_] += 1; gmt[(i_, r_)] += 1; gml[i_].append([w, r_])
+                    for i_ in s_.gmvp_ids(w, r_, med): gm[i_] += 1; gmt[(i_, r_)] += 1; gml[i_].append([w, r_])
         s_._mvpc = (wk, wkt, gm, gmt, gml); return s_._mvpc
     def war_pos(s_):
         """Season WAR from starts, by team and position."""
@@ -7342,6 +7352,7 @@ class Site:
                     sc_ = (e0.get("aw"), e0.get("asc"), e0.get("hm"), e0.get("hsc"))
                     out.append((w, r, o, f"game/w{w}-{min(a, b)}-{max(a, b)}.html", x[4], clk, ptx,
                                 sorted(who.items(), key=lambda z: -z[1]), g, g * lev, pb_, pa_, sc_, x[3] if sd == 0 else (x[3][1], x[3][0]), e0["txt"]))
+        s_._pcred = cred          # each start's WPA and CPA, for the Game MVP
         # What a start's WPA "should" be from its points alone, by position (a straight-line fit over every finished start):
         # the rest is clutch, when the points came and how close the game was. That part is the one that isn't skill.
         st_ = []
@@ -8621,8 +8632,7 @@ class Site:
             return s_.order_slots(out_)
         LA, LB = lineup(a), lineup(b)
         allst = [x for x in (LA if sa > sb else LB if sb > sa else LA + LB) if x[1]]   # game MVP comes from the winning team
-        best_ = max(x[2] - med[s.pos(x[1])] for x in allst)
-        star = {x[1] for x in allst if abs((x[2] - med[s.pos(x[1])]) - best_) < 1e-9}   # a tie makes co-MVPs
+        star = set(sum((s_.gmvp_ids(w, r_, med) for r_ in ([a] if sa > sb else [b] if sb > sa else [a, b])), []))   # the Game MVP (a tie makes co-MVPs)
         lu = s_.slot_rows(LA, LB, (fp(sa), fp(sb)), mvp=star, wk=w)
         opt = {}; chs = {}
         for r in (a, b):
