@@ -14,10 +14,10 @@ AWARD = {"MVP": 30, "Championship MVP": 30, "All-Super League Teams": 14, "Rooki
          "Team MVP": 8, "Sixth Man of the Year": 6, "Steal of the Draft": 5, "Benchwarmer of the Year": 2}
 SKIP = re.compile(r"^(p_bench|p[yc]_(ben|benppg|fa|fawar|luck|unluck|ss|sslo))$")          # not his doing: bench and free-agent points, his supporting cast, his manager's calls
 BAD = re.compile(r"(lo|_loss|_lstreak|_winless|_noshow)$")
-WHAT = [("Production", "Every start adds up its points (0.75 for a typical start at his position, so a kicker and a quarterback count the same), 15 a WAR and 0.05 a point of PAA. A bad start is worth nothing, and it never costs him another one."),
+WHAT = [("Production", "Every start adds up its points (scaled halfway to his position: a typical start is worth about 1 for a quarterback, 0.8 for a back or receiver and 0.6 for a tight end, kicker or defense), 15 a WAR and 0.05 a point of PAA. A bad start is worth nothing, and it never costs him another one."),
         ("Dominance", "5 a Weekly MVP, 2 a Game MVP, 2 a week as the top starter at his position, 0.75 a week in the top three. 1 for a 30-point start, 3 for a 40."),
         ("Honors", "Most Valuable Player and Championship MVP 30, All-Super League 14 (second team 7), Rookie of the Year 12, Most Efficient 10, Undrafted Player and Team MVP 8, Sixth Man 6, Steal of the Draft 5, Benchwarmer 2. Second place earns 40% of the award, third 20%. MVP votes pay by the share of the vote he got."),
-        ("Postseason", "Championship 10, plus 15 for starting the final. 5 for starting and losing it. Playoff appearance 3, playoff start 2, playoff win as a starter 3, and 0.3 a point of PAA in playoff starts."),
+        ("Postseason", "Making the playoffs 3. Each start is worth more every round: Wild Card 2, semifinal 4, final 6, and winning it doubles that. A championship is 10 for everyone on the roster and 15 more for starting the final. A first-round bye 2, a playoff game on the bench 0.5. Playoff starts also earn 0.3 a point of PAA, on top of everything a regular start earns."),
         ("Big moments", "1 for every 1% of championship probability his plays added, and 3 for every full win of win probability."),
         ("Records", "Every record he holds now: league records count most, then his position, then rookie books. Each extra one counts a little less."),
         ("Winning", "0.75 a win as a starter. A loss takes back 0.25."),
@@ -66,7 +66,10 @@ def season_line(i, y, S, cred, lvw, dpick, fw, med):
     dv = 2 + 12 * (max(0, 131 - dpick) / 130) ** 1.5 if dpick else 0
     c["dem"] = dv + pk + 2 * tr - .5 * dr
     po = S.get("po", [])
-    c["post"] = (3 if S.get("pgr") else 0) + sum(2 + (3 if x[3] else 0) + .3 * max(0.0, next((z[10] or 0 for z in W if z[0] == x[0]), 0.0)) for x in po)
+    k_ = lambda w: min(3, max(1, w - fw + 3))          # 1 Wild Card, 2 semifinal, 3 final: each round is worth more than the last
+    bye = any(x[8] == 5 for x in ros if x[0] == fw - 2) and any(g_[0] == fw - 2 for g_ in S.get("pgr", []))
+    c["post"] = (3 if S.get("pgr") else 0) + (2 if bye else 0) + .5 * len([g_ for g_ in S.get("pgr", []) if not any(x[0] == g_[0] for x in po) and not (bye and g_[0] == fw - 2)]) \
+        + sum(2 * k_(x[0]) + (2 * k_(x[0]) if x[3] and x[0] < fw else 0) + .3 * max(0.0, next((z[10] or 0 for z in W if z[0] == x[0]), 0.0)) for x in po)
     wpa = sum(v[0] for v in cred.values()); cpa = sum(v[1] for v in cred.values())
     c["mom"] = max(0.0, 100 * cpa) + 3 * max(0.0, wpa)
     return c, dict(fin=1 if any(x[0] == fw and x[3] for x in po) else 0, war=war, pts=pts, st=len(W0), w=wins, l=losses, n1=n1, m=m, g=g, wpa=wpa, cpa=cpa, pa=1 if S.get("pgr") else 0, po=len(po), pw=sum(1 for x in po if x[3]),
@@ -98,9 +101,9 @@ def compute(S, PD):
     if getattr(S, "_RD", None) is None: S._RD = S.records_data()
     lvw = {}
     for a in s.awards: lvw.setdefault(a["lvp"][0], set()).add(a["w"])
-    wm = [s.pos_median(w) for w in s.weeks]; med = {p: sum(m[p] for m in wm if p in m) / max(1, sum(p in m for m in wm)) for p in ("QB", "RB", "WR", "TE", "K", "DEF")}; now = {}
+    wm = [s.pos_median(w) for w in s.weeks]; med = {p: sum(m[p] for m in wm if p in m) / max(1, sum(p in m for m in wm)) for p in ("QB", "RB", "WR", "TE", "K", "DEF")}; mid = sum(med.values()) / 6; now = {}          # points are scaled halfway to his position
     for i, d in PD.items():
-        c, ln = season_line(i, yr, (d["sea"] or {}).get(yr) or {"w": []}, byp.get(i, {}), lvw.get(i, set()), s.dpick.get(i), s.L.get("playoff_week_start", 15) + 2, med.get(d["p"], 10.0))
+        c, ln = season_line(i, yr, (d["sea"] or {}).get(yr) or {"w": []}, byp.get(i, {}), lvw.get(i, set()), s.dpick.get(i), s.L.get("playoff_week_start", 15) + 2, math.sqrt(med.get(d["p"], 10.0) * mid))
         if ln: now[i] = [c, ln, d["p"], d["n"]]
     yrs = sorted({y for y in hist if y != yr} | {yr}); hi, lo = records(S._RD, len(yrs)); out = []
     for i in set(now) | {j for y in yrs if y != yr for j in hist[y]}:
@@ -112,7 +115,6 @@ def compute(S, PD):
         won = [x[1] for x in S._paw.get(i, [])]; ru = S._pru.get(i, [])
         rings = {str(x[0]) for x in S._paw.get(i, []) if x[1] == "Champion"}; c["post"] += 10 * len(rings)
         c["hon"] = honors(S, i)
-        rs = {str(x[0]) for x in ru if x[1] == "Runner-up"}; c["post"] += 5 * len(rs)
         for y, x in rows:          # started the final and won it, not just on the team
             if y in rings and x[1].get("fin"): c["post"] += 15
         c["rec"] = 3 * hi[i] ** .65 if hi[i] else 0.0
