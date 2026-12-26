@@ -1009,7 +1009,7 @@
 8210|Chig Okonkwo|TE|WAS||4|
 8214|Cole Turner|TE|MIA|IR|4|
 8219|Jelani Woods|TE|NYJ||4|
-8220|Sincere McCormick|RB|||4|
+8220|Sincere McCormick|RB|SEA||4|
 8223|Velus Jones Jr.|RB|SEA||4|
 8225|Daniel Bellinger|TE|TEN||4|
 8227|Teagan Quitoriano|TE|ARI|IR|4|
