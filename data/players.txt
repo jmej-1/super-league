@@ -1121,7 +1121,7 @@
 8448|Cole Strange|OL|LAC||4|
 8449|Tyler Smith|OL|DAL||4|
 8450|Tyler Linderbaum|OL|LV||4|
-8451|Ikem Ekwonu|T|CAR|PUP|4|
+8451|Ikem Ekwonu|T|CAR|Questionable|4|
 8452|Ed Ingram|G|HOU|Out|4|
 8453|Cam Jurgens|OL|BAL||4|
 8454|Luke Goedeke|OL|TB||4|
