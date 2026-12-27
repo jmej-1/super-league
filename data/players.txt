@@ -301,7 +301,7 @@
 4148|Carl Lawson|DE|||9|
 4168|Grover Stewart|DT|IND|IR|9|
 4170|Samson Ebukam|DE|ATL||9|DL,LB
-4174|Deatrich Wise Jr.|DE|WAS||9|
+4174|Deatrich Wise Jr.|DE|WAS|Questionable|9|
 4177|Mack Hollins|WR|NE||9|
 4179|Joshua Dobbs|QB|DET||9|
 4180|Rayshawn Jenkins|DB|BAL||9|
