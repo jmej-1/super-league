@@ -2344,7 +2344,7 @@
 13301|Antonio Williams|WR|WAS||0|
 13302|Adam Randall|RB|BAL|Out|0|
 13303|Cade Klubnik|QB|NYJ||0|
-13305|Mike Washington Jr.|RB|LV||0|
+13305|Mike Washington Jr.|RB|LV|Out|0|
 13307|Marlin Klein|TE|HOU|Out|0|
 13308|Bauer Sharp|TE|TB||0|
 13310|Miller Moss|QB|||0|
