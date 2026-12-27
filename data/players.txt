@@ -1362,7 +1362,7 @@
 10942|Viliami Fehoko Jr.|DL|SF||3|
 10943|Isaiah McGuire|DL|CLE||3|
 10944|Tavius Robinson|DE|BAL|IR|3|DL,LB
-10946|Jon Gaines II|OL|ARI||3|
+10946|Jon Gaines II|OL|ARI|Questionable|3|
 10947|Ventrell Miller|LB|JAX||3|
 10949|Chamarri Conner|DB|KC||3|
 10952|Colby Wooden|DE|NO||3|
@@ -1961,7 +1961,7 @@
 12557|Jahdae Barron|DB|DEN||1|
 12558|Josh Conerly Jr.|OL|WAS||1|
 12559|Shavon Revel Jr.|DB|DAL||1|
-12560|Shemar Stewart|DL|CIN|Questionable|1|
+12560|Shemar Stewart|DL|CIN|Out|1|
 12561|Derrick Harmon|DL|PIT|IR|1|
 12562|Nic Scourton|DL|CAR|IR|1|
 12563|Grey Zabel|OT|SEA||1|
