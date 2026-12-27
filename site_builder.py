@@ -2809,7 +2809,7 @@ class Site:
             return (f'<span class="gbtm {cls}">{s_.logo(r, pre, "")}<span class="gbn"><b>{E(s_.TN(r))}</b>'
                     f'<small>{f'<span class="fseed">{sd_}</span>' if sd_ else ""}{E(s_.M[r])}, {s_.rec_at(r, w - 1)}</small></span></span>')
         lead = "" if not live or not d_ else f'<i class="{"la" if d_ > 0 else "lb"}" aria-hidden="true"></i>{fp(abs(d_))}'
-        mid = f'<span class="gbm">{f"<b>{lead}</b><small>lead</small>" if lead else "<small>tied</small>" if live else "<small>projected</small>"}</span>'
+        mid = f'<span class="gbm">{f"<b>{lead}</b><small>{"won by" if over else "lead"}</small>" if lead else "<small>tied</small>" if live else "<small>projected</small>"}</span>'
         row = lambda va, k, vb, cls="": f'<span class="gbr {cls}"><b>{va}</b><small>{k}</small><b>{vb}</b></span>'
         rows = ""
         if live and not over:
@@ -2826,9 +2826,10 @@ class Site:
         return (f'<a class="gb" style="--ca:{GBC[(int(a) - 1) % 10]};--cb:{GBC[(int(b) - 1) % 10]}" href="{s_.gurl(w, a, b, pre)}" aria-label="{E(s_.TN(a))} vs {E(s_.TN(b))}">'
                 f'{f'<span class="gbh">{head}</span>' if head else ""}<span class="gbts">{team(a, "a")}{team(b, "b")}</span>'
                 f'<span class="gbs"><b class="{cl(d_)}">{num(sa)}</b>{mid}<b class="{cl(-d_)}">{num(sb)}</b></span>'
+                + ('' if over else
                 f'<span class="gbp"><span class="gbb"><i style="width:{pa * 100:.1f}%"></i><i></i></span>'
-                f'<span class="gbr w"><b class="pa {cl(round(pa - 0.5, 4))}">{pct(pa)}</b><small>to win</small><b class="pb {cl(round(0.5 - pa, 4))}">{pct(1 - pa)}</b></span></span>'
-                f'{f'<span class="gbx">{rows}</span>' if rows else ""}{s_.sline(w, a, b).replace("class=\"sline\"", "class=\"sline fsl\"")}</a>')
+                f'<span class="gbr w"><b class="pa {cl(round(pa - 0.5, 4))}">{pct(pa)}</b><small>to win</small><b class="pb {cl(round(0.5 - pa, 4))}">{pct(1 - pa)}</b></span></span>')
+                + f'{f'<span class="gbx">{rows}</span>' if rows else ""}{s_.sline(w, a, b).replace("class=\"sline\"", "class=\"sline fsl\"")}</a>')
 
     matchup_card = faceoff
 
