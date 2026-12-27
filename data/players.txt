@@ -1102,7 +1102,7 @@
 8390|Martin Emerson Jr.|DB|NO|IR|4|
 8391|Dominique Robinson|DL|HOU|IR|4|
 8392|Nick Cross|DB|WAS||4|
-8394|Percy Butler|DB|WAS||4|
+8394|Percy Butler|DB|WAS|Questionable|4|
 8395|Dane Belton|DB|NYJ||4|
 8396|Micah McFadden|LB|NYG||4|
 8397|Juanyeh Thomas|DB|DAL||4|
