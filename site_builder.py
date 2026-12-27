@@ -115,18 +115,19 @@ a{color:inherit} a:focus-visible{outline:3px solid var(--flag);outline-offset:2p
 /* face-offs on the field */
 .faceoffs{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px}.faceoffs>:not(.gb){flex:0 0 100%}
 a.gb{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;text-decoration:none;color:var(--chalk);border-radius:12px;overflow:hidden;padding:12px 14px 13px;border:1px solid rgba(238,242,248,.13);
-background:linear-gradient(90deg,color-mix(in srgb,var(--ca) 20%,transparent),transparent 46%),linear-gradient(270deg,color-mix(in srgb,var(--cb) 20%,transparent),transparent 46%),#12203F;box-shadow:inset 4px 0 0 var(--ca),inset -4px 0 0 var(--cb)}
+background:#12203F}
+.gb.la{background:linear-gradient(90deg,rgba(224,180,58,.17),transparent 50%),#12203F;box-shadow:inset 4px 0 0 var(--flag)}.gb.lb{background:linear-gradient(270deg,rgba(224,180,58,.17),transparent 50%),#12203F;box-shadow:inset -4px 0 0 var(--flag)}
 a.gb:hover{border-color:rgba(238,242,248,.4)}
-.gbh{display:flex;justify-content:center;gap:10px;font:700 12px/1 var(--body);color:var(--flag);margin-bottom:10px}.gbh span+span{color:var(--chalk)}
+.gbh{display:flex;justify-content:center;gap:10px;font:700 12px/1 var(--body);color:#B8C2D6;margin-bottom:10px}.gbh span+span{color:var(--chalk)}
 .gbts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gbtm{display:flex;align-items:center;gap:9px;min-width:0}.gbtm.b{flex-direction:row-reverse;text-align:right}
-.gbtm .im{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}.gbtm.a .im{box-shadow:0 0 0 2px var(--ca)}.gbtm.b .im{box-shadow:0 0 0 2px var(--cb)}
-.gbn{min-width:0}.gbn b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:800 19px/1.12 var(--disp);white-space:normal!important}.gbtm.b .gbn b{text-align:right}.gbn small{display:block;white-space:nowrap;font-size:12px;color:#B8C2D6;margin-top:3px}.gbn .fseed{min-width:16px;padding:1px 4px;font-size:11px;margin-right:5px;vertical-align:1px}
-.gbs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:auto 0 11px;padding-top:10px}.gbs>b{font:900 46px/.95 var(--disp);font-variant-numeric:tabular-nums}.gbs>b:last-child{text-align:right}.gbs .dn{opacity:.5}
+.gbtm .im{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}.gbtm .im{box-shadow:0 0 0 2px rgba(238,242,248,.3)}
+.gbn{min-width:0}.gbn b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:800 19px/1.12 var(--disp);white-space:normal!important}.gbtm.b .gbn b{text-align:right}.gbn small{display:block;white-space:nowrap;font-size:12px;color:#B8C2D6;margin-top:3px}.gbn .fseed{background:rgba(238,242,248,.16);color:var(--chalk);min-width:16px;padding:1px 4px;font-size:11px;margin-right:5px;vertical-align:1px}
+.gbs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:auto 0 11px;padding-top:10px}.gbs>b{font:900 46px/.95 var(--disp);font-variant-numeric:tabular-nums}.gbs>b:last-child{text-align:right}.gbs .up{color:var(--flag)}.gbs .dn{color:#AEB9CE}
 .gbm{text-align:center;color:#B8C2D6}.gbm b{display:flex;align-items:center;justify-content:center;gap:6px;font:800 16px/1 var(--disp);color:var(--chalk)}.gbm small{font-size:12px}
-.gbm i{border:6px solid transparent;border-block-width:5px}.gbm .la{border-right-color:var(--ca);border-left:0}.gbm .lb{border-left-color:var(--cb);border-right:0;order:2}
-.gbb{display:flex;gap:3px;height:9px}.gbb i{border-radius:5px 2px 2px 5px;background:var(--ca)}.gbb i+i{flex:1;border-radius:2px 5px 5px 2px;background:var(--cb)}
+.gbm i{border:6px solid transparent;border-block-width:5px}.gbm .la{border-right-color:var(--flag);border-left:0}.gbm .lb{border-left-color:var(--flag);border-right:0;order:2}
+.gbb{display:flex;gap:3px;height:9px}.gbb i{border-radius:5px 2px 2px 5px;background:#64718F}.gbb i+i{flex:1;border-radius:2px 5px 5px 2px}.gb.fa .gbb i:first-child,.gb.fb .gbb i+i{background:var(--flag)}
 .gbr{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px}.gbr b{font:700 15px/1.45 var(--disp);font-variant-numeric:tabular-nums}.gbr b:last-child{text-align:right}.gbr small{font-size:12px;color:#B8C2D6}
-.gbr.w{margin-top:5px}.gbr.w b{font:800 17px/1.1 var(--disp);opacity:.75}.gbr.w .up{font-size:25px;opacity:1}.gbr.w .pa.up{color:var(--ca)}.gbr.w .pb.up{color:var(--cb)}
+.gbr.w{margin-top:5px}.gbr.w b{font:800 17px/1.1 var(--disp);opacity:.75}.gbr.w .up{font-size:25px;opacity:1}.gbr.w .up{color:var(--flag)}
 @media (max-width:385px){.gbtm .im{width:34px;height:34px}.gbtm{gap:7px}.gbn b{font-size:17px}.gbn small{font-size:11.5px}.gbts{gap:8px}}
 .gbx{display:block;border-top:1px solid rgba(238,242,248,.13);margin-top:9px;padding-top:7px}.gbr.on small::before,.gbw .on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#E5534B;margin-right:5px;vertical-align:1px}
 .gbw{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:12.5px;line-height:1.4;margin-top:3px;color:#D5DCE9}.gbw>span>span{display:block}.gbw>span:last-child{text-align:right}
@@ -1136,7 +1137,6 @@ NFL_CITY = {"ARI": "Arizona", "ATL": "Atlanta", "BAL": "Baltimore", "BUF": "Buff
             "DAL": "Dallas", "DEN": "Denver", "DET": "Detroit", "GB": "Green Bay", "HOU": "Houston", "IND": "Indianapolis", "JAX": "Jacksonville", "KC": "Kansas City",
             "LV": "Las Vegas", "LAC": "Los Angeles", "LAR": "Los Angeles", "MIA": "Miami", "MIN": "Minnesota", "NE": "New England", "NO": "New Orleans", "NYG": "New York",
             "NYJ": "New York", "PHI": "Philadelphia", "PIT": "Pittsburgh", "SEA": "Seattle", "SF": "San Francisco", "TB": "Tampa Bay", "TEN": "Tennessee", "WAS": "Washington"}
-GBC = ["#8C97F2", "#E8B93C", "#45B87B", "#E56757", "#5CA8EC", "#BC82D8", "#F2934A", "#31C2A5", "#AAB4C3", "#E8739F"]          # each team's color on dark cards: the odds tracker's colors, lightened
 NFL_NICK = {"ARI": "Cardinals", "ATL": "Falcons", "BAL": "Ravens", "BUF": "Bills", "CAR": "Panthers", "CHI": "Bears", "CIN": "Bengals", "CLE": "Browns",
             "DAL": "Cowboys", "DEN": "Broncos", "DET": "Lions", "GB": "Packers", "HOU": "Texans", "IND": "Colts", "JAX": "Jaguars", "KC": "Chiefs",
             "LV": "Raiders", "LAC": "Chargers", "LAR": "Rams", "MIA": "Dolphins", "MIN": "Vikings", "NE": "Patriots", "NO": "Saints", "NYG": "Giants",
@@ -2799,7 +2799,7 @@ class Site:
                 + "".join(f'<div class="lr"><div>{cell(a, k)}</div>{lab(k)}<div>{cell(b, k)}</div></div>' for k in ks) + "</div>")
 
     def faceoff(s_, w, a, b, pre):
-        """Home page scoreboard: one card per game, one half per team, each in its own color. Bright score = ahead now, bright chance = favored to win."""
+        """Home page scoreboard: one card per game, one half per team. Gold means ahead: the score and side of whoever is winning, the chance of whoever is favored."""
         A, B = s_.upcoming(w, a), s_.upcoming(w, b); pa = s_.win_p(A, B); live = s_.wk_live(w)
         sa, sb = (s_.now_pts(w, a), s_.now_pts(w, b)) if live else (A[0], B[0]); d_ = round(sa - sb, 2)
         TP = {r: s_.to_play(w, r) for r in (a, b)}; over = live and not (TP[a] or TP[b])
@@ -2823,7 +2823,7 @@ class Site:
         lab = s_.plab(w, a, b) if w > s_.s.L["regular_season_weeks"] and getattr(s_, "plab", None) else ""
         head = "".join(f"<span>{E(x)}</span>" for x in (lab, "Final" if over else "") if x)
         cl = lambda x: "up" if x > 0 else "dn" if x < 0 else ""
-        return (f'<a class="gb" style="--ca:{GBC[(int(a) - 1) % 10]};--cb:{GBC[(int(b) - 1) % 10]}" href="{s_.gurl(w, a, b, pre)}" aria-label="{E(s_.TN(a))} vs {E(s_.TN(b))}">'
+        return (f'<a class="gb{" la" if d_ > 0 else " lb" if d_ < 0 else ""}{" fa" if pa > 0.5 else " fb" if pa < 0.5 else ""}" href="{s_.gurl(w, a, b, pre)}" aria-label="{E(s_.TN(a))} vs {E(s_.TN(b))}">'
                 f'{f'<span class="gbh">{head}</span>' if head else ""}<span class="gbts">{team(a, "a")}{team(b, "b")}</span>'
                 f'<span class="gbs"><b class="{cl(d_)}">{num(sa)}</b>{mid}<b class="{cl(-d_)}">{num(sb)}</b></span>'
                 + ('' if over else
