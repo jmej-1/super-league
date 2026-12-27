@@ -225,7 +225,7 @@
 3218|A'Shawn Robinson|DT|TB||10|
 3220|Jarran Reed|DT|SEA||10|
 3233|Kevin Byard III|DB|NE||10|
-3236|Maliek Collins|DT|CLE||10|
+3236|Maliek Collins|DT|CLE|Questionable|10|
 3241|Jonathan Bullard|DE|DAL||10|
 3247|Joe Thuney|OL|CHI||10|OG,OL
 3248|Isaac Seumalo|G|ARI||10|
