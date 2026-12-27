@@ -609,14 +609,14 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .fleft{white-space:nowrap}
 .gleft{display:block;font:500 12px/1.3 var(--body);color:var(--mute)}.sleft{white-space:nowrap}.onow{color:var(--flag)}.sleft .onow,.gleft .onow{color:#A8860F}
 @media (max-width:760px){.fleft,.sleft{display:block;margin-top:3px}.fm:has(.fleft) .ksep,small:has(.sleft) .ksep{display:none}}
-.lft summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 0;font:800 16px/1.2 var(--disp);border-bottom:1px solid var(--rule)}.lft summary::-webkit-details-marker{display:none}.lft summary::after{content:"";width:7px;height:7px;border:solid var(--mute);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}.lft details[open] summary::after{transform:translateY(2px) rotate(225deg)}@media(hover:hover){.lft summary:hover{background:#fff}}
-.lft details[open]{border-bottom:2px solid var(--ink)}.lft .slot{font-size:14px;line-height:1.1;white-space:nowrap;text-align:center}.lft .slot.on{color:var(--flag)}.lft .cka,.lft .ckb{padding:4px 8px;align-items:center;align-content:center;min-height:37px;box-sizing:border-box}.lft small{font-size:12px;color:var(--mute);padding:0 6px}
-.lfm>div:not(.slot){display:flex;align-items:center;justify-content:center;padding:10px 0!important}.lrg{position:relative;display:block;width:80px;height:80px}.lrg svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}.lrg circle{fill:none;stroke:#D5DBE5;stroke-width:9}.lrg .lv{stroke:#0B1A38}.lrg b{position:absolute;inset:0;display:grid;place-items:center;font:800 25px/1 var(--disp);font-variant-numeric:tabular-nums}
-.cka,.ckb{display:flex;flex-wrap:wrap;gap:4px;min-width:0;--sz:29px}.cka{justify-content:flex-end}
+.lft summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.lft summary::-webkit-details-marker{display:none}.lft summary .slot{align-content:center;gap:5px;font-size:14px;line-height:1.05;text-align:center}.lft summary .slot::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.75px 1.75px 0;opacity:.75;transform:translateY(-2px) rotate(45deg);transition:transform .2s}.lft[open] summary .slot::after{transform:translateY(1px) rotate(225deg)}@media(hover:hover){.lft summary:hover .pl{background:#fff}}
+.lrg{position:relative;flex:none;width:46px;height:46px}.lrg svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}.lrg circle{fill:none;stroke:#D5DBE5;stroke-width:7}.lrg .lv{stroke:#0B1A38}.lrg b{position:absolute;inset:0;display:grid;place-items:center;font:800 16px/1 var(--disp);font-variant-numeric:tabular-nums}
+.lfd{background:#EDF0F5;border-bottom:1px solid var(--rule);padding:5px 0}.lfd .ln{border:0}.lfd .slot{background:none;color:var(--mute);font-size:13px;font-weight:700;line-height:1.05;text-align:center}.lfd .slot.on{color:#8A6A08}.lfd .cka,.lfd .ckb{padding:3px 12px;align-items:center;align-content:center;min-height:34px;box-sizing:border-box}.lfd small{font-size:12px;color:var(--mute)}.lft[open] .lfd{animation:lfd .18s ease-out}@keyframes lfd{from{opacity:0;transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.lft[open] .lfd{animation:none}}
+.cka,.ckb{display:flex;flex-wrap:wrap;gap:4px;min-width:0;--sz:26px}.cka{justify-content:flex-end}
 .jk{flex:none;display:flex;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .jk>i{flex:none;position:relative;width:var(--sz);height:var(--sz);border-radius:50%;display:grid;place-items:center;overflow:hidden;font-style:normal;transition:transform .15s;background:repeating-conic-gradient(var(--paper) 0 2.5%,transparent 2.5% 25%),conic-gradient(#0B1A38 var(--e),#D5DBE5 0)}
 .jk>i::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--j);box-shadow:0 0 0 1.5px var(--paper)}
-.jk b{position:relative;font:900 18.5px/1 var(--disp);color:var(--n);-webkit-text-stroke:1.25px var(--t);paint-order:stroke fill}.jk .nfl{position:absolute;inset:5px;width:auto;height:auto;margin:0;opacity:.2}.jk .lo .nfl{opacity:1;inset:6px;filter:drop-shadow(0 0 1px #fff)}
+.jk b{position:relative;font:900 16.5px/1 var(--disp);color:var(--n);-webkit-text-stroke:1.25px var(--t);paint-order:stroke fill}.jk .nfl{position:absolute;inset:5px;width:auto;height:auto;margin:0;opacity:.2}.jk .lo .nfl{opacity:1;inset:6px;filter:drop-shadow(0 0 1px #fff)}
 .jk.fin{opacity:.45}.jk:hover>i,.jk:focus-visible>i,.jk.open>i{transform:scale(1.14)}.jk:focus-visible>i{outline:2px solid var(--ink)}
 .board:has(.blb){align-items:stretch}.board .blb{margin-top:auto}@media (max-width:760px){.dist h2 small{display:block;margin:4px 0 0}}
 .blb{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:36px;box-sizing:border-box;font:700 13px/1 var(--body);padding:0 12px 0 10px;border-radius:9px;border:0;background:#2B3B60;color:var(--chalk);cursor:pointer;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #050B1C;transition:transform .08s,background .15s;-webkit-tap-highlight-color:transparent}
@@ -2832,10 +2832,10 @@ class Site:
     def left_ring(s_, w, r):
         """That time as a donut out of a full lineup's, with the minutes in the middle. It empties as the games are played."""
         n = sum(s_.left_min(w, r)); v = n / (60 * len(s_.s.L["lineup"])) * 100
-        arc = f'<circle class="lv" cx="40" cy="40" r="33" pathLength="100" stroke-dasharray="{v:.2f} {100 - v:.2f}"/>' if v > 0 else ""
-        return f'<span class="lrg"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="33"/>{arc}</svg><b>{n:.0f}</b></span>'
+        arc = f'<circle class="lv" cx="40" cy="40" r="35" pathLength="100" stroke-dasharray="{v:.2f} {100 - v:.2f}"/>' if v > 0 else ""
+        return f'<span class="lrg"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="35"/>{arc}</svg><b>{n:.0f}</b></span>'
     def left_strip(s_, w, a, b):
-        """Matchup page, the top of the lineups table: a row with each side's minutes left as a donut, then a row that opens to the starters still to finish, by time slot.
+        """Matchup page, the top of the lineups table: one row built like a starter's, with each side's players and minutes left. Tap it for who they are, by time slot.
         Each is his number in team colors, the logo faint behind it, inside a ring that empties with his game clock, like the donuts; hover or tap one for who he is. Starts closed. Gone once every starter is done."""
         from zoneinfo import ZoneInfo
         s = s_.s; L_ = {r: s_.to_play(w, r) for r in (a, b)}
@@ -2865,13 +2865,16 @@ class Site:
             tip = f'<a href="#/{"player" if i.isdigit() else "nfl"}/{i}">{E(nm_)}</a><small>{E(s_.posd(i))}, {tm} {opp}</small><b>{v}</b>' + (f"<em>{clock(e)}</em>" if on_ or e >= 1 else "")
             return (f'<span class="jk{" on" if on_ else " fin" if e >= 1 else ""}" style="--e:{(1 - e) * 100:.1f}%;--j:{c[0]};--n:{c[1]};--t:{c[3] if len(c) > 3 else c[2] if c[2].lower() != c[1].lower() else "#000000" if c[1].lower() == "#ffffff" else "rgba(0,0,0,.55)"}" tabindex="0" role="button" aria-label="{E(nm_)}, {E(s_.posd(i))}, {v}" data-tip="{E(tip)}">'
                     f'<i{"" if no else ' class="lo"'}><i class="nfl N{tm}"></i>{f'<b>{E(no)}</b>' if no else ""}</i></span>')
-        rows = ""; none = '<small>None</small>'
+        rows = ""; none = ''
         for k in open_:
             X = {r: order([x for x in ps_[r] if x[0] == k]) for r in ps_}; on_ = any(x[5] for r in X for x in X[r])
             rows += (f'<div class="ln"><div class="cka{" many" if len(X[a]) > 3 else ""}">{"".join(face(a, x) for x in reversed(X[a])) or none}</div><div class="slot{" on" if on_ else ""}">{"In play" if on_ else when(k)}</div>'
                      f'<div class="ckb{" many" if len(X[b]) > 3 else ""}">{"".join(face(b, x) for x in X[b]) or none}</div></div>')
-        return (f'<div class="lft"><div class="ln lfm"><div>{s_.left_ring(w, a)}</div><div class="slot">Min<br>left</div><div>{s_.left_ring(w, b)}</div></div>'
-                f'<details><summary>Still to play</summary>{rows}</details></div>')
+        def who(r):
+            n, on_ = len(L_[r]), sum(1 for x in L_[r] if x[1])
+            return f'<div class="who"><b>{f"{n} left" if n else "Done"}</b>{f"<small>{on_} in play</small>" if on_ else ""}</div>'
+        return (f'<details class="lft"><summary aria-label="Still to play"><div class="ln"><div class="pl">{who(a)}{s_.left_ring(w, a)}</div><div class="slot"><span>Min<br>left</span></div>'
+                f'<div class="pl right">{who(b)}{s_.left_ring(w, b)}</div></div></summary><div class="lfd">{rows}</div></details>')
 
     @shows_sleeper
     def faceoff(s_, w, a, b, pre):
@@ -9443,7 +9446,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('button.blb'); if(!b) return; var g=b.closest('.gpb'); if(!g) return;
     var X=[].slice.call(g.querySelectorAll('.vx')); if(!g._v){ g._v='00'; g._v0={}; X.forEach(function(x){ g._v0[x.getAttribute('data-x')]=x.innerHTML; }); }
     var k=+b.getAttribute('data-k'), v=g._v.split(''); v[k]=v[k]==='1'?'0':'1'; v=v.join(''); var t=v==='00'?null:g.querySelector('template.vt[data-v="'+v+'"]'); if(v!=='00'&&!t) return; g._v=v;
-    X.forEach(function(x){ var n=x.getAttribute('data-x'), s=t&&t.content.querySelector('[data-x="'+n+'"]'); var o=x.querySelector('.lft details'), op=o&&o.open; x.innerHTML=t?s.innerHTML:g._v0[n]; o=x.querySelector('.lft details'); if(o) o.open=!!op; fixLinks(x); });
+    X.forEach(function(x){ var n=x.getAttribute('data-x'), s=t&&t.content.querySelector('[data-x="'+n+'"]'); var o=x.querySelector('details.lft'), op=o&&o.open; x.innerHTML=t?s.innerHTML:g._v0[n]; o=x.querySelector('details.lft'); if(o) o.open=!!op; fixLinks(x); });
     var nb=g.querySelector('button.blb[data-k="'+k+'"]'); if(nb) nb.focus({preventScroll:true}); });
   // the small bubble over a player in the minutes-left rows: hover on a computer, tap on a phone
   var jt=document.createElement('div'); jt.className='jktip'; jt.hidden=true; jt.setAttribute('role','tooltip'); document.body.appendChild(jt); var jo=null, jh=0;
