@@ -2867,8 +2867,10 @@ class Site:
             return (f'<span class="jk{" on" if on_ else " fin" if e >= 1 else ""}" style="--e:{(1 - e) * 100:.1f}%;--j:{c[0]};--n:{c[1]};--t:{c[3] if len(c) > 3 else c[2] if c[2].lower() != c[1].lower() else "#000000" if c[1].lower() == "#ffffff" else "rgba(0,0,0,.55)"}" tabindex="0" role="button" aria-label="{E(nm_)}, {E(s_.posd(i))}, {v}" data-tip="{E(tip)}">'
                     f'<i{"" if no else ' class="lo"'}><i class="nfl N{tm}"></i>{f'<b>{E(no)}</b>' if no else ""}</i></span>')
         rows = ""; none = ''
-        for k in open_:
-            X = {r: order([x for x in ps_[r] if x[0] == k]) for r in ps_}; on_ = any(x[5] for r in X for x in X[r])
+        live_ = {x[0] for r in ps_ for x in ps_[r] if x[5]}          # every slot with a game going shares one "In play" row, still in order of NFL game and team
+        for k in ([None] if live_ else []) + [k for k in open_ if any(x[0] == k and not x[5] and x[4] < 1 for r in ps_ for x in ps_[r])]:
+            on_ = k is None
+            X = {r: order([x for x in ps_[r] if (x[5] or (x[4] >= 1 and x[0] in live_) if on_ else x[0] == k and not x[5] and (x[4] < 1 or k not in live_))]) for r in ps_}
             rows += (f'<div class="ln"><div class="cka{" many" if len(X[a]) > 3 else ""}">{"".join(face(a, x) for x in reversed(X[a])) or none}</div><div class="slot{" on" if on_ else ""}">{"In play" if on_ else when(k)}</div>'
                      f'<div class="ckb{" many" if len(X[b]) > 3 else ""}">{"".join(face(b, x) for x in X[b]) or none}</div></div>')
         def who(r):
