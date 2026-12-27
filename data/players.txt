@@ -1211,7 +1211,7 @@
 8800|Malik Davis|RB|DAL|IR|4|
 8818|Obinna Eze|T|CLE||4|
 8821|Adedayo Odeleye|DE|DAL||4|
-8822|Ryan Van Demark|OL|MIN||4|
+8822|Ryan Van Demark|OL|MIN|Questionable|4|
 8838|Isaiah Pola-Mao|DB|LV||4|
 8849|Tanner Conner|TE|NE|Out|4|
 8850|Ben Stille|DT|||4|
