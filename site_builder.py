@@ -122,9 +122,8 @@ a.gb:hover{border-color:rgba(238,242,248,.4)}
 .gbts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gbtm{display:flex;align-items:center;gap:9px;min-width:0}.gbtm.b{flex-direction:row-reverse;text-align:right}
 .gbtm .im{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}.gbtm .im{box-shadow:0 0 0 2px rgba(238,242,248,.3)}
 .gbn{min-width:0}.gbn b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:800 19px/1.12 var(--disp);white-space:normal!important}.gbtm.b .gbn b{text-align:right}.gbn small{display:block;white-space:nowrap;font-size:12px;color:#B8C2D6;margin-top:3px}.gbl{position:relative;flex:none;display:flex}.gsd{position:absolute;bottom:-5px;right:-4px;min-width:23px;height:23px;padding:0 4px;box-sizing:border-box;border-radius:12px;background:var(--chalk);color:#0B1A3A;font:900 16px/23px var(--disp);text-align:center;box-shadow:0 0 0 2px #12203F}.gbtm.b .gsd{right:auto;left:-4px}.gbtm{gap:10px}
-.gbs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:10px 0 11px}.gbs>b{font:900 46px/.95 var(--disp);font-variant-numeric:tabular-nums}.gbs>b:last-child{text-align:right}.gbs .dn{color:#7C89A5}
+.gbs{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:8px;margin:10px 0 11px}.gbs>b{font:900 46px/.95 var(--disp);font-variant-numeric:tabular-nums}.gbs>b:last-child{text-align:right}.gbs .dn{font-size:33px;font-weight:700}.gbs.fin{align-items:center}.gbs.fin .dn{font-size:46px;font-weight:900;color:#7C89A5}
 .gbm{text-align:center;color:#B8C2D6}.gbm b{display:flex;align-items:center;justify-content:center;gap:6px;font:800 16px/1 var(--disp);color:var(--chalk)}.gbm small{font-size:12px}
-.gbm i{border:6px solid transparent;border-block-width:5px}.gbm .la{border-right-color:var(--chalk);border-left:0}.gbm .lb{border-left-color:var(--chalk);border-right:0;order:2}
 .gbb{display:flex;gap:3px;height:9px}.gbb i{border-radius:5px 2px 2px 5px;background:#64718F}.gbb i+i{flex:1;border-radius:2px 5px 5px 2px}.gb.fa .gbb i:first-child,.gb.fb .gbb i+i{background:var(--flag)}
 .gbr{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px}.gbr b{font:700 15px/1.45 var(--disp);font-variant-numeric:tabular-nums}.gbr b:last-child{text-align:right}.gbr small{font-size:12px;color:#B8C2D6}
 .gbr.w{margin-top:5px}.gbr.w b{font:800 17px/1.1 var(--disp);opacity:.75}.gbr.w .up{font-size:25px;opacity:1}.gbr.w .up{color:var(--flag)}
@@ -610,13 +609,14 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .fleft{white-space:nowrap}.lbr{display:flex;height:6px;overflow:hidden;background:var(--rule)}.lbr i{display:block;height:100%}.lbr .yt{background:var(--turf)}.lbr .on{background:var(--flag)}
 .gleft{display:block;font:500 12px/1.3 var(--body);color:var(--mute)}.sleft{white-space:nowrap}.onow{color:var(--flag)}.sleft .onow,.gleft .onow{color:#A8860F}
 @media (max-width:760px){.fleft,.sleft{display:block;margin-top:3px}.fm:has(.fleft) .ksep,small:has(.sleft) .ksep{display:none}}
-.lft .lu .ln{grid-template-columns:minmax(0,1fr) 80px minmax(0,1fr)}.lft .lu .slot{font-size:16px;white-space:nowrap;text-align:center}.lft .lu .slot.on{color:var(--flag)}.lft .cka,.lft .ckb{padding:7px 10px;align-items:center;align-content:center;min-height:50px;box-sizing:border-box}.lft small{font-size:12.5px;color:var(--mute);padding:0 6px}
-.lfm>div:not(.slot){display:flex;align-items:center;gap:10px;padding:9px 0 9px 12px}.lfm>div:last-child{padding:9px 12px 9px 0!important}.lfm b{font:800 22px/1 var(--disp);font-variant-numeric:tabular-nums}.lfm .lbr{flex:1}.lfm>div:first-child .lbr{flex-direction:row-reverse}
-.cka,.ckb{display:flex;flex-wrap:wrap;gap:4px;min-width:0;--sz:36px}.many{--sz:30px}.many .jk b{font-size:19px;-webkit-text-stroke-width:1.25px}.cka{justify-content:flex-end}
+.lft summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.lft summary::-webkit-details-marker{display:none}.lft summary h2{display:flex;align-items:center;gap:12px}.lft summary h2::after{content:"";width:9px;height:9px;border:solid var(--mute);border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .15s}.lft details[open] summary h2::after{transform:translateY(2px) rotate(225deg)}
+.lft details>.lu{border-top:0}.lft .lu .ln{grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr)}.lft .lu .slot{font-size:14.5px;white-space:nowrap;text-align:center}.lft .lu .slot.on{color:var(--flag)}.lft .cka,.lft .ckb{padding:4px 8px;align-items:center;align-content:center;min-height:37px;box-sizing:border-box}.lft small{font-size:12px;color:var(--mute);padding:0 6px}
+.lfm>div:not(.slot){display:flex;align-items:center;gap:10px;padding:8px 0 8px 12px}.lfm>div:last-child{padding:8px 12px 8px 0!important}.lfm b{font:800 20px/1 var(--disp);font-variant-numeric:tabular-nums}.lfm .lbr{flex:1}.lfm>div:first-child .lbr{flex-direction:row-reverse}
+.cka,.ckb{display:flex;flex-wrap:wrap;gap:4px;min-width:0;--sz:29px}.cka{justify-content:flex-end}
 .jk{flex:none;display:flex;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .jk>i{flex:none;position:relative;width:var(--sz);height:var(--sz);border-radius:50%;display:grid;place-items:center;overflow:hidden;font-style:normal;transition:transform .15s;background:repeating-conic-gradient(var(--paper) 0 2.5%,transparent 2.5% 25%),conic-gradient(var(--flag) var(--e),#C3CAD6 0)}
-.jk>i::before{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--j);box-shadow:0 0 0 1.5px var(--paper)}
-.jk b{position:relative;font:900 23px/1 var(--disp);color:var(--n);-webkit-text-stroke:1.5px var(--t);paint-order:stroke fill}.jk .nfl{position:absolute;inset:5px;width:auto;height:auto;margin:0;opacity:.2}.jk .lo .nfl{opacity:1;inset:8px;filter:drop-shadow(0 0 1px #fff)}
+.jk>i::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--j);box-shadow:0 0 0 1.5px var(--paper)}
+.jk b{position:relative;font:900 18.5px/1 var(--disp);color:var(--n);-webkit-text-stroke:1.25px var(--t);paint-order:stroke fill}.jk .nfl{position:absolute;inset:5px;width:auto;height:auto;margin:0;opacity:.2}.jk .lo .nfl{opacity:1;inset:6px;filter:drop-shadow(0 0 1px #fff)}
 .jk.fin{opacity:.45}.jk:hover>i,.jk:focus-visible>i,.jk.open>i{transform:scale(1.14)}.jk:focus-visible>i{outline:2px solid var(--ink)}
 .board:has(.blb){align-items:stretch}.board .blb{margin-top:auto}@media (max-width:760px){.dist h2 small{display:block;margin:4px 0 0}}
 .blb{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:36px;box-sizing:border-box;font:700 13px/1 var(--body);padding:0 12px 0 10px;border-radius:9px;border:0;background:#2B3B60;color:var(--chalk);cursor:pointer;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #050B1C;transition:transform .08s,background .15s;-webkit-tap-highlight-color:transparent}
@@ -2835,7 +2835,7 @@ class Site:
         return f'<div class="lbr" aria-hidden="true"><i class="on" style="width:{on_ / full * 100:.2f}%"></i><i class="yt" style="width:{yt / full * 100:.2f}%"></i></div>'
     def left_strip(s_, w, a, b):
         """Matchup page, its own table above the lineups and built like them: each side's minutes left as a bar growing out from the middle, then the starters still to finish, by time slot.
-        Each is his number in team colors, the logo faint behind it, inside a ring that fills with his game clock; hover or tap one for who he is. Gone once every starter is done."""
+        Each is his number in team colors, the logo faint behind it, inside a ring that fills with his game clock; hover or tap one for who he is. Starts closed on the minutes row; tap to open the time slots. Gone once every starter is done."""
         from zoneinfo import ZoneInfo
         s = s_.s; L_ = {r: s_.to_play(w, r) for r in (a, b)}
         if not any(L_.values()): return ""
@@ -2870,13 +2870,13 @@ class Site:
             rows += (f'<div class="ln"><div class="cka{" many" if len(X[a]) > 3 else ""}">{"".join(face(a, x) for x in reversed(X[a])) or none}</div><div class="slot{" on" if on_ else ""}">{"In play" if on_ else when(k)}</div>'
                      f'<div class="ckb{" many" if len(X[b]) > 3 else ""}">{"".join(face(b, x) for x in X[b]) or none}</div></div>')
         mins = lambda r: f"{round(sum(s_.left_min(w, r)))}"
-        return (f'<section class="lft"><h2>Still to play</h2><div class="lu"><div class="ln lfm"><div><b>{mins(a)}</b>{s_.left_bar(w, a)}</div><div class="slot">Min left</div>'
-                f'<div>{s_.left_bar(w, b)}<b>{mins(b)}</b></div></div>{rows}</div></section>')
+        return (f'<section class="lft"><details><summary><h2>Still to play</h2><div class="lu"><div class="ln lfm"><div><b>{mins(a)}</b>{s_.left_bar(w, a)}</div><div class="slot">Min left</div>'
+                f'<div>{s_.left_bar(w, b)}<b>{mins(b)}</b></div></div></div></summary><div class="lu">{rows}</div></details></section>')
 
     @shows_sleeper
     def faceoff(s_, w, a, b, pre):
         """Home page scoreboard: one card per game, one half per team. Gold has one meaning, on the whole side: favored to win (once it's final, the winner).
-        The score shows who's ahead right now: bright, with the arrow pointing at it, and the other one dimmed."""
+        The score shows who's ahead right now: the bigger number. Only a final score dims the loser."""
         a, b = s_.by_seed(w, a, b)
         A, B = s_.upcoming(w, a), s_.upcoming(w, b); pa = s_.win_p(A, B); live = s_.wk_live(w)
         sa, sb = (s_.now_pts(w, a), s_.now_pts(w, b)) if live else (A[0], B[0]); d_ = round(sa - sb, 2)
@@ -2886,8 +2886,7 @@ class Site:
             sd_ = s_.seed_of(r, w)
             return (f'<span class="gbtm {cls}"><span class="gbl">{s_.logo(r, pre, "")}{f'<span class="gsd">{sd_}</span>' if sd_ else ""}</span><span class="gbn"><b>{E(s_.TN(r))}</b>'
                     f'<small>{E(s_.M[r])}, {s_.rec_at(r, w - 1)}</small></span></span>')
-        lead = "" if not live or not d_ else f'<i class="{"la" if d_ > 0 else "lb"}" aria-hidden="true"></i>{fp(abs(d_))}'
-        mid = f'<span class="gbm">{f"<b>{lead}</b><small>{"won by" if over else "lead"}</small>" if lead else "<small>tied</small>" if live else "<small>projected</small>"}</span>'
+        mid = f'<span class="gbm">{f"<b>{fp(abs(d_))}</b><small>won by</small>" if over and d_ else "<small>tied</small>" if live and not d_ else "" if live else "<small>projected</small>"}</span>'
         row = lambda va, k, vb, cls="": f'<span class="gbr {cls}"><b>{va}</b><small>{k}</small><b>{vb}</b></span>'
         rows = ""
         if live and not over:
@@ -2903,7 +2902,7 @@ class Site:
         cl = lambda x: "up" if x > 0 else "dn" if x < 0 else ""
         return (f'<a class="gb{" fa" if pa > 0.5 else " fb" if pa < 0.5 else ""}" href="{s_.gurl(w, a, b, pre)}" aria-label="{E(s_.TN(a))} vs {E(s_.TN(b))}">'
                 f'{f'<span class="gbh">{head}</span>' if head else ""}<span class="gbts">{team(a, "a")}{team(b, "b")}</span>'
-                f'<span class="gbs"><b class="{cl(d_)}">{num(sa)}</b>{mid}<b class="{cl(-d_)}">{num(sb)}</b></span>'
+                f'<span class="gbs{" fin" if over else ""}"><b class="{cl(d_)}">{num(sa)}</b>{mid}<b class="{cl(-d_)}">{num(sb)}</b></span>'
                 + ('' if over else
                 f'<span class="gbp"><span class="gbb"><i style="width:{pa * 100:.1f}%"></i><i></i></span>'
                 f'<span class="gbr w"><b class="pa {cl(round(pa - 0.5, 4))}">{pct(pa)}</b><small>to win</small><b class="pb {cl(round(0.5 - pa, 4))}">{pct(1 - pa)}</b></span></span>')
@@ -9443,7 +9442,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('button.blb'); if(!b) return; var g=b.closest('.gpb'); if(!g) return;
     var X=[].slice.call(g.querySelectorAll('.vx')); if(!g._v){ g._v='00'; g._v0={}; X.forEach(function(x){ g._v0[x.getAttribute('data-x')]=x.innerHTML; }); }
     var k=+b.getAttribute('data-k'), v=g._v.split(''); v[k]=v[k]==='1'?'0':'1'; v=v.join(''); var t=v==='00'?null:g.querySelector('template.vt[data-v="'+v+'"]'); if(v!=='00'&&!t) return; g._v=v;
-    X.forEach(function(x){ var n=x.getAttribute('data-x'), s=t&&t.content.querySelector('[data-x="'+n+'"]'); x.innerHTML=t?s.innerHTML:g._v0[n]; fixLinks(x); });
+    X.forEach(function(x){ var n=x.getAttribute('data-x'), s=t&&t.content.querySelector('[data-x="'+n+'"]'); var o=x.querySelector('.lft details'), op=o&&o.open; x.innerHTML=t?s.innerHTML:g._v0[n]; o=x.querySelector('.lft details'); if(o) o.open=!!op; fixLinks(x); });
     var nb=g.querySelector('button.blb[data-k="'+k+'"]'); if(nb) nb.focus({preventScroll:true}); });
   // the small bubble over a player in the minutes-left rows: hover on a computer, tap on a phone
   var jt=document.createElement('div'); jt.className='jktip'; jt.hidden=true; jt.setAttribute('role','tooltip'); document.body.appendChild(jt); var jo=null, jh=0;
