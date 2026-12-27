@@ -617,8 +617,10 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .ck{position:relative;flex:none;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:repeating-conic-gradient(#17233F 0 3%,transparent 3% 25%),conic-gradient(var(--flag) var(--e),rgba(238,242,248,.28) 0)}
 .ck::before{content:"";position:absolute;inset:3px;border-radius:50%;background:#F4F6FA;box-shadow:0 0 0 1px #17233F}.ck .nfl{position:relative;width:17px;height:17px;margin:0}
 .ck.fin{opacity:.5;background:#8FA0BC}
-.tsg{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);gap:8px;padding:5px 0;align-items:center}.tsg:last-child{padding-bottom:11px}.tsg>div>span{display:block}.tsg>div:first-child{text-align:right}
-.tsg small{color:#B8C2D6;font-size:12px}.tsm{text-align:center;font:700 14px/1.2 var(--disp);color:#D5DCE9}.tsm small{display:block;font:500 11.5px/1.3 var(--body)}
+.tkn{font-size:12px;line-height:1;color:#8E9AB3;border:1px solid rgba(238,242,248,.16);border-radius:999px;padding:4px 9px}
+.tsg{padding:2px 0 8px}.tsm{text-align:center;font:500 12px/1.4 var(--body);color:#8E9AB3}.tsm small{font-size:12px;margin-left:6px}
+.tst{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:8px;align-items:center;padding:2px 0}.tst>.nfl{width:22px;height:22px;margin:0 auto;padding:3px;box-sizing:border-box;background-origin:content-box;background-color:#F4F6FA;border-radius:50%}
+.tsp{display:flex;justify-content:flex-end;gap:8px;line-height:1.6}.tst>div:last-child .tsp{flex-direction:row-reverse}.tsp a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tsp b,.tsp i{flex:none;font-style:normal;font-variant-numeric:tabular-nums;min-width:28px;text-align:right}.tst>div:last-child .tsp>:last-child{text-align:left}.tsp i{color:#B8C2D6}
 .fproj{display:block;font:600 13px/1 var(--body);color:#B8C2D6;margin-top:6px;white-space:nowrap}
 .livedot{display:inline-flex;align-items:center;gap:7px;font:800 16px/1 var(--disp);letter-spacing:.04em;color:var(--ink);background:var(--flag);padding:5px 9px;border-radius:3px;vertical-align:middle}
 .livedot::before{content:"";width:8px;height:8px;border-radius:50%;background:#C0392B}
@@ -2812,20 +2814,25 @@ class Site:
             m_ = e * 60; q_ = min(3, int(m_ // 15))
             return "Final" if e >= 1 else "Halftime" if m_ == 30 else "Ending" if m_ >= 59 else ("1st", "2nd", "3rd", "4th")[q_] + f", {max(1, round(15 * (q_ + 1) - m_))} min"
         def tok(x): return f'<i class="ck{" on" if x[5] else " fin" if x[4] >= 1 else ""}" style="--e:{x[4] * 100:.1f}%" title="{E(s_.short_nm(x[2]))}"><i class="nfl N{x[3]}"></i></i>'
+        def pts_(r, x): return (s_.live_of(w, r) or {}).get("played", {}).get(x[2], 0.0) if x[5] or x[4] >= 1 else s_.proj(x[2], w)[0]
+        def order(r, X): return sorted(X, key=lambda x: (x[1][:3], x[3] != x[1][1], -s_.proj(x[2], w)[0], s_.short_nm(x[2])))          # by NFL game, away team then home team, best projection first
         def who(r, x):
-            pt = f"<b>{fp((s_.live_of(w, r) or {}).get('played', {}).get(x[2], 0.0))}</b>" if x[5] or x[4] >= 1 else f"<small>proj {s_.proj(x[2], w)[0]:.1f}</small>"
-            return f'<span><a class="pn" href="{"player" if x[2].isdigit() else "nfl"}/{x[2]}.html">{E(s_.short_nm(x[2]))}</a> {pt}</span>'
+            v = f"<b>{fp(pts_(r, x))}</b>" if x[5] or x[4] >= 1 else f"<i>{pts_(r, x):.1f}</i>"
+            return f'<span class="tsp"><a class="pn" href="{"player" if x[2].isdigit() else "nfl"}/{x[2]}.html">{E(s_.short_nm(x[2]))}</a>{v}</span>'
         rows = ""
         for k in sorted({slot(x) for r in ps_ for x in ps_[r]}):
-            X = {r: [x for x in ps_[r] if slot(x) == k] for r in ps_}; on_ = any(x[5] for r in X for x in X[r])
-            gs = sorted({x[1][:3] for r in X for x in X[r]}); g_ = ""
-            for g in gs:
+            X = {r: order(r, [x for x in ps_[r] if slot(x) == k]) for r in ps_}; on_ = any(x[5] for r in X for x in X[r]); g_ = ""
+            for g in sorted({x[1][:3] for r in X for x in X[r]}):          # one block per NFL game, one line per NFL team in it
                 Y = {r: [x for x in X[r] if x[1][:3] == g] for r in X}; x0 = (Y[a] or Y[b])[0]; at = "vs" if len(x0[1]) > 4 and x0[1][4] else "at"
                 st = f'<small class="{"on" if x0[5] else ""}">{clock(x0[4])}</small>' if x0[5] or x0[4] >= 1 else ""
-                g_ += f'<div class="tsg"><div>{"".join(who(a, x) for x in Y[a])}</div><div class="tsm">{g[1]} {at} {g[2]}{st}</div><div>{"".join(who(b, x) for x in Y[b])}</div></div>'
-            sm = lambda r: f"{s_.M[r]} {len(X[r])}"
-            rows += (f'<details class="tsl" name="clk{w}-{a}-{b}"><summary aria-label="{when(k)}: {E(sm(a))}, {E(sm(b))}"><span class="tka">{"".join(tok(x) for x in reversed(X[a]))}</span>'
-                     f'<span class="tsw{" on" if on_ else ""}">{"In play" if on_ else when(k)}</span><span class="tkb">{"".join(tok(x) for x in X[b])}</span></summary>{g_}</details>')
+                g_ += f'<div class="tsg"><div class="tsm">{g[1]} {at} {g[2]}{st}</div>'
+                for tm in g[1:3]:
+                    Z = {r: "".join(who(r, x) for x in Y[r] if x[3] == tm) for r in Y}
+                    if any(Z.values()): g_ += f'<div class="tst"><div>{Z[a]}</div><i class="nfl N{tm}" role="img" aria-label="{tm}"></i><div>{Z[b]}</div></div>'
+                g_ += "</div>"
+            sm = lambda r: f"{s_.M[r]} {len(X[r])}"; none = '<span class="tkn">None</span>'
+            rows += (f'<details class="tsl" name="clk{w}-{a}-{b}"><summary aria-label="{when(k)}: {E(sm(a))}, {E(sm(b))}"><span class="tka">{"".join(tok(x) for x in reversed(X[a])) or none}</span>'
+                     f'<span class="tsw{" on" if on_ else ""}">{"In play" if on_ else when(k)}</span><span class="tkb">{"".join(tok(x) for x in X[b]) or none}</span></summary>{g_}</details>')
         mins = lambda r: f"{round(sum(s_.left_min(w, r)))}"
         return (f'<details class="lft"><summary><span>{mins(a)}<small> min</small></span><b>Left on the clock</b><span>{mins(b)}<small> min</small></span></summary>'
                 f'<div class="lfb"><div class="lbs">{s_.left_bar(w, a)}{s_.left_bar(w, b)}</div>{rows}</div></details>')
