@@ -132,7 +132,7 @@ a.gb:hover{border-color:rgba(238,242,248,.4)}
 .one .gbp{display:grid;grid-template-columns:104px 1fr 104px;align-items:center;gap:12px;margin-top:9px}.one .gbb{grid-area:1/2}.one .gbr.w{display:contents}.one .gbr.w small{display:none}.one .gbr.w b{font-size:19px;white-space:nowrap}.one .gbr.w b::after{content:" to win";font:500 12px/1 var(--body);color:#B8C2D6}.one .gbr.w .pa{grid-area:1/1}.one .gbr.w .pb{grid-area:1/3}
 .one .gbx{display:flex;justify-content:center;flex-wrap:wrap;gap:0 46px;border:0;margin-top:5px;padding:0}.one .gbx .gbr{display:flex;gap:9px}.one .gbw{display:none}}
 @media (max-width:385px){.gbtm .im{width:34px;height:34px}.gbtm{gap:10px}.gbn b{font-size:17px}.gbn small{font-size:11.5px}.gbts{gap:8px}}
-.gbx{display:block;border-top:1px solid rgba(238,242,248,.13);margin-top:9px;padding-top:7px}.gbr.on small::before,.gbw .on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#E5534B;margin-right:5px;vertical-align:1px}
+.gbx{display:block;border-top:1px solid rgba(238,242,248,.13);margin-top:9px;padding-top:7px}.gbw .on{color:#fff;font-weight:700}
 .gbw{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:12.5px;line-height:1.4;margin-top:3px;color:#D5DCE9}.gbw>span>span{display:block}.gbw>span:last-child{text-align:right}
 a.fo{display:grid;grid-template-columns:1fr minmax(170px,220px) 1fr;align-items:center;gap:24px;padding:18px 0;border-bottom:2px solid var(--yard);text-decoration:none;color:var(--chalk)}
 a.fo:hover .fn{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
