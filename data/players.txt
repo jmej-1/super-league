@@ -424,7 +424,7 @@
 5330|Dorance Armstrong|DE|WAS||8|
 5332|Foyesade Oluokun|LB|JAX||8|
 5333|Jalyn Holmes|DE|TEN||8|
-5341|Taron Johnson|CB|LV||8|
+5341|Taron Johnson|CB|LV|Questionable|8|
 5346|Zaire Franklin|LB|GB||8|
 5351|Da'Shawn Hand|DT|ATL|IR|8|
 5361|Avonte Maddox|CB|DET|IR|8|
@@ -1049,7 +1049,7 @@
 8306|John Ridgeway III|DL|NO||4|
 8308|Derek Stingley Jr.|DB|HOU||4|
 8309|Damone Clark|LB|DET|IR|4|
-8310|Cor'Dale Flott|DB|TEN||4|
+8310|Cor'Dale Flott|DB|TEN|Questionable|4|
 8311|Terrel Bernard|LB|BUF||4|
 8314|Jalen Pitre|DB|HOU||4|
 8316|Micheal Clemons|DL|IND||4|
