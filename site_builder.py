@@ -591,6 +591,8 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .lft .lr{display:grid;grid-template-columns:minmax(0,1fr) 74px minmax(0,1fr);gap:8px;align-items:baseline;padding:3px 0}
 .lft .lr>div:last-child{text-align:right}.lft .pn{white-space:nowrap}
 .lft .lr>b{text-align:center;font-weight:500;color:#8FA0BC;white-space:nowrap}.lft .lr>b.lnow{color:var(--flag);font-weight:700}
+.lft .lr.lh{grid-template-columns:auto auto;justify-content:space-between}
+@media (max-width:760px){.fleft,.sleft{display:block;margin-top:3px}.fm:has(.fleft) .ksep,small:has(.sleft) .ksep{display:none}}
 .lft .lh{font:800 17px/1.2 var(--disp);padding-bottom:6px}
 .fproj{display:block;font:600 13px/1 var(--body);color:#B8C2D6;margin-top:6px;white-space:nowrap}
 .livedot{display:inline-flex;align-items:center;gap:7px;font:800 16px/1 var(--disp);letter-spacing:.04em;color:var(--ink);background:var(--flag);padding:5px 9px;border-radius:3px;vertical-align:middle}
@@ -2743,9 +2745,9 @@ class Site:
             out_.append((g[0], on_, i, tm))
         return sorted(out_, key=lambda x: (not x[1], x[0]))
     def left_txt(s_, w, r):
-        """'7 left', with '1 playing' first when a starter's game is on."""
+        """'1 in play, 4 yet to play': in play is a starter whose NFL game is on, yet to play is one whose game hasn't kicked off."""
         tp = s_.to_play(w, r); on_ = sum(1 for x in tp if x[1]); n_ = len(tp) - on_
-        return (f'<span class="onow">{on_} playing</span>, ' if on_ else "") + f"{n_} left"
+        return ", ".join(([f'<span class="onow">{on_} in play</span>'] if on_ else []) + ([f"{n_} yet to play"] if n_ else [])) or "All played"
     def left_strip(s_, w, a, b):
         """Matchup page: who's left on each side, one line per kickoff time. Gone once every starter is done."""
         from zoneinfo import ZoneInfo
@@ -2753,7 +2755,7 @@ class Site:
         ks = sorted({(not x[1], "" if x[1] else x[0]) for r in L_ for x in L_[r]})
         if not ks: return ""
         def lab(k):
-            if not k[0]: return '<b class="lnow">Now</b>'
+            if not k[0]: return '<b class="lnow">In play</b>'
             d_ = datetime.datetime.strptime(k[1], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc).astimezone(ZoneInfo("America/New_York"))
             return f"<b>{d_:%a} {d_:%-I:%M}</b>"
         def nm(i):
@@ -2761,7 +2763,7 @@ class Site:
             p_ = s_.s.nm(i).replace(" (R)", "").split(); p_ = p_[:-1] if len(p_) > 2 and p_[-1].strip(".") in ("Jr", "Sr", "II", "III", "IV", "V") else p_
             return " ".join(p_[1:]) or p_[0]
         def cell(r, k): return ", ".join(f'<a class="pn" href="{"player" if i.isdigit() else "nfl"}/{i}.html">{E(nm(i))}</a>' for kk, on_, i, tm in L_[r] if (not on_, "" if on_ else kk) == k)
-        return (f'<div class="lft"><div class="lr lh"><div>{s_.left_txt(w, a)}</div><span></span><div>{s_.left_txt(w, b)}</div></div>'
+        return (f'<div class="lft"><div class="lr lh"><div>{s_.left_txt(w, a)}</div><div>{s_.left_txt(w, b)}</div></div>'
                 + "".join(f'<div class="lr"><div>{cell(a, k)}</div>{lab(k)}<div>{cell(b, k)}</div></div>' for k in ks) + "</div>")
 
     def faceoff(s_, w, a, b, pre):
