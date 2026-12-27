@@ -586,14 +586,15 @@ a.prow{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:cen
 a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-decoration:underline}
 .prow .pp{font:800 15px var(--disp);color:var(--chalk);background:var(--turf);text-align:center;padding:4px 0;border-radius:3px}
 .prow .pnm b{display:block} .prow .pnm small{color:var(--mute);font-size:13px} .prow .r{font:800 20px var(--disp)} .prow .r small{display:block;font:500 11px var(--body);color:var(--mute)}
-.fleft{color:var(--chalk);font-weight:600;white-space:nowrap}.gleft{display:block;font:500 12px/1.3 var(--body);color:var(--mute)}.sleft{color:var(--ink);font-weight:600;white-space:nowrap}.onow{color:var(--flag)}.sleft .onow,.gleft .onow{color:#A8860F}
+.fleft{white-space:nowrap}.lbr{display:flex;gap:2px;width:132px;margin-top:7px}.lbr i{flex:1;height:3px;border-radius:2px;background:rgba(238,242,248,.14)}.lbr .yt{background:#B8C2D6}.lbr .on{background:linear-gradient(90deg,var(--flag) var(--l),rgba(238,242,248,.14) var(--l))}@media (min-width:761px){.ft.b .lbr{margin-left:auto;flex-direction:row-reverse}.ft.b .lbr .on{background:linear-gradient(270deg,var(--flag) var(--l),rgba(238,242,248,.14) var(--l))}}@media (max-width:760px){.lbr{margin-bottom:9px}}
+.gleft{display:block;font:500 12px/1.3 var(--body);color:var(--mute)}.sleft{white-space:nowrap}.onow{color:var(--flag)}.sleft .onow,.gleft .onow{color:#A8860F}
 .lft{max-width:640px;margin:20px auto 0;border-top:1px solid rgba(238,242,248,.16);padding-top:10px;font-size:13px;line-height:1.35;color:var(--chalk)}
 .lft .lr{display:grid;grid-template-columns:minmax(0,1fr) 74px minmax(0,1fr);gap:8px;align-items:baseline;padding:3px 0}
 .lft .lr>div:last-child{text-align:right}.lft .pn{white-space:nowrap}
 .lft .lr>b{text-align:center;font-weight:500;color:#8FA0BC;white-space:nowrap}.lft .lr>b.lnow{color:var(--flag);font-weight:700}
 .lft .lr.lh{grid-template-columns:auto auto;justify-content:space-between}
 @media (max-width:760px){.fleft,.sleft{display:block;margin-top:3px}.fm:has(.fleft) .ksep,small:has(.sleft) .ksep{display:none}}
-.lft .lh{font:800 17px/1.2 var(--disp);padding-bottom:6px}
+.lft .lh{color:#B8C2D6;padding-bottom:5px}
 .fproj{display:block;font:600 13px/1 var(--body);color:#B8C2D6;margin-top:6px;white-space:nowrap}
 .livedot{display:inline-flex;align-items:center;gap:7px;font:800 16px/1 var(--disp);letter-spacing:.04em;color:var(--ink);background:var(--flag);padding:5px 9px;border-radius:3px;vertical-align:middle}
 .livedot::before{content:"";width:8px;height:8px;border-radius:50%;background:#C0392B}
@@ -2748,6 +2749,11 @@ class Site:
         """'1 in play, 4 yet to play': in play is a starter whose NFL game is on, yet to play is one whose game hasn't kicked off."""
         tp = s_.to_play(w, r); on_ = sum(1 for x in tp if x[1]); n_ = len(tp) - on_
         return ", ".join(([f'<span class="onow">{on_} in play</span>'] if on_ else []) + ([f"{n_} yet to play"] if n_ else [])) or "All played"
+    def left_bar(s_, w, r):
+        """Playing time left as a thin bar, one piece per lineup spot: gold is in play (it drains with the NFL game clock), light is yet to play, dim is used up."""
+        pr_ = (getattr(s_.s, "LIVE", None) or {}).get("prog") or {}; tp = s_.to_play(w, r); n_ = len(s_.s.L["lineup"])
+        seg = [f'<i class="on" style="--l:{max(0.0, 1 - pr_.get(x[3], 0.0)) * 100:.0f}%"></i>' if x[1] else '<i class="yt"></i>' for x in tp][:n_]
+        return f'<span class="lbr" aria-hidden="true" title="Playing time left, by starter">{"".join(seg)}{"<i></i>" * (n_ - len(seg))}</span>'
     def left_strip(s_, w, a, b):
         """Matchup page: who's left on each side, one line per kickoff time. Gone once every starter is done."""
         from zoneinfo import ZoneInfo
@@ -2775,7 +2781,7 @@ class Site:
             pj = f'<span class="fproj">Proj {mu:.1f}</span>' if live else '<span class="fproj">Projected</span>'
             sd_ = s_.seed_of(r, w)
             return (f'<div class="ft {cls}">{s_.logo(r, pre, "")}<span class="who"><span class="fn">{f'<span class="fseed">{sd_}</span>' if sd_ else ""}{E(s_.TN(r))}</span>'
-                    f'<span class="fm">{E(s_.M[r])}, {s_.rec_at(r, w - 1)}{f'<i class="ksep" aria-hidden="true"></i><span class="fleft">{s_.left_txt(w, r)}</span>' if live else ""}</span></span><span class="fp">{big}{pj}</span></div>')
+                    f'<span class="fm">{E(s_.M[r])}, {s_.rec_at(r, w - 1)}{f'<i class="ksep" aria-hidden="true"></i><span class="fleft">{s_.left_txt(w, r)}</span>' if live else ""}</span>{s_.left_bar(w, r) if live else ""}</span><span class="fp">{big}{pj}</span></div>')
         return (f'<a class="fo" href="{s_.gurl(w, a, b, pre)}" aria-label="{E(s_.TN(a))} vs {E(s_.TN(b))}, preview">{side(a, A[0], "a")}'
                 f'<span class="fmid">{(f'<span class="ftype">{E(s_.plab(w, a, b))}</span>') if w > s_.s.L["regular_season_weeks"] and getattr(s_, "plab", None) else ""}{s_.rope(a, b, pa, "to win")}</span>'
                 f'{side(b, B[0], "b")}{s_.sline(w, a, b).replace("class=\"sline\"", "class=\"sline fsl\"")}</a>')
