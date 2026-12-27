@@ -1079,7 +1079,7 @@ def apply_live(s, T, TEAM, proj):
     skw = T.get("skew") or {}
     def side(r, best=False, ban=()):
         """Team r's week with the lineup set in Sleeper, exactly as it stands (an empty spot, a bye or a ruled-out starter is worth 0), or, with best=True, the
-        highest projected lineup he could still have: every open spot refilled from his roster and the free agents. Starters whose NFL game has kicked off stay put."""
+        highest projected lineup he could still have: every open spot refilled from his own roster, with a free agent only where nobody he has can play it. Starters whose NFL game has kicked off stay put."""
         lu = LV["lu"][r]; t = TEAM[(w, r)]
         locked = 0.0; played = {}; slots = [None] * len(s.slots); open_ = []; part = 0.0; pvar = 0.0; rem_ = []
         prog = LV.get("prog", {}); inprog = set(); adds = []
@@ -1098,10 +1098,12 @@ def apply_live(s, T, TEAM, proj):
                     if i not in played and i not in ir and i not in ban and tm_of(i) not in LV["done"] and tm_of(i) not in prog]     # a bench player whose game has started is locked out
             cand = [(i, s.pos(i), proj(i, w)[0]) for i in pool]; cand = [x for x in cand if x[2] > 0]; now = dict(use); use = {}
             mine = set(s.rost.get(r, []))
-            for k in open_:
-                c = [x for x in cand if x[1] in s.slots[k]]
-                if not c: continue
-                b = max(c, key=lambda x: (round(x[2], 2), x[0] in now.values(), x[0] in mine)); cand.remove(b); use[k] = b[0]          # a tie keeps the man already in
+            for own in (True, False):          # his own players first; a free agent only for a spot none of them can fill
+                for k in open_:
+                    if k in use: continue
+                    c = [x for x in cand if x[1] in s.slots[k] and (x[0] in mine) == own]
+                    if not c: continue
+                    b = max(c, key=lambda x: (round(x[2], 2), x[0] in now.values())); cand.remove(b); use[k] = b[0]          # a tie keeps the man already in
             pts_ = lambda u: sum(proj(i, w)[0] for i in u.values())
             if pts_(use) - pts_(now) < 0.05: use = now
             adds = [i for i in use.values() if i not in mine]
