@@ -2332,6 +2332,7 @@
 13286|Jadarian Price|RB|SEA|IR|0|
 13287|Jeremiyah Love|RB|ARI||0|
 13288|Nicholas Singleton|RB|TEN||0|
+13289|Drew Allar|QB|PIT||0|
 13292|Lake McRee|TE|ARI|Out|0|
 13293|Ja'Kobi Lane|WR|BAL||0|
 13294|Makai Lemon|WR|PHI||0|
