@@ -1719,7 +1719,7 @@
 11771|Chau Smith-Wade|DB|CAR||2|
 11772|Deantre Prince|CB|||2|
 11774|Trevor Keegan|OL|TB|Out|2|
-11775|Jaylin Simpson|DB|MIA||2|
+11775|Jaylin Simpson|DB|MIA|Questionable|2|
 11776|Jacob Monk|OL|GB||2|
 11777|Jaylon Carlies|DB|IND|IR|2|DB,LB
 11778|Jordan Magee|LB|WAS||2|
