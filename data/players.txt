@@ -697,7 +697,7 @@
 6977|Justin Strnad|LB|DEN||6|
 6980|Jon Runyan Jr.|G|NYG|Out|6|
 7002|Juwan Johnson|TE|NO||6|
-7003|Damien Lewis|G|CAR||6|
+7003|Damien Lewis|G|CAR|Questionable|6|
 7010|Calvin Throckmorton|OL|DEN||6|
 7012|Mykal Walker|LB|||6|
 7014|Joe Bachie|LB|DET|IR|6|
@@ -2072,7 +2072,7 @@
 12672|Jeffrey Bassa|LB|KC||1|
 12673|Dante Trader Jr.|DB|MIA||1|
 12674|Jalen Rivers|OL|CIN||1|
-12675|Jason Marshall Jr.|CB|MIA||1|
+12675|Jason Marshall Jr.|CB|MIA|Questionable|1|
 12676|Ty Hamilton|DT|LAR||1|
 12677|Bradyn Swinson|DE|ARI||1|
 12678|Mac McWilliams|CB|PHI||1|
@@ -2134,7 +2134,7 @@
 12744|Jonah Monheim|OL|JAX||1|
 12746|JP Richardson|WR|CHI||1|
 12747|Power Echols|LB||Questionable|1|
-12748|Major Burns|DB|MIA||1|
+12748|Major Burns|DB|MIA|Questionable|1|
 12751|Howard Cross III|DT|CIN||1|
 12752|Eric Gregory|DT|NE|Out|1|
 12754|Drew Moss|OL|TEN||1|
@@ -2466,7 +2466,7 @@
 13450|Spencer Fano|OT|CLE||0|
 13451|Jake Slaughter|C|LAC||0|
 13452|Bud Clark|DB|SEA|IR|0|
-13453|Jacob Rodriguez|LB|MIA||0|
+13453|Jacob Rodriguez|LB|MIA|Questionable|0|
 13454|Davison Igbinosun|CB|BUF||0|
 13455|TJ Parker|DE|BUF||0|
 13456|Logan Jones|C|CHI||0|
