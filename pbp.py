@@ -46,6 +46,13 @@ def exp_tier(pa_now, f):
     return sum(tier(pa_now + max(0, round(m + z * sd))) for z in _Z) / len(_Z)
 E0 = None
 
+def def_left(pa_now, f, pj):
+    """What a defense whose game is on is still expected to add: the points-allowed bonus it should end with instead of the one it has right now
+    (every defense starts on the shutout bonus), plus the rest of its projection for the time left. Below zero when the bonus is due to shrink."""
+    global E0
+    if E0 is None: E0 = exp_tier(0, 0.0)
+    return exp_tier(pa_now, f) - tier(pa_now) + (pj - E0) * max(0.0, 1.0 - f)
+
 def load(D):
     G = {}
     for f in glob.glob(os.path.join(D, "pbp", "*.json")):
@@ -539,10 +546,8 @@ def wp_timeline(sides, paths, kick, cv, corr, pos_of):
             if fin and k == len(times) - 1: f = 1.0
             left = max(0.0, 1.0 - f)
             if not pid.isdigit() and ("pa", pid) in pp:     # a defense: its points-allowed bonus is the expected one at the final, from the real score and time left
-                global E0
-                if E0 is None: E0 = exp_tier(0, 0.0)
-                et = exp_tier(pp[("pad", pid)][k], f)
-                mu += cur + et + (pj - E0) * left; var += (cv.get(pos_of(pid), 0.6) * pj) ** 2 * left; lk += cur + tier(pp[("pad", pid)][k])
+                pn = pp[("pad", pid)][k]
+                mu += cur + tier(pn) + def_left(pn, f, pj); var += (cv.get(pos_of(pid), 0.6) * pj) ** 2 * left; lk += cur + tier(pn)
             else:
                 o = pp.get(("opp", t)); mg = (pp[("pa", o)][k] - pp[("pa", t)][k]) if o else 0
                 m = script_mult(pos_of(pid), mg, f)

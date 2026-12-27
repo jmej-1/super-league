@@ -1013,7 +1013,7 @@ def apply_live(s, T, TEAM, proj):
     LV = getattr(s, "LIVE", None)
     if not LV or LV["week"] != s.nxt: return
     w = s.nxt; f = T["line_factor"]; cv = T["cv"]
-    from pbp import script_mult, live_margins, WP_SD_SCALE
+    from pbp import script_mult, live_margins, def_left, WP_SD_SCALE
     script_sd = lambda: WP_SD_SCALE
     LM = live_margins(os.path.join(globals().get("DATA_DIR", "data"), "pbp"))
     ir = set().union(*[set(v) for v in getattr(s, "reserve", {}).values()]) if getattr(s, "reserve", None) else set()
@@ -1045,7 +1045,7 @@ def apply_live(s, T, TEAM, proj):
             elif i != "0" and tm_of(i) in prog:         # game under way: points so far, plus his projection for the time that's left
                 left = 1 - prog[tm_of(i)]; pj = proj(i, w)[0]
                 mg, fr = LM.get(tm_of(i), (0, 1 - left)); m = script_mult(s.pos(i), mg, fr)     # late, close game: trailing teams throw more
-                locked += p; part += pj * left * m; pvar += (cv.get(s.pos(i), 0.6) * pj * m) ** 2 * left; played[i] = p; slots[k] = i; inprog.add(i)
+                locked += p; part += pj * left * m if i.isdigit() else def_left((getattr(s, "NS", {}).get(w, {}).get(i) or {}).get("pts_allow", 0) or 0, 1 - left, pj); pvar += (cv.get(s.pos(i), 0.6) * pj * m) ** 2 * left; played[i] = p; slots[k] = i; inprog.add(i)
                 rem_.append((i, cv.get(s.pos(i), 0.6) * pj * m * math.sqrt(left)))
             else: open_.append(k)
         open_ += [k for k in range(len(lu), len(s.slots))]
@@ -1088,7 +1088,7 @@ def apply_live(s, T, TEAM, proj):
             elif i != "0" and tm_of(i) in prog:         # game under way: points so far, plus his projection for the time that's left
                 left = 1 - prog[tm_of(i)]; pj = proj(i, w)[0]
                 mg, fr = LM.get(tm_of(i), (0, 1 - left)); m = script_mult(s.pos(i), mg, fr)     # late, close game: trailing teams throw more
-                locked += p; part += pj * left * m; pvar += (cv.get(s.pos(i), 0.6) * pj * m) ** 2 * left; played[i] = p; slots[k] = i; inprog.add(i)
+                locked += p; part += pj * left * m if i.isdigit() else def_left((getattr(s, "NS", {}).get(w, {}).get(i) or {}).get("pts_allow", 0) or 0, 1 - left, pj); pvar += (cv.get(s.pos(i), 0.6) * pj * m) ** 2 * left; played[i] = p; slots[k] = i; inprog.add(i)
                 rem_.append((i, cv.get(s.pos(i), 0.6) * pj * m * math.sqrt(left)))
             else: open_.append(k)
         open_ += [k for k in range(len(lu), len(s.slots))]
