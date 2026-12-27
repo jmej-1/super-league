@@ -1013,9 +1013,13 @@ def apply_live(s, T, TEAM, proj):
     LV = getattr(s, "LIVE", None)
     if not LV or LV["week"] != s.nxt: return
     w = s.nxt; f = T["line_factor"]; cv = T["cv"]
-    from pbp import script_mult, live_margins, def_left, WP_SD_SCALE
+    from pbp import script_mult, live_margins, def_left, def_proj, tier, WP_SD_SCALE
     script_sd = lambda: WP_SD_SCALE
     LM = live_margins(os.path.join(globals().get("DATA_DIR", "data"), "pbp"))
+    DP_ = def_proj(w, globals().get("DATA_DIR", "data"))
+    def dleft(i, p, f_, pj, mg):          # a defense's game is on: what it should still add, from points allowed so far, sacks and turnovers so far, and the time left
+        pa_ = (getattr(s, "NS", {}).get(w, {}).get(i) or {}).get("pts_allow", 0) or 0
+        return def_left(pa_, f_, pj, DP_.get(i), p - tier(pa_), mg)
     ir = set().union(*[set(v) for v in getattr(s, "reserve", {}).values()]) if getattr(s, "reserve", None) else set()
     tm_of = lambda i: (s.PL.get(i, {}).get("team") if i.isdigit() else i) or ""
     # who a player belongs to THIS week: a player moved after his NFL game kicked off stays with the team that had him at kickoff
@@ -1045,7 +1049,7 @@ def apply_live(s, T, TEAM, proj):
             elif i != "0" and tm_of(i) in prog:         # game under way: points so far, plus his projection for the time that's left
                 left = 1 - prog[tm_of(i)]; pj = proj(i, w)[0]
                 mg, fr = LM.get(tm_of(i), (0, 1 - left)); m = script_mult(s.pos(i), mg, fr)     # late, close game: trailing teams throw more
-                locked += p; part += pj * left * m if i.isdigit() else def_left((getattr(s, "NS", {}).get(w, {}).get(i) or {}).get("pts_allow", 0) or 0, 1 - left, pj); pvar += (cv.get(s.pos(i), 0.6) * pj * m) ** 2 * left; played[i] = p; slots[k] = i; inprog.add(i)
+                locked += p; part += pj * left * m if i.isdigit() else dleft(i, p, 1 - left, pj, mg); pvar += (cv.get(s.pos(i), 0.6) * pj * m) ** 2 * left; played[i] = p; slots[k] = i; inprog.add(i)
                 rem_.append((i, cv.get(s.pos(i), 0.6) * pj * m * math.sqrt(left)))
             else: open_.append(k)
         open_ += [k for k in range(len(lu), len(s.slots))]
@@ -1088,7 +1092,7 @@ def apply_live(s, T, TEAM, proj):
             elif i != "0" and tm_of(i) in prog:         # game under way: points so far, plus his projection for the time that's left
                 left = 1 - prog[tm_of(i)]; pj = proj(i, w)[0]
                 mg, fr = LM.get(tm_of(i), (0, 1 - left)); m = script_mult(s.pos(i), mg, fr)     # late, close game: trailing teams throw more
-                locked += p; part += pj * left * m if i.isdigit() else def_left((getattr(s, "NS", {}).get(w, {}).get(i) or {}).get("pts_allow", 0) or 0, 1 - left, pj); pvar += (cv.get(s.pos(i), 0.6) * pj * m) ** 2 * left; played[i] = p; slots[k] = i; inprog.add(i)
+                locked += p; part += pj * left * m if i.isdigit() else dleft(i, p, 1 - left, pj, mg); pvar += (cv.get(s.pos(i), 0.6) * pj * m) ** 2 * left; played[i] = p; slots[k] = i; inprog.add(i)
                 rem_.append((i, cv.get(s.pos(i), 0.6) * pj * m * math.sqrt(left)))
             else: open_.append(k)
         open_ += [k for k in range(len(lu), len(s.slots))]

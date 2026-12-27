@@ -98,6 +98,18 @@ for w in wk(r"proj_(\d+)\.json"):
                 p += (s.get("fgm_30_39", 0) * kbk[0] + s.get("fgm_40_49", 0) * kbk[1] + s.get("fgm_50p", 0) * kbk[2]) * SC.get("fgm_yds_over_30", 0)
             elif kbonus: p += s["fgm"] * kbonus * SC.get("fgm_yds_over_30", 0)
         if p > 0 and valid(i): out.append((i, round(p, 2)))
+    if w >= 16:        # what each defense's projection is made of, for games in progress: points allowed, and everything else (sacks, turnovers, touchdowns)
+        dfn = f"{D}/def_proj_{w}.txt"; dold = {r[0]: r for r in rows(dfn)} if os.path.exists(dfn) else {}; ko_ = {}
+        import datetime as _dt
+        for r in (rows(f"{D}/schedule.txt") if os.path.exists(f"{D}/schedule.txt") else []):
+            if r[0] == str(w):
+                for x in r[2:4]: ko_[x] = _dt.datetime.strptime(r[1], "%Y-%m-%dT%H:%MZ").replace(tzinfo=_dt.timezone.utc)
+        at_ = _dt.datetime.fromtimestamp(os.path.getmtime(files[f"proj_{w}.json"]), _dt.timezone.utc); dn = dict(dold)
+        for i, s in pr.items():
+            if i.isdigit() or "pts_allow" not in s or not valid(i) or (i in dold and i in ko_ and ko_[i] <= at_): continue          # locked at kickoff, like the projection itself
+            dn[i] = [i, f'{s["pts_allow"]:.2f}', f'{sum(SC.get(k, 0) * v for k, v in s.items() if not k.startswith("pts_allow")):.2f}']
+        if dn:
+            with open(dfn, "w") as f: f.write(f"# team|projected points allowed|projected points from sacks, turnovers and touchdowns (Week {w})\n" + "".join("|".join(dn[i]) + "\n" for i in sorted(dn)))
     # Sleeper keeps re-running projections after kickoff, so a later pull can differ from what managers saw. Freeze each player
     # at the value from the last pull before his game kicked off: once his game has started, an existing value is never replaced.
     old = {r[0]: float(r[1]) for r in rows(f"{D}/sleeper_proj_{w}.txt")} if os.path.exists(f"{D}/sleeper_proj_{w}.txt") else {}

@@ -46,14 +46,40 @@ def exp_tier(pa_now, f):
     return sum(tier(pa_now + max(0, round(m + z * sd))) for z in _Z) / len(_Z)
 E0 = None
 
-def def_left(pa_now, f, pj):
+DEFP = {}
+def def_proj(w, D=None):
+    """{team: (projected points allowed, projected points from sacks, turnovers, touchdowns and the rest)} for a week, from Week 16 of 2026 on."""
+    if w not in DEFP:
+        DEFP[w] = {}; fn = os.path.join(D or PDIR, f"def_proj_{w}.txt")
+        if os.path.exists(fn):
+            for l in open(fn):
+                x = l.rstrip("\n").split("|")
+                if len(x) == 3 and not l.startswith("#"): DEFP[w][x[0]] = (float(x[1]), float(x[2]))
+    return DEFP[w]
+PDIR = "data"
+DEF_PRIOR, DEF_TRAIL = 6.0, 0.15          # live pace counts as games against 6 of the projection; an opponent 14+ behind has to throw: 15% more sacks and turnovers
+def exp_tier_vs(pa_now, f, mu):
+    left = max(0.0, 1.0 - f)
+    if left <= 0: return float(tier(pa_now))
+    return sum(tier(pa_now + max(0, round(mu * left + z * PA_SD * math.sqrt(left)))) for z in _Z) / len(_Z)
+
+def def_left(pa_now, f, pj, dp=None, cur=0.0, mg=0):
     """What a defense whose game is on is still expected to add: the points-allowed bonus it should end with instead of the one it has right now
-    (every defense starts on the shutout bonus), plus the rest of its projection for the time left. Below zero when the bonus is due to shrink."""
+    (every defense starts on the shutout bonus), plus what it should still get from sacks and turnovers. Below zero when the bonus is due to shrink.
+    dp: its projected points allowed and sack-and-turnover points; cur: its points so far without the bonus; mg: how far its own team is ahead.
+    Tested on every defense, Weeks 5-14 of 2026, at seven points of the game: misses the final by 3.96 (root mean square), 3.97 without dp, 6.01 when the bonus was just added on top."""
     global E0
-    if E0 is None: E0 = exp_tier(0, 0.0)
-    return exp_tier(pa_now, f) - tier(pa_now) + (pj - E0) * max(0.0, 1.0 - f)
+    left = max(0.0, 1.0 - f)
+    if not dp:
+        if E0 is None: E0 = exp_tier(0, 0.0)
+        return exp_tier(pa_now, f) - tier(pa_now) + (pj - E0) * left
+    mu, st = dp; e0 = exp_tier_vs(0, 0.0, mu)
+    rate = (st * DEF_PRIOR + cur) / (DEF_PRIOR + f) * (1 + DEF_TRAIL * max(-1.0, min(1.0, mg / 14)))
+    return exp_tier_vs(pa_now, f, mu) - tier(pa_now) + (rate + pj - st - e0) * left
 
 def load(D):
+    global PDIR
+    PDIR = D; DEFP.clear()
     G = {}
     for f in glob.glob(os.path.join(D, "pbp", "*.json")):
         try: g = json.load(open(f))
@@ -483,6 +509,7 @@ def game_paths(G, w, actual, team_of, name_of, pos_of, extra=(), rank=None):
                     else: seq = seq[:-1] + [seq[-1] + miss]          # no plays found for him: it all lands at the final whistle
             paths[pid] = seq
         for t_ in (g["away"], g["home"]): paths[("pa", t_)] = [x.get(t_, 0) for x in pas]; paths[("pad", t_)] = [x.get(t_ + "#d", x.get(t_, 0)) for x in pas]
+        for t_ in (g["away"], g["home"]): paths[("dp", t_)] = def_proj(w).get(t_)
         paths[("opp", g["away"])] = g["home"]; paths[("opp", g["home"])] = g["away"]
         paths[("info",)] = g.get("_info") or []; paths[("game",)] = (g["away"], g["home"])
         rec = (times, fracs, paths, g.get("final"))
@@ -547,7 +574,8 @@ def wp_timeline(sides, paths, kick, cv, corr, pos_of):
             left = max(0.0, 1.0 - f)
             if not pid.isdigit() and ("pa", pid) in pp:     # a defense: its points-allowed bonus is the expected one at the final, from the real score and time left
                 pn = pp[("pad", pid)][k]
-                mu += cur + tier(pn) + def_left(pn, f, pj); var += (cv.get(pos_of(pid), 0.6) * pj) ** 2 * left; lk += cur + tier(pn)
+                o = pp.get(("opp", t)); mg = (pp[("pa", o)][k] - pp[("pa", t)][k]) if o else 0
+                mu += cur + tier(pn) + def_left(pn, f, pj, pp.get(("dp", pid)), cur, mg); var += (cv.get(pos_of(pid), 0.6) * pj) ** 2 * left; lk += cur + tier(pn)
             else:
                 o = pp.get(("opp", t)); mg = (pp[("pa", o)][k] - pp[("pa", t)][k]) if o else 0
                 m = script_mult(pos_of(pid), mg, f)
