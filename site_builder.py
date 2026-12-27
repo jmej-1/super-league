@@ -2886,7 +2886,7 @@ class Site:
             sd_ = s_.seed_of(r, w)
             return (f'<span class="gbtm {cls}"><span class="gbl">{s_.logo(r, pre, "")}{f'<span class="gsd">{sd_}</span>' if sd_ else ""}</span><span class="gbn"><b>{E(s_.TN(r))}</b>'
                     f'<small>{E(s_.M[r])}, {s_.rec_at(r, w - 1)}</small></span></span>')
-        mid = f'<span class="gbm">{f"<b>{fp(abs(d_))}</b><small>won by</small>" if over and d_ else "<small>tied</small>" if live and not d_ else "" if live else "<small>projected</small>"}</span>'
+        mid = f'<span class="gbm">{f"<small>won by</small><b>{fp(abs(d_))}</b>" if over and d_ else "<small>tied</small>" if live and not d_ else "" if live else "<small>projected</small>"}</span>'
         row = lambda va, k, vb, cls="": f'<span class="gbr {cls}"><b>{va}</b><small>{k}</small><b>{vb}</b></span>'
         rows = ""
         if live and not over:
