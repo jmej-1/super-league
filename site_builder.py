@@ -609,12 +609,12 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .fleft{white-space:nowrap}
 .gleft{display:block;font:500 12px/1.3 var(--body);color:var(--mute)}.sleft{white-space:nowrap}.onow{color:var(--flag)}.sleft .onow,.gleft .onow{color:#A8860F}
 @media (max-width:760px){.fleft,.sleft{display:block;margin-top:3px}.fm:has(.fleft) .ksep,small:has(.sleft) .ksep{display:none}}
-.lft summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.lft summary::-webkit-details-marker{display:none}.lft summary h2{display:flex;align-items:center;gap:12px}.lft summary h2::after{content:"";width:9px;height:9px;border:solid var(--mute);border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .15s}.lft details[open] summary h2::after{transform:translateY(2px) rotate(225deg)}
-.lft details>.lu{border-top:0}.lft .lu .ln{grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr)}.lft .lu .slot{font-size:14.5px;white-space:nowrap;text-align:center}.lft .lu .slot.on{color:var(--flag)}.lft .cka,.lft .ckb{padding:4px 8px;align-items:center;align-content:center;min-height:37px;box-sizing:border-box}.lft small{font-size:12px;color:var(--mute);padding:0 6px}
-.lfm>div:not(.slot){display:flex;align-items:center;justify-content:center;padding:10px 0!important}.lrg{position:relative;display:block;width:80px;height:80px}.lrg svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}.lrg circle{fill:none;stroke:#D5DBE5;stroke-width:9}.lrg .yt{stroke:#0B1A38}.lrg .on{stroke:#E0AA2B}.lrg b{position:absolute;inset:0;display:grid;place-items:center;font:800 25px/1 var(--disp);font-variant-numeric:tabular-nums}
+.lft summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 0;font:800 16px/1.2 var(--disp);border-bottom:1px solid var(--rule)}.lft summary::-webkit-details-marker{display:none}.lft summary::after{content:"";width:7px;height:7px;border:solid var(--mute);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}.lft details[open] summary::after{transform:translateY(2px) rotate(225deg)}@media(hover:hover){.lft summary:hover{background:#fff}}
+.lft details[open]{border-bottom:2px solid var(--ink)}.lft .slot{font-size:14px;line-height:1.1;white-space:nowrap;text-align:center}.lft .slot.on{color:var(--flag)}.lft .cka,.lft .ckb{padding:4px 8px;align-items:center;align-content:center;min-height:37px;box-sizing:border-box}.lft small{font-size:12px;color:var(--mute);padding:0 6px}
+.lfm>div:not(.slot){display:flex;align-items:center;justify-content:center;padding:10px 0!important}.lrg{position:relative;display:block;width:80px;height:80px}.lrg svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}.lrg circle{fill:none;stroke:#D5DBE5;stroke-width:9}.lrg .lv{stroke:#0B1A38}.lrg b{position:absolute;inset:0;display:grid;place-items:center;font:800 25px/1 var(--disp);font-variant-numeric:tabular-nums}
 .cka,.ckb{display:flex;flex-wrap:wrap;gap:4px;min-width:0;--sz:29px}.cka{justify-content:flex-end}
 .jk{flex:none;display:flex;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
-.jk>i{flex:none;position:relative;width:var(--sz);height:var(--sz);border-radius:50%;display:grid;place-items:center;overflow:hidden;font-style:normal;transition:transform .15s;background:repeating-conic-gradient(var(--paper) 0 2.5%,transparent 2.5% 25%),conic-gradient(var(--flag) var(--e),#C3CAD6 0)}
+.jk>i{flex:none;position:relative;width:var(--sz);height:var(--sz);border-radius:50%;display:grid;place-items:center;overflow:hidden;font-style:normal;transition:transform .15s;background:repeating-conic-gradient(var(--paper) 0 2.5%,transparent 2.5% 25%),conic-gradient(#0B1A38 var(--e),#D5DBE5 0)}
 .jk>i::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--j);box-shadow:0 0 0 1.5px var(--paper)}
 .jk b{position:relative;font:900 18.5px/1 var(--disp);color:var(--n);-webkit-text-stroke:1.25px var(--t);paint-order:stroke fill}.jk .nfl{position:absolute;inset:5px;width:auto;height:auto;margin:0;opacity:.2}.jk .lo .nfl{opacity:1;inset:6px;filter:drop-shadow(0 0 1px #fff)}
 .jk.fin{opacity:.45}.jk:hover>i,.jk:focus-visible>i,.jk.open>i{transform:scale(1.14)}.jk:focus-visible>i{outline:2px solid var(--ink)}
@@ -2830,13 +2830,13 @@ class Site:
         """Playing time team r's starters have left: (minutes in games under way, minutes in games still to come). A full game is 60."""
         tp = s_.to_play(w, r); return sum(60 * (1 - s_.g_el(x[3])) for x in tp if x[1]), 60 * sum(1 for x in tp if not x[1])
     def left_ring(s_, w, r):
-        """That time as a donut with the minutes in the middle, out of a full lineup's: gold is in play, navy is yet to play, the rest is played."""
-        on_, yt = s_.left_min(w, r); full = 60 * len(s_.s.L["lineup"]); a, b = on_ / full * 100, yt / full * 100
-        arc = lambda k, v, at: f'<circle class="{k}" cx="40" cy="40" r="33" pathLength="100" stroke-dasharray="{v:.2f} {100 - v:.2f}" stroke-dashoffset="{-at:.2f}"/>' if v > 0 else ""
-        return f'<span class="lrg"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="33"/>{arc("yt", b, 0)}{arc("on", a, b)}</svg><b>{on_ + yt:.0f}</b></span>'
+        """That time as a donut out of a full lineup's, with the minutes in the middle. It empties as the games are played."""
+        n = sum(s_.left_min(w, r)); v = n / (60 * len(s_.s.L["lineup"])) * 100
+        arc = f'<circle class="lv" cx="40" cy="40" r="33" pathLength="100" stroke-dasharray="{v:.2f} {100 - v:.2f}"/>' if v > 0 else ""
+        return f'<span class="lrg"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="33"/>{arc}</svg><b>{n:.0f}</b></span>'
     def left_strip(s_, w, a, b):
-        """Matchup page, its own table above the lineups and built like them: each side's minutes left as a donut, then the starters still to finish, by time slot.
-        Each is his number in team colors, the logo faint behind it, inside a ring that fills with his game clock; hover or tap one for who he is. Starts closed on the minutes row; tap to open the time slots. Gone once every starter is done."""
+        """Matchup page, the top of the lineups table: a row with each side's minutes left as a donut, then a row that opens to the starters still to finish, by time slot.
+        Each is his number in team colors, the logo faint behind it, inside a ring that empties with his game clock, like the donuts; hover or tap one for who he is. Starts closed. Gone once every starter is done."""
         from zoneinfo import ZoneInfo
         s = s_.s; L_ = {r: s_.to_play(w, r) for r in (a, b)}
         if not any(L_.values()): return ""
@@ -2851,7 +2851,7 @@ class Site:
         open_ = sorted({x[0] for r in ps_ for x in ps_[r] if x[4] < 1})          # only slots with someone still to finish
         def when(k):
             d_ = datetime.datetime.strptime(k, "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc).astimezone(ZoneInfo("America/New_York"))
-            return f"{d_:%a} {d_:%-I:%M}"
+            return f"{d_:%a}<br>{d_:%-I:%M}"
         def clock(e):
             m_ = e * 60; q_ = min(3, int(m_ // 15))
             return "Final" if e >= 1 else "Halftime" if m_ == 30 else "Ending" if m_ >= 59 else ("1st", "2nd", "3rd", "4th")[q_] + f", {max(1, round(15 * (q_ + 1) - m_))} min left"
@@ -2863,15 +2863,15 @@ class Site:
             v = f"{fp(pts)} points" if on_ or e >= 1 else f"{s_.proj(i, w)[0]:.1f} projected"
             nm_ = s.nm(i) if i.isdigit() else f"{NFL_CITY.get(i, '')} {NFL_NICK.get(i, i)}".strip()
             tip = f'<a href="#/{"player" if i.isdigit() else "nfl"}/{i}">{E(nm_)}</a><small>{E(s_.posd(i))}, {tm} {opp}</small><b>{v}</b>' + (f"<em>{clock(e)}</em>" if on_ or e >= 1 else "")
-            return (f'<span class="jk{" on" if on_ else " fin" if e >= 1 else ""}" style="--e:{e * 100:.1f}%;--j:{c[0]};--n:{c[1]};--t:{c[3] if len(c) > 3 else c[2] if c[2].lower() != c[1].lower() else "#000000" if c[1].lower() == "#ffffff" else "rgba(0,0,0,.55)"}" tabindex="0" role="button" aria-label="{E(nm_)}, {E(s_.posd(i))}, {v}" data-tip="{E(tip)}">'
+            return (f'<span class="jk{" on" if on_ else " fin" if e >= 1 else ""}" style="--e:{(1 - e) * 100:.1f}%;--j:{c[0]};--n:{c[1]};--t:{c[3] if len(c) > 3 else c[2] if c[2].lower() != c[1].lower() else "#000000" if c[1].lower() == "#ffffff" else "rgba(0,0,0,.55)"}" tabindex="0" role="button" aria-label="{E(nm_)}, {E(s_.posd(i))}, {v}" data-tip="{E(tip)}">'
                     f'<i{"" if no else ' class="lo"'}><i class="nfl N{tm}"></i>{f'<b>{E(no)}</b>' if no else ""}</i></span>')
         rows = ""; none = '<small>None</small>'
         for k in open_:
             X = {r: order([x for x in ps_[r] if x[0] == k]) for r in ps_}; on_ = any(x[5] for r in X for x in X[r])
             rows += (f'<div class="ln"><div class="cka{" many" if len(X[a]) > 3 else ""}">{"".join(face(a, x) for x in reversed(X[a])) or none}</div><div class="slot{" on" if on_ else ""}">{"In play" if on_ else when(k)}</div>'
                      f'<div class="ckb{" many" if len(X[b]) > 3 else ""}">{"".join(face(b, x) for x in X[b]) or none}</div></div>')
-        return (f'<section class="lft"><details><summary><h2>Still to play</h2><div class="lu"><div class="ln lfm"><div>{s_.left_ring(w, a)}</div><div class="slot">Min left</div>'
-                f'<div>{s_.left_ring(w, b)}</div></div></div></summary><div class="lu">{rows}</div></details></section>')
+        return (f'<div class="lft"><div class="ln lfm"><div>{s_.left_ring(w, a)}</div><div class="slot">Min<br>left</div><div>{s_.left_ring(w, b)}</div></div>'
+                f'<details><summary>Still to play</summary>{rows}</details></div>')
 
     @shows_sleeper
     def faceoff(s_, w, a, b, pre):
@@ -9095,8 +9095,9 @@ class Site:
                         else f'<span class="blb no">{ICO_["ok"]}<span>Best lineup set</span></span>')
                     for k, r in enumerate((a, b))} if can else None
             lu = s_.slot_rows(lineup(a), lineup(b), (tot(a, A[0]), tot(b, B[0])), fmt="{:.1f}", hl=False, kw=w)
+            if w == s.nxt: lu = lu.replace('<div class="lu">', '<div class="lu">' + s_.left_strip(w, a, b), 1)
             return dict(hero=s_.board(w, a, b, pre, bsa, bsb, mid, False, bx, foot) + s_.rope(a, b, pa, "chance to win"),
-                        lu=(s_.left_strip(w, a, b) if w == s.nxt else "") + f'<section><h2>Lineups</h2>{lu}</section><div class="grid2"><section>{bench(a)}</section><section>{bench(b)}</section></div>', dist=s_.dist_html(w, a, b))
+                        lu=f'<section><h2>Lineups</h2>{lu}</section><div class="grid2"><section>{bench(a)}</section><section>{bench(b)}</section></div>', dist=s_.dist_html(w, a, b))
         side_ = getattr(s, "side_of", None) if w == s.nxt and getattr(s, "side_w", None) == w else None; alts = ""
         if side_ and all(r in (getattr(s, "LIVE", None) or {}).get("lu", {}) for r in (a, b)):
             T0 = {r: s_.TEAM[(w, r)] for r in (a, b)}; X0 = s.XC.get((w, a, b), 0.0)
