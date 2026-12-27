@@ -607,20 +607,21 @@ a.prow{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:cen
 a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-decoration:underline}
 .prow .pp{font:800 15px var(--disp);color:var(--chalk);background:var(--turf);text-align:center;padding:4px 0;border-radius:3px}
 .prow .pnm b{display:block} .prow .pnm small{color:var(--mute);font-size:13px} .prow .r{font:800 20px var(--disp)} .prow .r small{display:block;font:500 11px var(--body);color:var(--mute)}
-.fleft{white-space:nowrap}.lbs{display:grid;grid-template-columns:1fr 1fr;gap:4px}.lbr{display:flex;height:4px;border-radius:2px;overflow:hidden;background:rgba(238,242,248,.14)}.lbr i{display:block;height:100%}.lbr .yt{background:#B8C2D6}.lbr .on{background:var(--flag)}.lbs .lbr:first-child{flex-direction:row-reverse}
+.fleft{white-space:nowrap}.lbr{display:flex;height:6px;overflow:hidden;background:var(--rule)}.lbr i{display:block;height:100%}.lbr .yt{background:var(--turf)}.lbr .on{background:var(--flag)}
 .gleft{display:block;font:500 12px/1.3 var(--body);color:var(--mute)}.sleft{white-space:nowrap}.onow{color:var(--flag)}.sleft .onow,.gleft .onow{color:#A8860F}
 @media (max-width:760px){.fleft,.sleft{display:block;margin-top:3px}.fm:has(.fleft) .ksep,small:has(.sleft) .ksep{display:none}}
-.lft{max-width:640px;margin:24px auto 0;color:var(--chalk)}
-.lfm{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;margin:6px 0 10px}.lfm b{font:800 20px/1 var(--disp);font-variant-numeric:tabular-nums}.lfm b:last-child{text-align:right}.lfm span{font:700 14px/1 var(--disp);color:#B8C2D6}
-.ckr{display:grid;grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr);gap:8px;align-items:center;min-height:43px}.ckr>b{font:600 13px/1 var(--body);text-align:center;color:#8E9AB3;white-space:nowrap}.ckr>b.on{color:var(--flag)}.ckr small{font-size:12px;color:#7785A3;padding:0 9px}
-.cka,.ckb{display:flex;flex-wrap:wrap;gap:4px;min-width:0;--sz:36px}.many{--sz:30px}.many .jk b{font-size:19px;-webkit-text-stroke-width:1.25px}.ckr:has(.many){padding:4px 0}.cka{justify-content:flex-end}
+.lft .lu .ln{grid-template-columns:minmax(0,1fr) 80px minmax(0,1fr)}.lft .lu .slot{font-size:16px;white-space:nowrap;text-align:center}.lft .lu .slot.on{color:var(--flag)}.lft .cka,.lft .ckb{padding:7px 10px;align-items:center;align-content:center;min-height:50px;box-sizing:border-box}.lft small{font-size:12.5px;color:var(--mute);padding:0 6px}
+.lfm>div:not(.slot){display:flex;align-items:center;gap:10px;padding:9px 0 9px 12px}.lfm>div:last-child{padding:9px 12px 9px 0!important}.lfm b{font:800 22px/1 var(--disp);font-variant-numeric:tabular-nums}.lfm .lbr{flex:1}.lfm>div:first-child .lbr{flex-direction:row-reverse}
+.cka,.ckb{display:flex;flex-wrap:wrap;gap:4px;min-width:0;--sz:36px}.many{--sz:30px}.many .jk b{font-size:19px;-webkit-text-stroke-width:1.25px}.cka{justify-content:flex-end}
 .jk{flex:none;display:flex;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
-.jk>i{flex:none;position:relative;width:var(--sz);height:var(--sz);border-radius:50%;display:grid;place-items:center;overflow:hidden;font-style:normal;transition:transform .15s;background:repeating-conic-gradient(var(--turf) 0 2.5%,transparent 2.5% 25%),conic-gradient(var(--flag) var(--e),rgba(238,242,248,.3) 0)}
-.jk>i::before{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--j);box-shadow:0 0 0 1.5px var(--turf)}
+.jk>i{flex:none;position:relative;width:var(--sz);height:var(--sz);border-radius:50%;display:grid;place-items:center;overflow:hidden;font-style:normal;transition:transform .15s;background:repeating-conic-gradient(var(--paper) 0 2.5%,transparent 2.5% 25%),conic-gradient(var(--flag) var(--e),#C3CAD6 0)}
+.jk>i::before{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--j);box-shadow:0 0 0 1.5px var(--paper)}
 .jk b{position:relative;font:900 23px/1 var(--disp);color:var(--n);-webkit-text-stroke:1.5px var(--t);paint-order:stroke fill}.jk .nfl{position:absolute;inset:5px;width:auto;height:auto;margin:0;opacity:.2}.jk .lo .nfl{opacity:1;inset:8px;filter:drop-shadow(0 0 1px #fff)}
-.jk.fin{opacity:.45}.jk:hover>i,.jk:focus-visible>i,.jk.open>i{transform:scale(1.14)}.jk:focus-visible>i{outline:2px solid var(--chalk)}
+.jk.fin{opacity:.45}.jk:hover>i,.jk:focus-visible>i,.jk.open>i{transform:scale(1.14)}.jk:focus-visible>i{outline:2px solid var(--ink)}
 .board:has(.blb){align-items:stretch}.board .blb{margin-top:auto}@media (max-width:760px){.dist h2 small{display:block;margin:4px 0 0}}
-.blb{display:inline-block;margin-top:9px;font:600 12.5px/1 var(--body);padding:8px 13px;border-radius:999px;border:1px solid rgba(238,242,248,.32);background:none;color:var(--chalk);cursor:pointer}.blb:hover{border-color:var(--chalk)}.blb[aria-pressed=true]{background:var(--flag);border-color:var(--flag);color:#0B1A3A}.blb.no{border-color:transparent;color:#7785A3;cursor:default;padding:8px 0}
+.blb{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:36px;box-sizing:border-box;font:700 13px/1 var(--body);padding:0 12px 0 10px;border-radius:9px;border:0;background:#2B3B60;color:var(--chalk);cursor:pointer;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #050B1C;transition:transform .08s,background .15s;-webkit-tap-highlight-color:transparent}
+.blb svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.blb b{font:800 15px/1 var(--disp)!important;color:var(--flag)}button.blb:hover{background:#36497A}button.blb:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.blb[aria-pressed=true],button.blb[aria-pressed=true]:hover{background:var(--flag);color:#0B1A3A}.blb[aria-pressed=true] b{color:#0B1A3A}.blb.no{background:none;box-shadow:none;color:#7785A3;cursor:default;font-weight:600;padding:0}@media (max-width:760px){.blb{font-size:12.5px;gap:4px;padding:0 8px}.blb svg{width:13px;height:13px}.blb b{font-size:14px!important}}@media (max-width:385px){.blb{font-size:11.5px;gap:3px;padding:0 6px}.blb svg{width:12px;height:12px}}
 .dbox{background:var(--turf);border-radius:12px;padding:16px 16px 12px;color:var(--chalk)}.dch{position:relative;height:clamp(170px,26vw,250px);padding-top:34px;box-sizing:border-box;border-bottom:1px solid rgba(238,242,248,.28)}.dch svg{display:block;width:100%;height:100%;overflow:visible}
 .dch path{vector-effect:non-scaling-stroke}.dch .af{fill:var(--flag);opacity:.3}.dch .lnf{fill:none;stroke:var(--flag);stroke-width:2.5}.dch .au{fill:#C7D0E2;opacity:.24}.dch .lnu{fill:none;stroke:#C7D0E2;stroke-width:2.5}
 .dl{position:absolute;transform:translateX(-50%);z-index:1}.dl .im{display:block;width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 2px var(--turf)}
@@ -2833,7 +2834,7 @@ class Site:
         on_, yt = s_.left_min(w, r); full = 60 * len(s_.s.L["lineup"])
         return f'<div class="lbr" aria-hidden="true"><i class="on" style="width:{on_ / full * 100:.2f}%"></i><i class="yt" style="width:{yt / full * 100:.2f}%"></i></div>'
     def left_strip(s_, w, a, b):
-        """Matchup page, right under the win chance: each side's minutes left as a bar growing out from the middle, then the starters still to finish, by time slot.
+        """Matchup page, its own table above the lineups and built like them: each side's minutes left as a bar growing out from the middle, then the starters still to finish, by time slot.
         Each is his number in team colors, the logo faint behind it, inside a ring that fills with his game clock; hover or tap one for who he is. Gone once every starter is done."""
         from zoneinfo import ZoneInfo
         s = s_.s; L_ = {r: s_.to_play(w, r) for r in (a, b)}
@@ -2866,11 +2867,11 @@ class Site:
         rows = ""; none = '<small>None</small>'
         for k in open_:
             X = {r: order([x for x in ps_[r] if x[0] == k]) for r in ps_}; on_ = any(x[5] for r in X for x in X[r])
-            rows += (f'<div class="ckr"><span class="cka{" many" if len(X[a]) > 3 else ""}">{"".join(face(a, x) for x in reversed(X[a])) or none}</span><b{' class="on"' if on_ else ""}>{"In play" if on_ else when(k)}</b>'
-                     f'<span class="ckb{" many" if len(X[b]) > 3 else ""}">{"".join(face(b, x) for x in X[b]) or none}</span></div>')
+            rows += (f'<div class="ln"><div class="cka{" many" if len(X[a]) > 3 else ""}">{"".join(face(a, x) for x in reversed(X[a])) or none}</div><div class="slot{" on" if on_ else ""}">{"In play" if on_ else when(k)}</div>'
+                     f'<div class="ckb{" many" if len(X[b]) > 3 else ""}">{"".join(face(b, x) for x in X[b]) or none}</div></div>')
         mins = lambda r: f"{round(sum(s_.left_min(w, r)))}"
-        return (f'<div class="lft"><div class="lbs">{s_.left_bar(w, a)}{s_.left_bar(w, b)}</div>'
-                f'<div class="lfm"><b>{mins(a)}</b><span>minutes left</span><b>{mins(b)}</b></div>{rows}</div>')
+        return (f'<section class="lft"><h2>Still to play</h2><div class="lu"><div class="ln lfm"><div><b>{mins(a)}</b>{s_.left_bar(w, a)}</div><div class="slot">Min left</div>'
+                f'<div>{s_.left_bar(w, b)}<b>{mins(b)}</b></div></div>{rows}</div></section>')
 
     @shows_sleeper
     def faceoff(s_, w, a, b, pre):
@@ -9084,21 +9085,25 @@ class Site:
         series = s_.series_html(w, a, b, pre)      # every other meeting this season, played or still to come
         is_live = s_.wk_live(w)
         mid = ('<span class="livedot">LIVE</span>' if is_live else f'<span class="tag soft">{"Up next" if w == s.nxt else "Upcoming"}</span><div style="margin-top:8px">Projected</div>')
+        svg_ = lambda d: f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="{d}"/></svg>'
+        ICO_ = dict(swap=svg_("M4.5 13V3M4.5 3 2 5.5M4.5 3 7 5.5M11.5 3v10M11.5 13 9 10.5M11.5 13 14 10.5"), undo=svg_("M3 6.5h6.5a3.5 3.5 0 0 1 0 7H6M3 6.5 6 3.5M3 6.5l3 3"), ok=svg_("M3 8.5 6.5 12 13 4.5"))
         def parts(best=(False, False), can=None):
             """The pieces of the page that follow the lineups: the scoreboard with the odds and time left, the lineups and benches, the range of outcomes."""
             A, B = s_.upcoming(w, a), s_.upcoming(w, b); pa = s_.win_p(A, B)
             bsa, bsb = (fp(s_.now_pts(w, a)), fp(s_.now_pts(w, b))) if is_live else (f"{A[0]:.1f}", f"{B[0]:.1f}")
             bx = {a: [("projected", f"{A[0]:.1f}")], b: [("projected", f"{B[0]:.1f}")]} if is_live else None
-            foot = {r: (f'<button type="button" class="blb" data-k="{k}" aria-pressed="{"true" if best[k] else "false"}">Best lineup</button>' if can[k] else '<span class="blb no">Best lineup set</span>')
+            foot = {r: (f'<button type="button" class="blb" data-k="{k}" aria-pressed="{"true" if best[k] else "false"}" aria-label="{E(s_.M[r])}: best lineup, {gain[k]:.1f} more projected points">{ICO_["undo" if best[k] else "swap"]}<span>Best lineup</span><b>+{gain[k]:.1f}</b></button>' if can[k]
+                        else f'<span class="blb no">{ICO_["ok"]}<span>Best lineup set</span></span>')
                     for k, r in enumerate((a, b))} if can else None
             lu = s_.slot_rows(lineup(a), lineup(b), (tot(a, A[0]), tot(b, B[0])), fmt="{:.1f}", hl=False, kw=w)
-            return dict(hero=s_.board(w, a, b, pre, bsa, bsb, mid, False, bx, foot) + s_.rope(a, b, pa, "chance to win") + (s_.left_strip(w, a, b) if w == s.nxt else ""),
-                        lu=f'<section><h2>Lineups</h2>{lu}</section><div class="grid2"><section>{bench(a)}</section><section>{bench(b)}</section></div>', dist=s_.dist_html(w, a, b))
+            return dict(hero=s_.board(w, a, b, pre, bsa, bsb, mid, False, bx, foot) + s_.rope(a, b, pa, "chance to win"),
+                        lu=(s_.left_strip(w, a, b) if w == s.nxt else "") + f'<section><h2>Lineups</h2>{lu}</section><div class="grid2"><section>{bench(a)}</section><section>{bench(b)}</section></div>', dist=s_.dist_html(w, a, b))
         side_ = getattr(s, "side_of", None) if w == s.nxt and getattr(s, "side_w", None) == w else None; alts = ""
         if side_ and all(r in (getattr(s, "LIVE", None) or {}).get("lu", {}) for r in (a, b)):
             T0 = {r: s_.TEAM[(w, r)] for r in (a, b)}; X0 = s.XC.get((w, a, b), 0.0)
             now_ = {r: set(T0[r]["live"]["starters"]) for r in (a, b)}; B_ = {r: side_(r, True) for r in (a, b)}
-            can = [set(B_[r]["live"]["starters"]) != now_[r] for r in (a, b)]; P0 = parts(can=can)
+            gain = [max(0.0, (B_[r]["mu"] - T0[r]["mu"]) * s_.f) for r in (a, b)]          # what the projection goes up by
+            can = [set(B_[r]["live"]["starters"]) != now_[r] and round(g_, 1) > 0 for r, g_ in zip((a, b), gain)]; P0 = parts(can=can)
             try:          # the same pieces with one side, the other, or both on their best possible lineup: swapped in on the page with a tap, gone on a refresh
                 for ka, kb in ((1, 0), (0, 1), (1, 1)):
                     if (ka and not can[0]) or (kb and not can[1]): continue
