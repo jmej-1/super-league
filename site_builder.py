@@ -613,11 +613,11 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .lft{max-width:640px;margin:24px auto 0;color:var(--chalk)}
 .lfm{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;margin:6px 0 10px}.lfm b{font:800 20px/1 var(--disp);font-variant-numeric:tabular-nums}.lfm b:last-child{text-align:right}.lfm span{font:700 14px/1 var(--disp);color:#B8C2D6}
 .ckr{display:grid;grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr);gap:8px;align-items:center;min-height:43px}.ckr>b{font:600 13px/1 var(--body);text-align:center;color:#8E9AB3;white-space:nowrap}.ckr>b.on{color:var(--flag)}.ckr small{font-size:12px;color:#7785A3;padding:0 9px}
-.cka,.ckb{display:flex;flex-wrap:wrap;gap:4px;min-width:0;--sz:36px}.many{--sz:30px}.many .jk b{font-size:15px}.ckr:has(.many){padding:4px 0}.cka{justify-content:flex-end}
+.cka,.ckb{display:flex;flex-wrap:wrap;gap:4px;min-width:0;--sz:36px}.many{--sz:30px}.many .jk b{font-size:19px;-webkit-text-stroke-width:1.25px}.ckr:has(.many){padding:4px 0}.cka{justify-content:flex-end}
 .jk{flex:none;display:flex;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .jk>i{flex:none;position:relative;width:var(--sz);height:var(--sz);border-radius:50%;display:grid;place-items:center;overflow:hidden;font-style:normal;transition:transform .15s;background:repeating-conic-gradient(var(--turf) 0 2.5%,transparent 2.5% 25%),conic-gradient(var(--flag) var(--e),rgba(238,242,248,.3) 0)}
 .jk>i::before{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--j);box-shadow:0 0 0 1.5px var(--turf)}
-.jk b{position:relative;font:900 18px/1 var(--disp);color:var(--n);letter-spacing:.5px}.jk b::before,.jk b::after{content:attr(data-n);position:absolute;inset:0;z-index:-1}.jk b{z-index:1}.jk b::before{-webkit-text-stroke:7px var(--t);z-index:-2}.jk b::after{-webkit-text-stroke:4.5px var(--j)}.jk .nfl{position:absolute;inset:5px;width:auto;height:auto;margin:0;opacity:.2}.jk .lo .nfl{opacity:1;inset:8px;filter:drop-shadow(0 0 1px #fff)}
+.jk b{position:relative;font:900 23px/1 var(--disp);color:var(--n);-webkit-text-stroke:1.5px var(--t);paint-order:stroke fill}.jk .nfl{position:absolute;inset:5px;width:auto;height:auto;margin:0;opacity:.2}.jk .lo .nfl{opacity:1;inset:8px;filter:drop-shadow(0 0 1px #fff)}
 .jk.fin{opacity:.45}.jk:hover>i,.jk:focus-visible>i,.jk.open>i{transform:scale(1.14)}.jk:focus-visible>i{outline:2px solid var(--chalk)}
 .board:has(.blb){align-items:stretch}.board .blb{margin-top:auto}@media (max-width:760px){.dist h2 small{display:block;margin:4px 0 0}}
 .blb{display:inline-block;margin-top:9px;font:600 12.5px/1 var(--body);padding:8px 13px;border-radius:999px;border:1px solid rgba(238,242,248,.32);background:none;color:var(--chalk);cursor:pointer}.blb:hover{border-color:var(--chalk)}.blb[aria-pressed=true]{background:var(--flag);border-color:var(--flag);color:#0B1A3A}.blb.no{border-color:transparent;color:#7785A3;cursor:default;padding:8px 0}
@@ -2836,8 +2836,8 @@ class Site:
             v = f"{fp(pts)} points" if on_ or e >= 1 else f"{s_.proj(i, w)[0]:.1f} projected"
             nm_ = s.nm(i) if i.isdigit() else f"{NFL_CITY.get(i, '')} {NFL_NICK.get(i, i)}".strip()
             tip = f'<a href="#/{"player" if i.isdigit() else "nfl"}/{i}">{E(nm_)}</a><small>{E(s_.posd(i))}, {tm} {opp}</small><b>{v}</b>' + (f"<em>{clock(e)}</em>" if on_ or e >= 1 else "")
-            return (f'<span class="jk{" on" if on_ else " fin" if e >= 1 else ""}" style="--e:{e * 100:.1f}%;--j:{c[0]};--n:{c[1]};--t:{c[3] if len(c) > 3 else c[2]}" tabindex="0" role="button" aria-label="{E(nm_)}, {E(s_.posd(i))}, {v}" data-tip="{E(tip)}">'
-                    f'<i{"" if no else ' class="lo"'}><i class="nfl N{tm}"></i>{f'<b data-n="{E(no)}">{E(no)}</b>' if no else ""}</i></span>')
+            return (f'<span class="jk{" on" if on_ else " fin" if e >= 1 else ""}" style="--e:{e * 100:.1f}%;--j:{c[0]};--n:{c[1]};--t:{c[3] if len(c) > 3 else c[2] if c[2].lower() != c[1].lower() else "#000000" if c[1].lower() == "#ffffff" else "rgba(0,0,0,.55)"}" tabindex="0" role="button" aria-label="{E(nm_)}, {E(s_.posd(i))}, {v}" data-tip="{E(tip)}">'
+                    f'<i{"" if no else ' class="lo"'}><i class="nfl N{tm}"></i>{f'<b>{E(no)}</b>' if no else ""}</i></span>')
         rows = ""; none = '<small>None</small>'
         for k in open_:
             X = {r: order([x for x in ps_[r] if x[0] == k]) for r in ps_}; on_ = any(x[5] for r in X for x in X[r])
