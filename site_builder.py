@@ -613,12 +613,19 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .lft{max-width:640px;margin:24px auto 0;color:var(--chalk)}
 .lfm{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;margin:6px 0 10px}.lfm b{font:800 20px/1 var(--disp);font-variant-numeric:tabular-nums}.lfm b:last-child{text-align:right}.lfm span{font:700 14px/1 var(--disp);color:#B8C2D6}
 .ckr{display:grid;grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr);gap:8px;align-items:center;min-height:43px}.ckr>b{font:600 13px/1 var(--body);text-align:center;color:#8E9AB3;white-space:nowrap}.ckr>b.on{color:var(--flag)}.ckr small{font-size:12px;color:#7785A3;padding:0 9px}
-.cka,.ckb{display:flex;flex-wrap:wrap;gap:4px;min-width:0;--sz:36px}.many{--sz:30px}.many .jk b{font-size:20px}.ckr:has(.many){padding:4px 0}.cka{justify-content:flex-end}
+.cka,.ckb{display:flex;flex-wrap:wrap;gap:4px;min-width:0;--sz:36px}.many{--sz:30px}.many .jk b{font-size:15px}.ckr:has(.many){padding:4px 0}.cka{justify-content:flex-end}
 .jk{flex:none;display:flex;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .jk>i{flex:none;position:relative;width:var(--sz);height:var(--sz);border-radius:50%;display:grid;place-items:center;overflow:hidden;font-style:normal;transition:transform .15s;background:repeating-conic-gradient(var(--turf) 0 2.5%,transparent 2.5% 25%),conic-gradient(var(--flag) var(--e),rgba(238,242,248,.3) 0)}
 .jk>i::before{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--j);box-shadow:0 0 0 1.5px var(--turf)}
-.jk b{position:relative;font:900 24px/1 var(--disp);color:var(--n)}.jk .nfl{position:absolute;inset:5px;width:auto;height:auto;margin:0;opacity:.2}.jk .lo .nfl{opacity:1;inset:8px;filter:drop-shadow(0 0 1px #fff)}
+.jk b{position:relative;font:900 18px/1 var(--disp);color:var(--n);letter-spacing:.5px}.jk b::before,.jk b::after{content:attr(data-n);position:absolute;inset:0;z-index:-1}.jk b{z-index:1}.jk b::before{-webkit-text-stroke:7px var(--t);z-index:-2}.jk b::after{-webkit-text-stroke:4.5px var(--j)}.jk .nfl{position:absolute;inset:5px;width:auto;height:auto;margin:0;opacity:.2}.jk .lo .nfl{opacity:1;inset:8px;filter:drop-shadow(0 0 1px #fff)}
 .jk.fin{opacity:.45}.jk:hover>i,.jk:focus-visible>i,.jk.open>i{transform:scale(1.14)}.jk:focus-visible>i{outline:2px solid var(--chalk)}
+.board:has(.blb){align-items:stretch}.board .blb{margin-top:auto}@media (max-width:760px){.dist h2 small{display:block;margin:4px 0 0}}
+.blb{display:inline-block;margin-top:9px;font:600 12.5px/1 var(--body);padding:8px 13px;border-radius:999px;border:1px solid rgba(238,242,248,.32);background:none;color:var(--chalk);cursor:pointer}.blb:hover{border-color:var(--chalk)}.blb[aria-pressed=true]{background:var(--flag);border-color:var(--flag);color:#0B1A3A}.blb.no{border-color:transparent;color:#7785A3;cursor:default;padding:8px 0}
+.dbox{background:var(--turf);border-radius:12px;padding:16px 16px 12px;color:var(--chalk)}.dch{position:relative;height:clamp(170px,26vw,250px);padding-top:34px;box-sizing:border-box;border-bottom:1px solid rgba(238,242,248,.28)}.dch svg{display:block;width:100%;height:100%;overflow:visible}
+.dch path{vector-effect:non-scaling-stroke}.dch .af{fill:var(--flag);opacity:.3}.dch .lnf{fill:none;stroke:var(--flag);stroke-width:2.5}.dch .au{fill:#C7D0E2;opacity:.24}.dch .lnu{fill:none;stroke:#C7D0E2;stroke-width:2.5}
+.dl{position:absolute;transform:translateX(-50%);z-index:1}.dl .im{display:block;width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 2px var(--turf)}
+.dtk{position:relative;height:24px;font-size:12px;color:#8E9AB3}.dtk span{position:absolute;top:6px;transform:translateX(-50%)}
+.dr{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,1fr);align-items:baseline;gap:8px;padding:9px 0;border-top:1px solid rgba(238,242,248,.12)}.dr .dn{font:800 18px/1.1 var(--disp)}.dr.f .dn{color:var(--flag)}.dr span{text-align:right}.dr span b{font:800 22px/1 var(--disp)}.dr small{display:block;font-size:12px;color:#8E9AB3;margin-top:2px}
 .jktip{position:absolute;z-index:60;background:#fff;color:var(--ink);border-radius:10px;padding:9px 13px 10px;box-shadow:0 8px 26px rgba(0,0,0,.35);font-size:13px;line-height:1.35;text-align:center;white-space:nowrap}.jktip a{display:block;text-decoration:none;font:800 17px/1.15 var(--disp);color:var(--ink)}.jktip small{display:block;color:var(--mute);font-size:12.5px}.jktip b{font-weight:700}.jktip em{display:block;font-style:normal;color:#8A6A08;font-size:12.5px}
 .fproj{display:block;font:600 13px/1 var(--body);color:#B8C2D6;margin-top:6px;white-space:nowrap}
 .livedot{display:inline-flex;align-items:center;gap:7px;font:800 16px/1 var(--disp);letter-spacing:.04em;color:var(--ink);background:var(--flag);padding:5px 9px;border-radius:3px;vertical-align:middle}
@@ -2829,8 +2836,8 @@ class Site:
             v = f"{fp(pts)} points" if on_ or e >= 1 else f"{s_.proj(i, w)[0]:.1f} projected"
             nm_ = s.nm(i) if i.isdigit() else f"{NFL_CITY.get(i, '')} {NFL_NICK.get(i, i)}".strip()
             tip = f'<a href="#/{"player" if i.isdigit() else "nfl"}/{i}">{E(nm_)}</a><small>{E(s_.posd(i))}, {tm} {opp}</small><b>{v}</b>' + (f"<em>{clock(e)}</em>" if on_ or e >= 1 else "")
-            return (f'<span class="jk{" on" if on_ else " fin" if e >= 1 else ""}" style="--e:{e * 100:.1f}%;--j:{c[0]};--n:{c[1]}" tabindex="0" role="button" aria-label="{E(nm_)}, {E(s_.posd(i))}, {v}" data-tip="{E(tip)}">'
-                    f'<i{"" if no else ' class="lo"'}><i class="nfl N{tm}"></i>{f"<b>{E(no)}</b>" if no else ""}</i></span>')
+            return (f'<span class="jk{" on" if on_ else " fin" if e >= 1 else ""}" style="--e:{e * 100:.1f}%;--j:{c[0]};--n:{c[1]};--t:{c[3] if len(c) > 3 else c[2]}" tabindex="0" role="button" aria-label="{E(nm_)}, {E(s_.posd(i))}, {v}" data-tip="{E(tip)}">'
+                    f'<i{"" if no else ' class="lo"'}><i class="nfl N{tm}"></i>{f'<b data-n="{E(no)}">{E(no)}</b>' if no else ""}</i></span>')
         rows = ""; none = '<small>None</small>'
         for k in open_:
             X = {r: order([x for x in ps_[r] if x[0] == k]) for r in ps_}; on_ = any(x[5] for r in X for x in X[r])
@@ -5918,7 +5925,7 @@ class Site:
         for a in (nxt["adds"] if nxt else []):
             rrows.append(f'<tr class="pick"><td><b>{s_.pa(a, nm(a))}</b><small>Projected pickup</small></td><td class="c">Start</td><td class="r">{pj(a):.1f}</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>')
         roster_t = (f'<div class="scroll"><table><thead><tr><th>Player</th><th class="c">Wk {wk0}</th><th class="r">Proj</th><th class="r">GS here</th><th class="r">PPG here</th><th class="r" title="Wins above replacement while starting for this team">WAR here</th></tr></thead><tbody>{"".join(rrows)}</tbody></table></div>'
-                    f'<p class="note">Start/Bench = the model\'s best lineup for Week {wk0} (<a class="go" href="{s_.gurl_r(wk0, r, pre)}">see the matchup</a>). GS, PPG and WAR only count starts for this team.</p>')
+                    f'<p class="note">Start/Bench is the lineup set in Sleeper for Week {wk0} (<a class="go" href="{s_.gurl_r(wk0, r, pre)}">see the matchup</a>). GS, PPG and WAR only count starts for this team.</p>')
         contrib = sorted(st.items(), key=lambda kv: -kv[1][2])
         top = "".join(f'<tr><td class="rk">{k}</td><td><b>{s_.pa(i, nm(i))}</b>{"" if i in s.rost[r] else "<small>no longer on team</small>"}</td><td class="r">{v[0]} GS</td><td class="r">{v[1]:.1f}<small>{v[1] / max(v[0], 1):.1f} avg</small></td><td class="r big">{v[2]:+.2f}</td></tr>' for k, (i, v) in enumerate(contrib[:8], 1))
         tr = []
@@ -8179,12 +8186,12 @@ class Site:
         chips = "".join(f'<a href="{s_.gurl(w, x, y, pre)}"{" aria-current=page" if {x, y} == {a, b} else ""}>{E(s_.M[x])} v {E(s_.M[y])}</a>' for x, y in (s_.by_seed(w, *g) for g in gl))
         return f'<nav class="subnav" aria-label="Week {w} games"><div class="wrap">{chips}</div></nav>'
 
-    def board(s_, w, a, b, pre, sa, sb, mid, done, extra=None):
-        """extra: {r: [(label, value), ...]} shown under each score."""
+    def board(s_, w, a, b, pre, sa, sb, mid, done, extra=None, foot=None):
+        """extra: {r: [(label, value), ...]} shown under each score. foot: {r: html} under that."""
         def side(r, sc, lost):
             ex = "".join(f'<span><b>{v}</b>{k}</span>' for k, v in (extra or {}).get(r, []))
             return (f'<div class="tmw"><a class="tm" href="{s_.turl(r, pre)}">{s_.logo(r, pre, "lgh")}<b>{E(s_.TN(r))}</b><small>{E(s_.M[r])}, {s_.rec_at(r, w - 1)}</small></a>'
-                    f'<div class="sc {"l" if lost else ""}">{sc}</div>{f"<div class=bx>{ex}</div>" if ex else ""}</div>')
+                    f'<div class="sc {"l" if lost else ""}">{sc}</div>{f"<div class=bx>{ex}</div>" if ex else ""}{(foot or {}).get(r, "")}</div>')
         la = done and float(sa) < float(sb); lb = done and float(sb) < float(sa)
         return f'<div class="board">{side(a, sa, la)}<div class="mid">{mid}</div>{side(b, sb, lb)}</div>'
 
@@ -8952,10 +8959,33 @@ class Site:
         else: t_.append(f'{E(s_.TN(fav_, w))} {"leads the way" if live else "is favored"}, with a {pct(p_)} chance to win{" right now" if live else ""}.')
         return f'<p class="wlede">{" ".join(t_)}</p>'
 
+    def dist_html(s_, w, a, b):
+        """Range of outcomes: how likely each final score is for each team. A team's curve adds up its players: points already scored, plus everyone
+        still to play at his projection, with his position's spread, its lean toward big games, and what teammates share. The two curves make the win chance."""
+        from scipy.stats import pearson3
+        D = {}
+        for r in (a, b):
+            t = s_.TEAM[(w, r)]; m, sd = s_.upcoming(w, r); D[r] = (m, sd, max(t.get("skew") or 0.0, 1e-3), s_.now_pts(w, r) if t.get("live") else 0.0)
+        if max(D[r][1] for r in D) < 0.5: return ""
+        q = lambda r, p_: max(D[r][3], float(pearson3.ppf(p_, D[r][2], loc=D[r][0], scale=max(D[r][1], 0.01))))
+        lo = min(q(r, .004) for r in D); hi = max(q(r, .996) for r in D); lo, hi = lo - 2, hi + 2; X = np.linspace(lo, hi, 121); pos = lambda v: (v - lo) / (hi - lo) * 100
+        Y = {r: np.where(X >= D[r][3] - 1e-9, pearson3.pdf(X, D[r][2], loc=D[r][0], scale=max(D[r][1], 1.2)), 0.0) for r in D}
+        top = min(max(y.max() for y in Y.values()), 3.2 * min(y.max() for y in Y.values())) * 1.12
+        path = lambda y: "M" + "L".join(f"{pos(x):.2f} {100 - min(v / top, 1) * 100:.2f}" for x, v in zip(X, y)); fav = a if s_.win_p(s_.upcoming(w, a), s_.upcoming(w, b)) >= 0.5 else b
+        cl = lambda r: "f" if r == fav else "u"
+        svg = "".join(f'<path class="a{cl(r)}" d="{path(Y[r])}L{pos(X[-1]):.2f} 100L{pos(X[0]):.2f} 100Z"/><path class="ln{cl(r)}" d="{path(Y[r])}"/>' for r in sorted((a, b), key=lambda r: r == fav))
+        pk = {r: pos(float(X[int(np.argmax(Y[r]))])) for r in D}; l_, r_ = sorted((a, b), key=lambda r: pk[r]); gap = 11 - (pk[r_] - pk[l_])
+        lx = dict(pk)
+        if gap > 0: lx[l_] -= gap / 2; lx[r_] += gap / 2
+        lg = "".join(f'<span class="dl" style="left:{min(max(lx[r], 5), 95):.1f}%;top:{max(0, 100 - min(float(Y[r].max()) / top, 1) * 100):.1f}%">{s_.logo(r, "", "")}</span>' for r in (a, b))
+        st = 20 if hi - lo > 70 else 10; tk = "".join(f'<span style="left:{pos(v):.1f}%">{v}</span>' for v in range(int(math.ceil(lo / st)) * st, int(hi) + 1, st) if 3 < pos(v) < 97)
+        row = lambda r: f'<div class="dr {cl(r)}"><b class="dn">{E(s_.TN(r))}</b>' + "".join(f"<span><b>{v:.0f}</b><small>{k}</small></span>" for k, v in (("floor", q(r, .1)), ("expected", D[r][0]), ("ceiling", q(r, .9)))) + "</div>"
+        return (f'<section class="dist"><h2>Range of outcomes <small>8 in 10 land between floor and ceiling</small></h2><div class="dbox"><div class="dch">{lg}<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" '
+                f'aria-label="How likely each final score is: {E(s_.TN(a))} around {D[a][0]:.0f}, {E(s_.TN(b))} around {D[b][0]:.0f}">{svg}</svg></div><div class="dtk">{tk}</div>{row(a)}{row(b)}</div></section>')
     def _game_next(s_, w, a, b):
         s = s_.s; pre = "../"; nm = s_.s.nm; yr = s_.yr; out = s_.SIM[0]
         A, B = s_.upcoming(w, a), s_.upcoming(w, b); pa = s_.win_p(A, B)
-        slots = s.L["lineup"]
+        slots = s.L["lineup"]; set_ = {}          # set_: while a best lineup is being drawn, who's set in Sleeper
         def lineup(r):
             t = s_.TEAM[(w, r)]; lv = t.get("live")
             L_ = (list(lv["starters"]) if lv else list(t["lineup"])) + [None] * len(slots); L_ = L_[:len(slots)]; out_ = []
@@ -8965,12 +8995,11 @@ class Site:
                     lvp = i in lv.get("inprog", ())
                     out_.append((slots[k], i, lv["played"][i], ("final", stg("pk", "Live") if lvp else stg("fin", "Final")), "")); continue
                 p, why = s_.proj(i, w); inj = s.PL.get(i, {}).get("inj")
-                tag = stg("pk", "Pickup") if i in t["adds"] else inj_tag(inj)
+                tag = stg("pk", "Pickup") if i in t["adds"] else stg("pk", "Swapped in") if set_.get(r) is not None and i not in set_[r] else inj_tag(inj)
                 out_.append((slots[k], i, p, ("projlive" if lv else "proj", tag), ""))
             return out_          # before/during the game: plain slots; RB1/RB2 ranking is a postgame look
         live = s_.wk_live(w)
         tot = (lambda r, mu: f'{fp(s_.now_pts(w, r))}<small>Proj {mu:.1f}</small>') if live else (lambda r, mu: f"{mu:.1f}")
-        lu = s_.slot_rows(lineup(a), lineup(b), (tot(a, A[0]), tot(b, B[0])), fmt="{:.1f}", hl=False, kw=w)
         LV_ = getattr(s, "LIVE", None) or {}
         def bstate(i):                          # live week: a bench player whose game has started is locked on the bench, with real points
             if not (live and LV_.get("week") == w): return None
@@ -9019,24 +9048,48 @@ class Site:
         series = s_.series_html(w, a, b, pre)      # every other meeting this season, played or still to come
         is_live = s_.wk_live(w)
         mid = ('<span class="livedot">LIVE</span>' if is_live else f'<span class="tag soft">{"Up next" if w == s.nxt else "Upcoming"}</span><div style="margin-top:8px">Projected</div>')
-        split = s_.rope(a, b, pa, "chance to win")
-        bsa, bsb = (fp(s_.now_pts(w, a)), fp(s_.now_pts(w, b))) if is_live else (f"{A[0]:.1f}", f"{B[0]:.1f}")
-        bx = {a: [("projected", f"{A[0]:.1f}")], b: [("projected", f"{B[0]:.1f}")]} if is_live else None
+        def parts(best=(False, False), can=None):
+            """The pieces of the page that follow the lineups: the scoreboard with the odds and time left, the lineups and benches, the range of outcomes."""
+            A, B = s_.upcoming(w, a), s_.upcoming(w, b); pa = s_.win_p(A, B)
+            bsa, bsb = (fp(s_.now_pts(w, a)), fp(s_.now_pts(w, b))) if is_live else (f"{A[0]:.1f}", f"{B[0]:.1f}")
+            bx = {a: [("projected", f"{A[0]:.1f}")], b: [("projected", f"{B[0]:.1f}")]} if is_live else None
+            foot = {r: (f'<button type="button" class="blb" data-k="{k}" aria-pressed="{"true" if best[k] else "false"}">Best lineup</button>' if can[k] else '<span class="blb no">Best lineup set</span>')
+                    for k, r in enumerate((a, b))} if can else None
+            lu = s_.slot_rows(lineup(a), lineup(b), (tot(a, A[0]), tot(b, B[0])), fmt="{:.1f}", hl=False, kw=w)
+            return dict(hero=s_.board(w, a, b, pre, bsa, bsb, mid, False, bx, foot) + s_.rope(a, b, pa, "chance to win") + (s_.left_strip(w, a, b) if w == s.nxt else ""),
+                        lu=f'<section><h2>Lineups</h2>{lu}</section><div class="grid2"><section>{bench(a)}</section><section>{bench(b)}</section></div>', dist=s_.dist_html(w, a, b))
+        side_ = getattr(s, "side_of", None) if w == s.nxt and getattr(s, "side_w", None) == w else None; alts = ""
+        if side_ and all(r in (getattr(s, "LIVE", None) or {}).get("lu", {}) for r in (a, b)):
+            T0 = {r: s_.TEAM[(w, r)] for r in (a, b)}; X0 = s.XC.get((w, a, b), 0.0)
+            now_ = {r: set(T0[r]["live"]["starters"]) for r in (a, b)}; B_ = {r: side_(r, True) for r in (a, b)}
+            can = [set(B_[r]["live"]["starters"]) != now_[r] for r in (a, b)]; P0 = parts(can=can)
+            try:          # the same pieces with one side, the other, or both on their best possible lineup: swapped in on the page with a tap, gone on a refresh
+                for ka, kb in ((1, 0), (0, 1), (1, 1)):
+                    if (ka and not can[0]) or (kb and not can[1]): continue
+                    ta, tb = dict(T0[a], **B_[a]) if ka else T0[a], dict(T0[b], **B_[b]) if kb else T0[b]
+                    if ka and kb and set(ta["adds"]) & set(tb["adds"]): tb = dict(T0[b], **side_(b, True, set(ta["adds"])))          # one free agent can't join both teams
+                    s_.TEAM[(w, a)], s_.TEAM[(w, b)] = ta, tb; s.XC[(w, a, b)] = s.XC[(w, b, a)] = s.pair_cov(ta, tb)
+                    set_.clear(); set_.update({r: now_[r] for r, k in ((a, ka), (b, kb)) if k})
+                    P = parts((bool(ka), bool(kb)), can); alts += f'<template class="vt" data-v="{ka}{kb}">' + "".join(f'<div data-x="{k}">{v}</div>' for k, v in P.items()) + "</template>"
+            finally:
+                s_.TEAM[(w, a)], s_.TEAM[(w, b)] = T0[a], T0[b]; s.XC[(w, a, b)] = s.XC[(w, b, a)] = X0; set_.clear()
+        else: P0 = parts()
+        V = {k: f'<div class="vx" data-x="{k}">{v}</div>' for k, v in P0.items()}
         later = "" if w == s.nxt else f'<p class="note">Weeks after the next one use each player\'s recent Sleeper projections, so these firm up as the week gets closer.</p>'
         body = f"""<section class="field"><div class="wrap"><a class="back" href="../schedule.html#wk{w}">{E(s_.wlab(w))} schedule</a>
-{s_.board(w, a, b, pre, bsa, bsb, mid, False, bx)}{split}{s_.left_strip(w, a, b) if w == s.nxt else ""}</div></section>
+{V["hero"]}</div></section>
 {s_.game_nav(w, a, b, pre)}
 <main class="wrap">
 {s_.next_lede(w, a, b, pa, is_live)}
-{s_.pbanner(w, a, b)}<section><h2>{"Lineups" if is_live else "Projected lineups"}</h2>{lu}</section>
-<div class="grid2"><section>{bench(a)}</section><section>{bench(b)}</section></div>
+{s_.pbanner(w, a, b)}{V["lu"]}
+{V["dist"]}
 {s_.wp_chart(w, a, b, pre) if is_live else ""}
 <section><h2>What's at stake <small>odds if they win vs lose this game</small></h2><div class="grid2"><div>{stakes(a, la)}</div><div>{stakes(b, lb)}</div></div></section>
 {s_.odds_moves(w, a, b)}
 <section><h2>Tale of the tape</h2><div class="panel">{tape}</div></section>
 <section><h2>Season series</h2><div class="mini">{series}</div></section>
 {s_.story_block(w, a, b, pre, "more")}
-</main>{s_.footer(pre)}"""
+</main>{alts}{s_.footer(pre)}"""
         return page(f"{s_.wlab(w)}: {s_.TN(a)} vs {s_.TN(b)}, Super League {yr}", body, pre, "schedule")
 
 
@@ -9344,6 +9397,12 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   document.addEventListener('pointercancel',function(){ scr=null; });
   document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('wpd')){e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));} });
   var pc=document.createElement('div'); pc.className='pcard'; pc.hidden=true; pc.innerHTML='<div class="in" role="dialog" aria-modal="true"></div>'; document.body.appendChild(pc);
+  // best lineup buttons: swap in the page pieces drawn with that side's (or both sides') best possible lineup; a refresh goes back to Sleeper
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('button.blb'); if(!b) return; var g=b.closest('.gpb'); if(!g) return;
+    var X=[].slice.call(g.querySelectorAll('.vx')); if(!g._v){ g._v='00'; g._v0={}; X.forEach(function(x){ g._v0[x.getAttribute('data-x')]=x.innerHTML; }); }
+    var k=+b.getAttribute('data-k'), v=g._v.split(''); v[k]=v[k]==='1'?'0':'1'; v=v.join(''); var t=v==='00'?null:g.querySelector('template.vt[data-v="'+v+'"]'); if(v!=='00'&&!t) return; g._v=v;
+    X.forEach(function(x){ var n=x.getAttribute('data-x'), s=t&&t.content.querySelector('[data-x="'+n+'"]'); x.innerHTML=t?s.innerHTML:g._v0[n]; fixLinks(x); });
+    var nb=g.querySelector('button.blb[data-k="'+k+'"]'); if(nb) nb.focus({preventScroll:true}); });
   // the small bubble over a player in the minutes-left rows: hover on a computer, tap on a phone
   var jt=document.createElement('div'); jt.className='jktip'; jt.hidden=true; jt.setAttribute('role','tooltip'); document.body.appendChild(jt); var jo=null, jh=0;
   function jkShow(el){ clearTimeout(jh); if(jo===el&&!jt.hidden) return; jkHide(); jo=el; el.classList.add('open'); jt.innerHTML=el.getAttribute('data-tip'); jt.hidden=false;
