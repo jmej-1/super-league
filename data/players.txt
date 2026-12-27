@@ -371,7 +371,7 @@
 4992|Dante Pettis|WR||Questionable|8|
 4993|Mike Gesicki|TE|CIN||8|
 4995|Ian Thomas|TE|LV||8|
-4999|Josh Sweat|DE|ARI||8|
+4999|Josh Sweat|DE|ARI|Questionable|8|
 5001|Dalton Schultz|TE|HOU||8|
 5008|Durham Smythe|TE|BAL|IR|8|
 5011|Michael Dickson|P|SEA||8|
@@ -756,7 +756,7 @@
 7409|Isaac Alarcon|OT|SF||6|OL,OT
 7419|James Pierre|CB|MIN|Out|6|
 7440|Aaron Brewer|OL|MIA||6|
-7443|Teair Tart|DT|LAC||6|
+7443|Teair Tart|DT|LAC|Questionable|6|
 7448|Nick Leverett|G|DAL||6|
 7451|Cam Gill|LB|BAL||6|
 7467|Blake Gillikin|P|ARI||6|
@@ -1060,7 +1060,7 @@
 8330|Quentin Lake|DB|LAR||4|
 8331|Otito Ogbonnia|DL|DAL|Questionable|4|
 8332|Matthew Butler|DL|MIA||4|
-8333|Alontae Taylor|DB|TEN||4|
+8333|Alontae Taylor|DB|TEN|Questionable|4|
 8334|Malcolm Rodriguez|LB|DET|IR|4|
 8336|Tyreke Smith|DL|KC||4|
 8339|Kyle Hamilton|DB|BAL|Questionable|4|
@@ -1496,7 +1496,7 @@
 11328|Jalen Redmond|DE|MIN||4|
 11330|Rejzohn Wright|CB|NO|IR|3|
 11336|Eku Leota|LB|ARI||3|
-11338|Cory Durden|DT|NE||3|
+11338|Cory Durden|DT|NE|Questionable|3|
 11343|Starling Thomas V|CB|ARI||3|
 11345|Chris Smith|DL|||3|
 11348|Trevor Nowaske|LB|DET|Questionable|3|
@@ -2307,7 +2307,7 @@
 13209|Jordan Turner|LB|DEN||1|
 13210|Drake Dabney|TE|GB||1|
 13213|Lucas Scott|RB|BAL||1|
-13214|Kaimon Rucker|LB|BAL||1|
+13214|Kaimon Rucker|LB|BAL|Questionable|1|
 13215|Kai Kroeger|P|HOU||1|
 13216|Derrick Canteen|CB|||1|
 13224|Anthony Campbell|DT|GB||1|
@@ -2374,7 +2374,7 @@
 13342|John Michael Gyllenborg|TE|KC|IR|0|
 13343|Vinny Anthony II|WR|ATL||0|
 13345|Jonah Coleman|RB|DEN||0|
-13346|Denzel Boston|WR|CLE||0|
+13346|Denzel Boston|WR|CLE|Questionable|0|
 13347|Demond Claiborne|RB|MIN|IR|0|
 13348|J'Mari Taylor|RB|JAX||0|
 13349|Eli Stowers|TE|PHI||0|
