@@ -603,15 +603,19 @@ a.prow{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:cen
 a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-decoration:underline}
 .prow .pp{font:800 15px var(--disp);color:var(--chalk);background:var(--turf);text-align:center;padding:4px 0;border-radius:3px}
 .prow .pnm b{display:block} .prow .pnm small{color:var(--mute);font-size:13px} .prow .r{font:800 20px var(--disp)} .prow .r small{display:block;font:500 11px var(--body);color:var(--mute)}
-.fleft{white-space:nowrap}.lbs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 5px}.lbr{display:flex;height:4px;border-radius:2px;overflow:hidden;background:rgba(238,242,248,.14)}.lbr i{display:block;height:100%}.lbr .yt{background:#B8C2D6}.lbr .on{background:var(--flag)}.lbs .lbr:last-child{flex-direction:row-reverse}.lft .lm{font-variant-numeric:tabular-nums;font-weight:600;padding:0 0 8px}
+.fleft{white-space:nowrap}.lbs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:6px 0 10px}.lbr{display:flex;height:4px;border-radius:2px;overflow:hidden;background:rgba(238,242,248,.14)}.lbr i{display:block;height:100%}.lbr .yt{background:#B8C2D6}.lbr .on{background:var(--flag)}.lbs .lbr:first-child{flex-direction:row-reverse}
 .gleft{display:block;font:500 12px/1.3 var(--body);color:var(--mute)}.sleft{white-space:nowrap}.onow{color:var(--flag)}.sleft .onow,.gleft .onow{color:#A8860F}
-.lft{max-width:640px;margin:20px auto 0;border-top:1px solid rgba(238,242,248,.16);padding-top:10px;font-size:13px;line-height:1.35;color:var(--chalk)}
-.lft .lr{display:grid;grid-template-columns:minmax(0,1fr) 78px minmax(0,1fr);gap:8px;align-items:baseline;padding:3px 0}
-.lft .lr>div:last-child{text-align:right}.lft .pn{white-space:nowrap}
-.lft .lr>b{text-align:center;font-weight:500;color:#8FA0BC;white-space:nowrap}.lft .lr>b.lnow{color:var(--flag);font-weight:700}
-.lft .lr.lh{grid-template-columns:auto auto;justify-content:space-between}
 @media (max-width:760px){.fleft,.sleft{display:block;margin-top:3px}.fm:has(.fleft) .ksep,small:has(.sleft) .ksep{display:none}}
-.lft .lh{color:#B8C2D6;padding-bottom:5px}
+.lft{max-width:560px;margin:20px auto 0;border-top:1px solid rgba(238,242,248,.16);padding-top:12px;font-size:13px;line-height:1.35;color:var(--chalk)}
+.lfm{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px}.lfm b{font:800 22px/1 var(--disp)}.lfm b:last-child{text-align:right}.lfm small{font-size:12px;color:#B8C2D6}
+.tsl{border-top:1px solid rgba(238,242,248,.1)}.tsl summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:center;gap:8px;padding:7px 0}.tsl summary::-webkit-details-marker{display:none}
+.tka,.tkb{display:flex;flex-wrap:wrap;gap:4px}.tka{justify-content:flex-end}.tsw{text-align:center;color:#B8C2D6;font-weight:600;white-space:nowrap}.tsw.on,.tsm .on{color:var(--flag)}
+.tsw::after{content:"";display:block;width:6px;height:6px;margin:1px auto 0;border:solid currentColor;border-width:0 1.5px 1.5px 0;opacity:.6;transform:rotate(45deg)}.tsl[open] .tsw::after{transform:rotate(225deg);margin-top:5px;margin-bottom:-4px}
+.ck{position:relative;flex:none;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:repeating-conic-gradient(var(--turf) 0 3%,transparent 3% 25%),conic-gradient(var(--flag) var(--e),rgba(238,242,248,.28) 0)}
+.ck::before{content:"";position:absolute;inset:3px;border-radius:50%;background:#F4F6FA;box-shadow:0 0 0 1px var(--turf)}.ck .nfl{position:relative;width:17px;height:17px;margin:0}
+.ck.fin{opacity:.5;background:#8FA0BC}.tsl.fin .ck{width:23px;height:23px}.tsl.fin .ck .nfl{width:13px;height:13px}
+.tsg{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);gap:8px;padding:5px 0;align-items:center}.tsg:last-child{padding-bottom:11px}.tsg>div>span{display:block}.tsg>div:first-child{text-align:right}
+.tsg small{color:#B8C2D6;font-size:12px}.tsm{text-align:center;font:700 14px/1.2 var(--disp);color:#D5DCE9}.tsm small{display:block;font:500 11.5px/1.3 var(--body)}
 .fproj{display:block;font:600 13px/1 var(--body);color:#B8C2D6;margin-top:6px;white-space:nowrap}
 .livedot{display:inline-flex;align-items:center;gap:7px;font:800 16px/1 var(--disp);letter-spacing:.04em;color:var(--ink);background:var(--flag);padding:5px 9px;border-radius:3px;vertical-align:middle}
 .livedot::before{content:"";width:8px;height:8px;border-radius:50%;background:#C0392B}
@@ -2780,23 +2784,45 @@ class Site:
         on_, yt = s_.left_min(w, r); full = 60 * len(s_.s.L["lineup"])
         return f'<div class="lbr" aria-hidden="true"><i class="on" style="width:{on_ / full * 100:.2f}%"></i><i class="yt" style="width:{yt / full * 100:.2f}%"></i></div>'
     def left_strip(s_, w, a, b):
-        """Matchup page: who's left on each side, one line per kickoff time. Gone once every starter is done."""
+        """Matchup page: playing time left, then every starter as his NFL team's logo in a clock ring, by time slot. Tap a slot for the NFL games in it.
+        Gone once every starter is done."""
         from zoneinfo import ZoneInfo
-        L_ = {r: s_.to_play(w, r) for r in (a, b)}
-        key = lambda x: (not x[1], f"{s_.g_el(x[3]):.3f}" if x[1] else x[0])          # in play: one line per point in the game, furthest along first
-        ks = sorted({key(x) for r in L_ for x in L_[r]}, key=lambda k: (k[0], -float(k[1]) if not k[0] else 0, k[1]))
-        if not ks: return ""
-        def lab(k):
-            if not k[0]:
-                e_ = float(k[1]) * 60; q_ = min(3, int(e_ // 15)); m_ = max(1, round(15 * (q_ + 1) - e_))
-                return f'<b class="lnow">{"Halftime" if e_ == 30 else "Ending" if e_ >= 59 else ("1st", "2nd", "3rd", "4th")[q_] + f", {m_} min"}</b>'
-            d_ = datetime.datetime.strptime(k[1], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc).astimezone(ZoneInfo("America/New_York"))
-            return f"<b>{d_:%a} {d_:%-I:%M}</b>"
-        def cell(r, k): return ", ".join(f'<a class="pn" href="{"player" if i.isdigit() else "nfl"}/{i}.html">{E(s_.short_nm(i))}</a>' for i in (x[2] for x in L_[r] if key(x) == k))
+        s = s_.s; L_ = {r: s_.to_play(w, r) for r in (a, b)}
+        if not any(L_.values()): return ""
+        gm_ = {tm: g for g in s.sched.get(w, []) for tm in g[1:3]}; ps_ = {}
+        for r in (a, b):          # (slot, NFL game, player, NFL team, share of his game played)
+            lv = s_.live_of(w, r) or {}; left = {x[2]: x for x in L_[r]}
+            ps_[r] = [(gm_[x[3]][0], gm_[x[3]], x[2], x[3], s_.g_el(x[3]) if x[1] else 0.0, x[1]) for x in L_[r]]
+            for i in lv.get("starters") or ():
+                tm = s_.team_at(w, i) if i != "0" else None
+                if i in left or i not in (lv.get("played") or {}) or tm not in gm_: continue
+                ps_[r].append((gm_[tm][0], gm_[tm], i, tm, 1.0, False))
+        open_ = {x[0] for r in ps_ for x in ps_[r] if x[4] < 1}          # slots with someone still to finish; the rest are one Final row at the bottom
+        slot = lambda x: x[0] if x[0] in open_ else "~"
+        def when(k):
+            if k == "~": return "Final"
+            d_ = datetime.datetime.strptime(k, "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc).astimezone(ZoneInfo("America/New_York"))
+            return f"{d_:%a} {d_:%-I:%M}"
+        def clock(e):
+            m_ = e * 60; q_ = min(3, int(m_ // 15))
+            return "Final" if e >= 1 else "Halftime" if m_ == 30 else "Ending" if m_ >= 59 else ("1st", "2nd", "3rd", "4th")[q_] + f", {max(1, round(15 * (q_ + 1) - m_))} min"
+        def tok(x): return f'<i class="ck{" on" if x[5] else " fin" if x[4] >= 1 else ""}" style="--e:{x[4] * 100:.1f}%" title="{E(s_.short_nm(x[2]))}"><i class="nfl N{x[3]}"></i></i>'
+        def who(r, x):
+            pt = f"<b>{fp((s_.live_of(w, r) or {}).get('played', {}).get(x[2], 0.0))}</b>" if x[5] or x[4] >= 1 else f"<small>proj {s_.proj(x[2], w)[0]:.1f}</small>"
+            return f'<span><a class="pn" href="{"player" if x[2].isdigit() else "nfl"}/{x[2]}.html">{E(s_.short_nm(x[2]))}</a> {pt}</span>'
+        rows = ""
+        for k in sorted({slot(x) for r in ps_ for x in ps_[r]}):
+            X = {r: [x for x in ps_[r] if slot(x) == k] for r in ps_}; on_ = any(x[5] for r in X for x in X[r])
+            gs = sorted({x[1][:3] for r in X for x in X[r]}); g_ = ""
+            for g in gs:
+                Y = {r: [x for x in X[r] if x[1][:3] == g] for r in X}; x0 = (Y[a] or Y[b])[0]; at = "vs" if len(x0[1]) > 4 and x0[1][4] else "at"
+                st = f'<small class="{"on" if x0[5] else ""}">{clock(x0[4])}</small>' if x0[5] or (x0[4] >= 1 and k != "~") else f"<small>{when(g[0])}</small>" if k == "~" else ""
+                g_ += f'<div class="tsg"><div>{"".join(who(a, x) for x in Y[a])}</div><div class="tsm">{g[1]} {at} {g[2]}{st}</div><div>{"".join(who(b, x) for x in Y[b])}</div></div>'
+            sm = lambda r: f"{s_.M[r]} {len(X[r])}"
+            rows += (f'<details class="tsl{" fin" if k == "~" else ""}"><summary aria-label="{when(k)}: {E(sm(a))}, {E(sm(b))}"><span class="tka">{"".join(tok(x) for x in reversed(X[a]))}</span>'
+                     f'<span class="tsw{" on" if on_ else ""}">{"In play" if on_ else when(k)}</span><span class="tkb">{"".join(tok(x) for x in X[b])}</span></summary>{g_}</details>')
         mins = lambda r: f"{round(sum(s_.left_min(w, r)))}"
-        return (f'<div class="lft"><div class="lr lh"><div>{s_.left_txt(w, a)}</div><div>{s_.left_txt(w, b)}</div></div>'
-                f'<div class="lbs">{s_.left_bar(w, a)}{s_.left_bar(w, b)}</div><div class="lr lm"><div>{mins(a)}</div><b>minutes left</b><div>{mins(b)}</div></div>'
-                + "".join(f'<div class="lr"><div>{cell(a, k)}</div>{lab(k)}<div>{cell(b, k)}</div></div>' for k in ks) + "</div>")
+        return (f'<div class="lft"><div class="lfm"><b>{mins(a)}</b><small>minutes left</small><b>{mins(b)}</b></div><div class="lbs">{s_.left_bar(w, a)}{s_.left_bar(w, b)}</div>{rows}</div>')
 
     def faceoff(s_, w, a, b, pre):
         """Home page scoreboard: one card per game, one half per team. Gold means ahead: the score and side of whoever is winning, the chance of whoever is favored."""
