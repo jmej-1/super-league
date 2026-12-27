@@ -210,7 +210,7 @@
 3159|Laremy Tunsil|OL|WAS|IR|10|OL,OT
 3160|Jalen Ramsey|CB|PIT||10|
 3161|Carson Wentz|QB|MIN|Out|10|
-3162|Ronnie Stanley|T|BAL||10|OL,OT
+3162|Ronnie Stanley|T|BAL|Questionable|10|OL,OT
 3163|Jared Goff|QB|DET||10|
 3172|DeForest Buckner|DT|SF||10|
 3186|Kenny Clark|DE|DAL||10|
@@ -925,7 +925,7 @@
 7878|Milo Eifler|LB|SF||5|
 7880|Jack Heflin|DT|NYJ|Out|5|
 7891|Brock Wright|TE|DET||5|
-7921|Christian Elliss|LB|NE||5|
+7921|Christian Elliss|LB|NE|Questionable|5|
 7922|Riley Patterson|K|WAS||5|
 7936|Amen Ogbongbemiga|LB|DET||5|
 7946|Jack Stoll|TE|LAR||5|
@@ -977,7 +977,7 @@
 8143|Jerome Ford|RB|ARI||4|
 8144|Chris Olave|WR|NO||4|
 8145|Jeremy Ruckert|TE|NYJ||4|
-8146|Garrett Wilson|WR|NYJ||4|
+8146|Garrett Wilson|WR|NYJ|Questionable|4|
 8147|John Metchie III|WR|CAR||4|
 8148|Jameson Williams|WR|DET||4|
 8150|Kyren Williams|RB|LAR||4|
@@ -2271,7 +2271,7 @@
 13083|Bralyn Lux|DB|CIN||1|
 13086|William Wagner|LS|CIN||1|
 13090|Mapalo Mwansa|LB|CAR||1|
-13094|Jared Harrison-Hunte|DT|ARI||1|
+13094|Jared Harrison-Hunte|DT|ARI|Questionable|1|
 13101|Gage Larvadain|WR|BAL||1|
 13104|Adin Huntington|DT|CLE||1|
 13107|Johnathan Edwards|DB|IND||1|
@@ -2402,7 +2402,7 @@
 13375|Sonny Styles|LB|WAS||0|
 13376|Caleb Downs|DB|DAL||0|
 13377|Arvell Reese|LB|NYG||0|DL,LB
-13379|Josiah Trotter|LB|TB||0|
+13379|Josiah Trotter|LB|TB|Questionable|0|
 13380|Brenen Thompson|WR|LAC|IR|0|
 13381|Jaishawn Barham|LB|DAL||0|DL,LB
 13382|Keionte Scott|DB|TB||0|
