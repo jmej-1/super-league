@@ -7,7 +7,7 @@ Output (all relative links, so it works on Netlify, a Claude artifact, or a loca
   logos/{Manager}.png              copied by superleague.py
 """
 from itertools import combinations
-import html, datetime, os, math, re, sys
+import html, datetime, os, math, re, sys, contextlib, functools
 
 def msn_(n):
     """A count the way a stars page says it: exact up to five or on a milestone, otherwise the milestone it has passed ("more than 10")."""
@@ -1158,6 +1158,12 @@ NFL_NICK = {"ARI": "Cardinals", "ATL": "Falcons", "BAL": "Ravens", "BUF": "Bills
             "NYJ": "Jets", "PHI": "Eagles", "PIT": "Steelers", "SEA": "Seahawks", "SF": "49ers", "TB": "Buccaneers", "TEN": "Titans", "WAS": "Commanders"}
 
 
+def shows_sleeper(fn):
+    """For methods that show this week's matchups: drawn with the lineups set in Sleeper (see Site.lineups)."""
+    @functools.wraps(fn)
+    def g(s_, *a, **k):
+        with s_.lineups(): return fn(s_, *a, **k)
+    return g
 def _jcol():
     """The jersey colors of the player-page badge, read from its one definition in the page script: {team: [jersey, number, trim, ...]}."""
     src = open(os.path.abspath(__file__)).read(); i = src.index("var " + "JCOL={"); blk = src[i:src.index("};", i)]
@@ -2431,6 +2437,7 @@ class Site:
             out = out.replace('<section class="aw-g aw-cat"', f'<nav class="aw-tabs" aria-label="Award groups">{tabs}</nav><section class="aw-g aw-cat"', 1)
         return out
 
+    @shows_sleeper
     def bracket_full(s_, pre=""):
         """The playoffs once the field is set: every round as real games (final scores, live scores, or each side's win chance),
         the winners bracket and its placement games, then the consolation bracket."""
@@ -2612,7 +2619,8 @@ class Site:
                 win = (me > th or (me == th and seed < s_.stand.index(op) + 1)) if done else None
                 pw = None
                 if not done:
-                    try: pw = s_.win_p(s_.upcoming(w, r), s_.upcoming(w, op))
+                    try:
+                        with s_.lineups(): pw = s_.win_p(s_.upcoming(w, r), s_.upcoming(w, op))
                     except Exception: pw = None
                 games.append(dict(w=w, lab=lab, op=op, done=done, live=(not done) and s_.wk_live(w), me=me, th=th, win=win, pw=pw))
         if seed <= s.L.get("playoff_teams", 6):          # the next winners-bracket round while it waits on the games before it
@@ -2713,6 +2721,23 @@ class Site:
         return sum(mus), sd
     class _MS(tuple):          # (mean, spread) that remembers whose and which week, so a head-to-head can add what the two lineups share
         pass
+    @contextlib.contextmanager
+    def lineups(s_, sleeper=True):
+        """Inside this, the current week's teams are their lineups exactly as set in Sleeper (sleeper=True, for showing a matchup), or the lasting basis
+        (False: a spot still to kick off goes to the best player available), which odds history, WPA and title odds always use."""
+        ST = getattr(s_.s, "set_team", None); was = getattr(s_, "_slp", False)
+        if not ST or sleeper == was: yield; return
+        w = s_.s.side_w; XC = getattr(s_.s, "XC", {}) or {}
+        if not hasattr(s_, "_two"):
+            ps = [(a, b) for (w_, a, b) in XC if w_ == w and a in ST and b in ST]
+            s_._two = {False: ({r: s_.TEAM[(w, r)] for r in ST}, {q: XC[(w,) + q] for q in ps}), True: (ST, {q: s_.s.pair_cov(ST[q[0]], ST[q[1]]) for q in ps})}
+        def put(k):
+            for r, t_ in s_._two[k][0].items(): s_.TEAM[(w, r)] = t_
+            for q, v in s_._two[k][1].items(): XC[(w,) + q] = v
+            s_._slp = k
+        put(sleeper)
+        try: yield
+        finally: put(was)
     def upcoming(s_, w, r):
         t = s_.TEAM[(w, r)]; x = s_._MS((t["mu"] * s_.f, t["sd"] * s_.f)); x.w, x.r = w, r; return x
     def sixth_avail(s_):
@@ -2847,6 +2872,7 @@ class Site:
         return (f'<div class="lft"><div class="lbs">{s_.left_bar(w, a)}{s_.left_bar(w, b)}</div>'
                 f'<div class="lfm"><b>{mins(a)}</b><span>minutes left</span><b>{mins(b)}</b></div>{rows}</div>')
 
+    @shows_sleeper
     def faceoff(s_, w, a, b, pre):
         """Home page scoreboard: one card per game, one half per team. Gold has one meaning, on the whole side: favored to win (once it's final, the winner).
         The score shows who's ahead right now: bright, with the arrow pointing at it, and the other one dimmed."""
@@ -2884,6 +2910,7 @@ class Site:
 
     matchup_card = faceoff
 
+    @shows_sleeper
     def mini_game(s_, w, a, b, done, pre):
         s = s_.s
         if done:
@@ -3549,6 +3576,7 @@ class Site:
         except Exception as ex: print("story live numbers:", ex)
         s_._story = m; return m
 
+    @shows_sleeper
     def story_now(s_, kind, args):
         """Today's value of a number a story quotes. wp:W:a:b = a's chance to beat b in week W (None once that game is final);
         ti:r = r's title odds; proj:W:r = r's projection for week W. Percentages in points (53.4), projections in points."""
@@ -5264,7 +5292,7 @@ class Site:
                 gm_ = s_.game_mvp(w, a, b)
                 gmh_ = (f'<span class="gmvp"><b>Game MVP</b> {E(s.pos(gm_[0])) + " " if gm_[0].isdigit() else ""}{E(s.nm(gm_[0]))}, {fp(gm_[1])}</span>') if gm_ else ""
                 return f'<a class="gcard" href="{s_.gurl(w, a, b, pre)}">{row(a, sa, sa > sb)}{row(b, sb, sb > sa)}<div class="gf"><span class="tagf">Final</span>{gmh_}<span>Box score</span></div>{s_.sline(w, a, b)}</a>'
-            A, B = s_.upcoming(w, a), s_.upcoming(w, b); pa = s_.win_p(A, B); live = s_.wk_live(w)
+            with s_.lineups(): A, B = s_.upcoming(w, a), s_.upcoming(w, b); pa = s_.win_p(A, B); live = s_.wk_live(w)
             sc = lambda r, mu: f'{fp(s_.now_pts(w, r))}<small>Proj {mu:.1f}</small>' if live else f"{mu:.1f}"
             row = lambda r, mu: f'<div class="gr">{s_.logo(r, pre, "lg")}<span class="t"><b>{E(s_.TN(r))}</b><small>{E(s_.M[r])}, {s_.rec_at(r, w - 1)}{f'<i class="ksep" aria-hidden="true"></i><span class="sleft">{s_.left_txt(w, r)}</span>' if s_.wk_live(w) else ""}</small></span><span class="s p">{sc(r, mu)}</span></div>'
             return f'<a class="gcard fut" href="{s_.gurl(w, a, b, pre)}">{row(a, A[0])}{row(b, B[0])}<div class="gf">{s_.rope(a, b, pa)}</div>{s_.sline(w, a, b)}</a>'
@@ -5494,7 +5522,8 @@ class Site:
         P = {}
         upd = datetime.date.today().strftime("%B %-d")
         # ---------- home
-        closest = lambda ab: abs(s_.win_p(s_.upcoming(wk0, ab[0]), s_.upcoming(wk0, ab[1])) - 0.5)      # closest game first, live or pregame
+        def closest(ab):          # closest game first, live or pregame
+            with s_.lineups(): return abs(s_.win_p(s_.upcoming(wk0, ab[0]), s_.upcoming(wk0, ab[1])) - 0.5)
         gl_ = sorted(s_.game_order(wk0, s.fut.get(wk0, [])), key=closest)
         if wk0 > s.L["regular_season_weeks"] and getattr(s_, "plab", None):      # playoffs: the bracket games first, then consolation, each labeled
             cons_ = ("Consolation", "3rd place", "5th place", "7th place", "9th place")
@@ -5884,7 +5913,8 @@ class Site:
             sched.append(f'<tr class="{"rw" if x["win"] else "rl"}"><td class="c">{x["w"]}</td><td>{s_.tl(x["op"], pre)}</td><td class="c"><b class="{"pos" if x["win"] else "neg"}">{"W" if x["win"] else "L"}</b></td>'
                          f'<td class="r">{fp(x["me"])} - {fp(x["th"])}{wtags(x["w"])}</td><td>{pl(mv_) if mv_ else ""}</td><td class="r {"pos" if ssv_ > 0.05 else "neg" if ssv_ < -0.05 else "muted"}">{ssv_:+.1f}</td><td class="r">{x["ap"]} of {len(s.R) - 1}</td><td class="r"><a class="go gbt" href="{s_.gurl_r(x["w"], r, pre)}">Box score</a></td></tr>')
         for w in s_.weeks_left:
-            x = s_.lev[(w, r)]; A, B = s_.upcoming(w, r), s_.upcoming(w, x["opp"])
+            x = s_.lev[(w, r)]
+            with s_.lineups(): A, B = s_.upcoming(w, r), s_.upcoming(w, x["opp"])
             sched.append(f'<tr class="fut"><td class="c">{w}</td><td>{s_.tl(x["opp"], pre)}</td><td class="c">{pct(s_.win_p(A, B))}{(f'<small class="swg">{(x["po_w"] - x["po_l"]) * 100:.0f}% playoff swing</small>' if (x["po_w"] - x["po_l"]) == (x["po_w"] - x["po_l"]) else "")}</td>'
                          f'<td class="r">proj {A[0]:.1f} - {B[0]:.1f}</td><td></td><td></td><td></td><td class="r"><a class="go gbt" href="{s_.gurl_r(w, r, pre)}">Preview</a></td></tr>')
         ppx_ = s_.post_path(r)
@@ -5913,7 +5943,8 @@ class Site:
                 if i != "0": st[i][0] += 1; st[i][1] += p; st[i][2] += (p - R.at(w, s.pos(i))) * wpp
         for i, p in s_.live_final(r):
             st[i][0] += 1; st[i][1] += p; st[i][2] += (p - R.at(s.nxt, s.pos(i))) * wpp
-        nxt = s_.TEAM.get((wk0, r)); lineup = set(nxt["lineup"]) if nxt else set()
+        with s_.lineups(): nxt = s_.TEAM.get((wk0, r))
+        lineup = set(nxt["lineup"]) if nxt else set()
         po = {p: k for k, p in enumerate(["QB", "RB", "WR", "TE", "K", "DEF"])}
         pj = lambda i: s_.proj(i, wk0)[0] if (s_.proj and nxt) else 0
         ros = sorted(s.rost[r], key=lambda i: (i not in lineup, po.get(s.pos(i), 9), -pj(i)))
@@ -6153,7 +6184,8 @@ class Site:
                 for k_, (v, j) in enumerate(L, 1):
                     if round(v, 2) != prev: rk, prev = k_, round(v, 2)
                     s_._srank[j] = f"{P}{rk}"
-        nxt_ = s_.TEAM.get((wk0, r)); lu_set = set(nxt_["lineup"]) if nxt_ else set()
+        with s_.lineups(): nxt_ = s_.TEAM.get((wk0, r))
+        lu_set = set(nxt_["lineup"]) if nxt_ else set()
         ros_rows = []
         key_ = lambda i: (-st.get(i, [0, 0.0, 0.0])[2], -st.get(i, [0, 0.0, 0.0])[1], -len(on[i]), nm(i))
         PO_ = ("QB", "RB", "WR", "TE", "K", "DEF"); MC_ = s_.mvp_counts()
@@ -8353,6 +8385,7 @@ class Site:
     def now_str(s_, x):
         return "undrafted" if x["undrafted"] else f'{x["rrd"]}.{x["rslot"]:02d}'
 
+    @shows_sleeper
     def sched_order(s_, w, pairs):
         """Schedule page order (not shown): finished weeks by excitement, live and upcoming weeks closest game first."""
         s = s_.s
@@ -8364,6 +8397,7 @@ class Site:
             except Exception: return 1.0
         return sorted(pairs, key=gap)
 
+    @shows_sleeper
     def game_order(s_, w, pairs):
         """Most important / best game first (not shown on the page).
         Upcoming: what's at stake (playoff, bye and title swings for both teams), then how close it is, then how good both teams are.
@@ -8982,6 +9016,7 @@ class Site:
         row = lambda r: f'<div class="dr {cl(r)}"><b class="dn">{E(s_.TN(r))}</b>' + "".join(f"<span><b>{v:.0f}</b><small>{k}</small></span>" for k, v in (("floor", q(r, .1)), ("expected", D[r][0]), ("ceiling", q(r, .9)))) + "</div>"
         return (f'<section class="dist"><h2>Range of outcomes <small>8 in 10 land between floor and ceiling</small></h2><div class="dbox"><div class="dch">{lg}<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" '
                 f'aria-label="How likely each final score is: {E(s_.TN(a))} around {D[a][0]:.0f}, {E(s_.TN(b))} around {D[b][0]:.0f}">{svg}</svg></div><div class="dtk">{tk}</div>{row(a)}{row(b)}</div></section>')
+    @shows_sleeper
     def _game_next(s_, w, a, b):
         s = s_.s; pre = "../"; nm = s_.s.nm; yr = s_.yr; out = s_.SIM[0]
         A, B = s_.upcoming(w, a), s_.upcoming(w, b); pa = s_.win_p(A, B)
@@ -9022,7 +9057,8 @@ class Site:
             return s_.bench_tbl(r, items, f"{s_.M[r]}{chr(39) if s_.M[r].endswith('s') else chr(39) + 's'} bench", s_.ir_set(r, None, pool), bw=w, lpts=lp)
         if (w, a) in s_.lev and (w, b) in s_.lev: la, lb = s_.lev[(w, a)], s_.lev[(w, b)]
         else:          # a playoff game: lose and you're done; win and your title odds are what they'd be with this game behind you
-            pa_ = s_.win_p(s_.upcoming(w, a), s_.upcoming(w, b)); nan_ = float("nan")
+            with s_.lineups(False): pa_ = s_.win_p(s_.upcoming(w, a), s_.upcoming(w, b))          # title odds use the lasting basis, so this does too
+            nan_ = float("nan")
             alive_ = lambda r: s_.SIM[0][r]["ti"] > 0
             mk_ = lambda r, p_: dict(po_w=nan_, po_l=nan_, by_w=nan_, by_l=nan_, ti_w=(s_.SIM[0][r]["ti"] / p_ if p_ > 0 and alive_(r) else nan_), ti_l=(0.0 if alive_(r) else nan_))
             la, lb = mk_(a, pa_), mk_(b, 1 - pa_)
@@ -9076,6 +9112,7 @@ class Site:
         else: P0 = parts()
         V = {k: f'<div class="vx" data-x="{k}">{v}</div>' for k, v in P0.items()}
         later = "" if w == s.nxt else f'<p class="note">Weeks after the next one use each player\'s recent Sleeper projections, so these firm up as the week gets closer.</p>'
+        with s_.lineups(False): wpc_ = s_.wp_chart(w, a, b, pre) if is_live else ""; odm_ = s_.odds_moves(w, a, b)          # the week's history: never moved by a benching
         body = f"""<section class="field"><div class="wrap"><a class="back" href="../schedule.html#wk{w}">{E(s_.wlab(w))} schedule</a>
 {V["hero"]}</div></section>
 {s_.game_nav(w, a, b, pre)}
@@ -9083,9 +9120,9 @@ class Site:
 {s_.next_lede(w, a, b, pa, is_live)}
 {s_.pbanner(w, a, b)}{V["lu"]}
 {V["dist"]}
-{s_.wp_chart(w, a, b, pre) if is_live else ""}
+{wpc_}
 <section><h2>What's at stake <small>odds if they win vs lose this game</small></h2><div class="grid2"><div>{stakes(a, la)}</div><div>{stakes(b, lb)}</div></div></section>
-{s_.odds_moves(w, a, b)}
+{odm_}
 <section><h2>Tale of the tape</h2><div class="panel">{tape}</div></section>
 <section><h2>Season series</h2><div class="mini">{series}</div></section>
 {s_.story_block(w, a, b, pre, "more")}

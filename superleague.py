@@ -1008,8 +1008,8 @@ def cross_cov(s, T, TEAM):
 
 def apply_live(s, T, TEAM, proj):
     """In-progress week. Any starter whose NFL game has kicked off is locked into his slot (real points, even 0);
-    any bench player whose game has kicked off can no longer be used. Every other spot is whoever is set in Sleeper right now,
-    before kickoff and during the week alike. Nothing counts toward season stats until the week is final."""
+    any bench player whose game has kicked off can no longer be used. The open slots are re-filled with the best
+    projected lineup from players still to play. Nothing counts toward season stats until the week is final."""
     LV = getattr(s, "LIVE", None)
     if not LV or LV["week"] != s.nxt: return
     w = s.nxt; f = T["line_factor"]; cv = T["cv"]
@@ -1033,6 +1033,41 @@ def apply_live(s, T, TEAM, proj):
             if (w, to) in TEAM and i in TEAM[(w, to)]["all"]: TEAM[(w, to)]["all"] = [j for j in TEAM[(w, to)]["all"] if j != i]
             if (w, src) in TEAM and i not in TEAM[(w, src)]["all"]: TEAM[(w, src)]["all"] = TEAM[(w, src)]["all"] + [i]
     # a player cut to free agency mid-week shows wherever Sleeper's API has him (off the roster), even if his game had kicked off
+    # the numbers everything lasting is built on (odds history, WPA, title odds): a spot that hasn't kicked off is assumed to go to the best player available,
+    # so benching someone on Friday and putting him back on Saturday never moves them. Once a game kicks off, whoever is really in the spot counts, all the way back.
+    for r, lu in LV["lu"].items():
+        if (w, r) not in TEAM: continue
+        t = TEAM[(w, r)]
+        locked = 0.0; played = {}; slots = [None] * len(s.slots); open_ = []; part = 0.0; pvar = 0.0; rem_ = []
+        prog = LV.get("prog", {}); inprog = set()
+        for k, (i, p) in enumerate(lu[:len(s.slots)]):
+            if i != "0" and tm_of(i) in LV["done"]: locked += p; played[i] = p; slots[k] = i
+            elif i != "0" and tm_of(i) in prog:         # game under way: points so far, plus his projection for the time that's left
+                left = 1 - prog[tm_of(i)]; pj = proj(i, w)[0]
+                mg, fr = LM.get(tm_of(i), (0, 1 - left)); m = script_mult(s.pos(i), mg, fr)     # late, close game: trailing teams throw more
+                locked += p; part += pj * left * m; pvar += (cv.get(s.pos(i), 0.6) * pj * m) ** 2 * left; played[i] = p; slots[k] = i; inprog.add(i)
+                rem_.append((i, cv.get(s.pos(i), 0.6) * pj * m * math.sqrt(left)))
+            else: open_.append(k)
+        open_ += [k for k in range(len(lu), len(s.slots))]
+        pool = [i for i in dict.fromkeys(list(s.rost.get(r, [])) + [i for i, _ in lu if i != "0" and (i in played or i in s.rost.get(r, []))] + list(t.get("adds", [])))
+                if i not in played and i not in ir and tm_of(i) not in LV["done"] and tm_of(i) not in prog]     # a bench player whose game has started is locked out
+        cand = [(i, s.pos(i), proj(i, w)[0]) for i in pool]
+        pu = part; var = pvar
+        for k in open_:
+            c = [x for x in cand if x[1] in s.slots[k]]
+            if not c: continue
+            b = max(c, key=lambda x: x[2]); cand.remove(b); slots[k] = b[0]; pu += b[2]; var += (cv.get(b[1], 0.6) * b[2]) ** 2; rem_.append((b[0], cv.get(b[1], 0.6) * b[2]))
+        LV_ = getattr(s, "leave", {}) or {}
+        for x in t.get("adds", []):                     # same as the pregame model: a hole only gets filled as often as this manager fills holes
+            if x in slots and not any(s.pos(i) == s.pos(x) and proj(i, w)[0] > 0 for i in s.rost.get(r, [])):
+                pu -= LV_.get(r, 0.0) * proj(x, w)[0]
+        t["live"] = dict(locked=locked, played=played, inprog=inprog, starters=[i or "0" for i in slots], actual=[i for i, _ in lu if i != "0"])
+        t["mu"] = (locked + f * pu) / f                    # site multiplies by f again: shows locked + f * projection still to play
+        t["mu"] += (getattr(s, "tadj", {}) or {}).get(r, 0.0) * len(open_) / len(s.slots)   # tendencies only for spots still to be played
+        var = max(var + 2 * lineup_cov(s, T.get("rho"), w, rem_), 0.0); t["sl"] = rem_          # stacks still to play move together
+        t["sd"] = math.sqrt(var) * T["corr"] * (script_sd() if (played or inprog) else 1.0)     # wider spread only once his games are under way
+        t["lineup"] = [i for i in slots if i]
+    # and, for the matchup itself, the lineups exactly as set in Sleeper right now (the site shows these: scoreboard, lineups, time slots, range of outcomes)
     ros_ = {i for v in s.rost.values() for i in v} | {i for lu in LV["lu"].values() for i, _ in lu}
     FA_ = {}          # best free agents still to play, by position (for the best possible lineup)
     for i in (set(s.SP.get(w, {})) - ros_):
@@ -1084,8 +1119,8 @@ def apply_live(s, T, TEAM, proj):
         return o
     s.side_of = side; s.side_w = w
     s.pair_cov = lambda A, B: lineup_cov(s, T.get("rho"), w, A.get("sl") or [], B.get("sl") or []) * T["corr"] ** 2
-    for r in LV["lu"]:
-        if (w, r) in TEAM: TEAM[(w, r)].update(side(r))
+    s.set_team = {r: dict(TEAM[(w, r)], **side(r)) for r in LV["lu"] if (w, r) in TEAM}
+    for r in s.set_team: TEAM[(w, r)]["skew"] = s.set_team[r]["skew"]
 
 def pos_skew(s, T):
     """How lopsided a starter's week is around his projection, by position (0 = even both ways, higher = more big games than duds).

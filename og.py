@@ -200,7 +200,7 @@ class Cards:
         if w in s_.G:
             sa, sb = s_.G[w]["scores"][a], s_.G[w]["scores"][b]
             return sa, sb, 1.0 if sa > sb else 0.0 if sb > sa else 0.5, "Final"
-        A, B = S.upcoming(w, a), S.upcoming(w, b); p = S.win_p(A, B)
+        with S.lineups(): A, B = S.upcoming(w, a), S.upcoming(w, b); p = S.win_p(A, B)
         if S.wk_live(w):
             na, nb = S.now_pts(w, a), S.now_pts(w, b)
             if (na or 0) + (nb or 0) > 0: return na, nb, p, "In progress"
