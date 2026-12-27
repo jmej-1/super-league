@@ -146,7 +146,7 @@
 1264|Justin Tucker|K|KC||14|
 1339|Zach Ertz|TE|PHI||13|
 1340|Lane Johnson|T||Out|13|OL,OT
-1373|Geno Smith|QB|NYJ||13|
+1373|Geno Smith|QB|NYJ|Questionable|13|
 1379|Kyle Juszczyk|RB|SF||13|
 1395|Shawn Williams|DB|||9|
 1407|Chris Hubbard|T|DET||13|OL,OT
@@ -1397,7 +1397,7 @@
 10983|Sean Clifford|QB|CIN||3|
 10984|Noah Sewell|LB|CHI||3|
 10985|Jordan Howden|DB|NO||3|
-10986|Jammie Robinson|DB|ATL||3|
+10986|Jammie Robinson|DB|ATL|Questionable|3|
 10987|Atonio Mafi|OL|TEN||3|
 10988|Cameron Mitchell|DB|||3|
 10990|Darius Rush|DB|PIT||3|
@@ -2044,7 +2044,7 @@
 12642|Jalen Travis|OT|IND||1|
 12643|Kyle Kennard|DE|WAS||1|
 12644|Barryn Sorrell|DE|GB||1|
-12645|David Walker|LB|TB||1|DL,LB
+12645|David Walker|LB|TB|Questionable|1|DL,LB
 12646|Barrett Carter|LB|CIN||1|
 12647|Billy Bowman Jr.|DB|ATL|Out|1|
 12648|Cody Simon|LB|ARI||1|
