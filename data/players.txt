@@ -146,7 +146,7 @@
 1264|Justin Tucker|K|KC||14|
 1339|Zach Ertz|TE|PHI||13|
 1340|Lane Johnson|T||Out|13|OL,OT
-1373|Geno Smith|QB|NYJ|Questionable|13|
+1373|Geno Smith|QB|NYJ|Out|13|
 1379|Kyle Juszczyk|RB|SF||13|
 1395|Shawn Williams|DB|||9|
 1407|Chris Hubbard|T|DET||13|OL,OT
@@ -515,7 +515,7 @@
 5973|Josh Oliver|TE|MIN|IR|7|
 5981|Greg Gaines|DT|BUF|IR|7|
 5985|Foster Moreau|TE|HOU||7|
-5991|Maxx Crosby|DE|LV|Questionable|7|
+5991|Maxx Crosby|DE|LV|Out|7|
 5995|Justice Hill|RB|BAL||7|
 6001|Drew Sample|TE|CIN||7|
 6003|Anthony Nelson|LB|TB||7|
@@ -1091,7 +1091,7 @@
 8375|Kalia Davis|DL|CLE|IR|4|
 8376|Alex Wright|DL|CLE|IR|4|
 8377|Tycen Anderson|DB|DEN||4|
-8380|Thomas Booker IV|DL|LV||4|
+8380|Thomas Booker IV|DL|LV|Out|4|
 8381|Cobie Durant|DB|DAL||4|
 8382|Kingsley Enagbare|DL|NYJ||4|
 8383|Cameron Thomas|DL|ATL||4|
@@ -1366,7 +1366,7 @@
 10947|Ventrell Miller|LB|JAX||3|
 10949|Chamarri Conner|DB|KC||3|
 10952|Colby Wooden|DE|NO||3|
-10953|Chandler Zavala|G|TEN||3|
+10953|Chandler Zavala|G|TEN|Out|3|
 10954|Clark Phillips III|CB|CHI|Out|3|
 10955|Chad Ryland|K|ARI||3|
 10956|Dawand Jones|OL|CLE||3|
@@ -1389,7 +1389,7 @@
 10975|Daniel Scott|DB|IND||3|
 10976|Kyu Blu Kelly|CB|LAC|Out|3|
 10977|Jordan McFadden|OL|CHI||3|
-10978|Darrell Luter Jr.|CB|LV||3|
+10978|Darrell Luter Jr.|CB|LV|Out|3|
 10979|Olu Oluwatimi|C|SEA||3|
 10980|SirVocea Dennis|LB|TB||3|
 10981|Colby Sorsdal|OL|DET||3|
@@ -1945,7 +1945,7 @@
 12538|Brady Cook|QB|MIA|Out|1|
 12539|Arian Smith|WR|NYJ|IR|1|
 12540|Chimere Dike|WR|TEN|IR|1|
-12541|Dont'e Thornton Jr.|WR|LV||1|
+12541|Dont'e Thornton Jr.|WR|LV|Out|1|
 12542|Efton Chism III|WR|NE||1|
 12543|Tahj Brooks|RB|CIN||1|
 12544|LeQuint Allen Jr.|RB|JAX|Out|1|
@@ -2005,7 +2005,7 @@
 12601|Azareye'h Thomas|DB|NYJ||1|
 12602|Mykel Williams|DL|SF||1|
 12604|Andrew Mukuba|DB|PHI||1|
-12605|Jacob Parrish|DB|TB||1|
+12605|Jacob Parrish|DB|TB|Questionable|1|
 12606|Ozzy Trapilo|OL|CHI|IR|1|
 12607|Jamon Johnson|LB|||1|
 12608|Tyler Batty|DL|MIN|IR|1|
@@ -2086,7 +2086,7 @@
 12686|Chase Lundt|OL|SEA|Out|1|
 12687|Dorian Strong|CB|BUF|PUP|1|
 12688|Cam Miller|QB|GB||1|
-12689|JJ Pegues|DT|LV||1|
+12689|JJ Pegues|DT|LV|Out|1|
 12691|Tim Smith|DL|IND||1|
 12692|Hayden Conner|OL|ARI||1|
 12693|Jeremy Crawshaw|P|DEN||1|
@@ -2229,7 +2229,7 @@
 12948|Austin Keys|LB|WAS||1|
 12955|Sebastian Castro|DB|PIT||1|
 12956|Bam Martin-Scott|LB|CAR||1|
-12957|Corey Thornton|CB|TEN||1|
+12957|Corey Thornton|CB|TEN|Out|1|
 12960|Mike Reid|CB|NO||1|
 12961|Ryan Fitzgerald|K|CAR||1|
 12969|Lan Larison|RB|NE||1|
@@ -2531,7 +2531,7 @@
 13516|Max Bredeson|RB|MIN||0|
 13517|Michael Taaffe|DB|MIA||0|
 13518|George Gumbs Jr.|DE|IND||0|
-13519|DeMonte Capehart|DT|TEN||0|
+13519|DeMonte Capehart|DT|TEN|Out|0|
 13520|Jaden Dugger|LB|SF||0|
 13521|Jager Burton|C|GB|Out|0|
 13522|Zakee Wheatley|DB|CAR||0|
