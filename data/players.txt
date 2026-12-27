@@ -370,7 +370,7 @@
 4989|Austin Corbett|OL|BUF||8|
 4992|Dante Pettis|WR||Questionable|8|
 4993|Mike Gesicki|TE|CIN||8|
-4995|Ian Thomas|TE|LV|Questionable|8|
+4995|Ian Thomas|TE|LV|Out|8|
 4999|Josh Sweat|DE|ARI|Questionable|8|
 5001|Dalton Schultz|TE|HOU||8|
 5008|Durham Smythe|TE|BAL|IR|8|
@@ -807,7 +807,7 @@
 7629|Payton Turner|DE|DET|IR|5|
 7630|Greg Newsome II|CB|NYG|IR|5|
 7631|Christian Darrisaw|T|MIN||5|OL,OT
-7633|Kwity Paye|DE|LV||5|
+7633|Kwity Paye|DE|LV|Questionable|5|
 7635|Jaelan Phillips|LB|CAR||5|DL,LB
 7637|Zaven Collins|LB|ARI||5|DL,LB
 7638|Alijah Vera-Tucker|OL|NE||5|OG,OL
