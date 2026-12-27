@@ -2823,7 +2823,7 @@
 16|DEN|sack=4;fum_rec=1;pts_allow=24;yds_allow=362;ff=2;def_st_ff=1;def_st_fum_rec=1
 16|GB|sack=3;fum_rec=1;pts_allow=21;yds_allow=230;ff=1
 16|HOU|sack=3;pts_allow=13;yds_allow=217;def_st_ff=1;def_st_fum_rec=1
-16|IND|sack=1;pts_allow=41;yds_allow=287
+16|IND|sack=1;pts_allow=41;yds_allow=299
 16|LAR|sack=1;pts_allow=20;yds_allow=312
 16|PHI|pts_allow=17;yds_allow=256;def_st_ff=1
 16|SEA|int=2;pts_allow=13;yds_allow=261
