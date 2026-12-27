@@ -586,6 +586,12 @@ a.prow{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:cen
 a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-decoration:underline}
 .prow .pp{font:800 15px var(--disp);color:var(--chalk);background:var(--turf);text-align:center;padding:4px 0;border-radius:3px}
 .prow .pnm b{display:block} .prow .pnm small{color:var(--mute);font-size:13px} .prow .r{font:800 20px var(--disp)} .prow .r small{display:block;font:500 11px var(--body);color:var(--mute)}
+.fleft{color:var(--chalk);font-weight:600;white-space:nowrap}.gleft{display:block;font:500 12px/1.3 var(--body);color:var(--mute)}.sleft{color:var(--ink);font-weight:600;white-space:nowrap}.onow{color:var(--flag)}.sleft .onow,.gleft .onow{color:#A8860F}
+.lft{max-width:640px;margin:20px auto 0;border-top:1px solid rgba(238,242,248,.16);padding-top:10px;font-size:13px;line-height:1.35;color:var(--chalk)}
+.lft .lr{display:grid;grid-template-columns:minmax(0,1fr) 74px minmax(0,1fr);gap:8px;align-items:baseline;padding:3px 0}
+.lft .lr>div:last-child{text-align:right}.lft .pn{white-space:nowrap}
+.lft .lr>b{text-align:center;font-weight:500;color:#8FA0BC;white-space:nowrap}.lft .lr>b.lnow{color:var(--flag);font-weight:700}
+.lft .lh{font:800 17px/1.2 var(--disp);padding-bottom:6px}
 .fproj{display:block;font:600 13px/1 var(--body);color:#B8C2D6;margin-top:6px;white-space:nowrap}
 .livedot{display:inline-flex;align-items:center;gap:7px;font:800 16px/1 var(--disp);letter-spacing:.04em;color:var(--ink);background:var(--flag);padding:5px 9px;border-radius:3px;vertical-align:middle}
 .livedot::before{content:"";width:8px;height:8px;border-radius:50%;background:#C0392B}
@@ -2723,6 +2729,41 @@ class Site:
         return (f'<div class="tug{" favb" if pa < 0.5 else ""}"><div class="rope"><i class="ra" style="--p:{pa * 100:.1f}%"></i><i class="rb"></i></div>'
                 f'<div class="pc"><b class="pa"><i class="im rl ra_ L{a}" aria-hidden="true"></i>{pct(pa)}</b><span>{label}</span><b class="pb">{pct(1 - pa)}<i class="im rl rb_ L{b}" aria-hidden="true"></i></b></div></div>')
 
+    def to_play(s_, w, r):
+        """Team r's starters whose NFL game isn't over: [(kickoff, underway, player, NFL team)], by kickoff. Ruled-out and bye players aren't left to play."""
+        t_ = s_.TEAM.get((w, r)) or {}; lv = t_.get("live"); out_ = []
+        gm_ = {tm: g for g in (getattr(s_.s, "sched", {}) or {}).get(w, []) for tm in g[1:3]}
+        LV_ = getattr(s_.s, "LIVE", None) or {}; LV_ = LV_ if LV_.get("week") == w else {}
+        for i in (lv["starters"] if lv else t_.get("lineup") or ()):
+            if not i or i == "0": continue
+            tm = s_.team_at(w, i); g = gm_.get(tm)
+            if not g or g[3] == "STATUS_FINAL" or tm in (LV_.get("done") or ()): continue
+            on_ = tm in (LV_.get("prog") or {}) or bool(lv and i in lv.get("inprog", ()))
+            if not on_ and (s_.s.PL.get(i, {}).get("inj") or "") in ("Out", "O", "IR", "PUP", "Sus", "NA", "DNR"): continue
+            out_.append((g[0], on_, i, tm))
+        return sorted(out_, key=lambda x: (not x[1], x[0]))
+    def left_txt(s_, w, r):
+        """'7 left', with '1 playing' first when a starter's game is on."""
+        tp = s_.to_play(w, r); on_ = sum(1 for x in tp if x[1]); n_ = len(tp) - on_
+        return (f'<span class="onow">{on_} playing</span>, ' if on_ else "") + f"{n_} left"
+    def left_strip(s_, w, a, b):
+        """Matchup page: who's left on each side, one line per kickoff time. Gone once every starter is done."""
+        from zoneinfo import ZoneInfo
+        L_ = {r: s_.to_play(w, r) for r in (a, b)}
+        ks = sorted({(not x[1], "" if x[1] else x[0]) for r in L_ for x in L_[r]})
+        if not ks: return ""
+        def lab(k):
+            if not k[0]: return '<b class="lnow">Now</b>'
+            d_ = datetime.datetime.strptime(k[1], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc).astimezone(ZoneInfo("America/New_York"))
+            return f"<b>{d_:%a} {d_:%-I:%M}</b>"
+        def nm(i):
+            if not i.isdigit(): return NFL_NICK.get(i, i)
+            p_ = s_.s.nm(i).replace(" (R)", "").split(); p_ = p_[:-1] if len(p_) > 2 and p_[-1].strip(".") in ("Jr", "Sr", "II", "III", "IV", "V") else p_
+            return " ".join(p_[1:]) or p_[0]
+        def cell(r, k): return ", ".join(f'<a class="pn" href="{"player" if i.isdigit() else "nfl"}/{i}.html">{E(nm(i))}</a>' for kk, on_, i, tm in L_[r] if (not on_, "" if on_ else kk) == k)
+        return (f'<div class="lft"><div class="lr lh"><div>{s_.left_txt(w, a)}</div><span></span><div>{s_.left_txt(w, b)}</div></div>'
+                + "".join(f'<div class="lr"><div>{cell(a, k)}</div>{lab(k)}<div>{cell(b, k)}</div></div>' for k in ks) + "</div>")
+
     def faceoff(s_, w, a, b, pre):
         """Home hero row: upcoming game on the field."""
         A, B = s_.upcoming(w, a), s_.upcoming(w, b); pa = s_.win_p(A, B)
@@ -2732,7 +2773,7 @@ class Site:
             pj = f'<span class="fproj">Proj {mu:.1f}</span>' if live else '<span class="fproj">Projected</span>'
             sd_ = s_.seed_of(r, w)
             return (f'<div class="ft {cls}">{s_.logo(r, pre, "")}<span class="who"><span class="fn">{f'<span class="fseed">{sd_}</span>' if sd_ else ""}{E(s_.TN(r))}</span>'
-                    f'<span class="fm">{E(s_.M[r])}, {s_.rec_at(r, w - 1)}</span></span><span class="fp">{big}{pj}</span></div>')
+                    f'<span class="fm">{E(s_.M[r])}, {s_.rec_at(r, w - 1)}{f'<i class="ksep" aria-hidden="true"></i><span class="fleft">{s_.left_txt(w, r)}</span>' if live else ""}</span></span><span class="fp">{big}{pj}</span></div>')
         return (f'<a class="fo" href="{s_.gurl(w, a, b, pre)}" aria-label="{E(s_.TN(a))} vs {E(s_.TN(b))}, preview">{side(a, A[0], "a")}'
                 f'<span class="fmid">{(f'<span class="ftype">{E(s_.plab(w, a, b))}</span>') if w > s_.s.L["regular_season_weeks"] and getattr(s_, "plab", None) else ""}{s_.rope(a, b, pa, "to win")}</span>'
                 f'{side(b, B[0], "b")}{s_.sline(w, a, b).replace("class=\"sline\"", "class=\"sline fsl\"")}</a>')
@@ -2748,7 +2789,7 @@ class Site:
         A, B = s_.upcoming(w, a), s_.upcoming(w, b); pa = s_.win_p(A, B)
         row = lambda r, mu, p: f'<div class="row">{s_.logo(r, pre, "lgs")}<span class="t">{E(s_.TN(r))}</span><span class="s">{pct(p)}</span></div>'
         if s_.wk_live(w):
-            row = lambda r, p: f'<div class="row">{s_.logo(r, pre, "lgs")}<span class="t">{E(s_.TN(r))}</span><span class="s">{fp(s_.now_pts(w, r))}</span></div>'
+            row = lambda r, p: f'<div class="row">{s_.logo(r, pre, "lgs")}<span class="t">{E(s_.TN(r))}<small class="gleft">{s_.left_txt(w, r)}</small></span><span class="s">{fp(s_.now_pts(w, r))}</span></div>'
             return f'<a class="gm" href="{s_.gurl(w, a, b, pre)}">{row(a, pa)}{row(b, 1 - pa)}<div class="foot">Live. Proj {A[0]:.1f} to {B[0]:.1f}</div></a>'
         return f'<a class="gm fut" href="{s_.gurl(w, a, b, pre)}">{row(a, A[0], pa)}{row(b, B[0], 1 - pa)}<div class="foot">Projected {A[0]:.1f} to {B[0]:.1f}</div></a>'
 
@@ -5121,7 +5162,7 @@ class Site:
                 return f'<a class="gcard" href="{s_.gurl(w, a, b, pre)}">{row(a, sa, sa > sb)}{row(b, sb, sb > sa)}<div class="gf"><span class="tagf">Final</span>{gmh_}<span>Box score</span></div>{s_.sline(w, a, b)}</a>'
             A, B = s_.upcoming(w, a), s_.upcoming(w, b); pa = s_.win_p(A, B); live = s_.wk_live(w)
             sc = lambda r, mu: f'{fp(s_.now_pts(w, r))}<small>Proj {mu:.1f}</small>' if live else f"{mu:.1f}"
-            row = lambda r, mu: f'<div class="gr">{s_.logo(r, pre, "lg")}<span class="t"><b>{E(s_.TN(r))}</b><small>{E(s_.M[r])}, {s_.rec_at(r, w - 1)}</small></span><span class="s p">{sc(r, mu)}</span></div>'
+            row = lambda r, mu: f'<div class="gr">{s_.logo(r, pre, "lg")}<span class="t"><b>{E(s_.TN(r))}</b><small>{E(s_.M[r])}, {s_.rec_at(r, w - 1)}{f'<i class="ksep" aria-hidden="true"></i><span class="sleft">{s_.left_txt(w, r)}</span>' if s_.wk_live(w) else ""}</small></span><span class="s p">{sc(r, mu)}</span></div>'
             return f'<a class="gcard fut" href="{s_.gurl(w, a, b, pre)}">{row(a, A[0])}{row(b, B[0])}<div class="gf">{s_.rope(a, b, pa)}</div>{s_.sline(w, a, b)}</a>'
         opts = "".join(f'<option value="{w}"{" selected" if w == wk0 else ""}>{s_.wlab(w)}{"" if w in s.G else ((" (live)" if s_.wk_live(w) else " (up next)") if w == wk0 else " (upcoming)")}</option>' for w in allw)
         RSw_ = s.L["regular_season_weeks"]
@@ -8886,7 +8927,7 @@ class Site:
         bx = {a: [("projected", f"{A[0]:.1f}")], b: [("projected", f"{B[0]:.1f}")]} if is_live else None
         later = "" if w == s.nxt else f'<p class="note">Weeks after the next one use each player\'s recent Sleeper projections, so these firm up as the week gets closer.</p>'
         body = f"""<section class="field"><div class="wrap"><a class="back" href="../schedule.html#wk{w}">{E(s_.wlab(w))} schedule</a>
-{s_.board(w, a, b, pre, bsa, bsb, mid, False, bx)}{split}</div></section>
+{s_.board(w, a, b, pre, bsa, bsb, mid, False, bx)}{split}{s_.left_strip(w, a, b) if w == s.nxt else ""}</div></section>
 {s_.game_nav(w, a, b, pre)}
 <main class="wrap">
 {s_.next_lede(w, a, b, pa, is_live)}
