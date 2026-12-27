@@ -128,7 +128,10 @@ a.gb:hover{border-color:rgba(238,242,248,.4)}
 .gbb{display:flex;gap:3px;height:9px}.gbb i{border-radius:5px 2px 2px 5px;background:#64718F}.gbb i+i{flex:1;border-radius:2px 5px 5px 2px}.gb.fa .gbb i:first-child,.gb.fb .gbb i+i{background:var(--flag)}
 .gbr{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px}.gbr b{font:700 15px/1.45 var(--disp);font-variant-numeric:tabular-nums}.gbr b:last-child{text-align:right}.gbr small{font-size:12px;color:#B8C2D6}
 .gbr.w{margin-top:5px}.gbr.w b{font:800 17px/1.1 var(--disp);opacity:.75}.gbr.w .up{font-size:25px;opacity:1}.gbr.w .up{color:var(--flag)}
-@media (min-width:761px){.gbtm{min-height:58px}}
+@media (min-width:761px){.gbtm{min-height:58px}
+.one{display:grid;gap:12px}.one a.gb{flex:none;display:grid;grid-template-columns:minmax(0,1fr);padding:13px 20px 14px}.one .gbts,.one .gbs{grid-area:1/1}.one .gbs{pointer-events:none;margin:0;align-self:center;width:min(480px,48%);justify-self:center}.one .gbtm{min-height:46px}.one .gbtm .im{width:46px;height:46px}.one .gbts{gap:0;grid-template-columns:25% 25%;justify-content:space-between}.one .gbn b{font-size:21px}
+.one .gbp{display:grid;grid-template-columns:104px 1fr 104px;align-items:center;gap:12px;margin-top:9px}.one .gbb{grid-area:1/2}.one .gbr.w{display:contents}.one .gbr.w small{display:none}.one .gbr.w b{font-size:19px;white-space:nowrap}.one .gbr.w b::after{content:" to win";font:500 12px/1 var(--body);color:#B8C2D6}.one .gbr.w .pa{grid-area:1/1}.one .gbr.w .pb{grid-area:1/3}
+.one .gbx{display:flex;justify-content:center;flex-wrap:wrap;gap:0 46px;border:0;margin-top:5px;padding:0}.one .gbx .gbr{display:flex;gap:9px}.one .gbw{display:none}}
 @media (max-width:385px){.gbtm .im{width:34px;height:34px}.gbtm{gap:10px}.gbn b{font-size:17px}.gbn small{font-size:11.5px}.gbts{gap:8px}}
 .gbx{display:block;border-top:1px solid rgba(238,242,248,.13);margin-top:9px;padding-top:7px}.gbr.on small::before,.gbw .on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#E5534B;margin-right:5px;vertical-align:1px}
 .gbw{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:12.5px;line-height:1.4;margin-top:3px;color:#D5DCE9}.gbw>span>span{display:block}.gbw>span:last-child{text-align:right}
@@ -610,11 +613,11 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .lft{max-width:640px;margin:24px auto 0;color:var(--chalk)}
 .lfm{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;margin:6px 0 10px}.lfm b{font:800 20px/1 var(--disp);font-variant-numeric:tabular-nums}.lfm b:last-child{text-align:right}.lfm span{font:700 14px/1 var(--disp);color:#B8C2D6}
 .ckr{display:grid;grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr);gap:8px;align-items:center;min-height:43px}.ckr>b{font:600 13px/1 var(--body);text-align:center;color:#8E9AB3;white-space:nowrap}.ckr>b.on{color:var(--flag)}.ckr small{font-size:12px;color:#7785A3;padding:0 9px}
-.cka,.ckb{display:flex;flex-wrap:wrap;gap:4px;min-width:0;--sz:36px}.many{--sz:30px}.many .jk b{font-size:15px}.ckr:has(.many){padding:4px 0}.cka{justify-content:flex-end}
+.cka,.ckb{display:flex;flex-wrap:wrap;gap:4px;min-width:0;--sz:36px}.many{--sz:30px}.many .jk b{font-size:20px}.ckr:has(.many){padding:4px 0}.cka{justify-content:flex-end}
 .jk{flex:none;display:flex;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .jk>i{flex:none;position:relative;width:var(--sz);height:var(--sz);border-radius:50%;display:grid;place-items:center;overflow:hidden;font-style:normal;transition:transform .15s;background:repeating-conic-gradient(var(--turf) 0 2.5%,transparent 2.5% 25%),conic-gradient(var(--flag) var(--e),rgba(238,242,248,.3) 0)}
-.jk>i::before{content:"";position:absolute;inset:3.5px;border-radius:50%;background:linear-gradient(var(--j) 76%,var(--t) 76% 82%,var(--j) 82%);box-shadow:0 0 0 1.5px var(--turf)}
-.jk b{position:relative;font:900 17px/1 var(--disp);color:var(--n)}.jk .nfl{position:relative;width:20px;height:20px;margin:0;filter:drop-shadow(0 0 1px #fff)}
+.jk>i::before{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--j);box-shadow:0 0 0 1.5px var(--turf)}
+.jk b{position:relative;font:900 24px/1 var(--disp);color:var(--n)}.jk .nfl{position:absolute;inset:5px;width:auto;height:auto;margin:0;opacity:.2}.jk .lo .nfl{opacity:1;inset:8px;filter:drop-shadow(0 0 1px #fff)}
 .jk.fin{opacity:.45}.jk:hover>i,.jk:focus-visible>i,.jk.open>i{transform:scale(1.14)}.jk:focus-visible>i{outline:2px solid var(--chalk)}
 .jktip{position:absolute;z-index:60;background:#fff;color:var(--ink);border-radius:10px;padding:9px 13px 10px;box-shadow:0 8px 26px rgba(0,0,0,.35);font-size:13px;line-height:1.35;text-align:center;white-space:nowrap}.jktip a{display:block;text-decoration:none;font:800 17px/1.15 var(--disp);color:var(--ink)}.jktip small{display:block;color:var(--mute);font-size:12.5px}.jktip b{font-weight:700}.jktip em{display:block;font-style:normal;color:#8A6A08;font-size:12.5px}
 .fproj{display:block;font:600 13px/1 var(--body);color:#B8C2D6;margin-top:6px;white-space:nowrap}
@@ -2799,7 +2802,7 @@ class Site:
         return f'<div class="lbr" aria-hidden="true"><i class="on" style="width:{on_ / full * 100:.2f}%"></i><i class="yt" style="width:{yt / full * 100:.2f}%"></i></div>'
     def left_strip(s_, w, a, b):
         """Matchup page, right under the win chance: each side's minutes left as a bar growing out from the middle, then the starters still to finish, by time slot.
-        Each is the jersey from his player page inside a ring that fills with his game clock; hover or tap one for who he is. Gone once every starter is done."""
+        Each is his number in team colors, the logo faint behind it, inside a ring that fills with his game clock; hover or tap one for who he is. Gone once every starter is done."""
         from zoneinfo import ZoneInfo
         s = s_.s; L_ = {r: s_.to_play(w, r) for r in (a, b)}
         if not any(L_.values()): return ""
@@ -2826,8 +2829,8 @@ class Site:
             v = f"{fp(pts)} points" if on_ or e >= 1 else f"{s_.proj(i, w)[0]:.1f} projected"
             nm_ = s.nm(i) if i.isdigit() else f"{NFL_CITY.get(i, '')} {NFL_NICK.get(i, i)}".strip()
             tip = f'<a href="#/{"player" if i.isdigit() else "nfl"}/{i}">{E(nm_)}</a><small>{E(s_.posd(i))}, {tm} {opp}</small><b>{v}</b>' + (f"<em>{clock(e)}</em>" if on_ or e >= 1 else "")
-            return (f'<span class="jk{" on" if on_ else " fin" if e >= 1 else ""}" style="--e:{e * 100:.1f}%;--j:{c[0]};--n:{c[1]};--t:{c[2]}" tabindex="0" role="button" aria-label="{E(nm_)}, {E(s_.posd(i))}, {v}" data-tip="{E(tip)}">'
-                    f'<i>{f"<b>{E(no)}</b>" if no else f'<i class="nfl N{tm}"></i>'}</i></span>')
+            return (f'<span class="jk{" on" if on_ else " fin" if e >= 1 else ""}" style="--e:{e * 100:.1f}%;--j:{c[0]};--n:{c[1]}" tabindex="0" role="button" aria-label="{E(nm_)}, {E(s_.posd(i))}, {v}" data-tip="{E(tip)}">'
+                    f'<i{"" if no else ' class="lo"'}><i class="nfl N{tm}"></i>{f"<b>{E(no)}</b>" if no else ""}</i></span>')
         rows = ""; none = '<small>None</small>'
         for k in open_:
             X = {r: order([x for x in ps_[r] if x[0] == k]) for r in ps_}; on_ = any(x[5] for r in X for x in X[r])
@@ -5497,7 +5500,7 @@ class Site:
             faces = "".join(s_.faceoff(wk0, a, b, pre) for a, b in gl_)
         hero = (f'<section class="field"><div class="wrap"><h1>{E(s_.wlab(wk0))}</h1>'
                 + (f'<p class="lede ledr"><span class=livedot>LIVE</span><span class="lch">{stamp()}</span>{nxt_upd(getattr(s, "sched", None))}</p>' if s_.wk_live(wk0) else f'<p class="lede ledr"><span class="lch">{stamp()}</span>{nxt_upd(getattr(s, "sched", None))}</p>')
-                + f'<div class="faceoffs">{faces}</div></div></section>')
+                + f'<div class="faceoffs{"" if 'class="foh"' in faces else " one"}">{faces}</div></div></section>')
         P_ = s.L["playoff_teams"]; race = []
         for k, r in enumerate(sorted(s.R, key=lambda r: (-round(out[r]["po"], 3), sum(k_ * v_ for k_, v_ in enumerate(out[r]["dist"])))), 1):      # in the field first, then by where they'll be seeded
             o = out[r]
