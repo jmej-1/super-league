@@ -921,7 +921,7 @@
 7853|Naquan Jones|DT|HOU||5|
 7865|Brandon Smith|WR|PIT||5|
 7872|Alaric Jackson|OL|LAR||5|
-7873|Jordan Meredith|OL|NYJ||5|
+7873|Jordan Meredith|OL|NYJ|Questionable|5|
 7878|Milo Eifler|LB|SF||5|
 7880|Jack Heflin|DT|NYJ|Out|5|
 7891|Brock Wright|TE|DET||5|
