@@ -370,7 +370,7 @@
 4989|Austin Corbett|OL|BUF||8|
 4992|Dante Pettis|WR||Questionable|8|
 4993|Mike Gesicki|TE|CIN||8|
-4995|Ian Thomas|TE|LV||8|
+4995|Ian Thomas|TE|LV|Questionable|8|
 4999|Josh Sweat|DE|ARI|Questionable|8|
 5001|Dalton Schultz|TE|HOU||8|
 5008|Durham Smythe|TE|BAL|IR|8|
@@ -1120,7 +1120,7 @@
 8446|Charles Cross|OL|SEA||4|
 8448|Cole Strange|OL|LAC||4|
 8449|Tyler Smith|OL|DAL||4|
-8450|Tyler Linderbaum|OL|LV||4|
+8450|Tyler Linderbaum|OL|LV|Questionable|4|
 8451|Ikem Ekwonu|T|CAR|Out|4|
 8452|Ed Ingram|G|HOU|Out|4|
 8453|Cam Jurgens|OL|BAL||4|
