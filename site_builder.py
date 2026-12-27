@@ -893,7 +893,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .aw ol{border-top:2px solid var(--ink)}
 .wplg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 0;font-size:12px;color:var(--mute)} .wplg span{display:inline-flex;align-items:center;gap:6px}
 .wplg .sw{width:16px;height:4px;border-radius:2px;display:inline-block} .wplg .swd{width:18px;height:0;border-top:2px dashed #9AA3B2;display:inline-block}
-.stbl{width:auto;min-width:320px;margin:4px 0 18px} .stbl td,.stbl th{padding:6px 14px}table.rost{width:100%}.rost th.pgrp{width:64px}@media(min-width:561px){.rost td.pl{width:24%}.rost td.stn{width:13%}}@media(max-width:760px){.rost .xd{display:none}}@media(max-width:400px){.rost td.r,.rost th.r{padding-left:1px;padding-right:2px}.rost .gsw small{font-size:10.5px}.rost .stn{font-size:11px}.rost th.pgrp,.rost td.pone{width:28px;padding-left:1px;padding-right:1px}.rost td,.rost th{padding-left:2px;padding-right:2px}.rost .stn,.rost .stn span{white-space:normal!important}.rost td.pl{max-width:92px}}.pmode{margin:18px 0 6px}.wkctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.wkctl select{padding:7px 10px;border:1px solid #CBD2DD;border-radius:8px;font:600 14px inherit;background:#fff}.wktab th.srt{cursor:pointer;user-select:none}.wktab th.srt[aria-sort=descending]::after{content:' \\25BE'}.wktab th.srt[aria-sort=ascending]::after{content:' \\25B4'}.wktab td.wst{font-size:13px;min-width:170px}.wktab .wsm{display:none}@media(max-width:700px){.wktab .wst{display:none}.wktab .wsm{display:block;font:400 11px var(--body);color:var(--mute);max-width:110px;margin-left:auto;white-space:normal}.wktab td,.wktab th{padding:8px 3px;font-size:12.5px}.wktab td:nth-child(4),.wktab th:nth-child(4){display:none}.wktab .tl b{display:none}.wktab td.big{font-size:15px}}.srtab th.srt{cursor:pointer;user-select:none}.srtab th.srt[aria-sort=descending]::after{content:' \\25BE'}.srtab th.srt[aria-sort=ascending]::after{content:' \\25B4'}.nflt tr.bn td{color:var(--mute)}.nflt tr.bn td.pos{color:var(--win,#1E7B4A)}.nflt tr.bn td.neg{color:var(--loss)}@media(max-width:560px){.nflt td,.nflt th{padding:8px 3px;font-size:12.5px}.nflt .nx{display:none}.nflt .tl b{display:none}}.pbar-top{margin:22px 0 0!important;padding:0!important}.pbar-top .pmode{margin:0}section.pm-season,section.pm-week{margin-top:14px!important;padding-top:0!important}.pfilt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 14px}.pfilt .chips{margin:0}.pfilt select,.wkctl select{height:36px}.wkctl{margin:0 0 14px}.wkctl .chips{margin:0}.ptable tbody tr.nark td:first-child::before{color:#8A94A6;background:#F1F3F7}.ptable td:first-child::before{content:attr(data-rk);display:inline-block;min-width:26px;padding-left:3px;padding-right:3px;box-sizing:border-box;margin-right:10px;padding:4px 0;border-radius:4px;background:#E9EDF3;font:700 12px/1 var(--body);font-variant-numeric:tabular-nums;color:#4A5568;text-align:center;vertical-align:1px}.ptable th:first-child,.ptable td:first-child,.wktab th:nth-child(2),.wktab td:nth-child(2){position:sticky;left:0;z-index:1;background:var(--paper,#F7F8FA)}.ptable th:first-child,.wktab th:nth-child(2){z-index:2}.ptable td:first-child,.wktab td:nth-child(2){box-shadow:1px 0 0 #E3E7EE}.rkp{display:inline-block;font:700 11.5px/1 var(--body);padding:4px 6px;border-radius:4px;letter-spacing:.02em}.rkp{background:none!important;color:var(--ink,#0B1F44);font:800 15px/1 var(--disp);padding:0}.byec.dnp{background:#F3E8E6;color:#9A3A2E}.rks{display:block;font-size:10.5px;color:var(--mute);margin-top:3px;white-space:nowrap}.glog .grs{display:none}.glog .sml{display:none}@media(max-width:700px){.glog .lgl{display:none}.glog .sml{display:inline}.glog .grk{display:none}.glog .grs{display:block;margin-top:4px}}.dcls td.pl small{display:block;font-size:11px;color:var(--mute)}.dcls tr.gone td{color:var(--mute)}.dcls tr.gone td.pos{color:var(--win,#1E7B4A)}.dcls tr.gone td.neg{color:var(--loss)}@media(max-width:700px){.dcls .xd{display:none}.dcls td,.dcls th{padding:8px 4px;font-size:12.5px}}.ohc{position:relative}.ohtip{position:absolute;z-index:5;width:190px;padding:8px 26px 8px 10px;background:var(--turf);color:var(--chalk);border-radius:6px;font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.25)}.ohtip small{opacity:.8}.ohtip .ohx{position:absolute;top:2px;right:4px;border:0;background:none;color:inherit;font-size:18px;cursor:pointer}
+.stbl{width:auto;min-width:320px;margin:4px 0 18px} .stbl td,.stbl th{padding:6px 14px}table.rost{width:100%}.rost th.pgrp{width:64px}@media(min-width:561px){.rost td.pl{width:24%}.rost td.stn{width:13%}}@media(max-width:760px){.rost .xd{display:none}}@media(max-width:400px){.rost td.r,.rost th.r{padding-left:1px;padding-right:2px}.rost .gsw small{font-size:10.5px}.rost .stn{font-size:11px}.rost th.pgrp,.rost td.pone{width:28px;padding-left:1px;padding-right:1px}.rost td,.rost th{padding-left:2px;padding-right:2px}.rost .stn,.rost .stn span{white-space:normal!important}.rost td.pl{max-width:92px}}.pmode{margin:18px 0 6px}.wkctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.wkctl select{padding:7px 10px;border:1px solid #CBD2DD;border-radius:8px;font:600 14px inherit;background:#fff}.wktab th.srt{cursor:pointer;user-select:none}.wktab th.srt[aria-sort=descending]::after{content:' \\25BE'}.wktab th.srt[aria-sort=ascending]::after{content:' \\25B4'}.wktab td.wst{font-size:13px;min-width:170px}.wktab .wsm{display:none}@media(max-width:700px){.wktab .wst{display:none}.wktab .wsm{display:block;font:400 11px var(--body);color:var(--mute);max-width:110px;margin-left:auto;white-space:normal}.wktab td,.wktab th{padding:8px 3px;font-size:12.5px}.wktab td:nth-child(6),.wktab th:nth-child(6){display:none}.wktab .tl b{display:none}.wktab td.big{font-size:15px}}.srtab th.srt{cursor:pointer;user-select:none}.srtab th.srt[aria-sort=descending]::after{content:' \\25BE'}.srtab th.srt[aria-sort=ascending]::after{content:' \\25B4'}.nflt tr.bn td{color:var(--mute)}.nflt tr.bn td.pos{color:var(--win,#1E7B4A)}.nflt tr.bn td.neg{color:var(--loss)}@media(max-width:560px){.nflt td,.nflt th{padding:8px 3px;font-size:12.5px}.nflt .nx{display:none}.nflt .tl b{display:none}}.pbar-top{margin:22px 0 0!important;padding:0!important}.pbar-top .pmode{margin:0}section.pm-season,section.pm-week{margin-top:14px!important;padding-top:0!important}.pfilt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 14px}.pfilt .chips{margin:0}.pfilt select,.wkctl select{height:36px}.wkctl{margin:0 0 14px}.wkctl .chips{margin:0}.ptable tbody tr.nark td:first-child::before{color:#8A94A6;background:#F1F3F7}.ptable td:first-child::before{content:attr(data-rk);display:inline-block;min-width:26px;padding-left:3px;padding-right:3px;box-sizing:border-box;margin-right:10px;padding:4px 0;border-radius:4px;background:#E9EDF3;font:700 12px/1 var(--body);font-variant-numeric:tabular-nums;color:#4A5568;text-align:center;vertical-align:1px}.ptable th:first-child,.ptable td:first-child,.wktab th:nth-child(2),.wktab td:nth-child(2){position:sticky;left:0;z-index:1;background:var(--paper,#F7F8FA)}.ptable th:first-child,.wktab th:nth-child(2){z-index:2}.ptable td:first-child,.wktab td:nth-child(2){box-shadow:1px 0 0 #E3E7EE}.rkp{display:inline-block;font:700 11.5px/1 var(--body);padding:4px 6px;border-radius:4px;letter-spacing:.02em}.rkp{background:none!important;color:var(--ink,#0B1F44);font:800 15px/1 var(--disp);padding:0}.byec.dnp{background:#F3E8E6;color:#9A3A2E}.rks{display:block;font-size:10.5px;color:var(--mute);margin-top:3px;white-space:nowrap}.glog .grs{display:none}.glog .sml{display:none}@media(max-width:700px){.glog .lgl{display:none}.glog .sml{display:inline}.glog .grk{display:none}.glog .grs{display:block;margin-top:4px}}.dcls td.pl small{display:block;font-size:11px;color:var(--mute)}.dcls tr.gone td{color:var(--mute)}.dcls tr.gone td.pos{color:var(--win,#1E7B4A)}.dcls tr.gone td.neg{color:var(--loss)}@media(max-width:700px){.dcls .xd{display:none}.dcls td,.dcls th{padding:8px 4px;font-size:12.5px}}.ohc{position:relative}.ohtip{position:absolute;z-index:5;width:190px;padding:8px 26px 8px 10px;background:var(--turf);color:var(--chalk);border-radius:6px;font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.25)}.ohtip small{opacity:.8}.ohtip .ohx{position:absolute;top:2px;right:4px;border:0;background:none;color:inherit;font-size:18px;cursor:pointer}
 .ohp{cursor:pointer}.ohact{grid-column:1/-1;display:flex;gap:8px}.ohact>button{flex:1}.ohact[hidden]{display:none}
 .ohhide{padding:9px;border:1px solid var(--rule);border-radius:6px;background:#fff;font:700 13px var(--body);color:var(--ink);cursor:pointer}.ohhide[aria-pressed=true]{background:var(--ink);color:#fff}
 .ohclr{grid-column:1/-1;padding:9px;border:1px dashed var(--rule);border-radius:6px;background:transparent;font:700 13px var(--body);color:var(--turf);cursor:pointer}
@@ -954,7 +954,7 @@ CSS += """
 
 .ncard .kick,a.bseed .bn{color:#8A6A00}.field .ncard .kick,.dk .ncard .kick{color:var(--flag)}
 
-.ptable .psub,.ptable .pnl{display:none}.ptable .nw{white-space:nowrap}@media(max-width:760px){.ptable td:first-child{white-space:normal;min-width:180px;max-width:200px}.ptable .pnl{display:inline-block;vertical-align:-3px;margin-left:6px}.ptable .psub{display:block;color:var(--mute);font-size:12px;font-weight:500;margin-top:2px;white-space:normal;max-width:150px}.ptable th:nth-child(2),.ptable td:nth-child(2),.ptable th:nth-child(3),.ptable td:nth-child(3),.ptable th:nth-child(4),.ptable td:nth-child(4){display:none}}
+.ptable .nw{white-space:nowrap}.ptable .pnl,.wktab .pnl{display:inline-block;vertical-align:-3px;margin-left:6px}.ptable .psub,.wktab .psub{display:block;color:var(--mute);font-size:12px;font-weight:500;margin-top:2px;white-space:normal}.ptable td.big a{color:inherit;text-decoration:none}.ptable td.big a:hover{text-decoration:underline}@media(max-width:760px){.ptable td:first-child{white-space:normal;min-width:164px;max-width:176px}.ptable .psub{max-width:150px}.ptable td.r,.ptable th.r{padding-left:7px;padding-right:9px}}
 
 .top .wrap{flex-wrap:nowrap}.tact{display:flex;gap:6px;margin-left:auto}.tbtn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid rgba(255,255,255,.18);color:#DCE3F0;border-radius:999px;padding:7px 12px;font:600 14px var(--body,inherit);cursor:pointer}.tbtn:hover,.tbtn:focus-visible{color:#fff;border-color:var(--flag)}
 .nvo{position:fixed;inset:0;z-index:60;background:rgba(6,14,34,.55);display:flex;justify-content:flex-end}.nvo[hidden]{display:none}.nvp{width:min(440px,100%);height:100%;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.25)}
@@ -5799,39 +5799,56 @@ class Site:
         PD = s_.players_data()
         plist = sorted(PD.items(), key=lambda kv: (-(kv[1]["sea"][str(yr)]["s"][1]), kv[1]["n"]))
         N_ = len(s.R); MC_ = s_.mvp_counts()
+        LGY_ = {e["id"]: e for e in s_._legacy}          # legacy score, WPA, CPA and weeks at No. 1, by player
+        plist.sort(key=lambda kv: (-(LGY_[kv[0]]["v"] if kv[0] in LGY_ else -1), -kv[1]["sea"][str(yr)]["s"][1], kv[1]["n"]))
+        # every column once, in the order it matters: the whole career, then what he scored, what it was worth, what came of it, then the bench and the bookkeeping
+        PCOL = [("Legacy", "legacy", "Everything he has done in the league, all time, as one number. Tap a score for where it comes from."),
+                ("Points", "pts", "Points scored in Super League starting lineups."), ("PPG", "ppg", ""), ("WAR", "war", ""), ("PAA", "paa", ""), ("PAA/start", "paas", ""),
+                ("WPA", "wpa", "Win probability added: how much his plays moved his team's chance of winning, in wins, added up play by play over his starts."),
+                ("CPA", "cpa", "Championship probability added: how much his plays moved his team's chance of winning the title."),
+                ("Record", "rec", "His team's record when he starts."), ("Starts", "st", ""), ("Game MVPs", "gmvp", ""), ("Week MVPs", "wmvp", ""),
+                ("No. 1 weeks", "n1", "Weeks he was the top-scoring Super League starter at his position."), ("Best game", "hi", "His most points in one start."),
+                ("Total points", "tot", "Every NFL point he scored this season, started or not."), ("On the bench", "ben", "Points he scored on a Super League bench."),
+                ("Bench cost", "lob", "Points his teams missed by benching him in weeks he should have started."), ("Drafted", "dr", "Round and pick."), ("Weeks rostered", "wr", "")]
         def prow_(i, d):
             S_ = d["sea"][str(yr)]; st = S_["s"]; dd = S_["d"]; fs_ = S_.get("fs", st[0])     # WAR and PAA wait for a final: a start still being played is NA there
-            per = st[1] / st[0] if st[0] else 0
+            e = LGY_.get(i); T_ = e["T"] if e else {}
             pick = (dd[0] - 1) * N_ + dd[1] if dd else 999
             wn = sum(1 for x in S_["w"] if x[2] and x[6] == 1); ls = sum(1 for x in S_["w"] if x[2] and x[6] == 0)
             wp_ = wn / (wn + ls) if wn + ls else 0
             rkey = round(wp_ + (1 if wp_ >= 0.5 else -1) * (wn + ls) * 1e-4, 6)   # win %, then more starts = better at .500 or above, worse below
+            hi_ = max([x[3] for x in S_["w"] if x[2] and x[3] is not None and x[8] not in (3, 4, 5)] or [0])
             q = E((d["n"] + " " + d["p"] + " " + d["t"] + " " + d["tf"] + " " + (s_.TN(d["o"]) + " " + s_.M[d["o"]] if d["o"] else "free agent")).lower())
-            cell = lambda v, txt, cls="r", na=False: f'<td class="{cls}" data-v="{v}"{" data-na=1" if na else ""}>{txt}</td>'
+            cell = lambda v, txt, na=False, cls="r": f'<td class="{cls}" data-v="{v}"{" data-na=1" if na else ""}>{"-" if na else txt}</td>'
+            pt = lambda v: cell(round(v, 2), f"{v:.1f}", not v)
+            ct = lambda v: cell(v, v or "-")
+            wpa, cpa = T_.get("wpa", 0.0), T_.get("cpa", 0.0)
+            C = dict(legacy=cell(round(e["v"], 3) if e else 0, f'<a href="#/player/{i}/legacy">{e["v"]:.0f}</a>' if e else "-", not e or e["v"] < 0.5, "r big"),
+                     pts=cell(st[1], f"{st[1]:.1f}", not st[0]), ppg=cell(round(st[1] / st[0], 3) if st[0] else 0, f"{st[1] / st[0]:.1f}" if st[0] else "-", not st[0]),
+                     war=cell(st[3], f"{st[3]:+.2f}", not fs_), paa=cell(st[4], f"{st[4]:+.1f}", not fs_), paas=cell(round(st[4] / fs_, 2) if fs_ else 0, f"{st[4] / fs_:+.1f}" if fs_ else "-", not fs_),
+                     wpa=cell(round(wpa, 5), f"{wpa:+.2f}", not fs_), cpa=cell(round(cpa, 6), f"{cpa * 100:+.1f}%", not fs_ or abs(cpa) < 5e-7),
+                     rec=cell(rkey, f"{wn}-{ls}", not (wn + ls)), st=ct(st[0]), gmvp=ct(MC_[2][i]), wmvp=ct(MC_[0][i]), n1=ct(T_.get("n1", 0)), hi=pt(hi_),
+                     tot=pt(st[7]), ben=pt(st[8]), lob=pt(st[10]), dr=cell(-pick, f"{dd[0]}.{dd[1]:02d}" if dd else "-", not dd), wr=ct(d["wr"]))
+            nm_ = d["n"]
             return (f'<tr data-id="{i}" data-q="{q}" data-pos="{d["p"]}" data-own="{1 if d["o"] else 0}">'
-                    f'<td data-v="{E(d["n"].lower())}"><a class="pn" href="player/{i}.html"><b>{E(d["n"].rsplit(" ", 1)[0] + " ") if " " in d["n"] else ""}<span class="nw">{E(d["n"].rsplit(" ", 1)[-1])}{f'<i class="nfl N{d["t"]} pnl" aria-hidden="true"></i>' if d["t"] in NFL_NICK else ""}</span></b></a><small class="psub">{E(d["p"])}, {E(s_.TN(d["o"])) if d["o"] else "free agent"}</small></td>{cell(d["p"], E(d["pd"].replace(", ", "/")), "c")}{cell(d["t"], s_.nl(d["t"]), "c")}'
-                    f'{cell(E(s_.TN(d["o"]).lower()) if d["o"] else "zzz", s_.tn(d["o"], pre) if d["o"] else "<span class=muted>FA</span>", "")}'
-                    f'{cell(st[0], st[0])}{cell(rkey, f"{wn}-{ls}" if wn + ls else "-", "c", na=not (wn + ls))}{cell(st[1], fp(st[1]), "r big")}{cell(st[7], fp(st[7]) if st[7] else "-", na=not st[7])}{cell(st[8], fp(st[8]) if st[8] else "-", na=not st[8])}{cell(st[9], fp(st[9]) if st[9] else "-", na=not st[9])}{cell(st[10], f"+{st[10]:.1f}" if st[10] else "-", na=not st[10])}{cell(round(per, 2), fp(round(per, 2)) if st[0] else "-", na=not st[0])}{cell(st[3], f"{st[3]:+.2f}" if fs_ else "-", na=not fs_)}{cell(st[4], f"{st[4]:+.1f}" if fs_ else "-", na=not fs_)}{cell(round(st[4] / fs_, 2) if fs_ else 0, f"{st[4] / fs_:+.1f}" if fs_ else "-", na=not fs_)}{cell(st[12], f"{st[12]:+.2f}" if wn + ls else "-", na=not (wn + ls))}{cell(st[13], f"{st[13]:+.1f}" if wn + ls else "-", na=not (wn + ls))}{cell(MC_[0][i], MC_[0][i] or "-")}{cell(MC_[2][i], MC_[2][i] or "-")}'
-                    f'{cell(-pick, f"{dd[0]}.{dd[1]:02d}" if dd else "-", na=not dd)}{cell(d["wr"], d["wr"])}{cell(len(S_["irw"]), len(S_["irw"]) or "-")}</tr>')
-        # column order by importance: who and where, production, value, results, then the bookkeeping
-        PORD = [0, 1, 2, 3, 6, 11, 12, 13, 14, 4, 5, 16, 17, 18, 7, 8, 9, 10, 19, 20, 21]
-        def preorder(row):
-            i0 = row.index("<td"); head, cells = row[:i0], row[i0:-5].split("<td")[1:]
-            return head + "".join("<td" + cells[j] for j in PORD) + "</tr>"
-        prow = "".join(preorder(prow_(i, d)) for i, d in plist)
-        heads = [("Player", "s"), ("Pos", "s"), ("NFL", "s"), ("Current team", "s"), ("Starts", "n"), ("Record", "n"), ("Pts started", "n"), ("Total pts", "n"), ("Bench pts", "n"), ("FA pts", "n"), ("Left on bench", "n"), ("PPG", "n"), ("WAR", "n"), ("PAA", "n"), ("PAA/start", "n"), ("Win Impact", "n"), ("Support", "n"), ("Week MVPs", "n"), ("Game MVPs", "n"), ("Drafted", "n"), ("Wks rostered", "n"), ("Wks on IR", "n")]
-        thead = "".join(f'<th class="{"" if o in (0, 3) else "c" if o in (1, 2, 5) else "r"} sortable"{" aria-sort=descending" if o == 6 else ""} data-k="{k}" data-t="{heads[o][1]}" tabindex="0" role="button">{heads[o][0]}</th>' for k, o in enumerate(PORD))
+                    f'<td data-v="{E(nm_.lower())}"><a class="pn" href="player/{i}.html"><b>{E(nm_.rsplit(" ", 1)[0] + " ") if " " in nm_ else ""}<span class="nw">{E(nm_.rsplit(" ", 1)[-1])}{f'<i class="nfl N{d["t"]} pnl" aria-hidden="true"></i>' if d["t"] in NFL_NICK else ""}</span></b></a>'
+                    f'<small class="psub">{E(d["pd"].replace(", ", "/"))}, {E(s_.TN(d["o"])) if d["o"] else "free agent"}</small></td>' + "".join(C[k] for _, k, _ in PCOL) + "</tr>")
+        prow = "".join(prow_(i, d) for i, d in plist)
+        thead = '<th class="sortable" data-k="0" data-t="s" tabindex="0" role="button">Player</th>' + "".join(
+            f'<th class="r sortable"{" aria-sort=descending" if k == "legacy" else ""} data-k="{n}" data-c="{k}" data-t="n" tabindex="0" role="button">{f'<span class="tip" tabindex="0" data-tip="{E(tp_)}">{h}</span>' if tp_ else h}</th>'
+            for n, (h, k, tp_) in enumerate(PCOL, 1))
         filt = ('<div class="pfilt"><div class="chips">' + "".join(f'<a href="#" class="pf{" nx" if p_ == "All" else ""}" data-pos="{p_}">{p_}</a>' for p_ in ["All", "QB", "RB", "WR", "TE", "K", "DEF"]) + '</div>'
                 '<select autocomplete="off" class="pown" aria-label="Roster status"><option value="all">Everyone</option><option value="1">On a roster</option><option value="0">Free agents</option></select></div>')
+        wkd_ = s_.wk_done()
         P["players.html"] = page(f"Players, Super League {yr}", s_.head("Players", "Everyone who has been on a Super League roster this season.") +
                                  f'<main class="wrap"><section class="pbar-top"><div class="rtog chips pmode" role="group" aria-label="View"><button type="button" data-m="season" aria-pressed="true">Season</button><button type="button" data-m="week" aria-pressed="false">By week</button></div></section>'
                                  f'<section class="pm-season"><input class="psearch" type="search" placeholder="Search players, positions, NFL or fantasy teams" aria-label="Search players">'
                                  f'{filt}<div class="scroll"><table class="ptable"><thead><tr>{thead}</tr></thead><tbody>{prow}</tbody></table></div>'
-                                 f'<p class="note">Total pts = every point he scored this season, started or not. It splits into Pts started, Bench pts (on a Super League bench, IR weeks left out) and FA pts (on no roster). Left on bench = points his teams missed by benching him in weeks he should have started.</p></section>'
-                                 f'<section class="pm-week" hidden><div class="wkctl"><select autocomplete="off" class="wk-w" aria-label="Week">{"".join(f'<option value="{w}"{" selected" if w == s.weeks[-1] else ""}>Week {w}</option>' for w in reversed(s.weeks))}</select>'
+                                 f'</section>'
+                                 f'<section class="pm-week" hidden><div class="wkctl"><select autocomplete="off" class="wk-w" aria-label="Week">{"".join(f'<option value="{w}"{" selected" if w == wkd_[-1] else ""}>{E(s_.wlab(w))}</option>' for w in reversed(wkd_))}</select>'
                                  f'<select autocomplete="off" class="wk-s" aria-label="Status"><option value="all">Everyone</option><option value="2">Started</option><option value="1">Bench</option><option value="3">IR</option><option value="0">Free agents</option></select>'
                                  f'<div class="chips wk-p">' + "".join(f'<a href="#" class="pf{" nx" if p_ == "All" else ""}" data-pos="{p_}">{p_}</a>' for p_ in ["All", "QB", "RB", "WR", "TE", "K", "DEF"]) + '</div></div>'
-                                 f'<div class="scroll"><table class="wktab" style="min-width:0"><thead><tr><th class="c">#</th><th class="srt" data-k="n">Player</th><th class="c srt" data-k="p">Pos</th><th class="c">NFL</th><th class="srt" data-k="t">Team</th><th class="c srt" data-k="st">Status</th><th class="r srt" data-k="pts" aria-sort="descending">Pts</th><th class="r srt" data-k="e">PAA</th><th class="r srt" data-k="war">WAR</th><th class="wst">Stats</th></tr></thead><tbody></tbody></table></div>'
+                                 f'<div class="scroll"><table class="wktab" style="min-width:0"><thead><tr><th class="c">#</th><th class="srt" data-k="n">Player</th><th class="r srt" data-k="pts" aria-sort="descending">Points</th><th class="r srt" data-k="war">WAR</th><th class="r srt" data-k="e">PAA</th><th class="c srt" data-k="st">Status</th><th class="wst">Stats</th></tr></thead><tbody></tbody></table></div>'
                                  f'<p class="note">PAA and WAR are what that week\'s points were worth, whether or not he started. Free agents are players on no roster that week.</p></section></main>{s_.footer(pre)}', pre, "players")
         PAWS_ = set(dict(s_.AW_GROUPS)["Player awards"]) - {"Benchwarmer of the Year"}; M = s_.M
         ordn = lambda k: f'{k}{"st" if k % 10 == 1 and k != 11 else "nd" if k % 10 == 2 and k != 12 else "rd" if k % 10 == 3 and k != 13 else "th"}'
@@ -6937,10 +6954,14 @@ class Site:
         if not hasattr(s_, "_fut"): s_._fut = {}
         s_._fut[(w, a, b)] = fut
         return pts
+    def wk_done(s_):
+        """Every finished week, playoffs included."""
+        s = s_.s; return list(s.weeks) + [w for w in getattr(s, "pweeks", []) if w in s.W and s_.wk_final(w)]
     def week_data(s_):
         """Every player who mattered in each finished week: rostered (started, bench, IR) and free agents who scored."""
-        s = s_.s; WK = {}; NMX = {}; MED = {}
-        for w in s.weeks:
+        s = s_.s; WK = {}; NMX = {}; MED = {}; RW = {}
+        for w in s_.wk_done():
+            RW[w] = {k: round(s.repl["val"].at(w, k), 3) for k in s.repl["val"]}
             med = s.pos_median(w); MED[w] = {k: round(v, 2) for k, v in med.items()}; own = {}
             for r, d in s.W[w].items():
                 for i, p in d["S"]:
@@ -6950,6 +6971,9 @@ class Site:
                     if i != "0": own[i] = (r, 3 if i in ir else 1)
                 for i in getattr(s, "reserve_wk", {}).get(w, {}).get(r, []):
                     own.setdefault(i, (r, 3))
+            for r, d in (getattr(s, "BYE", {}) or {}).get(w, {}).items():          # his fantasy team had a playoff bye
+                for i, _ in d["S"] + d["B"]:
+                    if i != "0": own.setdefault(i, (r, 4))
             NP = s.NP.get(w, {}); rows = []
             for i in set(own) | {i for i, v in NP.items() if v}:
                 P = s.pos(i)
@@ -6959,7 +6983,7 @@ class Site:
                 rows.append([i, r, st, None if pts is None else round(pts, 2), s_.stat_short(w, i) if pts is not None else "", 1 if s_.team_at(w, i) in s.byes.get(w, []) else 0])
                 if i not in NMX: NMX[i] = [s.nm(i), P, (s.PL.get(i, {}).get("team") or "FA") if i.isdigit() else i]
             WK[w] = rows
-        return dict(WK=WK, NM=NMX, MED=MED, R={k: round(v, 3) for k, v in s.repl["val"].items()}, WPP=s.wpp)
+        return dict(WK=WK, NM=NMX, MED=MED, R=RW, WPP=s.wpp)
     def ta_data(s_):
         """Everything the trade analyzer needs to re-run the rest of the season in the browser."""
         s = s_.s; T = s_.T; proj = s_.proj; wl = list(s_.weeks_left)
@@ -9312,7 +9336,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if(p[0]==='players'&&p[1]){ var sec=hit.querySelector('.psearch').closest('section');
       sec.querySelector('.psearch').value=''; sec.querySelector('.pown').value='all';
       [].forEach.call(sec.querySelectorAll('.pf'),function(x){x.classList.toggle('nx',x.getAttribute('data-pos')===p[1]);}); pfilter(sec);
-      var th=sec.querySelector('.ptable th[data-k="'+(p[2]==='pts'?4:6)+'"]'); th.removeAttribute('aria-sort'); psort(th);
+      var th=sec.querySelector('.ptable th[data-c="'+(p[2]==='pts'?'pts':'war')+'"]'); th.removeAttribute('aria-sort'); psort(th);
       var row=p[3]&&sec.querySelector('tr[data-id="'+p[3]+'"]');
       if(row){ row.scrollIntoView({block:'center',behavior:'instant'}); row.classList.add('flash'); setTimeout(function(){row.classList.remove('flash');},2200); return; }
       window.scrollTo({top:0,left:0,behavior:'instant'}); return; }
@@ -10723,22 +10747,22 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.stog button'); if(!b) return; var g=b.parentNode, tb=g.nextElementSibling.querySelector('table.stand');
     [].forEach.call(g.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');}); tb.setAttribute('data-v',b.getAttribute('data-v')); });
   (function(){
-    var ST={2:'Started',1:'Bench',3:'IR',0:'<span class="muted">-</span>'};
+    var ST={2:'Started',1:'Bench',3:'IR',4:'Bye',0:'<span class="muted">-</span>'};
     var state={k:'pts',d:-1};
     function rowsFor(sec){
       var w=sec.querySelector('.wk-w').value, sf=sec.querySelector('.wk-s').value, pa=sec.querySelector('.wk-p .nx'), pf=pa?pa.getAttribute('data-pos'):'All';
       var med=WKD.MED[w]||{}, out=[];
       (WKD.WK[w]||[]).forEach(function(x){ var nm=WKD.NM[x[0]]; if(!nm) return; var P=nm[1];
         if(pf!=='All'&&P!==pf) return; if(sf!=='all'&&String(x[2])!==sf) return;
-        var pts=x[3], e=(pts==null||med[P]==null)?null:pts-med[P], war=(pts==null||WKD.R[P]==null)?null:(pts-WKD.R[P])*WKD.WPP;
+        var pts=x[3], e=(pts==null||med[P]==null)?null:pts-med[P], war=(pts==null||(WKD.R[w]||{})[P]==null)?null:(pts-WKD.R[w][P])*WKD.WPP;
         out.push({i:x[0],n:nm[0],p:P,nfl:nm[2],r:x[1],t:x[1]?TM[x[1]][0]:'zzz',st:x[2],pts:pts,e:e,war:war,s:x[4],bye:x[5]}); });
       var k=state.k,d=state.d; out.sort(function(a,b){ var x=a[k],y=b[k]; if(x==null) return 1; if(y==null) return -1; if(typeof x==='string') return d*(x<y?-1:x>y?1:0); return d*(x-y); });
       return out; }
     function sg(v,dp){ return v==null?'<td class="r muted">-</td>':'<td class="r '+(v>0.005?'pos':(v<-0.005?'neg':'muted'))+'">'+(v>=0?'+':'')+v.toFixed(dp)+'</td>'; }
     function draw(sec){ var rs=rowsFor(sec), h='';
-      rs.slice(0,300).forEach(function(x,j){ h+='<tr class="'+(x.st===2?'':'bn')+'"><td class="c muted">'+(j+1)+'</td><td><a class="pn" href="#/player/'+x.i+'"><b>'+esc(x.n)+'</b></a></td><td class="c">'+x.p+'</td><td class="c">'+esc(x.nfl)+'</td><td>'+(x.r?tlink(x.r):'<span class="muted">Free agent</span>')+'</td>'
-        +'<td class="c">'+(x.st===2?'<b class="pos">Started</b>':ST[x.st])+'</td><td class="r big">'+(x.bye&&x.pts==null?'<span class="byec">BYE</span>':(x.pts==null?'-':fpt(x.pts)))+'<small class="wsm">'+esc(x.s||'')+'</small></td>'+sg(x.e,1)+sg(x.war,2)+'<td class="muted wst">'+esc(x.s||'')+'</td></tr>'; });
-      if(!rs.length) h='<tr><td colspan="10" class="muted">No players match.</td></tr>';
+      rs.slice(0,300).forEach(function(x,j){ h+='<tr class="'+(x.st===2?'':'bn')+'"><td class="c muted">'+(j+1)+'</td><td><a class="pn" href="#/player/'+x.i+'"><b>'+esc(x.n)+'<i class="nfl N'+esc(x.nfl)+' pnl" aria-hidden="true"></i></b></a><small class="psub">'+x.p+', '+(x.r?esc(TM[x.r][0]):'free agent')+'</small></td>'
+        +'<td class="r big">'+(x.bye&&x.pts==null?'<span class="byec">BYE</span>':(x.pts==null?'-':fpt(x.pts)))+'<small class="wsm">'+esc(x.s||'')+'</small></td>'+sg(x.war,2)+sg(x.e,1)+'<td class="c">'+(x.st===2?'<b class="pos">Started</b>':ST[x.st])+'</td><td class="muted wst">'+esc(x.s||'')+'</td></tr>'; });
+      if(!rs.length) h='<tr><td colspan="7" class="muted">No players match.</td></tr>';
       sec.querySelector('.wktab tbody').innerHTML=h;
       [].forEach.call(sec.querySelectorAll('.wktab th.srt'),function(th){ th.setAttribute('aria-sort', th.getAttribute('data-k')===state.k?(state.d<0?'descending':'ascending'):'none'); }); }
     document.addEventListener('click',function(e){
