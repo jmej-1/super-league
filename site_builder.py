@@ -122,12 +122,13 @@ a.gb:hover{border-color:rgba(238,242,248,.4)}
 .gbts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gbtm{display:flex;align-items:center;gap:9px;min-width:0}.gbtm.b{flex-direction:row-reverse;text-align:right}
 .gbtm .im{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}.gbtm .im{box-shadow:0 0 0 2px rgba(238,242,248,.3)}
 .gbn{min-width:0}.gbn b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:800 19px/1.12 var(--disp);white-space:normal!important}.gbtm.b .gbn b{text-align:right}.gbn small{display:block;white-space:nowrap;font-size:12px;color:#B8C2D6;margin-top:3px}.gbl{position:relative;flex:none;display:flex}.gsd{position:absolute;bottom:-5px;right:-4px;min-width:23px;height:23px;padding:0 4px;box-sizing:border-box;border-radius:12px;background:var(--chalk);color:#0B1A3A;font:900 16px/23px var(--disp);text-align:center;box-shadow:0 0 0 2px #12203F}.gbtm.b .gsd{right:auto;left:-4px}.gbtm{gap:10px}
-.gbs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:auto 0 11px;padding-top:10px}.gbs>b{font:900 46px/.95 var(--disp);font-variant-numeric:tabular-nums}.gbs>b:last-child{text-align:right}.gbs .dn{color:#7C89A5}
+.gbs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:10px 0 11px}.gbs>b{font:900 46px/.95 var(--disp);font-variant-numeric:tabular-nums}.gbs>b:last-child{text-align:right}.gbs .dn{color:#7C89A5}
 .gbm{text-align:center;color:#B8C2D6}.gbm b{display:flex;align-items:center;justify-content:center;gap:6px;font:800 16px/1 var(--disp);color:var(--chalk)}.gbm small{font-size:12px}
 .gbm i{border:6px solid transparent;border-block-width:5px}.gbm .la{border-right-color:var(--chalk);border-left:0}.gbm .lb{border-left-color:var(--chalk);border-right:0;order:2}
 .gbb{display:flex;gap:3px;height:9px}.gbb i{border-radius:5px 2px 2px 5px;background:#64718F}.gbb i+i{flex:1;border-radius:2px 5px 5px 2px}.gb.fa .gbb i:first-child,.gb.fb .gbb i+i{background:var(--flag)}
 .gbr{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px}.gbr b{font:700 15px/1.45 var(--disp);font-variant-numeric:tabular-nums}.gbr b:last-child{text-align:right}.gbr small{font-size:12px;color:#B8C2D6}
 .gbr.w{margin-top:5px}.gbr.w b{font:800 17px/1.1 var(--disp);opacity:.75}.gbr.w .up{font-size:25px;opacity:1}.gbr.w .up{color:var(--flag)}
+@media (min-width:761px){.gbtm{min-height:58px}}
 @media (max-width:385px){.gbtm .im{width:34px;height:34px}.gbtm{gap:10px}.gbn b{font-size:17px}.gbn small{font-size:11.5px}.gbts{gap:8px}}
 .gbx{display:block;border-top:1px solid rgba(238,242,248,.13);margin-top:9px;padding-top:7px}.gbr.on small::before,.gbw .on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#E5534B;margin-right:5px;vertical-align:1px}
 .gbw{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:12.5px;line-height:1.4;margin-top:3px;color:#D5DCE9}.gbw>span>span{display:block}.gbw>span:last-child{text-align:right}
@@ -603,24 +604,19 @@ a.prow{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:cen
 a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-decoration:underline}
 .prow .pp{font:800 15px var(--disp);color:var(--chalk);background:var(--turf);text-align:center;padding:4px 0;border-radius:3px}
 .prow .pnm b{display:block} .prow .pnm small{color:var(--mute);font-size:13px} .prow .r{font:800 20px var(--disp)} .prow .r small{display:block;font:500 11px var(--body);color:var(--mute)}
-.fleft{white-space:nowrap}.lbs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:6px 0 10px}.lbr{display:flex;height:4px;border-radius:2px;overflow:hidden;background:rgba(238,242,248,.14)}.lbr i{display:block;height:100%}.lbr .yt{background:#B8C2D6}.lbr .on{background:var(--flag)}.lbs .lbr:first-child{flex-direction:row-reverse}
+.fleft{white-space:nowrap}.lbs{display:grid;grid-template-columns:1fr 1fr;gap:4px}.lbr{display:flex;height:4px;border-radius:2px;overflow:hidden;background:rgba(238,242,248,.14)}.lbr i{display:block;height:100%}.lbr .yt{background:#B8C2D6}.lbr .on{background:var(--flag)}.lbs .lbr:first-child{flex-direction:row-reverse}
 .gleft{display:block;font:500 12px/1.3 var(--body);color:var(--mute)}.sleft{white-space:nowrap}.onow{color:var(--flag)}.sleft .onow,.gleft .onow{color:#A8860F}
 @media (max-width:760px){.fleft,.sleft{display:block;margin-top:3px}.fm:has(.fleft) .ksep,small:has(.sleft) .ksep{display:none}}
-.lft{max-width:560px;margin:18px auto 0;font-size:13px;line-height:1.35;color:var(--chalk);border-radius:12px;background:rgba(238,242,248,.06)}
-.lft>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px}.lft>summary::-webkit-details-marker{display:none}.lft>summary:hover{background:rgba(238,242,248,.05)}
-.lft>summary>span{font:800 17px/1 var(--disp)}.lft>summary>span:last-child{text-align:right}.lft>summary small{font:500 12px/1 var(--body);color:#B8C2D6}
-.lft>summary>b{font-weight:600;font-size:13.5px;display:flex;align-items:center;gap:8px}.lft>summary>b::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);opacity:.7}.lft[open]>summary>b::after{transform:translateY(1px) rotate(225deg)}
-.lfb{padding:0 14px 4px}.lfb .lbs{margin:0 0 6px}
-.tsl+.tsl{border-top:1px solid rgba(238,242,248,.09)}.tsl summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:center;gap:8px;min-height:44px;padding:4px 0;box-sizing:border-box}.tsl summary::-webkit-details-marker{display:none}
-.tka,.tkb{display:flex;flex-wrap:wrap;gap:4px}.tka{justify-content:flex-end}.tsw{text-align:center;color:#B8C2D6;font-weight:600;white-space:nowrap}.tsw.on,.tsm .on{color:var(--flag)}
-.tsw::after{content:"";display:block;width:6px;height:6px;margin:1px auto 0;border:solid currentColor;border-width:0 1.5px 1.5px 0;opacity:.6;transform:rotate(45deg)}.tsl[open] .tsw::after{transform:rotate(225deg);margin-top:5px;margin-bottom:-4px}
-.ck{position:relative;flex:none;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:repeating-conic-gradient(#17233F 0 3%,transparent 3% 25%),conic-gradient(var(--flag) var(--e),rgba(238,242,248,.28) 0)}
-.ck::before{content:"";position:absolute;inset:3px;border-radius:50%;background:#F4F6FA;box-shadow:0 0 0 1px #17233F}.ck .nfl{position:relative;width:17px;height:17px;margin:0}
-.ck.fin{opacity:.5;background:#8FA0BC}
-.tkn{font-size:12px;line-height:1;color:#8E9AB3;border:1px solid rgba(238,242,248,.16);border-radius:999px;padding:4px 9px}
-.tsg{padding:2px 0 8px}.tsm{text-align:center;font:500 12px/1.4 var(--body);color:#8E9AB3}.tsm small{font-size:12px;margin-left:6px}
-.tst{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:8px;align-items:center;padding:2px 0}.tst>.nfl{width:22px;height:22px;margin:0 auto;padding:3px;box-sizing:border-box;background-origin:content-box;background-color:#F4F6FA;border-radius:50%}
-.tsp{display:flex;justify-content:flex-end;gap:8px;line-height:1.6}.tst>div:last-child .tsp{flex-direction:row-reverse}.tsp a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tsp b,.tsp i{flex:none;font-style:normal;font-variant-numeric:tabular-nums;min-width:28px;text-align:right}.tst>div:last-child .tsp>:last-child{text-align:left}.tsp i{color:#B8C2D6}
+.lft{max-width:640px;margin:24px auto 0;color:var(--chalk)}
+.lfm{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;margin:6px 0 10px}.lfm b{font:800 20px/1 var(--disp);font-variant-numeric:tabular-nums}.lfm b:last-child{text-align:right}.lfm span{font:700 14px/1 var(--disp);color:#B8C2D6}
+.ckr{display:grid;grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr);gap:8px;align-items:center;min-height:43px}.ckr>b{font:600 13px/1 var(--body);text-align:center;color:#8E9AB3;white-space:nowrap}.ckr>b.on{color:var(--flag)}.ckr small{font-size:12px;color:#7785A3;padding:0 9px}
+.cka,.ckb{display:flex;flex-wrap:wrap;gap:4px;min-width:0;--sz:36px}.many{--sz:30px}.many .jk b{font-size:15px}.ckr:has(.many){padding:4px 0}.cka{justify-content:flex-end}
+.jk{flex:none;display:flex;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.jk>i{flex:none;position:relative;width:var(--sz);height:var(--sz);border-radius:50%;display:grid;place-items:center;overflow:hidden;font-style:normal;transition:transform .15s;background:repeating-conic-gradient(var(--turf) 0 2.5%,transparent 2.5% 25%),conic-gradient(var(--flag) var(--e),rgba(238,242,248,.3) 0)}
+.jk>i::before{content:"";position:absolute;inset:3.5px;border-radius:50%;background:linear-gradient(var(--j) 76%,var(--t) 76% 82%,var(--j) 82%);box-shadow:0 0 0 1.5px var(--turf)}
+.jk b{position:relative;font:900 17px/1 var(--disp);color:var(--n)}.jk .nfl{position:relative;width:20px;height:20px;margin:0;filter:drop-shadow(0 0 1px #fff)}
+.jk.fin{opacity:.45}.jk:hover>i,.jk:focus-visible>i,.jk.open>i{transform:scale(1.14)}.jk:focus-visible>i{outline:2px solid var(--chalk)}
+.jktip{position:absolute;z-index:60;background:#fff;color:var(--ink);border-radius:10px;padding:9px 13px 10px;box-shadow:0 8px 26px rgba(0,0,0,.35);font-size:13px;line-height:1.35;text-align:center;white-space:nowrap}.jktip a{display:block;text-decoration:none;font:800 17px/1.15 var(--disp);color:var(--ink)}.jktip small{display:block;color:var(--mute);font-size:12.5px}.jktip b{font-weight:700}.jktip em{display:block;font-style:normal;color:#8A6A08;font-size:12.5px}
 .fproj{display:block;font:600 13px/1 var(--body);color:#B8C2D6;margin-top:6px;white-space:nowrap}
 .livedot{display:inline-flex;align-items:center;gap:7px;font:800 16px/1 var(--disp);letter-spacing:.04em;color:var(--ink);background:var(--flag);padding:5px 9px;border-radius:3px;vertical-align:middle}
 .livedot::before{content:"";width:8px;height:8px;border-radius:50%;background:#C0392B}
@@ -1152,11 +1148,18 @@ NFL_NICK = {"ARI": "Cardinals", "ATL": "Falcons", "BAL": "Ravens", "BUF": "Bills
             "NYJ": "Jets", "PHI": "Eagles", "PIT": "Steelers", "SEA": "Seahawks", "SF": "49ers", "TB": "Buccaneers", "TEN": "Titans", "WAS": "Commanders"}
 
 
+def _jcol():
+    """The jersey colors of the player-page badge, read from its one definition in the page script: {team: [jersey, number, trim, ...]}."""
+    src = open(os.path.abspath(__file__)).read(); i = src.index("var " + "JCOL={"); blk = src[i:src.index("};", i)]
+    return {m[1]: re.findall(r"#[0-9A-Fa-f]{6}", m[2]) for m in re.finditer(r"([A-Z]{2,3}):\[([^\]]*)\]", blk)}
+JCOL_ = _jcol()
 INJ_SHORT = {"Questionable": "Q", "Doubtful": "D", "Out": "O", "IR": "IR", "PUP": "PUP", "Sus": "SUS", "DNR": "DNR", "NA": "NA", "COV": "COV"}
 def stg(kind, txt): return f'<span class="stg {kind}">{E(txt)}</span>'
 def inj_tag(inj): return stg("inj", INJ_SHORT.get(inj, inj)) if inj else ""
 
 
+import time as _time
+BUILD_T = int(_time.time())          # when this build started; also written to og/build.txt so an open page can tell a newer one is up
 def nxt_upd(sched=None):
     """While games are on the site rebuilds about every 15 minutes; the page counts down to the next one. Between game windows
     (the update loop runs from 75 minutes before a kickoff until 4h15 after it) the site still rebuilds once nothing has been pushed for 90 minutes, so the countdown is about 1h40."""
@@ -1170,9 +1173,12 @@ def nxt_upd(sched=None):
     js_ = ("<script>(function(){var z=function(n){return (n<10?'0':'')+n;};function t(){document.querySelectorAll('.nxtu').forEach(function(x){"
            "var r=Math.round(+x.getAttribute('data-b')+(+x.getAttribute('data-e'))-Date.now()/1000);"
            "if(r>0){x.classList.remove('due');x.innerHTML='Next update <b>'+Math.floor(r/3600)+':'+z(Math.floor(r%3600/60))+':'+z(r%60)+'</b>';}"
-           "else{x.classList.add('due');x.innerHTML='<b>Refresh</b> for the latest';x.onclick=function(){location.reload();};}});}"
+           "else{var b=+x.getAttribute('data-b'),nw=+x.getAttribute('data-n')||0;"          # countdown over: only offer a refresh once a newer build is really up
+           "if(nw>b){x.classList.add('due');x.innerHTML='<b>Refresh</b> for the latest';x.onclick=function(){location.reload();};}"
+           "else{x.classList.remove('due');x.innerHTML='Next update soon';var q=Date.now();if(q-(+x.getAttribute('data-q')||0)>45000){x.setAttribute('data-q',q);"
+           "fetch('/og/build.txt?'+q,{cache:'no-store'}).then(function(z){return z.text();}).then(function(v){if(/^\\d+$/.test(v.trim()))x.setAttribute('data-n',v.trim());}).catch(function(){});}}}});}"
            "t();setInterval(t,1000);})();</script>")
-    return f'<span class="lch nxtu" data-b="{int(time.time())}" data-e="{every}">Next update <b>{every // 3600}:{every % 3600 // 60:02d}:00</b></span>' + js_
+    return f'<span class="lch nxtu" data-b="{BUILD_T}" data-e="{every}">Next update <b>{every // 3600}:{every % 3600 // 60:02d}:00</b></span>' + js_
 
 
 def stamp():
@@ -2792,50 +2798,44 @@ class Site:
         on_, yt = s_.left_min(w, r); full = 60 * len(s_.s.L["lineup"])
         return f'<div class="lbr" aria-hidden="true"><i class="on" style="width:{on_ / full * 100:.2f}%"></i><i class="yt" style="width:{yt / full * 100:.2f}%"></i></div>'
     def left_strip(s_, w, a, b):
-        """Matchup page, closed until tapped: "Left on the clock", each side's minutes. Open: the players left (his NFL team's logo in a clock ring) by time slot,
-        and tapping a slot shows its NFL games, one slot at a time. Gone once every starter is done."""
+        """Matchup page, right under the win chance: each side's minutes left as a bar growing out from the middle, then the starters still to finish, by time slot.
+        Each is the jersey from his player page inside a ring that fills with his game clock; hover or tap one for who he is. Gone once every starter is done."""
         from zoneinfo import ZoneInfo
         s = s_.s; L_ = {r: s_.to_play(w, r) for r in (a, b)}
         if not any(L_.values()): return ""
         gm_ = {tm: g for g in s.sched.get(w, []) for tm in g[1:3]}; ps_ = {}
-        for r in (a, b):          # (slot, NFL game, player, NFL team, share of his game played)
-            lv = s_.live_of(w, r) or {}; left = {x[2]: x for x in L_[r]}
+        for r in (a, b):          # (slot, NFL game, player, NFL team, share of his game played, underway)
+            lv = s_.live_of(w, r) or {}; left = {x[2] for x in L_[r]}
             ps_[r] = [(gm_[x[3]][0], gm_[x[3]], x[2], x[3], s_.g_el(x[3]) if x[1] else 0.0, x[1]) for x in L_[r]]
             for i in lv.get("starters") or ():
                 tm = s_.team_at(w, i) if i != "0" else None
                 if i in left or i not in (lv.get("played") or {}) or tm not in gm_: continue
                 ps_[r].append((gm_[tm][0], gm_[tm], i, tm, 1.0, False))
-        open_ = {x[0] for r in ps_ for x in ps_[r] if x[4] < 1}          # only slots with someone still to finish
-        ps_ = {r: [x for x in X if x[0] in open_] for r, X in ps_.items()}; slot = lambda x: x[0]
+        open_ = sorted({x[0] for r in ps_ for x in ps_[r] if x[4] < 1})          # only slots with someone still to finish
         def when(k):
             d_ = datetime.datetime.strptime(k, "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc).astimezone(ZoneInfo("America/New_York"))
             return f"{d_:%a} {d_:%-I:%M}"
         def clock(e):
             m_ = e * 60; q_ = min(3, int(m_ // 15))
-            return "Final" if e >= 1 else "Halftime" if m_ == 30 else "Ending" if m_ >= 59 else ("1st", "2nd", "3rd", "4th")[q_] + f", {max(1, round(15 * (q_ + 1) - m_))} min"
-        def tok(x): return f'<i class="ck{" on" if x[5] else " fin" if x[4] >= 1 else ""}" style="--e:{x[4] * 100:.1f}%" title="{E(s_.short_nm(x[2]))}"><i class="nfl N{x[3]}"></i></i>'
-        def pts_(r, x): return (s_.live_of(w, r) or {}).get("played", {}).get(x[2], 0.0) if x[5] or x[4] >= 1 else s_.proj(x[2], w)[0]
-        def order(r, X): return sorted(X, key=lambda x: (x[1][:3], x[3] != x[1][1], -s_.proj(x[2], w)[0], s_.short_nm(x[2])))          # by NFL game, away team then home team, best projection first
-        def who(r, x):
-            v = f"<b>{fp(pts_(r, x))}</b>" if x[5] or x[4] >= 1 else f"<i>{pts_(r, x):.1f}</i>"
-            return f'<span class="tsp"><a class="pn" href="{"player" if x[2].isdigit() else "nfl"}/{x[2]}.html">{E(s_.short_nm(x[2]))}</a>{v}</span>'
-        rows = ""
-        for k in sorted({slot(x) for r in ps_ for x in ps_[r]}):
-            X = {r: order(r, [x for x in ps_[r] if slot(x) == k]) for r in ps_}; on_ = any(x[5] for r in X for x in X[r]); g_ = ""
-            for g in sorted({x[1][:3] for r in X for x in X[r]}):          # one block per NFL game, one line per NFL team in it
-                Y = {r: [x for x in X[r] if x[1][:3] == g] for r in X}; x0 = (Y[a] or Y[b])[0]; at = "vs" if len(x0[1]) > 4 and x0[1][4] else "at"
-                st = f'<small class="{"on" if x0[5] else ""}">{clock(x0[4])}</small>' if x0[5] or x0[4] >= 1 else ""
-                g_ += f'<div class="tsg"><div class="tsm">{g[1]} {at} {g[2]}{st}</div>'
-                for tm in g[1:3]:
-                    Z = {r: "".join(who(r, x) for x in Y[r] if x[3] == tm) for r in Y}
-                    if any(Z.values()): g_ += f'<div class="tst"><div>{Z[a]}</div><i class="nfl N{tm}" role="img" aria-label="{tm}"></i><div>{Z[b]}</div></div>'
-                g_ += "</div>"
-            sm = lambda r: f"{s_.M[r]} {len(X[r])}"; none = '<span class="tkn">None</span>'
-            rows += (f'<details class="tsl" name="clk{w}-{a}-{b}"><summary aria-label="{when(k)}: {E(sm(a))}, {E(sm(b))}"><span class="tka">{"".join(tok(x) for x in reversed(X[a])) or none}</span>'
-                     f'<span class="tsw{" on" if on_ else ""}">{"In play" if on_ else when(k)}</span><span class="tkb">{"".join(tok(x) for x in X[b]) or none}</span></summary>{g_}</details>')
+            return "Final" if e >= 1 else "Halftime" if m_ == 30 else "Ending" if m_ >= 59 else ("1st", "2nd", "3rd", "4th")[q_] + f", {max(1, round(15 * (q_ + 1) - m_))} min left"
+        def order(X): return sorted(X, key=lambda x: (x[1][:3], x[3] != x[1][1], -s_.proj(x[2], w)[0], s_.short_nm(x[2])))          # by NFL game, away team then home team, best projection first
+        def face(r, x):
+            _, g, i, tm, e, on_ = x; c = JCOL_.get(tm) or ["#22314F", "#FFFFFF", "#8FA0BC"]; no = (s_.bio().get(i, ("", None, ""))[2:] or [""])[0] if i.isdigit() else ""
+            opp = f'{"vs" if (g[2] == tm or (len(g) > 4 and g[4])) else "at"} {g[1] if g[2] == tm else g[2]}'
+            pts = (s_.live_of(w, r) or {}).get("played", {}).get(i, 0.0)
+            v = f"{fp(pts)} points" if on_ or e >= 1 else f"{s_.proj(i, w)[0]:.1f} projected"
+            nm_ = s.nm(i) if i.isdigit() else f"{NFL_CITY.get(i, '')} {NFL_NICK.get(i, i)}".strip()
+            tip = f'<a href="#/{"player" if i.isdigit() else "nfl"}/{i}">{E(nm_)}</a><small>{E(s_.posd(i))}, {tm} {opp}</small><b>{v}</b>' + (f"<em>{clock(e)}</em>" if on_ or e >= 1 else "")
+            return (f'<span class="jk{" on" if on_ else " fin" if e >= 1 else ""}" style="--e:{e * 100:.1f}%;--j:{c[0]};--n:{c[1]};--t:{c[2]}" tabindex="0" role="button" aria-label="{E(nm_)}, {E(s_.posd(i))}, {v}" data-tip="{E(tip)}">'
+                    f'<i>{f"<b>{E(no)}</b>" if no else f'<i class="nfl N{tm}"></i>'}</i></span>')
+        rows = ""; none = '<small>None</small>'
+        for k in open_:
+            X = {r: order([x for x in ps_[r] if x[0] == k]) for r in ps_}; on_ = any(x[5] for r in X for x in X[r])
+            rows += (f'<div class="ckr"><span class="cka{" many" if len(X[a]) > 3 else ""}">{"".join(face(a, x) for x in reversed(X[a])) or none}</span><b{' class="on"' if on_ else ""}>{"In play" if on_ else when(k)}</b>'
+                     f'<span class="ckb{" many" if len(X[b]) > 3 else ""}">{"".join(face(b, x) for x in X[b]) or none}</span></div>')
         mins = lambda r: f"{round(sum(s_.left_min(w, r)))}"
-        return (f'<details class="lft"><summary><span>{mins(a)}<small> min</small></span><b>Left on the clock</b><span>{mins(b)}<small> min</small></span></summary>'
-                f'<div class="lfb"><div class="lbs">{s_.left_bar(w, a)}{s_.left_bar(w, b)}</div>{rows}</div></details>')
+        return (f'<div class="lft"><div class="lbs">{s_.left_bar(w, a)}{s_.left_bar(w, b)}</div>'
+                f'<div class="lfm"><b>{mins(a)}</b><span>minutes left</span><b>{mins(b)}</b></div>{rows}</div>')
 
     def faceoff(s_, w, a, b, pre):
         """Home page scoreboard: one card per game, one half per team. Gold has one meaning, on the whole side: favored to win (once it's final, the winner).
@@ -3287,7 +3287,7 @@ class Site:
         """Everything the season page and the league page say about this season, from the data: standings, bracket, awards, records."""
         if getattr(s_, "_sinfo", None): return s_._sinfo
         s = s_.s; yr = str(s_.yr); R = list(s.R)
-        pp = {r: s_.post_path(r) for r in R}
+        pp = {r: s_.post_path(r) or dict(seed=s_.stand.index(r) + 1, finish=None, games=[], alive=True, playoffs=False, status="", sub="", nxt=None) for r in R}      # before the playoffs: just where he stands
         champ = next((r for r in R if pp[r]["finish"] == 1), None); ru = next((r for r in R if pp[r]["finish"] == 2), None); third = next((r for r in R if pp[r]["finish"] == 3), None)
         seed = {r: pp[r]["seed"] for r in R}
         bracket, seen = [], set()
@@ -3461,7 +3461,7 @@ class Site:
             return f'<tr><td>({seed[a]}) {tn(a)} vs ({seed[b]}) {tn(b)}</td><td class="r">{gl(g["w"], a, "Live" if g["live"] else "Upcoming")}</td><td class="mh"></td></tr>'
         # ---- the playoffs
         led = [f'The {yr} Super League playoffs {"were" if I["champ"] else "are"} the postseason of the <a href="{pre}season/{yr}.html">{yr} Super League season</a>, played in Weeks {PW} to {FW}.',
-               f'{PT} of the {len(s.R)} teams qualified, seeded by record; the top {NB} skipped the Wild Card round.']
+               (f'{PT} of the {len(s.R)} teams qualified, seeded by record; the top {NB} skipped the Wild Card round.' if s.last >= RS else f'{PT} of the {len(s.R)} teams qualify, seeded by record; the top {NB} skip the Wild Card round.')]
         if s.last >= RS: led.append(f'{tnm(qual[0])} {"was" if I["champ"] else "is"} the top seed.')
         if I["champ"]:
             sa_, sb_ = (max(fin["me"], fin["th"]), min(fin["me"], fin["th"])) if fin and fin.get("me") is not None else (None, None)
@@ -9341,6 +9341,16 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   document.addEventListener('pointercancel',function(){ scr=null; });
   document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('wpd')){e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));} });
   var pc=document.createElement('div'); pc.className='pcard'; pc.hidden=true; pc.innerHTML='<div class="in" role="dialog" aria-modal="true"></div>'; document.body.appendChild(pc);
+  // the small bubble over a player in the minutes-left rows: hover on a computer, tap on a phone
+  var jt=document.createElement('div'); jt.className='jktip'; jt.hidden=true; jt.setAttribute('role','tooltip'); document.body.appendChild(jt); var jo=null, jh=0;
+  function jkShow(el){ clearTimeout(jh); if(jo===el&&!jt.hidden) return; jkHide(); jo=el; el.classList.add('open'); jt.innerHTML=el.getAttribute('data-tip'); jt.hidden=false;
+    var r=el.querySelector('i').getBoundingClientRect(), W=document.documentElement.clientWidth, x=Math.max(8,Math.min(W-jt.offsetWidth-8,r.left+r.width/2-jt.offsetWidth/2)), y=r.top-jt.offsetHeight-7;
+    if(y<70) y=r.bottom+7; jt.style.left=(x+window.scrollX)+'px'; jt.style.top=(y+window.scrollY)+'px'; }
+  function jkHide(){ clearTimeout(jh); if(jo) jo.classList.remove('open'); jo=null; jt.hidden=true; }
+  document.addEventListener('pointerover',function(e){ if(e.pointerType!=='mouse'||!e.target.closest) return; var k=e.target.closest('.jk'); if(k) jkShow(k); else if(e.target.closest('.jktip')) clearTimeout(jh); else if(jo){ clearTimeout(jh); jh=setTimeout(jkHide,180); } });
+  document.addEventListener('click',function(e){ var k=e.target.closest&&e.target.closest('.jk'); if(k){ jkShow(k); } else if(!(e.target.closest&&e.target.closest('.jktip'))||e.target.closest('a')) jkHide(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') jkHide(); if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.jk')){ e.preventDefault(); jkShow(e.target); } });
+  window.addEventListener('hashchange',jkHide); window.addEventListener('popstate',jkHide);
   function openCard(el){ pc.firstChild.innerHTML=cardOf(el)+'<button type="button" class="x">Close</button>'; pc.hidden=false; pc.querySelector('.x').focus(); }
   document.addEventListener('click',function(e){
     if(!pc.hidden && (e.target===pc || (e.target.closest&&e.target.closest('.pcard .x')))){pc.hidden=true;return;}

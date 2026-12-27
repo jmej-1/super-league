@@ -129,7 +129,7 @@ def compute(S, PD):
         for y, x in rows:          # started the final and won it, not just on the team
             if y in rings and x[1].get("fin"): c["post"] += 20
         c["rec"] = 3 * hi[i] ** .65 if hi[i] else 0.0
-        bust = {str(x[0]) for x in S._pdb.get(i, []) if x[1] == "Bust of the Draft"}
+        bust = {str(x[0]) for x in getattr(S, "_pdb", {}).get(i, []) if x[1] == "Bust of the Draft"}
         c["low"] = -min(.5 * lo[i], .25 * c["prod"]) - sum(.75 * x[1].get("dv", 0) for y, x in rows if y in bust)
         v = max(0.0, sum(c.values())); x = rows[-1][1]
         out.append(dict(id=i, v=v, c=c, T=dict(T), p=x[2], n=re.sub(r"\s*\(R\)$", "", x[3]), won=won, ru=len([x for x in ru if x[1] != "MVP"]), mv=[x for x in ru if x[1] == "MVP"], bust=len(bust), lo=lo[i], y=[a for a, _ in rows]))
