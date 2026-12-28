@@ -376,7 +376,7 @@
 5008|Durham Smythe|TE|BAL|IR|8|
 5011|Michael Dickson|P|SEA||8|
 5012|Mark Andrews|TE|BAL||8|
-5017|Jessie Bates III|DB|JAX||8|
+5017|Jessie Bates III|DB|JAX|Questionable|8|
 5020|B.J. Hill|DT|CIN||8|
 5022|Dallas Goedert|TE|PHI||8|
 5023|Chukwuma Okorafor|OL|NYJ||8|OL,OT
@@ -2417,7 +2417,7 @@
 13391|Jake Golday|LB|MIN||0|
 13392|Jeff Caldwell|WR|KC|IR|0|
 13393|Brent Austin|DB|DEN||0|
-13394|Josh Cameron|WR|JAX||0|
+13394|Josh Cameron|WR|JAX|Questionable|0|
 13395|Keldric Faulk|DL|TEN||0|
 13396|Julian Neal|DB|SEA|IR|0|
 13397|Keith Abney II|DB|DET||0|
