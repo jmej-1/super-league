@@ -5241,7 +5241,7 @@ class Site:
             o = out[r]; luck = W0[r] - s_.xw[r]
             P_, B_ = s.L["playoff_teams"], s.L["playoff_byes"]
             cls = ("zb " if k <= B_ else "zp " if k <= P_ else "out ") + ("byecut" if k == B_ else "cut" if k == P_ else "")
-            rows.append(f'<tr class="{cls}"><td class="rk">{k}<span class="mv">{mvr(r, k)}</span></td><td>{s_.tl(r, pre).replace("</b><small>", s_.clinch(r) + "</b><small>", 1)}</td><td class="c big">{s_.rec_str(r)}</td>{f'<td class="c">{s_.rec_all(r)[0]}</td>' if PST_ else ""}'
+            rows.append(f'<tr class="{cls}"><td class="rk">{k}<span class="mv">{mvr(r, k)}</span></td><td>{s_.tl(r, pre).replace("</b><small>", s_.clinch(r) + "</b><small>", 1)}</td><td class="c{"" if PST_ else " big"}">{s_.rec_str(r)}</td>{f'<td class="c big">{s_.rec_all(r)[0]}</td>' if PST_ else ""}'
                         f'<td class="r cp">{PFd[r]:.1f}</td><td class="r cp">{PA0[r]:.1f}</td><td class="r cp">{s_.xw[r]:.1f}</td><td class="r cp {"pos" if luck > 0.25 else "neg" if luck < -0.25 else ""}">{luck:+.1f}</td>'
                         f'<td class="b co">{bmv(r, "po")}</td><td class="b co">{bmv(r, "bye", "b2")}</td><td class="b co">{bmv(r, "ti", "b3")}</td></tr>')
         F["standings"] = (f'<div class="zkey"><span class="zk zb">Bye</span><span class="zk zp">Playoffs</span><span class="clkey"><span><span class="clz cly">y</span>bye</span><span><span class="clz clx">x</span>playoffs</span><span><span class="clz cle">e</span>eliminated</span></span></div><div class="rtog chips stog" role="group" aria-label="Standings view"><button type="button" data-v="odds" aria-pressed="true">Odds</button><button type="button" data-v="points" aria-pressed="false">Points</button></div>'
