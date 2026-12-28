@@ -2,7 +2,7 @@
 
 Fixed points per achievement, set on principle and the same every season, so seasons stack and any two careers compare.
 What he's remembered for comes first: awards and runner-up finishes, where he finished a season at his position and on his own team, and the postseason. Totals still
-count for every start, enough to break ties and to carry a great season with no hardware. The yardstick: an MVP award is worth 60 (one player a year), finishing a season No. 1 at his position 20, 1 WAR 9.
+count for every start, enough to break ties and to carry a great season with no hardware. The yardstick: an MVP award is worth 60 (one player a year), finishing a season No. 1 at his position 20, a season record 20, 1 WAR 12.
 Nothing can push a score below zero: every low only takes back part of the good thing it's the opposite of (a cut takes back half a
 pickup, a bust most of his draft spot, a dreadful start just that start)."""
 import json, math, os, re
@@ -15,9 +15,12 @@ AWARD = {"MVP": 60, "Championship MVP": 40, "All-Super League Teams": 20, "Rooki
          "Team MVP": 12, "Sixth Man of the Year": 10, "Steal of the Draft": 8, "Benchwarmer of the Year": 3}
 RUNNER = {2: .6, 3: .4, 4: .25, 5: .15}          # share of the award for each place behind the winner, MVP voting included; lower than fifth but still getting votes is .05
 FINISH = {1: 20, 2: 12, 3: 8, 4: 5, 5: 5}          # a season's rank at his position, by points as a starter; sixth to tenth is 2 at running back and receiver
+def finv(k, p):          # sixth to twentieth counts at running back and receiver, where more than twice as many start; fourth and fifth is less at quarterback and tight end
+    return (3 if 6 <= k <= 10 else 1 if 11 <= k <= 20 else FINISH.get(k, 0)) if p in ("RB", "WR") else 3 if k in (4, 5) and p in ("QB", "TE") else FINISH.get(k, 0)
 FPOS = {"K": .5, "DEF": .5}          # kickers and defenses: half for anything measured against their own position (ten start a week, against 25 or more backs and receivers)
-PTS = {"QB": .033, "RB": .039, "WR": .038, "TE": .046, "K": .045, "DEF": .043}; WARV = 9; PAAV = .03          # what a point is worth, by position (points come easier to a quarterback), then 1 WAR and 1 PAA
-PLAYOFF = {1: 1.0, 2: 1.5, 3: 2.0}          # regular production, and how much extra a playoff start counts by round
+PTS = {"QB": .033, "RB": .039, "WR": .038, "TE": .046, "K": .045, "DEF": .043}; WARV = 12; PAAV = .03          # what a point is worth, by position (points come easier to a quarterback), then 1 WAR and 1 PAA
+DECAY = [1, .95, .9, .8, .7, .6, .5]          # production by season, best first; .4 from the eighth on
+PLAYOFF = {1: 1.5, 2: 2.5, 3: 4.0}          # regular production, and how much extra a playoff start counts by round
 SKIP = re.compile(r"^(p_bench|p_fa|p_fawar|p[yc]_(ben|benppg|fa|fawar|luck|unluck|ss|sslo))$")          # not his doing: bench and free-agent points, his supporting cast, his manager's calls
 BAD = re.compile(r"(lo|_loss|_lstreak|_winless|_noshow)$")
 # Records, weighed like Bill James's Black Ink test: the numbers that matter most are worth the most, and leading a small group is worth less than leading a big one.
@@ -25,14 +28,17 @@ BAD = re.compile(r"(lo|_loss|_lstreak|_winless|_noshow)$")
 STATW = {"p_start": 4, "py_pts": 4, "pc_pts": 4, "py_war": 4, "pc_war": 4, "py_ppg": 3, "pc_ppg": 3, "py_gmvp": 3, "pc_gmvp": 3, "py_wpa": 3, "pc_wpa": 3, "py_cpa": 3, "pc_cpa": 3,
          "p_gwpa": 2, "p_gcpa": 2, "p_ppts": 2, "p_wpa": 2, "p_cpa": 2, "py_top": 2, "pc_top": 2, "py_pm": 2, "pc_pm": 2, "py_std": 2, "pc_std": 2, "py_ptd": 2, "pc_ptd": 2,
          "p_startlo": 2, "py_ptslo": 2, "pc_ptslo": 2, "py_warlo": 2, "pc_warlo": 2, "py_ppglo": 2, "pc_ppglo": 2}          # everything else 1
-BOOKW = {"ALL": 1.0, "POS": .5, "ROOK": .4, "RPOS": .2}; POBOOK = .5          # league, position, rookie, rookie at a position; a playoff record is half of that
+BOOKW = {"ALL": 1.0, "POS": .5, "ROOK": .4, "RPOS": .2}; POBOOK = .25; HELD = .1          # and a tenth of it more, for good, for every season he ends holding it
+RECV = {3: 8, 2: 5, 1: 2}          # what a league record is worth by how much it matters; points and WAR are 15 for a game, 20 for a season, 30 for a career
+def recv(full, seasons):
+    n = STATW.get(full, 1); return RECV[n] if n < 4 else 15 if full.startswith("p_") else 30 if full.startswith("pc_") and seasons > 1 else 20
 WHAT = [("Honors", "MVP 60, Championship MVP 40, All-Super League 20, Rookie of the Year 20, Most Efficient Player 15, Undrafted Player 15, All-Super League 2nd team 12, Team MVP 12, Sixth Man 10, Steal of the Draft 8, Benchwarmer 3. 2nd place 60%, 3rd 40%, 4th 25%, 5th 15%"),
-        ("Season finishes", "1st at position 20, 2nd 12, 3rd 8, 4th and 5th 5, RB or WR 6th to 10th 2, Team's top scorer 10, QB as top scorer 5, Team's top RB or WR 5, Team's top QB TE K or DEF 2.5"),
-        ("Postseason", "Playoffs 3, bye 1, final 3, title 10, title game starter 20, Wild Card start 1, Wild Card win 1, semifinal start 2, semifinal win 2, final start 3, Wild Card production \u00d7 1, semifinal production \u00d7 1.5, final production \u00d7 2"),
-        ("Big games", "Weekly MVP 3, Game MVP 1.25, team's best starter 0.75, top at position 2, 2nd or 3rd 0.75, 40-point game 3, 30-point game 1, WPA % \u00d7 3, CPA \u00d7 1"),
-        ("Production", "WAR × 9, PAA × 0.03, " + ", ".join(f"{p} points \u00d7 {v:g}" for p, v in PTS.items()) + ", win 0.75, loss \u22120.25, best season 100%, 2nd best 95%, 3rd best 90%"),
-        ("Records", "Points 4, WAR 4, others 1 to 3, league 100%, position 50%, rookie 40%, rookie at a position 20%, playoffs \u00d7 0.5, bad records \u221250%"),
-        ("Longevity", "Season 1, start 0.25, week rostered 0.1, draft pick 1 to 8, trade 2, pickup 0.5, cut \u22120.5, Bust of the Draft \u221275% of draft pick"),
+        ("Season finishes", "1st at position 20, 2nd 12, 3rd 8, 4th and 5th 5, QB or TE 4th and 5th 3, RB or WR 6th to 10th 3, RB or WR 11th to 20th 1, Team's top scorer 10, QB as top scorer 5, Team's top RB or WR 5, Team's top QB TE K or DEF 2.5"),
+        ("Postseason", "Playoffs 3, bye 3, final 4, title 10, title game starter 5, Wild Card start 1, Wild Card win 1, semifinal start 2, semifinal win 2, final start 2, Wild Card production \u00d7 1.5, semifinal production \u00d7 2.5, final production \u00d7 4"),
+        ("Big games", "Weekly MVP 2, Game MVP 0.75, team's best starter 0.25, top at position 1, 2nd or 3rd 0.25, top 1% game at position 2, top 5% game at position 0.75, 50-point game 3, WPA % \u00d7 1.5, CPA \u00d7 0.5"),
+        ("Production", "WAR \u00d7 12, PAA \u00d7 0.03, " + ", ".join(f"{p} points \u00d7 {v:g}" for p, v in PTS.items()) + ", best season 100%, 2nd 95%, 3rd 90%, 4th 80%, 5th 70%, 6th 60%, 7th 50%, after that 40%"),
+        ("Records", "Career points or WAR 30, season points or WAR 20, game points 15, title game points 15, others 2 to 8, league 100%, position 50%, rookie 40%, rookie at a position 20%, playoffs \u00d7 0.25, bad records \u221250%, each season held +10%"),
+        ("Longevity", "Season 1, start 0.25, week rostered 0.1, draft pick 0.5 to 3, trade 0.5, pickup 0.25, cut \u22120.25, Bust of the Draft \u221275% of draft pick"),
         ("Kickers and defenses", "Position ranks 50%, position records 50%")]
 
 
@@ -51,19 +57,19 @@ def records(RD, seasons, pos, pool, lab=None):
             top = {e[2] for e in E if abs(float(e[8]) - float(E[0][8])) < 1e-9}
             if len(top) > 3: continue          # a crowd sharing a number isn't a record
             for i in top:
-                v = m_ * w * STATW.get(full, 1) / len(top) * (FPOS.get(pos(i), 1) if bk != "ALL" else 1)
+                v = m_ * w * recv(full, seasons) / len(top) * (FPOS.get(pos(i), 1) if bk != "ALL" else 1)
                 if v > best.get((i, full), (0,))[0]: best[(i, full)] = (v, bk == "ALL", "League" if bk == "ALL" else "Rookie" if bk == "ROOK" else f"Rookie {bk[4:]}" if bk.startswith("ROOK") else bk, E[0][0], len(top))
         for (i, full), (v, lg, lv, tx, nt) in best.items():
-            bad = bool(BAD.search(full)); fam = "play" if full in ("p_ppts", "p_wpa", "p_cpa") else {"p": "game", "py": "season", "pc": "career"}[full.split("_")[0]]
+            bad = bool(BAD.search(full)); fam = "play" if full in ("p_ppts", "p_wpa", "p_cpa") else {"p": "game", "py": "season", "pc": "career" if seasons > 1 else "season"}[full.split("_")[0]]
             it.setdefault(i, []).append([f"{lab.get(full, full)}, {fam}", f"{lv}{' playoffs' if m_ < 1 else ''}, {tx}".replace("-", "\u2212") + (", tied" if nt > 1 else ""), -.5 * v if bad else v])
             if bad: lo[i] += v
             else: hi[i] += v; n[(i, lg)] += 1
     return hi, lo, n, it
 
 
-def season_line(i, y, S, cred, dpick, fw, tb=0, wm=None, fin=(0, 0, 0)):
+def season_line(i, y, S, cred, dpick, fw, tb=0, wm=None, fin=(0, 0, 0), cut=(1e9, 1e9)):
     """One season's points in every part that adds up year by year (honors and records come from the all-time lists).
-    fin: his season's rank at his position, teams he led in points, teams he led at his position. Every line is a counting stat times what one is worth."""
+    fin: his season's rank at his position, teams he led in points, teams he led at his position. cut: the top 5% and top 1% of starts at his position this season. Every line is a counting stat times what one is worth."""
     c = dict.fromkeys(RAW, 0.0)
     W0 = [x for x in S["w"] if x[2] and x[3] is not None and x[8] not in (3, 4, 5) and x[13] != 0 and x[9] is not None]
     W = W0
@@ -78,45 +84,46 @@ def season_line(i, y, S, cred, dpick, fw, tb=0, wm=None, fin=(0, 0, 0)):
     war = sum(x[9] for x in W0); pts = sum(x[3] for x in W0 + WL); wins = sum(x[6] == 1 for x in W0); losses = sum(x[6] == 0 for x in W0)
     n1 = sum(rk(x) == 1 for x in W); n3 = sum(2 <= rk(x) <= 3 for x in W); m, g = len(S.get("m", [])) if wm is None else wm, len(S.get("g", []))
     val = lambda x: max(0.0, PV * x[3] + WARV * x[9] + PAAV * (x[10] or 0))          # one start on its own, for the playoff bonus
-    n40 = sum(x[3] >= 40 for x in W); n30 = sum(30 <= x[3] < 40 for x in W); tb = round(tb, 2); pts, war = round(pts, 2), round(war, 2); paa = round(sum(x[10] or 0 for x in W0), 1)
-    c["dom"] = 3 * m + 1.25 * g + .75 * tb + (2 * n1 + .75 * n3) * ks + 3 * n40 + n30
-    add("big", "Weekly MVP", x_(m, 3), 3 * m); add("big", "Game MVP", x_(g, 1.25), 1.25 * g); add("big", "Team's best starter", x_(tb, .75), .75 * tb)
-    add("big", f"Week's {P_}1", x_(n1, 2 * ks), 2 * n1 * ks); add("big", f"Week's {P_}2 or {P_}3", x_(n3, .75 * ks), .75 * n3 * ks); add("big", "40-point games", x_(n40, 3), 3 * n40); add("big", "30-point games", x_(n30, 1), n30)
-    c["prod"] = PV * pts + WARV * war + PAAV * paa; c["win"] = .75 * wins - .25 * losses
-    add("prod", "Points", x_(pts, PV), PV * pts); add("prod", "WAR", x_(war, WARV), WARV * war); add("prod", "PAA", x_(paa, PAAV), PAAV * paa); add("prod", "Wins", x_(wins, .75), .75 * wins); add("prod", "Losses", x_(losses, -.25), -.25 * losses)
-    c["fin"] = FPOS.get(S.get("_p"), 1) * (FINISH.get(fin[0], 2 if 6 <= fin[0] <= 10 and S.get("_p") in ("RB", "WR") else 0)) + (5 if S.get("_p") == "QB" else 10) * fin[1] + (5 if S.get("_p") in ("RB", "WR") else 2.5) * fin[2]
-    add("fin", f"{P_}{fin[0]}", "", ks * (FINISH.get(fin[0], 2 if 6 <= fin[0] <= 10 and P_ in ("RB", "WR") else 0)))
+    q1 = sum(x[3] >= cut[1] for x in W); q5 = sum(cut[0] <= x[3] < cut[1] for x in W); n50 = sum(x[3] >= 50 for x in W); tb = round(tb, 2); pts, war = round(pts, 2), round(war, 2); paa = round(sum(x[10] or 0 for x in W0), 1)
+    big = lambda a, b, v: (add("big", a, b, v), v)[1]
+    c["dom"] = (big("Weekly MVP", x_(m, 2), 2 * m) + big("Game MVP", x_(g, .75), .75 * g) + big("Team's best starter", x_(tb, .25), .25 * tb) + big(f"Week's {P_}1", x_(n1, ks), n1 * ks) + big(f"Week's {P_}2 or {P_}3", x_(n3, .25 * ks), .25 * n3 * ks)
+                + big(f"Top 1% {P_} games", x_(q1, 2 * ks), 2 * q1 * ks) + big(f"Top 5% {P_} games", x_(q5, .75 * ks), .75 * q5 * ks) + big("50-point games", x_(n50, 3), 3 * n50))
+    c["prod"] = PV * pts + WARV * war + PAAV * paa
+    add("prod", "Points", x_(pts, PV), PV * pts); add("prod", "WAR", x_(war, WARV), WARV * war); add("prod", "PAA", x_(paa, PAAV), PAAV * paa)
+    c["fin"] = FPOS.get(S.get("_p"), 1) * finv(fin[0], P_) + (5 if S.get("_p") == "QB" else 10) * fin[1] + (5 if S.get("_p") in ("RB", "WR") else 2.5) * fin[2]
+    add("fin", f"{P_}{fin[0]}", "", ks * finv(fin[0], P_))
     add("fin", "Team's top scorer", "", (5 if P_ == "QB" else 10) * fin[1]); add("fin", f"Team's top {P_}", "", (5 if P_ in ("RB", "WR") else 2.5) * fin[2])
     c["lon"] = 1 + .25 * (len(W) + len(WL)) + .1 * len(ros)
     pk = sum(1 for t in S.get("x", []) if t[2] == "+" and t[3] in ("Waiver", "Free agent")); tr = sum(1 for t in S.get("x", []) if t[2] == "+" and t[3] == "Trade")
     dr = min(sum(1 for t in S.get("x", []) if t[2] == "-" and t[3] in ("Waiver", "Free agent")), pk + tr + (1 if dpick else 0))
-    dv = 1 + 7 * (max(0, 131 - dpick) / 130) ** 1.5 if dpick else 0
-    c["dem"] = dv + .5 * pk + 2 * tr - .5 * dr          # a pickup and a cut cancel out: bouncing on and off a roster earns nothing, staying does (weeks and starts)
+    dv = .5 + 2.5 * (max(0, 131 - dpick) / 130) ** 1.5 if dpick else 0
+    c["dem"] = dv + .25 * pk + .5 * tr - .25 * dr          # a pickup and a cut cancel out: bouncing on and off a roster earns nothing, staying does (weeks and starts)
     add("lon", "Seasons", x_(1, 1), 1); add("lon", "Starts", x_(len(W) + len(WL), .25), .25 * (len(W) + len(WL))); add("lon", "Weeks rostered", x_(len(ros), .1), .1 * len(ros)); add("lon", "Draft pick", f"No. {dpick}", dv)
-    add("lon", "Trades", x_(tr, 2), 2 * tr); add("lon", "Pickups", x_(pk, .5), .5 * pk); add("lon", "Cuts", x_(dr, -.5), -.5 * dr)
+    add("lon", "Trades", x_(tr, .5), .5 * tr); add("lon", "Pickups", x_(pk, .25), .25 * pk); add("lon", "Cuts", x_(dr, -.25), -.25 * dr)
     po = S.get("po", [])
     k_ = lambda w: min(3, max(1, w - fw + 3))          # 1 Wild Card, 2 semifinal, 3 final: each round is worth more than the last
     bye = any(x[8] == 5 for x in ros if x[0] == fw - 2) and any(g_[0] == fw - 2 for g_ in S.get("pgr", []))
     fa = any(g_[0] == fw for g_ in S.get("pgr", []))
     stw = {x[0] for x in po} | {x[0] for x in S["w"] if x[2]}          # playoff weeks he started, a game still going included: that's not the bench
     RN = {1: "Wild Card", 2: "Semifinal", 3: "Final"}; nb = len([g_ for g_ in S.get("pgr", []) if g_[0] not in stw and not (bye and g_[0] == fw - 2)])
-    add("post", "Playoffs", "", 3 if S.get("pgr") else 0); add("post", "Bye", "", 1 if bye else 0); add("post", "Final", "", 3 if fa else 0); add("post", "Playoff games on the bench", x_(nb, .5), .5 * nb)
+    add("post", "Playoffs", "", 3 if S.get("pgr") else 0); add("post", "Bye", "", 3 if bye else 0); add("post", "Final", "", 4 if fa else 0); add("post", "Playoff games on the bench", x_(nb, .5), .5 * nb)
     pw_ = {g_[0] for g_ in S.get("pgr", [])} - {x[0] for x in po}          # playoff starts in a game not decided yet: the start counts from kickoff, the win when it's won
-    def bonus(k, z, win):
-        b_ = round(val(z) + .25 + (.75 if win else 0), 2); add("post", f"{RN[k]} production", x_(b_, PLAYOFF[k]), PLAYOFF[k] * b_); return PLAYOFF[k] * b_
+    sv_ = {1: 1, 2: 2, 3: 2}          # a start by round; a win in the first two is worth the same again
+    def bonus(k, z):
+        b_ = round(val(z) + .25, 2); add("post", f"{RN[k]} production", x_(b_, PLAYOFF[k]), PLAYOFF[k] * b_); return PLAYOFF[k] * b_
     c["post"] = sum(v for _, _, v in I["post"])
     for x in [x for x in S["w"] if x[2] and x[0] in pw_ and not (bye and x[0] == fw - 2)]:
-        k = k_(x[0]); add("post", f"{RN[k]} start", "", k); c["post"] += k + (bonus(k, x, 0) if x[9] is not None else 0.0)
+        k = k_(x[0]); add("post", f"{RN[k]} start", "", sv_[k]); c["post"] += sv_[k] + (bonus(k, x) if x[9] is not None else 0.0)
     for x in po:
-        k = k_(x[0]); add("post", f"{RN[k]} start", "", k); c["post"] += k
+        k = k_(x[0]); add("post", f"{RN[k]} start", "", sv_[k]); c["post"] += sv_[k]
         if x[3] and x[0] < fw: add("post", f"{RN[k]} win", "", k); c["post"] += k
         z = next((z for z in W if z[0] == x[0]), None)
-        if z: c["post"] += bonus(k, z, x[3])
+        if z: c["post"] += bonus(k, z)
     wpa = round(sum(v[0] for v in cred.values()), 3); cpa = round(sum(v[1] for v in cred.values()), 4)
-    c["mom"] = max(0.0, 100 * cpa) + 3 * max(0.0, wpa)
-    add("big", "WPA", f"{100 * wpa:.1f}% \u00d7 3".replace("-", "\u2212"), 3 * max(0.0, wpa)); add("big", "CPA", f"{100 * cpa:.2f} \u00d7 1".replace("-", "\u2212"), max(0.0, 100 * cpa))
+    c["mom"] = .5 * max(0.0, 100 * cpa) + 1.5 * max(0.0, wpa)
+    add("big", "WPA", f"{100 * wpa:.1f}% \u00d7 1.5".replace("-", "\u2212"), 1.5 * max(0.0, wpa)); add("big", "CPA", f"{100 * cpa:.2f} \u00d7 0.5".replace("-", "\u2212"), .5 * max(0.0, 100 * cpa))
     return c, dict(fin=1 if any(x[0] == fw and x[3] for x in po) else 0, war=war, pts=pts, st=len(W0) + len(WL), w=wins, l=losses, n1=n1, m=m, g=g, tb=tb, wpa=wpa, cpa=cpa, pa=1 if S.get("pgr") else 0, po=len(po) + sum(1 for x in S["w"] if x[2] and x[0] in pw_), pw=sum(1 for x in po if x[3]),
-                   ros=len(ros), dv=dv, pk=pk, tr=tr, dr=dr, dn=1 if dpick else 0, f1=1 if fin[0] == 1 else 0, fr=fin[0] if 0 < fin[0] <= 10 else 0, tl=fin[1], tp=fin[2]), I
+                   tg=next((x[3] for x in W if x[0] == fw and any(y[0] == fw for y in po)), 0), ros=len(ros), dv=dv, pk=pk, tr=tr, dr=dr, dn=1 if dpick else 0, f1=1 if fin[0] == 1 else 0, fr=fin[0] if 0 < fin[0] <= 10 else 0, tl=fin[1], tp=fin[2]), I
 
 
 def finishes(PD, yr):
@@ -166,34 +173,44 @@ def compute(S, PD):
             b = max(v.values()); t_ = [j for j in v if abs(v[j] - b) < 1e-9]
             for j in t_: tbw[j] += 1 / len(t_)
     now = {}
-    FN = finishes(PD, yr)
+    FN = finishes(PD, yr); GM = {}          # every finished start this season, by position: the top 5% and 1% are the big games
     for i, d in PD.items():
-        c, ln, it_ = season_line(i, yr, dict((d["sea"] or {}).get(yr) or {"w": []}, _p=d["p"]), byp.get(i, {}), s.dpick.get(i), s.L.get("playoff_week_start", 15) + 2, tbw[i], wmv[i], FN.get(i, (0, 0, 0)))
+        for x in ((d["sea"] or {}).get(yr) or {"w": []})["w"]:
+            if x[2] and x[3] is not None and x[8] not in (3, 4, 5) and x[13] != 0 and x[9] is not None: GM.setdefault(d["p"], []).append(x[3])
+    CUT = {p: [sorted(L_, reverse=True)[max(0, math.ceil(q * len(L_)) - 1)] for q in (.05, .01)] for p, L_ in GM.items()}
+    for i, d in PD.items():
+        c, ln, it_ = season_line(i, yr, dict((d["sea"] or {}).get(yr) or {"w": []}, _p=d["p"]), byp.get(i, {}), s.dpick.get(i), s.L.get("playoff_week_start", 15) + 2, tbw[i], wmv[i], FN.get(i, (0, 0, 0)), CUT.get(d["p"], (1e9, 1e9)))
         if ln: now[i] = [c, ln, d["p"], d["n"], it_]
     yrs = sorted({y for y in hist if y != yr} | {yr}); rk_ = Counter(d["p"] for i, d in PD.items() if "(R)" in d["n"] and i in FN); hi, lo, nr, rit = records(S._RD, len(yrs), s.pos, rk_, {k: x[2] for k, x in S.rec_labels().items()}); out = []
+    TG = {i: max([x[1].get("tg", 0) for x in [(now if y == yr else hist[y]).get(i) for y in yrs] if x] or [0]) for i in set(now) | {j for y in yrs if y != yr for j in hist[y]}}; tgb = max(TG.values(), default=0) if len(hist) or S.title_game() else 0
+    if S.title_game():          # the season is over: what he holds now also counts a little for good, even after someone breaks it
+        for i in now: now[i][1]["rh"] = round(HELD * (hi[i] + (15 if tgb and TG.get(i) == tgb else 0)), 3)
     for i in set(now) | {j for y in yrs if y != yr for j in hist[y]}:
         rows = [(y, (now if y == yr else hist[y]).get(i)) for y in yrs]; rows = [(y, x) for y, x in rows if x]
         c = dict.fromkeys(RAW, 0.0); T = Counter()
-        for k in RAW:          # his best season's production counts in full, the next 95%, then 90%: a long career adds up without piling on
-            v_ = [x[0].get(k, 0) for _, x in rows]; c[k] = sum(v * max(.5, 1 - .05 * n) for n, v in enumerate(sorted(v_, reverse=True))) if k == "prod" else sum(v_)
+        for k in RAW:          # his best season's production counts in full, each one after it a little less (DECAY)
+            v_ = [x[0].get(k, 0) for _, x in rows]; c[k] = sum(v * (DECAY[n] if n < len(DECAY) else .4) for n, v in enumerate(sorted(v_, reverse=True))) if k == "prod" else sum(v_)
         for _, x in rows: T.update(x[1])
         won = [x[1] for x in S._paw.get(i, [])]; ru = S._pru.get(i, [])
         rings = {str(x[0]) for x in S._paw.get(i, []) if x[1] == "Champion"}; c["post"] += 10 * len(rings)
         for y, x in rows:          # started the final and won it, not just on the team
-            if y in rings and x[1].get("fin"): c["post"] += 20
+            if y in rings and x[1].get("fin"): c["post"] += 5
         bust = {str(x[0]) for x in getattr(S, "_pdb", {}).get(i, []) if x[1] == "Bust of the Draft"}
         hn = honors(S, i); IT = {k: [] for k, _, _ in PARTS}; IT["hon"] = sorted(hn, key=lambda z: -z[2]); IT["rec"] = sorted(rit.get(i, []), key=lambda z: -z[2]); many = len(rows) > 1
         for y, x in rows:
             for k, L_ in (x[4] if len(x) > 4 else {}).items(): IT[k] += [[a, (f"{y}, {b}" if b else y) if many else b, v_] for a, b, v_ in L_]
         for y in sorted(rings): IT["post"].append(["Title", y, 10])
         for y, x in rows:
-            if y in rings and x[1].get("fin"): IT["post"].append(["Title game starter", y, 20])
+            if y in rings and x[1].get("fin"): IT["post"].append(["Title game starter", y, 5])
             if y in bust: IT["lon"].append(["Bust of the Draft", "\u221275% of his draft points", -.75 * x[1].get("dv", 0)])
-        c = dict(hon=sum(z[2] for z in hn), fin=c["fin"], post=c["post"], big=c["dom"] + c["mom"], prod=max(0.0, c["prod"] + c["win"]), rec=max(0.0, hi[i] - .5 * lo[i]),
+        rx = 15 if tgb and TG.get(i) == tgb else 0; rh = [(y, x[1]["rh"]) for y, x in rows if x[1].get("rh")]
+        if rx: IT["rec"].insert(0, ["Most points, title game", f"League, {tgb:g}", rx])
+        for y, v_ in rh: IT["rec"].append([f"Records held after {y}", "\u00d7 0.1", v_])
+        c = dict(hon=sum(z[2] for z in hn), fin=c["fin"], post=c["post"], big=c["dom"] + c["mom"], prod=max(0.0, c["prod"]), rec=max(0.0, hi[i] - .5 * lo[i] + rx) + sum(v_ for _, v_ in rh),
                  lon=max(0.0, c["lon"] + c["dem"] - sum(.75 * x[1].get("dv", 0) for y, x in rows if y in bust)))
         for k in c:          # the lines always add up to the part: whatever a rule trims or a later season scales is its own line
             gap = c[k] - sum(z[2] for z in IT[k])
-            if abs(gap) > .005: IT[k].append(["Minimum 0" if gap > 0 else "Later seasons, 95% or less", "", gap])
+            if abs(gap) > .005: IT[k].append(["Minimum 0" if gap > 0 else "Later seasons, 95% to 40%", "", gap])
         T["nl"], T["np"] = nr[(i, True)], nr[(i, False)]
         v = max(0.0, sum(c.values())); x = rows[-1][1]
         out.append(dict(id=i, v=v, c=c, it=IT, T=dict(T), p=x[2], n=re.sub(r"\s*\(R\)$", "", x[3]), won=won, ru=len([x for x in ru if x[1] != "MVP"]), mv=[x for x in ru if x[1] == "MVP"], y=[a for a, _ in rows]))
