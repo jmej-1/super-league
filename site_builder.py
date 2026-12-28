@@ -130,10 +130,9 @@ a.gb:hover{border-color:rgba(238,242,248,.4)}
 @media (min-width:761px){.gbtm{min-height:58px}
 .one{display:grid;gap:12px}.one a.gb{flex:none;display:grid;grid-template-columns:minmax(0,1fr);padding:13px 20px 14px}.one .gbts,.one .gbs{grid-area:1/1}.one .gbs{pointer-events:none;margin:0;align-self:center;width:min(480px,48%);justify-self:center}.one .gbtm{min-height:46px}.one .gbtm .im{width:46px;height:46px}.one .gbts{gap:0;grid-template-columns:25% 25%;justify-content:space-between}.one .gbn b{font-size:21px}
 .one .gbp{display:grid;grid-template-columns:104px 1fr 104px;align-items:center;gap:12px;margin-top:9px}.one .gbb{grid-area:1/2}.one .gbr.w{display:contents}.one .gbr.w small{display:none}.one .gbr.w b{font-size:19px;white-space:nowrap}.one .gbr.w b::after{content:" to win";font:500 12px/1 var(--body);color:#B8C2D6}.one .gbr.w .pa{grid-area:1/1}.one .gbr.w .pb{grid-area:1/3}
-.one .gbx{display:flex;justify-content:center;flex-wrap:wrap;gap:0 46px;border:0;margin-top:5px;padding:0}.one .gbx .gbr{display:flex;gap:9px}.one .gbw{display:none}}
+.one .gbx{display:flex;justify-content:center;flex-wrap:wrap;gap:0 46px;border:0;margin-top:5px;padding:0}.one .gbx .gbr{display:flex;gap:9px}}
 @media (max-width:385px){.gbtm .im{width:34px;height:34px}.gbtm{gap:10px}.gbn b{font-size:17px}.gbn small{font-size:11.5px}.gbts{gap:8px}}
-.gbx{display:block;border-top:1px solid rgba(238,242,248,.13);margin-top:9px;padding-top:7px}.gbw .on{color:#fff;font-weight:700}
-.gbw{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:12.5px;line-height:1.4;margin-top:3px;color:#D5DCE9}.gbw>span>span{display:block}.gbw>span:last-child{text-align:right}
+.gbx{display:block;border-top:1px solid rgba(238,242,248,.13);margin-top:9px;padding-top:7px}
 a.fo{display:grid;grid-template-columns:1fr minmax(170px,220px) 1fr;align-items:center;gap:24px;padding:18px 0;border-bottom:2px solid var(--yard);text-decoration:none;color:var(--chalk)}
 a.fo:hover .fn{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .ft{display:flex;align-items:center;gap:14px;min-width:0}
@@ -2900,9 +2899,6 @@ class Site:
             rows = row(f"{A[0]:.1f}", "projected", f"{B[0]:.1f}")
             if any(on_.values()): rows += row(on_[a], "in play", on_[b], "on")
             if any(yt.values()): rows += row(yt[a], "yet to play", yt[b])
-            if max(len(x) for x in TP.values()) <= 3:          # late in the week: say who they are
-                nms = lambda r: "".join(f'<span class="{"on" if x[1] else ""}">{E(s_.short_nm(x[2]))}</span>' for x in TP[r])
-                rows += f'<span class="gbw"><span>{nms(a)}</span><span>{nms(b)}</span></span>'
         lab = s_.plab(w, a, b) if w > s_.s.L["regular_season_weeks"] and getattr(s_, "plab", None) else ""
         head = "".join(f"<span>{E(x)}</span>" for x in (lab, "Final" if over else "") if x)
         cl = lambda x: "up" if x > 0 else "dn" if x < 0 else ""
