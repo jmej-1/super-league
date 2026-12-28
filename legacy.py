@@ -36,10 +36,10 @@ WHAT = [("Honors", "MVP 60, Championship MVP 40, All-Super League and Rookie of 
         ("Kickers and defenses", "Half credit for anything measured against their own position.")]
 
 
-def records(RD, seasons, pos, pool):
-    """{player: record points}, {player: points for bad ones}, {(player, league record?): how many he holds}. pos: his position; pool: rookies who have started, by position."""
+def records(RD, seasons, pos, pool, lab=None):
+    """{player: record points}, {player: points for bad ones}, {(player, league record?): how many he holds}, {player: [[name, level, points]]}. pos: his position; pool: rookies who have started, by position."""
     L = RD["L"]; pick = lambda k: L.get(k) if L.get(k) not in (None, "=") else None
-    hi, lo, n = Counter(), Counter(), Counter()
+    hi, lo, n, it = Counter(), Counter(), Counter(), {}; lab = lab or {}
     for A, m_ in ((pick("all") or L[max(k for k in L if k.isdigit())], 1.0), (pick("po") or {}, POBOOK)):
         best = {}          # (player, stat): the biggest level he holds it at
         for k, E in A.items():
@@ -53,11 +53,13 @@ def records(RD, seasons, pos, pool):
             if len(top) > 3: continue          # a crowd sharing a number isn't a record
             for i in top:
                 v = m_ * w * STATW.get(full, 1) / len(top) * (FPOS.get(pos(i), 1) if bk != "ALL" else 1)
-                if v > best.get((i, full), (0,))[0]: best[(i, full)] = (v, bk == "ALL")
-        for (i, full), (v, lg) in best.items():
-            if BAD.search(full): lo[i] += v
+                if v > best.get((i, full), (0,))[0]: best[(i, full)] = (v, bk == "ALL", "League" if bk == "ALL" else "Rookie" if bk == "ROOK" else f"Rookie {bk[4:]}" if bk.startswith("ROOK") else bk, E[0][0], len(top))
+        for (i, full), (v, lg, lv, tx, nt) in best.items():
+            bad = bool(BAD.search(full)); fam = {"p": "game", "py": "season", "pc": "career"}[full.split("_")[0]]
+            it.setdefault(i, []).append([lab.get(full, full), f"{lv} record, {'playoff ' if m_ < 1 else ''}{fam}: {tx}" + (", tied" if nt > 1 else ""), -.5 * v if bad else v])
+            if bad: lo[i] += v
             else: hi[i] += v; n[(i, lg)] += 1
-    return hi, lo, n
+    return hi, lo, n, it
 
 
 def season_line(i, y, S, cred, lvw, dpick, fw, med, tb=0, wm=None, fin=(0, 0, 0)):
@@ -67,7 +69,11 @@ def season_line(i, y, S, cred, lvw, dpick, fw, med, tb=0, wm=None, fin=(0, 0, 0)
     W0 = [x for x in S["w"] if x[2] and x[3] is not None and x[8] not in (3, 4, 5) and x[13] != 0 and x[9] is not None]
     W = [x for x in W0 if x[0] not in lvw]
     ros = [x for x in S["w"] if x[1] and x[1] != -1]
-    if not ros and not S.get("x"): return c, {}
+    if not ros and not S.get("x"): return c, {}, {}
+    I = {k: [] for k in ("fin", "post", "big", "prod", "lon")}; P_ = S.get("_p"); ks = FPOS.get(P_, 1)          # every point, one line each: [what, detail, points]
+    def add(k, a, b, v):
+        if abs(v) > 1e-9: I[k].append([a, b, v])
+    x_ = lambda n, v: f"{n:g} x {v:g}"
     rk = lambda x: int(str(x[12][0]).replace("T-", "")) if x[12] else 99
     war = sum(x[9] for x in W0); pts = sum(x[3] for x in W0); wins = sum(x[6] == 1 for x in W0); losses = sum(x[6] == 0 for x in W0)
     n1 = sum(rk(x) == 1 for x in W); n3 = sum(2 <= rk(x) <= 3 for x in W); m, g = len(S.get("m", [])) if wm is None else wm, len(S.get("g", []))
@@ -75,22 +81,40 @@ def season_line(i, y, S, cred, lvw, dpick, fw, med, tb=0, wm=None, fin=(0, 0, 0)
     c["prod"] = sum(val(x) for x in W)
     c["dom"] = 3 * m + 1.25 * g + .75 * tb + (2 * n1 + .75 * n3) * FPOS.get(S.get("_p"), 1) + sum(3 if x[3] >= 40 else 1 if x[3] >= 30 else 0 for x in W)
     c["win"] = max(0.0, .75 * wins - .25 * losses)
+    n40 = sum(x[3] >= 40 for x in W); n30 = sum(30 <= x[3] < 40 for x in W)
+    add("big", "Weekly MVP", x_(m, 3), 3 * m); add("big", "Game MVP", x_(g, 1.25), 1.25 * g); add("big", "Best starter on his team that week", x_(round(tb, 2), .75), .75 * tb)
+    add("big", f"Week's top {P_}", x_(n1, 2 * ks), 2 * n1 * ks); add("big", f"Week's No. 2 or 3 {P_}", x_(n3, .75 * ks), .75 * n3 * ks); add("big", "40-point starts", x_(n40, 3), 3 * n40); add("big", "30-point starts", x_(n30, 1), n30)
+    for x in W: add("prod", f"Week {x[0]}", f"{x[3]:g} points, {x[9]:+.2f} WAR, {x[10] or 0:+.1f} PAA", val(x))
+    n0 = sum(val(x) < 1e-9 for x in W) + len(W0) - len(W)
+    if n0: I["prod"].append([f"{n0} poor start{'s' if n0 != 1 else ''}", "Worth nothing, cost nothing", 0.0])
+    add("prod", "Winning", f"{wins}-{losses}: 0.75 a win, a loss takes back 0.25", c["win"])
     c["fin"] = FPOS.get(S.get("_p"), 1) * (FINISH.get(fin[0], 2 if 6 <= fin[0] <= 10 and S.get("_p") in ("RB", "WR") else 0)) + (5 if S.get("_p") == "QB" else 10) * fin[1] + (5 if S.get("_p") in ("RB", "WR") else 2.5) * fin[2]
+    add("fin", f"{P_}{fin[0]} on the season", "Points as a starter", ks * (FINISH.get(fin[0], 2 if 6 <= fin[0] <= 10 and P_ in ("RB", "WR") else 0)))
+    add("fin", "Led his team in points", "", (5 if P_ == "QB" else 10) * fin[1]); add("fin", f"His team's top {P_}", "", (5 if P_ in ("RB", "WR") else 2.5) * fin[2])
     c["lon"] = 1 + .25 * len(W) + .1 * len(ros)
     pk = sum(1 for t in S.get("x", []) if t[2] == "+" and t[3] in ("Waiver", "Free agent")); tr = sum(1 for t in S.get("x", []) if t[2] == "+" and t[3] == "Trade")
     dr = min(sum(1 for t in S.get("x", []) if t[2] == "-" and t[3] in ("Waiver", "Free agent")), pk + tr + (1 if dpick else 0))
     dv = 1 + 7 * (max(0, 131 - dpick) / 130) ** 1.5 if dpick else 0
     c["dem"] = dv + pk + 2 * tr - .5 * dr
+    add("lon", "Season", "", 1); add("lon", "Starts", x_(len(W), .25), .25 * len(W)); add("lon", "Weeks on a roster", x_(len(ros), .1), .1 * len(ros)); add("lon", "Drafted", f"No. {dpick}", dv)
+    add("lon", "Pickups", x_(pk, 1), pk); add("lon", "Trades", x_(tr, 2), 2 * tr); add("lon", "Cut", x_(dr, -.5), -.5 * dr)
     po = S.get("po", [])
     k_ = lambda w: min(3, max(1, w - fw + 3))          # 1 Wild Card, 2 semifinal, 3 final: each round is worth more than the last
     bye = any(x[8] == 5 for x in ros if x[0] == fw - 2) and any(g_[0] == fw - 2 for g_ in S.get("pgr", []))
     fa = any(g_[0] == fw for g_ in S.get("pgr", []))
     c["post"] = (3 if S.get("pgr") else 0) + (1 if bye else 0) + (3 if fa else 0) + .5 * len([g_ for g_ in S.get("pgr", []) if not any(x[0] == g_[0] for x in po) and not (bye and g_[0] == fw - 2)]) \
         + sum(k_(x[0]) + (k_(x[0]) if x[3] and x[0] < fw else 0) + PLAYOFF[k_(x[0])] * next((val(z) + .25 + (.75 if x[3] else 0) for z in W if z[0] == x[0]), 0.0) for x in po)
+    RN = {1: "Wild Card", 2: "Semifinal", 3: "Championship"}; nb = len([g_ for g_ in S.get("pgr", []) if not any(x[0] == g_[0] for x in po) and not (bye and g_[0] == fw - 2)])
+    add("post", "Made the playoffs", "", 3 if S.get("pgr") else 0); add("post", "First-round bye", "", 1 if bye else 0); add("post", "Made the final", "", 3 if fa else 0); add("post", "On the bench for a playoff game", x_(nb, .5), .5 * nb)
+    for x in po:
+        k = k_(x[0]); add("post", f"Started the {RN[k]}", "Won, counts double" if x[3] and x[0] < fw else "Won" if x[3] else "Lost", k + (k if x[3] and x[0] < fw else 0))
+        z = next((z for z in W if z[0] == x[0]), None)
+        if z: add("post", f"What he did in it", f"{z[3]:g} points, {1 + PLAYOFF[k]:g}x a normal start", PLAYOFF[k] * (val(z) + .25 + (.75 if x[3] else 0)))
     wpa = sum(v[0] for v in cred.values()); cpa = sum(v[1] for v in cred.values())
     c["mom"] = max(0.0, 100 * cpa) + 3 * max(0.0, wpa)
+    add("big", "Title chance his plays added", f"{100 * cpa:+.1f}%, 1 each", max(0.0, 100 * cpa)); add("big", "Wins his plays added", f"{wpa:+.2f}, 3 each", 3 * max(0.0, wpa))
     return c, dict(fin=1 if any(x[0] == fw and x[3] for x in po) else 0, war=war, pts=pts, st=len(W0), w=wins, l=losses, n1=n1, m=m, g=g, tb=tb, wpa=wpa, cpa=cpa, pa=1 if S.get("pgr") else 0, po=len(po), pw=sum(1 for x in po if x[3]),
-                   ros=len(ros), dv=dv, pk=pk, tr=tr, dr=dr, dn=1 if dpick else 0, f1=1 if fin[0] == 1 else 0, fr=fin[0] if 0 < fin[0] <= 10 else 0, tl=fin[1], tp=fin[2], lv=len([x for x in W0 if x[0] in lvw]))
+                   ros=len(ros), dv=dv, pk=pk, tr=tr, dr=dr, dn=1 if dpick else 0, f1=1 if fin[0] == 1 else 0, fr=fin[0] if 0 < fin[0] <= 10 else 0, tl=fin[1], tp=fin[2], lv=len([x for x in W0 if x[0] in lvw])), I
 
 
 def finishes(PD, yr):
@@ -115,11 +139,12 @@ def finishes(PD, yr):
 
 def honors(S, i):
     """His awards and top finishes, in points. A runner-up earns a share of the award by place, and MVP voting works the same way."""
-    ks = FPOS.get(S.s.pos(i), 1); v = sum(AWARD.get(x[1], 3) * (ks if "All-Super" in x[1] else 1) for x in S._paw.get(i, []) if x[1] != "Champion")
+    ks = FPOS.get(S.s.pos(i), 1); nm = lambda a: {"MVP": "Most Valuable Player", "All-Super League Teams": "All-Super League 1st team"}.get(a, a)
+    out = [[nm(x[1]), str(x[0]), AWARD.get(x[1], 3) * (ks if "All-Super" in x[1] else 1)] for x in S._paw.get(i, []) if x[1] != "Champion"]
     for x in S._pru.get(i, []):
         if x[1] == "Runner-up": continue
-        v += 12 * ks if "2nd team" in x[1] else AWARD.get(x[1], 3) * RUNNER.get(x[2], .05)
-    return v
+        out.append([x[1], str(x[0]), 12 * ks] if "2nd team" in x[1] else [f"{ord_(x[2])}, {nm(x[1])}" + (" voting" if x[1] == "MVP" else ""), f"{x[0]}, {100 * RUNNER.get(x[2], .05):g}% of the award", AWARD.get(x[1], 3) * RUNNER.get(x[2], .05)])
+    return out
 
 
 def compute(S, PD):
@@ -143,9 +168,9 @@ def compute(S, PD):
     wm = [s.pos_median(w) for w in s.weeks]; med = {p: sum(m[p] for m in wm if p in m) / max(1, sum(p in m for m in wm)) for p in ("QB", "RB", "WR", "TE", "K", "DEF")}; mid = sum(med.values()) / 6; now = {}          # points are scaled halfway to his position
     FN = finishes(PD, yr)
     for i, d in PD.items():
-        c, ln = season_line(i, yr, dict((d["sea"] or {}).get(yr) or {"w": []}, _p=d["p"]), byp.get(i, {}), lvw.get(i, set()), s.dpick.get(i), s.L.get("playoff_week_start", 15) + 2, math.sqrt(med.get(d["p"], 10.0) * mid), tbw[i], wmv[i], FN.get(i, (0, 0, 0)))
-        if ln: now[i] = [c, ln, d["p"], d["n"]]
-    yrs = sorted({y for y in hist if y != yr} | {yr}); rk_ = Counter(d["p"] for i, d in PD.items() if "(R)" in d["n"] and i in FN); hi, lo, nr = records(S._RD, len(yrs), s.pos, rk_); out = []
+        c, ln, it_ = season_line(i, yr, dict((d["sea"] or {}).get(yr) or {"w": []}, _p=d["p"]), byp.get(i, {}), lvw.get(i, set()), s.dpick.get(i), s.L.get("playoff_week_start", 15) + 2, math.sqrt(med.get(d["p"], 10.0) * mid), tbw[i], wmv[i], FN.get(i, (0, 0, 0)))
+        if ln: now[i] = [c, ln, d["p"], d["n"], it_]
+    yrs = sorted({y for y in hist if y != yr} | {yr}); rk_ = Counter(d["p"] for i, d in PD.items() if "(R)" in d["n"] and i in FN); hi, lo, nr, rit = records(S._RD, len(yrs), s.pos, rk_, {k: x[2] for k, x in S.rec_labels().items()}); out = []
     for i in set(now) | {j for y in yrs if y != yr for j in hist[y]}:
         rows = [(y, (now if y == yr else hist[y]).get(i)) for y in yrs]; rows = [(y, x) for y, x in rows if x]
         c = dict.fromkeys(RAW, 0.0); T = Counter()
@@ -157,31 +182,29 @@ def compute(S, PD):
         for y, x in rows:          # started the final and won it, not just on the team
             if y in rings and x[1].get("fin"): c["post"] += 20
         bust = {str(x[0]) for x in getattr(S, "_pdb", {}).get(i, []) if x[1] == "Bust of the Draft"}
-        c = dict(hon=honors(S, i), fin=c["fin"], post=c["post"], big=c["dom"] + c["mom"], prod=c["prod"] + c["win"], rec=max(0.0, hi[i] - .5 * lo[i]),
+        hn = honors(S, i); IT = {k: [] for k, _, _ in PARTS}; IT["hon"] = hn; IT["rec"] = sorted(rit.get(i, []), key=lambda z: -z[2]); many = len(rows) > 1
+        for y, x in rows:
+            for k, L_ in (x[4] if len(x) > 4 else {}).items(): IT[k] += [[a, (f"{y}, {b}" if b else y) if many else b, v_] for a, b, v_ in L_]
+        for y in sorted(rings): IT["post"].append(["Champion", y, 10])
+        for y, x in rows:
+            if y in rings and x[1].get("fin"): IT["post"].append(["Started the final and won it", y, 20])
+            if y in bust: IT["lon"].append(["Bust of the Draft", "Takes back 75% of his draft spot", -.75 * x[1].get("dv", 0)])
+        c = dict(hon=sum(z[2] for z in hn), fin=c["fin"], post=c["post"], big=c["dom"] + c["mom"], prod=c["prod"] + c["win"], rec=max(0.0, hi[i] - .5 * lo[i]),
                  lon=max(0.0, c["lon"] + c["dem"] - sum(.75 * x[1].get("dv", 0) for y, x in rows if y in bust)))
+        for k in c:          # the lines always add up to the part: whatever a rule trims or a later season scales is its own line
+            gap = c[k] - sum(z[2] for z in IT[k])
+            if abs(gap) > .005: IT[k].append(["Never goes below zero" if gap > 0 else "Later seasons count a little less", "", gap])
         T["nl"], T["np"] = nr[(i, True)], nr[(i, False)]
         v = max(0.0, sum(c.values())); x = rows[-1][1]
-        out.append(dict(id=i, v=v, c=c, T=dict(T), p=x[2], n=re.sub(r"\s*\(R\)$", "", x[3]), won=won, ru=len([x for x in ru if x[1] != "MVP"]), mv=[x for x in ru if x[1] == "MVP"], y=[a for a, _ in rows]))
+        out.append(dict(id=i, v=v, c=c, it=IT, T=dict(T), p=x[2], n=re.sub(r"\s*\(R\)$", "", x[3]), won=won, ru=len([x for x in ru if x[1] != "MVP"]), mv=[x for x in ru if x[1] == "MVP"], y=[a for a, _ in rows]))
     out.sort(key=lambda e: (-e["v"], e["n"])); pr = Counter()
     for k, e in enumerate(out, 1): pr[e["p"]] += 1; e["k"], e["pk"] = k, pr[e["p"]]
     for k, _, _ in PARTS:
         for n, e in enumerate(sorted(out, key=lambda e: -e["c"][k]), 1): e.setdefault("r", {})[k] = n
     if S.title_game():          # the season is over: save its line, so later seasons add to it
-        hist[yr] = {i: [{k: round(float(a), 3) for k, a in x[0].items() if a}, {k: round(float(a), 4) for k, a in x[1].items()}, x[2], x[3]] for i, x in now.items()}
+        hist[yr] = {i: [{k: round(float(a), 3) for k, a in x[0].items() if a}, {k: round(float(a), 4) for k, a in x[1].items()}, x[2], x[3], {k: [[a, b, round(float(v), 3)] for a, b, v in L_] for k, L_ in x[4].items() if L_}] for i, x in now.items()}
         json.dump(hist, open(f_, "w"), separators=(",", ":"))
     return out
-
-
-def notes(e):
-    """The one fact behind each part."""
-    T = e["T"]; pl = lambda n, a, b=None: f"{n:g} {a if n == 1 else (b or a + 's')}"; one = len(e["y"]) == 1
-    aw = [a for a in e["won"] if a != "Champion"]; mvp = aw.count("MVP"); ru = e["ru"] + len(e["mv"])
-    j = lambda *x: ", ".join([y for y in x if y][:2])
-    return dict(hon=j(("MVP" if mvp == 1 else f"{mvp}x MVP") if mvp else "", pl(len(aw) - mvp, "other award" if mvp else "award") if len(aw) > mvp else "", pl(ru, "runner-up", "runners-up") if ru else ""),
-                fin=j((f"{e['p']}{T['fr']:g}" if one else f"{T['f1']:g}x {e['p']}1" if T.get("f1") else "") if T.get("fr") else "", ("Led his team" if one else f"Led his team {T['tl']:g}x") if T.get("tl") else f"Team's top {e['p']}" if T.get("tp") and e["p"] in ("RB", "WR") else ""),
-                post=j(("Champion" if e["won"].count("Champion") == 1 else f"{e['won'].count('Champion')}x champion") if "Champion" in e["won"] else "", f"{T['pw']:g}-{T['po'] - T['pw']:g}" if T.get("po") else ""),
-                big=j(f"{T['m']:g}x Weekly MVP" if T.get("m") else "", f"{T['g']:g}x Game MVP" if T.get("g") else "", f"{T['n1']:g}x weekly {e['p']}1" if T.get("n1") else ""),
-                prod=j(f"{T.get('pts', 0):,.1f} points" if T.get("pts") else "", f"{T['w']:g}-{T['l']:g}" if T.get("w") or T.get("l") else ""), rec=pl(T["nl"], "league record") if T.get("nl") else pl(T["np"], "position record") if T.get("np") else "", lon=pl(T.get("st", 0), "start") if T.get("st") else pl(T.get("ros", 0), "week") + " rostered")
 
 
 CSS = """
@@ -192,6 +215,13 @@ CSS = """
 .lspt{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 30px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
 .lsp{align-content:start;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:baseline}.lsp span{font:700 14px var(--body)}.lsp b{font:800 19px/1 var(--disp)}.lsp i{grid-column:1/-1;height:7px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.lsp i u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#C9A227,#F2D46B)}
 .lsp small{grid-column:1/-1;font-size:12px;color:rgba(255,255,255,.62);min-height:15px}.lsp.neg b{color:#FFAE9F}.lsp.neg i u{background:#D8674F}
+.lgtop{margin:18px 0 6px;padding:0!important;border-radius:14px;overflow:hidden;color:#fff;background:radial-gradient(110% 130% at 50% -10%,#27488c 0,#0e1d41 52%,#081128 100%);box-shadow:inset 0 0 0 1px rgba(242,212,107,.45),0 14px 34px rgba(8,17,40,.2)}
+.lg3{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:end;text-align:center;padding:34px 20px 30px} .lg3>*{color:inherit;text-decoration:none} .lg3 .m{order:0} .lg3>:nth-child(2){order:-1} .lg3>:nth-child(3){order:1} .lg3 b{display:block;font:900 88px/.9 var(--disp);color:#fff;white-space:nowrap} .lg3 .m b{font-size:172px;line-height:.82;color:#F2D46B;text-shadow:0 0 44px rgba(242,212,107,.35)} .lg3 small{display:block;margin-top:12px;font:600 15px var(--body);color:rgba(255,255,255,.75)} .lg3 a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.lgtop .lgnum{padding:20px 24px 24px;border-top:1px solid rgba(255,255,255,.14);background:rgba(4,10,26,.35)}
+.lgw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;margin-top:12px} .lgwi{background:#fff;border:1px solid var(--rule);border-radius:10px;overflow:hidden} .lgwi[open],.lgwi.tot{grid-column:1/-1} .lgwi>summary,.lgwi.z,.lgwi.tot{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:9px 12px;align-items:center;padding:14px 16px;list-style:none} .lgwi>summary{cursor:pointer} .lgwi>summary::-webkit-details-marker{display:none} .lgwi>summary::before{content:none!important} .lgwi>summary::after{content:'';grid-column:3;grid-row:1;width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px} .lgwi[open]>summary::after{transform:rotate(225deg);margin-top:4px} .lgwi>summary:hover{background:#F6F8FC}
+.lgwi .t{font:700 16px var(--body)} .lgwi .t i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:9px;vertical-align:-1px} .lgwi>summary>b,.lgwi.z>b,.lgwi.tot>b{font:900 30px/1 var(--disp)} .lgwi u{grid-column:1/-1;height:7px;border-radius:9px;background:#E9EDF3;overflow:hidden;text-decoration:none} .lgwi u s{display:block;height:100%;border-radius:9px} .lgwi.z{opacity:.55} .lgwi.tot{background:var(--turf);color:#fff;border:0} .lgwi.tot b{color:#F2D46B}
+.lgwi table{width:100%;border-collapse:collapse;min-width:0} .lgwi td{padding:9px 16px;border-top:1px solid #EEF1F5;font-size:15px;white-space:normal} .lgwi td small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px} .lgwi td.r{font:800 19px var(--disp);text-align:right;white-space:nowrap;width:1%} .lgwi td.neg{color:var(--loss)} .lgwi tfoot td{border-top:2px solid var(--ink);font-weight:700}
+@media(max-width:760px){.lg3{grid-template-columns:1fr 1fr;gap:20px 0;padding:26px 14px 22px} .lg3 .m{grid-column:1/-1;order:-2} .lg3 .m b{font-size:148px} .lg3 b{font-size:66px} .lg3 small{margin-top:8px;font-size:14px} .lgw{grid-template-columns:minmax(0,1fr)}}
 .lstb{margin:22px 0 0}
 .lspod{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px;margin:26px 0 22px;align-items:stretch}
 .lspc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:180px;padding:18px;border-radius:14px;text-decoration:none;color:#fff;background:radial-gradient(120% 140% at 0 0,#223f7c 0,#0e1d41 50%,#081128 100%);overflow:hidden}
@@ -200,12 +230,12 @@ CSS = """
 .lsleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 6px;font-size:12.5px;color:var(--mute)}.lsleg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .lsl{background:#fff;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
 .lsr{display:grid;grid-template-columns:34px minmax(0,220px) minmax(0,1fr) 58px;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid #EEF1F5;text-decoration:none;color:var(--ink)}.lsr:hover{background:#F6F8FC}
-.lsr .rk{font:800 17px var(--disp);color:var(--mute);text-align:center}.lsr .nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lsr .nm small{color:var(--mute);font-size:12px}.lsr .sc{font:900 24px/1 var(--disp);text-align:right}
+.lsr .rk.pr,.lshd{display:none}.lsl.bypos .lsr:not([hidden]){grid-template-columns:34px 34px minmax(0,220px) minmax(0,1fr) 58px}.lsl.bypos .rk.pr{display:block}.lsl.bypos .rk.pr+.rk{font-size:14px;opacity:.65}.lsl.bypos .lshd{display:grid;padding:7px 16px;background:#F6F8FC}.lsl.bypos .lshd .rk{font:700 12px var(--body)!important;opacity:1!important}.lsr .rk{font:800 17px var(--disp);color:var(--mute);text-align:center}.lsr .nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lsr .nm small{color:var(--mute);font-size:12px}.lsr .sc{font:900 24px/1 var(--disp);text-align:right}
 .lsb{display:flex;height:14px;border-radius:4px;overflow:hidden;gap:1px}.lsb i{display:block;height:100%}.lsr[hidden]{display:none}
 .lsmore{display:block;width:100%;padding:13px;border:0;background:#fff;font:700 14px var(--body);color:var(--ink);cursor:pointer}
 @media(max-width:760px){.lsx{padding:18px 16px;grid-template-columns:1fr;gap:16px;justify-items:center;text-align:center}.lsrk{justify-content:center}.lspt{width:100%;gap:12px 18px;text-align:left}.lsno{font-size:104px;padding:0}
 .lspod{grid-template-columns:1fr 1fr}.lspc.k1{grid-column:1/-1}.lspc{min-height:138px;padding:14px}.lspc strong{font-size:21px}.lspc .sc{font-size:42px}
-.lsr{grid-template-columns:26px minmax(0,1fr) 52px;gap:4px 10px;padding:10px 12px}.lsr .lsb{grid-column:2/-1;grid-row:2;height:9px}.lsr .sc{font-size:22px}}
+.lsr{grid-template-columns:26px minmax(0,1fr) 52px;gap:4px 10px;padding:10px 12px}.lsr .lsb{grid-column:2/-1;grid-row:2;height:9px}.lsr .sc{font-size:22px}.lsl.bypos .lsr:not([hidden]){grid-template-columns:24px 26px minmax(0,1fr) 52px;gap:4px 8px}.lsl.bypos .lsr .lsb{grid-column:3/-1}.lsl.bypos .lshd{padding:6px 12px}}
 """
 
 
@@ -213,16 +243,17 @@ def ord_(n): return f"{n}{'th' if 10 < n % 100 < 14 else {1: 'st', 2: 'nd', 3: '
 
 
 def page(S, L, pre, E):
-    top = max(e["v"] for e in L); tm = lambda e: ", ".join(dict.fromkeys(S.s.M[x[1]] for x in (S._lgPD.get(e["id"]) or {"sea": {}})["sea"].get(str(S.yr), {"w": []})["w"] if x[1] in S.s.M))
-    href = lambda e: f'{pre}player/{e["id"]}/legacy'
-    pod = "".join(f'<a class="lspc k{k}" href="#/player/{e["id"]}/legacy"><span class="no">{k}</span><span class="sc">{e["v"]:.0f}</span><strong>{E(e["n"])}</strong><small>{e["p"]}, {E(tm(e))}</small></a>' for k, e in enumerate(L[:3], 1))
+    top = max(e["v"] for e in L); own = lambda e: S.s.M.get((S._lgPD.get(e["id"]) or {}).get("o") or 0) or "Free agent"          # who has him now, nobody else
+    pod = "".join(f'<a class="lspc k{k}" href="#/player/{e["id"]}/legacy"><span class="no">{k}</span><span class="sc">{e["v"]:.0f}</span><strong>{E(e["n"])}</strong><small>{E(own(e))}</small></a>' for k, e in enumerate(L[:3], 1))
     rows = ""
     for e in L:
         ex = " data-x hidden" if e["k"] > 50 else ""
         bar = "".join(f'<i style="width:{100 * e["c"][k] / top:.2f}%;background:{c}" title="{n} {e["c"][k]:.1f}"></i>' for k, n, c in PARTS if e["c"][k] > 0.05)
-        rows += f'<a class="lsr" data-p="{e["p"]}" href="#/player/{e["id"]}/legacy"{ex}><span class="rk">{e["k"]}</span><span class="nm"><b>{E(e["n"])}</b><small>{e["p"]}{e["pk"]}, {E(tm(e))}<span class="ov" hidden>, {ord_(e["k"])} overall</span></small></span><span class="lsb">{bar}</span><span class="sc">{e["v"]:.0f}</span></a>'
+        rows += f'<a class="lsr" data-p="{e["p"]}" href="#/player/{e["id"]}/legacy"{ex}><span class="rk pr">{e["pk"]}</span><span class="rk">{e["k"]}</span><span class="nm"><b>{E(e["n"])}</b><small>{E(own(e))}</small></span><span class="lsb">{bar}</span><span class="sc">{e["v"]:.0f}</span></a>'
+    hd = '<div class="lsr lshd"><span class="rk pr"></span><span class="rk">All</span></div>'          # a position open: its own rank first, the overall one beside it
     js = ("var b=event.target.closest(`button`);if(!b)return;var m=this.closest(`main`),p=b.dataset.p;[].forEach.call(this.children,function(x){x.setAttribute(`aria-pressed`,x===b)});"
-          "var n=0;[].forEach.call(m.querySelectorAll(`.lsr`),function(r){var ok=p===`All`||r.dataset.p===p;if(ok)n++;r.hidden=!ok||n>50;r.toggleAttribute(`data-x`,ok&&n>50);if(!r.dataset.k)r.dataset.k=r.querySelector(`.rk`).textContent;r.querySelector(`.rk`).textContent=p===`All`?r.dataset.k:n;r.querySelector(`.ov`).hidden=p===`All`});"
+          "m.querySelector(`.lsl`).classList.toggle(`bypos`,p!==`All`);m.querySelector(`.lshd .pr`).textContent=p;"
+          "var n=0;[].forEach.call(m.querySelectorAll(`a.lsr`),function(r){var ok=p===`All`||r.dataset.p===p;if(ok)n++;r.hidden=!ok||n>50;r.toggleAttribute(`data-x`,ok&&n>50)});"
           "m.querySelector(`.lsmore`).hidden=n<=50")
     more = "var m=this.closest(`main`),pb=m.querySelector(`.lsf [aria-pressed=true]`),p=pb?pb.dataset.p:`All`;[].forEach.call(m.querySelectorAll(`.lsr[data-x]`),function(x){if(p===`All`||x.dataset.p===p)x.hidden=false});this.hidden=true"
     filt = f'<div class="rtog chips lsf" role="group" aria-label="Position" onclick="{js}">' + "".join(f'<button type="button" data-p="{p}" aria-pressed="{"true" if p == "All" else "false"}">{p}</button>' for p in ("All", "QB", "RB", "WR", "TE", "K", "DEF")) + "</div>"
@@ -230,25 +261,39 @@ def page(S, L, pre, E):
     how = ('<details class="wdd"><summary>How it adds up</summary><div class="wddb"><p>Every season adds to the last.</p><div class="wtw"><table class="wtab"><thead><tr><th>Part</th><th>What counts</th></tr></thead><tbody>'
            + "".join(f"<tr><td><b>{a}</b></td><td style=\"white-space:normal\">{b}</td></tr>" for a, b in WHAT) + '</tbody></table></div>'
            + "</div></details>")
-    return (f'<main class="wrap">{tabs(pre, 0)}<div class="lspod">{pod}</div><section>{filt}{leg}<div class="lsl">{rows}<button type="button" class="lsmore" onclick="{more}">Show everyone</button></div></section><section class="wsecs">{how}</section></main>')
+    return (f'<main class="wrap">{tabs(pre, 0)}<div class="lspod">{pod}</div><section>{filt}{leg}<div class="lsl">{hd}{rows}<button type="button" class="lsmore" onclick="{more}">Show everyone</button></div></section><section class="wsecs">{how}</section></main>')
+
+
+def split(vals, total):
+    """Tenths that add up to the tenth: every number shown is within a tenth of the real one and the column sums to its total."""
+    f = [v * 10 for v in vals]; b = [math.floor(x + 1e-9) for x in f]; left = round(total * 10) - sum(b); live = [k for k in range(len(f)) if abs(f[k]) > 1e-6]
+    while left > 0 and live:
+        for k in sorted(live, key=lambda k: -(f[k] - b[k]))[:left]: b[k] += 1; left -= 1
+    while left < 0 and any(b[k] > 0 for k in live):
+        for k in sorted([k for k in live if b[k] > 0], key=lambda k: f[k] - b[k])[:-left]: b[k] -= 1; left += 1
+    return [x / 10 for x in b]
 
 
 def client(L):
-    """The compact version each player's Legacy tab draws from."""
-    out = {}
+    """The compact version each player's Legacy tab draws from: score, ranks, and every line behind it. Shared text is stored once."""
+    out = {}; W = {}; w = lambda s: W.setdefault(s, len(W))
     for e in L:
-        nt = notes(e)
-        out[e["id"]] = [round(e["v"]), e["k"], e["pk"], 0, 0, 0,
-                        [[round(e["c"][k], 1), e["r"][k], nt[k]] for k, _, _ in PARTS]]
-    mx = [round(max(abs(e["c"][k]) for e in L), 1) for k, _, _ in PARTS]
-    return dict(n=len(L), mx=mx, nm=[n for _, n, _ in PARTS], p=out)
+        ks = [k for k, _, _ in PARTS]; pv = split([e["c"][k] for k in ks], round(e["v"])); P = []
+        for k, v in zip(ks, pv):
+            L_ = e["it"][k]; P.append([v, [[w(a), w(b), x] for (a, b, _), x in zip(L_, split([z[2] for z in L_], v))]])
+        out[e["id"]] = [round(e["v"]), e["k"], e["pk"], P]
+    return dict(n=len(L), nm=[[n, c] for _, n, c in PARTS], w=list(W), p=out)
 
 
-JS = r"""<script>window.lgScore=function(id,d){ var G=window.LGS, x=G&&G.p[id]; if(!x) return '';
-  var o=function(n){ var a=n%100,b=n%10; return n+(a>10&&a<14?'th':b===1?'st':b===2?'nd':b===3?'rd':'th'); };
-  return '<section class="lsx"><div class="lsno">'+x[0]+'</div>'
-    +'<div><h2>Legacy score</h2><div class="lsrk"><div><b>'+o(x[1])+'</b><small>overall</small></div><div><b>'+d.p+x[2]+'</b><small>position</small></div></div><p class="lsnx"><a href="#/legacy">Rankings</a></p></div>'
-    +'<div class="lspt">'+x[6].map(function(p,k){  var neg=p[0]<0; return '<div class="lsp'+(neg?' neg':'')+'"><span>'+G.nm[k]+'</span><b>'+(neg?'\u2212':'')+Math.abs(p[0])+'</b><i><u style="width:'+(G.mx[k]?Math.min(100,100*Math.abs(p[0])/G.mx[k]):0).toFixed(1)+'%"></u></i><small>'+p[2]+'</small></div>'; }).join('')+'</div></section>'; };</script>"""
+JS = r"""<script>window.lgScore=function(id,d,nums){ var G=window.LGS, x=G&&G.p[id]; if(!x) return ['',''];
+  var o=function(n){ var a=n%100,b=n%10; return n+(a>10&&a<14?'th':b===1?'st':b===2?'nd':b===3?'rd':'th'); }, e=function(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }, f=function(v){ return (v<0?'\u2212':'')+Math.abs(v).toFixed(1); };
+  var top='<div class="lgtop"><div class="lg3"><div class="m"><b>'+x[0]+'</b><small>Legacy score</small></div><a href="#/legacy"><b>'+o(x[1])+'</b><small>Overall</small></a><a href="#/legacy"><b>'+d.p+x[2]+'</b><small>Position</small></a></div>'+nums+'</div>';
+  var mx=Math.max.apply(null,x[3].map(function(p){ return p[0]; }))||1;
+  var how='<section><h2>Legacy score</h2><div class="lgw">'+x[3].map(function(p,k){ var L=p[1], inn='<span class="t"><i style="background:'+G.nm[k][1]+'"></i>'+G.nm[k][0]+'</span><b>'+f(p[0])+'</b><u><s style="width:'+Math.max(0,100*p[0]/mx).toFixed(1)+'%;background:'+G.nm[k][1]+'"></s></u>';
+      if(!L.length) return '<div class="lgwi z">'+inn+'</div>';
+      return '<details class="lgwi"><summary>'+inn+'</summary><table><tbody>'+L.map(function(q){ return '<tr><td>'+e(G.w[q[0]])+(G.w[q[1]]?'<small>'+e(G.w[q[1]])+'</small>':'')+'</td><td class="r'+(q[2]<0?' neg':'')+'">'+f(q[2])+'</td></tr>'; }).join('')+'</tbody><tfoot><tr><td>'+G.nm[k][0]+'</td><td class="r">'+f(p[0])+'</td></tr></tfoot></table></details>'; }).join('')
+    +'<div class="lgwi tot"><span class="t">Legacy score</span><b>'+x[0]+'</b></div></div></section>';
+  return [top,how]; };</script>"""
 
 
 # ---------------------------------------------------------------- managers
