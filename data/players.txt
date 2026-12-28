@@ -1960,7 +1960,7 @@
 12556|Donovan Ezeiruaku|DL|DAL||1|DL,LB
 12557|Jahdae Barron|DB|DEN||1|
 12558|Josh Conerly Jr.|OL|WAS||1|
-12559|Shavon Revel Jr.|DB|DAL||1|
+12559|Shavon Revel Jr.|DB|DAL|Out|1|
 12560|Shemar Stewart|DL|CIN|Out|1|
 12561|Derrick Harmon|DL|PIT|IR|1|
 12562|Nic Scourton|DL|CAR|IR|1|
