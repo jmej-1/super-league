@@ -819,7 +819,7 @@ def doc_trades(s):
         tr = []
         for r, (got, gave) in t["sides"].items():
             def cfr(w):
-                act = s.ROST.get((w, r)) or (list(s.rost.get(r, [])) if w == LW else []); cf = [i for i in act if i not in got] + [i for i in gave if i not in act]; diff = len(cf) - len(act)
+                act = s.ROST.get((w, r)) or (list(s.rost.get(r, [])) if w == LW else [i for i, _ in s.W[w][r]["S"] + s.W[w][r]["B"] if i != "0"] if r in s.W.get(w, {}) else []); cf = [i for i in act if i not in got] + [i for i in gave if i not in act]; diff = len(cf) - len(act)
                 for _ in range(max(diff, 0)):
                     cand = [i for i in cf if i not in gave]
                     cf.remove(max(cand, key=lambda i: (round(lineup([x for x in cf if x != i], w), 2), gpick.get(i, 999))))
@@ -830,7 +830,8 @@ def doc_trades(s):
             tot = sum(lineup(cfr(w)[0], w) - lineup(cfr(w)[1], w, tuple(fix[:cfr(w)[2]])) for w in wk)
             RSW = s.L.get("regular_season_weeks", 14)
             rs = sum(lineup(cfr(w)[0], w) - lineup(cfr(w)[1], w, tuple(fix[:cfr(w)[2]])) for w in wk if w <= RSW)
-            vals.append((tot, r)); net[r] += tot; s.trade_res[-1]["sides"].append(dict(r=r, got=got, gave=gave, pts=tot, pts_rs=rs))
+            dw = {w: lineup(cfr(w)[0], w) - lineup(cfr(w)[1], w, tuple((fix + ["RB"] * 9)[:cfr(w)[2]])) for w in post_wks(s, r, lw)}; tot += sum(dw.values())
+            vals.append((tot, r)); net[r] += tot; s.trade_res[-1]["sides"].append(dict(r=r, got=got, gave=gave, pts=tot, pts_rs=rs, dw=dw))
             tr.append((s.M[r], ", ".join(s.nm(i) for i in got), ", ".join(s.nm(i) for i in gave), f"{tot:+.1f}", f"{tot / s.ppw:+.2f}"))
         o += md_table(["Team", "Got", "Gave", "Pts with − without", "Wins"], tr)
         vals.sort(reverse=True); o += ["", f"**Winner so far: {s.M[vals[0][1]]}**", ""]
@@ -843,6 +844,11 @@ def doc_trades(s):
              "- Best lineup both ways (start/sit doesn't count), and a replacement-level free agent can always fill a slot nobody better can. Every other move held fixed; flipped players' value passes to the later trade. Totals since the trade. Commissioner-reversed trades excluded.",
              f"- {s.ppw:.0f} pts ≈ 1 win. Players' real NFL points are used even after they leave Super League rosters.", ""]
     return "\n".join(head + o)
+
+def post_wks(s, r, w0):
+    """Finished postseason weeks from w0 on that team r had a game in. The regular-season part of a grade is worked out without them, so awards never move."""
+    F = {w for w, L in (getattr(s, "sched", {}) or {}).items() if L and all(g[3] == "STATUS_FINAL" for g in L)}
+    return [w for w in getattr(s, "pweeks", []) or [] if w >= w0 and w in F and w in s.G and r in s.G[w]["scores"] and s.NP.get(w)]
 
 def move_values(s):
     """Every completed add, drop, claim and trade, graded the same way as the trade scorecard, for each team in it:
@@ -861,7 +867,7 @@ def move_values(s):
         return s.best([(i, s.pos(i), src.get(i, 0)) for i in ids] + [(f"_r{n}", p, R[p]) for n, p in enumerate(extra)] + [(f"_w{p}", p, R[p]) for p in POSLIST if p in R])[0]
     def val(r, got, gave, wk):
         def cfr(w):
-            act = s.ROST.get((w, r)) or (list(s.rost.get(r, [])) if w == LW else []); cf = [i for i in act if i not in got] + [i for i in gave if i not in act]; diff = len(cf) - len(act)
+            act = s.ROST.get((w, r)) or (list(s.rost.get(r, [])) if w == LW else [i for i, _ in s.W[w][r]["S"] + s.W[w][r]["B"] if i != "0"] if r in s.W.get(w, {}) else []); cf = [i for i in act if i not in got] + [i for i in gave if i not in act]; diff = len(cf) - len(act)
             for _ in range(max(diff, 0)):
                 cand = [i for i in cf if i not in gave] or cf
                 cf.remove(max(cand, key=lambda i: (round(lineup([y for y in cf if y != i], w), 2), gpick.get(i, 999))))
@@ -870,7 +876,11 @@ def move_values(s):
         for _ in range(nopen):
             fix.append(max(POSLIST, key=lambda p: sum(lineup(C[w][1], w, tuple(fix + [p])[:C[w][2]]) for w in wk)))
         d = {w: lineup(C[w][0], w) - lineup(C[w][1], w, tuple(fix[:C[w][2]])) for w in wk}
-        return sum(d.values()), sum(v for w, v in d.items() if w <= RSW)
+        dw = {}
+        for w in post_wks(s, r, w0):
+            a_, c_, n_ = cfr(w); f_ = (fix + ["RB"] * 9)[:n_]; dw[w] = lineup(a_, w) - lineup(c_, w, tuple(f_))
+        return sum(d.values()) + sum(dw.values()), sum(v for w, v in d.items() if w <= RSW), dw
+    s.mpdw = []; s.mvdw = {}                      # the postseason weeks on their own, for the playoff record book: same order as s.mparts; {id(move): {team: {week: pts}}}
     out = {}; s.mparts = []                       # s.mparts: each player in a waiver or free-agent move on his own: (move, team, player, "+" or "-", pts, regular-season pts)
     for x in s.tx:
         if x["status"] != "complete" or x["type"] not in ("waiver", "free_agent", "trade"): continue
@@ -879,11 +889,13 @@ def move_values(s):
         for r in set(x["rosters"]) | {rr for _, rr in x["adds"]} | {rr for _, rr in x["drops"]}:
             got = [i for i, rr in x["adds"] if rr == r]; gave = [i for i, rr in x["drops"] if rr == r]
             if not got and not gave: continue
-            tot, rs = val(r, got, gave, wk)
+            tot, rs, dw = val(r, got, gave, wk); s.mvdw.setdefault(id(x), {})[r] = dw
             res[r] = (tot, rs, len(wk))
-            if x["type"] != "trade" and wk:        # the pickup alone (vs a replacement-level free agent) and the drop alone (vs the least useful bench player)
-                for i in got: s.mparts.append((x, r, i, "+") + val(r, [i], [], wk))
-                for i in gave: s.mparts.append((x, r, i, "-") + val(r, [], [i], wk))
+            if x["type"] != "trade" and (wk or dw):        # the pickup alone (vs a replacement-level free agent) and the drop alone (vs the least useful bench player)
+                for sg_, L_ in (("+", got), ("-", gave)):
+                    for i in L_:
+                        v_ = val(r, [i], [], wk) if sg_ == "+" else val(r, [], [i], wk)
+                        s.mparts.append((x, r, i, sg_) + v_[:2]); s.mpdw.append(v_[2])
         out[id(x)] = res
     return out
 
