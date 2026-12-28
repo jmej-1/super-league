@@ -498,7 +498,7 @@ table.rost.curonly tr.gone{display:none}.pbar i.zby{background:#C3CEE3}.pbar i.z
 .mvl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid #DDE3EC;display:flex;flex-direction:column;gap:12px}
 .mvx{position:relative;background:var(--paper);border:1px solid #E3E7EE;border-radius:8px;padding:12px 14px}
 .mvx::before{content:'';position:absolute;left:-27px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--c,#9AA5B5);box-shadow:0 0 0 3px #fff}
-.mvx.dr{--c:var(--flag)}.mvx.tr{--c:var(--turf)}.mvx.wv,.mvx.fa{--c:var(--win,#1E7B4A)}.mvx.dp{--c:var(--loss,#B03A2E)}
+.mvx.dr{--c:var(--flag)}.mvx.tr{--c:var(--turf)}.mvx.vt{--c:var(--mute)}.mvx.wv,.mvx.fa{--c:var(--win,#1E7B4A)}.mvx.dp{--c:var(--loss,#B03A2E)}
 .mvh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.mvc{font:800 12px var(--body);color:#fff;background:var(--c);border-radius:999px;padding:3px 10px}.mvx.dr .mvc{color:var(--turf)}
 .mvw{font:700 13px var(--body);color:var(--mute)}.mvh time{margin-left:auto;font-size:12px;color:var(--mute)}
 .mvm{font-size:15px;line-height:1.7}.mvm .tn{color:var(--ink);text-decoration:none;white-space:nowrap}.mvm .tn i{vertical-align:-6px;margin-right:5px}
@@ -890,7 +890,7 @@ div.mh,p.mh,h3.mh{display:grid;grid-template-columns:1fr 1fr;gap:14px;font:800 1
 .aw ol{border-top:2px solid var(--ink)}
 .wplg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 0;font-size:12px;color:var(--mute)} .wplg span{display:inline-flex;align-items:center;gap:6px}
 .wplg .sw{width:16px;height:4px;border-radius:2px;display:inline-block} .wplg .swd{width:18px;height:0;border-top:2px dashed #9AA3B2;display:inline-block}
-.stbl{width:auto;min-width:320px;margin:4px 0 18px} .stbl td,.stbl th{padding:6px 14px}table.rost{width:100%}.rost th.pgrp{width:64px}@media(min-width:561px){.rost td.pl{width:24%}.rost td.stn{width:13%}}@media(max-width:760px){.rost .xd{display:none}}@media(max-width:400px){.rost td.r,.rost th.r{padding-left:1px;padding-right:2px}.rost .gsw small{font-size:10.5px}.rost .stn{font-size:11px}.rost th.pgrp,.rost td.pone{width:28px;padding-left:1px;padding-right:1px}.rost td,.rost th{padding-left:2px;padding-right:2px}.rost .stn,.rost .stn span{white-space:normal!important}.rost td.pl{max-width:92px}}.pmode{margin:18px 0 6px}.wkctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.wkctl select{padding:7px 10px;border:1px solid #CBD2DD;border-radius:8px;font:600 14px inherit;background:#fff}.wktab th.srt{cursor:pointer;user-select:none}.wktab th.srt[aria-sort=descending]::after{content:' \\25BE'}.wktab th.srt[aria-sort=ascending]::after{content:' \\25B4'}.wktab td.wst{font-size:13px;min-width:170px}.wktab .wsm{display:none}@media(max-width:700px){.wktab .wst{display:none}.wktab .wsm{display:block;font:400 11px var(--body);color:var(--mute);max-width:110px;margin-left:auto;white-space:normal}.wktab td,.wktab th{padding:8px 3px;font-size:12.5px}.wktab td:nth-child(6),.wktab th:nth-child(6){display:none}.wktab .tl b{display:none}.wktab td.big{font-size:15px}}.srtab th.srt{cursor:pointer;user-select:none}.srtab th.srt[aria-sort=descending]::after{content:' \\25BE'}.srtab th.srt[aria-sort=ascending]::after{content:' \\25B4'}.nflt tr.bn td{color:var(--mute)}.nflt tr.bn td.pos{color:var(--win,#1E7B4A)}.nflt tr.bn td.neg{color:var(--loss)}@media(max-width:560px){.nflt td,.nflt th{padding:8px 3px;font-size:12.5px}.nflt .nx{display:none}.nflt .tl b{display:none}}.pbar-top{margin:22px 0 0!important;padding:0!important}.pbar-top .pmode{margin:0}section.pm-season,section.pm-week{margin-top:14px!important;padding-top:0!important}.pfilt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 14px}.pfilt .chips{margin:0}.pfilt select,.wkctl select{height:36px}.wkctl{margin:0 0 14px}.wkctl .chips{margin:0}.ptable tbody tr.nark td:first-child::before{color:#8A94A6;background:#F1F3F7}.ptable td:first-child::before{content:attr(data-rk);display:inline-block;min-width:26px;padding-left:3px;padding-right:3px;box-sizing:border-box;margin-right:10px;padding:4px 0;border-radius:4px;background:#E9EDF3;font:700 12px/1 var(--body);font-variant-numeric:tabular-nums;color:#4A5568;text-align:center;vertical-align:1px}.ptable th:first-child,.ptable td:first-child,.wktab th:nth-child(2),.wktab td:nth-child(2){position:sticky;left:0;z-index:1;background:var(--paper,#F7F8FA)}.ptable th:first-child,.wktab th:nth-child(2){z-index:2}.ptable td:first-child,.wktab td:nth-child(2){box-shadow:1px 0 0 #E3E7EE}.rkp{display:inline-block;font:700 11.5px/1 var(--body);padding:4px 6px;border-radius:4px;letter-spacing:.02em}.rkp{background:none!important;color:var(--ink,#0B1F44);font:800 15px/1 var(--disp);padding:0}.byec.dnp{background:#F3E8E6;color:#9A3A2E}.rks{display:block;font-size:10.5px;color:var(--mute);margin-top:3px;white-space:nowrap}.glog .grs{display:none}.glog .sml{display:none}@media(max-width:700px){.glog .lgl{display:none}.glog .sml{display:inline}.glog .grk{display:none}.glog .grs{display:block;margin-top:4px}}.dcls td.pl small{display:block;font-size:11px;color:var(--mute)}.dcls tr.gone td{color:var(--mute)}.dcls tr.gone td.pos{color:var(--win,#1E7B4A)}.dcls tr.gone td.neg{color:var(--loss)}@media(max-width:700px){.dcls .xd{display:none}.dcls td,.dcls th{padding:8px 4px;font-size:12.5px}}.ohc{position:relative}.ohtip{position:absolute;z-index:5;width:190px;padding:8px 26px 8px 10px;background:var(--turf);color:var(--chalk);border-radius:6px;font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.25)}.ohtip small{opacity:.8}.ohtip .ohx{position:absolute;top:2px;right:4px;border:0;background:none;color:inherit;font-size:18px;cursor:pointer}
+.stbl{width:auto;min-width:320px;margin:4px 0 18px} .stbl td,.stbl th{padding:6px 14px}table.rost{width:100%}.rost th.pgrp{width:64px}@media(min-width:561px){.rost td.pl{width:24%}.rost td.stn{width:13%}}@media(max-width:760px){.rost .xd{display:none}}@media(max-width:400px){.rost td.r,.rost th.r{padding-left:1px;padding-right:2px}.rost .gsw small{font-size:10.5px}.rost .stn{font-size:11px}.rost th.pgrp,.rost td.pone{width:28px;padding-left:1px;padding-right:1px}.rost td,.rost th{padding-left:2px;padding-right:2px}.rost .stn,.rost .stn span{white-space:normal!important}.rost td.pl{max-width:92px}}.pmode{margin:18px 0 6px}.wkctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.wkctl select{padding:7px 10px;border:1px solid #CBD2DD;border-radius:8px;font:600 14px inherit;background:#fff}.wktab th.srt{cursor:pointer;user-select:none}.wktab th.srt[aria-sort=descending]::after{content:' \\25BE'}.wktab th.srt[aria-sort=ascending]::after{content:' \\25B4'}.wktab td.wst{font-size:13px;min-width:170px}.wktab .wsm{display:none}@media(max-width:700px){.wktab .wst{display:none}.wktab .wsm{display:block;font:400 11px var(--body);color:var(--mute);max-width:110px;margin-left:auto;white-space:normal}.wktab td,.wktab th{padding:8px 3px;font-size:12.5px}.wktab td:nth-child(6),.wktab th:nth-child(6){display:none}.wktab .tl b{display:none}.wktab td.big{font-size:15px}}.srtab th.srt{cursor:pointer;user-select:none}.srtab th.srt[aria-sort=descending]::after{content:' \\25BE'}.srtab th.srt[aria-sort=ascending]::after{content:' \\25B4'}.nflt tr.bn td{color:var(--mute)}.nflt tr.bn td.pos{color:var(--win,#1E7B4A)}.nflt tr.bn td.neg{color:var(--loss)}@media(max-width:560px){.nflt td,.nflt th{padding:8px 3px;font-size:12.5px}.nflt .nx{display:none}.nflt .tl b{display:none}}.pbar-top{margin:22px 0 0!important;padding:0!important}.pbar-top .pmode{margin:0}section.pm-season,section.pm-all,section.pm-week{margin-top:14px!important;padding-top:0!important}.pfilt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 14px}.pfilt .chips{margin:0}.pfilt select,.wkctl select{height:36px}.wkctl{margin:0 0 14px}.wkctl .chips{margin:0}.ptable tbody tr.nark td:first-child::before{color:#8A94A6;background:#F1F3F7}.ptable td:first-child::before{content:attr(data-rk);display:inline-block;min-width:26px;padding-left:3px;padding-right:3px;box-sizing:border-box;margin-right:10px;padding:4px 0;border-radius:4px;background:#E9EDF3;font:700 12px/1 var(--body);font-variant-numeric:tabular-nums;color:#4A5568;text-align:center;vertical-align:1px}.ptable th:first-child,.ptable td:first-child,.wktab th:nth-child(2),.wktab td:nth-child(2){position:sticky;left:0;z-index:1;background:var(--paper,#F7F8FA)}.ptable th:first-child,.wktab th:nth-child(2){z-index:2}.ptable td:first-child,.wktab td:nth-child(2){box-shadow:1px 0 0 #E3E7EE}.rkp{display:inline-block;font:700 11.5px/1 var(--body);padding:4px 6px;border-radius:4px;letter-spacing:.02em}.rkp{background:none!important;color:var(--ink,#0B1F44);font:800 15px/1 var(--disp);padding:0}.byec.dnp{background:#F3E8E6;color:#9A3A2E}.rks{display:block;font-size:10.5px;color:var(--mute);margin-top:3px;white-space:nowrap}.glog .grs{display:none}.glog .sml{display:none}@media(max-width:700px){.glog .lgl{display:none}.glog .sml{display:inline}.glog .grk{display:none}.glog .grs{display:block;margin-top:4px}}.dcls td.pl small{display:block;font-size:11px;color:var(--mute)}.dcls tr.gone td{color:var(--mute)}.dcls tr.gone td.pos{color:var(--win,#1E7B4A)}.dcls tr.gone td.neg{color:var(--loss)}@media(max-width:700px){.dcls .xd{display:none}.dcls td,.dcls th{padding:8px 4px;font-size:12.5px}}.ohc{position:relative}.ohtip{position:absolute;z-index:5;width:190px;padding:8px 26px 8px 10px;background:var(--turf);color:var(--chalk);border-radius:6px;font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.25)}.ohtip small{opacity:.8}.ohtip .ohx{position:absolute;top:2px;right:4px;border:0;background:none;color:inherit;font-size:18px;cursor:pointer}
 .ohp{cursor:pointer}.ohact{grid-column:1/-1;display:flex;gap:8px}.ohact>button{flex:1}.ohact[hidden]{display:none}
 .ohhide{padding:9px;border:1px solid var(--rule);border-radius:6px;background:#fff;font:700 13px var(--body);color:var(--ink);cursor:pointer}.ohhide[aria-pressed=true]{background:var(--ink);color:#fff}
 .ohclr{grid-column:1/-1;padding:9px;border:1px dashed var(--rule);border-radius:6px;background:transparent;font:700 13px var(--body);color:var(--turf);cursor:pointer}
@@ -1101,7 +1101,7 @@ CSS += """
 .txl{font:600 14px var(--body);color:var(--mute);display:flex;align-items:center;gap:6px}
 .txw{margin:26px 0 8px;font:800 22px var(--disp);color:var(--turf);border-bottom:2px solid var(--ink);padding-bottom:4px}
 .txc{background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--rule);border-radius:4px;margin:0 0 10px;padding:10px 14px}
-.txc.trade{border-left-color:var(--flag)}.txc.waiver{border-left-color:var(--turf)}.txc.fa{border-left-color:#3A6EA5}.txc.lost{opacity:.6;border-left-color:var(--loss)}
+.txc.trade{border-left-color:var(--flag)}.txc.veto{border-left-color:var(--mute)}.txc.veto .txk{background:var(--mute)}.txc.veto .txside{opacity:.7}.txc.waiver{border-left-color:var(--turf)}.txc.fa{border-left-color:#3A6EA5}.txc.lost{opacity:.6;border-left-color:var(--loss)}
 .txc header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .txk{font:700 11px var(--body);letter-spacing:.02em;padding:3px 8px;border-radius:3px;background:var(--turf);color:var(--chalk)}
 .txc.trade .txk{background:var(--flag);color:var(--turf)}.txc.fa .txk{background:#3A6EA5}.txc.lost .txk{background:var(--loss)}
@@ -1343,17 +1343,6 @@ class Site:
         gm_draft = {r: (team_own[r] - avg_own) * s.wpp for r in s.R}     # wins vs the league-average draft, for GM of the Year
         s_._dvals = (rows, team, gm_draft); return s_._dvals
 
-    # ---- vetoes: a commissioner move that exactly reverses a trade
-    def veto_tx(s_):
-        s = s_.s; out = set()
-        for t in s.tx:
-            if t["type"] != "commissioner": continue
-            ca = {(i, r) for i, r in t["adds"]}; cd = {(i, r) for i, r in t["drops"]}
-            for tr in s.tx:
-                if tr["type"] == "trade" and tr["status"] == "complete" and ca == {(i, r) for i, r in tr["drops"]} and cd == {(i, r) for i, r in tr["adds"]}:
-                    out.add(id(t))
-        return out
-
     # ---- roster moves (pickups that paid off, drops that hurt)
     def slot_gain(s_, w, r, i, p):
         """Points team r would have added in week w by starting i (p pts) in place of the right starter, lineup rearranged; 0 if no gain or no slot."""
@@ -1413,7 +1402,7 @@ class Site:
         s = s_.s; R = s.repl["val"]; wpp = s.wpp
         how = {}; drops = []
         for t in sorted(s.tx, key=lambda t: t["w"]):
-            if t["status"] != "complete": continue
+            if t["status"] != "complete" or t["type"] == "veto": continue
             for i, r in t["adds"]: how[(i, r)] = (t["w"], t["type"])
             if t["type"] in ("waiver", "free_agent"):
                 for i, r in t["drops"]: drops.append((t["w"], r, i, t["type"]))
@@ -1427,7 +1416,7 @@ class Site:
                         x = pick[(r, i)]; x[0] += (p - R.at(w, s.pos(i))) * wpp; x[1] += 1; x[2] += p
         readd = defaultdict(list)
         for t in s.tx:
-            if t["status"] == "complete":
+            if t["status"] == "complete" and t["type"] != "veto":
                 for i, r in t["adds"]: readd[(i, r)].append(t["w"])
         dv = []
         for tw, r, i, typ in drops:
@@ -5887,53 +5876,66 @@ class Site:
                            for r in sorted(s.R, key=lambda r: s_.M[r].lower()))
         PD = s_.players_data()
         plist = sorted(PD.items(), key=lambda kv: (-(kv[1]["sea"][str(yr)]["s"][1]), kv[1]["n"]))
-        N_ = len(s.R); MC_ = s_.mvp_counts()
-        LGY_ = {e["id"]: e for e in s_._legacy}          # legacy score, WPA, CPA and weeks at No. 1, by player
-        plist.sort(key=lambda kv: (-(LGY_[kv[0]]["v"] if kv[0] in LGY_ else -1), -kv[1]["sea"][str(yr)]["s"][1], kv[1]["n"]))
-        # every column once, in the order it matters: the whole career, then what he scored, what it was worth, what came of it, then the bench and the bookkeeping
-        PCOL = [("Legacy", "legacy", "Everything he has done in the league, all time, as one number. Tap a score for where it comes from."),
-                ("Points", "pts", "Points scored in Super League starting lineups."), ("PPG", "ppg", ""), ("WAR", "war", ""), ("PAA", "paa", ""), ("PAA/start", "paas", ""),
+        N_ = len(s.R)
+        PK_ = {x["i"]: x for x in s_.draft_vals()[0]}; PR_ = {}          # his rank at his position by points as a starter, and what the pick was worth
+        for p_ in {d["p"] for d in PD.values()}:
+            L_ = [(d["sea"][str(yr)]["s"][1], i) for i, d in PD.items() if d["p"] == p_ and d["sea"][str(yr)]["s"][0]]
+            for v_, i in L_: PR_[i] = 1 + sum(x > v_ + 1e-9 for x, _ in L_)
+        # two tables, no stat in both: this season is how he's playing and what he cost; all time is what he has to show for it
+        SCOL = [("Points", "pts", "Points scored in Super League starting lineups."), ("PPG", "ppg", ""), ("Rank", "rk", "Rank at his position by points as a starter."), ("WAR", "war", ""), ("PAA", "paa", ""), ("PAA/start", "paas", ""),
+                ("Starts", "st", ""), ("Best game", "hi", "His most points in one start."), ("Drafted", "dr", "Round and pick."), ("Pick grade", "pg", "His WAR minus what a pick at that spot should produce."),
+                ("Total points", "tot", "Every NFL point he scored this season, started or not."), ("On the bench", "ben", "Points he scored on a Super League bench."),
+                ("Bench cost", "lob", "Points his teams missed by benching him in weeks he should have started."), ("Weeks rostered", "wr", "")]
+        ACOL = [("Legacy", "legacy", "Everything he has done in the league as one number. Tap a score for where it comes from."), ("Rank", "lrk", "Legacy rank at his position."),
+                ("Titles", "ti", ""), ("Awards", "aw", ""), ("Top finishes", "ru", "Awards he came close to winning."), ("Week MVPs", "wmvp", ""), ("Game MVPs", "gmvp", ""),
+                ("No. 1 weeks", "n1", "Weeks he was the top-scoring Super League starter at his position."), ("Record", "rec", "His team's record when he starts."),
                 ("WPA", "wpa", "Win probability added: how much his plays moved his team's chance of winning, in wins, added up play by play over his starts."),
                 ("CPA", "cpa", "Championship probability added: how much his plays moved his team's chance of winning the title."),
-                ("Record", "rec", "His team's record when he starts."), ("Starts", "st", ""), ("Game MVPs", "gmvp", ""), ("Week MVPs", "wmvp", ""),
-                ("No. 1 weeks", "n1", "Weeks he was the top-scoring Super League starter at his position."), ("Best game", "hi", "His most points in one start."),
-                ("Total points", "tot", "Every NFL point he scored this season, started or not."), ("On the bench", "ben", "Points he scored on a Super League bench."),
-                ("Bench cost", "lob", "Points his teams missed by benching him in weeks he should have started."), ("Drafted", "dr", "Round and pick."), ("Weeks rostered", "wr", "")]
-        def prow_(i, d):
+                ("Playoff starts", "ps", ""), ("Playoff wins", "pw", "Playoff games his team won with him starting."), ("Seasons", "sn", "")]
+        cell_ = lambda v, txt, na=False, cls="r": f'<td class="{cls}" data-v="{v}"{" data-na=1" if na else ""}>{"-" if na else txt}</td>'
+        pt_ = lambda v: cell_(round(v, 2), f"{v:.1f}", not v)
+        ct_ = lambda v: cell_(v, v or "-")
+        def prow_(i, nm_, pos_, pd_, tm_, sub_, own_, C, COL):
+            q = E(f"{nm_} {pos_} {pd_} {sub_} {tm_}".lower())
+            return (f'<tr data-id="{i}" data-q="{q}" data-pos="{pos_}" data-own="{own_}">'
+                    f'<td data-v="{E(nm_.lower())}"><a class="pn" href="player/{i}.html"><b>{E(nm_.rsplit(" ", 1)[0] + " ") if " " in nm_ else ""}<span class="nw">{E(nm_.rsplit(" ", 1)[-1])}{f'<i class="nfl N{tm_} pnl" aria-hidden="true"></i>' if tm_ in NFL_NICK else ""}</span></b></a>'
+                    f'<small class="psub">{E(pd_.replace(", ", "/"))}{", " + E(sub_) if sub_ else ""}</small></td>' + "".join(C[k] for _, k, _ in COL) + "</tr>")
+        def srow_(i, d):
             S_ = d["sea"][str(yr)]; st = S_["s"]; dd = S_["d"]; fs_ = S_.get("fs", st[0])     # WAR and PAA wait for a final: a start still being played is NA there
-            e = LGY_.get(i); T_ = e["T"] if e else {}
-            pick = (dd[0] - 1) * N_ + dd[1] if dd else 999
-            wn = sum(1 for x in S_["w"] if x[2] and x[6] == 1); ls = sum(1 for x in S_["w"] if x[2] and x[6] == 0)
-            wp_ = wn / (wn + ls) if wn + ls else 0
-            rkey = round(wp_ + (1 if wp_ >= 0.5 else -1) * (wn + ls) * 1e-4, 6)   # win %, then more starts = better at .500 or above, worse below
+            pick = (dd[0] - 1) * N_ + dd[1] if dd else 999; pv = PK_.get(i)
             hi_ = max([x[3] for x in S_["w"] if x[2] and x[3] is not None and x[8] not in (3, 4, 5)] or [0])
-            q = E((d["n"] + " " + d["p"] + " " + d["t"] + " " + d["tf"] + " " + (s_.TN(d["o"]) + " " + s_.M[d["o"]] if d["o"] else "free agent")).lower())
-            cell = lambda v, txt, na=False, cls="r": f'<td class="{cls}" data-v="{v}"{" data-na=1" if na else ""}>{"-" if na else txt}</td>'
-            pt = lambda v: cell(round(v, 2), f"{v:.1f}", not v)
-            ct = lambda v: cell(v, v or "-")
-            wpa, cpa = T_.get("wpa", 0.0), T_.get("cpa", 0.0)
-            C = dict(legacy=cell(round(e["v"], 3) if e else 0, f'<a href="#/player/{i}/legacy">{e["v"]:.0f}</a>' if e else "-", not e or e["v"] < 0.5, "r big"),
-                     pts=cell(st[1], f"{st[1]:.1f}", not st[0]), ppg=cell(round(st[1] / st[0], 3) if st[0] else 0, f"{st[1] / st[0]:.1f}" if st[0] else "-", not st[0]),
-                     war=cell(st[3], f"{st[3]:+.2f}", not fs_), paa=cell(st[4], f"{st[4]:+.1f}", not fs_), paas=cell(round(st[4] / fs_, 2) if fs_ else 0, f"{st[4] / fs_:+.1f}" if fs_ else "-", not fs_),
-                     wpa=cell(round(wpa, 5), f"{wpa:+.2f}", not fs_), cpa=cell(round(cpa, 6), f"{cpa * 100:+.1f}%", not fs_ or abs(cpa) < 5e-7),
-                     rec=cell(rkey, f"{wn}-{ls}", not (wn + ls)), st=ct(st[0]), gmvp=ct(MC_[2][i]), wmvp=ct(MC_[0][i]), n1=ct(T_.get("n1", 0)), hi=pt(hi_),
-                     tot=pt(st[7]), ben=pt(st[8]), lob=pt(st[10]), dr=cell(-pick, f"{dd[0]}.{dd[1]:02d}" if dd else "-", not dd), wr=ct(d["wr"]))
-            nm_ = d["n"]
-            return (f'<tr data-id="{i}" data-q="{q}" data-pos="{d["p"]}" data-own="{1 if d["o"] else 0}">'
-                    f'<td data-v="{E(nm_.lower())}"><a class="pn" href="player/{i}.html"><b>{E(nm_.rsplit(" ", 1)[0] + " ") if " " in nm_ else ""}<span class="nw">{E(nm_.rsplit(" ", 1)[-1])}{f'<i class="nfl N{d["t"]} pnl" aria-hidden="true"></i>' if d["t"] in NFL_NICK else ""}</span></b></a>'
-                    f'<small class="psub">{E(d["pd"].replace(", ", "/"))}, {E(s_.TN(d["o"])) if d["o"] else "free agent"}</small></td>' + "".join(C[k] for _, k, _ in PCOL) + "</tr>")
-        prow = "".join(prow_(i, d) for i, d in plist)
-        thead = '<th class="sortable" data-k="0" data-t="s" tabindex="0" role="button">Player</th>' + "".join(
-            f'<th class="r sortable"{" aria-sort=descending" if k == "legacy" else ""} data-k="{n}" data-c="{k}" data-t="n" tabindex="0" role="button">{f'<span class="tip" tabindex="0" data-tip="{E(tp_)}">{h}</span>' if tp_ else h}</th>'
-            for n, (h, k, tp_) in enumerate(PCOL, 1))
-        filt = ('<div class="pfilt"><div class="chips">' + "".join(f'<a href="#" class="pf{" nx" if p_ == "All" else ""}" data-pos="{p_}">{p_}</a>' for p_ in ["All", "QB", "RB", "WR", "TE", "K", "DEF"]) + '</div>'
+            C = dict(pts=cell_(st[1], f"{st[1]:.1f}", not st[0], "r big"), ppg=cell_(round(st[1] / st[0], 3) if st[0] else 0, f"{st[1] / st[0]:.1f}" if st[0] else "-", not st[0]),
+                     rk=cell_(-PR_.get(i, 999), f'{d["p"]}{PR_.get(i)}', i not in PR_),
+                     war=cell_(st[3], f"{st[3]:+.2f}", not fs_), paa=cell_(st[4], f"{st[4]:+.1f}", not fs_), paas=cell_(round(st[4] / fs_, 2) if fs_ else 0, f"{st[4] / fs_:+.1f}" if fs_ else "-", not fs_),
+                     st=ct_(st[0]), hi=pt_(hi_), dr=cell_(-pick, f"{dd[0]}.{dd[1]:02d}" if dd else "-", not dd), pg=cell_(pv["gap"] if pv else -99, f'{pv["gap"]:+.2f}' if pv else "-", not pv),
+                     tot=pt_(st[7]), ben=pt_(st[8]), lob=pt_(st[10]), wr=ct_(d["wr"]))
+            return prow_(i, d["n"], d["p"], d["pd"], d["t"], s_.TN(d["o"]) if d["o"] else "free agent", 1 if d["o"] else 0, C, SCOL).replace('data-q="', f'data-q="{E((s_.M[d["o"]] if d["o"] else "").lower())} {E(d["tf"].lower())} ', 1)
+        def arow_(e):
+            i = e["id"]; d = PD.get(i); T_ = e["T"]; w_, l_ = int(T_.get("w", 0)), int(T_.get("l", 0)); wp_ = w_ / (w_ + l_) if w_ + l_ else 0; n_ = int(T_.get("st", 0))
+            rkey = round(wp_ + (1 if wp_ >= 0.5 else -1) * (w_ + l_) * 1e-4, 6)   # win %, then more starts = better at .500 or above, worse below
+            wpa, cpa = T_.get("wpa", 0.0), T_.get("cpa", 0.0); ch_ = sum(1 for x in e["won"] if x == "Champion")
+            mg_ = ", ".join(dict.fromkeys(s_.M[x[1]] for y_ in sorted(d["sea"]) for x in (d["sea"][y_] or {"w": []})["w"] if x[1] in s_.M)) if d else ""          # everyone who has had him
+            C = dict(legacy=cell_(round(e["v"], 3), f'<a href="#/player/{i}/legacy">{e["v"]:.0f}</a>', cls="r big"), lrk=cell_(-e["pk"], f'{e["p"]}{e["pk"]}'),
+                     ti=ct_(ch_), aw=ct_(len(e["won"]) - ch_), ru=ct_(e["ru"]), wmvp=ct_(int(T_.get("m", 0))), gmvp=ct_(int(T_.get("g", 0))), n1=ct_(int(T_.get("n1", 0))),
+                     rec=cell_(rkey, f"{w_}-{l_}", not (w_ + l_)), wpa=cell_(round(wpa, 5), f"{wpa:+.2f}", not n_), cpa=cell_(round(cpa, 6), f"{cpa * 100:+.1f}%", not n_ or abs(cpa) < 5e-7),
+                     ps=ct_(int(T_.get("po", 0))), pw=ct_(int(T_.get("pw", 0))), sn=ct_(len(e["y"])))
+            return prow_(i, d["n"] if d else e["n"], e["p"], d["pd"] if d else e["p"], d["t"] if d else "", mg_, 1, C, ACOL)
+        def ptab_(COL, body_):
+            hd_ = '<th class="sortable" data-k="0" data-t="s" tabindex="0" role="button">Player</th>' + "".join(
+                f'<th class="r sortable"{" aria-sort=descending" if n == 1 else ""} data-k="{n}" data-c="{k}" data-t="n" tabindex="0" role="button">{f'<span class="tip" tabindex="0" data-tip="{E(tp_)}">{h}</span>' if tp_ else h}</th>'
+                for n, (h, k, tp_) in enumerate(COL, 1))
+            return f'<div class="scroll"><table class="ptable"><thead><tr>{hd_}</tr></thead><tbody>{body_}</tbody></table></div>'
+        srows_ = "".join(srow_(i, d) for i, d in plist); arows_ = "".join(arow_(e) for e in s_._legacy if e["v"] >= 0.5)
+        chips_ = '<div class="chips">' + "".join(f'<a href="#" class="pf{" nx" if p_ == "All" else ""}" data-pos="{p_}">{p_}</a>' for p_ in ["All", "QB", "RB", "WR", "TE", "K", "DEF"]) + '</div>'
+        filt = (f'<div class="pfilt">{chips_}'
                 '<select autocomplete="off" class="pown" aria-label="Roster status"><option value="all">Everyone</option><option value="1">On a roster</option><option value="0">Free agents</option></select></div>')
         wkd_ = s_.wk_done()
         P["players.html"] = page(f"Players, Super League {yr}", s_.head("Players", "Everyone who has been on a Super League roster this season.") +
-                                 f'<main class="wrap"><section class="pbar-top"><div class="rtog chips pmode" role="group" aria-label="View"><button type="button" data-m="season" aria-pressed="true">Season</button><button type="button" data-m="week" aria-pressed="false">By week</button></div></section>'
+                                 f'<main class="wrap"><section class="pbar-top"><div class="rtog chips pmode" role="group" aria-label="View"><button type="button" data-m="season" aria-pressed="true">{yr}</button><button type="button" data-m="all" aria-pressed="false">All-time</button><button type="button" data-m="week" aria-pressed="false">By week</button></div></section>'
                                  f'<section class="pm-season"><input class="psearch" type="search" placeholder="Search players, positions, NFL or fantasy teams" aria-label="Search players">'
-                                 f'{filt}<div class="scroll"><table class="ptable"><thead><tr>{thead}</tr></thead><tbody>{prow}</tbody></table></div>'
-                                 f'</section>'
+                                 f'{filt}{ptab_(SCOL, srows_)}</section>'
+                                 f'<section class="pm-all" hidden><input class="psearch" type="search" placeholder="Search players, positions, NFL teams or managers" aria-label="Search players, all time">'
+                                 f'<div class="pfilt">{chips_}</div>{ptab_(ACOL, arows_)}</section>'
                                  f'<section class="pm-week" hidden><div class="wkctl"><select autocomplete="off" class="wk-w" aria-label="Week">{"".join(f'<option value="{w}"{" selected" if w == wkd_[-1] else ""}>{E(s_.wlab(w))}</option>' for w in reversed(wkd_))}</select>'
                                  f'<select autocomplete="off" class="wk-s" aria-label="Status"><option value="all">Everyone</option><option value="2">Started</option><option value="1">Bench</option><option value="3">IR</option><option value="0">Free agents</option></select>'
                                  f'<div class="chips wk-p">' + "".join(f'<a href="#" class="pf{" nx" if p_ == "All" else ""}" data-pos="{p_}">{p_}</a>' for p_ in ["All", "QB", "RB", "WR", "TE", "K", "DEF"]) + '</div></div>'
@@ -6221,14 +6223,13 @@ class Site:
         # ---- moves (waivers, free agents, commissioner)
         mrows = []
         for t in sorted(s.tx, key=lambda t: t["w"]):
-            if t["type"] == "trade" or r not in t["rosters"] or t["status"] != "complete": continue
+            if t["type"] in ("trade", "veto") or r not in t["rosters"] or t["status"] != "complete": continue
             ad = [nm(i) for i, x in t["adds"] if x == r]; dr = [nm(i) for i, x in t["drops"] if x == r]
             if not ad and not dr: continue
-            kind = ("Vetoed trade undone by the commissioner" if id(t) in s_.veto_tx() else
-                    {"waiver": "Waiver claim", "free_agent": "Free agent", "commissioner": "Commissioner move"}.get(t["type"], t["type"]))
+            kind = {"waiver": "Waiver claim", "free_agent": "Free agent", "commissioner": "Commissioner move"}.get(t["type"], t["type"])
             mrows.append(f'<tr><td class="c">{t["w"]}</td><td class="pos">{E(", ".join(ad)) or "<span class=muted>none</span>"}</td><td class="neg">{E(", ".join(dr)) or "<span class=muted>none</span>"}</td><td class="muted">{kind}</td></tr>')
         moves_t = (f'<div class="scroll"><table><thead><tr><th class="c">Wk</th><th>Added</th><th>Dropped</th><th>How</th></tr></thead><tbody>{"".join(reversed(mrows))}</tbody></table></div>'
-                   f'<p class="note">{len(mrows)} moves, newest first. Commissioner moves (like undoing a vetoed trade) are listed for the record but never count as a pickup or a cut. Trades are listed above.</p>') if mrows else '<p class="muted">No waiver or free-agent moves yet.</p>'
+                   f'<p class="note">{len(mrows)} moves, newest first. Trades are listed above.</p>') if mrows else '<p class="muted">No waiver or free-agent moves yet.</p>'
         # ---- team records
         aw_ = list(s.weeks) + [g["w"] for g in s_.pxg[r] if g["w"] in s.W and r in s.W[g["w"]]]          # the season's records count every game it played
         hi_ = max(cres, key=lambda x: x["me"]); lo_ = min(cres, key=lambda x: x["me"])
@@ -7149,7 +7150,7 @@ class Site:
         s = s_.s; ET = ZoneInfo("America/New_York"); E_ = E
         order = sorted(enumerate(s.tx), key=lambda kv: (kv[1].get("when") or "", kv[1]["w"], -kv[0]), reverse=True)
         from superleague import eff_week
-        seq = [x for _, x in sorted(enumerate(s.tx), key=lambda kv: (kv[1].get("when") or "", kv[1]["w"], -kv[0])) if x["status"] == "complete"]
+        seq = [x for _, x in sorted(enumerate(s.tx), key=lambda kv: (kv[1].get("when") or "", kv[1]["w"], -kv[0])) if x["status"] == "complete" and x["type"] != "veto"]
         pos_ = {id(x): n for n, x in enumerate(seq)}
         def until(x, i, r, side):       # first week after this move that the same team loses him again (side="drops") or gets him back (side="adds")
             for y in seq[pos_.get(id(x), len(seq)) + 1:]:
@@ -7182,7 +7183,7 @@ class Site:
             if cls == "zero": return '<span class="txg na" title="The move has not changed his best lineup yet">No change yet</span>'
             return (f'<span class="txg {cls}" title="Best lineup with this move minus without it, over {n} week{"s" if n != 1 else ""} since">'
                     f'<b>{pts:+.1f}</b><small>pts, {pts / s.ppw:+.2f} W</small></span>')
-        TYP = {"trade": "Trade", "waiver": "Waiver", "free_agent": "Free agent", "commissioner": "Commissioner"}
+        TYP = {"veto": "Vetoed trade", "trade": "Trade", "waiver": "Waiver", "free_agent": "Free agent", "commissioner": "Commissioner"}
         cards = []; lastw = None
         for k, x in order:
             if x["type"] == "commissioner" and not x["adds"] and not x["drops"]: continue
@@ -7192,13 +7193,18 @@ class Site:
             if x.get("when"):
                 dt = datetime.datetime.strptime(x["when"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc).astimezone(ET)
                 when = dt.strftime("%a %b %-d, %-I:%M %p")
-            kind = "trade" if x["type"] == "trade" else ("waiver" if x["type"] == "waiver" else "fa")
+            kind = x["type"] if x["type"] in ("trade", "veto") else ("waiver" if x["type"] == "waiver" else "fa")
             rs = sorted(set(x["rosters"]) | {r for _, r in x["adds"]} | {r for _, r in x["drops"]})
             if x["type"] == "trade":
                 vet = any(j.get("vetoed") for j in getattr(s, "trades_meta", []) if False)
                 body = '<div class="txsides">' + "".join(
                     f'<div class="txside"><div class="txt">{s_.logo(r, pre, "lgs", x["w"])}<a href="{s_.turl(r, pre)}"><b>{E_(s_.TN(r, x["w"]))}</b></a> gets{grade(x, r)}</div><ul>'
                     + "".join(prow(i, "+", since_add(x, i, r)) for i in sorted((i for i, rr in x["adds"] if rr == r), key=lambda i: (-pts_for(x, i, r), -sum(s.NP[w_].get(i, 0) for w_ in s.weeks)))) + '</ul></div>' for r in rs) + '</div>'
+                head = andj([E_(s_.M[r]) for r in rs])
+            elif x["type"] == "veto":
+                body = '<div class="txsides">' + "".join(
+                    f'<div class="txside"><div class="txt">{s_.logo(r, pre, "lgs", x["w"])}<a href="{s_.turl(r, pre)}"><b>{E_(s_.TN(r, x["w"]))}</b></a> would have got</div><ul>'
+                    + "".join(prow(i, "+", "") for i, rr in x["adds"] if rr == r) + '</ul></div>' for r in rs) + '</div>'
                 head = andj([E_(s_.M[r]) for r in rs])
             else:
                 r = rs[0] if rs else None
@@ -8206,14 +8212,7 @@ class Site:
             x0, x1 = px(q0) - 14, px(q1) + 14
             g += (f'<line x1="{x0:.1f}" x2="{x1:.1f}" y1="{Hd - 24}" y2="{Hd - 24}" stroke="var(--rule)" stroke-width="2"/>'
                   f'<text x="{(x0 + x1) / 2:.1f}" y="{Hd - 8}" text-anchor="middle" font-size="13" font-weight="700" letter-spacing=".06em" fill="var(--ink)">{dname}</text>')
-        if fut:          # projected rest of the week: gray dotted, from the latest real point
-            fx = [X[-1]] + [px(q) for q in QF]; fy = [Y[-1]] + [py(f[1]) for f in fut]
-            g += f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in zip(fx, fy))}" fill="none" stroke="#9AA3B2" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>'
-            for x, y, f in zip(fx[1:], fy[1:], fut):
-                tl_ = f[2].strftime("%-I:%M %p").replace(":00", ""); xa, xb = f[3]
-                card = sb(f'After the {tl_} game{"s" if f[4] > 1 else ""}, {f[2].strftime("%a %b %-d")} (projected)', xa, xb, f[1], True)
-                g += (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" class="zc" style="--zr:3.5px" fill="var(--paper)" stroke="#9AA3B2" stroke-width="1.5"/>'
-                      f'<circle class="wpd" cx="{x:.1f}" cy="{y:.1f}" r="22" fill="transparent" data-x="{x / Wd * 100:.2f}" data-y="{y / Hd * 100:.2f}" data-card="{E(card)}" tabindex="0" role="button"/>')
+        # the line stops at now: the games left would only draw it straight to 100% for whoever is favored
         g += f'<path d="{path}" fill="none" stroke="url(#{gid})" stroke-width="3.5" class="zl" style="--zw:3.5px" stroke-linecap="round"/>'
         dk = s_._dec.get((w, a, b))
         if dk is not None and (w in s_.s.G or (w, a, b) in getattr(s_, "_wend", {})):     # the moment it was over: ring it; the line then rides 100% to the end of the week
@@ -8325,7 +8324,7 @@ class Site:
                 f'<span class="wpstep"><button type="button" class="wps" data-d="-1" aria-label="Previous play or update">&#8249; Prev</button><button type="button" class="wps" data-d="1" aria-label="Next play or update">Next &#8250;</button></span></div>'
                 f'<div class="wpcard" data-def="{E(sbdef)}">{sbdef}</div><div class="gfv" data-g="wp"><svg viewBox="0 0 {Wd} {Hd}" width="100%" role="img" aria-label="Win probability by game time slot">{g}<line class="wpg" x1="0" x2="0" y1="{T_}" y2="{Hd - B_}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3" opacity="0" pointer-events="none"/></svg><p class="note wphint">Press and drag across either chart to see every play.</p>'
                 f'<div class="wplg"><span><i class="sw" style="background:{cA}"></i>{E(s_.M[a])} favored</span><span><i class="sw" style="background:{cB}"></i>{E(s_.M[b])} favored</span>'
-                f'{"<span><i class=swd></i>Projection</span>" if fut else ""}</div>{lows}</div>'
+                f'</div>{lows}</div>'
                 f'<div class="gfv" data-g="gf" hidden>{fh}<svg viewBox="0 0 {Wd} {Hd}" width="100%" role="img" aria-label="Points by game time slot">{h2}<line class="wpg" x1="0" x2="0" y1="{T_}" y2="{Hd - B_}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3" opacity="0" pointer-events="none"/></svg>'
                 f'<p class="note" style="margin:4px 0 0">Points so far, play by play. Drag across it or tap a dot.</p></div>{pbp_tbl}</div></section>')
 
@@ -8415,7 +8414,7 @@ class Site:
         a0 = min(ks); a1 = (_dt.datetime.strptime(max(ks), "%Y-%m-%dT%H:%MZ") + _dt.timedelta(hours=5)).strftime("%Y-%m-%dT%H:%MZ")
         on_ = {i for i, _ in s.W[w][r]["S"] + s.W[w][r]["B"]}; out = {}
         for x in s.tx:
-            if x["status"] == "complete" and x["type"] != "trade" and x.get("when") and a0 <= x["when"] <= a1:     # a trade waits for the week's games to end, so it never lands mid-week
+            if x["status"] == "complete" and x["type"] not in ("trade", "veto") and x.get("when") and a0 <= x["when"] <= a1:     # a trade waits for the week's games to end, so it never lands mid-week
                 for i, rr in x["drops"]:
                     if rr == r and i in on_: out[i] = "Dropped"
         return out
@@ -8632,13 +8631,16 @@ class Site:
         for t in [t for _, t in sorted(enumerate(s.tx), key=lambda kv: (kv[1]["w"], -kv[0]))]:
             if t["status"] != "complete": continue
             kind = {"waiver": "Waiver", "free_agent": "Free agent", "commissioner": "Commissioner", "trade": "Trade"}.get(t["type"], t["type"])
-            if t["type"] == "commissioner" and id(t) in s_.veto_tx(): kind = "Veto undone"
             when = ""
             if t.get("when"):
                 from zoneinfo import ZoneInfo as _Z
                 dt_ = datetime.datetime.strptime(t["when"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc).astimezone(_Z("America/New_York"))
                 when = dt_.strftime("%a %b %-d, %-I:%M %p")
             NP_ = lambda ids: [[j, s.nm(j)] for j in ids]
+            if t["type"] == "veto":          # one line, no sign: it never moved him
+                frm = {j: r for j, r in t["drops"]}
+                for i, r in t["adds"]: tx[i].append([t["w"], r, "v", "Vetoed trade", when, frm.get(i, 0), NP_([j for j, rr in t["adds"] if rr == r and j != i]), NP_([j for j, rr in t["drops"] if rr == r])])
+                continue
             if t["type"] == "trade" and kind == "Trade":
                 frm = {j: r for j, r in t["drops"]}; to_ = {j: r for j, r in t["adds"]}
                 pf_ = lambda j, rr, w0=t["w"]: sum(p for w_ in s.weeks if w_ >= w0 for jj, p in s.W[w_].get(rr, {}).get("S", []) if jj == j)
@@ -8698,6 +8700,7 @@ class Site:
                         r_on, started = r, 1
                         if i in lv["played"]: pts = round(lv["played"][i], 2); fin = 0 if i in lv.get("inprog", ()) else 1
                 if not r_on: r_on = owner.get(i, 0)
+                if not r_on: r_on = next((r for r in s.R if i in (s_.TEAM.get((LW, r)) or {}).get("all", ())), 0)          # cut after his game started: Sleeper keeps him on that team for the week
                 t_ = s_.team_at(LW, i)
                 LVd_ = s.LIVE or {}; ko_ = t_ in LVd_.get("done", ()) or t_ in (LVd_.get("prog") or {})      # his NFL game has kicked off: the lineup spot is locked
                 if r_on and LW > s.L["regular_season_weeks"] and (LW, r_on) not in s_.game_of:      # his team has no game (a bye): his points show, nothing counts
@@ -9433,6 +9436,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if(window.SLgo) SLgo(hit);
     setTimeout(function(){ try{ yearLinks(hit); }catch(e){}  },90);      // after the page has drawn its text
     if(!hit._wk){ var pid_=hit.getAttribute('data-p')||''; if(pid_==='standings'||pid_==='teams'||pid_.indexOf('team/')===0){ hit._wk=1; try{ wikiPage(hit); }catch(e){} } }
+    if(p[0]==='players'){ var pv_={'all-time':'all',week:'week'}[p[1]]||'season', pb_=hit.querySelector('.pmode button[data-m='+pv_+']'); if(pb_&&pb_.getAttribute('aria-pressed')!=='true') pb_.click(); if(pv_!=='season') p[1]=''; }      // /players is this season, /players/all-time and /players/week the other two
     if(p[0]==='players'&&p[1]){ var sec=hit.querySelector('.psearch').closest('section');
       sec.querySelector('.psearch').value=''; sec.querySelector('.pown').value='all';
       [].forEach.call(sec.querySelectorAll('.pf'),function(x){x.classList.toggle('nx',x.getAttribute('data-pos')===p[1]);}); pfilter(sec);
@@ -9605,7 +9609,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var lab = k==='Trade' ? (add?'Traded For':'Traded Away')
             : k==='Waiver' ? (add?'Waiver Claim':'Dropped')
             : k==='Free agent' ? (add?'Free Agent Add':'Dropped')
-            : k==='Veto undone' ? (add?'Returned (Trade Vetoed)':'Removed (Trade Vetoed)')
+            : k==='Vetoed trade' ? 'Vetoed trade'
             : (add?'Commissioner Add':'Commissioner Removal');
     return '<span class="'+(add?'pos':'neg')+'">'+lab+'</span>';
   }
@@ -9684,11 +9688,11 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         var chip, cls, main, sub='';
         if(K==='Draft'){ chip='Draft'; cls='dr'; main='Drafted by '+tnm(r)+', pick '+esc(t[4]);
           }
-        else if(K==='Trade'){ chip='Trade'; cls='tr'; main='Traded to '+tnm(r)+' from '+tnm(t[5]);
+        else if(K==='Trade'||K==='Vetoed trade'){ var vt_=K!=='Trade'; chip=K; cls=vt_?'vt':'tr'; main=(vt_?'Trade to ':'Traded to ')+tnm(r)+' from '+tnm(t[5])+(vt_?' vetoed':'');
           sub=((t[6]||[]).length?'<div class="mvd"><span>With</span>'+plist(t[6])+'</div>':'')+((t[7]||[]).length?'<div class="mvd"><span>For</span>'+plist(t[7])+'</div>':''); }
-        else if(!add){ chip='Dropped'; cls='dp'; main='Dropped by '+tnm(r)+(K==='Veto undone'?' when a trade was vetoed':'');
+        else if(!add){ chip='Dropped'; cls='dp'; main='Dropped by '+tnm(r);
           if((t[6]||[]).length) sub='<div class="mvd"><span>Added</span>'+plist(t[6])+'</div>'; }
-        else { chip=K==='Waiver'?'Waiver claim':(K==='Free agent'?'Free agent':(K==='Veto undone'?'Trade vetoed':'Commissioner')); cls=K==='Waiver'?'wv':'fa';
+        else { chip=K==='Waiver'?'Waiver claim':(K==='Free agent'?'Free agent':'Commissioner'); cls=K==='Waiver'?'wv':'fa';
           main=(K==='Waiver'?'Claimed off waivers by ':(K==='Free agent'?'Picked up by ':'Returned to '))+tnm(r);
           if((t[6]||[]).length) sub='<div class="mvd"><span>Dropped</span>'+plist(t[6])+'</div>'; }
         items.push('<li class="mvx '+cls+'"><div class="mvh"><span class="mvc">'+chip+'</span><span class="mvw">'+(t[0]?wkl(t[0]):'Preseason')+', '+y+'</span>'+(t[4]&&K!=='Draft'?'<time>'+esc(t[4])+'</time>':'')+'</div><div class="mvm">'+main+'</div>'+sub+stint+'</li>');
@@ -10422,7 +10426,6 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var CH_=[], cur_=null, TT_={};
     ys.forEach(function(y){ if(Y&&y!==Y) return; var S_=d.sea[y]||{}, ys0_=CH_.length;
       (S_.x||[]).forEach(function(t){ var r_=t[1]; if(!r_) return;
-        if(t[3]==='Veto undone'&&t[2]==='+'&&cur_&&!cur_.g&&CH_.length>1&&CH_[CH_.length-2].r===r_){ CH_.pop(); cur_=CH_[CH_.length-1]; return; }
         if(!(t[2]==='+'||t[3]==='Draft'||t[3]==='Trade')) return;
         if(!cur_||cur_.r!==r_){ cur_={r:r_,ys:[y],g:0,wk:0,st:0,w:0,l:0,pts:0,w0:+y*100+(t[0]||0)}; CH_.push(cur_); } else if(cur_.ys.indexOf(y)<0) cur_.ys.push(y); });
       (S_.w||[]).forEach(function(q){ if(!q[1]) return; var k_=+y*100+q[0], c_=null;
@@ -10500,7 +10503,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       else if(stO.length===1&&(rsO.length>1||DR.length===0||dT[0]!==stO[0])) out_.push(He+' has only ever started for '+who_(stO[0])+'.');
       else if(stO.length>1){ var tS=stO.slice().sort(function(a,b){ return ST[b]-ST[a]; }); out_.push(He+' has started for '+num(stO.length)+' teams, '+lst(stO.map(who_))+(ST[tS[0]]>ST[tS[1]]?', most often for '+who_(tS[0])+' ('+ST[tS[0]]+' starts)':'')+'.'); }
       // where he is now
-      var last_=X0.length?X0[X0.length-1]:null;
+      var XR_=X0.filter(function(e){ return e[1][2]!=='v'; }), last_=XR_.length?XR_[XR_.length-1]:null;
       if(d.o&&rsO.length===1&&String(rsO[0])===String(d.o)&&DR.length&&String(dT[dT.length-1])===String(d.o)&&!Y) out_[1]=out_[1].replace(/\.$/,' and has never left.');
       else if(!d.o&&rsO.length&&last_&&last_[1][2]==='-') out_.push(who_(last_[1][1])+' released '+him+' in Week '+last_[1][0]+(nS>1?', '+last_[0]:'')+'.');
       if(!rsO.length&&!X0.length) out_[1]=He+' has never been on a Super League roster'+(Y?' in '+Y:'')+'.';
@@ -10568,7 +10571,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if(adv){ var dt=document.createElement('details'); dt.className='wdd'; dt.innerHTML='<summary>Advanced stats</summary><div class="wddb"></div>'; adv.parentNode.insertBefore(dt,adv); dt.lastChild.appendChild(adv); }
   }
   function pfilter(sec){
-    var q=(sec.querySelector('.psearch').value||'').toLowerCase().trim(), pf=sec.querySelector('.pf.nx'), pos=pf?pf.getAttribute('data-pos'):'All', own=sec.querySelector('.pown').value;
+    var q=(sec.querySelector('.psearch').value||'').toLowerCase().trim(), pf=sec.querySelector('.pf.nx'), pos=pf?pf.getAttribute('data-pos'):'All', ow_=sec.querySelector('.pown'), own=ow_?ow_.value:'all';
     [].forEach.call(sec.querySelectorAll('.ptable tbody tr'),function(r){
       r.hidden=!!((q&&r.getAttribute('data-q').indexOf(q)<0)||(pos!=='All'&&r.getAttribute('data-pos')!==pos)||(own!=='all'&&r.getAttribute('data-own')!==own)); });
     prk_(sec.querySelector('.ptable'));
@@ -10612,7 +10615,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     [].forEach.call(tbl.tBodies[0].rows,function(r){ var c=r.cells[k], v=c.getAttribute('data-v');
       var na=c.hasAttribute('data-na')||(num&&!sgn&&parseFloat(v)===0); r.classList.toggle('nark',!!na); });
     if(!num) return; var tb=tbl.tBodies[0], na=[].filter.call(tb.rows,function(r){return r.classList.contains('nark');}); na.forEach(function(r){tb.appendChild(r);}); }
-  (function(){ var t=document.querySelector('.ptable'), th=t&&t.querySelector('th[aria-sort]'); if(th) pnark(t,+th.getAttribute('data-k'),th.getAttribute('data-t')==='n'); prk_(t); })();
+  [].forEach.call(document.querySelectorAll('.ptable'),function(t){ var th=t.querySelector('th[aria-sort]'); if(th) pnark(t,+th.getAttribute('data-k'),th.getAttribute('data-t')==='n'); prk_(t); });
   document.addEventListener('click',function(e){
     var f=e.target.closest&&e.target.closest('.pf'); if(f){ e.preventDefault(); [].forEach.call(f.parentNode.querySelectorAll('.pf'),function(x){x.classList.toggle('nx',x===f);}); pfilter(f.closest('section')); return; }
     var th=e.target.closest&&e.target.closest('.ptable th.sortable'); if(th) psort(th);
@@ -10847,7 +10850,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     document.addEventListener('click',function(e){
       var b=e.target.closest&&e.target.closest('.pmode button');
       if(b){ var m=b.getAttribute('data-m'), mn=b.closest('main'); [].forEach.call(b.parentNode.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-        mn.querySelector('.pm-season').hidden=(m!=='season'); var wk=mn.querySelector('.pm-week'); wk.hidden=(m!=='week'); if(m==='week') draw(wk); return; }
+        mn.querySelector('.pm-season').hidden=(m!=='season'); mn.querySelector('.pm-all').hidden=(m!=='all'); var pt_=mn.querySelector('.pm-'+m+' .ptable'); if(pt_) prk_(pt_); if(e.isTrusted) history.replaceState(null,'','/players'+({all:'/all-time',week:'/week'}[m]||'')); var wk=mn.querySelector('.pm-week'); wk.hidden=(m!=='week'); if(m==='week') draw(wk); return; }
       var c=e.target.closest&&e.target.closest('.wk-p a'); if(c){ e.preventDefault(); [].forEach.call(c.parentNode.querySelectorAll('a'),function(x){x.classList.toggle('nx',x===c);}); draw(c.closest('.pm-week')); return; }
       var th=e.target.closest&&e.target.closest('.wktab th.srt'); if(th){ var k=th.getAttribute('data-k'); if(state.k===k) state.d=-state.d; else { state.k=k; state.d=(k==='n'||k==='t'||k==='p')?1:-1; } draw(th.closest('.pm-week')); }
     });
@@ -10950,7 +10953,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   (function(){   // menu and search: every page in one panel, plus teams, players, NFL teams, stories and records
     var GR=[['This week',[['','Home'],['schedule','Schedule'],['playoffs','Playoffs']]],
             ['Standings and honors',[['standings','Standings'],['races','Awards'],['mvp','Weekly and Game MVPs'],['records','Records'],['excitement','Excitement']]],
-            ['Teams and players',[['teams','Teams'],['players','Players'],['legacy','All-time legacy'],['statlab','Stat Lab'],['nfl','NFL teams'],['h2h','Head to head']]],
+            ['Teams and players',[['teams','Teams'],['players','Players'],['players/all-time','Players, all time'],['legacy','All-time legacy'],['statlab','Stat Lab'],['nfl','NFL teams'],['h2h','Head to head']]],
             ['Front office',[['transactions','Transactions'],['trades','Trades'],['analyzer','Trade analyzer'],['draft','Draft']]]];
     var ov=document.createElement('div'); ov.className='nvo'; ov.hidden=true;
     ov.innerHTML='<div class="nvp" role="dialog" aria-modal="true" aria-label="Menu and search"><div class="nvh"><input type="search" placeholder="Search players, teams, pages, stories" aria-label="Search" autocomplete="off"><button type="button" class="nvx" aria-label="Close">&times;</button></div><div class="nvb"><div class="nvr" hidden></div><div class="nvgs"></div></div></div>';

@@ -149,6 +149,7 @@ def load(D):
             if l.startswith("ts="): LIVE["ts"] = l[3:].strip(); continue
             if l.startswith("np="): LIVE["np"] = {k: float(v) for k, v in (x.split("=") for x in l[3:].split(",") if x)}; continue
             if l.startswith("lp="): LIVE["lp"] = {k: float(v) for k, v in (x.split("=") for x in l[3:].split(",") if x)}; continue
+            if l.startswith("pl="): LIVE["pl"] = {int(x.split(":")[0]): [i for i in x.split(":")[1].split(",") if i] for x in l[3:].split(";") if ":" in x}; continue
             if l.startswith("prog="): LIVE["prog"] = {k: float(v) for k, v in (x.split("=") for x in l[5:].split(",") if x)}; continue
             r, mid, st = l.split("|"); LIVE["mid"][int(r)] = mid
             LIVE["lu"][int(r)] = [(a, float(b)) for a, b in (x.split("=") for x in st.split(",") if x)]
@@ -223,7 +224,7 @@ class Ctx:
         allsc = np.array([s.G[w]["scores"][r] for w in s.weeks for r in s.R])
         s.sigma = allsc.std(ddof=1)
         s.wpp = norm.pdf(0) / (s.sigma * math.sqrt(2)); s.ppw = 1 / s.wpp
-        s.trades = derive_trades(s)
+        s.tx = settle_vetoes(s.tx); s.trades = derive_trades(s)
         s.repl = replacement(s, s.last)
 
     def best(s, players):
@@ -293,15 +294,33 @@ def eff_week(s, t):
         return w if (kicks and wt < min(kicks)) else w + 1
     return w + 1 if wt > max(ko) + _dt.timedelta(hours=4) else w
 
+def settle_vetoes(tx):
+    """A vetoed trade is one thing: a trade that never happened. Sleeper logs it as a trade, a commissioner move that reverses it, and sometimes
+    a cut made to fit the new players and the commissioner putting him back. All of that becomes one entry, type "veto", that counts as no move at all."""
+    out = list(tx); same = lambda a, b: {tuple(x) for x in a} == {tuple(x) for x in b}
+    for c in [x for x in tx if x["type"] == "commissioner"]:
+        t = next((x for x in out if x["type"] == "trade" and x["status"] == "complete" and same(c["adds"], x["drops"]) and same(c["drops"], x["adds"])), None)
+        if not t: continue
+        out = [dict(x, type="veto") if x is t else x for x in out if x is not c]
+        for c2 in [x for x in out if x["type"] == "commissioner" and x.get("when") == c.get("when") and x["adds"] and not x["drops"]]:          # players cut in between and put back at the same time
+            for i, r in list(c2["adds"]):
+                k = next((n for n, x in enumerate(out) if x["type"] in ("free_agent", "waiver") and x["status"] == "complete" and (i, r) in {tuple(y) for y in x["drops"]}
+                          and (t.get("when") or "") <= (x.get("when") or "") <= (c.get("when") or "")), None)
+                if k is None: continue
+                out[k] = dict(out[k], drops=[y for y in out[k]["drops"] if tuple(y) != (i, r)]); n2 = next(n for n, x in enumerate(out) if x is c2)
+                c2 = out[n2] = dict(c2, adds=[y for y in c2["adds"] if tuple(y) != (i, r)])
+        out = [x for x in out if x["adds"] or x["drops"] or x["type"] not in ("free_agent", "waiver", "commissioner") or x["status"] != "complete"]
+    return out
+
 def derive_trades(s):
     """Completed trades, minus any later undone by a commissioner transaction that exactly inverts it."""
     # Sleeper lists each week newest first: flip so trades are numbered in the order they happened
-    trades = [t for _, t in sorted(enumerate(s.tx), key=lambda kv: (kv[1]["w"], -kv[0])) if t["type"] == "trade" and t["status"] == "complete"]
+    trades = [t for _, t in sorted(enumerate(s.tx), key=lambda kv: (kv[1]["w"], -kv[0])) if t["type"] in ("trade", "veto") and t["status"] == "complete"]
     comm = [t for t in s.tx if t["type"] == "commissioner"]
     out = []
     for t in trades:
         inv = {(i, r) for i, r in t["drops"]}; dr = {(i, r) for i, r in t["adds"]}
-        vetoed = any({(i, r) for i, r in c["adds"]} == inv and {(i, r) for i, r in c["drops"]} == dr for c in comm)
+        vetoed = t["type"] == "veto" or any({(i, r) for i, r in c["adds"]} == inv and {(i, r) for i, r in c["drops"]} == dr for c in comm)
         sides = {}
         for r in t["rosters"]:
             sides[r] = ([i for i, rr in t["adds"] if rr == r], [i for i, rr in t["drops"] if rr == r])
@@ -474,7 +493,7 @@ def doc_transactions(s):
     for w in sorted({t["w"] for t in s.tx}):
         o.append(f"**Week {w}**")
         for t in [t for t in s.tx if t["w"] == w]:
-            if t["type"] == "trade": continue
+            if t["type"] in ("trade", "veto"): continue
             for r in t["rosters"]:
                 a = [s.nm(i) for i, rr in t["adds"] if rr == r]; d_ = [s.nm(i) for i, rr in t["drops"] if rr == r]
                 tag = {"waiver": " (waiver)", "free_agent": "", "commissioner": " (commissioner)"}[t["type"]] + (" FAILED" if t["status"] != "complete" else "")
@@ -1028,7 +1047,7 @@ def apply_live(s, T, TEAM, proj):
     for x in rows(os.path.join(globals().get("DATA_DIR", "data"), "schedule.txt")):
         if x and x[0] == str(w):
             for t_ in (x[2], x[3]): KO[t_] = x[1]
-    for x in sorted([x for x in s.tx if x["w"] == w and x["status"] == "complete" and x["when"]], key=lambda x: x["when"]):
+    for x in sorted([x for x in s.tx if x["w"] == w and x["status"] == "complete" and x["type"] != "veto" and x["when"]], key=lambda x: x["when"]):
         frm = {i: r for i, r in x["drops"]}
         for i, to in x["adds"]:
             ko = KO.get(tm_of(i))
@@ -1036,7 +1055,12 @@ def apply_live(s, T, TEAM, proj):
             src = frm[i]
             if (w, to) in TEAM and i in TEAM[(w, to)]["all"]: TEAM[(w, to)]["all"] = [j for j in TEAM[(w, to)]["all"] if j != i]
             if (w, src) in TEAM and i not in TEAM[(w, src)]["all"]: TEAM[(w, src)]["all"] = TEAM[(w, src)]["all"] + [i]
-    # a player cut to free agency mid-week shows wherever Sleeper's API has him (off the roster), even if his game had kicked off
+    # a player cut mid-week: Sleeper's own list for the week decides. Cut after his game started, he stays on that team for the week (Mixon, Restrepo, Week 16);
+    # cut before it, Sleeper takes him off the week and so do we (Loveland, Week 16)
+    on_ = {i for (w_, _), t_ in TEAM.items() if w_ == w for i in t_["all"]}
+    for r, L_ in (LV.get("pl") or {}).items():
+        for i in L_:
+            if (w, r) in TEAM and i not in on_ and s.pos(i) and (tm_of(i) in LV["done"] or tm_of(i) in (LV.get("prog") or {})): TEAM[(w, r)]["all"] = TEAM[(w, r)]["all"] + [i]
     # the numbers everything lasting is built on (odds history, WPA, title odds): a spot that hasn't kicked off is assumed to go to the best player available,
     # so benching someone on Friday and putting him back on Saturday never moves them. Once a game kicks off, whoever is really in the spot counts, all the way back.
     for r, lu in LV["lu"].items():

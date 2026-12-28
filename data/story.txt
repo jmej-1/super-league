@@ -1,16 +1,20 @@
-title|Bijan Robinson misses Jesse's semifinal
-dek|The No. 2 pick in the draft started every game he played for Jesse in the regular season. A knee injury took him out of the biggest one, and Josh Allen built a lead without him.
-date|2026-12-27
-teams|2,5
-players|9509,4984,12501,7611,12481,8183,12490,6786,11632,1466,7588
-games|16:2:5
+title|Giants at Lions decides both semifinals
+dek|Jesse, Ben and Harrison have four players left between them, and all four play in the same game Monday night. Thomas has nobody left and has to watch it.
+date|2026-12-28
+teams|2,5,7,10
+players|12481,8131,11632,8148,5967,12527,13269,4034,4984
+games|16:2:5,16:7:10
 ---
-[p:9509] had never missed a game in his NFL career. That streak ends in the semifinal. He hurt his knee late in Atlanta's Week 15 win over Washington, didn't practice all week, and was ruled out on Christmas. The Falcons face Tampa Bay without him Sunday, and [t:2] has to finish off [t:5] without the player it drafted second overall.
+Fourteen weeks, a Wild Card round and a full Sunday have come down to one game. The Giants play the Lions in Detroit at 8:15 Monday night, and every starter still to play in the semifinals is in it. Both games are within ten points, and both leaders are the lower seed.
 
-Robinson has only ever been Jesse's. He went right after Jahmyr Gibbs in the draft and started all 13 games he played in the regular season, with a high of 34.3 in Week 3. Through Week 15 he was fifth among running backs with 240.6 points, 17.2 a game. His spot now belongs to [p:7611] and [p:12481], taken 79th and 39th, who averaged 12.5 and 10.5.
+[t:5] leads [t:2] 80.04 to 77.24. That took a comeback: Jesse was up 49.64 to 5.9 when Sunday began, and Ben outscored him 74.14 to 27.6 from there. What's left is three Giants. Jesse has [p:12481] and [p:8131], and Ben has [p:11632]. Jesse's two have to beat Ben's one by more than 2.8.
 
-What Jesse does have is a head start. [p:4984], his second-round pick and the top-scoring quarterback in the league at 23.4 a game, threw three touchdowns in Denver on Christmas for 26.14. He'd scored 32.54 the week before, when Jesse was on a bye and couldn't use it. [p:12501], signed as a free agent before Week 2, added 14.5, and Houston's defense had 9.0 on Christmas Eve.
+Jesse drafted both of his, Skattebo 39th and Likely 119th. Likely is second among tight ends in total points this season, but so many of them came on Jesse's bench that he won Benchwarmer of the Year. Nabers has seen more of the league. Zack took him 24th, Hamish traded for him in October and Ben traded for him in November. He averages 11.8 a game and had 18.4 in the Wild Card win. Jesse is {{wp:16:2:5~65.2}} to win.
 
-Ben has the numbers left. Eight of his starters hadn't played when Sunday began, to Jesse's six, and he drafted only one of the eight, [p:12490]. [p:8183] went undrafted, and Ben claimed him after Week 2. He's fourth among quarterbacks in total points this season. [p:11632], [p:1466] and [p:7588] all came from Hamish in November in the trade that cost Ben [p:6786], his first-round pick. Ben is 3-2 since that deal, including the Wild Card win over Zack.
+The other game needs less math. [t:10] is finished at 113.9, [t:7] has 104.6, and Harrison's last player is [p:8148]. He needs 9.4 points, a number Williams has reached in eight of his 14 games.
 
-He'll need more than he's had against Jesse so far. They met twice in the regular season, and it was 143.0 to 56.06 in Week 5 and 116.24 to 80.28 in Week 14. Jesse took a 49.64 to 5.9 lead into Sunday and is {{wp:16:2:5~80.0}} to win. If he gets to the championship, the next question is whether Robinson can join him.
+It was nearly over by Sunday afternoon. Thomas led 110.2 to 45.5 once the early games ended. Then Titans at Raiders gave Harrison 51.94 points from three starters: [p:12527] had 22.7, [p:5967] had 18.0 and [p:13269] had 11.24. [p:4034] could have finished the job and had 7.2, his lowest score of the season.
+
+Harrison has started Williams only four times all year. One of the weeks he didn't was Week 14, when Williams scored 28.5 on the bench and Harrison lost by 7.68, to Thomas. This time he's in the lineup, and Harrison is {{wp:16:7:10~63.5}} to win.
+
+The three consolation games run through Detroit too, but the team that's behind in each one is out of players. The two semifinal winners play for the title in Week 17, and the losers play for third.
