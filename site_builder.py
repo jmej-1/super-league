@@ -5930,10 +5930,10 @@ class Site:
         P["money.html"] = page(f"Money, Super League", s_.head("Money", f"${BUYIN_} buy-in a season, winner takes all. Every manager's all-time ledger.") + f'<main class="wrap">{s_.money_page(pre)}</main>{s_.footer(pre)}', pre, "about")
         import legacy as LG_
         s_._lgPD = s_.players_data(); s_._legacy = LG_.compute(s_, s_._lgPD)
-        P["legacy.html"] = page("All-time legacy, Super League", s_.head("All-time legacy", "Every player in Super League history, ranked by everything he has done in it.") + "<style>" + LG_.CSS + "</style>" + LG_.page(s_, s_._legacy, pre, E) + s_.footer(pre), pre, "players")
+        P["legacy.html"] = page("All-time legacy, Super League", s_.head("All-time legacy", "") + "<style>" + LG_.CSS + "</style>" + LG_.page(s_, s_._legacy, pre, E) + s_.footer(pre), pre, "players")
         s_._lgm = LG_.managers(s_)
         for k_, (t4_, b4_) in s_.rivalry_pages(pre).items(): P[f"rivalry/{k_}.html"] = page(f"{t4_}, Super League", b4_ + s_.footer(pre), pre, "h2h")
-        P["legacy-managers.html"] = page("All-time legacy, managers, Super League", s_.head("All-time legacy", "Every manager in Super League history, ranked by everything he has done in it.") + LG_.mpage(s_, s_._lgm, pre, E) + s_.footer(pre), pre, "teams")
+        P["legacy-managers.html"] = page("All-time legacy, managers, Super League", s_.head("All-time legacy", "") + LG_.mpage(s_, s_._lgm, pre, E) + s_.footer(pre), pre, "teams")
         P["about.html"] = page(f"League info, Super League {yr}", s_.head("League info", "") + f'<main class="wrap">{s_.about_page(pre)}</main>{s_.footer(pre)}', pre, "about")
         P["glossary.html"] = page(f"Glossary, Super League {yr}", s_.head("What the stats mean", "") + f'<main class="wrap">{s_.glossary_page(pre)}</main>{s_.footer(pre)}', pre, "glossary")
         mvh_, mvb_ = s_.mvp_page(pre)
@@ -10233,7 +10233,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if(mG.length) cs+='<a class="lgtr m" href="#/mvp">'+STAR+(mG.length>1?'<span class="n">'+mG.length+'x</span>':'')+'<b>Game MVP</b><small>'+mG.map(function(x){ return 'Week '+x[1]+(yrs.length>1?' '+x[0]:''); }).join(', ')+'</small></a>';
     RU.forEach(function(x){ var nm=x[1]==='All-Super League 2nd team'?'All-Super League 2nd Team':x[1]==='Runner-up'?'Runner-up':(x[1]==='MVP'?'Most Valuable Player voting':AN(x[1]))+', '+ord_(x[2]); cs+='<a class="lgtr '+(x[2]>3?'v':x[2]===3?'b':'s')+'" href="'+(x[1]==='Runner-up'?'#/playoffs':x[1]==='All-Super League 2nd team'?'#/award/all-super-league-teams':AH(x[1]))+'">'+TRO+'<b>'+esc(nm)+'</b><small>'+esc(String(x[0]))+'</small></a>'; });
     DB.forEach(function(x){ cs+='<a class="lgtr d" href="'+AH(x[1])+'">'+TRO+'<b>'+esc(x[1])+'</b><small>'+esc(String(x[0]))+'</small></a>'; });
-    h+='<section><h2>Trophy case</h2>'+(cs?'<div class="lgcase">'+cs+'</div>':'<p class="lgempty">Nothing on the shelf yet.</p>')+'</section>';
+    h+='<section><h2>Trophy case</h2>'+(cs?'<div class="lgcase">'+cs+'</div>':'<p class="lgempty">None</p>')+'</section>';
     // greatest games
     var top=G.slice().sort(function(a,b){ return (b[1][3]||0)-(a[1][3]||0); }).slice(0,3);
     h+='<section><h2>Greatest games</h2>'+(top.length?'<div class="lggr">'+top.map(function(g,k){ var y=g[0], x=g[1], S=g[2], rl=(PR_[x[0]]||{})[x[1]], wm=isMv(S.m,x), gm=isMv(S.g,x);
@@ -10241,7 +10241,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         var ch_=[res?(x[6]===1?'Won':'Lost'):'', x[11]?d.p+String(x[11]).replace('T-','T')+' that week':'', x[9]!=null?(x[9]>=0?'+':'')+x[9].toFixed(2)+' WAR':'', wm?'Weekly MVP':gm?'Game MVP':''].filter(Boolean);
         return '<div class="lgcd"><span class="rk">'+(k+1)+'</span><div class="v">'+fpt(x[3])+'<small>pts</small></div>'
           +'<div class="w">'+(x[4]?glink(x[0],x[1],x[4],'Week '+x[0]+(yrs.length>1?', '+y:'')+(rl?', '+esc(rl):'')):'Week '+x[0])+'</div>'+MU(x[1],x[4],x[0])
-          +'<div class="chips_">'+ch_.map(function(c){ return '<span>'+c+'</span>'; }).join('')+'</div></div>'; }).join('')+'</div>':'<p class="lgempty">No starts yet.</p>')+'</section>';
+          +'<div class="chips_">'+ch_.map(function(c){ return '<span>'+c+'</span>'; }).join('')+'</div></div>'; }).join('')+'</div>':'<p class="lgempty">None</p>')+'</section>';
     // standout plays: the same three-card row, sorted four ways
     var PL=(window.PLG||{})[id]||[];
     var card=function(p,k,mode){ var big=mode==='pts'?(p[6]>=0?'+':'')+fpt(p[6])+'<small>pts</small>':mode==='cpa'?'+'+(p[5]*100).toFixed(2)+'%<small>title odds</small>':(p[4]>=0?'+':'')+(p[4]*100).toFixed(1)+'%<small>win chance</small>';
@@ -10253,7 +10253,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     MODES.forEach(function(M,n){ var L=PL.filter(M[3]).sort(M[2]).slice(0,3); if(!L.length) return;
       tabs+='<button type="button" class="lgtab" data-m="'+M[0]+'" aria-pressed="'+(tabs?'false':'true')+'">'+M[1]+'</button>';
       grids+='<div class="lggr" data-m="'+M[0]+'"'+(grids?' hidden':'')+'>'+L.map(function(p,k){ return card(p,k,M[0]); }).join('')+'</div>'; });
-    h+='<section><h2>Biggest plays</h2>'+(grids?'<div class="lgtabs">'+tabs+'</div>'+grids:'<p class="lgempty">No play has swung one of his games yet.</p>')+'</section>';
+    h+='<section><h2>Biggest plays</h2>'+(grids?'<div class="lgtabs">'+tabs+'</div>'+grids:'<p class="lgempty">None</p>')+'</section>';
     // every start on one line, worst to best: each tick a game, the two ends his low and his high, the diamond his average
     var rangeRow=function(lab,L,fmt,when,inv){ if(L.length<2) return '';      // L: [[value, row]]; inv: lower is better (a rank)
       var vs=L.map(function(e){ return e[0]; }), mn=Math.min.apply(null,vs), mx=Math.max.apply(null,vs), sp=(mx-mn)||1, av=vs.reduce(function(a,b){ return a+b; },0)/vs.length;

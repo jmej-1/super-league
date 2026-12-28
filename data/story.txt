@@ -5,7 +5,7 @@ teams|2,5,7,10
 players|12481,11655,8131,11632,8148,5967,12527,13269,4034,4984
 games|16:2:5,16:7:10
 ---
-At 2:01 Monday morning, with one game left in the semifinals, [t:2] dropped [p:12534] and picked up [p:11655]. Tracy backs up [p:12481] for the Giants, and Skattebo is one of the two players Jesse has left.
+At 2:01 Monday morning, with one game left in the semifinals, [t:2] picked up [p:11655] and dropped [p:12534]. Tracy backs up [p:12481] for the Giants, and Skattebo is one of the two players Jesse has left.
 
 The Giants play the Lions in Detroit at 8:15 Monday night, and every starter still to play in the semifinals is in that game. Both matchups are within ten points, and both leaders are the lower seed.
 
