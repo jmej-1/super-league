@@ -612,12 +612,10 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .lft summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.lft summary::-webkit-details-marker{display:none}.lft summary .pl{background:#DFE5EF}.lft summary .slot{background:#DFE5EF;color:#4A5875;align-content:center;gap:5px;font-size:14px;line-height:1.05;text-align:center}.lft summary .slot::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.75px 1.75px 0;opacity:.75;transform:translateY(-2px) rotate(45deg);transition:transform .2s}.lft[open] summary .slot::after{transform:translateY(1px) rotate(225deg)}@media(hover:hover){.lft summary:hover .pl,.lft summary:hover .slot{background:#D6DEEA}}
 .lrg{position:relative;flex:none;width:46px;height:46px}.lrg svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}.lrg circle{fill:none;stroke:#BFC9D9;stroke-width:7}.lrg .lv{stroke:#0B1A38}.lrg b{position:absolute;inset:0;display:grid;place-items:center;font:800 16px/1 var(--disp);font-variant-numeric:tabular-nums}
 .lfd{background:#EDF0F5;border-bottom:1px solid var(--rule);padding:5px 0}.lfd .ln{border:0}.lfd .slot{background:none;color:var(--mute);font-size:13px;font-weight:700;line-height:1.05;text-align:center}.lfd .slot.on{color:#8A6A08}.lfd .cka,.lfd .ckb{padding:3px 6px;align-items:center;align-content:center;min-height:34px;box-sizing:border-box}.lfd small{font-size:12px;color:var(--mute)}.lft[open] .lfd{animation:lfd .18s ease-out}@keyframes lfd{from{opacity:0;transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.lft[open] .lfd{animation:none}}
-.cka,.ckb{display:flex;flex-wrap:wrap;gap:4px;min-width:0;--sz:clamp(38px,11.2vw,50px)}.cka{justify-content:flex-end}
+.cka,.ckb{display:flex;flex-wrap:wrap;gap:5px 4px;min-width:0;--sz:clamp(38px,11.2vw,50px)}.cka{flex-direction:row-reverse}.cka s,.ckb s{display:none}@media(max-width:700px){.cka s,.ckb s{display:block;flex:0 0 100%;height:0}}
 .jk{flex:none;display:flex;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
-.jk>i{flex:none;position:relative;width:var(--sz);height:var(--sz);border-radius:50%;display:grid;place-items:center;overflow:hidden;font-style:normal;transition:transform .15s;background:repeating-conic-gradient(var(--paper) 0 2.5%,transparent 2.5% 25%),conic-gradient(#0B1A38 var(--e),#D5DBE5 0)}
-.jk>i::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--j);box-shadow:0 0 0 1.5px var(--paper)}
-.jk u{position:absolute;left:0;right:0;top:29%;text-align:center;text-decoration:none;white-space:nowrap;font:800 calc(var(--sz)*var(--w))/1 var(--disp);transform:translateY(-50%);color:var(--n)}.jk b{position:absolute;left:0;right:0;top:62%;text-align:center;transform:translateY(-50%);font:900 calc(var(--sz)*.45)/1 var(--disp);color:var(--n);-webkit-text-stroke:1.25px var(--t);paint-order:stroke fill}.jk .nfl{position:absolute;inset:16%;width:auto;height:auto;margin:0;opacity:.16}.jk .lo .nfl{opacity:1;inset:36% 24% 10%;filter:drop-shadow(0 0 1px #fff)}
-.jk.fin{opacity:.45}.jk:hover>i,.jk:focus-visible>i,.jk.open>i{transform:scale(1.14)}.jk:focus-visible>i{outline:2px solid var(--ink)}
+.jk{position:relative;transition:transform .15s}.jk svg{display:block;width:var(--sz);height:auto;overflow:visible}.jk .je{fill:#fff;stroke:#fff;stroke-width:5;stroke-linejoin:round}.jk .jb{fill:var(--j)}.jk .jt{fill:none;stroke:var(--t);stroke-width:4}.jk text{text-anchor:middle;fill:var(--n);font-family:var(--disp)}.jk .jn{font-weight:800}.jk .jm{font-weight:900;font-size:49px;stroke:var(--t);stroke-width:3.4;paint-order:stroke fill}.jk .nfl{position:absolute;inset:39% 28% 12%;width:auto;height:auto;margin:0;filter:drop-shadow(0 0 1px #fff)}
+.jk.fin{opacity:.45}.jk:hover,.jk:focus-visible,.jk.open{transform:scale(1.12)}.jk:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
 .board:has(.blb){align-items:stretch}.board .blb{margin-top:auto}@media (max-width:760px){.dist h2 small{display:block;margin:4px 0 0}}
 .blb{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:36px;box-sizing:border-box;font:700 13px/1 var(--body);padding:0 12px 0 10px;border-radius:9px;border:0;background:#2B3B60;color:var(--chalk);cursor:pointer;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #050B1C;transition:transform .08s,background .15s;-webkit-tap-highlight-color:transparent}
 .blb svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.blb b{font:800 15px/1 var(--disp)!important;color:var(--flag)}button.blb:hover{background:#36497A}button.blb:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
@@ -2836,7 +2834,7 @@ class Site:
         return f'<span class="lrg"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="35"/>{arc}</svg><b>{n:.0f}</b></span>'
     def left_strip(s_, w, a, b):
         """Matchup page, the top of the lineups table: one row built like a starter's, with each side's players and minutes left. Tap it for who they are, by time slot.
-        Each is his number in team colors, the logo faint behind it, inside a ring that empties with his game clock, like the donuts; hover or tap one for who he is. Starts closed. Gone once every starter is done."""
+        Each is a little jersey in team colors with his last name and number (a defense gets its logo); hover or tap one for who he is and his game clock. Starts closed. Gone once every starter is done."""
         from zoneinfo import ZoneInfo
         s = s_.s; L_ = {r: s_.to_play(w, r) for r in (a, b)}
         if not any(L_.values()): return ""
@@ -2856,11 +2854,12 @@ class Site:
             m_ = e * 60; q_ = min(3, int(m_ // 15))
             return "Final" if e >= 1 else "Halftime" if m_ == 30 else "Ending" if m_ >= 59 else ("1st", "2nd", "3rd", "4th")[q_] + f", {max(1, round(15 * (q_ + 1) - m_))} min left"
         def order(X): return sorted(X, key=lambda x: (x[1][:3], x[3] != x[1][1], -s_.proj(x[2], w)[0], s_.short_nm(x[2])))          # by NFL game, away team then home team, best projection first
-        def back(i):          # last name across the top like the back of a jersey: a long one shrinks, and a long double name keeps its first letter ("S-Njigba")
+        def back(i):          # last name across the shoulders: a long one shrinks, and a long double name keeps its first letter ("S-Njigba")
             em = lambda t: sum(.25 if c in "I.'-" else .3 if c == " " else .68 if c in "MW" else .4 if c in "EFLJ" else .49 for c in t)
-            nm = s_.short_nm(i).upper(); fit = lambda t: .64 / max(em(t), .1)
-            if fit(nm) < .14 and "-" in nm: nm = nm[0] + "-" + nm.split("-", 1)[1]
-            return f'<u style="--w:{max(.115, min(.19, fit(nm))):.3f}">{E(nm)}</u>'
+            nm = s_.short_nm(i).upper(); fit = lambda t: 54 / max(em(t), .1)
+            if fit(nm) < 11 and "-" in nm: nm = nm[0] + "-" + nm.split("-", 1)[1]
+            return f'<text class="jn" x="50" y="31" font-size="{max(9, min(16.5, fit(nm))):.1f}">{E(nm)}</text>'
+        SHIRT = "M35 5Q50 13 65 5L82 12L99 37L84 47L78 39L78 93Q50 97 22 93L22 39L16 47L1 37L18 12Z"
         def face(r, x):
             _, g, i, tm, e, on_ = x; c = JCOL_.get(tm) or ["#22314F", "#FFFFFF", "#8FA0BC"]; no = (s_.bio().get(i, ("", None, ""))[2:] or [""])[0] if i.isdigit() else ""
             opp = f'{"vs" if (g[2] == tm or (len(g) > 4 and g[4])) else "at"} {g[1] if g[2] == tm else g[2]}'
@@ -2868,15 +2867,20 @@ class Site:
             v = f"{fp(pts)} points" if on_ or e >= 1 else f"{s_.proj(i, w)[0]:.1f} projected"
             nm_ = s.nm(i) if i.isdigit() else f"{NFL_CITY.get(i, '')} {NFL_NICK.get(i, i)}".strip()
             tip = f'<a href="#/{"player" if i.isdigit() else "nfl"}/{i}">{E(nm_)}</a><small>{E(s_.posd(i))}, {tm} {opp}</small><b>{v}</b>' + (f"<em>{clock(e)}</em>" if on_ or e >= 1 else "")
-            return (f'<span class="jk{" on" if on_ else " fin" if e >= 1 else ""}" style="--e:{(1 - e) * 100:.1f}%;--j:{c[0]};--n:{c[1]};--t:{c[3] if len(c) > 3 else c[2] if c[2].lower() != c[1].lower() else "#000000" if c[1].lower() == "#ffffff" else "rgba(0,0,0,.55)"}" tabindex="0" role="button" aria-label="{E(nm_)}, {E(s_.posd(i))}, {v}" data-tip="{E(tip)}">'
-                    f'<i{"" if no else ' class="lo"'}><i class="nfl N{tm}"></i>{back(i)}{f'<b>{E(no)}</b>' if no else ""}</i></span>')
+            return (f'<span class="jk{" on" if on_ else " fin" if e >= 1 else ""}" style="--j:{c[0]};--n:{c[1]};--t:{c[3] if len(c) > 3 else c[2] if c[2].lower() != c[1].lower() else "#000000" if c[1].lower() == "#ffffff" else "rgba(0,0,0,.55)"}" tabindex="0" role="button" aria-label="{E(nm_)}, {E(s_.posd(i))}, {v}" data-tip="{E(tip)}">'
+                    f'<svg viewBox="-2 1 104 98" aria-hidden="true"><path class="je" d="{SHIRT}"/><path class="jb" d="{SHIRT}"/><path class="jt" d="M4.5 33.5L19.5 43M95.5 33.5L80.5 43M35 5Q50 13 65 5"/>'
+                    f'{back(i)}{f'<text class="jm" x="50" y="80">{E(no)}</text>' if no else ""}</svg>{"" if no else f'<i class="nfl N{tm}"></i>'}</span>')
+        def rack(r, X):          # on a phone more than three go on even rows (4 is 2 and 2, 7 is 3, 2 and 2); a computer fits them on one
+            n = len(X); k = -(-n // 3); ends = set(); z = 0
+            for q_ in range(k - 1): z += n // k + (1 if q_ < n % k else 0); ends.add(z)
+            return "".join(face(r, x) + ('<s></s>' if j in ends else "") for j, x in enumerate(X, 1))
         rows = ""; none = ''
         live_ = {x[0] for r in ps_ for x in ps_[r] if x[5]}          # every slot with a game going shares one "In play" row, still in order of NFL game and team
         for k in ([None] if live_ else []) + [k for k in open_ if any(x[0] == k and not x[5] and x[4] < 1 for r in ps_ for x in ps_[r])]:
             on_ = k is None
             X = {r: order([x for x in ps_[r] if (x[5] or (x[4] >= 1 and x[0] in live_) if on_ else x[0] == k and not x[5] and (x[4] < 1 or k not in live_))]) for r in ps_}
-            rows += (f'<div class="ln"><div class="cka{" many" if len(X[a]) > 3 else ""}">{"".join(face(a, x) for x in reversed(X[a])) or none}</div><div class="slot{" on" if on_ else ""}">{"In play" if on_ else when(k)}</div>'
-                     f'<div class="ckb{" many" if len(X[b]) > 3 else ""}">{"".join(face(b, x) for x in X[b]) or none}</div></div>')
+            rows += (f'<div class="ln"><div class="cka{" many" if len(X[a]) > 3 else ""}">{rack(a, X[a]) or none}</div><div class="slot{" on" if on_ else ""}">{"In play" if on_ else when(k)}</div>'
+                     f'<div class="ckb{" many" if len(X[b]) > 3 else ""}">{rack(b, X[b]) or none}</div></div>')
         def who(r):
             n, on_ = len(L_[r]), sum(1 for x in L_[r] if x[1])
             return f'<div class="who"><b>{f"{n} left" if n else "Done"}</b>{f"<small>{on_} in play</small>" if on_ else ""}</div>'
@@ -9481,7 +9485,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   // the small bubble over a player in the minutes-left rows: hover on a computer, tap on a phone
   var jt=document.createElement('div'); jt.className='jktip'; jt.hidden=true; jt.setAttribute('role','tooltip'); document.body.appendChild(jt); var jo=null, jh=0;
   function jkShow(el){ clearTimeout(jh); if(jo===el&&!jt.hidden) return; jkHide(); jo=el; el.classList.add('open'); jt.innerHTML=el.getAttribute('data-tip'); jt.hidden=false;
-    var r=el.querySelector('i').getBoundingClientRect(), W=document.documentElement.clientWidth, x=Math.max(8,Math.min(W-jt.offsetWidth-8,r.left+r.width/2-jt.offsetWidth/2)), y=r.top-jt.offsetHeight-7;
+    var r=el.getBoundingClientRect(), W=document.documentElement.clientWidth, x=Math.max(8,Math.min(W-jt.offsetWidth-8,r.left+r.width/2-jt.offsetWidth/2)), y=r.top-jt.offsetHeight-7;
     if(y<70) y=r.bottom+7; jt.style.left=(x+window.scrollX)+'px'; jt.style.top=(y+window.scrollY)+'px'; }
   function jkHide(){ clearTimeout(jh); if(jo) jo.classList.remove('open'); jo=null; jt.hidden=true; }
   document.addEventListener('pointerover',function(e){ if(e.pointerType!=='mouse'||!e.target.closest) return; var k=e.target.closest('.jk'); if(k) jkShow(k); else if(e.target.closest('.jktip')) clearTimeout(jh); else if(jo){ clearTimeout(jh); jh=setTimeout(jkHide,180); } });
