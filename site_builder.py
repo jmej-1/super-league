@@ -10144,7 +10144,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var lead=nAw?AN(wonL[0])+(won[wonL[0]].length>1?' ('+won[wonL[0]].length+'x)':'')+(wonL.length>1?', and '+(nAw-won[wonL[0]].length)+' more award'+(nAw-won[wonL[0]].length===1?'':'s'):'')+'.':mW.length?mW.length+'x Weekly MVP.':G.length?G.length+' start'+(G.length===1?'':'s')+' in the Super League.':'Rostered, never started.';
     var nums='<div class="lgnum">'
       +num(nTi,'Title'+(nTi===1?'':'s'),'#/playoffs')+num(paY.length,'Playoff appearance'+(paY.length===1?'':'s'),'#/playoffs')+num(poW+'-'+poL,'Playoff record',null,poW+poL?'':'z')
-      +num(nAw,'Award'+(nAw===1?'':'s'),'#/races')+num(RU.length,'Runner-up')+num(mW.length,'Weekly MVP','#/mvp')+num(mG.length,'Game MVP','#/mvp')+num(0,'Records held',null,'lgrc')+num(G.length,'Starts')+num(fpt(tot),'Points started')+'</div>';
+      +num(nAw,'Award'+(nAw===1?'':'s'),'#/races')+num(RU.length,'Runner-up')+num(mW.length,'Weekly MVP','#/mvp')+num(mG.length,'Game MVP','#/mvp')+num(0,'Records held',null,'lgrc')+num(G.length,G.length===1?'Start':'Starts')+num(fpt(tot),'Points started')+'</div>';
     var LG_=window.lgScore?lgScore(id,d,nums):['',''];          // [the three numbers over his career, the score line by line]
     var h=(LG_[0]||'<div class="lgplq">'+nums+'</div>')+LG_[1];
     // trophy case
