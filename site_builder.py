@@ -191,7 +191,7 @@ tr.trh{display:none}
 .bar{display:inline-block;width:70px;height:8px;border-radius:4px;background:var(--rule);vertical-align:middle;margin-right:8px;overflow:hidden}
 .bar span{display:block;height:100%;background:var(--turf)} .bar.b2 span{background:var(--turf2)} .bar.b3 span{background:var(--flag)}
 .num{font-weight:600}
-.h2hg{table-layout:fixed;min-width:860px} .h2hg col.h2n{width:120px} .h2hg col.h2t{width:72px} .h2hg th,.h2hg td{overflow:hidden;text-overflow:ellipsis} .h2hg{border-collapse:collapse} .h2hg tbody td{border:1px solid var(--ink)} .h2hg thead th:not(:first-child){border-bottom:1px solid var(--ink)} .dboard td.dc{border:1px solid var(--ink)} .dboard thead th:not(:first-child){border-bottom:1px solid var(--ink)}
+.dboard td.dc{border:1px solid var(--ink)} .dboard thead th:not(:first-child){border-bottom:1px solid var(--ink)}
 .kt{white-space:nowrap} .ksep{display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.55;margin:0 7px;vertical-align:middle} .lu .pl .who small .stg{margin-left:8px} .nflr{margin:0 0 0 5px}
 @media (max-width:760px){.lu .kt{display:block;margin:2px 0 0;white-space:normal} .lu .ksep{display:none} .lu .pl .who small .stg{margin-left:0}}
 .wpc{position:relative} .wpc .gfv svg{touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none} .wphint{margin:2px 0 0;font-size:12px} .wpd{cursor:pointer;outline:none} .wpdv{pointer-events:none} .wpd:hover+.wpdv,.wpd.on+.wpdv{r:7} .wpcard{display:block;background:var(--field,#0b1a3a);color:#EEF2F8;border-radius:12px;padding:10px 14px 8px;margin:10px 0 6px;font-size:14px;display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,1.25fr);gap:0 22px;align-items:stretch}
@@ -622,7 +622,7 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .blb svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.blb b{font:800 15px/1 var(--disp)!important;color:var(--flag)}button.blb:hover{background:#36497A}button.blb:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
 .blb[aria-pressed=true],button.blb[aria-pressed=true]:hover{background:var(--flag);color:#0B1A3A}.blb[aria-pressed=true] b{color:#0B1A3A}.blb.no{background:none;box-shadow:none;color:#7785A3;cursor:default;font-weight:600;padding:0}@media (max-width:760px){.blb{font-size:12.5px;gap:4px;padding:0 8px}.blb svg{width:13px;height:13px}.blb b{font-size:14px!important}}@media (max-width:385px){.blb{font-size:11.5px;gap:3px;padding:0 6px}.blb svg{width:12px;height:12px}}
 .dbox{background:var(--turf);border-radius:12px;padding:16px 16px 12px;color:var(--chalk)}.mneed{margin:0 0 16px;font-size:16px;line-height:1.4;color:#C7D0E2}.mneed b{color:#fff}
-.mh{display:grid;grid-template-columns:1fr 1fr;gap:14px;font:800 18px/1.15 var(--disp)}.mh span:last-child{text-align:right}.mh .f{color:var(--flag)}
+div.mh,p.mh,h3.mh{display:grid;grid-template-columns:1fr 1fr;gap:14px;font:800 18px/1.15 var(--disp)}.mh span:last-child{text-align:right}.mh .f{color:var(--flag)}
 .mbs{display:grid;grid-template-columns:repeat(3,1fr) 1px repeat(3,1fr);gap:0 clamp(5px,1vw,12px);height:190px;margin:10px 0 14px}.mbs u{background:rgba(238,242,248,.25)}.mb{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;height:100%}.mb b{font:800 22px/1 var(--disp);margin-bottom:6px}.mb i{display:block;width:100%;max-width:96px;border-radius:5px 5px 0 0;background:#C7D0E2;flex:none}.mb.f i{background:var(--flag)}.mb small{margin-top:7px;font-size:12.5px;color:#A9B4CB;white-space:nowrap}
 .dr{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,1fr);align-items:baseline;gap:8px;padding:9px 0;border-top:1px solid rgba(238,242,248,.12)}.dr .dn{font:800 18px/1.1 var(--disp)}.dr.f .dn{color:var(--flag)}.dr span{text-align:right}.dr span b{font:800 22px/1 var(--disp)}.dr small{display:block;font-size:12px;color:#8E9AB3;margin-top:2px}
 .jktip{position:absolute;z-index:60;background:#fff;color:var(--ink);border-radius:10px;padding:9px 13px 10px;box-shadow:0 8px 26px rgba(0,0,0,.35);font-size:13px;line-height:1.35;text-align:center;white-space:nowrap}.jktip a{display:block;text-decoration:none;font:800 17px/1.15 var(--disp);color:var(--ink)}.jktip small{display:block;color:var(--mute);font-size:12.5px}.jktip b{font-weight:700}.jktip em{display:block;font-style:normal;color:#8A6A08;font-size:12.5px}
@@ -897,16 +897,30 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .ohl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}.ohl>*{min-width:0;overflow:hidden}.ohb{display:flex;align-items:center;gap:8px;border:1px solid #E3E7EE;background:#fff;border-radius:8px;padding:7px 10px;font:600 13px var(--body);cursor:pointer;text-align:left}.ohb i:first-child{width:12px;height:12px;border-radius:3px;flex:none}.ohb span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ohb b{font:800 14px var(--disp)}.ohb.on{border-color:var(--navy,#0B1F44);box-shadow:0 0 0 1px var(--navy,#0B1F44)}.ohb.off{opacity:.45}@media(min-width:900px){.ohl{grid-template-columns:repeat(5,minmax(0,1fr))}}.ohk{margin:0 0 10px}.exc{margin-top:10px;display:flex;flex-direction:column;align-items:center}.exc b{font:800 26px/1 var(--disp);color:var(--gold,#C9A227)}.exc small{font-size:11px;color:var(--mute);text-transform:none}.rost th.srt{cursor:pointer;user-select:none}.rost th.srt[aria-sort=descending]::after{content:' \\25BE'}.rost th.srt[aria-sort=ascending]::after{content:' \\25B4'}.rost td.pone{font:800 13px var(--disp);color:var(--mute);text-align:center;width:38px}.rtog{display:flex;gap:6px;margin:0 0 10px}.rtog button{border:1px solid #CBD2DD;background:#fff;border-radius:999px;padding:6px 14px;font:600 13px inherit;cursor:pointer}.rtog button[aria-pressed=true]{background:var(--navy,#0B1F44);color:#fff;border-color:transparent}.rost tr.gone td{color:inherit}.rost tr.gone td.pos{color:var(--win,#1E7B4A)}.rost tr.gone td.neg{color:var(--loss)}.rost tr.gone td.muted{color:var(--mute)}.wpos td.hm{font-variant-numeric:tabular-nums;color:#0B1F44}.wpos th.srt{cursor:pointer;user-select:none}.wpos th.srt[aria-sort=descending]::after{content:' \\25BE'}.wpos th.srt[aria-sort=ascending]::after{content:' \\25B4'}.wpos td.rkn{color:var(--mute);font-weight:700;width:28px}.wpos .tl{display:flex;align-items:center;gap:8px;white-space:nowrap}.wstrip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:0 0 18px}.wstrip div{background:#fff;border:1px solid #E3E7EE;border-radius:8px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;gap:2px}.wstrip .p{font:800 15px var(--disp);color:var(--navy,#0B1F44)}.wstrip b{font:800 18px var(--disp)}.wstrip small{font-size:11px;color:var(--mute)}@media(max-width:560px){.wstrip{grid-template-columns:repeat(3,1fr)}.wpos .tl b{display:none}.wpos td,.wpos th{padding:8px 4px;font-size:12.5px}}.pwr td{vertical-align:middle}.pwr td.rk{white-space:nowrap}.pwr .mv{font-size:11px;margin-left:4px}.pwr td.pw{width:34%;min-width:150px}.pwr td.pw b{display:inline-block;width:52px;font:800 20px var(--disp)}.pwr .pbar{display:inline-block;vertical-align:middle;position:relative;width:calc(100% - 60px);height:10px;background:#EEF1F5;border-radius:5px}.pwr .pbar::before{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#9AA5B5}.pwr .pbar i{position:absolute;top:0;bottom:0;border-radius:5px}.pwr .pbar i.up{background:var(--win,#1E7B4A)}.pwr .pbar i.dn{background:var(--loss,#B03A2E)}.pwr .sml{display:none}@media(max-width:560px){.pwr td.pw{min-width:0;width:auto}.pwr td.pw b{width:auto;font-size:17px}.pwr .pbar{display:none}.pwr td,.pwr th{padding:8px 2px;font-size:12.5px}.pwr .lgl{display:none}.pwr .sml{display:inline}.pwr td small{display:none}.pwr td .tl small{display:block;font-size:12px}.pwr .mv{display:block;margin:0}}.stog{display:none}.stand td.b{min-width:0}.stand .bar{width:44px;margin-right:6px}.stand .dlt{min-width:0;margin-left:4px}.stand td,.stand th{padding-left:9px;padding-right:9px}@media(max-width:560px){.stand td.b{min-width:0}.stog{display:flex}.stand{min-width:0!important;width:100%}.stand td,.stand th{padding:9px 3px;font-size:12.5px}.stand td.rk{padding-left:8px}.stand .bar{display:none}.stand .dlt{display:block;min-width:0;margin:1px 0 0;font-size:10px;text-align:left}.stand .mv{display:block;min-width:0;margin:0;font-size:10px}.stand td small{display:none}.stand td .tl small{display:block;font-size:12px}.stand td:nth-child(2){max-width:128px}.stand td:nth-child(2) *{white-space:normal}.stand td:nth-child(2) img{width:26px;height:26px}.stand .big{font-size:17px}.stand[data-v=odds] .cp{display:none}.stand[data-v=points] .co{display:none}}@media(max-width:380px){.stand td,.stand th{padding:9px 2px;font-size:12px}.stand td:nth-child(2){max-width:112px}}.glog td,.glog th{white-space:nowrap}.glog td.gst{white-space:normal;min-width:180px;font-size:13px}.glog .gsm{display:none}@media(max-width:700px){.glog{min-width:0!important;width:100%}.glog .gst{display:none}.glog .gsm{display:block;font:400 11px var(--body);color:var(--mute);white-space:normal;max-width:120px;margin-left:auto}.glog td,.glog th{padding:8px 3px;font-size:12.5px}.glog .tl b{display:none}.glog td.big{font-size:16px}}.rost .stn{font-size:13px;color:var(--mute);width:1%}.rost .gsw{white-space:nowrap}.rost .gsw .gx{display:block;font-size:10.5px;color:var(--mute)}.rost .gsw small{display:inline;color:var(--mute);font-size:12px}.rost th.pgrp{vertical-align:middle;text-align:center;font:800 26px var(--disp);letter-spacing:.5px;color:var(--navy,#0B1F44);background:#F3F5F9;border-right:1px solid #E3E7EE;padding:10px 5px}.rost tr.gtop td,.rost tr.gtop th{border-top:2px solid #C9D0DB}.rost .stn span{white-space:nowrap}@media(max-width:560px){.rost td,.rost th{padding:8px 3px;font-size:12.5px}.rost th.pgrp{font-size:20px;padding:10px 4px;width:38px}.rost td:first-child{padding-left:0}.rost .stn{font-size:12px}.rost td small{font-size:11px}.rost td:first-child{min-width:0}}@media(max-width:560px){table.grid.stbl{min-width:0!important;width:100%}.stbl td,.stbl th{padding:6px 8px;white-space:normal}} .stbl td.r,.stbl th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.stbl td.rl{white-space:nowrap}
 .bench .swp{color:#9AA3B2;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bench .swp.sh{color:var(--loss);font-weight:800;background:#FBE6E3;padding:2px 6px;border-radius:3px}
-.cmpbar{display:flex;align-items:center;gap:12px;margin:0 0 16px} .cmpbar select{font:600 16px var(--body);padding:8px 10px;border:1px solid var(--ink);background:#fff;flex:1;max-width:240px} .vsx{color:var(--mute);font-weight:600}
-.cmpo{background:var(--paper);border-top:2px solid var(--ink);padding:18px 16px 8px;max-width:760px}
-.chead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-bottom:8px} .cside{display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);text-decoration:none;gap:4px}
-.cside .im{width:64px;height:64px} .cside b{font:800 22px/1.05 var(--disp)} .cside small{color:var(--mute);font-size:13px}
-.cser{text-align:center} .cser b{font:900 52px/1 var(--disp);display:block;white-space:nowrap} .cser b span{color:var(--mute);margin:0 4px} .cser small{color:var(--mute);font-size:13px}
-.csub{font:800 18px var(--disp);margin:20px 0 4px;text-align:center;color:var(--mute)}
-.crow{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;padding:7px 0;border-bottom:1px solid var(--rule);align-items:center} .crow .cl{color:var(--mute);font-size:13px;text-align:center;min-width:120px}
-.crow .cv{font:700 18px var(--disp)} .crow .cv.r{text-align:right} .crow .cw{color:var(--turf)} .crow .cw::after{content:"";display:inline-block;width:6px;height:6px;background:var(--flag);border-radius:50%;margin:0 6px;vertical-align:middle} .crow .cv.r.cw::after{display:none} .crow .cv.r.cw::before{content:"";display:inline-block;width:6px;height:6px;background:var(--flag);border-radius:50%;margin:0 6px;vertical-align:middle}
-.cgames{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 4px} .cgames a{display:flex;gap:6px;align-items:baseline;padding:6px 10px;border:1px solid var(--rule);background:#fff;color:var(--ink);text-decoration:none;font-size:14px} .cgames a span{color:var(--mute);font-size:12px} .cgames i{color:var(--mute);font-style:normal}
-@media (max-width:760px){.cside .im{width:48px;height:48px} .cside b{font-size:18px} .cser b{font-size:40px} .crow .cl{min-width:90px}}
+.duel-hint{margin:0 0 14px;color:var(--mute);font-size:15px}
+.duel-tbl{border-collapse:separate;border-spacing:4px;table-layout:fixed;width:100%;min-width:calc(var(--n)*27px + 70px)} .duel-tbl th,.duel-tbl td{padding:0;border:0;background:none;text-align:center}
+.duel-tbl thead th:first-child{width:128px} .duel-tbl th.duel-tot,.duel-tbl td.duel-tot{width:64px} .duel-tbl thead th a{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;font:600 13px var(--body);color:var(--mute);padding-bottom:4px} .duel-tbl thead th.duel-tot{vertical-align:bottom;font:600 13px var(--body);color:var(--mute);padding-bottom:8px}
+.duel-tbl tbody th a{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-size:15px} .duel-tbl .im,.duel-tbl .lgs{width:26px;height:26px;flex:none} .duel-tbl td.duel-tot{font:800 19px var(--disp)} .duel-tbl td.x{background:var(--rule);opacity:.45;border-radius:4px}
+.duel-cell{display:flex;align-items:center;justify-content:center;height:46px;border-radius:4px;background:#fff;color:var(--ink);font:800 21px/1 var(--disp);text-decoration:none;box-shadow:inset 0 0 0 1px var(--rule)}
+.duel-cell.w1{background:#D3EADC;color:#125A39;box-shadow:none} .duel-cell.w2{background:#8CCBA8;color:#07371F;box-shadow:none} .duel-cell.w3{background:var(--win);color:#fff;box-shadow:none} .duel-cell.l1{background:#F6DDD7;color:#8F2E1E;box-shadow:none} .duel-cell.l2{background:#E8A598;color:#5A150A;box-shadow:none} .duel-cell.l3{background:var(--loss);color:#fff;box-shadow:none}
+.duel-cell:hover,.duel-cell:focus-visible{outline:3px solid var(--flag);outline-offset:-1px}
+@media(max-width:700px){.scroll table.duel-tbl{border-spacing:2px;min-width:calc(var(--n)*25px + 62px)!important} .duel-tbl thead th:first-child{width:62px} .duel-tbl .duel-tot{display:none} .duel-tbl thead th span{display:none} .duel-tbl thead .im,.duel-tbl thead .lgs{width:22px;height:22px} .duel-tbl tbody .im,.duel-tbl tbody .lgs{display:none} .duel-tbl tbody th a{font-size:13px} .duel-cell{height:36px;font-size:15px;border-radius:3px}}
+/* the face-off: two sides, two colors, all the way down */
+.duel-page{--ca:#1C3360;--ta:#fff;--cb:#3F6F9F;--tb:#fff} .duel-page.ga{--ca:var(--flag);--ta:#0B1A36;--cb:#1C3360} .duel-page.gb{--cb:var(--flag);--tb:#0B1A36}
+.duel-top{padding:0!important;overflow:hidden} .duel-top p.awcrumb.wrap{font:600 14px var(--body);margin:0 auto;padding-top:12px;padding-bottom:12px} .duel-top .awcrumb a{color:#E8C55A}
+.duel-hero{display:grid;grid-template-columns:1fr 1fr;--sl:56px} .duel-side{display:flex;align-items:center;gap:22px;min-height:250px;padding:26px 28px;text-decoration:none;min-width:0}
+.duel-side.a{background:var(--ca);color:var(--ta);padding-left:max(20px,calc(50vw - 520px));padding-right:calc(var(--sl) + 14px);margin-right:calc(var(--sl)/-2 + 3px);clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
+.duel-side.b{background:var(--cb);color:var(--tb);flex-direction:row-reverse;text-align:right;padding-right:max(20px,calc(50vw - 520px));padding-left:calc(var(--sl) + 14px);margin-left:calc(var(--sl)/-2 + 3px);clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}
+.duel-side .im,.duel-side .duel-logo{width:104px;height:104px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 4px currentColor} .duel-name{flex:1;min-width:0} .duel-name b{display:block;font:900 clamp(38px,5.4vw,72px)/.95 var(--disp)} .duel-name small{display:block;font-size:15px;opacity:.85;margin-top:6px} .duel-side strong{font:900 clamp(84px,12vw,150px)/.8 var(--disp)}
+main.wrap.duel-main{padding-top:24px} .duel-page .a,.duel-page .b{min-width:0}.duel-main .wlede{margin:0 0 22px;max-width:70ch}
+.duel-now{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;margin:0 0 24px;background:var(--paper);text-decoration:none;color:var(--ink)} .duel-now span{display:flex;flex-direction:column;justify-content:center;padding:12px 16px} .duel-now span.b{text-align:right} .duel-now span.a{border-left:8px solid var(--ca)} .duel-now span.b{border-right:8px solid var(--cb)} .duel-now b{font:900 34px/1 var(--disp)} .duel-now small{font:500 13px var(--body);color:var(--mute);margin-top:4px;display:block} .duel-now i{font:800 19px/1.1 var(--disp);text-align:center;align-self:center}
+.duel-tally{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:1fr minmax(90px,2fr) 1fr;align-items:center;gap:16px;background:var(--turf);color:#fff;padding:9px 14px;margin:0 0 6px} .duel-tally span{display:flex;align-items:center;gap:9px;min-width:0} .duel-tally span.b{justify-content:flex-end} .duel-tally .im,.duel-tally .lgs{width:28px;height:28px;flex:none} .duel-tally b{font:800 20px var(--disp)} .duel-tally strong{font:900 30px/1 var(--disp);padding:3px 9px;border-radius:3px} .duel-tally .a strong{background:var(--ca);color:var(--ta);margin-left:auto} .duel-tally .b strong{background:var(--cb);color:var(--tb);margin-right:auto}
+.duel-tally i{font:500 12px var(--body);text-align:center;color:#C9D1E0} .duel-tally u{display:block;height:8px;background:var(--cb);margin-top:4px;text-decoration:none} .duel-tally s{display:block;height:100%;background:var(--ca);box-shadow:2px 0 0 var(--turf)}
+.duel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;align-items:start} .duel-grid>section{min-width:0}
+.duel-row{display:grid;grid-template-columns:minmax(0,1fr) 128px minmax(0,1fr);align-items:stretch;gap:3px;margin-bottom:3px} .duel-lab{display:flex;align-items:center;justify-content:center;text-align:center;font-size:13.5px;line-height:1.2;color:var(--mute);padding:0 6px}
+.duel-val{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:5px 12px;background:var(--paper);color:var(--mute);text-decoration:none} .duel-val.a{flex-direction:row-reverse} .duel-val b{font:700 22px/1 var(--disp)} .duel-val small{font-size:12px;opacity:.85} .duel-val.on b{font-weight:900;font-size:25px} .duel-val.a.on{background:var(--ca);color:var(--ta)} .duel-val.b.on{background:var(--cb);color:var(--tb)} a.duel-val:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.duel-gm{display:grid;grid-template-columns:minmax(0,1fr) 128px minmax(0,1fr);gap:3px;margin-bottom:3px;text-decoration:none;color:var(--mute)} .duel-gm b{font:700 22px/1 var(--disp);background:var(--paper);padding:12px;display:flex;align-items:center} .duel-gm b.a{justify-content:flex-end} .duel-gm b.on{font-weight:900;font-size:25px} .duel-gm b.a.on{background:var(--ca);color:var(--ta)} .duel-gm b.b.on{background:var(--cb);color:var(--tb)} .duel-gm span{text-align:center;font-size:13.5px;line-height:1.25;color:var(--ink);align-self:center} .duel-gm small{display:block;font-size:12px;color:var(--mute)}
+@media(max-width:760px){.duel-hero{--sl:26px} .duel-side,.duel-side.b{flex-direction:column;justify-content:center;text-align:center;gap:8px;min-height:0;padding-top:20px;padding-bottom:20px} .duel-side.a{padding-left:8px;padding-right:22px} .duel-side.b{padding-right:8px;padding-left:22px} .duel-side .im,.duel-side .duel-logo{width:68px;height:68px;box-shadow:0 0 0 3px currentColor} .duel-name{flex:none;max-width:100%} .duel-name small{font-size:13px;margin-top:3px} .duel-side strong{font-size:84px;margin-top:6px} .duel-grid{grid-template-columns:minmax(0,1fr)} .duel-row,.duel-gm{grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr)} .duel-val{padding:5px 9px} .duel-tally{grid-template-columns:auto minmax(40px,1fr) auto;gap:8px;padding:8px 10px;margin-left:-16px;margin-right:-16px} .duel-tally b{font-size:17px} .duel-tally .im,.duel-tally .lgs{display:none} .duel-tally strong{font-size:25px} .duel-now b{font-size:27px} .duel-now span{padding:10px 12px}}
 .aw li.hst{grid-template-columns:24px 1fr auto;align-items:start;padding:12px} .aw li.hst .rk,.aw li.hst .v{padding-top:6px}
 .hst .hm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px} .hst .ht{display:inline-flex;align-items:center;gap:6px;color:var(--ink)} .hst .ht .im{width:26px;height:26px}
 .hst .ht b{font-weight:700;font-size:15px} .hst .ov{color:var(--mute);font-size:13px} .hst .hw{color:var(--mute);font-size:12px;margin-left:auto;white-space:nowrap}
@@ -3680,6 +3694,38 @@ class Site:
                 if not (sa or sb): continue
                 lab = (PL_(w, a, b) if PL_ and w > RSW else "") or ""
                 G_[frozenset((a, b))].append(dict(y=yr, w=w, a=a, b=b, sa=sa, sb=sb, lab=lab))
+        # ---- everything a manager can be measured by, all time, from the record book and the same totals as his page; each links to where it lives
+        RD_ = s_.rd(); WK_ = [w for w in list(s.weeks) + list(getattr(s, "pweeks", []) or []) if w in s.G and s_.wk_final(w)]
+        ORD_ = lambda n: f'{n}{"th" if 10 < n % 100 < 14 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")}'
+        def bk(k):
+            o_ = {}
+            for r in s.R:
+                L_ = ((RD_.get(r) or RD_.get(str(r)) or {}).get("all") or {}).get(k)
+                o_[r] = L_[0] if L_ else None
+            return o_
+        def lnk(u):
+            x = str(u or "").split("#"); return pre + x[0] + (f"#{x[-1]}" if len(x) > 1 else "") if u else None
+        def bkr(lab_, k, zero=None):
+            D_ = bk(k); return (lab_, {r: (D_[r][8] if D_[r] else zero) for r in s.R}, lambda r: D_[r][0] if D_[r] else str(zero), lambda r: lnk(D_[r][6]) if D_[r] else None, 0, 1)
+        pp_ = {r: s_.post_path(r) for r in s.R}; tu_ = lambda r: s_.turl(r, pre); own = lambda D_, f_, lab_, lk=tu_, low=0, rk=1: (lab_, D_, lambda r: f_(D_[r]), lk, low, rk)
+        ng = s_.NGa; lk_ = {r: s_.Wa[r] - s_.xwa[r] for r in s.R}; std = lambda r: f"{pre}standings.html"; stl = lambda r: f"{pre}standings.html#luck"
+        pct_ = {r: (lambda x: (x[0] + (x[2] if len(x) > 2 else 0) / 2) / max(1, sum(x)))([int(z) for z in s_.rec_all(r)[0].split("-")]) for r in s.R}
+        hi_ = bk("g_high"); lo_ = {r: min(([(s.G[w]["scores"][r], w) for w in WK_ if r in s.G[w]["scores"]]) or [(None, None)]) for r in s.R}
+        prec = {r: (pp_[r]["pw"], pp_[r]["pl"]) if pp_[r] else (0, 0) for r in s.R}
+        ttl = {r: 1 if pp_[r] and pp_[r]["title"] else 0 for r in s.R}; trip = {r: 1 if pp_[r] and pp_[r]["playoffs"] else 0 for r in s.R}
+        lgm = {e_["id"]: e_ for e_ in (getattr(s_, "_lgm", None) or [])}
+        TAPE_ = [("Results", [("Record", pct_, lambda r: s_.rec_all(r)[0], std, 0, 1), own({r: round(s_.xwa[r], 1) for r in s.R}, lambda v: f"{v:.1f}", "xWins", stl),
+                              own({r: round(lk_[r], 1) + 0.0 for r in s.R}, lambda v: f"{v:+.1f}", "Luck", stl, low=None), bkr("Longest win streak", "c_s_wstreak", 0),
+                              ("Playoff record", {r: prec[r][0] - prec[r][1] / 1000 for r in s.R}, lambda r: f"{prec[r][0]}-{prec[r][1]}", lambda r: f"{pre}playoffs.html", 0, 0),
+                              own(trip, str, "Playoff trips", rk=0), own(ttl, str, "Titles", rk=0)]),
+                 ("Scoring", [own({r: s_.PFa[r] / ng[r] for r in s.R}, lambda v: f"{v:.1f}", "Points per game"), own({r: s_.PAa[r] / ng[r] for r in s.R}, lambda v: f"{v:.1f}", "Points allowed per game", low=1),
+                              ("Highest score", {r: hi_[r][8] if hi_[r] else None for r in s.R}, lambda r: fx(hi_[r][8]), lambda r: lnk(hi_[r][6]), 0, 1),
+                              ("Lowest score", {r: lo_[r][0] for r in s.R}, lambda r: fx(lo_[r][0]), lambda r: s_.gurl_r(lo_[r][1], r, pre), 0, 1),
+                              bkr("Weekly high scores", "c_w_high", 0), bkr("Weekly MVPs", "c_w_mvp", 0), bkr("Points over projection", "c_l_over")]),
+                 ("Front office", [bkr("Total wins added", "c_m_total"), bkr("Draft", "c_m_draft"), bkr("Trades", "c_m_trader"), bkr("Pickups", "c_m_waiver"),
+                                   bkr("Start/sit", "c_m_ss"), (lambda D_: ("Lineup efficiency", {r: D_[r][8] if D_[r] else None for r in s.R}, lambda r: f"{100 * D_[r][8]:.1f}%", lambda r: lnk(D_[r][6]), 0, 1))(bk("c_l_eff"))]),
+                 ("Standing", [own({r: s_.power[r][1]["pw"] for r in s.R}, lambda v: f"{v:+.1f}", "Power ranking", lambda r: f"{pre}standings.html#power")]
+                              + ([own({r: round(lgm[r]["v"]) for r in lgm}, str, "Legacy", lambda r: "#/legacy-managers"), own({r: lgm[r]["aw"] for r in lgm}, str, "Awards", lambda r: f"{pre}team/{s_.M[r]}.html#records")] if lgm else []))]
         for a, b in combinations(sorted(s.R, key=lambda r: s_.M[r].lower()), 2):
             ma, mb = s_.M[a], s_.M[b]; gs = G_.get(frozenset((a, b)), [])
             wa = sum(1 for g in gs if (g["sa"] > g["sb"]) == (g["a"] == a) and g["sa"] != g["sb"]); wb = sum(1 for g in gs if g["sa"] != g["sb"]) - wa; tt = sum(1 for g in gs if g["sa"] == g["sb"])
@@ -3713,21 +3759,64 @@ class Site:
                          ("First meeting", gl(gs[0]["w"], a, f'{gs[0]["y"]}, Week {gs[0]["w"]}')), ("Latest", gl(gs[-1]["w"], a, f'{gs[-1]["y"]}, Week {gs[-1]["w"]}')),
                          ("Playoff meetings", str(len(po)))]
                 if big: rows.append(("Largest margin", gl(big["w"], a, f'{fx(abs(big["sa"] - big["sb"]))}, {E(s_.M[win(big)] if win(big) else "")}')))
-            info = f'<aside class="awinfo"><h3>{E(ma)}&ndash;{E(mb)} rivalry</h3><dl>' + "".join(f"<dt>{x}</dt><dd>{y}</dd>" for x, y in rows) + '</dl></aside>'
-            def grow(g):
-                wi = win(g); A_, B_ = (wi, b if wi == a else a) if wi else (a, b)
-                return (f'<tr><td>{g["y"]}</td><td class="c">{g["w"]}</td><td class="mh">{E(g["lab"] or "Regular season")}</td><td>{tn(A_)}{" won" if wi else ""}</td>'
-                        f'<td class="r">{gl(g["w"], a, f"{fx(sc(g, A_))} to {fx(sc(g, B_))}")}</td></tr>')
-            tbl = (f'<section><h2>Every meeting</h2><div class="scroll"><table class="pt sstab" style="min-width:0"><thead><tr><th>Season</th><th class="c">Week</th><th class="mh">Game</th><th>Winner</th><th class="r">Score</th></tr></thead>'
-                   f'<tbody>{"".join(grow(g) for g in reversed(gs))}</tbody></table></div></section>') if gs else ""
-            ext = []
-            if big: ext.append(("Biggest win", gl(big["w"], a, f'{E(s_.M[win(big)])} by {fx(abs(big["sa"] - big["sb"]))}'), f'{big["y"]}, Week {big["w"]}'))
-            if cls and cls is not big: ext.append(("Closest game", gl(cls["w"], a, f'{E(s_.M[win(cls)])} by {fx(abs(cls["sa"] - cls["sb"]))}'), f'{cls["y"]}, Week {cls["w"]}'))
-            if hi and len(gs) > 1: ext.append(("Most combined points", gl(hi["w"], a, fx(hi["sa"] + hi["sb"])), f'{hi["y"]}, Week {hi["w"]}'))
-            ex = (f'<section><h2>Records</h2><table class="pt sstab" style="min-width:0"><tbody>' + "".join(f'<tr><td>{x}</td><td class="r">{y}</td><td class="mh">{z}</td></tr>' for x, y, z in ext) + '</tbody></table></section>') if ext else ""
-            more = f'<p class="more"><a class="go" href="{pre}h2h.html">Every manager against every other</a></p>'
-            hero = f'<section class="field pagehead awhero"><div class="wrap"><p class="awcrumb"><a href="{pre}h2h.html">Head to head</a> / Rivalries</p><h1>{E(ma)} vs. {E(mb)}</h1></div></section>'
-            out[s_.rv_slug(a, b)] = (f"{ma} vs. {mb}", hero + f'<main class="wrap awpg"><div class="awtop"><div class="sslede"><p class="wlede">{" ".join(led)}</p></div>{info}</div>{ex}{tbl}{more}</main>')
+            nw = {a: wa, b: wb}; lead_ = a if wa > wb else b if wb > wa else None
+            # ---- one game that isn't over: live, or set
+            up = next(((w, x, y) for w, x, y, d_ in sorted(s_.games) if not d_ and {x, y} == {a, b}), None) or next(((w, x, y) for w, x, y, _d in sorted(s_.games) if {x, y} == {a, b} and w > s.last and s_.wk_live(w) and not s_.wk_final(w)), None)
+            now_ = ""
+            if up:
+                w_ = up[0]; lab_ = (PL_(w_, a, b) if PL_ and w_ > RSW else "") or f"Week {w_}"
+                try: pa_ = s_.win_p(s_.upcoming(w_, a), s_.upcoming(w_, b))
+                except Exception: pa_ = None
+                lv_ = s_.wk_live(w_)
+                sd_ = lambda r, p_: f'<b>{f"{s_.now_pts(w_, r):.2f}" if lv_ else pct(p_) if p_ is not None else "-"}</b>' + (f'<small>{pct(p_)} to win</small>' if p_ is not None and lv_ else "")
+                now_ = f'<a class="duel-now" href="{s_.gurl(w_, up[1], up[2], pre)}"><span class="a">{sd_(a, pa_)}</span><i>{E(lab_)}<small>{"Live" if lv_ else "Up next"}</small></i><span class="b">{sd_(b, None if pa_ is None else 1 - pa_)}</span></a>'
+            # ---- the tape: same sides, same colors, the better number filled in
+            won = {a: 0, b: 0}
+            def tape(rows_):
+                h_ = ""
+                for lb, D, tx, lk, low, rk in rows_:
+                    va, vb = D.get(a), D.get(b); c_ = None
+                    if low is not None and va is not None and vb is not None and round(va, 6) != round(vb, 6): c_ = (a if (va < vb) == bool(low) else b); won[c_] += 1
+                    def cell_(r, k_):
+                        v_ = D.get(r); u_ = lk(r) if lk else None
+                        if v_ is None: return f'<span class="duel-val {k_}">-</span>'
+                        in_ = f'<b>{tx(r)}</b>' + (f'<small>{ORD_(1 + sum(1 for o in D if D[o] is not None and round(D[o], 6) != round(v_, 6) and (D[o] < v_) == bool(low)))}</small>' if rk else "")
+                        kl = f'duel-val {k_}{" on" if c_ == r else ""}'
+                        return f'<a class="{kl}" href="{u_}">{in_}</a>' if u_ else f'<span class="{kl}">{in_}</span>'
+                    h_ += f'<div class="duel-row">{cell_(a, "a")}<span class="duel-lab">{lb}</span>{cell_(b, "b")}</div>'
+                return f'<div class="duel-tape">{h_}</div>'
+            ser = []
+            if gs:
+                mine = lambda r: [sc(g, r) for g in gs]; wins_ = lambda r: [g for g in gs if win(g) == r]
+                gl_ = lambda g: s_.gurl_r(g["w"], a, pre) if g else None
+                bg = {r: max(gs, key=lambda g: sc(g, r)) for r in (a, b)}; bw = {r: max(wins_(r), key=lambda g: abs(g["sa"] - g["sb"]), default=None) for r in (a, b)}
+                ks = {}
+                for r in (a, b):
+                    c_ = m_ = 0
+                    for g in gs: c_ = c_ + 1 if win(g) == r else 0; m_ = max(m_, c_)
+                    ks[r] = m_
+                ser = [("Wins", nw, lambda r: str(nw[r]), None, 0, 0),
+                       ("Average score", {r: sum(mine(r)) / len(gs) for r in (a, b)}, lambda r: fx(sum(mine(r)) / len(gs)), None, 0, 0),
+                       ("Best game", {r: sc(bg[r], r) for r in (a, b)}, lambda r: fx(sc(bg[r], r)), lambda r: gl_(bg[r]), 0, 0),
+                       ("Biggest win", {r: abs(bw[r]["sa"] - bw[r]["sb"]) if bw[r] else 0 for r in (a, b)}, lambda r: fx(abs(bw[r]["sa"] - bw[r]["sb"])) if bw[r] else "-", lambda r: gl_(bw[r]), 0, 0),
+                       ("Win streak", ks, lambda r: str(ks[r]), None, 0, 0)]
+            ow = {r: 0 for r in (a, b)}          # every week both teams played, whoever they were playing
+            for w in WK_:
+                x_, y_ = s.G[w]["scores"].get(a), s.G[w]["scores"].get(b)
+                if x_ is not None and y_ is not None and x_ != y_: ow[a if x_ > y_ else b] += 1
+            ser.append(("Weeks with the higher score", ow, lambda r: str(ow[r]), None, 0, 0))
+            Tser = tape(ser); T_ = [(nm_, tape(L_)) for nm_, L_ in TAPE_]
+            mt = "".join(f'<a class="duel-gm" href="{s_.gurl_r(g["w"], a, pre)}"><b class="a{" on" if win(g) == a else ""}">{fx(sc(g, a))}</b><span>{E(g["lab"]) or "Week " + str(g["w"])}<small>{("Week " + str(g["w"]) + ", ") if g["lab"] else ""}{g["y"]}</small></span><b class="b{" on" if win(g) == b else ""}">{fx(sc(g, b))}</b></a>' for g in reversed(gs))
+            cl_ = "tied" if lead_ is None else "ga" if lead_ == a else "gb"
+            side = lambda r, k_, nm_: f'<a class="duel-side {k_}" href="{s_.turl(r, pre, True)}">{s_.logo(r, pre, "duel-logo")}<span class="duel-name"><b>{E(nm_)}</b><small>{E(s_.TN(r))}</small></span><strong>{nw[r]}</strong></a>'
+            tot_ = won[a] + won[b] or 1
+            tally = (f'<div class="duel-tally"><span class="a">{s_.logo(a, pre, "lgs")}<b>{E(ma)}</b><strong>{won[a]}</strong></span><i>stats led<u><s style="width:{100 * won[a] / tot_:.1f}%"></s></u></i>'
+                     f'<span class="b"><strong>{won[b]}</strong><b>{E(mb)}</b>{s_.logo(b, pre, "lgs")}</span></div>')
+            hero = f'<section class="field duel-top"><p class="awcrumb wrap"><a href="{pre}h2h.html">Head to head</a></p><h1 class="sr">{E(ma)} vs. {E(mb)}</h1><div class="duel-hero">{side(a, "a", ma)}{side(b, "b", mb)}</div></section>'
+            sec_ = lambda h_, x_: f'<section><h2>{h_}</h2>{x_}</section>' if x_ else ""
+            body_ = (f'<main class="wrap duel-main">{now_}<p class="wlede">{" ".join(led)}</p>{tally}<div class="duel-grid">{sec_("Series", Tser)}{sec_("Every meeting", mt and f"<div class=duel-gms>{mt}</div>")}'
+                     + "".join(sec_(n_, x_) for n_, x_ in T_) + '</div></main>')
+            out[s_.rv_slug(a, b)] = (f"{ma} vs. {mb}", f'<div class="duel-page {cl_}">{hero}{body_}</div>')
         return out
 
     def draft_article(s_, pre):
@@ -5728,35 +5817,14 @@ class Site:
                 wi, lo = (a, b) if sa_ > sb_ else (b, a)
                 H[(wi, lo)][0] += 1; H[(lo, wi)][1] += 1
         order_ = sorted(s.R, key=lambda r: s_.M[r])
-        head_ = "".join(f'<th class="c"><a class="tn" href="{s_.turl(c, pre)}">{E(s_.M[c])}</a></th>' for c in order_)
         def cell(a, b):
-            if a == b: return '<td class="c muted">·</td>'
-            w_, l_ = H[(a, b)]; t_ = H.get(("T", a, b), [0])[0]
-            if not w_ + l_ + t_: return '<td class="c muted">0-0</td>'
-            return f'<td class="c {"hw" if w_ > l_ else "hl" if l_ > w_ else ""}"><a class="rvl" href="{pre}rivalry/{s_.rv_slug(a, b)}.html">{w_}-{l_}{"-" + str(t_) if t_ else ""}</a></td>'
-        grid = "".join(f'<tr><th><a class="tl" href="{s_.turl(a, pre)}">{s_.logo(a, pre, "lgs")}<b>{E(s_.M[a])}</b></a></th>' + "".join(cell(a, b) for b in order_) + f'<td class="r big">{sum(H[(a, b)][0] for b in s.R)}-{sum(H[(a, b)][1] for b in s.R)}</td></tr>' for a in order_)
-        import json as _jc
-        RSW = s.L.get("regular_season_weeks", 14); NG = Counter(); HI = {}; LO = {}
-        for w in s.weeks:
-            for r in s.R:
-                if w > RSW: continue
-                NG[r] += 1; sc = s.G[w]["scores"][r]; HI[r] = max(HI.get(r, 0), sc); LO[r] = min(LO.get(r, 9e9), sc)
-        Tt = s.ties()
-        CD = {"t": {str(r): dict(n=s_.TN(r), m=s_.M[r], u="#/team/" + s_.M[r],
-                                 **(lambda ra_, pp_: dict(w=int(ra_[0]), l=int(ra_[1]), ti=int(ra_[2]) if len(ra_) > 2 else 0, pw=pp_["pw"] if pp_ else 0, pl=pp_["pl"] if pp_ else 0,
-                                                          pa_=1 if pp_ and pp_["playoffs"] else 0, ch=1 if pp_ and pp_["title"] else 0))(s_.rec_all(r)[0].split("-"), s_.post_path(r)),
-                                 pf=round(s_.PFa[r], 2), pa=round(s_.PAa[r], 2), g=s_.NGa[r],          # every game, college style
-                                 hi=round(max([HI.get(r, 0)] + [g_["me"] for g_ in s_.pxg[r]]), 2), lo=round(min([LO.get(r, 9e9)] + [g_["me"] for g_ in s_.pxg[r]]), 2), sz=1) for r in s.R},
-              "g": [[w, a, b, round(s.G[w]["scores"][a], 2), round(s.G[w]["scores"][b], 2), "#/" + s_.gurl(w, a, b, "").replace(".html", ""), 1 if w > RSW else 0]
-                    for w in list(s.weeks) + [w for w in getattr(s, "pweeks", []) if w in s.G and s_.wk_final(w)] for a, b in s.G[w]["pairs"]]}
-        ropt = "".join(f'<option value="{r}">{E(s_.M[r])}</option>' for r in order_)
-        cmp_ = (f'<section class="cmp"><h2>Compare two managers</h2><div class="cmpbar"><select autocomplete="off" class="cmpa" aria-label="First manager">{ropt}</select><span class="vsx">vs</span>'
-                f'<select autocomplete="off" class="cmpb" aria-label="Second manager">{ropt}</select></div><div class="cmpo"></div>'
-                f'<script type="application/json" class="cmpdata">{_jc.dumps(CD, separators=(",", ":"))}</script></section>')
-        P["h2h.html"] = page(f"Head to head, Super League {yr}", s_.head("Head to head", "Every manager against every other, all time. Read across a row: that manager's record against each column.") +
-                             f'<main class="wrap">{cmp_}<section><h2>Regular season</h2><div class="scroll"><table class="grid h2hg"><colgroup><col class="h2n">{"<col>" * len(order_)}<col class="h2t"></colgroup><thead><tr><th></th>{head_}<th class="r">Total</th></tr></thead><tbody>{grid}</tbody></table></div>'
-                             f'<p class="note">Green means they lead the series, red means they trail.</p></section>'
-                             f'<section><h2>Playoffs</h2><p class="intro">No playoff games yet. The first postseason starts with the Wild Card round in Week {s.L["playoff_week_start"]}, and every playoff meeting will show up here and on each team page.</p></section></main>{s_.footer(pre)}', pre, "h2h")
+            if a == b: return '<td class="x"></td>'
+            w_, l_ = H[(a, b)]; t_ = H.get(("T", a, b), [0])[0]; d_ = min(3, abs(w_ - l_))
+            return (f'<td><a class="duel-cell{f" w{d_}" if w_ > l_ else f" l{d_}" if l_ > w_ else ""}" href="{pre}rivalry/{s_.rv_slug(a, b)}.html" aria-label="{E(s_.M[a])} vs. {E(s_.M[b])}, {w_}-{l_}">{w_}-{l_}{"-" + str(t_) if t_ else ""}</a></td>')
+        head_ = "".join(f'<th><a href="{s_.turl(c, pre)}" title="{E(s_.M[c])}">{s_.logo(c, pre, "lgs")}<span>{E(s_.M[c])}</span></a></th>' for c in order_)
+        grid = "".join(f'<tr><th><a href="{s_.turl(a, pre)}">{s_.logo(a, pre, "lgs")}<b>{E(s_.M[a])}</b></a></th>' + "".join(cell(a, b) for b in order_) + f'<td class="duel-tot">{s_.rec_all(a)[0]}</td></tr>' for a in order_)
+        P["h2h.html"] = page(f"Head to head, Super League {yr}", s_.head("Head to head", "Every manager against every other, all time.") +
+                             f'<main class="wrap"><section class="duel-chart"><p class="duel-hint">Click any intersection to open the matchup</p><div class="scroll"><table class="duel-tbl" style="--n:{len(order_)}"><thead><tr><th></th>{head_}<th class="duel-tot">Overall</th></tr></thead><tbody>{grid}</tbody></table></div></section></main>{s_.footer(pre)}', pre, "h2h")
         fin_aw = s.last >= s.L.get("regular_season_weeks", 14)      # regular season over: every award is decided except MVP (league vote)
         races_ = F["races"]
         if fin_aw:
@@ -5780,7 +5848,6 @@ class Site:
         t_, h_, b_ = s_.season_page(pre); P[f"season/{yr}.html"] = page(f"{t_}, Super League", h_ + b_ + s_.footer(pre), pre, "about")
         (t1_, b1_), (t2_, b2_) = s_.po_pages(pre); P[f"season/{yr}-playoffs.html"] = page(f"{t1_}, Super League", b1_ + s_.footer(pre), pre, "about"); P[f"season/{yr}-championship.html"] = page(f"{t2_}, Super League", b2_ + s_.footer(pre), pre, "about")
         t3_, b3_ = s_.draft_article(pre); P[f"season/{yr}-draft.html"] = page(f"{t3_}, Super League", b3_ + s_.footer(pre), pre, "about")
-        for k_, (t4_, b4_) in s_.rivalry_pages(pre).items(): P[f"rivalry/{k_}.html"] = page(f"{t4_}, Super League", b4_ + s_.footer(pre), pre, "about")
         pass          # the story has no page of its own: it lives on the home page (/story opens it there)
         t_, h_, b_ = s_.league_page(pre); P["super-league.html"] = page("Super League", h_ + b_ + s_.footer(pre), pre, "about")
         P["money.html"] = page(f"Money, Super League", s_.head("Money", f"${BUYIN_} buy-in a season, winner takes all. Every manager's all-time ledger.") + f'<main class="wrap">{s_.money_page(pre)}</main>{s_.footer(pre)}', pre, "about")
@@ -5788,6 +5855,7 @@ class Site:
         s_._lgPD = s_.players_data(); s_._legacy = LG_.compute(s_, s_._lgPD)
         P["legacy.html"] = page("All-time legacy, Super League", s_.head("All-time legacy", "Every player in Super League history, ranked by everything he has done in it.") + "<style>" + LG_.CSS + "</style>" + LG_.page(s_, s_._legacy, pre, E) + s_.footer(pre), pre, "players")
         s_._lgm = LG_.managers(s_)
+        for k_, (t4_, b4_) in s_.rivalry_pages(pre).items(): P[f"rivalry/{k_}.html"] = page(f"{t4_}, Super League", b4_ + s_.footer(pre), pre, "h2h")
         P["legacy-managers.html"] = page("All-time legacy, managers, Super League", s_.head("All-time legacy", "Every manager in Super League history, ranked by everything he has done in it.") + LG_.mpage(s_, s_._lgm, pre, E) + s_.footer(pre), pre, "teams")
         P["about.html"] = page(f"League info, Super League {yr}", s_.head("League info", "") + f'<main class="wrap">{s_.about_page(pre)}</main>{s_.footer(pre)}', pre, "about")
         P["glossary.html"] = page(f"Glossary, Super League {yr}", s_.head("What the stats mean", "") + f'<main class="wrap">{s_.glossary_page(pre)}</main>{s_.footer(pre)}', pre, "glossary")
@@ -6070,7 +6138,7 @@ class Site:
         tot_ = lambda op: [h[op]["r"][0] + h[op]["p"][0], h[op]["r"][1] + h[op]["p"][1]]
         anyp_ = any(sum(h[op]["p"]) for op in h)
         h2h = ('<thead><tr><th>Opponent</th><th class="c">Record</th><th class="c mh">Regular season</th>' + ('<th class="c mh">Postseason</th>' if anyp_ else "") + '<th class="r">Point diff</th><th class="r">Games</th></tr></thead><tbody>' +
-               "".join(f'<tr><td>{s_.tl(op, pre)}</td><td class="c big">{tot_(op)[0]}-{tot_(op)[1]}</td><td class="c mh">{h[op]["r"][0]}-{h[op]["r"][1]}</td>'
+               "".join(f'<tr><td>{s_.tl(op, pre)}</td><td class="c big"><a class="rvl" href="{pre}rivalry/{s_.rv_slug(r, op)}.html">{tot_(op)[0]}-{tot_(op)[1]}</a></td><td class="c mh">{h[op]["r"][0]}-{h[op]["r"][1]}</td>'
                        + (f'<td class="c mh{"" if sum(h[op]["p"]) else " muted"}">{h[op]["p"][0]}-{h[op]["p"][1]}</td>' if anyp_ else "")
                        + f'<td class="r {"pos" if h[op]["d"] > 0 else "neg"}">{h[op]["d"]:+.1f}</td><td class="r">{" ".join(f"<a class=go href={s_.gurl_r(w, r, pre)}>Wk {w}</a>" for w in h[op]["w"]) or "<span class=muted>none yet</span>"}</td></tr>'
                        for op in sorted([x for x in s.R if x != r], key=lambda op: (-(tot_(op)[0] - tot_(op)[1]), -h[op]["d"]))) + "</tbody>")
@@ -10710,27 +10778,6 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   });
   document.addEventListener('change',function(e){ if(e.target.classList&&e.target.classList.contains('rscope')){ var pg_=e.target.closest('.pg'); renderRec(pg_); recUrl(pg_); } });
   window.addEventListener('resize',function(){ var pg=document.querySelector('.pg[data-p="records"]'), rb_=pg&&pg.querySelector('.rbar'); if(rb_) pg.style.setProperty('--rbh',(rb_.getBoundingClientRect().height-1)+'px'); var rp_=pg&&pg.querySelector('.rposc'); if(pg) pg.style.setProperty('--rph',(rp_?rp_.getBoundingClientRect().height-1:0)+'px'); });
-  // ---- compare two managers
-  function cmpRender(sec){ var D=JSON.parse(sec.querySelector('.cmpdata').textContent), a=sec.querySelector('.cmpa').value, b=sec.querySelector('.cmpb').value, o=sec.querySelector('.cmpo');
-    if(a===b){ o.innerHTML='<p class="note">Pick two different managers.</p>'; return; }
-    var A=D.t[a], B=D.t[b], f2=function(v){ return (Math.round(v*100)%100===0)?String(Math.round(v)):v.toFixed(2).replace(/0$/,''); }, f1=function(v){return v.toFixed(1);};
-    var G=D.g.filter(function(g){ return (g[1]==a&&g[2]==b)||(g[1]==b&&g[2]==a); }).map(function(g){ var sa=g[1]==a?g[3]:g[4], sb=g[1]==a?g[4]:g[3]; return {w:g[0],sa:sa,sb:sb,u:g[5],po:g[6]}; });
-    var wa=0,wb=0,t=0,pa=0,pb=0,big=null; G.forEach(function(g){ pa+=g.sa; pb+=g.sb; if(g.sa>g.sb) wa++; else if(g.sb>g.sa) wb++; else t++; if(!big||Math.abs(g.sa-g.sb)>Math.abs(big.sa-big.sb)) big=g; });
-    var rec=function(x){ return x.w+'-'+x.l+(x.ti?'-'+x.ti:''); }, wp=function(x){ return x.g?(x.w+x.ti/2)/x.g:0; };
-    var row=function(lab,va,vb,ka,kb,lowgood){ var c=(ka===kb||ka===null)?'':((lowgood?ka<kb:ka>kb)?'a':'b'); return '<div class="crow"><span class="cv'+(c==='a'?' cw':'')+'">'+va+'</span><span class="cl">'+lab+'</span><span class="cv r'+(c==='b'?' cw':'')+'">'+vb+'</span></div>'; };
-    var side=function(r,X,cls){ return '<a class="cside '+cls+'" href="'+X.u+'"><i class="im lgh L'+r+'"></i><b>'+esc(X.n)+'</b><small>'+esc(X.m)+'</small></a>'; };
-    var h='<div class="chead">'+side(a,A,'a')+'<div class="cser"><b>'+wa+'<span>-</span>'+wb+'</b><small>'+(G.length?(t?t+(t===1?' tie, ':' ties, '):'')+G.length+' meeting'+(G.length===1?'':'s'):'never played')+'</small></div>'+side(b,B,'b')+'</div>';
-    h+='<h3 class="csub">Against each other</h3>';
-    if(G.length){ h+=row('Wins',wa,wb,wa,wb)+(t?row('Ties',t,t,null,null):'')+row('Total points',f2(pa),f2(pb),pa,pb)+row('Avg points',f1(pa/G.length),f1(pb/G.length),pa,pb);
-      h+='<div class="cgames">'+G.slice().reverse().map(function(g){ var wn=g.sa>g.sb?'a':(g.sb>g.sa?'b':''); return '<a href="'+g.u+'"><span>Week '+g.w+(g.po?' (postseason)':'')+'</span><b class="'+(wn==='a'?'pos':'')+'">'+f2(g.sa)+'</b><i>-</i><b class="'+(wn==='b'?'pos':'')+'">'+f2(g.sb)+'</b></a>'; }).join('')+'</div>'; }
-    else h+='<p class="note">No games against each other yet.</p>';
-    h+='<h3 class="csub">Against everyone</h3>'+row('Record',rec(A),rec(B),wp(A),wp(B))+row('Win %',(wp(A)*100).toFixed(1)+'%',(wp(B)*100).toFixed(1)+'%',wp(A),wp(B))
-      +row('Points for',f2(A.pf),f2(B.pf),A.pf,B.pf)+row('Points against',f2(A.pa),f2(B.pa),A.pa,B.pa,1)+row('Avg points',f1(A.pf/A.g),f1(B.pf/B.g),A.pf/A.g,B.pf/B.g)
-      +row('Highest score',f2(A.hi),f2(B.hi),A.hi,B.hi)+row('Lowest score',f2(A.lo),f2(B.lo),A.lo,B.lo)
-      +row('Playoff trips',A.pa_,B.pa_,A.pa_,B.pa_)+row('Playoff record',A.pw+'-'+A.pl,B.pw+'-'+B.pl,A.pw,B.pw)+row('Titles',A.ch,B.ch,A.ch,B.ch)+row('Seasons',A.sz,B.sz,null,null);
-    o.innerHTML=h; }
-  document.querySelectorAll('.cmp').forEach(function(sec){ var b=sec.querySelector('.cmpb'); if(b.options.length>1) b.selectedIndex=1; cmpRender(sec); });
-  document.addEventListener('change',function(e){ if(e.target.classList&&(e.target.classList.contains('cmpa')||e.target.classList.contains('cmpb'))) cmpRender(e.target.closest('.cmp')); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') rm.hidden=true; });
   window.addEventListener('hashchange',function(){ rm.hidden=true; var pg=document.querySelector('.pg[data-p="records"]'); if(pg&&!pg.hidden&&!pg._done){pg._done=1; renderRec(pg);} });
   (function(){
