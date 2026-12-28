@@ -183,7 +183,7 @@
 2308|Dante Fowler Jr.|LB|SEA||11|DL,LB
 2311|Leonard Williams|DE|SEA||11|
 2322|Arik Armstead|DE|JAX||11|
-2327|Bud Dupree|LB|||11|DL,LB
+2327|Bud Dupree|LB|CIN||11|DL,LB
 2330|Shaq Thompson|LB|BUF||11|
 2333|Laken Tomlinson|OL|GB||11|OG,OL
 2334|Phillip Dorsett|WR|ARI||11|
@@ -225,7 +225,7 @@
 3218|A'Shawn Robinson|DT|TB||10|
 3220|Jarran Reed|DT|SEA||10|
 3233|Kevin Byard III|DB|NE||10|
-3236|Maliek Collins|DT|CLE|Questionable|10|
+3236|Maliek Collins|DT|CLE|Out|10|
 3241|Jonathan Bullard|DE|DAL||10|
 3247|Joe Thuney|OL|CHI||10|OG,OL
 3248|Isaac Seumalo|G|ARI||10|
