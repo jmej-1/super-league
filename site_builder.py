@@ -4358,8 +4358,8 @@ class Site:
             SPR[pos_] = (float(o.x[0]), float(o.x[1]))
         spread = lambda i, m: (lambda ab: ab[0] + ab[1] * m)(SPR.get(s.pos(i), (2.0, .6)))
         k = SPR
-        calls = []
-        for w in s.weeks:
+        calls = []; AW_ = list(s.weeks) + [w for w in getattr(s, "pweeks", []) or [] if w in s.G and w in s.W and s_.wk_final(w)]          # every game counts: playoffs and consolation too
+        for w in AW_:
             for r, d in s.W[w].items():
                 act = {i: p for i, p in d["S"] + d["B"] if i != "0"}; st = [i for i, _ in d["S"] if i != "0"]; bn = [i for i, _ in d["B"] if i != "0"]
                 pool = [i for i in act if pj(w, i) > 0]
@@ -4426,9 +4426,8 @@ class Site:
         wk = defaultdict(float)
         for c in calls:
             if c["kind"] == "start": wk[(c["w"], c["r"])] += c["v"]   # exact points: every starter vs. who would likely have played instead, once each
-        mean = {w: 0.0 for w in s.weeks}       # raw: no league-average adjustment
-        adj = {(w, r): wk[(w, r)] - mean[w] for w in s.weeks for r in s.R}
-        season = {r: sum(adj[(w, r)] for w in s.weeks) for r in s.R}
+        adj = {(w, r): wk[(w, r)] for w in AW_ for r in s.W[w] if r in s.G[w]["scores"]}          # raw: no league-average adjustment; a bye week isn't a week
+        season = {r: sum(v for (_, r_), v in adj.items() if r_ == r) for r in s.R}
         # (stc/sic/pr kept empty: start/sit is a manager stat only)
         # (starter's points - bench player's) x the chance the call went against the odds, so locks and scrubs barely register
         stc = defaultdict(float); sic = defaultdict(float); pr = defaultdict(lambda: defaultdict(float))
@@ -5093,7 +5092,7 @@ class Site:
                 u_ = s_.turl(r, "") + "#lineups"; n_ = SS_["n"][r]
                 add("m_ss", v, f"{v:+.1f}", r, [r], u=u_, x=f"{n_} calls")
                 add("m_sslo", -v, f"{v:+.1f}", r, [r], u=u_, x=f"{n_} calls")
-            hi = Counter(); lo = Counter(); mvp = Counter(a["mvp"][1] for a in s.awards)
+            hi = Counter(); lo = Counter(); mvp = Counter(a["mvp"][1] for a in s.awards); FW_ = list(s.weeks) + [w for w in getattr(s, "pweeks", []) or [] if w in s.G and w in s.W and s_.wk_final(w)]
             for w in s.weeks:
                 sc = s.G[w]["scores"]; hi[max(sc, key=sc.get)] += 1; lo[min(sc, key=sc.get)] += 1
             for r in s.R:
@@ -5110,7 +5109,7 @@ class Site:
                 if nmv[r] >= 5: v = pk[r] / nmv[r]; add("m_wveff", v + nmv[r] * 1e-7, f"{v:+.2f}", r, [r], u=um, x=f"{pk[r]:.2f} wins added in {nmv[r]} moves")
                 if ntr[r] + nmv[r] >= 5: v = (trw[r] + pk[r]) / (ntr[r] + nmv[r]); add("m_eff", v + (ntr[r] + nmv[r]) * 1e-7, f"{v:+.2f}", r, [r], u=um, x=f"{trw[r] + pk[r]:.2f} wins added in {ntr[r] + nmv[r]} trades and moves")
                 opt = act = 0.0; over = 0.0; nproj = 0
-                for w in s.weeks:
+                for w in [w for w in FW_ if r in s.W[w] and r in s.G[w]["scores"]]:
                     d = s.W[w][r]; o_, _ = s.best([(i, s.pos(i), p) for i, p in d["S"] + d["B"] if i != "0"]); opt += o_; act += s.G[w]["scores"][r]
                     pg_ = s_.pregame(w, r)
                     if pg_: over += s.G[w]["scores"][r] - pg_[0]; nproj += 1
@@ -5201,10 +5200,31 @@ class Site:
                 u = s_.turl(r, ""); rec_ = f"{PW_[r]}-{PL_[r]}"
                 addp("po_wins", PW_[r], str(PW_[r]), r, [r], u=u, x=rec_); addp("po_pct", PW_[r] / PG_[r] + PG_[r] * 1e-6, pct(PW_[r] / PG_[r]), r, [r], u=u, x=rec_)
                 addp("po_pf", PF_[r], fp(PF_[r]), r, [r], u=u, x=f"{PG_[r]} game{'' if PG_[r] == 1 else 's'}"); addp("po_ppg", PF_[r] / PG_[r], fp(PF_[r] / PG_[r]), r, [r], u=u, x=f"{PG_[r]} game{'' if PG_[r] == 1 else 's'}")
+            POK_ = {(w, r): (b if r == a else a) for w, g in po_g if s_.wk_final(w) for a, b in g["pairs"] for r in (a, b) if a in sd_ and b in sd_ and sd_.index(a) < Ppo_ and sd_.index(b) < Ppo_}
+            SSP_ = s_.startsit(); u_ = lambda w, r: s_.gurl(w, *s_.game_of.get((w, r), (r, r)), "")
+            for c in SSP_["calls"]:
+                if (c["w"], c["r"]) not in POK_ or abs(c["v"]) < 1e-9: continue
+                k_ = f'm_{"st" if c["kind"] == "start" else "si"}{"best" if c["v"] > 0 else "worst"}'
+                addp(k_, abs(c["v"]), f'{c["v"]:+.1f}', c["r"], [c["r"]], p=c["a"] if c["kind"] == "start" else c["b"], o=POK_[(c["w"], c["r"])], w=c["w"], u=u_(c["w"], c["r"]), x=s_.ss_line(c, 2))
+            TP_ = defaultdict(lambda: dict(ss=0.0, act=0.0, opt=0.0, over=0.0, n=0))
+            for (w, r), o in sorted(POK_.items()):
+                X_ = TP_[r]; d = s.W[w][r]; act_ = s.G[w]["scores"][r]; opt_, _ = s.best([(i, s.pos(i), p) for i, p in d["S"] + d["B"] if i != "0"]); v_ = SSP_["adj"].get((w, r), 0.0); pg_ = s_.pregame(w, r)
+                addp("g_ss", v_, f"{v_:+.1f}", r, [r], o=o, w=w, u=u_(w, r)); addp("g_sslo", -v_, f"{v_:+.1f}", r, [r], o=o, w=w, u=u_(w, r))
+                addp("g_bench", opt_ - act_, fp(opt_ - act_), r, [r], o=o, w=w, u=u_(w, r), x=f"{fp(act_)} of {fp(opt_)} possible")
+                X_["ss"] += v_; X_["act"] += act_; X_["opt"] += opt_; X_["over"] += act_ - pg_[0] if pg_ else 0.0; X_["n"] += 1
+            for r, X_ in TP_.items():
+                ul_ = s_.turl(r, "") + "#lineups"; ng_ = f"{X_['n']} game{'' if X_['n'] == 1 else 's'}"
+                for pre_ in ("", "c_"):          # one postseason, and every postseason
+                    addp(pre_ + "m_ss", X_["ss"], f"{X_['ss']:+.1f}", r, [r], u=ul_, x=ng_); addp(pre_ + "m_sslo", -X_["ss"], f"{X_['ss']:+.1f}", r, [r], u=ul_, x=ng_)
+                    addp(pre_ + "l_eff", X_["act"] / X_["opt"], shr(round(X_["act"], 2) / round(X_["opt"], 2)), r, [r], u=ul_, x=f"{fp(X_['act'])} of {fp(X_['opt'])}")
+                    addp(pre_ + "l_bench", X_["opt"] - X_["act"], fp(X_["opt"] - X_["act"]), r, [r], u=ul_, x=ng_); addp(pre_ + "l_over", X_["over"], f"{X_['over']:+.1f}", r, [r], u=s_.turl(r, ""), x=ng_)
+            for r in PG_: addp("f_pct", PW_[r] / PG_[r] + PG_[r] * 1e-6, pct(PW_[r] / PG_[r]), r, [r], u=s_.turl(r, ""), x=f"{PW_[r]}-{PL_[r]}")
             # ---- titles and playoff trips are career records, with everything else
             tg_ = s_.title_game() if hasattr(s_, "title_game") else None
             if s.last >= s.L.get("regular_season_weeks", 14) and sd_:
+                for r in sd_[:Ppo_]: addp("c_poapp", 1, "1", r, [r], u=s_.turl(r, ""), x=str(yr))
                 for r in sd_[:Ppo_]: E_["c_poapp"].append(dict(v=1, e=["1", r, "", 0, 0, yr, s_.turl(r, ""), str(yr), 1], rs={r}, y="all", only=None))
+            if tg_: addp("c_titles", 1, "1", tg_[1], [tg_[1]], u=s_.turl(tg_[1], ""), x=str(yr))
             if tg_: E_["c_titles"].append(dict(v=1, e=["1", tg_[1], "", 0, 0, yr, s_.turl(tg_[1], ""), str(yr), 1], rs={tg_[1]}, y="all", only=None))
         out = {}
         for sc_ in ["L"] + [str(r) for r in s.R]:
@@ -8165,17 +8185,29 @@ class Site:
         g += (lg(a, py(1)) + f'<text x="33" y="{py(1) + 5:.1f}" font-size="13" font-weight="700" fill="{tA}">{E(s_.M[a])}</text>'
               + lg(b, py(0)) + f'<text x="33" y="{py(0) + 5:.1f}" font-size="13" font-weight="700" fill="{tB}">{E(s_.M[b])}</text>')
         days = []; QP = list(POS) + list(QF)
+        def ticks(L):          # kickoff times under a chart: [(x, text)], slid apart just enough that no two touch, whatever the schedule
+            L = [[x, x, tl, 8.1 * len(tl) + 8] for x, tl in sorted(L)]; gap = lambda a, b: (a[3] + b[3]) / 2; n_ = len(L)
+            fs = 14 if not n_ else min(14.0, 14 * Wd / max(1.0, sum(q[3] for q in L)))
+            for q in L: q[3] *= fs / 14
+            for _ in range(40):
+                for a_, b_ in zip(L, L[1:]):
+                    g_ = gap(a_, b_) - (b_[0] - a_[0])
+                    if g_ > 0.1: a_[0] -= g_ / 2; b_[0] += g_ / 2
+            for k in range(n_): L[k][0] = max(L[k][0], L[k][3] / 2 if k == 0 else L[k - 1][0] + gap(L[k - 1], L[k]))
+            for k in reversed(range(n_)): L[k][0] = min(L[k][0], Wd - L[k][3] / 2 if k == n_ - 1 else L[k + 1][0] - gap(L[k], L[k + 1]))
+            return "".join(f'<text x="{x:.1f}" y="{Hd - 34}" text-anchor="middle" font-size="{fs:.3g}" fill="var(--mute)">{E(tl)}</text>' for x, _, tl, _w in L)
+        TL_ = [] if TK else [(QP[k], "Pregame" if q[2] is None else q[2].strftime("%-I:%M %p").replace(":00", "")) for k, q in enumerate(list(pts) + [(f[0], f[1], f[2]) for f in fut]) if q[0] != "·"]
+        if TK: TL_ = [(fx, tl) for fx, tl, _d in TK]
+        g += ticks([(px(x), tl) for x, tl in TL_])
         if TK:                       # ticks at each kickoff, day bands under them
             for fx, tl, dname in TK:
-                g += (f'<line x1="{px(fx):.1f}" x2="{px(fx):.1f}" y1="{T_}" y2="{Hd - B_}" stroke="var(--rule)" stroke-width="1"/>'
-                      f'<text x="{px(fx):.1f}" y="{Hd - 34}" text-anchor="middle" font-size="14" fill="var(--mute)">{E(tl)}</text>')
+                g += (f'<line x1="{px(fx):.1f}" x2="{px(fx):.1f}" y1="{T_}" y2="{Hd - B_}" stroke="var(--rule)" stroke-width="1"/>')
                 if days and days[-1][0] == dname: days[-1][2] = fx
                 else: days.append([dname, fx, fx])
             days = [[dn, x0, x1, True] for dn, x0, x1 in days]
         else:
             for k, (lab, _, g_, *_r) in enumerate(list(pts) + [(f[0], f[1], f[2]) for f in fut]):
-                tl = "Pregame" if g_ is None else g_.strftime("%-I:%M %p").replace(":00", "")          # 9:30 AM, 1 PM, 4:05 PM, 8:20 PM: the day bands below say which day
-                if lab != "·": g += f'<text x="{px(QP[k]):.1f}" y="{Hd - 34}" text-anchor="middle" font-size="14" fill="var(--mute)">{E(tl)}</text>'
+                # 9:30 AM, 1 PM, 4:05 PM, 8:20 PM: the day bands below say which day
                 if g_ is not None and lab != "·":
                     dname = g_.strftime("%a").upper()
                     if days and days[-1][0] == dname: days[-1][2] = k
@@ -8189,6 +8221,8 @@ class Site:
                 for x, y in zip(D_, D_[1:]):
                     g_ = 46 - (y[3] - x[3])
                     if g_ > 0.1: x[3] -= g_ / 2; y[3] += g_ / 2
+            for k in range(len(D_)): D_[k][3] = max(D_[k][3], 20 if k == 0 else D_[k - 1][3] + 46)          # whatever the schedule: names stay 46 apart and on the chart
+            for k in reversed(range(len(D_))): D_[k][3] = min(D_[k][3], Wd - 20 if k == len(D_) - 1 else D_[k + 1][3] - 46)
             return D_
         for dname, x0, x1, xc_ in dayrow(px):
             g += (f'<line x1="{x0:.1f}" x2="{x1:.1f}" y1="{Hd - 24}" y2="{Hd - 24}" stroke="var(--rule)" stroke-width="2"/>'
@@ -8221,12 +8255,8 @@ class Site:
                    f'<text x="{Wd - R + 8}" y="{fy_(v) + 4:.1f}" font-size="12" fill="var(--mute)">{v}</text>')
         if TK:
             for fx_, tl, _d in TK:
-                h2 += (f'<line x1="{pxf(fx_):.1f}" x2="{pxf(fx_):.1f}" y1="{T_}" y2="{Hd - B_}" stroke="var(--rule)" stroke-width="1"/>'
-                       f'<text x="{pxf(fx_):.1f}" y="{Hd - 34}" text-anchor="middle" font-size="14" fill="var(--mute)">{E(tl)}</text>')
-        else:
-            for k, (lab, _, g_, *_r) in enumerate(list(pts) + [(f[0], f[1], f[2]) for f in fut]):
-                tl = "Pregame" if g_ is None else g_.strftime("%-I:%M %p").replace(":00", "")
-                if lab != "·": h2 += f'<text x="{pxf(QP[k]):.1f}" y="{Hd - 34}" text-anchor="middle" font-size="14" fill="var(--mute)">{E(tl)}</text>'
+                h2 += (f'<line x1="{pxf(fx_):.1f}" x2="{pxf(fx_):.1f}" y1="{T_}" y2="{Hd - B_}" stroke="var(--rule)" stroke-width="1"/>')
+        h2 += ticks([(pxf(x), tl) for x, tl in TL_])
         for dname, x0, x1, xc_ in dayrow(pxf):
             h2 += (f'<line x1="{x0:.1f}" x2="{x1:.1f}" y1="{Hd - 24}" y2="{Hd - 24}" stroke="var(--rule)" stroke-width="2"/>'
                    f'<text x="{xc_:.1f}" y="{Hd - 8}" text-anchor="middle" font-size="13" font-weight="700" letter-spacing=".06em" fill="var(--ink)">{dname}</text>')
@@ -10516,12 +10546,12 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       // every start of his career, one bar each, colored only by the kind of game: regular season, playoffs, consolation.
       // A start he didn't play (NFL bye, DNP) is still a start: it shows its 0, nothing more. One season after another, the year under each run
       var WK_=[]; Object.keys(d.sea).sort().forEach(function(y){ (d.sea[y].w||[]).filter(function(x){ return x[2]&&x[3]!==undefined; }).sort(function(a,b){ return a[0]-b[0]; }).forEach(function(x){ WK_.push([y,x]); }); });
-      if(WK_.length>=3){
+      if(WK_.length){
         var PRc_=window.PRND||{}, CONc_={'Consolation':1,'3rd place':1,'5th place':1,'7th place':1,'9th place':1};
         var kind_=function(x){ var b_=PRc_[x[0]], l_=b_&&b_[x[1]]; return !b_?'r':(l_&&CONc_[l_]?'c':'p'); }, KC_={r:'var(--turf)',p:'var(--turf)',c:'var(--turf)'}, KO_={r:'#05070D',p:'#E2AE2A',c:'#C3CCDB'};      // playoff and consolation starts are regular bars with a quiet edge (gold, silver); a Week MVP is the full gold
         var isMv2=function(L,x){ return (L||[]).some(function(m){ return m[0]===x[0]&&m[1]===x[1]; }); };
         var mx2=Math.max.apply(null,WK_.map(function(e){ return e[1][3]||0; }).concat([10]))*1.12, vw2=window.innerWidth||1000, Wd2=vw2<700?Math.max(260,vw2-60):640, Hd2=176, B2=Hd2+2, bars2='', has_={};
-        var bw2=Wd2/WK_.length, sm2=bw2<30;      // narrow (a phone, or many starts): every start still fits, the numbers get smaller
+        var bw2=Math.min(Wd2/WK_.length,84), sm2=bw2<30;      // narrow (a phone, or many starts): every start still fits, the numbers get smaller
         var mn2=Math.min.apply(null,WK_.map(function(e){ return e[1][3]||0; }).concat([0]))*1.12, k2=(B2-30)/(mx2-mn2), b2=B2-20+mn2*k2;      // the zero line; a negative start hangs below it
         WK_.forEach(function(e,k){ var x=e[1], S_=d.sea[e[0]]||{}, v=x[3]||0, hh=Math.abs(v)*k2, X=k*bw2+bw2*.18, wm_=isMv2(S_.m,x), kd=kind_(x), cx=(X+bw2*.32).toFixed(1);
           has_[kd]=1; if(wm_) has_.m=1;
@@ -10534,7 +10564,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         segs_.forEach(function(g,j){ var x0=g.k*bw2, x1=(g.k+g.n)*bw2;
           bars2+=(j?'<line x1="'+x0.toFixed(1)+'" x2="'+x0.toFixed(1)+'" y1="0" y2="'+Hd2+'" stroke="#E3E7EE"/>':'')+'<text x="'+((x0+x1)/2).toFixed(1)+'" y="'+(Hd2-1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--mute)">'+g.y+'</text>'; });
         var pf_=document.createElement('div'); pf_.className='pform pform2';
-        pf_.innerHTML='<div class="pfh">Every start<small>'+WK_.length+' starts</small></div><div class="pf2w"><svg viewBox="0 0 '+Wd2+' '+Hd2+'" width="100%" class="pf2s" style="position:static;display:block;height:auto" role="img" aria-label="Points in every start of his career">'+bars2+'</svg></div>'
+        pf_.innerHTML='<div class="pfh">Every start<small>'+WK_.length+(WK_.length===1?' start':' starts')+'</small></div><div class="pf2w"><svg viewBox="0 0 '+Wd2+' '+Hd2+'" width="100%" class="pf2s" style="position:static;display:block;height:auto" role="img" aria-label="Points in every start of his career">'+bars2+'</svg></div>'
           +'<div class="zkey" style="margin-top:6px">'+[['r','Regular season'],['p','Playoffs'],['c','Consolation']].filter(function(q){ return has_[q[0]]; }).map(function(q){ return '<span class="zk" style="--zc:'+KC_[q[0]]+(KO_[q[0]]?';--zo:'+KO_[q[0]]:'')+'">'+q[1]+'</span>'; }).join('')+(has_.m?'<span class="zk zmv">Week MVP</span>':'')+'</div>';
         secs[0].appendChild(pf_); } }
     var OPEN=/^(Where he ranks|Where they rank|By season|Season|Game log|Week by week)/;

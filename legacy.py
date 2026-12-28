@@ -102,9 +102,10 @@ def season_line(i, y, S, cred, lvw, dpick, fw, med, tb=0, wm=None, fin=(0, 0, 0)
     k_ = lambda w: min(3, max(1, w - fw + 3))          # 1 Wild Card, 2 semifinal, 3 final: each round is worth more than the last
     bye = any(x[8] == 5 for x in ros if x[0] == fw - 2) and any(g_[0] == fw - 2 for g_ in S.get("pgr", []))
     fa = any(g_[0] == fw for g_ in S.get("pgr", []))
-    c["post"] = (3 if S.get("pgr") else 0) + (1 if bye else 0) + (3 if fa else 0) + .5 * len([g_ for g_ in S.get("pgr", []) if not any(x[0] == g_[0] for x in po) and not (bye and g_[0] == fw - 2)]) \
+    stw = {x[0] for x in po} | {x[0] for x in S["w"] if x[2]}          # playoff weeks he started, a game still going included: that's not the bench
+    c["post"] = (3 if S.get("pgr") else 0) + (1 if bye else 0) + (3 if fa else 0) + .5 * len([g_ for g_ in S.get("pgr", []) if g_[0] not in stw and not (bye and g_[0] == fw - 2)]) \
         + sum(k_(x[0]) + (k_(x[0]) if x[3] and x[0] < fw else 0) + PLAYOFF[k_(x[0])] * next((val(z) + .25 + (.75 if x[3] else 0) for z in W if z[0] == x[0]), 0.0) for x in po)
-    RN = {1: "Wild Card", 2: "Semifinal", 3: "Championship"}; nb = len([g_ for g_ in S.get("pgr", []) if not any(x[0] == g_[0] for x in po) and not (bye and g_[0] == fw - 2)])
+    RN = {1: "Wild Card", 2: "Semifinal", 3: "Championship"}; nb = len([g_ for g_ in S.get("pgr", []) if g_[0] not in stw and not (bye and g_[0] == fw - 2)])
     add("post", "Made the playoffs", "", 3 if S.get("pgr") else 0); add("post", "First-round bye", "", 1 if bye else 0); add("post", "Made the final", "", 3 if fa else 0); add("post", "On the bench for a playoff game", x_(nb, .5), .5 * nb)
     for x in po:
         k = k_(x[0]); add("post", f"Started the {RN[k]}", "Won, counts double" if x[3] and x[0] < fw else "Won" if x[3] else "Lost", k + (k if x[3] and x[0] < fw else 0))
@@ -199,6 +200,12 @@ def compute(S, PD):
         out.append(dict(id=i, v=v, c=c, it=IT, T=dict(T), p=x[2], n=re.sub(r"\s*\(R\)$", "", x[3]), won=won, ru=len([x for x in ru if x[1] != "MVP"]), mv=[x for x in ru if x[1] == "MVP"], y=[a for a, _ in rows]))
     out.sort(key=lambda e: (-e["v"], e["n"])); pr = Counter()
     for k, e in enumerate(out, 1): pr[e["p"]] += 1; e["k"], e["pk"] = k, pr[e["p"]]
+    for key, grp in (("k", lambda e: 0), ("pk", lambda e: e["p"])):          # ranked on the full score, not the rounded one; a true tie shares the rank
+        last = {}
+        for e in out:
+            q = last.get(grp(e))
+            if q and abs(q["v"] - e["v"]) < 1e-6: e[key] = q[key]; e["t" + key] = q["t" + key] = 1
+            last[grp(e)] = e
     for k, _, _ in PARTS:
         for n, e in enumerate(sorted(out, key=lambda e: -e["c"][k]), 1): e.setdefault("r", {})[k] = n
     if S.title_game():          # the season is over: save its line, so later seasons add to it
@@ -215,13 +222,13 @@ CSS = """
 .lspt{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 30px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
 .lsp{align-content:start;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:baseline}.lsp span{font:700 14px var(--body)}.lsp b{font:800 19px/1 var(--disp)}.lsp i{grid-column:1/-1;height:7px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.lsp i u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#C9A227,#F2D46B)}
 .lsp small{grid-column:1/-1;font-size:12px;color:rgba(255,255,255,.62);min-height:15px}.lsp.neg b{color:#FFAE9F}.lsp.neg i u{background:#D8674F}
-.lgtop{margin:18px 0 6px;padding:0!important;border-radius:14px;overflow:hidden;color:#fff;background:radial-gradient(110% 130% at 50% -10%,#27488c 0,#0e1d41 52%,#081128 100%);box-shadow:inset 0 0 0 1px rgba(242,212,107,.45),0 14px 34px rgba(8,17,40,.2)}
-.lg3{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:end;text-align:center;padding:34px 20px 30px} .lg3>*{color:inherit;text-decoration:none} .lg3 .m{order:0} .lg3>:nth-child(2){order:-1} .lg3>:nth-child(3){order:1} .lg3 b{display:block;font:900 88px/.9 var(--disp);color:#fff;white-space:nowrap} .lg3 .m b{font-size:172px;line-height:.82;color:#F2D46B;text-shadow:0 0 44px rgba(242,212,107,.35)} .lg3 small{display:block;margin-top:12px;font:600 15px var(--body);color:rgba(255,255,255,.75)} .lg3 a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
-.lgtop .lgnum{padding:20px 24px 24px;border-top:1px solid rgba(255,255,255,.14);background:rgba(4,10,26,.35)}
+.lg3{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:14px;align-items:center;margin:18px 0 0} .lg3>*{container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;height:176px;border-radius:14px;text-align:center;text-decoration:none;color:#fff;background:radial-gradient(130% 120% at 50% 0,#27488c 0,#0e1d41 58%,#081128 100%);box-shadow:inset 0 0 0 1px rgba(242,212,107,.4),0 10px 26px rgba(8,17,40,.18)}
+.lg3>.m{height:216px;color:#0B1633;background:linear-gradient(155deg,#FBEBAE 0,#F2D46B 38%,#D9A92E 78%,#C08F1C 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),0 16px 38px rgba(184,144,28,.34)} .lg3 b{font:900 min(92px,calc(150cqi/var(--n)))/.86 var(--disp);white-space:nowrap} .lg3 .m b{font-size:min(156px,calc(165cqi/var(--n)))} .lg3 small{font:700 14.5px/1.1 var(--body);opacity:.8} .lg3 a:hover{filter:brightness(1.12)}
+.lgtop{margin:22px 0 6px;padding:22px 24px 24px!important;border-radius:14px;color:#fff;background:radial-gradient(110% 130% at 50% -10%,#1d3468 0,#0e1d41 52%,#081128 100%)}
 .lgw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;margin-top:12px} .lgwi{background:#fff;border:1px solid var(--rule);border-radius:10px;overflow:hidden} .lgwi[open],.lgwi.tot{grid-column:1/-1} .lgwi>summary,.lgwi.z,.lgwi.tot{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:9px 12px;align-items:center;padding:14px 16px;list-style:none} .lgwi>summary{cursor:pointer} .lgwi>summary::-webkit-details-marker{display:none} .lgwi>summary::before{content:none!important} .lgwi>summary::after{content:'';grid-column:3;grid-row:1;width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px} .lgwi[open]>summary::after{transform:rotate(225deg);margin-top:4px} .lgwi>summary:hover{background:#F6F8FC}
 .lgwi .t{font:700 16px var(--body)} .lgwi .t i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:9px;vertical-align:-1px} .lgwi>summary>b,.lgwi.z>b,.lgwi.tot>b{font:900 30px/1 var(--disp)} .lgwi u{grid-column:1/-1;height:7px;border-radius:9px;background:#E9EDF3;overflow:hidden;text-decoration:none} .lgwi u s{display:block;height:100%;border-radius:9px} .lgwi.z{opacity:.55} .lgwi.tot{background:var(--turf);color:#fff;border:0} .lgwi.tot b{color:#F2D46B}
 .lgwi table{width:100%;border-collapse:collapse;min-width:0} .lgwi td{padding:9px 16px;border-top:1px solid #EEF1F5;font-size:15px;white-space:normal} .lgwi td small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px} .lgwi td.r{font:800 19px var(--disp);text-align:right;white-space:nowrap;width:1%} .lgwi td.neg{color:var(--loss)} .lgwi tfoot td{border-top:2px solid var(--ink);font-weight:700}
-@media(max-width:760px){.lg3{grid-template-columns:1fr 1fr;gap:20px 0;padding:26px 14px 22px} .lg3 .m{grid-column:1/-1;order:-2} .lg3 .m b{font-size:148px} .lg3 b{font-size:66px} .lg3 small{margin-top:8px;font-size:14px} .lgw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.lg3{gap:8px} .lg3>*{height:112px;gap:8px;border-radius:12px} .lg3>.m{height:136px} .lg3 small{font-size:12.5px} .lgtop{margin-top:16px;padding:18px 16px 20px!important} .lgw{grid-template-columns:minmax(0,1fr)}}
 .lstb{margin:22px 0 0}
 .lspod{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px;margin:26px 0 22px;align-items:stretch}
 .lspc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:180px;padding:18px;border-radius:14px;text-decoration:none;color:#fff;background:radial-gradient(120% 140% at 0 0,#223f7c 0,#0e1d41 50%,#081128 100%);overflow:hidden}
@@ -281,13 +288,14 @@ def client(L):
         ks = [k for k, _, _ in PARTS]; pv = split([e["c"][k] for k in ks], round(e["v"])); P = []
         for k, v in zip(ks, pv):
             L_ = e["it"][k]; P.append([v, [[w(a), w(b), x] for (a, b, _), x in zip(L_, split([z[2] for z in L_], v))]])
-        out[e["id"]] = [round(e["v"]), e["k"], e["pk"], P]
+        out[e["id"]] = [round(e["v"]), e["k"], e["pk"], P, e.get("tk", 0), e.get("tpk", 0)]
     return dict(n=len(L), nm=[[n, c] for _, n, c in PARTS], w=list(W), p=out)
 
 
 JS = r"""<script>window.lgScore=function(id,d,nums){ var G=window.LGS, x=G&&G.p[id]; if(!x) return ['',''];
   var o=function(n){ var a=n%100,b=n%10; return n+(a>10&&a<14?'th':b===1?'st':b===2?'nd':b===3?'rd':'th'); }, e=function(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }, f=function(v){ return (v<0?'\u2212':'')+Math.abs(v).toFixed(1); };
-  var top='<div class="lgtop"><div class="lg3"><div class="m"><b>'+x[0]+'</b><small>Legacy score</small></div><a href="#/legacy"><b>'+o(x[1])+'</b><small>Overall</small></a><a href="#/legacy"><b>'+d.p+x[2]+'</b><small>Position</small></a></div>'+nums+'</div>';
+  var bx=function(c,n,l){ n=String(n); return (c?'<div class="m">':'<a href="#/legacy">')+'<b style="--n:'+Math.max(3,n.length)+'">'+n+'</b><small>'+l+'</small>'+(c?'</div>':'</a>'); };
+  var top='<div class="lg3">'+bx(0,(x[4]?'T-':'')+o(x[1]),'Overall')+bx(1,x[0],'Legacy score')+bx(0,(x[5]?'T-':'')+d.p+x[2],'Position')+'</div><div class="lgtop">'+nums+'</div>';
   var mx=Math.max.apply(null,x[3].map(function(p){ return p[0]; }))||1;
   var how='<section><h2>Legacy score</h2><div class="lgw">'+x[3].map(function(p,k){ var L=p[1], inn='<span class="t"><i style="background:'+G.nm[k][1]+'"></i>'+G.nm[k][0]+'</span><b>'+f(p[0])+'</b><u><s style="width:'+Math.max(0,100*p[0]/mx).toFixed(1)+'%;background:'+G.nm[k][1]+'"></s></u>';
       if(!L.length) return '<div class="lgwi z">'+inn+'</div>';
