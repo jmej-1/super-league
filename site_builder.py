@@ -3916,7 +3916,7 @@ class Site:
                 ("CPA", "Championship probability added: the same idea, measured in title odds instead of the week's game."),
                 ("Game-defining play", "The single play that moved the win chance the most in a game.")]),
               ("Managers", [
-                ("Start/sit", "Every start and benching judged against the pregame projections. A decision is worth the points it gained or lost (his points minus who would likely have played instead) times the pregame chance of that swap. Starting the obvious guy counts for little; starting the long shot who goes off counts for a lot."),
+                ("Start/sit", "Every start and benching judged against the pregame projections. A decision is worth the points it gained or lost (his points minus who would likely have played instead) times the pregame chance of that swap. Starting the obvious guy counts for little; starting the long shot who goes off counts for a lot. A player picked up after a starter's game kicked off is never held against that start."),
                 ("Points short of the best lineup", "The best possible lineup from the same players, in hindsight, minus what the lineup actually scored."),
                 ("Lineup efficiency", "Points scored as a share of that best possible lineup."),
                 ("Dead lineup spots", "Starting spots that couldn't score: empty, on bye or ruled out."),
@@ -4348,6 +4348,17 @@ class Site:
                 if l.startswith("#") or "|" not in l: continue
                 f = l.strip().split("|"); t_ = _dt.strptime(f[1], "%Y-%m-%dT%H:%MZ"); KO[(int(f[0]), f[2])] = t_; KO[(int(f[0]), f[3])] = t_
         ko = lambda w, i: KO.get((w, s_.team_at(w, i) if i.isdigit() else i))
+        # who was on whose roster when: a player picked up after a slot had locked was never a choice for that slot
+        MV_ = defaultdict(list)
+        for x in s.tx:
+            if x["status"] != "complete" or x["type"] == "veto" or not x.get("when"): continue
+            t_ = datetime.datetime.strptime(x["when"], "%Y-%m-%dT%H:%MZ")
+            for j, r_ in x["drops"]: MV_[(j, r_)].append((t_, 0))
+            for j, r_ in x["adds"]: MV_[(j, r_)].append((t_, 1))
+        for L_ in MV_.values(): L_.sort()
+        def got(w, r, b):          # when he joined, if that was after this week's first kickoff (None: there all along)
+            k0 = min((t for (w_, _), t in KO.items() if w_ == w), default=None); n_ = next(((t, a) for t, a in MV_.get((b, r), []) if k0 and t > k0), None)
+            return n_[0] if n_ and n_[1] else None
         # spreads, measured: every player with a projection who played, every week so far. Per position, how far actual scores land
         # from the projection is fit as a bell curve whose width = base + slope x projection (QBs swing about the same at any
         # projection; RBs and TEs swing more the higher they are projected)
@@ -4383,9 +4394,24 @@ class Site:
                                 if j not in own or put(own[j], seen): own[j] = i; return True
                         return False
                     return all(put(i, set()) for i in ids)
-                stp = [a for a in st if a in pool]
+                stp = [a for a in st if a in pool]; GOT = {b: got(w, r, b) for b in bn}
+                def late_ok(a, b):      # picked up mid-week: starters who had kicked off by then stay where they are, and he has to fit into a slot still open
+                    t0 = GOT.get(b)
+                    if not t0: return True
+                    lk = lambda i: bool(ko(w, i) and ko(w, i) <= t0)
+                    if lk(a) or lk(b): return False
+                    S_ = [i for i, _ in d["S"]]
+                    if len(S_) != len(s.slots): return True
+                    fr = [j for j, i in enumerate(S_) if i == "0" or not lk(i)]; own = {}
+                    def put(i, seen):
+                        for j in fr:
+                            if s.pos(i) in s.slots[j] and j not in seen:
+                                seen.add(j)
+                                if j not in own or put(own[j], seen): own[j] = i; return True
+                        return False
+                    return all(put(i, set()) for i in [i for i in S_ if i != "0" and i != a and not lk(i)] + [b])
                 def G(b):               # starters b could have replaced and still left a legal lineup
-                    return [a for a in stp if legal([x for x in st if x != a] + [b]) and not fluke(a, b)]
+                    return [a for a in stp if legal([x for x in st if x != a] + [b]) and not fluke(a, b) and late_ok(a, b)]
                 def fluke(a, b):      # a starter who didn't play: no fault if the news came after B's game had already locked
                     if played(w, a): return False
                     ka, kb = ko(w, a), ko(w, b)
@@ -4418,7 +4444,7 @@ class Site:
                     calls.append(dict(kind="start", w=w, r=r, a=a, ap=act[a], v=sum(x["v"] for x in parts), parts=sorted(parts, key=lambda x: -x["wt"]), out=False))
                 for a in st:                                                 # started a man with no game or projection over a real option
                     if a in pool: continue
-                    alts = [b for b in bnp if legal([x for x in st if x != a] + [b])]
+                    alts = [b for b in bnp if legal([x for x in st if x != a] + [b]) and late_ok(a, b)]
                     if alts:
                         b = max(alts, key=lambda b: act[b])
                         calls.append(dict(kind="start", w=w, r=r, a=a, ap=act[a], b=b, bp=act[b], v=act[a] - act[b], parts=[dict(a=a, b=b, p=1.0, ap=act[a], bp=act[b], v=act[a] - act[b], wt=1.0)], out=True))
