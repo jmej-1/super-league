@@ -413,7 +413,7 @@
 5127|Kyle Allen|QB|BUF||8|
 5133|Tyler Conklin|TE|DET||8|
 5154|Trent Sherfield|WR|BUF||8|
-5158|Dennis Gardeck|LB|JAX||8|
+5158|Dennis Gardeck|LB|JAX|Questionable|8|
 5189|Eddy Pineiro|K|SF||8|
 5222|Jalen Davis|CB|||8|
 5226|Poona Ford|DT|LAR|IR|8|
