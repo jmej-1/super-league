@@ -495,16 +495,12 @@ table.rost.curonly tr.gone{display:none}.pbar i.zby{background:#C3CEE3}.pbar i.z
 .txhm{display:grid;grid-template-columns:38px repeat(8,1fr);gap:3px;max-width:640px}.txhm span{font-size:11px;text-align:center}.txhm .hh,.txhm .hd{color:var(--mute);font-weight:700}.txhm .hd{text-align:left;align-self:center}.txhm .hc{height:30px;border-radius:4px;background:#F1F3F7;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:inset 0 0 0 1px #E6EAF0}
 .txwk{display:flex;align-items:flex-end;gap:4px;height:150px;max-width:640px;border-bottom:1px solid var(--rule)}.txb{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}.txb i{display:block;width:100%;background:var(--turf);border-radius:3px 3px 0 0;min-height:0}.txb b{font-size:11px;margin-bottom:2px}.txb span{position:absolute;bottom:-18px;font-size:11px;color:var(--mute)}
 .txwk{margin-bottom:24px}@media(max-width:600px){.txst{grid-template-columns:repeat(2,1fr)}.txhm{grid-template-columns:30px repeat(8,1fr)}.txhm .hc{height:26px;font-size:10px}}
-.mvl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid #DDE3EC;display:flex;flex-direction:column;gap:12px}
-.mvx{position:relative;background:var(--paper);border:1px solid #E3E7EE;border-radius:8px;padding:12px 14px}
-.mvx::before{content:'';position:absolute;left:-27px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--c,#9AA5B5);box-shadow:0 0 0 3px #fff}
-.mvx.dr{--c:var(--flag)}.mvx.tr{--c:var(--turf)}.mvx.vt{--c:var(--mute)}.mvx.wv,.mvx.fa{--c:var(--win,#1E7B4A)}.mvx.dp{--c:var(--loss,#B03A2E)}
-.mvh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.mvc{font:800 12px var(--body);color:#fff;background:var(--c);border-radius:999px;padding:3px 10px}.mvx.dr .mvc{color:var(--turf)}
-.mvw{font:700 13px var(--body);color:var(--mute)}.mvh time{margin-left:auto;font-size:12px;color:var(--mute)}
-.mvm{font-size:15px;line-height:1.7}.mvm .tn{color:var(--ink);text-decoration:none;white-space:nowrap}.mvm .tn i{vertical-align:-6px;margin-right:5px}
-.mvd{font-size:14px;margin-top:4px;color:var(--ink)}.mvd a{color:var(--ink);text-decoration:underline;text-decoration-color:#C9D1DE;text-underline-offset:3px}.mvd a:hover{text-decoration-color:var(--ink)}.mvd span{display:inline-block;min-width:58px;color:var(--mute);font-size:12px;font-weight:700;margin-right:6px}
-.mvs{margin-top:8px;padding-top:8px;border-top:1px dashed #E3E7EE;font-size:13px}.mvs b{color:var(--mute);font-size:12px;margin-right:6px}
-@media(max-width:600px){.mvh time{margin-left:0;width:100%}}
+.plog{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid #DDE3EC;display:grid;gap:12px} .plog-i{--c:var(--mute);position:relative;display:block;background:var(--paper);border:1px solid #E3E7EE;border-radius:8px;padding:14px 16px} .plog-i::before{content:'';position:absolute;left:-31px;top:18px;width:13px;height:13px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #fff}
+.plog-i.p-dr{--c:var(--flag)}.plog-i.p-tr{--c:var(--turf)}.plog-i.p-wv,.plog-i.p-fa{--c:var(--win)}.plog-i.p-dp{--c:var(--loss)}
+.plog-h{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;font:600 13px var(--body);color:var(--mute)} .plog-h time{margin-left:auto;font-weight:400} .plog-c{font:700 12px var(--body);color:#fff;background:var(--c);border-radius:999px;padding:3px 10px} .plog-i.p-dr .plog-c{color:var(--turf)}
+.plog-m{margin-top:10px;font-size:16px;line-height:1.6} .plog-m.f{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap} .plog-m .tn{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;margin-left:3px;color:var(--ink);text-decoration:none} .plog-m.f .tn{margin-left:0} .plog-a{font-style:normal;color:var(--mute);font-size:18px}
+.plog-t{display:grid;grid-template-columns:1fr 1fr;gap:0 24px} .plog-g{margin-top:10px;padding-top:9px;border-top:1px solid #E3E7EE;min-width:0} .plog-g span{display:block;font-size:12.5px;color:var(--mute)} .plog-g p{margin:2px 0 0;font-size:15px;line-height:1.45} .plog-g a{color:var(--ink)}
+@media(max-width:600px){.plog-h time{margin-left:0;width:100%}.plog-t{gap:0 14px}}
 .stint td{font:500 14px var(--body);font-variant-numeric:tabular-nums}.stint th:nth-child(n+3),.stint td:nth-child(n+3){text-align:center}.stint td.big{font:inherit;color:inherit}.stint b.ldr,.stint i.ldp{font-size:inherit;font-family:inherit;line-height:inherit}.stint b.ldr{font-weight:800}.stint tr.sttot td{font-weight:700}.stint tr.stsub2 td{background:#EEF1F5;color:#4A5568;font-weight:500;border-top:1px solid #E1E6ED}.stint tr.stsub2 .tn b{font-weight:600;color:#4A5568}.stint tr.sttot td{background:#fff}.stint .tn{color:var(--ink);text-decoration:none;white-space:nowrap}.stint .tn b{font:700 14px var(--body)}.stint .tn i{vertical-align:-6px;margin-right:6px}.stint .stwk{display:block;font-size:11.5px;margin-left:30px}
 .stint .nflm{margin:0 2px}@media(max-width:560px){.stint td,.stint th{padding:8px 4px;font-size:12.5px}.stint th:nth-child(5),.stint td:nth-child(5),.stint th:nth-child(7),.stint td:nth-child(7){display:none}.stint .tn b{font-size:12.5px}.stint td,.stint th{padding:8px 3px}.stint .stwk{margin-left:0}.stint .tn i{display:none}}
 .stint tr.stn2{display:none}.stint tbody.open tr.stn2{display:table-row}.stint tr.stn2 td:first-child{padding-left:26px}.stint .tn{color:var(--ink);text-decoration:none;white-space:nowrap}.stint .tn b{font:700 14px var(--body)}.stint .tn i{vertical-align:-6px;margin-right:5px}
@@ -9680,24 +9676,19 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('sty')){ e.preventDefault(); e.target.click(); } });
   // a player's moves as a timeline: what happened, who was on the other end, and what he did for that team after
   function movesHTML(d, ys){
-    var items=[];
+    var items=[], me='<b>'+esc(d.n.replace(/ \(R\)$/,''))+'</b>', G=function(lab,h){ return h?'<div class="plog-g"><span>'+lab+'</span><p>'+h+'</p></div>':''; };
     ys.forEach(function(y){ var S=d.sea[y]; if(!S) return;
-      S.x.forEach(function(t,k){
-        var nxt=S.x[k+1], end=nxt?nxt[0]:99, add=t[2]==='+', K=t[3], r=t[1];
-        var stint='';
-        var chip, cls, main, sub='';
-        if(K==='Draft'){ chip='Draft'; cls='dr'; main='Drafted by '+tnm(r)+', pick '+esc(t[4]);
-          }
-        else if(K==='Trade'||K==='Vetoed trade'){ var vt_=K!=='Trade'; chip=K; cls=vt_?'vt':'tr'; main=(vt_?'Trade to ':'Traded to ')+tnm(r)+' from '+tnm(t[5])+(vt_?' vetoed':'');
-          sub=((t[6]||[]).length?'<div class="mvd"><span>With</span>'+plist(t[6])+'</div>':'')+((t[7]||[]).length?'<div class="mvd"><span>For</span>'+plist(t[7])+'</div>':''); }
-        else if(!add){ chip='Dropped'; cls='dp'; main='Dropped by '+tnm(r);
-          if((t[6]||[]).length) sub='<div class="mvd"><span>Added</span>'+plist(t[6])+'</div>'; }
+      S.x.forEach(function(t){
+        var add=t[2]==='+', K=t[3], r=t[1], chip=K, cls, main, sub='', A=t[6]||[], B=t[7]||[];
+        if(K==='Draft'){ cls='dr'; main='Drafted by '+tnm(r)+', pick '+esc(t[4]); }
+        else if(K==='Trade'||K==='Vetoed trade'){ var v=K!=='Trade', nm=esc(TM[r][1]); cls=v?'vt':'tr';      // who got what, from the side of the team he went to
+          main=tnm(t[5])+' <i class="plog-a" aria-label="to">&rarr;</i> '+tnm(r); sub='<div class="plog-t">'+G(nm+(v?' would have got':' got'),me+(A.length?', '+plist(A):''))+G(nm+(v?' would have given':' gave'),plist(B))+'</div>'; }
+        else if(!add){ chip='Dropped'; cls='dp'; main='Dropped by '+tnm(r); sub=A.length?G('Picked up',plist(A)):''; }
         else { chip=K==='Waiver'?'Waiver claim':(K==='Free agent'?'Free agent':'Commissioner'); cls=K==='Waiver'?'wv':'fa';
-          main=(K==='Waiver'?'Claimed off waivers by ':(K==='Free agent'?'Picked up by ':'Returned to '))+tnm(r);
-          if((t[6]||[]).length) sub='<div class="mvd"><span>Dropped</span>'+plist(t[6])+'</div>'; }
-        items.push('<li class="mvx '+cls+'"><div class="mvh"><span class="mvc">'+chip+'</span><span class="mvw">'+(t[0]?wkl(t[0]):'Preseason')+', '+y+'</span>'+(t[4]&&K!=='Draft'?'<time>'+esc(t[4])+'</time>':'')+'</div><div class="mvm">'+main+'</div>'+sub+stint+'</li>');
+          main=(K==='Waiver'?'Claimed off waivers by ':(K==='Free agent'?'Picked up by ':'Returned to '))+tnm(r); sub=A.length?G('Dropped',plist(A)):''; }
+        items.push('<li class="plog-i p-'+cls+'"><div class="plog-h"><b class="plog-c">'+chip+'</b><span>'+(t[0]?wkl(t[0]):'Preseason')+', '+y+'</span>'+(t[4]&&K!=='Draft'?'<time>'+esc(t[4])+'</time>':'')+'</div><div class="plog-m'+(t[5]&&/rade$/.test(K)?' f':'')+'">'+main+'</div>'+sub+'</li>');
       }); });
-    return items.length?'<section><h2>Transaction history</h2><ol class="mvl">'+items.reverse().join('')+'</ol></section>':'';
+    return items.length?'<section><h2>Transaction history</h2><ol class="plog">'+items.reverse().join('')+'</ol></section>':'';
   }
   var INJ={Questionable:'Q',Doubtful:'D',Out:'O',Sus:'SUS'}; function ij(j){return j?' <span class="stg inj">'+esc(INJ[j]||j)+'</span>':'';}
   function ngame(ab,x){ var g=x.y===YR&&window.NSCH&&NSCH[ab]&&NSCH[ab][x.w]; if(!g) return '<span class="muted">-</span>';
@@ -10231,7 +10222,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var ord=function(n){ var s=['th','st','nd','rd'], v=n%100; return n+(s[(v-20)%10]||s[v]||s[0]); };
     var yrl=function(ex){ return ex===0?'Rookie':ord(ex+1)+' year'; };
     var off_=0, ag_=d.ag!=null?d.ag-off_:null, ex_=d.ex!=null?d.ex-off_:null, rkp=prank(id,yr||null), rko=prank(id,yr||null,1), rlk='#/players/'+d.p+'/pts/'+id;
-    var hs=(ag_!=null?'<span><b>'+ag_+'</b>age</span>':'')+(ex_!=null&&ex_>=0?'<span><b>'+(ex_===0?'R':(ex_+1))+'</b>NFL year</span>':'')
+    var hs=(ag_!=null?'<span><b>'+ag_+'</b>age</span>':'')+(ex_!=null&&ex_>=0?'<span><b>'+(ex_===0?'R':ord_(ex_+1))+'</b>NFL year</span>':'')
       +(function(){ var wo=prank(id,yr||null,1,3), wp=prank(id,yr||null,0,3);    // two ranks up top, both by WAR: among every player, and at his position
         if(!wo) return '';
         var tw=T[3], tag=wo<=5?'Top 5 player':wo<=10?'Top 10 player':wo<=25?'Top 25 player':tw<0?'Below replacement':'';

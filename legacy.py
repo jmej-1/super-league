@@ -24,14 +24,14 @@ BAD = re.compile(r"(lo|_loss|_lstreak|_winless|_noshow)$")
 STATW = {"p_start": 4, "py_pts": 4, "pc_pts": 4, "py_war": 4, "pc_war": 4, "py_ppg": 3, "pc_ppg": 3, "py_gmvp": 3, "pc_gmvp": 3, "py_wpa": 3, "pc_wpa": 3, "py_cpa": 3, "pc_cpa": 3,
          "p_gwpa": 2, "p_gcpa": 2, "p_ppts": 2, "p_wpa": 2, "p_cpa": 2, "py_top": 2, "pc_top": 2, "py_pm": 2, "pc_pm": 2, "py_std": 2, "pc_std": 2, "py_ptd": 2, "pc_ptd": 2,
          "p_startlo": 2, "py_ptslo": 2, "pc_ptslo": 2, "py_warlo": 2, "pc_warlo": 2, "py_ppglo": 2, "pc_ppglo": 2}          # everything else 1
-BOOKW = {"ALL": 1.0, "POS": .35, "ROOK": .25, "RPOS": .1}; POBOOK = .5          # league, position, rookie, rookie at a position; a playoff record is half of that
+BOOKW = {"ALL": 1.0, "POS": .5, "ROOK": .4, "RPOS": .2}; POBOOK = .5          # league, position, rookie, rookie at a position; a playoff record is half of that
 RPOOL = 5          # a rookie record at a position needs this many rookies who have started there
 WHAT = [("Honors", "MVP 60, Championship MVP 40, All-Super League and Rookie of the Year 20, Most Efficient and Undrafted Player 15, second team and Team MVP 12, Sixth Man 10, Steal of the Draft 8, Benchwarmer 3. Second place gets 60%, third 40%, fourth 25%, fifth 15%."),
         ("Season finishes", "Top scorer at his position 20, second 12, third 8, fourth and fifth 5. Leading his fantasy team in points 10 (quarterbacks 5), its top back or receiver 5."),
         ("Postseason", "A ring is 10, and 20 more for starting the final. Making the playoffs or the final is 3 each. Starts count double in the Wild Card, two and a half times in the semifinal, triple in the final."),
         ("Big games", "Weekly MVP 5, Game MVP 2, top at his position that week 2. 40 points 3, 30 points 1. 3 for every win his plays added and 1 for every 1% of title chance."),
         ("Production", "Points, WAR, PAA and wins from every start. An average start is worth about half a point. His best season counts in full, the next 95%, then 90%."),
-        ("Records", "4 for the big ones (points, WAR), then 3, 2 and 1. League records count in full, position records 35%, rookie 25%, rookie at a position 10%, playoff records half. Each one counts once, at its biggest level. Bad records take back half."),
+        ("Records", "4 for the big ones (points, WAR), then 3, 2 and 1. League records count in full, position records 50%, rookie 40%, rookie at a position 20%, playoff records half. Each one counts once, at its biggest level. Bad records take back half."),
         ("Longevity", "Seasons, starts and weeks on a roster, plus draft spot (1 to 8), trades and pickups. A bust loses most of his draft spot."),
         ("Kickers and defenses", "Half credit for anything measured against their own position.")]
 
