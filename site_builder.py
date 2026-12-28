@@ -208,6 +208,7 @@ tr.trh{display:none}
 .wpcard .sbh{display:block;font-size:12px;font-weight:600;color:#AFC0DA;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wpcard .sbd{font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;text-align:left;color:transparent}.wpcard .sbd.z{color:#8FA0BC}.wpcard .sbw b.z{color:#8FA0BC}.pbtab .pbw b.z{color:var(--mute)}.wpcard .sbd.up{color:#8FD6A4}.wpcard .sbd.dn{color:#F08F8F}
 .wpcard .sbtt{margin-right:14px;white-space:nowrap}.wpcard .sbtt b{color:#EEF2F8}.wpcard .sbtt.s0{box-shadow:inset 2px 0 0 #DCE3F0;padding-left:6px}.wpcard .sbtt.s1{box-shadow:inset 2px 0 0 #C9A21A;padding-left:6px}
+.wpc.ga .s0{box-shadow:inset 2px 0 0 #C9A21A!important}.wpc.ga .s1{box-shadow:inset 2px 0 0 #DCE3F0!important}
 .wpcard .sbx{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:5px;font-size:11.5px;color:#8FA0BC}.wpcard .sbx b{font-weight:700;color:#DCE3F0}.wpcard .sbx b.up{color:#8FD6A4}
 .wpcard .sbv{display:flex;align-items:baseline;justify-content:flex-end;gap:6px}.wpcard .sbv .sbd{min-width:38px}
 .wpcard .sbr{display:grid;grid-template-columns:4px 24px 1fr auto 96px;align-items:center;gap:8px;padding:3px 0}.wpcard .sbc{width:4px;height:22px;border-radius:2px}
@@ -620,10 +621,9 @@ a.prow[hidden]{display:none} a.prow:hover{background:#fff} a.prow:hover b{text-d
 .blb{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:36px;box-sizing:border-box;font:700 13px/1 var(--body);padding:0 12px 0 10px;border-radius:9px;border:0;background:#2B3B60;color:var(--chalk);cursor:pointer;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #050B1C;transition:transform .08s,background .15s;-webkit-tap-highlight-color:transparent}
 .blb svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.blb b{font:800 15px/1 var(--disp)!important;color:var(--flag)}button.blb:hover{background:#36497A}button.blb:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
 .blb[aria-pressed=true],button.blb[aria-pressed=true]:hover{background:var(--flag);color:#0B1A3A}.blb[aria-pressed=true] b{color:#0B1A3A}.blb.no{background:none;box-shadow:none;color:#7785A3;cursor:default;font-weight:600;padding:0}@media (max-width:760px){.blb{font-size:12.5px;gap:4px;padding:0 8px}.blb svg{width:13px;height:13px}.blb b{font-size:14px!important}}@media (max-width:385px){.blb{font-size:11.5px;gap:3px;padding:0 6px}.blb svg{width:12px;height:12px}}
-.dbox{background:var(--turf);border-radius:12px;padding:16px 16px 12px;color:var(--chalk)}.dch{position:relative;height:clamp(170px,26vw,250px);padding-top:34px;box-sizing:border-box;border-bottom:1px solid rgba(238,242,248,.28)}.dch svg{display:block;width:100%;height:100%;overflow:visible}
-.dch path{vector-effect:non-scaling-stroke}.dch .af{fill:var(--flag);opacity:.3}.dch .lnf{fill:none;stroke:var(--flag);stroke-width:2.5}.dch .au{fill:#C7D0E2;opacity:.24}.dch .lnu{fill:none;stroke:#C7D0E2;stroke-width:2.5}
-.dl{position:absolute;transform:translateX(-50%);z-index:1}.dl .im{display:block;width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 2px var(--turf)}
-.dtk{position:relative;height:24px;font-size:12px;color:#8E9AB3}.dtk span{position:absolute;top:6px;transform:translateX(-50%)}
+.dbox{background:var(--turf);border-radius:12px;padding:16px 16px 12px;color:var(--chalk)}.mneed{margin:0 0 16px;font-size:16px;line-height:1.4;color:#C7D0E2}.mneed b{color:#fff}
+.mh{display:grid;grid-template-columns:1fr 1fr;gap:14px;font:800 18px/1.15 var(--disp)}.mh span:last-child{text-align:right}.mh .f{color:var(--flag)}
+.mbs{display:grid;grid-template-columns:repeat(3,1fr) 1px repeat(3,1fr);gap:0 clamp(5px,1vw,12px);height:190px;margin:10px 0 14px}.mbs u{background:rgba(238,242,248,.25)}.mb{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;height:100%}.mb b{font:800 22px/1 var(--disp);margin-bottom:6px}.mb i{display:block;width:100%;max-width:96px;border-radius:5px 5px 0 0;background:#C7D0E2;flex:none}.mb.f i{background:var(--flag)}.mb small{margin-top:7px;font-size:12.5px;color:#A9B4CB;white-space:nowrap}
 .dr{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,1fr);align-items:baseline;gap:8px;padding:9px 0;border-top:1px solid rgba(238,242,248,.12)}.dr .dn{font:800 18px/1.1 var(--disp)}.dr.f .dn{color:var(--flag)}.dr span{text-align:right}.dr span b{font:800 22px/1 var(--disp)}.dr small{display:block;font-size:12px;color:#8E9AB3;margin-top:2px}
 .jktip{position:absolute;z-index:60;background:#fff;color:var(--ink);border-radius:10px;padding:9px 13px 10px;box-shadow:0 8px 26px rgba(0,0,0,.35);font-size:13px;line-height:1.35;text-align:center;white-space:nowrap}.jktip a{display:block;text-decoration:none;font:800 17px/1.15 var(--disp);color:var(--ink)}.jktip small{display:block;color:var(--mute);font-size:12.5px}.jktip b{font-weight:700}.jktip em{display:block;font-style:normal;color:#8A6A08;font-size:12.5px}
 .fproj{display:block;font:600 13px/1 var(--body);color:#B8C2D6;margin-top:6px;white-space:nowrap}
@@ -2788,6 +2788,12 @@ class Site:
     def now_pts(s_, w, r):
         lv = s_.live_of(w, r); return lv["locked"] if lv else 0.0
 
+    def gold_a(s_, w, a, b):
+        """Gold is one team for the whole matchup page: the winner, or whoever is favored right now. True when that's a."""
+        g = s_.s.G.get(w, {}).get("scores", {})
+        if a in g and b in g and s_.wk_final(w): return g[a] >= g[b]
+        try: return s_.win_p(s_.upcoming(w, a), s_.upcoming(w, b)) >= 0.5
+        except KeyError: return True
     def win_p(s_, a_mu_sd, b_mu_sd):
         (ma, sa), (mb, sb) = a_mu_sd, b_mu_sd
         if not math.hypot(sa, sb): return 1.0 if ma > mb else (0.0 if mb > ma else 0.5)     # nothing left to play: decided
@@ -4494,7 +4500,7 @@ class Site:
         for f in sorted(feats.values(), key=lambda f: order.index(f["base"])):
             bk, grp, lb = LB[f["base"]]; e = f["e"]; cats = f["cats"]
             if cats: lb += " (" + ", ".join(CAT.get(c, c) for c in sorted(cats, key=lambda c: ["ALL", "QB", "RB", "WR", "TE", "K", "DEF", "ROOK"].index(c))) + ")"
-            who = f"{s_.pn(e[2])}, {s_.M[e[1]]}" if e[2] else (f"{s_.M[e[1]]} over {s_.M[e[3]]}" if f["base"] in ("g_blow", "g_upset", "g_improb", "g_down") and e[3] else s_.M[e[1]])
+            who = f"{s_.pn(e[2])}, {s_.M.get(e[1], 'free agent')}" if e[2] else (f"{s_.M[e[1]]} over {s_.M[e[3]]}" if f["base"] in ("g_blow", "g_upset", "g_improb", "g_down") and e[3] else s_.M[e[1]])
             kind = {"team": "Team", "player": "Player", "mgr": "Manager"}[bk] + ", " + grp.lower()
             cards.append((lb, e[0], f"{who}. {kind}", (pre + e[6]) if e[6] else ""))
         return '<div class="recs">' + "".join(f'<a class="rec" href="{u or "#"}"><span class="k">{E(k)}</span><span class="v">{E(v)}</span><span class="w">{E(x)}</span></a>' for k, v, x, u in cards) + "</div>"
@@ -4927,6 +4933,14 @@ class Site:
             tot(i, X["by"].most_common(1)[0][0], [r for r in X["by"]], X, sum(top[i].values()), "L")
         for (i, r), X in agg_t.items():
             tot(i, r, [r], X, top[i][r], "T")
+        if not _po:     # one week as a free agent
+            for w_ in s.weeks:
+                for i, p_ in getattr(s, "NP", {}).get(w_, {}).items():
+                    if i in ROW_[w_] or not p_ or p_ < 3 or not s.pos(i): continue
+                    v_ = (p_ - R.at(w_, s.pos(i))) * wpp
+                    for P in PX_(i):
+                        add(f"p_fa_{P}", p_, fp(p_), 0, [], p=i, w=w_, u=f"player/{i}.html", only="L")
+                        if v_ > 0: add(f"p_fawar_{P}", round(v_, 2), f"{v_:+.2f}", 0, [], p=i, w=w_, u=f"player/{i}.html", x=f"{fp(p_)} pts", only="L")
         if not _po:     # points as a free agent: every NFL player who scored, rostered ever or not. Nobody's team: holder 0, his NFL team instead
             for i in sorted({i for w in s.weeks for i in getattr(s, "NP", {}).get(w, {})}):
                 fv_, fn_ = fa_pts(i)
@@ -7983,6 +7997,7 @@ class Site:
         return FR, FF, ticks
 
     def wp_chart(s_, w, a, b, pre):
+        gA = s_.gold_a(w, a, b); cA, cB = ("#C9A21A", "var(--turf)") if gA else ("var(--turf)", "#C9A21A"); tA, tB = ("#A8860F", "var(--turf)") if gA else ("var(--turf)", "#A8860F"); dA, dB = ("#C9A21A", "#DCE3F0") if gA else ("#DCE3F0", "#C9A21A")
         def sb(when, xa, xb, p, proj=False, ev=None, nev=None, prv=None, mix=None, pm=None):
             """The scoreboard over the charts: when, both teams' points so far and win chances, what each gained on this play, and the play."""
             inv = {x[1] for e in (ev or []) for x in e["who"]}                 # sides with a player on this play
@@ -8006,7 +8021,7 @@ class Site:
                 split = f'<span class="sbx">{part("Projections", mix[1])}{part("Clock since last play", mix[0])}{part("This play", mix[2])}</span>'
             elif not ev and not pm and prv and mix is not None and abs(mix[0] + mix[2]) + abs(mix[1]) >= 0.0005:   # a check-in with no play: the clock running out (and any projection news) is the whole move
                 split = f'<span class="sbx">{part("Projections", mix[1])}{part("Clock since last play", mix[0] + mix[2])}</span>'
-            left = f'<span class="sbL"><span class="sbh">{E(when)}</span>{row(a, xa, p, "#DCE3F0", xa0, p0)}{row(b, xb, 1 - p, "#C9A21A", xb0, 1 - p0)}{split}</span>'
+            left = f'<span class="sbL"><span class="sbh">{E(when)}</span>{row(a, xa, p, dA, xa0, p0)}{row(b, xb, 1 - p, dB, xb0, 1 - p0)}{split}</span>'
             return left + ((pjblk(pm) if pm else play(ev, nev)) if PBP_ else "")
         def nfl_(t): return f'<i class="nfl N{t}" role="img" aria-label="{t}"></i>' if t in NFL_NICK else ""
         import pbp as _pb
@@ -8090,18 +8105,18 @@ class Site:
             path = f"M{X[0]:.1f},{Y[0]:.1f}" + "".join(f" L{X[k]:.1f},{Y[k]:.1f}" for k in range(1, len(X)))
         gid = f"wpg{w}x{a}x{b}"; mid = py(0.5); off = (mid - T_) / (Hd - T_ - B_)
         g = (f'<defs><linearGradient id="{gid}" gradientUnits="userSpaceOnUse" x1="0" y1="{T_}" x2="0" y2="{Hd - B_}">'
-             f'<stop offset="{off:.4f}" stop-color="var(--turf)"/><stop offset="{off:.4f}" stop-color="#C9A21A"/></linearGradient>'
+             f'<stop offset="{off:.4f}" stop-color="{cA}"/><stop offset="{off:.4f}" stop-color="{cB}"/></linearGradient>'
              f'<linearGradient id="{gid}f" gradientUnits="userSpaceOnUse" x1="0" y1="{T_}" x2="0" y2="{Hd - B_}">'
-             f'<stop offset="0" stop-color="var(--turf)" stop-opacity=".22"/><stop offset="{off:.4f}" stop-color="var(--turf)" stop-opacity=".04"/>'
-             f'<stop offset="{off:.4f}" stop-color="#C9A21A" stop-opacity=".06"/><stop offset="1" stop-color="#C9A21A" stop-opacity=".3"/></linearGradient></defs>')
+             f'<stop offset="0" stop-color="{cA}" stop-opacity=".22"/><stop offset="{off:.4f}" stop-color="{cA}" stop-opacity=".04"/>'
+             f'<stop offset="{off:.4f}" stop-color="{cB}" stop-opacity=".06"/><stop offset="1" stop-color="{cB}" stop-opacity=".3"/></linearGradient></defs>')
         for v in (0, 0.25, 0.75, 1):
             g += f'<line x1="{L}" x2="{Wd - R}" y1="{py(v):.1f}" y2="{py(v):.1f}" stroke="var(--rule)" stroke-width="1" stroke-dasharray="4 4"/>'
         g += f'<path d="{path} L{X[-1]:.1f},{mid:.1f} L{X[0]:.1f},{mid:.1f} Z" fill="url(#{gid}f)"/>'
         g += f'<line x1="{L}" x2="{Wd - R}" y1="{mid:.1f}" y2="{mid:.1f}" stroke="#B6412E" stroke-width="2"/>'
         g += f'<text x="{Wd - R + 8}" y="{mid + 5:.1f}" font-size="14" font-weight="800" fill="#B6412E">50%</text>'          # the ends are marked by the logos on the left
         lg = lambda r, y: f'<foreignObject x="2" y="{y - 13:.1f}" width="26" height="26"><i class="im L{r}" style="display:block;width:26px;height:26px" aria-hidden="true"></i></foreignObject>'
-        g += (lg(a, py(1)) + f'<text x="33" y="{py(1) + 5:.1f}" font-size="13" font-weight="700" fill="var(--turf)">{E(s_.M[a])}</text>'
-              + lg(b, py(0)) + f'<text x="33" y="{py(0) + 5:.1f}" font-size="13" font-weight="700" fill="#A8860F">{E(s_.M[b])}</text>')
+        g += (lg(a, py(1)) + f'<text x="33" y="{py(1) + 5:.1f}" font-size="13" font-weight="700" fill="{tA}">{E(s_.M[a])}</text>'
+              + lg(b, py(0)) + f'<text x="33" y="{py(0) + 5:.1f}" font-size="13" font-weight="700" fill="{tB}">{E(s_.M[b])}</text>')
         days = []; QP = list(POS) + list(QF)
         if TK:                       # ticks at each kickoff, day bands under them
             for fx, tl, dname in TK:
@@ -8134,7 +8149,7 @@ class Site:
         g += f'<path d="{path}" fill="none" stroke="url(#{gid})" stroke-width="3.5" class="zl" style="--zw:3.5px" stroke-linecap="round"/>'
         dk = s_._dec.get((w, a, b))
         if dk is not None and (w in s_.s.G or (w, a, b) in getattr(s_, "_wend", {})):     # the moment it was over: ring it; the line then rides 100% to the end of the week
-            col = "var(--turf)" if pts[dk][1] == 1 else "#C9A21A"; yy = Y[dk]
+            col = cA if pts[dk][1] == 1 else cB; yy = Y[dk]
             g += (f'<circle cx="{X[dk]:.1f}" cy="{yy:.1f}" r="11" class="zc" style="--zr:11px" fill="none" stroke="{col}" stroke-width="2.5"/>'
                   ''
                   )
@@ -8144,7 +8159,7 @@ class Site:
             if pl_ and not shw[k]: continue      # nobody in the matchup scored on it: the line keeps it, dragging skips it
             g += (f'<circle class="wpd" cx="{X[k]:.1f}" cy="{Y[k]:.1f}" r="{6 if pl_ else 22}" fill="transparent" '
                   f'data-x="{X[k] / Wd * 100:.2f}" data-y="{Y[k] / Hd * 100:.2f}" data-card="{E(card)}"{"" if pl_ else ' tabindex="0" role="button"'}/>'
-                  + ("" if pl_ else f'<circle class="wpdv zc" style="--zr:4px" cx="{X[k]:.1f}" cy="{Y[k]:.1f}" r="4" fill="{"var(--turf)" if p >= 0.5 else "#C9A21A"}" stroke="var(--paper)" stroke-width="1.5"/>'))
+                  + ("" if pl_ else f'<circle class="wpdv zc" style="--zr:4px" cx="{X[k]:.1f}" cy="{Y[k]:.1f}" r="4" fill="{cA if p >= 0.5 else cB}" stroke="var(--paper)" stroke-width="1.5"/>'))
         # ---- game flow: both teams' running totals at the same time slots
         sa_ = [x[3][0] for x in pts]; sb_ = [x[3][1] for x in pts]
         fa_ = [f[3][0] for f in fut]; fb_ = [f[3][1] for f in fut]
@@ -8171,10 +8186,10 @@ class Site:
         ln = lambda vs, xs: " ".join(f"{x:.1f},{fy_(v):.1f}" for x, v in zip(xs, vs))
         if fut:
             fx = [XF[-1]] + [pxf(q) for q in QF]
-            h2 += (f'<polyline points="{ln([sa_[-1]] + fa_, fx)}" fill="none" stroke="var(--turf)" stroke-width="2" stroke-dasharray="3 5" opacity=".55"/>'
-                   f'<polyline points="{ln([sb_[-1]] + fb_, fx)}" fill="none" stroke="#C9A21A" stroke-width="2" stroke-dasharray="3 5" opacity=".7"/>')
-        h2 += (f'<polyline points="{ln(sb_, XF)}" fill="none" stroke="#C9A21A" stroke-width="3.2" class="zl" style="--zw:3.2px" stroke-linejoin="round" stroke-linecap="round"/>'
-               f'<polyline points="{ln(sa_, XF)}" fill="none" stroke="var(--turf)" stroke-width="3.2" class="zl" style="--zw:3.2px" stroke-linejoin="round" stroke-linecap="round"/>')
+            h2 += (f'<polyline points="{ln([sa_[-1]] + fa_, fx)}" fill="none" stroke="{cA}" stroke-width="2" stroke-dasharray="3 5" opacity=".55"/>'
+                   f'<polyline points="{ln([sb_[-1]] + fb_, fx)}" fill="none" stroke="{cB}" stroke-width="2" stroke-dasharray="3 5" opacity=".7"/>')
+        h2 += (f'<polyline points="{ln(sb_, XF)}" fill="none" stroke="{cB}" stroke-width="3.2" class="zl" style="--zw:3.2px" stroke-linejoin="round" stroke-linecap="round"/>'
+               f'<polyline points="{ln(sa_, XF)}" fill="none" stroke="{cA}" stroke-width="3.2" class="zl" style="--zw:3.2px" stroke-linejoin="round" stroke-linecap="round"/>')
         for k, (lab, p, _, (xa, xb), when, *ev_) in enumerate(pts):
             card = sb(when, xa, xb, p, prv=((pts[sh_[k]][3][0], pts[sh_[k]][3][1], pts[sh_[k]][1]) if sh_[k] is not None else None), mix=MX_[k], pm=PM_.get(k), ev=ev_[0] if ev_ else None, nev=("Pregame odds" if k == 0 else "Latest update" if lab == "·" else "Final" if "final" in str(when) else "Final whistle, no time left to score"))
             pl_ = lab == "·" and (w, a, b) in getattr(s_, "_wpos", {})
@@ -8185,8 +8200,8 @@ class Site:
             for v in (xa, xb):
                 h2 += f'<circle class="wpd" cx="{XF[k]:.1f}" cy="{fy_(v):.1f}" r="{5 if pl_ else 16}" fill="transparent" data-x="{XF[k] / Wd * 100:.2f}" data-y="{fy_(v) / Hd * 100:.2f}" data-card="{E(card)}"{"" if pl_ else ' tabindex="0" role="button"'}/>'
             if not pl_:
-                h2 += (f'<circle cx="{XF[k]:.1f}" cy="{fy_(xa):.1f}" r="3.5" class="zc" style="--zr:3.5px" fill="var(--turf)" stroke="var(--paper)" stroke-width="1.5" pointer-events="none"/>'
-                       f'<circle cx="{XF[k]:.1f}" cy="{fy_(xb):.1f}" r="3.5" class="zc" style="--zr:3.5px" fill="#C9A21A" stroke="var(--paper)" stroke-width="1.5" pointer-events="none"/>')
+                h2 += (f'<circle cx="{XF[k]:.1f}" cy="{fy_(xa):.1f}" r="3.5" class="zc" style="--zr:3.5px" fill="{cA}" stroke="var(--paper)" stroke-width="1.5" pointer-events="none"/>'
+                       f'<circle cx="{XF[k]:.1f}" cy="{fy_(xb):.1f}" r="3.5" class="zc" style="--zr:3.5px" fill="{cB}" stroke="var(--paper)" stroke-width="1.5" pointer-events="none"/>')
         lc, prev = 0, 0
         for xa, xb in zip(sa_, sb_):
             sg = (xa > xb) - (xa < xb)
@@ -8237,11 +8252,11 @@ class Site:
                    f'<tbody>{"".join(tb_rows)}</tbody></table></div><p class="note" style="margin:6px 0 0">Bold: the score that changed on that play, and the win chance that went up.</p></details>') if tb_rows else ""
         _lp = pts[-1]; _lev = next((x[5] for x in reversed(pts) if len(x) > 5 and x[5]), None)
         sbdef = sb(("Now, " if (w not in s_.s.G and s_.wk_live(w) and (w, a, b) not in getattr(s_, "_wend", {})) else "") + str(_lp[4]), _lp[3][0], _lp[3][1], _lp[1], ev=_lev, nev="Latest", prv=(_lp[3][0], _lp[3][1], _lp[1]) if _lev else None)   # the latest score and odds, with the most recent play
-        return (f'<section><h2>Win probability and game flow</h2><div class="panel wpc"><div class="rtog chips gft" role="group" aria-label="Chart">'
+        return (f'<section><h2>Win probability and game flow</h2><div class="panel wpc{" ga" if gA else ""}"><div class="rtog chips gft" role="group" aria-label="Chart">'
                 f'<button type="button" data-g="wp" aria-pressed="true">Win probability</button><button type="button" data-g="gf" aria-pressed="false">Game flow</button>'
                 f'<span class="wpstep"><button type="button" class="wps" data-d="-1" aria-label="Previous play or update">&#8249; Prev</button><button type="button" class="wps" data-d="1" aria-label="Next play or update">Next &#8250;</button></span></div>'
                 f'<div class="wpcard" data-def="{E(sbdef)}">{sbdef}</div><div class="gfv" data-g="wp"><svg viewBox="0 0 {Wd} {Hd}" width="100%" role="img" aria-label="Win probability by game time slot">{g}<line class="wpg" x1="0" x2="0" y1="{T_}" y2="{Hd - B_}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3" opacity="0" pointer-events="none"/></svg><p class="note wphint">Press and drag across either chart to see every play.</p>'
-                f'<div class="wplg"><span><i class="sw" style="background:var(--turf)"></i>{E(s_.M[a])} favored</span><span><i class="sw" style="background:#C9A21A"></i>{E(s_.M[b])} favored</span>'
+                f'<div class="wplg"><span><i class="sw" style="background:{cA}"></i>{E(s_.M[a])} favored</span><span><i class="sw" style="background:{cB}"></i>{E(s_.M[b])} favored</span>'
                 f'{"<span><i class=swd></i>Projection</span>" if fut else ""}</div>{lows}</div>'
                 f'<div class="gfv" data-g="gf" hidden>{fh}<svg viewBox="0 0 {Wd} {Hd}" width="100%" role="img" aria-label="Points by game time slot">{h2}<line class="wpg" x1="0" x2="0" y1="{T_}" y2="{Hd - B_}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3" opacity="0" pointer-events="none"/></svg>'
                 f'<p class="note" style="margin:4px 0 0">Points so far, play by play. Drag across it or tap a dot.</p></div>{pbp_tbl}</div></section>')
@@ -9029,28 +9044,38 @@ class Site:
         return f'<p class="wlede">{" ".join(t_)}</p>'
 
     def dist_html(s_, w, a, b):
-        """Range of outcomes: how likely each final score is for each team. A team's curve adds up its players: points already scored, plus everyone
-        still to play at his projection, with his position's spread, its lean toward big games, and what teammates share. The two curves make the win chance."""
+        """Range of outcomes: the chance of each winning margin, one side per team, adding up to the win chance; what the team behind needs once only a few
+        players are left; and each team's floor and ceiling (points scored plus everyone still to play, 10th and 90th percentile)."""
         from scipy.stats import pearson3
-        D = {}
+        s = s_.s; D = {}
         for r in (a, b):
             t = s_.TEAM[(w, r)]; m, sd = s_.upcoming(w, r); D[r] = (m, sd, max(t.get("skew") or 0.0, 1e-3), s_.now_pts(w, r) if t.get("live") else 0.0)
         if max(D[r][1] for r in D) < 0.5: return ""
         q = lambda r, p_: max(D[r][3], float(pearson3.ppf(p_, D[r][2], loc=D[r][0], scale=max(D[r][1], 0.01))))
-        lo = min(q(r, .004) for r in D); hi = max(q(r, .996) for r in D); lo, hi = lo - 2, hi + 2; X = np.linspace(lo, hi, 121); pos = lambda v: (v - lo) / (hi - lo) * 100
-        Y = {r: np.where(X >= D[r][3] - 1e-9, pearson3.pdf(X, D[r][2], loc=D[r][0], scale=max(D[r][1], 1.2)), 0.0) for r in D}
-        top = min(max(y.max() for y in Y.values()), 3.2 * min(y.max() for y in Y.values())) * 1.12
-        path = lambda y: "M" + "L".join(f"{pos(x):.2f} {100 - min(v / top, 1) * 100:.2f}" for x, v in zip(X, y)); fav = a if s_.win_p(s_.upcoming(w, a), s_.upcoming(w, b)) >= 0.5 else b
-        cl = lambda r: "f" if r == fav else "u"
-        svg = "".join(f'<path class="a{cl(r)}" d="{path(Y[r])}L{pos(X[-1]):.2f} 100L{pos(X[0]):.2f} 100Z"/><path class="ln{cl(r)}" d="{path(Y[r])}"/>' for r in sorted((a, b), key=lambda r: r == fav))
-        pk = {r: pos(float(X[int(np.argmax(Y[r]))])) for r in D}; l_, r_ = sorted((a, b), key=lambda r: pk[r]); gap = 11 - (pk[r_] - pk[l_])
-        lx = dict(pk)
-        if gap > 0: lx[l_] -= gap / 2; lx[r_] += gap / 2
-        lg = "".join(f'<span class="dl" style="left:{min(max(lx[r], 5), 95):.1f}%;top:{max(0, 100 - min(float(Y[r].max()) / top, 1) * 100):.1f}%">{s_.logo(r, "", "")}</span>' for r in (a, b))
-        st = 20 if hi - lo > 70 else 10; tk = "".join(f'<span style="left:{pos(v):.1f}%">{v}</span>' for v in range(int(math.ceil(lo / st)) * st, int(hi) + 1, st) if 3 < pos(v) < 97)
-        row = lambda r: f'<div class="dr {cl(r)}"><b class="dn">{E(s_.TN(r))}</b>' + "".join(f"<span><b>{v:.0f}</b><small>{k}</small></span>" for k, v in (("floor", q(r, .1)), ("expected", D[r][0]), ("ceiling", q(r, .9)))) + "</div>"
-        return (f'<section class="dist"><details{"" if s_.wk_live(w) else " open"}><summary><h2>Range of outcomes<i class="cv"></i> <small>8 in 10 land between floor and ceiling</small></h2></summary><div class="dbox"><div class="dch">{lg}<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" '
-                f'aria-label="How likely each final score is: {E(s_.TN(a))} around {D[a][0]:.0f}, {E(s_.TN(b))} around {D[b][0]:.0f}">{svg}</svg></div><div class="dtk">{tk}</div>{row(a)}{row(b)}</div></details></section>')
+        UA, UB = s_.upcoming(w, a), s_.upcoming(w, b); mg = UA[0] - UB[0]; pa = s_.win_p(UA, UB); z = norm.ppf(min(max(pa, 1e-6), 1 - 1e-6))
+        sdm = mg / z if abs(z) > .02 and mg / z > 0 else math.hypot(UA[1], UB[1]); st = min((3, 5, 10, 15, 20), key=lambda v: abs(v - .7 * sdm))
+        over = lambda v: float(1 - ncdf((v - mg) / sdm))          # chance a wins by more than v
+        A_ = [over(2 * st), over(st) - over(2 * st), pa - over(st)]; un = lambda v: 1 - over(-v); B_ = [1 - pa - un(st), un(st) - un(2 * st), un(2 * st)]
+        ga = pa >= 0.5; top = max(A_ + B_); lb = [f"{2 * st}+", f"{st} to {2 * st}", f"1 to {st}"]
+        num = lambda v: "<1%" if v < .005 else f"{v * 100:.0f}%"
+        col = lambda v, l, g: f'<div class="mb {"f" if g else "u"}"><b>{num(v)}</b><i style="height:calc((100% - 50px)*{max(.015, v / top):.3f})"></i><small>{l}</small></div>'
+        bars = "".join(col(v, l, ga) for v, l in zip(A_, lb)) + '<u aria-hidden="true"></u>' + "".join(col(v, l, not ga) for v, l in zip(B_, lb[::-1]))
+        def left(r):
+            lv = s_.TEAM[(w, r)].get("live")
+            return [i for i in lv["starters"] if i != "0" and (i not in lv["played"] or i in lv.get("inprog", ()))] if lv else None
+        La, Lb = left(a), left(b); need = ""
+        if La is not None and Lb is not None and 0 < len(La) + len(Lb) <= 4:          # few enough to say it by name
+            lead, tr = (a, b) if D[a][3] >= D[b][3] else (b, a); X = {a: La, b: Lb}; gap = D[lead][3] - D[tr][3]
+            nms = lambda I: " and ".join(x for x in (", ".join(s.nm(i) for i in I[:-1]), s.nm(I[-1])) if x)
+            if X[tr] and gap > 0:
+                need = (f"needs {nms(X[tr])} to outscore {nms(X[lead])} by more than {fp(gap)}" if X[lead] else f"needs more than {fp(gap)} from {nms(X[tr])}") + (" from here" if any(i in s_.TEAM[(w, r)]["live"].get("inprog", ()) for r in (a, b) for i in X[r]) else "")
+                need = f'<p class="mneed"><b>{E(s_.TN(tr))}</b> {E(need)}</p>'
+        cl = lambda r: "f" if (r == a) == ga else "u"
+        tp = {"floor": "One time in ten he finishes below this.", "ceiling": "One time in ten he finishes above this."}
+        rw_ = lambda r: f'<div class="dr {cl(r)}"><b class="dn">{E(s_.TN(r))}</b>' + "".join(f"<span><b>{v:.0f}</b><small{f' class=tip tabindex=0 data-tip={chr(34)}{tp[k]}{chr(34)}' if k in tp else ''}>{k}</small></span>" for k, v in (("floor", q(r, .1)), ("expected", D[r][0]), ("ceiling", q(r, .9)))) + "</div>"
+        row = lambda r: rw_(r) if D[r][1] >= .5 else f'<div class="dr {cl(r)}"><b class="dn">{E(s_.TN(r))}</b><span></span><span></span><span><b>{fp(D[r][3] or D[r][0])}</b><small>final</small></span></div>'
+        return (f'<section class="dist"><details{"" if s_.wk_live(w) else " open"}><summary><h2>Range of outcomes<i class="cv"></i></h2></summary><div class="dbox">{need}'
+                f'<div class="mh"><span class="{cl(a)}">{E(s_.TN(a))} wins by</span><span class="{cl(b)}">{E(s_.TN(b))} wins by</span></div><div class="mbs">{bars}</div>{row(a)}{row(b)}</div></details></section>')
     @shows_sleeper
     def _game_next(s_, w, a, b):
         s = s_.s; pre = "../"; nm = s_.s.nm; yr = s_.yr; out = s_.SIM[0]
@@ -9796,7 +9821,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
           var nT_=L.filter(function(x){return tv(x)===tv(e);}).length, shared=nT_>1?nT_:0, d=isP&&PD[e[2]], pn_=ps.indexOf('ROOK')===0?'rookie'+(ps.length>4?' '+ps.slice(4):''):ps;
           var lab=isP&&ps!=='ALL'?(/the #1 at his position/.test(c[1])?c[1].replace('the #1 at his position','the #1 '+pn_):(/ a player$/.test(c[1])?c[1].replace(/ a player$/,' a '+pn_):c[1]+' by a '+pn_)):c[1];
           var play=g[0]==='Single play', ty=play?'single play':'single game';
-          var who=isP?(d?d.n:'')+' ('+TM[e[1]][1]+')':(OVER[c[0]]&&e[3]?TM[e[1]][1]+(SYM[c[0]]||(window.VSK||{})[c[0]]?' vs. ':' over ')+TM[e[3]][1]:TM[e[1]][1]);
+          var who=isP?(d?d.n:'')+' ('+(TM[e[1]]?TM[e[1]][1]:'free agent')+')':(OVER[c[0]]&&e[3]?TM[e[1]][1]+(SYM[c[0]]||(window.VSK||{})[c[0]]?' vs. ':' over ')+TM[e[3]][1]:TM[e[1]][1]);
           var href='#/records/'+book+'/'+c[0]+(isP?'_'+ps:'');
           if(isP){ var id=c[0]+'|'+e[2]+'|'+e[4]+'|'+e[5]+'|'+e[0];       // the same performance in the league, position and rookie books: one row, the rest as tags
             if(pm[id]){ pm[id].also.push({lab:'Also the '+rlong(ps)+' record', href:href}); return; } }
@@ -10537,7 +10562,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       ['Single play',[['t_ppts','Most points'],['t_wpa','Most win probability added'],['t_cpa','Most championship probability added']]],
       ['Season',[['s_pct','Best record'],['s_pctlo','Worst record'],['s_wins','Most wins'],['s_wstreak','Longest win streak'],['s_lstreak','Longest losing streak'],['s_unbeat','Longest perfect start'],['s_winless','Longest winless start'],['s_pf','Most points'],['s_pflow','Fewest points'],['s_pa','Most points against'],['s_xw','Most xWins'],['s_clinch','Earliest playoff clinch'],['s_byecl','Earliest bye clinch'],['s_topcl','Earliest No. 1 seed clinch'],['s_elim','Earliest elimination'],['s_pfmiss','Most points to miss the playoffs'],['s_pfmake','Fewest points to make the playoffs'],['s_pctmiss','Best record to miss the playoffs'],['s_pctmake','Worst record to make the playoffs'],['s_pomiss','Highest playoff odds to miss the playoffs'],['s_pomake','Lowest playoff odds to make the playoffs'],['s_byemiss','Highest bye odds to miss a bye'],['s_byemake','Lowest bye odds to get a bye'],['s_lucky','Luckiest'],['s_unlucky','Unluckiest'],['s_bentot','Most bench points']],1],
       ['All-time',[['c_s_pct','Best win %'],['c_s_pctlo','Worst win %'],['c_s_wins','Most wins'],['c_s_wstreak','Longest win streak'],['c_s_lstreak','Longest losing streak'],['c_s_unbeat','Longest perfect start'],['c_s_winless','Longest winless start'],['c_s_pf','Most points'],['c_s_pflow','Fewest points'],['c_s_pa','Most points against'],['c_s_xw','Most xWins'],['c_s_lucky','Luckiest'],['c_s_unlucky','Unluckiest'],['c_s_bentot','Most bench points']],1,1]],
-    player:[['Single game',[['p_start','Most points'],['p_startlo','Fewest points'],['p_pm','Best PAA'],['p_pmlo','Worst PAA'],['p_war1','Most WAR'],['p_war1lo','Fewest WAR'],['p_gwpa','Most win probability added'],['p_gcpa','Most championship probability added'],['p_gpoa','Most playoff probability added'],['p_bench','Most points on the bench']]],
+    player:[['Single game',[['p_start','Most points'],['p_startlo','Fewest points'],['p_pm','Best PAA'],['p_pmlo','Worst PAA'],['p_war1','Most WAR'],['p_war1lo','Fewest WAR'],['p_gwpa','Most win probability added'],['p_gcpa','Most championship probability added'],['p_gpoa','Most playoff probability added'],['p_bench','Most points on the bench'],['p_fa','Most points as a free agent'],['p_fawar','Most WAR as a free agent']]],
       ['Single play',[['p_ppts','Most points'],['p_wpa','Most win probability added'],['p_cpa','Most championship probability added']]],
       ['Season',[['py_pts','Most points'],['py_ptslo','Fewest points'],['py_ppg','Most points per game'],['py_ppglo','Fewest points per game'],['py_ptd','Most passing touchdowns'],['py_std','Most scrimmage touchdowns'],['py_pm','Best PAA'],['py_pmlo','Worst PAA'],['py_war','Most WAR'],['py_tmwar','Most WAR for one team'],['py_warlo','Fewest WAR'],['py_wpa','Most win probability added'],['py_cpa','Most championship probability added'],['py_poa','Most playoff probability added'],['py_gmvp','Most game MVPs'],['py_top','Most weeks as the #1 at his position'],['py_wins','Most wins'],['py_loss','Most losses'],['py_wpct','Best win %'],['py_wpctlo','Worst win %'],['py_wstreak','Longest win streak'],['py_lstreak','Longest losing streak'],['py_unbeat','Longest perfect start'],['py_winless','Longest winless start'],['py_luck','Best supporting cast'],['py_unluck','Worst supporting cast'],['py_gs','Most starts'],['py_noshow','Most no-show starts'],['py_ss','Best start/sit calls on a player'],['py_sslo','Worst start/sit calls on a player'],['py_ben','Most points on the bench'],['py_fa','Most points as a free agent'],['py_fawar','Most WAR as a free agent'],['py_benppg','Most points per week on the bench']]],
       ['Career',[['pc_pts','Most points'],['pc_ptslo','Fewest points'],['pc_ppg','Most points per game'],['pc_ppglo','Fewest points per game'],['pc_ptd','Most passing touchdowns'],['pc_std','Most scrimmage touchdowns'],['pc_pm','Best PAA'],['pc_pmlo','Worst PAA'],['pc_war','Most WAR'],['pc_tmwar','Most WAR for one team'],['pc_warlo','Fewest WAR'],['pc_wpa','Most win probability added'],['pc_cpa','Most championship probability added'],['pc_poa','Most playoff probability added'],['pc_gmvp','Most game MVPs'],['pc_top','Most weeks as the #1 at his position'],['pc_wins','Most wins'],['pc_loss','Most losses'],['pc_wpct','Best win %'],['pc_wpctlo','Worst win %'],['pc_wstreak','Longest win streak'],['pc_lstreak','Longest losing streak'],['pc_unbeat','Longest perfect start'],['pc_winless','Longest winless start'],['pc_luck','Best supporting cast'],['pc_unluck','Worst supporting cast'],['pc_gs','Most starts'],['pc_noshow','Most no-show starts'],['pc_ss','Best start/sit calls on a player'],['pc_sslo','Worst start/sit calls on a player'],['pc_ben','Most points on the bench'],['pc_fa','Most points as a free agent'],['pc_fawar','Most WAR as a free agent'],['pc_benppg','Most points per week on the bench']],0,1]],

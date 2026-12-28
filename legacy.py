@@ -16,7 +16,7 @@ RUNNER = {2: .6, 3: .4, 4: .25, 5: .15}          # share of the award for each p
 FINISH = {1: 20, 2: 12, 3: 8, 4: 5, 5: 5}          # a season's rank at his position, by points as a starter; sixth to tenth is 2 at running back and receiver
 FPOS = {"K": .5, "DEF": .5}          # kickers and defenses: half
 PSCALE = .6; PLAYOFF = {1: 1.0, 2: 1.5, 3: 2.0}          # regular production, and how much extra a playoff start counts by round
-SKIP = re.compile(r"^(p_bench|p[yc]_(ben|benppg|fa|fawar|luck|unluck|ss|sslo))$")          # not his doing: bench and free-agent points, his supporting cast, his manager's calls
+SKIP = re.compile(r"^(p_bench|p_fa|p_fawar|p[yc]_(ben|benppg|fa|fawar|luck|unluck|ss|sslo))$")          # not his doing: bench and free-agent points, his supporting cast, his manager's calls
 BAD = re.compile(r"(lo|_loss|_lstreak|_winless|_noshow)$")
 WHAT = [("Honors", "Most Valuable Player 60, Championship MVP 40, All-Super League and Rookie of the Year 20, Most Efficient and Undrafted Player 15, All-Super League second team and Team MVP 12, Sixth Man 10, Steal of the Draft 8, Benchwarmer 3. Runners-up count too: second place earns 60% of the award, third 40%, fourth 25%, fifth 15%. MVP voting works the same way. Kickers and defenses get half for All-Super League."),
         ("Season finishes", "Finishing a season as the top scorer at his position is 20, second 12, third 8, fourth or fifth 5. Sixth to tenth is 2 for running backs and receivers. Leading his fantasy team in points is 10 (5 for a quarterback). Being its top running back or receiver is 5, any other position 2.5. Leading a team takes 7 starts for it. Kickers and defenses get half for where they finish at their position."),
@@ -175,8 +175,7 @@ def notes(e):
 
 CSS = """
 .lsx{--g:#F2D46B;position:relative;overflow:hidden;margin:18px 0 12px;padding:24px;border-radius:14px;color:#fff;background:radial-gradient(120% 140% at 0 0,#223f7c 0,#0e1d41 46%,#081128 100%);box-shadow:inset 0 0 0 1px rgba(242,212,107,.45),0 14px 34px rgba(8,17,40,.2);display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px 32px;align-items:center}
-.lsring{position:relative;width:196px;height:196px}.lsring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
-.lsring .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.lsring b{font:900 72px/.9 var(--disp);color:var(--g)}.lsring em{font:800 17px/1.2 var(--disp);font-style:normal;color:#fff;margin-top:6px}
+.lsno{font:900 128px/.82 var(--disp);color:var(--g);font-variant-numeric:tabular-nums;padding-right:6px}
 .lsx h2{margin:0;padding:0;border:0;font:900 30px/1.05 var(--disp);color:#fff}.lsrk{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0 14px}.lsrk div{line-height:1.1}.lsrk b{font:900 34px/1 var(--disp);color:var(--g)}.lsrk small{display:block;font-size:12.5px;color:rgba(255,255,255,.75);margin-top:3px}
 .lsnx{margin:0;font-size:14px;color:rgba(255,255,255,.8)}.lsnx a{color:var(--g);font-weight:700}
 .lspt{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 30px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
@@ -193,10 +192,13 @@ CSS = """
 .lsr .rk{font:800 17px var(--disp);color:var(--mute);text-align:center}.lsr .nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lsr .nm small{color:var(--mute);font-size:12px}.lsr .sc{font:900 24px/1 var(--disp);text-align:right}
 .lsb{display:flex;height:14px;border-radius:4px;overflow:hidden;gap:1px}.lsb i{display:block;height:100%}.lsr[hidden]{display:none}
 .lsmore{display:block;width:100%;padding:13px;border:0;background:#fff;font:700 14px var(--body);color:var(--ink);cursor:pointer}
-@media(max-width:760px){.lsx{padding:18px 16px;grid-template-columns:1fr;gap:16px;justify-items:center;text-align:center}.lsrk{justify-content:center}.lspt{width:100%;gap:12px 18px;text-align:left}.lsring{width:172px;height:172px}.lsring b{font-size:62px}
+@media(max-width:760px){.lsx{padding:18px 16px;grid-template-columns:1fr;gap:16px;justify-items:center;text-align:center}.lsrk{justify-content:center}.lspt{width:100%;gap:12px 18px;text-align:left}.lsno{font-size:104px;padding:0}
 .lspod{grid-template-columns:1fr 1fr}.lspc.k1{grid-column:1/-1}.lspc{min-height:138px;padding:14px}.lspc strong{font-size:21px}.lspc .sc{font-size:42px}
 .lsr{grid-template-columns:26px minmax(0,1fr) 52px;gap:4px 10px;padding:10px 12px}.lsr .lsb{grid-column:2/-1;grid-row:2;height:9px}.lsr .sc{font-size:22px}}
 """
+
+
+def ord_(n): return f"{n}{'th' if 10 < n % 100 < 14 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
 def page(S, L, pre, E):
@@ -207,9 +209,9 @@ def page(S, L, pre, E):
     for e in L:
         ex = " data-x hidden" if e["k"] > 50 else ""
         bar = "".join(f'<i style="width:{100 * e["c"][k] / top:.2f}%;background:{c}" title="{n} {e["c"][k]:.1f}"></i>' for k, n, c in PARTS if e["c"][k] > 0.05)
-        rows += f'<a class="lsr" data-p="{e["p"]}" href="#/player/{e["id"]}/legacy"{ex}><span class="rk">{e["k"]}</span><span class="nm"><b>{E(e["n"])}</b><small>{e["p"]}, {E(tm(e))}</small></span><span class="lsb">{bar}</span><span class="sc">{e["v"]:.0f}</span></a>'
+        rows += f'<a class="lsr" data-p="{e["p"]}" href="#/player/{e["id"]}/legacy"{ex}><span class="rk">{e["k"]}</span><span class="nm"><b>{E(e["n"])}</b><small>{e["p"]}{e["pk"]}, {E(tm(e))}<span class="ov" hidden>, {ord_(e["k"])} overall</span></small></span><span class="lsb">{bar}</span><span class="sc">{e["v"]:.0f}</span></a>'
     js = ("var b=event.target.closest(`button`);if(!b)return;var m=this.closest(`main`),p=b.dataset.p;[].forEach.call(this.children,function(x){x.setAttribute(`aria-pressed`,x===b)});"
-          "var n=0;[].forEach.call(m.querySelectorAll(`.lsr`),function(r){var ok=p===`All`||r.dataset.p===p;if(ok)n++;r.hidden=!ok||n>50;r.toggleAttribute(`data-x`,ok&&n>50);if(!r.dataset.k)r.dataset.k=r.querySelector(`.rk`).textContent;r.querySelector(`.rk`).textContent=p===`All`?r.dataset.k:n});"
+          "var n=0;[].forEach.call(m.querySelectorAll(`.lsr`),function(r){var ok=p===`All`||r.dataset.p===p;if(ok)n++;r.hidden=!ok||n>50;r.toggleAttribute(`data-x`,ok&&n>50);if(!r.dataset.k)r.dataset.k=r.querySelector(`.rk`).textContent;r.querySelector(`.rk`).textContent=p===`All`?r.dataset.k:n;r.querySelector(`.ov`).hidden=p===`All`});"
           "m.querySelector(`.lsmore`).hidden=n<=50")
     more = "var m=this.closest(`main`),pb=m.querySelector(`.lsf [aria-pressed=true]`),p=pb?pb.dataset.p:`All`;[].forEach.call(m.querySelectorAll(`.lsr[data-x]`),function(x){if(p===`All`||x.dataset.p===p)x.hidden=false});this.hidden=true"
     filt = f'<div class="rtog chips lsf" role="group" aria-label="Position" onclick="{js}">' + "".join(f'<button type="button" data-p="{p}" aria-pressed="{"true" if p == "All" else "false"}">{p}</button>' for p in ("All", "QB", "RB", "WR", "TE", "K", "DEF")) + "</div>"
@@ -225,15 +227,15 @@ def client(L):
     out = {}
     for e in L:
         up = L[e["k"] - 2] if e["k"] > 1 else None; nt = notes(e)
-        out[e["id"]] = [round(e["v"]), e["k"], e["pk"], 0, round(e["v"] / L[0]["v"], 3), [max(1, round(up["v"]) - round(e["v"])), up["n"]] if up else 0,          # the ring fills toward the best score ever
+        out[e["id"]] = [round(e["v"]), e["k"], e["pk"], 0, 0, [max(1, round(up["v"]) - round(e["v"])), up["n"]] if up else 0,
                         [[round(e["c"][k], 1), e["r"][k], nt[k]] for k, _, _ in PARTS]]
     mx = [round(max(abs(e["c"][k]) for e in L), 1) for k, _, _ in PARTS]
     return dict(n=len(L), mx=mx, nm=[n for _, n, _ in PARTS], p=out)
 
 
 JS = r"""<script>window.lgScore=function(id,d){ var G=window.LGS, x=G&&G.p[id]; if(!x) return '';
-  var o=function(n){ var a=n%100,b=n%10; return n+(a>10&&a<14?'th':b===1?'st':b===2?'nd':b===3?'rd':'th'); }, C=2*Math.PI*88;
-  return '<section class="lsx"><div class="lsring" role="img" aria-label="Legacy score '+x[0]+'"><svg viewBox="0 0 196 196"><circle cx="98" cy="98" r="88" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="11"/><circle cx="98" cy="98" r="88" fill="none" stroke="#E9C04A" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+(C*Math.max(.01,x[4])).toFixed(1)+' '+C.toFixed(1)+'"/></svg><div class="in"><b>'+x[0]+'</b></div></div>'
+  var o=function(n){ var a=n%100,b=n%10; return n+(a>10&&a<14?'th':b===1?'st':b===2?'nd':b===3?'rd':'th'); };
+  return '<section class="lsx"><div class="lsno">'+x[0]+'</div>'
     +'<div><h2>Legacy score</h2><div class="lsrk"><div><b>'+o(x[1])+'</b><small>all time, of '+G.n+'</small></div><div><b>'+o(x[2])+'</b><small>among '+d.p+(d.p==='DEF'?'':'s')+'</small></div></div><p class="lsnx">'+(x[5]?x[5][0]+' behind '+x[5][1]+'. ':'')+'<a href="#/legacy">All-time rankings</a></p></div>'
     +'<div class="lspt">'+x[6].map(function(p,k){ if(k===10&&!p[0]) return ''; var neg=p[0]<0; return '<div class="lsp'+(neg?' neg':'')+'"><span>'+G.nm[k]+'</span><b>'+(neg?'\u2212':'')+Math.abs(p[0])+'</b><i><u style="width:'+(G.mx[k]?Math.min(100,100*Math.abs(p[0])/G.mx[k]):0).toFixed(1)+'%"></u></i><small>'+[p[2],!neg&&p[0]>0&&p[1]<=10?o(p[1])+' all time':''].filter(Boolean).join('. ')+'</small></div>'; }).join('')+'</div></section>'; };</script>"""
 
@@ -330,14 +332,14 @@ def mnotes(e):
 
 def mpanel(e, L, pre):
     """The score card on a manager's page: the same look as a player's."""
-    o = lambda n: f"{n}{'th' if 10 < n % 100 < 14 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"; C = 2 * math.pi * 88
-    up = L[e["k"] - 2] if e["k"] > 1 else None; f = e["v"] / L[0]["v"]; nt = mnotes(e); h = ""
+    o = lambda n: f"{n}{'th' if 10 < n % 100 < 14 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+    up = L[e["k"] - 2] if e["k"] > 1 else None; nt = mnotes(e); h = ""
     for k, n, _ in MPARTS:
         v = e["c"][k]
         if k == "low" and v > -.05: continue
         mx = max(abs(x["c"][k]) for x in L) or 1
         h += f'<div class="lsp{" neg" if v < 0 else ""}"><span>{n}</span><b>{"−" if v < 0 else ""}{abs(v):.1f}</b><i><u style="width:{100 * abs(v) / mx:.1f}%"></u></i><small>' + ". ".join(x for x in (nt[k], f"{o(e['r'][k])} of {len(L)}" if v > 0 else "") if x) + "</small></div>"
-    return (f'<section class="lsx"><div class="lsring" role="img" aria-label="Legacy score {e["v"]:.0f}"><svg viewBox="0 0 196 196"><circle cx="98" cy="98" r="88" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="11"/><circle cx="98" cy="98" r="88" fill="none" stroke="#E9C04A" stroke-width="11" stroke-linecap="round" stroke-dasharray="{C * max(.01, f):.1f} {C:.1f}"/></svg><div class="in"><b>{e["v"]:.0f}</b></div></div>'
+    return (f'<section class="lsx"><div class="lsno">{e["v"]:.0f}</div>'
             f'<div><h2>Legacy score</h2><div class="lsrk"><div><b>{o(e["k"])}</b><small>all time, of {len(L)} managers</small></div></div><p class="lsnx">' + (f'{max(1, round(up["v"]) - round(e["v"]))} behind {up["n"]}. ' if up else "") + f'<a href="#/legacy-managers">All-time rankings</a></p></div><div class="lspt">{h}</div></section>')
 
 
