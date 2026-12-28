@@ -1293,7 +1293,7 @@
 10859|Sam LaPorta|TE|DET||3|
 10866|Aidan O'Connell|QB|LV||3|
 10867|Jake Bobo|WR|SEA|IR|3|
-10871|Luke Schoonmaker|TE|DAL|Questionable|3|
+10871|Luke Schoonmaker|TE|DAL|Out|3|
 10872|Felix Anudike-Uzomah|DE|KC|Out|3|
 10873|Nolan Smith Jr.|LB|PHI||3|DL,LB
 10874|Bryan Bresee|DT|NO|IR|3|
