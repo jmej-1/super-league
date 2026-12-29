@@ -200,7 +200,7 @@ def compute(S, PD):
         for r, d_ in s.W[w].items():
             v = {j: p - md.get(s.pos(j), 0.0) for j, p in d_["S"] if j != "0"}
             if r not in pl or not v: continue
-            b = max(v.values()); t_ = [j for j in v if abs(v[j] - b) < 1e-9]
+            t_ = S.gmvp_ids(w, r, md)          # one pick everywhere: the Game MVP when they won, the same rule when they lost
             for j in t_: tbw.setdefault(j, {})[w] = 1 / len(t_)
     now = {}
     FN = finishes(PD, yr); bf = os.path.join(D, "legacy_book.json"); BK = json.load(open(bf)) if os.path.exists(bf) else {"starts": {}, "held": {}}          # finished seasons: every start's points, and who held which record at the end

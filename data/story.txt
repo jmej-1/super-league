@@ -1,20 +1,19 @@
-title|Giants at Lions decides who plays for the title
-dek|Jesse, Ben, Harrison and Thomas are all still alive, and both semifinals end Monday night in Detroit.
-date|2026-12-28
-teams|2,5,7,10
-players|12481,11655,8131,11632,8148,5967,12527,13269,4034,4984
-games|16:2:5,16:7:10
+title|Jesse and Harrison will play for the first Super League title
+dek|Both of them trailed in the fourth quarter Monday night. Seven minutes later, both were ahead for good.
+date|2026-12-29
+teams|2,7,5,10
+players|8131,8148,12518,4034,13269,12527,11604,4984
+games|17:2:7
+published|2026-12-29T05:37Z
 ---
-Two spots in the Super League championship are open, and one game fills them both. The Giants play the Lions in Detroit at 8:15 Monday night, and every starter still to play in the semifinals is in it. [t:5] leads [t:2] by 2.8. [t:10] leads [t:7] by 9.3. Both leaders are the lower seed.
+Two semifinals came down to one game in Detroit, and with 15 minutes left the lower seed was winning both. [t:5] led [t:2] 85.14 to 84.24. [t:10] led [t:7] 113.9 to 113.5. Then the Giants stripped Jahmyr Gibbs, and on the first play of the fourth quarter J.J. McCarthy found [p:8131] for a 40-yard touchdown.
 
-[t:5] leads [t:2] 80.04 to 77.24. That took a comeback: Jesse was up 49.64 to 5.9 when Sunday began, and Ben outscored him 74.14 to 27.6 from there. What's left is three Giants. Jesse has [p:12481] and [p:8131], and Ben has [p:11632]. Jesse's two have to beat Ben's one by more than 2.8.
+That was 10.5 points on one throw, and it took Jesse from close to a coin flip to 94%. He won 99.64 to 85.14. Likely finished with 19.1, which is a strange way for his season to turn: he went 119th in the draft, and he spent enough good weeks on Jesse's bench to win Benchwarmer of the Year. This time he was in the flex.
 
-Jesse drafted both of his starters, Skattebo 39th and Likely 119th. Likely is second among tight ends in total points this season, but so many of them came on Jesse's bench that he won Benchwarmer of the Year. Nabers has seen more of the league. Zack took him 24th, Hamish traded for him in October and Ben traded for him in November. He averages 11.8 a game and had 18.4 in the Wild Card win. Jesse also picked up [p:11655], Skattebo's backup, in case Skattebo can't go. He was sick last week but has no injury designation. Jesse is {{wp:16:2:5~64.8}} to win.
+Seven minutes later it was Harrison's turn. [p:8148] had been creeping up on Thomas all night, 1.4 points here, 2 more there, and an 11-yard catch finally put HC13 in front. Detroit won 17-10, Williams ended with 13, and Harrison won 117.6 to 113.9. He had been down 68 points on Sunday afternoon. Nobody in the Super League has come back from that far.
 
-The other game needs less math. [t:10] is finished at 113.9, [t:7] has 104.6, and Harrison's last player is [p:8148]. He needs 9.4 points, a number Williams has reached in eight of his 14 games. The Giants will be without both of their starting cornerbacks.
+His Christmas shopping helped. On Friday he dropped Dalton Kincaid for [p:12518], who gave him 17.8 on Saturday. Kincaid scored 14.6, so that swap was the difference between winning by 3.7 and winning by half a point. The rookie quarterback he claimed two days earlier, [p:13269], added 11.24 in his first Super League start.
 
-It was nearly over by Sunday afternoon. Thomas led 110.2 to 45.5 once the early games ended. Then Titans at Raiders gave Harrison 51.94 points from three starters: [p:12527] had 22.7, [p:5967] had 18.0 and [p:13269] had 11.24. [p:4034] could have finished the job and had 7.2, his lowest score of the season.
+Now both teams are 10-5 and somebody gets the first title. Jesse scored the most points in the regular season and has [p:4984], who averages 22.9. Harrison has [p:4034], who averages 18.9 and was good for only 7.2 last week, so he got here without much from his best player. He also has the only meeting between them, 106.2 to 95.8 in Week 6. Jesse is {{wp:17:2:7~66.5}} to win.
 
-Harrison has started Williams only four times all year. One of the weeks he didn't was Week 14, when Williams scored 28.5 on the bench and Harrison lost by 7.68, to Thomas. This time he's in the lineup, and Harrison is {{wp:16:7:10~62.8}} to win.
-
-The three consolation games run through Detroit too, but the team that's behind in each one is out of players. The two semifinal winners play for the title in Week 17, and the losers play for third.
+One game to circle is Raiders at Cardinals on Sunday at 4:05. Harrison has Mendoza and [p:12527] in it, and Jesse has [p:11604], so every Mendoza pass to Bowers pays both sides. The Lions play in Chicago for the NFC North 20 minutes later. And if it's still close on Monday night, Packers and Texans has players from both lineups in it, as they're set now. After the week these two just had, plan on staying up.
