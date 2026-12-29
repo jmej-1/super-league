@@ -1358,7 +1358,7 @@
 10938|D.J. Johnson|LB|||3|
 10939|Jay Ward|DB|MIN||3|
 10940|Nick Herbig|LB|PIT||3|DL,LB
-10941|Tyler Lacy|DE|DET||3|
+10941|Tyler Lacy|DE|DET|Questionable|3|
 10942|Viliami Fehoko Jr.|DL|SF||3|
 10943|Isaiah McGuire|DL|CLE||3|
 10944|Tavius Robinson|DE|BAL|IR|3|DL,LB
