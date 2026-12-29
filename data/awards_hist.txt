@@ -57,16 +57,16 @@
 2026|All-Super League Teams|16|9509|Bijan Robinson|RB, Jesse|+63.5 PAA|player/9509.html
 2026|All-Super League Teams|17|11786|Cam Little|K, Zack|+28.4 PAA|player/11786.html
 2026|All-Super League Teams|18|PIT|Steelers DEF|DEF, Ben|+40.5 PAA|player/PIT.html
-2026|Manager of the Year|1|7|HC13|Harrison|+53.7 points|team/Harrison.html#2026
-2026|Manager of the Year|2|6|Baby Back Gibbs|Jason|+53.2 points|team/Jason.html#2026
-2026|Manager of the Year|3|10|Chase That Bag|Thomas|+44.0 points|team/Thomas.html#2026
+2026|Manager of the Year|1|10|Chase That Bag|Thomas|+55.7 points|team/Thomas.html#2026
+2026|Manager of the Year|2|7|HC13|Harrison|+53.7 points|team/Harrison.html#2026
+2026|Manager of the Year|3|6|Baby Back Gibbs|Jason|+53.2 points|team/Jason.html#2026
 2026|Manager of the Year|4|9|Winners of Oz|Hamish|+43.1 points|team/Hamish.html#2026
 2026|Manager of the Year|5|2|JesseMej|Jesse|+41.1 points|team/Jesse.html#2026
 2026|Manager of the Year|6|1|Katz & Kriminal|Sammy|+34.5 points|team/Sammy.html#2026
-2026|Manager of the Year|7|4|Lamar-a-Lago Files|Nick|+33.2 points|team/Nick.html#2026
-2026|Manager of the Year|8|3|Wooh sheisty|Zack|+22.3 points|team/Zack.html#2026
-2026|Manager of the Year|9|5|benbalshi|Ben|+14.9 points|team/Ben.html#2026
-2026|Manager of the Year|10|8|Brew & Bussy|Beck|+13.9 points|team/Beck.html#2026
+2026|Manager of the Year|7|4|Lamar-a-Lago Files|Nick|+33.0 points|team/Nick.html#2026
+2026|Manager of the Year|8|3|Wooh sheisty|Zack|+30.0 points|team/Zack.html#2026
+2026|Manager of the Year|9|8|Brew & Bussy|Beck|+14.8 points|team/Beck.html#2026
+2026|Manager of the Year|10|5|benbalshi|Ben|+13.6 points|team/Ben.html#2026
 2026|GM of the Year|1|2|JesseMej|Draft +2.1, trades +0.0, pickups -0.0|+2.1 wins added|team/Jesse.html#2026
 2026|GM of the Year|2|7|HC13|Draft +0.6, trades +0.9, pickups -0.6|+0.9 wins added|team/Harrison.html#2026
 2026|GM of the Year|3|10|Chase That Bag|Draft +0.6, trades -0.7, pickups +0.8|+0.6 wins added|team/Thomas.html#2026
