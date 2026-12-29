@@ -1885,6 +1885,7 @@
 12460|Antwane Wells Jr.|WR|ATL||1|
 12467|Jordan James|RB|SF||1|
 12469|Dylan Sampson|RB|CLE||1|
+12470|Riley Leonard|QB|IND||1|
 12471|DJ Giddens|RB|IND||1|
 12472|Raheim Sanders|RB|CLE||1|
 12473|Mitchell Evans|TE|CAR||1|
