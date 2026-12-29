@@ -1326,7 +1326,7 @@
 10902|Cody Mauch|T|TB||3|
 10903|Quan Martin|DB|WAS|Out|3|
 10904|Keion White|DL|SF||3|
-10905|Brian Branch|DB|DET||3|
+10905|Brian Branch|DB|DET|Questionable|3|
 10906|JuJu Brents|DB|MIA|Out|3|
 10907|Joe Tippmann|OL|NYJ||3|
 10908|BJ Ojulari|DE|MIA||3|
