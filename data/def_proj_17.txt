@@ -1,11 +1,11 @@
 # team|projected points allowed|projected points from sacks, turnovers and touchdowns (Week 17)
 ARI|26.00|6.09
 ATL|24.00|6.39
-BAL|29.75|5.09
+BAL|30.00|5.05
 BUF|13.25|8.35
 CAR|24.50|5.74
 CHI|23.50|6.71
-CIN|21.75|7.75
+CIN|21.50|7.76
 CLE|18.00|7.04
 DAL|25.25|6.84
 DEN|17.75|7.25
