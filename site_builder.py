@@ -905,24 +905,24 @@ main>section.wsec1{margin:0;padding:0}.wsec1>.wdd>summary small{font:500 13px va
 .duel-tbl tbody th a{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-size:15px} .duel-tbl .im,.duel-tbl .lgs{width:26px;height:26px;flex:none} .duel-tbl td.duel-tot{font:800 19px var(--disp)} .duel-tbl td.x{background:var(--rule);opacity:.45;border-radius:4px}
 .duel-cell{display:flex;align-items:center;justify-content:center;height:46px;border-radius:4px;background:#fff;color:var(--ink);font:800 21px/1 var(--disp);text-decoration:none;box-shadow:inset 0 0 0 1px var(--rule)}
 .duel-cell.w1{background:#D3EADC;color:#125A39;box-shadow:none} .duel-cell.w2{background:#8CCBA8;color:#07371F;box-shadow:none} .duel-cell.w3{background:var(--win);color:#fff;box-shadow:none} .duel-cell.l1{background:#F6DDD7;color:#8F2E1E;box-shadow:none} .duel-cell.l2{background:#E8A598;color:#5A150A;box-shadow:none} .duel-cell.l3{background:var(--loss);color:#fff;box-shadow:none}
-.duel-cell:hover,.duel-cell:focus-visible{outline:3px solid var(--flag);outline-offset:-1px}
-@media(max-width:700px){.scroll table.duel-tbl{border-spacing:2px;min-width:calc(var(--n)*25px + 62px)!important} .duel-tbl thead th:first-child{width:62px} .duel-tbl .duel-tot{display:none} .duel-tbl thead th span{display:none} .duel-tbl thead .im,.duel-tbl thead .lgs{width:22px;height:22px} .duel-tbl tbody .im,.duel-tbl tbody .lgs{display:none} .duel-tbl tbody th a{font-size:13px} .duel-cell{height:36px;font-size:15px;border-radius:3px}}
+.duel-cell{flex-direction:column;gap:4px;height:58px} .duel-tbl .im.duel-up{width:22px;height:22px;border-radius:50%} .duel-cell b{font:inherit} .duel-cell:hover,.duel-cell:focus-visible{outline:3px solid var(--flag);outline-offset:-1px}
+@media(max-width:700px){.scroll table.duel-tbl{border-spacing:2px;min-width:calc(var(--n)*25px + 62px)!important} .duel-tbl thead th:first-child{width:62px} .duel-tbl .duel-tot{display:none} .duel-tbl thead th span{display:none} .duel-tbl thead .im,.duel-tbl thead .lgs{width:22px;height:22px} .duel-tbl tbody .im,.duel-tbl tbody .lgs{display:none} .duel-tbl tbody th a{font-size:13px} .duel-cell{height:44px;font-size:15px;gap:3px;border-radius:3px} .duel-tbl tbody .im.duel-up{display:block;width:17px;height:17px}}
 /* the face-off: two sides, two colors, all the way down */
 .duel-page{--ca:#1C3360;--ta:#fff;--cb:#3F6F9F;--tb:#fff} .duel-page.ga{--ca:var(--flag);--ta:#0B1A36;--cb:#1C3360} .duel-page.gb{--cb:var(--flag);--tb:#0B1A36}
-.duel-top{padding:0!important;overflow:hidden} .duel-top p.awcrumb.wrap{font:600 14px var(--body);margin:0 auto;padding-top:12px;padding-bottom:12px} .duel-top .awcrumb a{color:#E8C55A}
-.duel-hero{display:grid;grid-template-columns:1fr 1fr;--sl:56px} .duel-side{display:flex;align-items:center;gap:22px;min-height:250px;padding:26px 28px;text-decoration:none;min-width:0}
-.duel-side.a{background:var(--ca);color:var(--ta);padding-left:max(20px,calc(50vw - 520px));padding-right:calc(var(--sl) + 14px);margin-right:calc(var(--sl)/-2 + 3px);clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
-.duel-side.b{background:var(--cb);color:var(--tb);flex-direction:row-reverse;text-align:right;padding-right:max(20px,calc(50vw - 520px));padding-left:calc(var(--sl) + 14px);margin-left:calc(var(--sl)/-2 + 3px);clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}
-.duel-side .im,.duel-side .duel-logo{width:104px;height:104px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 4px currentColor} .duel-name{flex:1;min-width:0} .duel-name b{display:block;font:900 clamp(38px,5.4vw,72px)/.95 var(--disp)} .duel-name small{display:block;font-size:15px;opacity:.85;margin-top:6px} .duel-side strong{font:900 clamp(84px,12vw,150px)/.8 var(--disp)}
-main.wrap.duel-main{padding-top:24px} .duel-page .a,.duel-page .b{min-width:0}.duel-main .wlede{margin:0 0 22px;max-width:70ch}
 .duel-now{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;margin:0 0 24px;background:var(--paper);text-decoration:none;color:var(--ink)} .duel-now span{display:flex;flex-direction:column;justify-content:center;padding:12px 16px} .duel-now span.b{text-align:right} .duel-now span.a{border-left:8px solid var(--ca)} .duel-now span.b{border-right:8px solid var(--cb)} .duel-now b{font:900 34px/1 var(--disp)} .duel-now small{font:500 13px var(--body);color:var(--mute);margin-top:4px;display:block} .duel-now i{font:800 19px/1.1 var(--disp);text-align:center;align-self:center}
-.duel-tally{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:1fr minmax(90px,2fr) 1fr;align-items:center;gap:16px;background:var(--turf);color:#fff;padding:9px 14px;margin:0 0 6px} .duel-tally span{display:flex;align-items:center;gap:9px;min-width:0} .duel-tally span.b{justify-content:flex-end} .duel-tally .im,.duel-tally .lgs{width:28px;height:28px;flex:none} .duel-tally b{font:800 20px var(--disp)} .duel-tally strong{font:900 30px/1 var(--disp);padding:3px 9px;border-radius:3px} .duel-tally .a strong{background:var(--ca);color:var(--ta);margin-left:auto} .duel-tally .b strong{background:var(--cb);color:var(--tb);margin-right:auto}
-.duel-tally i{font:500 12px var(--body);text-align:center;color:#C9D1E0} .duel-tally u{display:block;height:8px;background:var(--cb);margin-top:4px;text-decoration:none} .duel-tally s{display:block;height:100%;background:var(--ca);box-shadow:2px 0 0 var(--turf)}
-.duel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;align-items:start} .duel-grid>section{min-width:0}
-.duel-row{display:grid;grid-template-columns:minmax(0,1fr) 128px minmax(0,1fr);align-items:stretch;gap:3px;margin-bottom:3px} .duel-lab{display:flex;align-items:center;justify-content:center;text-align:center;font-size:13.5px;line-height:1.2;color:var(--mute);padding:0 6px}
-.duel-val{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:5px 12px;background:var(--paper);color:var(--mute);text-decoration:none} .duel-val.a{flex-direction:row-reverse} .duel-val b{font:700 22px/1 var(--disp)} .duel-val small{font-size:12px;opacity:.85} .duel-val.on b{font-weight:900;font-size:25px} .duel-val.a.on{background:var(--ca);color:var(--ta)} .duel-val.b.on{background:var(--cb);color:var(--tb)} a.duel-val:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-.duel-gm{display:grid;grid-template-columns:minmax(0,1fr) 128px minmax(0,1fr);gap:3px;margin-bottom:3px;text-decoration:none;color:var(--mute)} .duel-gm b{font:700 22px/1 var(--disp);background:var(--paper);padding:12px;display:flex;align-items:center} .duel-gm b.a{justify-content:flex-end} .duel-gm b.on{font-weight:900;font-size:25px} .duel-gm b.a.on{background:var(--ca);color:var(--ta)} .duel-gm b.b.on{background:var(--cb);color:var(--tb)} .duel-gm span{text-align:center;font-size:13.5px;line-height:1.25;color:var(--ink);align-self:center} .duel-gm small{display:block;font-size:12px;color:var(--mute)}
-@media(max-width:760px){.duel-hero{--sl:26px} .duel-side,.duel-side.b{flex-direction:column;justify-content:center;text-align:center;gap:8px;min-height:0;padding-top:20px;padding-bottom:20px} .duel-side.a{padding-left:8px;padding-right:22px} .duel-side.b{padding-right:8px;padding-left:22px} .duel-side .im,.duel-side .duel-logo{width:68px;height:68px;box-shadow:0 0 0 3px currentColor} .duel-name{flex:none;max-width:100%} .duel-name small{font-size:13px;margin-top:3px} .duel-side strong{font-size:84px;margin-top:6px} .duel-grid{grid-template-columns:minmax(0,1fr)} .duel-row,.duel-gm{grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr)} .duel-val{padding:5px 9px} .duel-tally{grid-template-columns:auto minmax(40px,1fr) auto;gap:8px;padding:8px 10px;margin-left:-16px;margin-right:-16px} .duel-tally b{font-size:17px} .duel-tally .im,.duel-tally .lgs{display:none} .duel-tally strong{font-size:25px} .duel-now b{font-size:27px} .duel-now span{padding:10px 12px}}
+.ws-top{padding:0 0 22px!important} .ws-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0} .ws-bar>a{color:#E8C55A;font:600 14px var(--body)} .ws-bar span{display:flex;align-items:center;gap:8px} .ws-bar em{font:500 13px var(--body);color:#C9D1E0}
+.ws-pick{appearance:none;-webkit-appearance:none;height:36px;padding:0 28px 0 12px;border:1px solid rgba(255,255,255,.35);border-radius:6px;color:#fff;font:700 16px var(--body);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 10px center} .ws-pick option{color:#0B1A36}
+.ws-top h1.ws-say{margin:14px 0 20px;text-align:center;font:900 clamp(42px,7vw,76px)/.95 var(--disp);color:#fff} .ga .ws-top h1.ws-say{color:var(--flag)}
+.ws-hero{display:flex;align-items:stretch;justify-content:center;gap:20px} .ws-side{flex:1 1 0;max-width:340px;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:#fff} .ws-hero .ws-logo{width:92px;height:92px;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.25)} .ga .ws-side.a .ws-logo{box-shadow:0 0 0 4px var(--flag)}
+.ws-side b{font:800 28px/1.05 var(--disp);margin-top:12px} .ws-hero small{font:500 14px var(--body);color:#C9D1E0;margin-top:3px} .ws-hero strong{font:900 92px/.9 var(--disp);margin-top:12px} .ga .ws-side.a strong{color:var(--flag)} .ga .ws-side.b strong{color:#9FB0CC} .ws-tie{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#C9D1E0} .ws-tie strong{font-size:52px}
+.ws-split{display:flex;gap:3px;height:12px;margin:18px auto 0;max-width:700px} .ws-split i{background:#8593AB;border-radius:2px;min-width:0} .ws-split .a{background:var(--ca)} .ws-split .b{background:#5B7FB4} .tied .ws-split .a{background:#C9D1E0}
+.ws-stk{display:flex;flex-direction:column;align-items:center;gap:3px;margin:18px 0 0;color:#fff} .ws-stk b{font:800 24px/1 var(--disp)} .ws-stk small{font:500 13px var(--body);color:#C9D1E0}
+main.wrap.ws-main{padding-top:24px} .ws-grid{columns:2;column-gap:28px} .ws-sec{break-inside:avoid;margin:0 0 28px;padding:0;background:#fff;border:1px solid var(--rule);border-radius:10px;overflow:hidden} .ws-sec h2{margin:0;padding:13px 16px;border:0;background:var(--turf);color:#fff;font:800 22px/1.1 var(--disp);text-align:center}
+.ws-hd{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--rule);font-weight:700;font-size:15px} .ws-hd span{display:flex;align-items:center;gap:8px} .im.ws-face{width:28px;height:28px;border-radius:50%;flex:none}
+.ws-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,118px) minmax(0,1fr);align-items:center;padding:8px 10px;border-bottom:1px solid var(--rule)} .ws-row:last-child{border-bottom:0} .ws-lab{text-align:center;font-size:14px;line-height:1.25;color:var(--mute)}
+.ws-v{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;text-align:center;color:var(--mute);text-decoration:none} .ws-v b{font:700 28px/1 var(--disp);padding:5px 10px;border-radius:5px} .ws-v small{font-size:12.5px;line-height:1.3;color:var(--mute)} .ws-v.on b{font-weight:900} .ws-v.a.on b{background:var(--ca);color:var(--ta)} .ws-v.b.on b{background:var(--cb);color:var(--tb)} a.ws-v:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.ws-gm{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--rule);border-left:6px solid var(--rule);text-decoration:none;color:var(--ink)} .ws-gm:last-child{border-bottom:0} .ws-gm.a{border-left-color:var(--ca)} .ws-gm.b{border-left-color:var(--cb)} .ws-gm .ws-face{width:36px;height:36px} .ws-gm span{flex:1;min-width:0} .ws-gm b{display:block;font-size:16px} .ws-gm small{display:block;font:500 13px var(--body);color:var(--mute);margin-top:2px} .ws-gm strong{font:800 22px/1 var(--disp);text-align:right}
+@media(max-width:760px){.ws-grid{columns:1} .ws-hero{gap:8px} .ws-hero .ws-logo{width:76px;height:76px} .ws-side b{font-size:25px} .duel-now b{font-size:27px} .duel-now span{padding:10px 12px}}
 .aw li.hst{grid-template-columns:24px 1fr auto;align-items:start;padding:12px} .aw li.hst .rk,.aw li.hst .v{padding-top:6px}
 .hst .hm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px} .hst .ht{display:inline-flex;align-items:center;gap:6px;color:var(--ink)} .hst .ht .im{width:26px;height:26px}
 .hst .ht b{font-weight:700;font-size:15px} .hst .ov{color:var(--mute);font-size:13px} .hst .hw{color:var(--mute);font-size:12px;margin-left:auto;white-space:nowrap}
@@ -3705,11 +3705,11 @@ class Site:
         prec = {r: (pp_[r]["pw"], pp_[r]["pl"]) if pp_[r] else (0, 0) for r in s.R}
         ttl = {r: 1 if pp_[r] and pp_[r]["title"] else 0 for r in s.R}; trip = {r: 1 if pp_[r] and pp_[r]["playoffs"] else 0 for r in s.R}
         lgm = {e_["id"]: e_ for e_ in (getattr(s_, "_lgm", None) or [])}
-        TAPE_ = [("Results", [("Record", pct_, lambda r: s_.rec_all(r)[0], std, 0, 1), own({r: round(s_.xwa[r], 1) for r in s.R}, lambda v: f"{v:.1f}", "xWins", stl),
+        TAPE_ = [("Overall results", [("Record", pct_, lambda r: s_.rec_all(r)[0], std, 0, 1), own({r: round(s_.xwa[r], 1) for r in s.R}, lambda v: f"{v:.1f}", "xWins", stl),
                               own({r: round(lk_[r], 1) + 0.0 for r in s.R}, lambda v: f"{v:+.1f}", "Luck", stl, low=None), bkr("Longest win streak", "c_s_wstreak", 0),
                               ("Playoff record", {r: prec[r][0] - prec[r][1] / 1000 for r in s.R}, lambda r: f"{prec[r][0]}-{prec[r][1]}", lambda r: f"{pre}playoffs.html", 0, 0),
                               own(trip, str, "Playoff trips", rk=0), own(ttl, str, "Titles", rk=0)]),
-                 ("Scoring", [own({r: s_.PFa[r] / ng[r] for r in s.R}, lambda v: f"{v:.1f}", "Points per game"), own({r: s_.PAa[r] / ng[r] for r in s.R}, lambda v: f"{v:.1f}", "Points allowed per game", low=1),
+                 ("Overall scoring", [own({r: s_.PFa[r] / ng[r] for r in s.R}, lambda v: f"{v:.1f}", "Points per game"), own({r: s_.PAa[r] / ng[r] for r in s.R}, lambda v: f"{v:.1f}", "Points allowed per game", low=1),
                               ("Highest score", {r: hi_[r][8] if hi_[r] else None for r in s.R}, lambda r: fx(hi_[r][8]), lambda r: lnk(hi_[r][6]), 0, 1),
                               ("Lowest score", {r: lo_[r][0] for r in s.R}, lambda r: fx(lo_[r][0]), lambda r: s_.gurl_r(lo_[r][1], r, pre), 0, 1),
                               bkr("Weekly high scores", "c_w_high", 0), bkr("Weekly MVPs", "c_w_mvp", 0), bkr("Points over projection", "c_l_over")]),
@@ -3718,38 +3718,14 @@ class Site:
                  ("Standing", [own({r: s_.power[r][1]["pw"] for r in s.R}, lambda v: f"{v:+.1f}", "Power ranking", lambda r: f"{pre}standings.html#power")]
                               + ([own({r: round(lgm[r]["v"]) for r in lgm}, str, "Legacy", lambda r: "#/legacy-managers"), own({r: lgm[r]["aw"] for r in lgm}, str, "Awards", lambda r: f"{pre}team/{s_.M[r]}.html#records")] if lgm else []))]
         for a, b in combinations(sorted(s.R, key=lambda r: s_.M[r].lower()), 2):
-            ma, mb = s_.M[a], s_.M[b]; gs = G_.get(frozenset((a, b)), [])
+            gs = G_.get(frozenset((a, b)), []); slug_ = s_.rv_slug(a, b)
+            if sum((1 if (g["sa"] > g["sb"]) == (g["a"] == b) else -1) for g in gs if g["sa"] != g["sb"]) > 0: a, b = b, a          # whoever leads the series is on the left
+            ma, mb = s_.M[a], s_.M[b]
             wa = sum(1 for g in gs if (g["sa"] > g["sb"]) == (g["a"] == a) and g["sa"] != g["sb"]); wb = sum(1 for g in gs if g["sa"] != g["sb"]) - wa; tt = sum(1 for g in gs if g["sa"] == g["sb"])
             sc = lambda g, r: g["sa"] if g["a"] == r else g["sb"]
             win = lambda g: (g["a"] if g["sa"] > g["sb"] else g["b"]) if g["sa"] != g["sb"] else None
             po = [g for g in gs if g["lab"] in ("Wild Card", "Semifinal", "Championship")]
             rec = lambda x, y: f"{x}-{y}" + (f"-{tt}" if tt else "")
-            # the lead, coded
-            led = [f'The {E(ma)}&ndash;{E(mb)} rivalry is the Super League series between {tn(a)} ({E(ma)}) and {tn(b)} ({E(mb)}).']
-            if not gs: led.append("They have not played each other yet.")
-            else:
-                f0, l0 = gs[0], gs[-1]
-                ld = (f'{E(ma)} leads the series {rec(wa, wb)}' if wa > wb else f'{E(mb)} leads the series {rec(wb, wa)}' if wb > wa else f'The series is tied at {rec(wa, wb)}')
-                led.append(f'{ld} after {len(gs)} meeting{"s" if len(gs) != 1 else ""}' + (f', {len(po)} of them in the playoffs' if po else '') + '.')
-                led.append(f'They first met in Week {f0["w"]} of {f0["y"]}' + (f', and most recently in Week {l0["w"]}' if len(gs) > 1 else '') + '.')
-                # streak
-                st_, k_ = None, 0
-                for g in reversed(gs):
-                    wi = win(g)
-                    if wi is None: break
-                    if st_ is None: st_ = wi
-                    if wi != st_: break
-                    k_ += 1
-                if st_ and k_ >= 3: led.append(f'{E(s_.M[st_])} has won the last {k_}.')
-            big = max(gs, key=lambda g: abs(g["sa"] - g["sb"]), default=None); cls = min((g for g in gs if g["sa"] != g["sb"]), key=lambda g: abs(g["sa"] - g["sb"]), default=None)
-            hi = max(gs, key=lambda g: g["sa"] + g["sb"], default=None)
-            rows = [("Teams", f'{tn(a)}<br>{tn(b)}'), ("Meetings", str(len(gs)))]
-            if gs:
-                rows += [("Series", (f'{E(ma)} {rec(wa, wb)}' if wa > wb else f'{E(mb)} {rec(wb, wa)}' if wb > wa else f'Tied {rec(wa, wb)}')),
-                         ("Points", f'{E(ma)} {sum(sc(g, a) for g in gs):,.2f}<br>{E(mb)} {sum(sc(g, b) for g in gs):,.2f}'),
-                         ("First meeting", gl(gs[0]["w"], a, f'{gs[0]["y"]}, Week {gs[0]["w"]}')), ("Latest", gl(gs[-1]["w"], a, f'{gs[-1]["y"]}, Week {gs[-1]["w"]}')),
-                         ("Playoff meetings", str(len(po)))]
-                if big: rows.append(("Largest margin", gl(big["w"], a, f'{fx(abs(big["sa"] - big["sb"]))}, {E(s_.M[win(big)] if win(big) else "")}')))
             nw = {a: wa, b: wb}; lead_ = a if wa > wb else b if wb > wa else None
             # ---- one game that isn't over: live, or set
             up = next(((w, x, y) for w, x, y, d_ in sorted(s_.games) if not d_ and {x, y} == {a, b}), None) or next(((w, x, y) for w, x, y, _d in sorted(s_.games) if {x, y} == {a, b} and w > s.last and s_.wk_live(w) and not s_.wk_final(w)), None)
@@ -3761,53 +3737,71 @@ class Site:
                 lv_ = s_.wk_live(w_)
                 sd_ = lambda r, p_: f'<b>{f"{s_.now_pts(w_, r):.2f}" if lv_ else pct(p_) if p_ is not None else "-"}</b>' + (f'<small>{pct(p_)} to win</small>' if p_ is not None and lv_ else "")
                 now_ = f'<a class="duel-now" href="{s_.gurl(w_, up[1], up[2], pre)}"><span class="a">{sd_(a, pa_)}</span><i>{E(lab_)}<small>{"Live" if lv_ else "Up next"}</small></i><span class="b">{sd_(b, None if pa_ is None else 1 - pa_)}</span></a>'
-            # ---- the tape: same sides, same colors, the better number filled in
-            won = {a: 0, b: 0}
-            def tape(rows_):
+            # ---- laid out like Winsipedia: who leads, the streak, the series, every meeting, then the two of them stat by stat
+            won = {a: 0, b: 0}          # how many of the stats on the page each one leads
+            def tape(rows_, sub=None):
                 h_ = ""
                 for lb, D, tx, lk, low, rk in rows_:
                     va, vb = D.get(a), D.get(b); c_ = None
                     if low is not None and va is not None and vb is not None and round(va, 6) != round(vb, 6): c_ = (a if (va < vb) == bool(low) else b); won[c_] += 1
                     def cell_(r, k_):
                         v_ = D.get(r); u_ = lk(r) if lk else None
-                        if v_ is None: return f'<span class="duel-val {k_}">-</span>'
-                        in_ = f'<b>{tx(r)}</b>' + (f'<small>{ORD_(1 + sum(1 for o in D if D[o] is not None and round(D[o], 6) != round(v_, 6) and (D[o] < v_) == bool(low)))}</small>' if rk else "")
-                        kl = f'duel-val {k_}{" on" if c_ == r else ""}'
-                        return f'<a class="{kl}" href="{u_}">{in_}</a>' if u_ else f'<span class="{kl}">{in_}</span>'
-                    h_ += f'<div class="duel-row">{cell_(a, "a")}<span class="duel-lab">{lb}</span>{cell_(b, "b")}</div>'
-                return f'<div class="duel-tape">{h_}</div>'
-            ser = []
+                        sm = (sub or {}).get((lb, r), "") or (f'{ORD_(1 + sum(1 for o in D if D[o] is not None and round(D[o], 6) != round(v_, 6) and (D[o] < v_) == bool(low)))} of {len(s.R)}' if rk and v_ is not None else "")
+                        in_ = f'<b>{tx(r) if v_ is not None else "-"}</b>' + (f'<small>{sm}</small>' if sm else ""); kl = f'ws-v {k_}{" on" if c_ == r else ""}'
+                        return f'<a class="{kl}" href="{u_}">{in_}</a>' if u_ and v_ is not None else f'<span class="{kl}">{in_}</span>'
+                    h_ += f'<div class="ws-row">{cell_(a, "a")}<span class="ws-lab">{lb}</span>{cell_(b, "b")}</div>'
+                return h_
+            wk1 = lambda g: (E(g["lab"]) if g["lab"] in ("Wild Card", "Semifinal", "Championship") else f'Week {g["w"]}') + f', {g["y"]}'
+            def span(L_): return "" if not L_ else wk1(L_[0]) if len(L_) == 1 else (f'Weeks {L_[0]["w"]} to {L_[-1]["w"]}, {L_[0]["y"]}' if L_[0]["y"] == L_[-1]["y"] else f'{wk1(L_[0])} to {wk1(L_[-1])}')
+            ser, sub, stk = [], {}, ""
             if gs:
-                mine = lambda r: [sc(g, r) for g in gs]; wins_ = lambda r: [g for g in gs if win(g) == r]
-                gl_ = lambda g: s_.gurl_r(g["w"], a, pre) if g else None
+                mine = lambda r: [sc(g, r) for g in gs]; wins_ = lambda r: [g for g in gs if win(g) == r]; gl_ = lambda g: s_.gurl_r(g["w"], a, pre) if g else None
                 bg = {r: max(gs, key=lambda g: sc(g, r)) for r in (a, b)}; bw = {r: max(wins_(r), key=lambda g: abs(g["sa"] - g["sb"]), default=None) for r in (a, b)}
                 ks = {}
                 for r in (a, b):
-                    c_ = m_ = 0
-                    for g in gs: c_ = c_ + 1 if win(g) == r else 0; m_ = max(m_, c_)
+                    c_, m_ = [], []
+                    for g in gs:
+                        c_ = c_ + [g] if win(g) == r else []
+                        if len(c_) > len(m_): m_ = c_
                     ks[r] = m_
-                ser = [("Wins", nw, lambda r: str(nw[r]), None, 0, 0),
-                       ("Average score", {r: sum(mine(r)) / len(gs) for r in (a, b)}, lambda r: fx(sum(mine(r)) / len(gs)), None, 0, 0),
-                       ("Best game", {r: sc(bg[r], r) for r in (a, b)}, lambda r: fx(sc(bg[r], r)), lambda r: gl_(bg[r]), 0, 0),
-                       ("Biggest win", {r: abs(bw[r]["sa"] - bw[r]["sb"]) if bw[r] else 0 for r in (a, b)}, lambda r: fx(abs(bw[r]["sa"] - bw[r]["sb"])) if bw[r] else "-", lambda r: gl_(bw[r]), 0, 0),
-                       ("Win streak", ks, lambda r: str(ks[r]), None, 0, 0)]
+                ser = [("Largest margin of victory", {r: abs(bw[r]["sa"] - bw[r]["sb"]) if bw[r] else 0 for r in (a, b)}, lambda r: fx(abs(bw[r]["sa"] - bw[r]["sb"])) if bw[r] else "-", lambda r: gl_(bw[r]), 0, 0),
+                       ("Longest win streak", {r: len(ks[r]) for r in (a, b)}, lambda r: str(len(ks[r])), None, 0, 0),
+                       ("Highest score", {r: sc(bg[r], r) for r in (a, b)}, lambda r: fx(sc(bg[r], r)), lambda r: gl_(bg[r]), 0, 0),
+                       ("Average score", {r: sum(mine(r)) / len(gs) for r in (a, b)}, lambda r: fx(sum(mine(r)) / len(gs)), None, 0, 0)]
+                if po: pw_ = {r: sum(1 for g in po if win(g) == r) for r in (a, b)}; ser.append(("Playoff wins", pw_, lambda r, pw_=pw_: str(pw_[r]), None, 0, 0))
+                for r in (a, b):
+                    if bw[r]: sub[("Largest margin of victory", r)] = f'{fx(sc(bw[r], r))}-{fx(sc(bw[r], b if r == a else a))}<br>{wk1(bw[r])}'
+                    sub[("Longest win streak", r)] = span(ks[r]); sub[("Highest score", r)] = wk1(bg[r])
+                cur = []; w0 = win(gs[-1])
+                for g in reversed(gs):
+                    if w0 is None or win(g) != w0: break
+                    cur.insert(0, g)
+                if cur: stk = f'<p class="ws-stk"><small>Current win streak</small><b>{E(s_.M[w0])}, {len(cur)}</b><small>{span(cur)}</small></p>'
             ow = {r: 0 for r in (a, b)}          # every week both teams played, whoever they were playing
             for w in WK_:
                 x_, y_ = s.G[w]["scores"].get(a), s.G[w]["scores"].get(b)
                 if x_ is not None and y_ is not None and x_ != y_: ow[a if x_ > y_ else b] += 1
             ser.append(("Weeks with the higher score", ow, lambda r: str(ow[r]), None, 0, 0))
-            Tser = tape(ser); T_ = [(nm_, tape(L_)) for nm_, L_ in TAPE_]
-            mt = "".join(f'<a class="duel-gm" href="{s_.gurl_r(g["w"], a, pre)}"><b class="a{" on" if win(g) == a else ""}">{fx(sc(g, a))}</b><span>{E(g["lab"]) or "Week " + str(g["w"])}<small>{("Week " + str(g["w"]) + ", ") if g["lab"] else ""}{g["y"]}</small></span><b class="b{" on" if win(g) == b else ""}">{fx(sc(g, b))}</b></a>' for g in reversed(gs))
-            cl_ = "tied" if lead_ is None else "ga" if lead_ == a else "gb"
-            side = lambda r, k_, nm_: f'<a class="duel-side {k_}" href="{s_.turl(r, pre, True)}">{s_.logo(r, pre, "duel-logo")}<span class="duel-name"><b>{E(nm_)}</b><small>{E(s_.TN(r))}</small></span><strong>{nw[r]}</strong></a>'
-            tot_ = won[a] + won[b] or 1
-            tally = (f'<div class="duel-tally"><span class="a">{s_.logo(a, pre, "lgs")}<b>{E(ma)}</b><strong>{won[a]}</strong></span><i>stats led<u><s style="width:{100 * won[a] / tot_:.1f}%"></s></u></i>'
-                     f'<span class="b"><strong>{won[b]}</strong><b>{E(mb)}</b>{s_.logo(b, pre, "lgs")}</span></div>')
-            hero = f'<section class="field duel-top"><p class="awcrumb wrap"><a href="{pre}h2h.html">Head to head</a></p><h1 class="sr">{E(ma)} vs. {E(mb)}</h1><div class="duel-hero">{side(a, "a", ma)}{side(b, "b", mb)}</div></section>'
-            sec_ = lambda h_, x_: f'<section><h2>{h_}</h2>{x_}</section>' if x_ else ""
-            body_ = (f'<main class="wrap duel-main">{now_}<p class="wlede">{" ".join(led)}</p>{tally}<div class="duel-grid">{sec_("Series", Tser)}{sec_("Every meeting", mt and f"<div class=duel-gms>{mt}</div>")}'
-                     + "".join(sec_(n_, x_) for n_, x_ in T_) + '</div></main>')
-            out[s_.rv_slug(a, b)] = (f"{ma} vs. {mb}", f'<div class="duel-page {cl_}">{hero}{body_}</div>')
+            def meet(g):
+                wi = win(g); by_ = f'<small>by {fx(abs(g["sa"] - g["sb"]))}</small>' if wi else ""; lo_r = (b if wi == a else a) if wi else b; hi_r = wi or a
+                return (f'<a class="ws-gm{"" if wi is None else " a" if wi == a else " b"}" href="{s_.gurl_r(g["w"], a, pre)}">{s_.logo(hi_r, pre, "ws-face") if wi else ""}<span><b>{f"{E(s_.M[wi])} won" if wi else "Tie"}</b><small>{wk1(g)}</small></span>'
+                        f'<strong>{fx(sc(g, hi_r))}-{fx(sc(g, lo_r))}{by_}</strong></a>')
+            mt = "".join(meet(g) for g in reversed(gs))
+            cl_ = "tied" if lead_ is None else "ga"
+            side = lambda r, k_, nm_: f'<a class="ws-side {k_}" href="{s_.turl(r, pre, True)}">{s_.logo(r, pre, "ws-logo")}<b>{E(nm_)}</b><small>{E(s_.TN(r))}</small><strong>{nw[r]}</strong><small>win{"" if nw[r] == 1 else "s"}</small></a>'
+            tot_ = wa + wb + tt or 1
+            say = f"{E(ma)} leads {rec(wa, wb)}" if lead_ else f"Tied {rec(wa, wb)}" if gs else "First meeting ahead"
+            pick = lambda r, o_: (f'<select class="ws-pick" aria-label="Change {E(s_.M[r])}" onchange="var a=document.createElement(&quot;a&quot;);a.href=this.value;[].forEach.call(this.options,function(o){{o.selected=o.defaultSelected}});document.body.appendChild(a);a.click();a.remove()">' + "".join(f'<option value="/rivalry/{s_.rv_slug(x, o_)}"{" selected" if x == r else ""}>{E(s_.M[x])}</option>' for x in sorted(s.R, key=lambda x: s_.M[x].lower()) if x != o_) + '</select>')
+            tie_ = f'<span class="ws-tie"><strong>{tt}</strong><small>tie{"" if tt == 1 else "s"}</small></span>' if tt else ""
+            hero = (f'<section class="field ws-top"><div class="wrap"><div class="ws-bar"><a href="{pre}h2h.html">Head to head</a><span>{pick(a, b)}<em>vs.</em>{pick(b, a)}</span></div>'
+                    f'<h1 class="ws-say">{say}</h1><div class="ws-hero">{side(a, "a", ma)}{tie_}{side(b, "b", mb)}</div>'
+                    f'<div class="ws-split" aria-hidden="true"><i class="a" style="flex:{wa}"></i>{f"<i style=flex:{tt}></i>" if tt else ""}<i class="b" style="flex:{wb}"></i></div>{stk}</div></section>')
+            Tser = tape(ser, sub); T_ = [[nm_, tape(L_)] for nm_, L_ in TAPE_]
+            wn_ = dict(won); T_[-1][1] += tape([("Stats led", wn_, lambda r: str(wn_[r]), None, 0, 0)])
+            hd = f'<div class="ws-hd"><span>{s_.logo(a, pre, "ws-face")}{E(ma)}</span><span>{E(mb)}{s_.logo(b, pre, "ws-face")}</span></div>'
+            sec_ = lambda h_, x_, hd_=hd: f'<section class="ws-sec"><h2>{h_}</h2>{hd_}{x_}</section>' if x_ else ""
+            body_ = f'<main class="wrap ws-main">{now_}<div class="ws-grid">{sec_("Head-to-head results", Tser)}{sec_("Every meeting", mt, "")}{"".join(sec_(nm_, x_) for nm_, x_ in T_)}</div></main>'
+            out[slug_] = (f"{ma} vs. {mb}", f'<div class="duel-page {cl_}">{hero}{body_}</div>')
         return out
 
     def draft_article(s_, pre):
@@ -5923,11 +5917,11 @@ class Site:
         def cell(a, b):
             if a == b: return '<td class="x"></td>'
             w_, l_ = H[(a, b)]; t_ = H.get(("T", a, b), [0])[0]; d_ = min(3, abs(w_ - l_))
-            return (f'<td><a class="duel-cell{f" w{d_}" if w_ > l_ else f" l{d_}" if l_ > w_ else ""}" href="{pre}rivalry/{s_.rv_slug(a, b)}.html" aria-label="{E(s_.M[a])} vs. {E(s_.M[b])}, {w_}-{l_}">{w_}-{l_}{"-" + str(t_) if t_ else ""}</a></td>')
+            return (f'<td><a class="duel-cell{f" w{d_}" if w_ > l_ else f" l{d_}" if l_ > w_ else ""}" href="{pre}rivalry/{s_.rv_slug(a, b)}.html" aria-label="{E(s_.M[a])} vs. {E(s_.M[b])}, {w_}-{l_}">{s_.logo(a if w_ > l_ else b, pre, "duel-up") if w_ != l_ else ""}<b>{w_}-{l_}{"-" + str(t_) if t_ else ""}</b></a></td>')
         head_ = "".join(f'<th><a href="{s_.turl(c, pre)}" title="{E(s_.M[c])}">{s_.logo(c, pre, "lgs")}<span>{E(s_.M[c])}</span></a></th>' for c in order_)
         grid = "".join(f'<tr><th><a href="{s_.turl(a, pre)}">{s_.logo(a, pre, "lgs")}<b>{E(s_.M[a])}</b></a></th>' + "".join(cell(a, b) for b in order_) + f'<td class="duel-tot">{s_.rec_all(a)[0]}</td></tr>' for a in order_)
         P["h2h.html"] = page(f"Head to head, Super League {yr}", s_.head("Head to head", "Every manager against every other, all time.") +
-                             f'<main class="wrap"><section class="duel-chart"><p class="duel-hint">Click any intersection to open the matchup</p><div class="scroll"><table class="duel-tbl" style="--n:{len(order_)}"><thead><tr><th></th>{head_}<th class="duel-tot">Overall</th></tr></thead><tbody>{grid}</tbody></table></div></section></main>{s_.footer(pre)}', pre, "h2h")
+                             f'<main class="wrap"><section class="duel-chart"><p class="duel-hint">The face in each square leads the series</p><div class="scroll"><table class="duel-tbl" style="--n:{len(order_)}"><thead><tr><th></th>{head_}<th class="duel-tot">Overall</th></tr></thead><tbody>{grid}</tbody></table></div></section></main>{s_.footer(pre)}', pre, "h2h")
         fin_aw = s.last >= s.L.get("regular_season_weeks", 14)      # regular season over: every award is decided except MVP (league vote)
         races_ = F["races"]
         if fin_aw:
