@@ -908,21 +908,21 @@ main>section.wsec1{margin:0;padding:0}.wsec1>.wdd>summary small{font:500 13px va
 .duel-cell{flex-direction:column;gap:3px;height:58px} .duel-cell small{font:700 15px/1 var(--disp);white-space:nowrap;color:inherit} .duel-cell b{font:inherit} .duel-cell:hover,.duel-cell:focus-visible{outline:3px solid var(--flag);outline-offset:-1px}
 @media(max-width:700px){.scroll table.duel-tbl{border-spacing:2px;min-width:0!important} .duel-tbl thead th:first-child{width:31px} .duel-tbl .duel-tot{display:none} .duel-tbl thead th a{gap:3px} .duel-tbl thead .im,.duel-tbl thead .lgs{width:22px;height:22px} .duel-tbl tbody .im,.duel-tbl tbody .lgs{width:24px;height:24px} .duel-tbl tbody th a{flex-direction:column;gap:3px} .duel-cell{height:44px;font-size:15px;gap:3px;border-radius:3px} .duel-cell small,.duel-tbl thead th span,.duel-tbl tbody th a b{font:700 calc(12.6px - .4px*var(--l,4))/1 var(--disp)} .duel-chart{margin-left:-12px;margin-right:-12px}}
 /* the face-off: two sides, two colors, all the way down */
-.duel-page{--ca:#1C3360;--ta:#fff;--cb:#3F6F9F;--tb:#fff} .duel-page.ga{--ca:var(--flag);--ta:#0B1A36;--cb:#1C3360} .duel-page.gb{--cb:var(--flag);--tb:#0B1A36}
-.duel-now{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;margin:0 0 24px;background:var(--paper);text-decoration:none;color:var(--ink)} .duel-now span{display:flex;flex-direction:column;justify-content:center;padding:12px 16px} .duel-now span.b{text-align:right} .duel-now span.a{border-left:8px solid var(--ca)} .duel-now span.b{border-right:8px solid var(--cb)} .duel-now b{font:900 34px/1 var(--disp)} .duel-now small{font:500 13px var(--body);color:var(--mute);margin-top:4px;display:block} .duel-now i{font:800 19px/1.1 var(--disp);text-align:center;align-self:center}
-.ws-top{padding:0 0 22px!important} .ws-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0} .ws-bar>a{color:#E8C55A;font:600 14px var(--body)} .ws-bar span{display:flex;align-items:center;gap:8px} .ws-bar em{font:500 13px var(--body);color:#C9D1E0}
-.ws-pick{appearance:none;-webkit-appearance:none;height:36px;padding:0 28px 0 12px;border:1px solid rgba(255,255,255,.35);border-radius:6px;color:#fff;font:700 16px var(--body);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 10px center} .ws-pick option{color:#0B1A36}
-.ws-top h1.ws-say{margin:14px 0 20px;text-align:center;font:900 clamp(42px,7vw,76px)/.95 var(--disp);color:#fff} .ga .ws-top h1.ws-say{color:var(--flag)}
-.ws-hero{display:flex;align-items:stretch;justify-content:center;gap:20px} .ws-side{flex:1 1 0;max-width:340px;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:#fff} .ws-hero .ws-logo{width:92px;height:92px;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.25)} .ga .ws-side.a .ws-logo{box-shadow:0 0 0 4px var(--flag)}
-.ws-side b{font:800 28px/1.05 var(--disp);margin-top:12px} .ws-hero small{font:500 14px var(--body);color:#C9D1E0;margin-top:3px} .ws-hero strong{font:900 92px/.9 var(--disp);margin-top:12px} .ga .ws-side.a strong{color:var(--flag)} .ga .ws-side.b strong{color:#9FB0CC} .ws-tie{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#C9D1E0} .ws-tie strong{font-size:52px}
-.ws-split{display:flex;gap:3px;height:12px;margin:18px auto 0;max-width:700px} .ws-split i{background:#8593AB;border-radius:2px;min-width:0} .ws-split .a{background:var(--ca)} .ws-split .b{background:#5B7FB4} .tied .ws-split .a{background:#C9D1E0}
-.ws-stk{display:flex;flex-direction:column;align-items:center;gap:3px;margin:18px 0 0;color:#fff} .ws-stk b{font:800 24px/1 var(--disp)} .ws-stk small{font:500 13px var(--body);color:#C9D1E0}
-main.wrap.ws-main{padding-top:24px} .ws-grid{columns:2;column-gap:28px} .ws-sec{break-inside:avoid;margin:0 0 28px;padding:0;background:#fff;border:1px solid var(--rule);border-radius:10px;overflow:hidden} .ws-sec h2{margin:0;padding:13px 16px;border:0;background:var(--turf);color:#fff;font:800 22px/1.1 var(--disp);text-align:center}
-.ws-hd{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--rule);font-weight:700;font-size:15px} .ws-hd span{display:flex;align-items:center;gap:8px} .im.ws-face{width:28px;height:28px;border-radius:50%;flex:none}
-.ws-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,118px) minmax(0,1fr);align-items:center;padding:8px 10px;border-bottom:1px solid var(--rule)} .ws-row:last-child{border-bottom:0} .ws-lab{text-align:center;font-size:14px;line-height:1.25;color:var(--mute)}
-.ws-v{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;text-align:center;color:var(--mute);text-decoration:none} .ws-v b{font:700 28px/1 var(--disp);padding:5px 10px;border-radius:5px} .ws-v small{font-size:12.5px;line-height:1.3;color:var(--mute)} .ws-v.on b{font-weight:900} .ws-v.a.on b{background:var(--ca);color:var(--ta)} .ws-v.b.on b{background:var(--cb);color:var(--tb)} a.ws-v:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-.ws-gm{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--rule);border-left:6px solid var(--rule);text-decoration:none;color:var(--ink)} .ws-gm:last-child{border-bottom:0} .ws-gm.a{border-left-color:var(--ca)} .ws-gm.b{border-left-color:var(--cb)} .ws-gm .ws-face{width:36px;height:36px} .ws-gm span{flex:1;min-width:0} .ws-gm b{display:block;font-size:16px} .ws-gm small{display:block;font:500 13px var(--body);color:var(--mute);margin-top:2px} .ws-gm strong{font:800 22px/1 var(--disp);text-align:right}
-@media(max-width:760px){.ws-grid{columns:1} .ws-hero{gap:8px} .ws-hero .ws-logo{width:76px;height:76px} .ws-side b{font-size:25px} .duel-now b{font-size:27px} .duel-now span{padding:10px 12px}}
+.duel-now{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;margin:0 0 24px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink)} .duel-now span{display:flex;flex-direction:column;justify-content:center;padding:12px 16px} .duel-now span.xb{text-align:right} .duel-now span.xa{border-left:8px solid var(--ca)} .duel-now span.xb{border-right:8px solid var(--cb)} .duel-now b{font:900 34px/1 var(--disp)} .duel-now small{font:500 13px var(--body);color:var(--mute);margin-top:4px;display:block} .duel-now i{font:800 19px/1.1 var(--disp);text-align:center;align-self:center}
+.duel-page{background:#fff} .ws-top{padding:18px 0 28px;background:#fff;color:#0B1A36} .ws-bar{display:flex;align-items:center;justify-content:center;gap:10px} .ws-bar em{font:500 14px var(--body);color:var(--mute)}
+.ws-pick{appearance:none;-webkit-appearance:none;height:38px;padding:0 30px 0 14px;border:1px solid var(--rule);border-radius:8px;color:#0B1A36;font:700 16px var(--body);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%230B1A36' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 11px center}
+.ws-top h1.ws-say{margin:18px 0 22px;text-align:center;font:800 clamp(28px,4vw,40px)/1.05 var(--disp);color:#0B1A36}
+.ws-hero{display:grid;grid-template-columns:130px minmax(0,1fr) 130px;gap:24px;align-items:start;max-width:1040px;margin:0 auto} .ws-tm{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:#0B1A36;min-width:0} .im.ws-logo{width:112px;height:112px;border-radius:50%} .ws-tm b{font:800 26px/1 var(--disp);margin-top:10px} .ws-tm small{font-size:13px;line-height:1.25;color:var(--mute);margin-top:3px;overflow-wrap:anywhere}
+.ws-mid{min-width:0;padding-top:4px} .ws-wins{display:flex;justify-content:space-between;gap:10px;margin-bottom:14px} .ws-wins span{display:flex;align-items:center;gap:9px} .ws-wins strong{font:900 64px/.85 var(--disp)} .ws-wins small{font-size:16px;line-height:1.3;text-transform:uppercase}
+.ws-split{display:flex;gap:2px;height:60px;border-radius:14px;overflow:hidden;background:#fff} .ws-split .xa{background:var(--ca)} .ws-split .xb{background:var(--cb)} .ws-split .xt{background:#C9D1E0}
+.ws-stk{margin:26px 0 0;text-align:center} .ws-stk small{display:block;font:700 20px var(--body);color:#6F7683;text-transform:uppercase} .ws-stk b{display:block;margin-top:6px;font:900 clamp(34px,5vw,52px)/1 var(--disp);text-transform:uppercase;color:color-mix(in srgb,var(--ca) 90%,#000)} .ws-stk.xb b{color:color-mix(in srgb,var(--cb) 90%,#000)}
+.ws-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px} .ws-btns>*{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#5A9FE3;color:#0B1A36;font:700 16px var(--body);text-decoration:none;cursor:pointer} .ws-btns>*::after{content:'';width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)} .ws-btns>*:hover{background:#7CB5EC}
+main.wrap.ws-main{padding-top:8px;max-width:1040px} .duel-page .ws-sec{margin:0;padding:30px 0 6px} .ws-sec h2{margin:0 0 16px;padding:0;border:0;text-align:center;font:700 20px var(--body);color:#6F7683;text-transform:uppercase}
+.ws-hd{display:flex;justify-content:space-between;margin:0 0 10px;font:800 21px/1 var(--disp)} .ws-hd span{display:flex;align-items:center;gap:9px} .im.ws-face{width:32px;height:32px;border-radius:50%;flex:none}
+.ws-prs+.ws-prs{margin-top:8px} .ws-prs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .ws-v{display:flex;flex-direction:column;padding:14px 16px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);color:#0B1A36;text-decoration:none;min-width:0} .ws-v.xb{text-align:right;align-items:flex-end} .ws-v b{font:900 42px/.95 var(--disp)} .ws-v span{max-width:100%;font-weight:600;font-size:15px;line-height:1.25;margin-top:5px} .ws-v small{font-size:13px;line-height:1.35;margin-top:3px;opacity:.8}
+.ws-v.xa.on{background:var(--ca);color:var(--ta);box-shadow:none} .ws-v.xb.on{background:var(--cb);color:var(--tb);box-shadow:none} a.ws-v:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.ws-gms{border-radius:12px;box-shadow:inset 0 0 0 1px var(--rule);overflow:hidden} .ws-gm{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--rule);border-left:10px solid #C9D1E0;text-decoration:none;color:#0B1A36} .ws-gm:last-child{border-bottom:0} .ws-gm.xa{border-left-color:var(--ca)} .ws-gm.xb{border-left-color:var(--cb)} .ws-gm .ws-face{width:38px;height:38px} .ws-gm span{flex:1;min-width:0} .ws-gm b{display:block;font-size:16px} .ws-gm small{display:block;font:500 13px var(--body);color:var(--mute);margin-top:2px} .ws-gm strong{font:800 24px/1 var(--disp);text-align:right}
+@media(max-width:760px){.ws-hero{grid-template-columns:74px minmax(0,1fr) 74px;gap:12px} .im.ws-logo{width:70px;height:70px} .ws-tm b{font-size:21px;margin-top:8px} .ws-tm small{font-size:12px} .ws-wins{margin-bottom:10px} .ws-wins span{gap:6px} .ws-wins strong{font-size:50px} .ws-wins small{font-size:12.5px} .ws-split{height:48px;border-radius:11px} .ws-stk small{font-size:17px} .ws-btns{gap:8px} .ws-btns>*{font-size:15px;padding:0 14px} .ws-v{padding:12px 13px} .ws-v b{font-size:36px} .ws-v span{max-width:100%;font-size:14px} .duel-now b{font-size:27px} .duel-now span{padding:10px 12px}}
 .aw li.hst{grid-template-columns:24px 1fr auto;align-items:start;padding:12px} .aw li.hst .rk,.aw li.hst .v{padding-top:6px}
 .hst .hm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px} .hst .ht{display:inline-flex;align-items:center;gap:6px;color:var(--ink)} .hst .ht .im{width:26px;height:26px}
 .hst .ht b{font-weight:700;font-size:15px} .hst .ov{color:var(--mute);font-size:13px} .hst .hw{color:var(--mute);font-size:12px;margin-left:auto;white-space:nowrap}
@@ -3670,6 +3670,13 @@ class Site:
         x, y = sorted((s_.M[a], s_.M[b]), key=str.lower)
         return f"{x}-{y}".lower().replace(" ", "-")
 
+    MCOL = {"Beck": "#3F8430", "Ben": "#F08A24", "Hamish": "#D2342B", "Harrison": "#0B8A6B", "Jason": "#2F78B8", "Jesse": "#E3AF2B", "Nick": "#7A4B2A", "Sammy": "#6B7684", "Thomas": "#7B4BB3", "Zack": "#1F3A7A"}          # each manager's color on the matchup pages, close to his logo
+    MCOLX = ["#C2478B", "#0E7C86", "#A0651A", "#4B5BC4", "#8C1C4B", "#5C7A1E"]          # anyone new, in order
+    def mcol(s_, r):
+        m = s_.M[r]; new = sorted(x for x in s_.M.values() if x not in s_.MCOL); c = s_.MCOL.get(m) or s_.MCOLX[new.index(m) % len(s_.MCOLX)]
+        lum = sum(k * (int(c[i:i + 2], 16) / 255) ** 2.2 for k, i in ((.2126, 1), (.7152, 3), (.0722, 5)))
+        return c, "#0B1A36" if lum > .3 else "#fff"
+
     def rivalry_pages(s_, pre):
         """One page for every pair of managers, Wikipedia-style: the series, every meeting, the extremes. Fills in as they play."""
         s = s_.s; out = {}; RSW = s.L.get("regular_season_weeks", 14); yr = str(s_.yr)
@@ -3736,7 +3743,7 @@ class Site:
                 except Exception: pa_ = None
                 lv_ = s_.wk_live(w_)
                 sd_ = lambda r, p_: f'<b>{f"{s_.now_pts(w_, r):.2f}" if lv_ else pct(p_) if p_ is not None else "-"}</b>' + (f'<small>{pct(p_)} to win</small>' if p_ is not None and lv_ else "")
-                now_ = f'<a class="duel-now" href="{s_.gurl(w_, up[1], up[2], pre)}"><span class="a">{sd_(a, pa_)}</span><i>{E(lab_)}<small>{"Live" if lv_ else "Up next"}</small></i><span class="b">{sd_(b, None if pa_ is None else 1 - pa_)}</span></a>'
+                now_ = f'<a class="duel-now" href="{s_.gurl(w_, up[1], up[2], pre)}"><span class="xa">{sd_(a, pa_)}</span><i>{E(lab_)}<small>{"Live" if lv_ else "Up next"}</small></i><span class="xb">{sd_(b, None if pa_ is None else 1 - pa_)}</span></a>'
             # ---- laid out like Winsipedia: who leads, the streak, the series, every meeting, then the two of them stat by stat
             won = {a: 0, b: 0}          # how many of the stats on the page each one leads
             def tape(rows_, sub=None):
@@ -3747,10 +3754,10 @@ class Site:
                     def cell_(r, k_):
                         v_ = D.get(r); u_ = lk(r) if lk else None
                         sm = (sub or {}).get((lb, r), "") or (f'{ORD_(1 + sum(1 for o in D if D[o] is not None and round(D[o], 6) != round(v_, 6) and (D[o] < v_) == bool(low)))} of {len(s.R)}' if rk and v_ is not None else "")
-                        in_ = f'<b>{tx(r) if v_ is not None else "-"}</b>' + (f'<small>{sm}</small>' if sm else ""); kl = f'ws-v {k_}{" on" if c_ == r else ""}'
-                        return f'<a class="{kl}" href="{u_}">{in_}</a>' if u_ and v_ is not None else f'<span class="{kl}">{in_}</span>'
-                    h_ += f'<div class="ws-row">{cell_(a, "a")}<span class="ws-lab">{lb}</span>{cell_(b, "b")}</div>'
-                return h_
+                        in_ = f'<b>{tx(r) if v_ is not None else "-"}</b><span>{lb}</span>' + (f'<small>{sm}</small>' if sm else ""); kl = f'ws-v {k_}{" on" if c_ == r else ""}'
+                        return f'<a class="{kl}" href="{u_}">{in_}</a>' if u_ and v_ is not None else f'<div class="{kl}">{in_}</div>'
+                    h_ += cell_(a, "xa") + cell_(b, "xb")
+                return f'<div class="ws-prs">{h_}</div>' if h_ else ""
             wk1 = lambda g: (E(g["lab"]) if g["lab"] in ("Wild Card", "Semifinal", "Championship") else f'Week {g["w"]}') + f', {g["y"]}'
             def span(L_): return "" if not L_ else wk1(L_[0]) if len(L_) == 1 else (f'Weeks {L_[0]["w"]} to {L_[-1]["w"]}, {L_[0]["y"]}' if L_[0]["y"] == L_[-1]["y"] else f'{wk1(L_[0])} to {wk1(L_[-1])}')
             ser, sub, stk = [], {}, ""
@@ -3776,7 +3783,7 @@ class Site:
                 for g in reversed(gs):
                     if w0 is None or win(g) != w0: break
                     cur.insert(0, g)
-                if cur: stk = f'<p class="ws-stk"><small>Current win streak</small><b>{E(s_.M[w0])}, {len(cur)}</b><small>{span(cur)}</small></p>'
+                if cur: ys_ = sorted({g["y"] for g in cur}); stk = f'<p class="ws-stk {"xa" if w0 == a else "xb"}"><small>Current win streak</small><b>{len(cur)} &bull; {E(s_.M[w0])} ({ys_[0]}{"-" + ys_[-1] if len(ys_) > 1 else ""})</b></p>'
             ow = {r: 0 for r in (a, b)}          # every week both teams played, whoever they were playing
             for w in WK_:
                 x_, y_ = s.G[w]["scores"].get(a), s.G[w]["scores"].get(b)
@@ -3784,24 +3791,26 @@ class Site:
             ser.append(("Weeks with the higher score", ow, lambda r: str(ow[r]), None, 0, 0))
             def meet(g):
                 wi = win(g); by_ = f'<small>by {fx(abs(g["sa"] - g["sb"]))}</small>' if wi else ""; lo_r = (b if wi == a else a) if wi else b; hi_r = wi or a
-                return (f'<a class="ws-gm{"" if wi is None else " a" if wi == a else " b"}" href="{s_.gurl_r(g["w"], a, pre)}">{s_.logo(hi_r, pre, "ws-face") if wi else ""}<span><b>{f"{E(s_.M[wi])} won" if wi else "Tie"}</b><small>{wk1(g)}</small></span>'
+                return (f'<a class="ws-gm{"" if wi is None else " xa" if wi == a else " xb"}" href="{s_.gurl_r(g["w"], a, pre)}">{s_.logo(hi_r, pre, "ws-face") if wi else ""}<span><b>{f"{E(s_.M[wi])} won" if wi else "Tie"}</b><small>{wk1(g)}</small></span>'
                         f'<strong>{fx(sc(g, hi_r))}-{fx(sc(g, lo_r))}{by_}</strong></a>')
             mt = "".join(meet(g) for g in reversed(gs))
-            cl_ = "tied" if lead_ is None else "ga"
-            side = lambda r, k_, nm_: f'<a class="ws-side {k_}" href="{s_.turl(r, pre, True)}">{s_.logo(r, pre, "ws-logo")}<b>{E(nm_)}</b><small>{E(s_.TN(r))}</small><strong>{nw[r]}</strong><small>win{"" if nw[r] == 1 else "s"}</small></a>'
-            tot_ = wa + wb + tt or 1
-            say = f"{E(ma)} leads {rec(wa, wb)}" if lead_ else f"Tied {rec(wa, wb)}" if gs else "First meeting ahead"
+            tot_ = wa + wb + tt; p3 = lambda r: f"{nw[r] / tot_:.3f}".lstrip("0") if tot_ and nw[r] < tot_ else "1.000" if tot_ else ".000"; (ca_, ta_), (cb_, tb_) = s_.mcol(a), s_.mcol(b)
+            side = lambda r, k_: f'<a class="ws-tm {k_}" href="{s_.turl(r, pre, True)}">{s_.logo(r, pre, "ws-logo")}<b>{E(s_.M[r])}</b><small>{E(s_.TN(r))}</small></a>'
+            wins = lambda r, k_: f'<span class="{k_}"><strong>{nw[r]}</strong><small>win{"" if nw[r] == 1 else "s"}<br>({p3(r)})</small></span>'
+            say = f"{E(ma)} leads the series {rec(wa, wb)}" if lead_ else f"The series is tied {rec(wa, wb)}" if gs else "First meeting ahead"
             pick = lambda r, o_: (f'<select class="ws-pick" aria-label="Change {E(s_.M[r])}" onchange="var a=document.createElement(&quot;a&quot;);a.href=this.value;[].forEach.call(this.options,function(o){{o.selected=o.defaultSelected}});document.body.appendChild(a);a.click();a.remove()">' + "".join(f'<option value="/rivalry/{s_.rv_slug(x, o_)}"{" selected" if x == r else ""}>{E(s_.M[x])}</option>' for x in sorted(s.R, key=lambda x: s_.M[x].lower()) if x != o_) + '</select>')
-            tie_ = f'<span class="ws-tie"><strong>{tt}</strong><small>tie{"" if tt == 1 else "s"}</small></span>' if tt else ""
-            hero = (f'<section class="field ws-top"><div class="wrap"><div class="ws-bar"><a href="{pre}h2h.html">Head to head</a><span>{pick(a, b)}<em>vs.</em>{pick(b, a)}</span></div>'
-                    f'<h1 class="ws-say">{say}</h1><div class="ws-hero">{side(a, "a", ma)}{tie_}{side(b, "b", mb)}</div>'
-                    f'<div class="ws-split" aria-hidden="true"><i class="a" style="flex:{wa}"></i>{f"<i style=flex:{tt}></i>" if tt else ""}<i class="b" style="flex:{wb}"></i></div>{stk}</div></section>')
+            tie_ = f'<span class="xt"><strong>{tt}</strong><small>tie{"" if tt == 1 else "s"}</small></span>' if tt else ""
+            bar = lambda n, k_: f'<i class="{k_}" style="flex:{n}"></i>' if n else ""
+            btn = (f'<nav class="ws-btns">' + ('<button type="button" onclick="this.closest(&quot;.duel-page&quot;).querySelector(&quot;.ws-all&quot;).scrollIntoView({behavior:&quot;smooth&quot;})">Every game</button>' if gs else "")
+                   + f'<a href="{pre}h2h.html">Head-to-head chart</a><a href="{s_.turl(a, pre)}">{E(ma)}</a><a href="{s_.turl(b, pre)}">{E(mb)}</a></nav>')
+            hero = (f'<section class="ws-top"><div class="wrap"><div class="ws-bar">{pick(a, b)}<em>vs.</em>{pick(b, a)}</div><h1 class="ws-say">{say}</h1>'
+                    f'<div class="ws-hero">{side(a, "xa")}<div class="ws-mid"><div class="ws-wins">{wins(a, "xa")}{tie_}{wins(b, "xb")}</div><div class="ws-split" aria-hidden="true">{bar(wa, "xa")}{bar(tt, "xt")}{bar(wb, "xb") if tot_ else bar(1, "xt")}</div></div>{side(b, "xb")}</div>{stk}{btn}</div></section>')
             Tser = tape(ser, sub); T_ = [[nm_, tape(L_)] for nm_, L_ in TAPE_]
             wn_ = dict(won); T_[-1][1] += tape([("Stats led", wn_, lambda r: str(wn_[r]), None, 0, 0)])
             hd = f'<div class="ws-hd"><span>{s_.logo(a, pre, "ws-face")}{E(ma)}</span><span>{E(mb)}{s_.logo(b, pre, "ws-face")}</span></div>'
-            sec_ = lambda h_, x_, hd_=hd: f'<section class="ws-sec"><h2>{h_}</h2>{hd_}{x_}</section>' if x_ else ""
-            body_ = f'<main class="wrap ws-main">{now_}<div class="ws-grid">{sec_("Head-to-head results", Tser)}{sec_("Every meeting", mt, "")}{"".join(sec_(nm_, x_) for nm_, x_ in T_)}</div></main>'
-            out[slug_] = (f"{ma} vs. {mb}", f'<div class="duel-page {cl_}">{hero}{body_}</div>')
+            sec_ = lambda h_, x_, hd_=hd: f'<section class="ws-sec{" ws-all" if h_ == "Every game" else ""}"><h2>{h_}</h2>{hd_}{x_}</section>' if x_ else ""
+            body_ = f'<main class="wrap ws-main">{now_}<div class="ws-grid">{sec_("Head-to-head results", Tser)}{sec_("Every game", mt and f"<div class=ws-gms>{mt}</div>", "")}{"".join(sec_(nm_, x_) for nm_, x_ in T_)}</div></main>'
+            out[slug_] = (f"{ma} vs. {mb}", f'<div class="duel-page" style="--ca:{ca_};--ta:{ta_};--cb:{cb_};--tb:{tb_}">{hero}{body_}</div>')
         return out
 
     def draft_article(s_, pre):
