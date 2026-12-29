@@ -2403,7 +2403,7 @@
 13375|Sonny Styles|LB|WAS||0|
 13376|Caleb Downs|DB|DAL||0|
 13377|Arvell Reese|LB|NYG||0|DL,LB
-13379|Josiah Trotter|LB|TB|Questionable|0|
+13379|Josiah Trotter|LB|TB|Out|0|
 13380|Brenen Thompson|WR|LAC|IR|0|
 13381|Jaishawn Barham|LB|DAL||0|DL,LB
 13382|Keionte Scott|DB|TB||0|
