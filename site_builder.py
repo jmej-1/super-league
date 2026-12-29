@@ -1669,7 +1669,7 @@ class Site:
 
     AW_MGR = {"Manager of the Year", "GM of the Year", "Executive of the Year", "Waiver King of the Year", "Luckiest Manager", "Unluckiest Manager", "Best Draft"}
     AW_MEASURE = {          # the infobox's "Measured by": what the award actually uses, in a few words
-        "MVP": "League vote, 3-2-1, of the top 10 in PAR", "Championship MVP": "PAA in the title game", "Team MVP": "WAR in his regular-season starts for the team", "All-Super League Teams": "PAA at each lineup spot",
+        "MVP": "League vote, 3-2-1, of the top 10 in PAR", "Championship MVP": "PAA and WPA over the champion's playoff games", "Team MVP": "WAR in his regular-season starts for the team", "All-Super League Teams": "PAA at each lineup spot",
         "Rookie of the Year": "PAR, NFL rookies only", "Sixth Man of the Year": "PAA, started half or fewer games", "Most Efficient Player": "PAA per start",
         "Undrafted Player of the Year": "PAR, undrafted players only", "Manager of the Year": "Start/sit calls vs projections",
         "GM of the Year": "Wins added via draft, trades, pickups", "Executive of the Year": "Wins added via trades", "Waiver King of the Year": "Wins added via pickups",
@@ -1679,7 +1679,7 @@ class Site:
         "Unluckiest Manager": "Actual wins under deserved wins", "Benchwarmer of the Year": "Wins he'd have added if started"}
 
     AW_UNIT = {          # the List of winners' number column, named for what the number is
-        "MVP": "Points", "Championship MVP": "PAA", "Team MVP": "WAR", "Rookie of the Year": "PAR", "Undrafted Player of the Year": "PAR", "Sixth Man of the Year": "PAA",
+        "MVP": "Points", "Championship MVP": "PAA and WPA", "Team MVP": "WAR", "Rookie of the Year": "PAR", "Undrafted Player of the Year": "PAR", "Sixth Man of the Year": "PAA",
         "Most Efficient Player": "PAA per start", "Benchwarmer of the Year": "Wins", "Manager of the Year": "Points gained", "GM of the Year": "Wins added",
         "Executive of the Year": "Wins added", "Waiver King of the Year": "Wins added", "Best Draft": "Draft grade", "Steal of the Draft": "Pick grade",
         "Bust of the Draft": "Pick grade", "Heist of the Year": "Wins gained", "Pickup of the Year": "Wins added", "Worst Drop of the Year": "Wins lost",
@@ -1694,7 +1694,7 @@ class Site:
 
     AW_LONG = {
         "MVP": "The league's most valuable player of the regular season. The ten best by points above replacement go to a vote of all ten managers: 3 points for a first-place vote, 2 for second, 1 for third.",
-        "Championship MVP": "The best player in the title game, from the winning side, by points above average at his position.",
+        "Championship MVP": "The champion's best player over its whole playoff run, by the Game MVP formula added up: points above average at his position, plus a point for every 10% of win probability he added.",
         "Team MVP": "Every team's most valuable player of the regular season: the most wins above replacement in the games he started for that team. Ten winners a year, one per team.",
         "Rookie of the Year": "The best NFL rookie in Super League lineups, by points above replacement in the weeks he was started.",
         "Undrafted Player of the Year": "The best player nobody took in the draft: found on waivers or in free agency, judged by points above replacement in his starts.",
@@ -3610,7 +3610,7 @@ class Site:
         elif fin:
             a, b = sorted((fa_, fb_), key=lambda r: seed[r]); led.append(f'The {seed[a]} seed, {tnm(a)}, {"plays" if not fin["live"] else "is playing"} the {seed[b]} seed, {tnm(b)}.')
         else:
-            led.append('The two semifinal winners meet for the title, and the best player in the game from the winning side is named Championship MVP.')
+            led.append('The two semifinal winners meet for the title, and the champion\'s best player over its whole playoff run is named Championship MVP.')
         rows = [("Season", f'<a href="{pre}season/{yr}.html">{yr}</a>'), ("Week", str(FW))]
         if fin: rows.append(("Teams", f'{tn(fa_)} and {tn(fb_)}'))
         if fin and fin["done"]:
@@ -5701,14 +5701,22 @@ class Site:
                             s_._pru.setdefault(x_["id"], []).append([y_, aw_, x_["place"], (x_["val"] + " " + x_["sub"]).strip()])
         tg_ = s_.title_game()
         if tg_:          # the final is in: Champion for the winners' starters, Runner-up for the other side's, and the Championship MVP
-            w_t, ch_, ru_ = tg_; med_t = s.pos_median(w_t)
+            w_t, ch_, ru_ = tg_
             for i_, _p in s.W[w_t][ch_]["S"]:
                 if i_ != "0" and [s_.yr, "Champion"] not in s_._paw.get(i_, []): s_._paw.setdefault(i_, []).append([s_.yr, "Champion"])
             for i_, _p in s.W[w_t][ru_]["S"]:
                 if i_ != "0": s_._pru.setdefault(i_, []).append([s_.yr, "Runner-up", 2, f"started in the {s_.yr} final for {s_.M[ru_]}"])
-            cm_ = sorted([(p_ - med_t.get(s.pos(i_), 0.0), i_, p_) for i_, p_ in s.W[w_t][ch_]["S"] if i_ != "0"], reverse=True)
-            s_.aw_add("Championship MVP", "The champion's best starter in the title game, by PAA (points over the median starter at his position).",
-                      [dict(id=i_, name=s.nm(i_), sub=f"{s.pos(i_)}, {s_.M[ch_]}", val=f"{pm_:+.1f} PAA", link=f"player/{i_}.html") for pm_, i_, p_ in cm_[:10]])
+            # the champion's whole playoff run, with the Game MVP's own formula added up: points above average, plus a point for every 10% of win chance added
+            if getattr(s_, "_pcred", None) is None: s_.play_impacts()
+            cr_ = getattr(s_, "_pcred", None) or {}; run_ = {}
+            for w_ in sorted(w for w in getattr(s, "pweeks", []) if w <= w_t and ch_ in s_.po_teams(w) and ch_ in s.W.get(w, {})):
+                md_ = s.pos_median(w_)
+                for i_, p_ in s.W[w_][ch_]["S"]:
+                    if i_ == "0": continue
+                    x_ = run_.setdefault(i_, [0.0, 0.0, 0]); x_[0] += p_ - md_.get(s.pos(i_), 0.0); x_[1] += (cr_.get((w_, ch_, i_)) or [0.0])[0]; x_[2] += 1
+            cm_ = sorted([(x_[0] + 10 * x_[1], i_, x_) for i_, x_ in run_.items()], key=lambda z: (-z[0], -z[2][0]))
+            s_.aw_add("Championship MVP", "The champion's best starter over its whole playoff run: PAA plus a point for every 10% of win probability added, the Game MVP formula added up.",
+                      [dict(id=i_, name=s.nm(i_), sub=f"{s.pos(i_)}, {s_.M[ch_]}, {x_[2]} start{'' if x_[2] == 1 else 's'}", val=f"{x_[0]:+.1f} PAA, {x_[1] * 100:+.0f}% WPA", link=f"player/{i_}.html") for _v, i_, x_ in cm_[:10]])
             if cm_ and [s_.yr, "Championship MVP"] not in s_._paw.get(cm_[0][1], []): s_._paw.setdefault(cm_[0][1], []).append([s_.yr, "Championship MVP"])
         eff_rows = "".join(f'<tr><td class="rk">{j}</td><td><b>{s_.plink(i, pre)}</b><small>{tlinks(teams[i])}</small></td><td class="r muted">{gs[i]}</td><td class="r big">{tot[i] / gs[i]:+.1f}</td></tr>' for j, i in enumerate(effp, 1))
         vote_ = open(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")).read().split()[0].split("|")[0] if os.path.exists(os.path.join(os.path.dirname(s_.logo_dir), "mvp_vote.txt")) else ""
@@ -8149,15 +8157,24 @@ class Site:
         s_._wpos[(w, a, b)] = list(range(len(out)))
         return out
 
+    def wp_slots(s_, w, a, b):
+        """The kickoffs that matter to this matchup: only those with a starter from either side. {kickoffs}, or None when nothing is known."""
+        K = getattr(s_, "_wkick", {}).get((w, a, b)) or {}; S_ = s_.s; done_ = w in S_.G and w in S_.W and all(r in S_.W[w] for r in (a, b))
+        ids_ = [i for r in (a, b) for i in ([j for j, _ in S_.W[w][r]["S"]] if done_ else list(s_.lineup_now(w, r)))]
+        rel = {s_.team_at(w, i) for i in ids_ if i and i != "0"}
+        return {k for t, k in K.items() if t in rel} or None
+
     def wp_axis(s_, w, a, b, pts, fut):
-        """A real-time x axis: each slot's kickoff is a tick, plays sit at the time they happened, and time with no games on
-        (overnight, Friday, Saturday) shrinks to a short gap. Returns (fractions for pts, fractions for fut, ticks)."""
+        """A real-time x axis: each slot's kickoff is a tick, plays sit at the time they happened, and time with nobody from this
+        matchup playing shrinks to a short gap. A slot with no starters on either side isn't on it at all. Returns (fractions for pts, fractions for fut, ticks)."""
         K = getattr(s_, "_wkick", {}).get((w, a, b)) or {}
         if not K: return None
         from zoneinfo import ZoneInfo
         ET = ZoneInfo("America/New_York"); UTC = datetime.timezone.utc
         GE = {tm: datetime.datetime.strptime(v, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC).astimezone(ET) for tm, v in (getattr(s_, "_pbp_end", {}).get(w) or {}).items()}
         H3 = datetime.timedelta(hours=3, minutes=15); GAP = 2400.0
+        on_ = s_.wp_slots(w, a, b)
+        if on_: K = {t: k for t, k in K.items() if k in on_}
         slots = sorted(set(K.values()))
         g_end = getattr(s_, "_wend", {}).get((w, a, b))
         if g_end is not None:                                  # decided: the slots after that are gone
@@ -8170,30 +8187,24 @@ class Site:
             e = end_of(g)
             if iv and g <= iv[-1][1]: iv[-1][1] = max(iv[-1][1], e)
             else: iv.append([g, e])
-        # a window nobody in this game plays in is squeezed to a sliver (its tick stays, so every game that week reads alike)
-        S_ = s_.s; done_ = w in S_.G and w <= S_.last
-        ids_ = ([i for r in (a, b) for i, _ in S_.W[w][r]["S"]] if done_ and w in S_.W else
-                [i for r in (a, b) for i in list(s_.lineup_now(w, r)) + list(S_.rost.get(r, []))])
-        rel = {s_.team_at(w, i) for i in ids_ if i and i != "0"}
         segs = []; acc = GAP                                   # (start, end, axis offset at start, squeeze)
         for s0, e0 in iv:
-            sc_ = 1.0 if any(s0 <= k <= e0 for t, k in K.items() if t in rel) else 0.12
-            segs.append((s0, e0, acc, sc_)); acc += (e0 - s0).total_seconds() * sc_ + GAP
+            segs.append((s0, e0, acc)); acc += (e0 - s0).total_seconds() + GAP
         tot = acc
         pre_t = [x[2] for x in pts if x[0] == "·" and x[2] is not None and x[2] < segs[0][0]]
         t_first = min(pre_t) - datetime.timedelta(hours=2) if pre_t else None
         def eff(tm):
             # between games the gap is short, but whatever was posted in it is spread across it by time
             if tm is None: return 0.0
-            for k, (s0, e0, o, sc_) in enumerate(segs):
+            for k, (s0, e0, o) in enumerate(segs):
                 if tm < s0:
                     if k == 0:
                         if not t_first: return GAP * 0.5
                         return GAP * 0.08 + GAP * 0.84 * max(0.0, (tm - t_first).total_seconds()) / max(1.0, (s0 - t_first).total_seconds())
-                    prev = segs[k - 1]; lo = prev[2] + (prev[1] - prev[0]).total_seconds() * prev[3]; pe_ = prev[1]
+                    prev = segs[k - 1]; lo = prev[2] + (prev[1] - prev[0]).total_seconds(); pe_ = prev[1]
                     return lo + GAP * (0.08 + 0.84 * (tm - pe_).total_seconds() / max(1.0, (s0 - pe_).total_seconds()))
-                if tm <= e0: return o + (tm - s0).total_seconds() * sc_
-            last = segs[-1]; lo = last[2] + (last[1] - last[0]).total_seconds() * last[3]
+                if tm <= e0: return o + (tm - s0).total_seconds()
+            last = segs[-1]; lo = last[2] + (last[1] - last[0]).total_seconds()
             return min(tot, lo + GAP * 0.5)
         def when_of(x):
             lab, g_ = x[0], x[2]
@@ -8209,8 +8220,7 @@ class Site:
             fx = eff(g) / tot
             if ticks and fx - ticks[-1][0] < 0.035: continue        # 4:05 and 4:25 share a tick
             lab_ = g.strftime("%-I:%M %p").replace(":00", "")
-            if any(s0 <= g <= e0 and sc_ < 1 for s0, e0, _o, sc_ in segs): lab_ = ""          # a squeezed window: its line, no label
-            elif ticks and fx - max([t[0] for t in ticks if t[1]] or [-1]) < 0.06: lab_ = ""
+            if ticks and fx - max([t[0] for t in ticks if t[1]] or [-1]) < 0.06: lab_ = ""
             ticks.append((fx, lab_, g.strftime("%a").upper()))
         return FR, FF, ticks
 
@@ -8271,7 +8281,10 @@ class Site:
                           f'<span class="sbwn">{E(s_.s.nm(pid))}</span><b class="{"up" if d >= 0.005 else "dn" if d <= -0.005 else "z"}">{d:+.2f}</b></span>'
                           for (pid, sd, nt), d in sorted(tot.items(), key=lambda z: -abs(z[1])))
             return f'<span class="sbpl">{gl}<span class="sbt">{E(ptxt(g0["txt"], [x[0] for x in g0["who"]]))}</span><span class="sbws">{who}</span></span>'
-        pts = s_.wp_series(w, a, b)
+        pts = s_.wp_series(w, a, b); on_ = s_.wp_slots(w, a, b) if pts else None; dk = getattr(s_, "_dec", {}).get((w, a, b))
+        if on_:          # no stop for a time slot neither side had a starter in
+            kp_ = [k for k, x in enumerate(pts) if k in (0, len(pts) - 1, dk) or x[0] == "·" or x[2] is None or x[2] in on_]
+            dk = kp_.index(dk) if dk in kp_ else None; pts = [pts[k] for k in kp_]
         PBP_ = (w, a, b) in getattr(s_, "_wpos", {}); PM_ = {}
         if pts:
             isrow = lambda x: x[0] == "·" and len(x) > 5                     # a play-by-play row (a play, or just the clock running)
@@ -8295,10 +8308,11 @@ class Site:
                     else: pj += d                                            # first play-by-play row after a logged update: today's projections take over
                 MX_.append((ck, pj, pts[k][1] - pts[k - 1][1]))
         if not pts or len(pts) < 2: return ""
-        fut = getattr(s_, "_fut", {}).get((w, a, b), [])
+        fut = [f for f in getattr(s_, "_fut", {}).get((w, a, b), []) if not on_ or f[2] in on_]
         Wd, Hd, L, R, T_, B_ = 680, 268, 118, 44, 18, 58
         AX = s_.wp_axis(w, a, b, pts, fut)
         POS = getattr(s_, "_wpos", {}).get((w, a, b)) or list(range(len(pts)))
+        if len(POS) != len(pts): POS = list(range(len(pts)))
         n = len(pts) - 1; nck = int(round(POS[-1])); N = nck + len(fut)
         if AX:                                                  # real time: kickoffs are the ticks, plays sit where they happened
             FR, FF, TK = AX
@@ -8380,7 +8394,6 @@ class Site:
                   f'<text x="{xc_:.1f}" y="{Hd - 8}" text-anchor="middle" font-size="13" font-weight="700" letter-spacing=".06em" fill="var(--ink)">{dname}</text>')
         # the line stops at now: the games left would only draw it straight to 100% for whoever is favored
         g += f'<path d="{path}" fill="none" stroke="url(#{gid})" stroke-width="3.5" class="zl" style="--zw:3.5px" stroke-linecap="round"/>'
-        dk = s_._dec.get((w, a, b))
         if dk is not None and (w in s_.s.G or (w, a, b) in getattr(s_, "_wend", {})):     # the moment it was over: ring it; the line then rides 100% to the end of the week
             col = cA if pts[dk][1] == 1 else cB; yy = Y[dk]
             g += (f'<circle cx="{X[dk]:.1f}" cy="{yy:.1f}" r="11" class="zc" style="--zr:11px" fill="none" stroke="{col}" stroke-width="2.5"/>'
