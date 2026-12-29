@@ -31,6 +31,10 @@ PAGES = {
     "statlab": ("Stat Lab", "Any two stats, any stretch of the season."),
     "super-league": ("The Super League", "The league: its history, seasons, champions and rules."),
     "legacy": ("All-time legacy", "Every player in Super League history, ranked."),
+    "about": ("League info", "Rules, scoring, lineups and the playoff format."),
+    "glossary": ("Stat definitions", "What every number on the site means."),
+    "mvp": ("Weekly and Game MVPs", "The best player of every week and every game."),
+    "stories": ("Stories", "Every Super League story."),
     "money": ("Money", "Buy-ins, winnings and every manager's all-time net."),
 }
 

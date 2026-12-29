@@ -6,10 +6,10 @@ import { SLC } from './statlab_core.js';
 export const config = { matcher: ['/((?!og/|api/|gp/|favicon|robots|.*\\.(?:jpg|png|ico|txt|xml|js|css|woff2)$).*)'] };
 
 const BOT = /facebookexternalhit|Facebot|Twitterbot|Slackbot|Discordbot|WhatsApp|TelegramBot|LinkedInBot|Applebot|Googlebot|bingbot|Embedly|redditbot|SkypeUriPreview|Pinterest|vkShare|iframely|Snapchat|Iframely/i;
-const PAGES = new Set(['super-league', 'money', 'standings', 'schedule', 'playoffs', 'records', 'teams', 'players', 'news', 'races', 'trades', 'transactions', 'draft', 'h2h', 'excitement', 'analyzer', 'statlab', 'awards', 'legacy']);
+const PAGES = new Set(['super-league', 'money', 'standings', 'schedule', 'playoffs', 'records', 'teams', 'players', 'news', 'races', 'trades', 'transactions', 'draft', 'h2h', 'excitement', 'analyzer', 'statlab', 'awards', 'legacy', 'about', 'glossary', 'mvp', 'stories']);
 
 function keyFor(path) {
-  const p = decodeURIComponent(path).replace(/\/+$/, '').toLowerCase();
+  const p = decodeURIComponent(path).replace(/\/+$/, '').toLowerCase().replace(/\.html?$/, '').replace(/^\/(index|home)$/, '');
   if (!p) return 'home';
   let m;
   if ((m = /^\/week(\d+)\/([^\/]+)/.exec(p))) return `game-${m[1]}-${m[2]}`;
