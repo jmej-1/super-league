@@ -1548,7 +1548,7 @@
 11562|Spencer Rattler|QB|NO||2|
 11563|Bo Nix|QB|DEN||2|
 11564|Drake Maye|QB|NE|Out|2|
-11565|J.J. McCarthy|QB|NYG||2|
+11565|J.J. McCarthy|QB|NYG|Questionable|2|
 11566|Jayden Daniels|QB|WAS||2|
 11569|Jarquez Hunter|RB|||1|
 11570|Rasheen Ali|RB|BAL||2|
