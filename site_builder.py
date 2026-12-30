@@ -9806,7 +9806,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if(!M.length) return '';
     M.sort(function(a,b){ return (b.y-a.y)||(b.w-a.w); });
     var h='<section><h2>Weekly and Game MVPs</h2><div class="scroll"><table class="mvt" style="min-width:0"><thead><tr><th>Week</th><th>For</th><th>Award</th><th class="r">TD</th><th class="r">Pts</th></tr></thead><tbody>';
-    M.forEach(function(m){ h+='<tr class="'+(m.wk?'wmv':'gmv')+'"><td>'+(m.o?glink(m.w,m.r,m.o,wkl(m.w,m.r)+(ys.length>1?', '+m.y:'')):wkl(m.w,m.r))+'</td><td>'+tlink(m.r)+'</td><td>'+(m.wk?'<a class="mvc w" href="#/mvp">Weekly MVP</a>':'')+(m.gm?'<a class="mvc g" href="#/mvp">Game MVP</a>':'')+'</td><td class="r">'+m.td+'</td><td class="r big">'+fpt(m.p)+'</td></tr>'; });
+    M.forEach(function(m){ h+='<tr class="'+(m.wk?'wmv':'gmv')+'"><td>'+(m.o?glink(m.w,m.r,m.o,wkl(m.w,m.r)+', '+m.y):wkl(m.w,m.r)+', '+m.y)+'</td><td>'+tlink(m.r)+'</td><td>'+(m.wk?'<a class="mvc w" href="#/mvp">Weekly MVP</a>':'')+(m.gm?'<a class="mvc g" href="#/mvp">Game MVP</a>':'')+'</td><td class="r">'+m.td+'</td><td class="r big">'+fpt(m.p)+'</td></tr>'; });
     return h+'</tbody></table></div></section>';
   }
   // a week he could have been started: on the roster and not on bye (IR counts like the bench). 'Started X of Y' counts these everywhere.
@@ -10847,7 +10847,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       i=j+1; }
     return R.concat(L.slice(12)); }
   // a season chip only where the record belongs to one season (a game, a season, a trade, a draft); never on all-time totals, and not inside a one-season view
-  function yrOf(k,e){ return RPER==='all' && (!/^(pc_|f_|c_)/.test(k) || !!(e&&/^Weeks? \\d/.test(e[7]||''))); }          // career records tied to specific weeks (a streak) say which season
+  function yrOf(k,e){ return (RPER==='all'||RPER==='po') && (!/^(pc_|f_|c_)/.test(k) || !!(e&&/^(Weeks? \\d|Wild Card|Semifinal|Championship)/.test(e[7]||''))); }          // career records tied to specific weeks (a streak) say which season
   var SLIM=/^(m_(pick|drop|besttrade|heist|stbest|stworst|sibest|siworst)|g_(ss|sslo|bench))$/;          // one move or one lineup call: who and when is enough, the rest is in the list a tap opens
   function hold(k,e,full){ var sl_=!full&&SLIM.test(k), r=e[1], p=e[2], o=e[3], d=p&&PD[p], tn=function(x){ return TM[x][1]; };          // holders by manager name only
     var pair=!d&&OVER[k]&&o;
@@ -10862,7 +10862,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
           x7=(pair&&!me)?sm[3]+' to '+sm[2]:sm[2]+' to '+sm[3];
           x7=(tie?'Tied ':won?'Won ':'Lost ')+x7; }
         if(x7) det.push(x7); }
-      else { ym=yrOf(k,e)||RPER!=='all'; main=ym?String(e[5]):'All-time'; if(e[7]) det.push(e[7]); }
+      else { ym=yrOf(k,e)||(RPER!=='all'&&RPER!=='po'); main=ym?String(e[5]):'All-time'; if(e[7]) det.push(e[7]); }
       return {main:main, short:main, sub:'', det:det.join(', '), pair:false, st:'', nfl:'', ym:ym, one:1}; }
     var rsl=(d&&e[10]&&e[10].length>1)?e[10]:null;
     if(d&&RSC==='L'&&String(r)!=='0') det.push(rsl?(rsl.length>2?rsl.length+' teams':rsl.map(function(x){return tn(x);}).join(' / ')):tn(r)); if(e[4]) det.push(wkl(e[4],r)+(o&&!pair&&!sl_?' vs '+TM[o][1]:'')); if(e[7]&&!st&&!sl_) det.push(e[7].replace(/^([\d.]+ to [\d.]+)/,'Final $1').replace(/^won /,'Won ').replace(/^lost /,'Lost '));     // the final score, and for an upset how big an underdog he was
