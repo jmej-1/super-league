@@ -795,7 +795,7 @@ main>section.wsec1{margin:0;padding:0}.wsec1>.wdd>summary small{font:500 13px va
 .lgtr{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:8px;border:1px solid var(--rule);background:#fff;text-decoration:none;color:var(--ink)}
 .lgtr svg{width:22px;height:22px;margin-bottom:4px;color:var(--mute)}.lgtr.g{background:linear-gradient(180deg,#FFF6D8,#fff 70%);border-color:#E7CF7E}.lgtr.g svg{color:#B8901C}
 .lgtr.s{background:linear-gradient(180deg,#EEF1F6,#fff 70%)}.lgtr.s svg{color:#7D889C}.lgtr.b{background:linear-gradient(180deg,#F8EADD,#fff 70%);border-color:#DDB896}.lgtr.b svg{color:#B0764A}.lgtr.v svg{color:#A3ACBC}.lgtr.d svg{color:#9A3A2E}.lgtr.m{border-color:#E7CF7E}.lgtr.m svg{color:#B8901C}
-.lgtr b{font:800 15px/1.2 var(--disp)}.lgtr small{color:var(--mute);font-size:12.5px;line-height:1.35}.lgtr .n{font:800 12px var(--body);color:#8A6D12}
+.lgtr{min-width:0}.lgtr b,.lgtr small{white-space:normal!important;overflow-wrap:anywhere}.lgtr b{font:800 15px/1.2 var(--disp)}.lgtr small{color:var(--mute);font-size:12.5px;line-height:1.35}.lgtr .n{font:800 12px var(--body);color:#8A6D12}
 .lggr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .lgcd{position:relative;padding:14px 14px 12px;border-radius:8px;border:1px solid var(--rule);background:#fff}
 .lgcd .rk{position:absolute;top:10px;right:12px;font:900 32px/1 var(--disp);color:#E3E7EE}.lgcd:first-child{border-color:#E7CF7E;box-shadow:inset 0 3px 0 #D9B640}.lgcd:first-child .rk{color:#EFD98C}
@@ -5448,6 +5448,19 @@ class Site:
                             for k_ in [k for k in M_ if k.startswith(PK_) and kin_(k)]: del M_[k_]
                             M_.update({k: v for k, v in src_.items() if k.startswith(PK_)})
                         if out[sc_].get("all") == out[sc_].get(str(yr)): out[sc_]["all"] = "="
+        if not _po:          # the last word on what a record is, for every page that shows one
+            # playoff odds and clinching are settled before the playoffs start, so there's no playoff record for them
+            NPO_ = re.compile(r"^p[yc]?_g?poa(_|$)|^(c_)?s_(clinch|byecl|topcl|elim|pfmiss|pfmake|pctmiss|pctmake|pomiss|pomake|byemiss|byemake)$")
+            # and nobody holds a "most" or a "best" with zero of it. A low, a closest or a least can be zero
+            LOW_ = re.compile(r"lo(_|$)|^g_(low|lowin|close|dull|improb)$|pflow$|^(c_)?s_(pa|pomake|byemake|pctmake)$")
+            def zero_(e):
+                m_ = re.fullmatch(r"[+-]?([\d,]*\.?\d+)%?", str(e[0]).replace("\u2212", "-"))
+                return bool(m_) and float(m_[1].replace(",", "")) == 0 and (len(e) < 9 or not isinstance(e[8], (int, float)) or abs(e[8]) < 1e-5)          # win % and per-game marks carry a tiny tiebreaker
+            for sc_ in out:
+                for per_, X_ in list(out[sc_].items()):
+                    if not isinstance(X_, dict): continue
+                    Z_ = {k: (L if LOW_.search(k) else [e for e in L if not zero_(e)]) for k, L in X_.items() if not (per_.startswith("po") and NPO_.search(k))}
+                    out[sc_][per_] = {k: L for k, L in Z_.items() if L}
         return out
 
     # ------------------------------------------------------------------ league pages
