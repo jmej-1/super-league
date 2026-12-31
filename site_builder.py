@@ -260,6 +260,7 @@ a.res .w{font-weight:600}
 .potw .lab{grid-area:lab;font-weight:600;font-size:14px;color:var(--flag)}
 .potw .who{grid-area:who} .potw .who b{font:800 28px/1.05 var(--disp);display:block} .potw .who span{color:#B8C2D6;font-size:14px}
 .potw .pts{grid-area:pts;font:900 56px/1 var(--disp);color:var(--flag);text-align:right} .potw .pts small{display:block;font:600 14px var(--body);color:#B8C2D6}
+.lvok .nxtu:not(.due),.lvok .lvon .lch:not(.nxtu){display:none}
 .potw.sm{margin:0 0 16px;padding:10px 16px} .potw.sm .who b{font-size:22px} .potw.sm .pts{font-size:40px} .potw.sm .pnfl{width:24px;height:24px}
 .potw:hover .who b{text-decoration:underline}
 .potw .who b span.nw{color:inherit;font:inherit;white-space:nowrap} .potw .pnfl{width:30px;height:30px;margin-left:10px;vertical-align:-4px} .potw .ptm{display:inline-flex;align-items:center;gap:7px;margin-top:4px} .potw .ptm .im{width:22px;height:22px}
@@ -1191,6 +1192,7 @@ def _jcol():
     src = open(os.path.abspath(__file__)).read(); i = src.index("var " + "JCOL={"); blk = src[i:src.index("};", i)]
     return {m[1]: re.findall(r"#[0-9A-Fa-f]{6}", m[2]) for m in re.finditer(r"([A-Z]{2,3}):\[([^\]]*)\]", blk)}
 JCOL_ = _jcol()
+POS_ORDER_LV = ["QB", "RB", "WR", "TE", "K", "DEF"]
 INJ_SHORT = {"Questionable": "Q", "Doubtful": "D", "Out": "O", "IR": "IR", "PUP": "PUP", "Sus": "SUS", "DNR": "DNR", "NA": "NA", "COV": "COV"}
 def stg(kind, txt): return f'<span class="stg {kind}">{E(txt)}</span>'
 def inj_tag(inj): return stg("inj", INJ_SHORT.get(inj, inj)) if inj else ""
@@ -2462,9 +2464,9 @@ class Site:
         def side(w, r, other, win_):
             if r is None: return f'<div class="pbbxr tbd"><span class="pbbxs"></span><span></span><span class="pbbxn">{E(other or "To be decided")}</span></div>'
             sc, st = score(w, r) if other is not None else (None, "")
-            if sc is not None: right = f'<span class="pbbxv">{fp(sc)}</span>'
+            if sc is not None: right = f'<span class="pbbxv"{f' data-lr="{w}:{r}:{other}"' if st == "live" else ""}>{fp(sc)}</span>'
             elif other is not None:
-                try: pw = s_.win_p(s_.upcoming(w, r), s_.upcoming(w, other)); right = f'<span class="pbbxp">{pct(pw)}</span>'
+                try: pw = s_.win_p(s_.upcoming(w, r), s_.upcoming(w, other)); right = f'<span class="pbbxp" data-lr="{w}:{r}:{other}">{pct(pw)}</span>'
                 except Exception: right = ""
             else: right = '<span class="pbbxp">Bye</span>'
             cls = " w" if win_ == r else (" l" if win_ is not None else "")
@@ -2950,7 +2952,7 @@ class Site:
         lab = s_.plab(w, a, b) if w > s_.s.L["regular_season_weeks"] and getattr(s_, "plab", None) else ""
         head = "".join(f"<span>{E(x)}</span>" for x in (lab, "Final" if over else "") if x)
         cl = lambda x: "up" if x > 0 else "dn" if x < 0 else ""
-        return (f'<a class="gb{" fa" if pa > 0.5 else " fb" if pa < 0.5 else ""}" href="{s_.gurl(w, a, b, pre)}" aria-label="{E(s_.TN(a))} vs {E(s_.TN(b))}">'
+        return (f'<a class="gb{" fa" if pa > 0.5 else " fb" if pa < 0.5 else ""}" data-lg="{w}:{a}:{b}" href="{s_.gurl(w, a, b, pre)}" aria-label="{E(s_.TN(a))} vs {E(s_.TN(b))}">'
                 f'{f'<span class="gbh">{head}</span>' if head else ""}<span class="gbts">{team(a, "a")}{team(b, "b")}</span>'
                 f'<span class="gbs{" fin" if over else ""}"{"" if over or not d_ else f' style="--dn:{44 - min(abs(d_), 40) / 4:.1f}px"'}><b class="{cl(d_)}">{num(sa)}</b>{mid}<b class="{cl(-d_)}">{num(sb)}</b></span>'
                 + ('' if over else
@@ -5572,7 +5574,7 @@ class Site:
             with s_.lineups(): A, B = s_.upcoming(w, a), s_.upcoming(w, b); pa = s_.win_p(A, B); live = s_.wk_live(w)
             sc = lambda r, mu: f'{fp(s_.now_pts(w, r))}<small>Proj {mu:.1f}</small>' if live else f"{mu:.1f}"
             row = lambda r, mu: f'<div class="gr">{s_.logo(r, pre, "lg")}<span class="t"><b>{E(s_.TN(r))}</b><small>{E(s_.M[r])}, {s_.rec_at(r, w - 1)}{f'<i class="ksep" aria-hidden="true"></i><span class="sleft">{s_.left_txt(w, r)}</span>' if s_.wk_live(w) else ""}</small></span><span class="s p">{sc(r, mu)}</span></div>'
-            return f'<a class="gcard fut" href="{s_.gurl(w, a, b, pre)}">{row(a, A[0])}{row(b, B[0])}<div class="gf">{s_.rope(a, b, pa)}</div>{s_.sline(w, a, b)}</a>'
+            return f'<a class="gcard fut" data-lg="{w}:{a}:{b}" href="{s_.gurl(w, a, b, pre)}">{row(a, A[0])}{row(b, B[0])}<div class="gf">{s_.rope(a, b, pa)}</div>{s_.sline(w, a, b)}</a>'
         opts = "".join(f'<option value="{w}"{" selected" if w == wk0 else ""}>{s_.wlab(w)}{"" if w in s.G else ((" (live)" if s_.wk_live(w) else " (up next)") if w == wk0 else " (upcoming)")}</option>' for w in allw)
         RSw_ = s.L["regular_season_weeks"]
         def plab(w, a, b):
@@ -8563,7 +8565,7 @@ class Site:
             small = (s_.nl_r(team) + (f'{dot}<span class="kt">{kt}</span>' if kt else "") + sub[1]) if right else (s_.nl(team) + (f'{dot}<span class="kt">{kt}</span>' if kt else "") + sub[1])   # same order both sides: team, then kickoff
             return (f'<div class="pl {"right" if right else ""} {"up" if up else ""}{" tap" if card else ""}"{card}><div class="who"><b>{s_.pa(i, s.nm(i))}</b>{badge}<small>{small}</small></div>'
                     + (f'<div class="pts pj">{fmt.format(p) if fmt else fp(p)}<small>proj</small></div></div>' if sub[0] == "projlive" else
-                       f'<div class="pts">{fp(p) if fmt is None else fmt.format(p)}{pjd(i, p, sub)}</div></div>'))
+                       f'<div class="pts">{fp(p) if fmt is None or sub[0] == "final" else fmt.format(p)}{pjd(i, p, sub)}</div></div>'))
         def pjd(i, p, sub):          # a played game: his pregame projection and how far he beat or missed it
             return ""          # off for now
             if wk is None or fmt is not None or sub[0] in ("proj", "projlive"): return ""
@@ -9291,6 +9293,37 @@ class Site:
                              f'<div class="row">{s_.logo(b, pre, "lgs")}<span class="t">{E(s_.TN(b))}</span></div><div class="foot">Week {w2}, {tag.lower()}</div></a>')
         return "".join(cards) or '<p class="muted" style="font-style:italic">No other matchups this season.</p>'
 
+    def live_data(s_):
+        """Everything live.js needs to run this week's matchups in the browser with the same model as here: the projections, the spreads, who plays whom."""
+        from zoneinfo import ZoneInfo
+        import pbp as PB_
+        s = s_.s; T = s_.T; w = s.nxt; LV = getattr(s, "LIVE", None) or {}; prs = [p for p in s.fut.get(w, [])] if w not in s.G else []
+        o = dict(w=w, y=int(s_.yr), b=BUILD_T, lg="1395560684279836672", pairs=[list(p) for p in prs])
+        if not prs or LV.get("week") != w: return dict(o, pairs=[], K={}, g0={}, P={}, ir={})
+        G = (getattr(s, "sched", {}) or {}).get(w, []); ET = ZoneInfo("America/New_York"); K = {}; when = {}; g0 = {}
+        for g in G:
+            d_ = datetime.datetime.strptime(g[0], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc).astimezone(ET); when[g[0]] = f"{d_:%a}<br>{d_:%-I:%M}"
+            for t_, op in ((g[1], g[2]), (g[2], g[1])):
+                K[t_] = [g[0], s_.kick_str(w, t_), f'{"vs" if (g[2] == t_ or (len(g) > 4 and g[4])) else "at"} {op}', int(t_ == g[2]), "|".join(g[:3])]
+                pr_ = (LV.get("prog") or {}).get(t_); g0[t_] = dict(s="post" if t_ in LV.get("done", ()) else "in" if pr_ is not None else "pre", f=pr_ or 0, mg=0, pa=0)
+        ros = {i for v in s.rost.values() for i in v} | {i for lu in LV["lu"].values() for i, _ in lu if i != "0"} | {i for v in (LV.get("pl") or {}).values() for i in v}
+        def row(i):
+            v, why = s_.proj(i, w); num = (s_.bio().get(i, ("", None, ""))[2:] or [""])[0] if i.isdigit() else ""
+            return [s.nm(i), s_.posd(i), s.pos(i), s_.team_at(w, i) or "", round(v, 6), s.PL.get(i, {}).get("inj") or "", num, why or ""]
+        fa = []
+        for p_ in POS_ORDER_LV:
+            fa += [i for _, i in sorted(((s_.proj(i, w)[0], i) for i in set(s.SP.get(w, {})) - ros if s.pos(i) == p_ and (i.isdigit() or i in NFL_NICK)), reverse=True)[:30] if s_.proj(i, w)[0] > 0]
+        def trim(c): return [c[0], c[1], c[3] if len(c) > 3 else c[2] if c[2].lower() != c[1].lower() else "#000000" if c[1].lower() == "#ffffff" else "rgba(0,0,0,.55)"]
+        def where(a, b):
+            rd_ = s_.plab(w, a, b) if getattr(s_, "plab", None) and w > s.L["regular_season_weeks"] else ""
+            return (f'the {rd_}' if rd_ in ("Wild Card", "Championship") else "the semifinals" if rd_ == "Semifinal" else f'the {rd_} game' if rd_ else E(s_.wlab(w))) + (f' (Week {w})' if rd_ and rd_ not in ("Wild Card", "Semifinal", "Championship") else "")
+        X = getattr(s, "live_T", {}); PS_ = ("QB", "RB", "WR", "TE", "K", "DEF")
+        o.update(K=K, when=when, g0=g0, P={i: row(i) for i in sorted(ros | set(fa))}, fa=fa, ir={r: sorted(s_.ir_set(r)) for r in s.R}, f=s_.f, corr=T["corr"], cv=T["cv"], rho={"|".join(k): v for k, v in (T.get("rho") or {}).items()},
+                 res={r: v for r, v in (X.get("resid") or {}).items() if v}, skw=X.get("skew") or {}, wsd=PB_.WP_SD_SCALE, s0=PB_.SCRIPT_START, ss=PB_.SCRIPT_SCALE, z=[round(float(z), 6) for z in PB_._Z], paavg=PB_.PA_AVG, pasd=PB_.PA_SD,
+                 dprior=PB_.DEF_PRIOR, dtrail=PB_.DEF_TRAIL, dp=PB_.def_proj(w), slotn=list(s.L["lineup"]), slots=[sorted(x) for x in s.slots], inj=INJ_SHORT, nick=NFL_NICK, C={k: trim(c) for k, c in JCOL_.items()}, **{"def": {k: f"{NFL_CITY.get(k, '')} {v}".strip() for k, v in NFL_NICK.items()}},
+                 M={r: s.M[r] for r in s.R}, T={r: s_.TN(r) for r in s.R}, where={f"{a}-{b}": where(a, b) for p in prs for a, b in (p, p[::-1])})
+        return o
+
     def next_lede(s_, w, a, b, pa, live):
         """A game not yet final, in a sentence or two: who meets whom and in what round, who's favored (and by how much)."""
         if live: return ""                # a game under way has the live scoreboard: no sentence needed
@@ -9584,11 +9617,13 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   })();
   // a card's HTML: inline, or '#n' into the list a lazily loaded game page carries
   function cardOf(el){ var v=el.getAttribute('data-card')||''; if(v.charAt(0)!=='#') return v; var b=el.closest('.gpb'); return (b&&b._cards&&b._cards[+v.slice(1)])||''; }
+  function gpFill(box,t){ box.innerHTML=t; var cj=box.querySelector('script.gpcards'); if(cj){ try{ box._cards=JSON.parse(cj.textContent); }catch(e){ box._cards=[]; } cj.remove(); } fixLinks(box); }
+  window.gpFill=gpFill; window.fixLinks=fixLinks; window.PSR_=PSR;          // for live.js
   function gpLoad(pg,cb){ var src=pg.getAttribute('data-src'); if(!src){ if(cb) cb(); return; }
     if(pg._ld){ if(cb) pg._ld.push(cb); return; } pg._ld=cb?[cb]:[];
     fetch(src).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); }).then(function(t){
       if(/^\\s*<!DOCTYPE/i.test(t)) throw new Error('not a game page');          // the site fallback, not the file: don't nest the whole site
-      if(!pg.hasAttribute('data-src')) return; var box=pg.querySelector('.gpb'); box.innerHTML=t; var cj=box.querySelector('script.gpcards'); if(cj){ try{ box._cards=JSON.parse(cj.textContent); }catch(e){ box._cards=[]; } cj.remove(); } pg.removeAttribute('data-src'); fixLinks(box);
+      if(!pg.hasAttribute('data-src')) return; gpFill(pg.querySelector('.gpb'),t); pg.removeAttribute('data-src');
       var q=pg._ld; pg._ld=null; q.forEach(function(f){ f(); }); })
     .catch(function(){ pg._ld=null; var l=pg.querySelector('.gpl'); if(l) l.innerHTML='Couldn\\'t load this game. <a href="">Try again</a>'; }); }
   // warm a game page as soon as a link to it is pointed at or touched, so it's usually there by the click
@@ -11255,7 +11290,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
             if not l_.startswith("#") and len(f_) >= 4 and f_[2] not in TMH_.setdefault(f_[1], []): TMH_[f_[1]].append(f_[2])
         STZ_ = [[m_["title"], m_["slug"], site.story_kind(m_)[0], datetime.date.fromisoformat(m_["date"]).strftime("%B %-d, %Y"), " ".join([m_.get("dek", "")] + [site.M[r_] for r_ in m_["teams"] if r_ in site.M] + [s.nm(i_) for i_ in m_["players"]])] for m_ in ([site.story()] if site.story() else [])]
         srch = "<script>var NFLA=" + _json.dumps({"SF": "niners|49ers", "PHI": "philly|iggles", "TB": "bucs", "DAL": "boys", "KC": "chiefs kingdom", "NE": "pats|foxboro", "JAX": "jags|jac", "MIN": "vikes", "WAS": "commies|wsh", "ARI": "cards", "NYG": "big blue|g men", "NYJ": "gang green", "LAR": "la rams", "LAC": "la chargers|bolts", "MIA": "fins", "GB": "pack|gnb", "LV": "vegas", "PIT": "stillers", "CAR": "cats", "NO": "nola", "BAL": "bmore", "CIN": "cincy", "IND": "indy", "SEA": "hawks", "DEN": "broncs", "ATL": "dirty birds"}) + ";var GLO=" + _json.dumps(GLO_) + ";var RUL=" + _json.dumps(RUL_) + ";var TMH=" + _json.dumps(TMH_) + ";var STZ=" + _json.dumps(STZ_) + ";</script>"
-        pdata = (srch + "<script>var SEAS=" + _json.dumps(SEAS_) + ";var RIV=" + _json.dumps(RIV_) + ";var STY=" + _json.dumps(STY_) + ";</script><script>var TA=" + _json.dumps(site.ta_data(), separators=(",", ":")) + ";</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ta.js")).read() + "<script>var SLV='" + datetime.datetime.utcnow().strftime("%Y%m%d%H%M") + "';" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab_core.js")).read().replace("export const SLC", "window.SLC") + "</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab.js")).read() + "<script>var WKD=" + _json.dumps(site.week_data(), separators=(",", ":")) + ";var PD=" + _json.dumps({**site.players_data(), **getattr(site, "_pnr", {})}, separators=(",", ":")) + ";var AGV=" + _json.dumps(getattr(site, "_agv", {}), separators=(",", ":")) + ";var AGN=" + _json.dumps(getattr(site, "_agn", {}), separators=(",", ":")) + ";var PAW=" + _json.dumps(getattr(site, "_paw", {}), separators=(",", ":")) + ";var PRU=" + _json.dumps(getattr(site, "_pru", {}), separators=(",", ":")) + ";var PDB=" + _json.dumps(getattr(site, "_pdb", {}), separators=(",", ":")) + ";var PLG=" + _json.dumps(site.legacy_plays(), separators=(",", ":")) + (";var OHRS=" + str(site.s.L.get("regular_season_weeks", 14)) if site.s.last >= site.s.L.get("regular_season_weeks", 14) else "") + ";var PSL=" + _json.dumps(site.player_slugs(), separators=(",", ":")) + ";var PSA=" + _json.dumps(getattr(site, "_psa", {}), separators=(",", ":")) + ";var TM=" + _json.dumps(teams, separators=(",", ":")) + ";var POR=" + _json.dumps({w: sorted(site.po_teams(w)) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var WKN=" + _json.dumps({w: site.wlab(w) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var TMW=" + _json.dumps(site.names_js(), separators=(",", ":")) +
+        pdata = (srch + "<script>var SEAS=" + _json.dumps(SEAS_) + ";var RIV=" + _json.dumps(RIV_) + ";var STY=" + _json.dumps(STY_) + ";</script><script>var TA=" + _json.dumps(site.ta_data(), separators=(",", ":")) + ";</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ta.js")).read() + "<script>document.addEventListener('DOMContentLoaded',function(){" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "live.js")).read() + "});</script>" + "<script>var SLV='" + datetime.datetime.utcnow().strftime("%Y%m%d%H%M") + "';" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab_core.js")).read().replace("export const SLC", "window.SLC") + "</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab.js")).read() + "<script>var WKD=" + _json.dumps(site.week_data(), separators=(",", ":")) + ";var PD=" + _json.dumps({**site.players_data(), **getattr(site, "_pnr", {})}, separators=(",", ":")) + ";var AGV=" + _json.dumps(getattr(site, "_agv", {}), separators=(",", ":")) + ";var AGN=" + _json.dumps(getattr(site, "_agn", {}), separators=(",", ":")) + ";var PAW=" + _json.dumps(getattr(site, "_paw", {}), separators=(",", ":")) + ";var PRU=" + _json.dumps(getattr(site, "_pru", {}), separators=(",", ":")) + ";var PDB=" + _json.dumps(getattr(site, "_pdb", {}), separators=(",", ":")) + ";var PLG=" + _json.dumps(site.legacy_plays(), separators=(",", ":")) + (";var OHRS=" + str(site.s.L.get("regular_season_weeks", 14)) if site.s.last >= site.s.L.get("regular_season_weeks", 14) else "") + ";var PSL=" + _json.dumps(site.player_slugs(), separators=(",", ":")) + ";var PSA=" + _json.dumps(getattr(site, "_psa", {}), separators=(",", ":")) + ";var TM=" + _json.dumps(teams, separators=(",", ":")) + ";var POR=" + _json.dumps({w: sorted(site.po_teams(w)) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var WKN=" + _json.dumps({w: site.wlab(w) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var TMW=" + _json.dumps(site.names_js(), separators=(",", ":")) +
                  ";var NG=" + _json.dumps({n["slug"]: "game/w%s-%s-%s" % ((lambda w, a, b: (w, min(a, b), max(a, b)))(*(int(x) for x in n["game"].split("-")))) for n in site.news_list() if n.get("kind") not in ("feature", "cover") and n.get("game")}, separators=(",", ":")) + ";var SU=" + _json.dumps({**{n["url_old"]: n["slug"] for n in site.news_list() if n.get("url_old")}, **{n["url"]: n["slug"] for n in site.news_list() if n.get("url")}}, separators=(",", ":")) + ";var PRND=" + _json.dumps({str(w): {str(x): site.plab(w, a, b) for a, b in L_ for x in (a, b)} for w, L_ in (getattr(site.s, "bracket", {}) or {}).items()} if getattr(site, "plab", None) else {}, separators=(",", ":")) + ";var NFLN=" + _json.dumps({k: f"{NFL_CITY[k]} {NFL_NICK[k]}" for k in NFL_NICK if k in NFL_CITY}, separators=(",", ":")) + ";var NFLK=" + _json.dumps(NFL_NICK, separators=(",", ":")) + ";var OH=" + _json.dumps([[lab, ts, {str(r): [round(v[0], 4), round(v[1], 4), round(v[2], 4)] + ([round(v[3], 3)] if len(v) > 3 and v[3] is not None else []) for r, v in d.items()}] for lab, ts, d in site.oh_ext()], separators=(",", ":")) + ";var OHE=" + _json.dumps({str(r): v for r, v in site.elim_weeks().items()}, separators=(",", ":")) + ";var NWS=" + _json.dumps([[n["title"], n["slug"], n.get("week")] for n in site.news_list()], separators=(",", ":")) + ";var GOF=" + _json.dumps({str(w): {str(r): (g[1] if g[0] == r else g[0]) for (w_, r), g in site.game_of.items() if w_ == w} for w in sorted({k[0] for k in site.game_of})}, separators=(",", ":")) + ";var NSCH=" + _json.dumps(nfl_sched(s), separators=(",", ":")) + ";var YR=" + _json.dumps(str(site.yr)) + ";var BY=" + _json.dumps({t: 0 for t in NFL_NICK} | {t: w for w, ts in s.byes.items() for t in ts}) + ";</script>")
         if getattr(site, "_legacy", None):
             import legacy as LG_
@@ -11340,6 +11375,9 @@ def build_site(s, T, TEAM, SIM, L, weeks_left, starts_pm, season_pm, logo_dir="d
     if not single: return files
     GP_FILES.clear(); idx = bundle(files, s, logo_dir, font_dir, S)
     import json as _jsl
+    try: GP_FILES["gp/live.json"] = _jsl.dumps(S.live_data(), separators=(",", ":"))          # what an open page needs to keep this week's games live by itself (live.js)
+    except Exception as e:
+        import traceback; traceback.print_exc(); print("LIVE DATA FAILED:", e)
     try: GP_FILES["gp/statlab.json"] = _jsl.dumps(S.statlab_data(), separators=(",", ":"))     # the Stat Lab's numbers, fetched when it (or a player's Advanced stats) opens
     except Exception as e: print("statlab data failed:", e)
     return {"index.html": idx, **GP_FILES}

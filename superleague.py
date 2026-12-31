@@ -1160,6 +1160,7 @@ def apply_live(s, T, TEAM, proj):
         o["lineup"] = [i for i in slots if i]
         return o
     s.side_of = side; s.side_w = w
+    s.live_T = dict(resid=resid, skew=skw)          # what the page's own live model (live.js) needs besides T
     s.pair_cov = lambda A, B: lineup_cov(s, T.get("rho"), w, A.get("sl") or [], B.get("sl") or []) * T["corr"] ** 2
     s.set_team = {r: dict(TEAM[(w, r)], **side(r)) for r in LV["lu"] if (w, r) in TEAM}
     for r in s.set_team: TEAM[(w, r)]["skew"] = s.set_team[r]["skew"]
