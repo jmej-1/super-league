@@ -16,9 +16,11 @@ base_head(){ # the version now on the main branch: what Vercel serves, and what 
 save(){ python3 tools/raw_backup.py "$RAW" data >/dev/null 2>&1; python3 proj_log.py data >/dev/null 2>&1; git add data
   if ! git diff --cached --quiet; then git commit -q -m "Auto update $(date -u +%Y-%m-%dT%H:%MZ)"
     for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin main && git push -q && break; sleep 4; done; python3 delta.py base /tmp/o_live/site $ST; BASE=$(git rev-parse HEAD); fi; LASTC=$(date +%s); DONE0="$(finals)"; }
-post(){ python3 delta.py make /tmp/o_live/site $ST $OUTD || return 1
+post(){ python3 delta.py make /tmp/o_live/site $ST $OUTD || return 1          # 1: new code since the base
   gh release view live >/dev/null 2>&1 || gh release create live --prerelease --title "Live data" --notes "What changed on superleague.website since it was last published. Replaced about every minute on game days." >/dev/null
-  ( cd $OUTD && gh release upload live --clobber $(ls | grep -v '^head') >/dev/null && gh release upload live --clobber head.json.gz >/dev/null ); }
+  if gh release upload live --clobber $(ls $OUTD/*.gz | grep -v '/head') >/dev/null && gh release upload live --clobber $OUTD/head.json.gz >/dev/null; then          # head last: it says the rest is ready
+    [ -n "$SEEN" ] || { sleep 12; SEEN=1; echo "site answers: $(curl -s -m 20 'https://superleague.website/api/live?k=head' | head -c 200) | all: $(curl -s -m 20 --compressed -o /dev/null -w '%{http_code} %{size_download} bytes %{content_type}' 'https://superleague.website/api/live?k=all')"; }
+  else echo "upload failed: the next pass sends it again"; fi; return 0; }
 
 rm -rf $RAW $ST /tmp/gd_logs; base_head; logs_keep; KEPT=0; PASS=0; bash fetch.sh $RAW data > /tmp/gd_fetch.log 2>&1 || exit 1
 FULL=$(date +%s); KAL=$FULL; LASTC=0; DONE0="$(finals)"
