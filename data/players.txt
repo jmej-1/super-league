@@ -209,7 +209,7 @@
 3155|Laquon Treadwell|WR|IND||10|
 3159|Laremy Tunsil|OL|WAS|IR|10|OL,OT
 3160|Jalen Ramsey|CB|PIT||10|
-3161|Carson Wentz|QB|MIN||10|
+3161|Carson Wentz|QB|||10|
 3162|Ronnie Stanley|T|BAL|Out|10|OL,OT
 3163|Jared Goff|QB|DET||10|
 3172|DeForest Buckner|DT|SF||10|
@@ -328,7 +328,7 @@
 4353|Patrick Ricard|RB|NYG||9|
 4371|Josh Tupou|DT|||9|
 4413|Eric Wilson|LB|MIN||9|
-4415|Adam Butler|DT|LV||9|
+4415|Adam Butler|DT|LV|Questionable|9|
 4427|Kenny Moore II|CB|PHI|Questionable|9|
 4443|Pharaoh Brown|TE|IND||9|
 4454|Kendrick Bourne|WR|ARI|IR|9|
@@ -486,7 +486,7 @@
 5875|Erik McCoy|OL|NO||7|
 5876|Julian Love|DB|SEA||7|
 5877|Elgton Jenkins|G|CLE|Questionable|7|OG,OL
-5882|Taylor Rapp|DB|DEN||7|
+5882|Taylor Rapp|DB|||7|
 5888|Amani Oruwariye|CB|BAL||7|
 5892|David Montgomery|RB|HOU|IR|7|
 5893|C.J. Gardner-Johnson|DB|CHI||7|
@@ -607,7 +607,7 @@
 6782|Chase Young|DE|NO||6|
 6783|Jerry Jeudy|WR|CLE||6|
 6784|Derrick Brown|DT|CAR||6|
-6786|CeeDee Lamb|WR|DAL|Questionable|6|
+6786|CeeDee Lamb|WR|DAL|Doubtful|6|
 6787|Jedrick Wills|OT|ARI|Questionable|6|OL,OT
 6788|Xavier McKinney|DB|GB||6|
 6790|D'Andre Swift|RB|CHI||6|
@@ -1517,7 +1517,7 @@
 11421|Ryan Miller|WR|NE||3|
 11426|Evan Deckers|LS|TB||3|
 11427|Christian Izien|DB|DET||3|
-11429|Kaevon Merriweather|DB|JAX||3|
+11429|Kaevon Merriweather|DB|||3|
 11433|Nate Adkins|TE|DEN||3|
 11435|Emanuel Wilson|RB|SEA||3|
 11436|PJ Mustipher|NT|NYG||3|
@@ -1686,7 +1686,7 @@
 11732|Tory Taylor|P|CHI||2|
 11733|Mason McCormick|OL|PIT|IR|2|
 11734|Tyrice Knight|LB|SEA||2|
-11735|Tanor Bortolini|OL|IND|Questionable|2|
+11735|Tanor Bortolini|OL|IND||2|
 11736|Jordan Jefferson|DT|MIA||2|
 11737|Javon Foster|OL|CIN||2|
 11738|Decamerion Richardson|CB|NO||2|
@@ -1729,7 +1729,7 @@
 11780|Elijah Klein|OG|DAL||2|
 11782|Beaux Limmer|OL|LAR||2|
 11783|Ryan Flournoy|WR|DAL||2|
-11784|Jarrett Kingston|OL|MIA|Questionable|2|
+11784|Jarrett Kingston|OL|MIA|Out|2|
 11785|Cedric Johnson|DE|CIN|Out|2|
 11786|Cam Little|K|JAX||2|
 11787|Kamal Hadden|DB|GB|Questionable|2|
@@ -1989,7 +1989,7 @@
 12582|Marcus Mbow|OL|NYG||1|
 12583|Oluwafemi Oladejo|DL|TEN||1|
 12584|Darien Porter|DB|LV||1|
-12585|James Pearce Jr.|DL|ATL||1|
+12585|James Pearce Jr.|DL|||1|
 12586|Cameron Williams|OL|ATL||1|
 12587|Joshua Farmer|DL|NE||1|
 12588|Kevin Winston Jr.|DB|TEN|Questionable|1|
@@ -2533,7 +2533,7 @@
 13514|Chandler Rivers|CB|BAL||0|
 13515|Billy Schrauth|G|TB||0|
 13516|Max Bredeson|RB|MIN||0|
-13517|Michael Taaffe|DB|MIA|Questionable|0|
+13517|Michael Taaffe|DB|MIA|Doubtful|0|
 13518|George Gumbs Jr.|DE|IND||0|
 13519|DeMonte Capehart|DT|TEN||0|
 13520|Jaden Dugger|LB|SF||0|
@@ -2667,7 +2667,7 @@
 13713|KC Eziomume|DB|CHI||0|
 13714|Caden Barnett|OG|CHI||0|
 13715|Beau Gardner|LS|CHI||0|
-13719|Corey Robinson II|OL|ARI||0|
+13719|Corey Robinson|OL|ARI||0|
 13721|Jack Dingle|LB|DEN||0|
 13722|Isaiah Nwokobia|DB|||0|
 13726|Camden Brown|WR|DAL|IR|0|
