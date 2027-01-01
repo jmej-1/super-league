@@ -2310,7 +2310,7 @@
 13209|Jordan Turner|LB|DEN||1|
 13210|Drake Dabney|TE|GB||1|
 13213|Lucas Scott|RB|BAL||1|
-13214|Kaimon Rucker|LB|BAL||1|
+13214|Kaimon Rucker|LB|BAL|Questionable|1|
 13215|Kai Kroeger|P|HOU||1|
 13216|Derrick Canteen|CB|||1|
 13224|Anthony Campbell|DT|GB||1|
