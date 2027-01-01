@@ -199,6 +199,16 @@
     if(n-tS>=(on?2e4:3e4)) J.push(readS()); if(n-tE>=(on||soon?2e4:6e5)) J.push(readE()); if(n-tR>=12e4) J.push(readR()); if(n-tB>=(on?12e4:6e5)) J.push(newer());          // the one thing asked of our own site: a 10-byte file, every 2 minutes during games, every 10 otherwise
     if(!J.length) return; busy=true;
     Promise.all(J.map(function(p){ return p.catch(function(){}); })).then(function(){ busy=false; if(S){ document.documentElement.classList.add('lvok'); paint(); } }); }
+  // every page: when a newer build is up, load it by itself. On the next page change, on coming back to the tab, or after 15 still seconds on a page that isn't
+  // already live. Scroll and open sections are kept, and nothing reloads under someone who is typing or has set a filter.
+  var up=0, tU=Date.now(), last=Date.now(), dirty=false, ss=function(k,v){ try{ if(v===undefined) return sessionStorage.getItem(k); if(v===null) sessionStorage.removeItem(k); else sessionStorage.setItem(k,v); }catch(e){ return null; } };
+  function look(){ tU=Date.now(); return fetch('/og/build.txt?'+tU,{cache:'no-store'}).then(function(r){ return r.text(); }).then(function(t){ t=t.trim(); if(window.BT&&/^\d+$/.test(t)&&+t>BT&&ss('slup')!==t) up=+t; }).catch(function(){}); }
+  function load(keep){ if(!up) return; ss('slup',String(up)); if(keep) ss('slpos',JSON.stringify({p:location.pathname+location.hash,y:window.scrollY,d:[].map.call(document.querySelectorAll('.pg:not([hidden]) details'),function(d){ return d.open?1:0; })})); if(ss('slup')!==String(up)) { up=0; return; } up=0; location.reload(); }
+  function back(){ var s=ss('slpos'); if(!s) return; ss('slpos',null); try{ s=JSON.parse(s); }catch(e){ return; } if(s.p!==location.pathname+location.hash) return; setTimeout(function(){ var d=document.querySelectorAll('.pg:not([hidden]) details'); if(d.length===s.d.length) [].forEach.call(d,function(x,k){ x.open=!!s.d[k]; }); window.scrollTo({top:s.y,behavior:'instant'}); },400); }
+  function fresh(){ if(document.hidden) return; var n=Date.now(); if(n-tU>=12e4) look(); if(up&&!dirty&&n-last>15e3&&!wants()){ var a=document.activeElement; if(!a||!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) load(true); } }
   window.LVX={side:side,win:win,cov:cov,script:script,defLeft:defLeft,put:function(d,s,e){ D=d; S=s; E=e; V++; },tick:tick};
-  if(typeof document!=='undefined'&&document.querySelector){ setInterval(tick,1000); setInterval(paint,250); setInterval(moves,500); document.addEventListener('visibilitychange',tick); window.addEventListener('hashchange',function(){ setTimeout(paint,0); }); tick(); }
+  if(typeof document!=='undefined'&&document.querySelector){ setInterval(tick,1000); setInterval(paint,250); setInterval(moves,500); back(); setInterval(fresh,1000);
+    ['scroll','pointerdown','keydown','touchstart','wheel'].forEach(function(k){ window.addEventListener(k,function(){ last=Date.now(); },{passive:true}); }); ['input','change'].forEach(function(k){ document.addEventListener(k,function(){ dirty=true; },true); });
+    var at=location.pathname+location.hash; window.addEventListener('hashchange',function(){ var h=location.pathname+location.hash; if(h===at) return; at=h; dirty=false; load(false); });
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden&&Date.now()-tU>3e4) look().then(function(){ if(!dirty) load(true); }); }); document.addEventListener('visibilitychange',tick); window.addEventListener('hashchange',function(){ setTimeout(paint,0); }); tick(); }
 })();
