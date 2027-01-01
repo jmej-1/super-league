@@ -8,7 +8,9 @@ live = False; soon = False
 try:
     for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "schedule.txt")):
         if l.startswith("#") or not l.strip(): continue
-        f = l.split("|"); k = datetime.strptime(f[1], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
+        f = l.split("|")
+        if int(f[0]) > 17: continue          # the Super League season ends with Week 17
+        k = datetime.strptime(f[1], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
         if k - timedelta(minutes=75) <= now <= k + timedelta(hours=4, minutes=15): live = True   # from an hour before kickoff (inactives) to final
         if now < k <= now + timedelta(hours=4, minutes=30): soon = True   # a game starts within a few hours: a running job waits for it (GitHub's schedule can go quiet for hours)
 except Exception:
