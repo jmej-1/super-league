@@ -1608,7 +1608,7 @@
 11651|Isaac Guerendo|RB|SF|PUP|2|
 11653|Charlie Smyth|K|NO||2|
 11655|Tyrone Tracy Jr.|RB|NYG||2|
-11656|Nate Wiggins|CB|BAL||2|
+11656|Nate Wiggins|CB|BAL|Questionable|2|
 11657|Tyler Guyton|OL|DAL|Questionable|2|
 11658|Darius Robinson|DL|ARI||2|
 11659|Graham Barton|OL|TB||2|
