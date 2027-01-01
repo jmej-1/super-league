@@ -414,63 +414,40 @@ tr.gone td{color:var(--mute)}
 .tipbox[hidden]{display:none} .tipbox.pin{pointer-events:auto;padding-right:30px}
 .rhero .wrap{display:flex;align-items:center;gap:22px} .rbig{width:96px;height:96px}
 .rhero h1{color:var(--flag)}
-.rbar{background:var(--turf);border-top:1px solid var(--yard);position:sticky;top:0;z-index:6}
-.rbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px}
-.rbooks{display:flex;gap:4px;background:rgba(255,255,255,.06);border-radius:999px;padding:4px}
-.rbooks button,.rper button{font:800 18px/1 var(--disp);border:0;background:none;color:#B8C2D6;padding:9px 18px;border-radius:999px;cursor:pointer}
-.rbooks button[aria-pressed=true],.rper button[aria-pressed=true]{background:var(--flag);color:var(--turf)}
-.rfilt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-width:0} .rper{display:flex;gap:2px;background:rgba(255,255,255,.06);border-radius:999px;padding:4px}
-.rscope{appearance:none;-webkit-appearance:none;font:800 18px/1 var(--disp);color:var(--chalk);background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23E2AE2A' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--yard);border-radius:999px;padding:10px 40px 10px 16px;cursor:pointer}
-.rscope option{color:var(--ink)}
 main.book{background:var(--turf);color:var(--chalk);padding:6px 0 60px}
-.book .rposc{margin:22px 0 0} .book .chips a{background:transparent;color:#B8C2D6;border-color:var(--yard)} .book .chips a.nx{background:var(--flag);border-color:var(--flag);color:var(--turf)}
-.rsec{padding-top:34px} .rsec h2{color:var(--flag);font-size:clamp(30px,4vw,42px);border-bottom:2px solid var(--flag);padding-bottom:8px;margin-bottom:0;position:sticky;top:var(--rbh,70px);z-index:5;background:var(--turf);padding-top:10px}
-.rrow{display:grid;grid-template-columns:200px 52px minmax(0,1fr) 150px 150px;align-items:center;gap:16px;width:100%;padding:16px 4px;border:0;border-bottom:1px solid var(--yard);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;text-decoration:none}
-.rrow:hover{background:rgba(255,255,255,.04)}
-.rrow.flash,.lsr.flash,.ptable tr.flash td{animation:rflash 2.2s ease-out}
+ .book .chips a{background:transparent;color:#B8C2D6;border-color:var(--yard)} .book .chips a.nx{background:var(--flag);border-color:var(--flag);color:var(--turf)}
+.lsr.flash,.ptable tr.flash td{animation:rflash 2.2s ease-out}
 a.hrank{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px;text-decoration:none} a.hrank b{font:900 30px/1 var(--disp);color:var(--flag)} a.hrank:hover b{text-decoration:underline} .hrank.hall{display:flex;flex-direction:column;color:#B8C2D6;font-size:13px} .hrank.hall b{font:900 30px/1 var(--disp);color:#fff} .hsep{width:1px;align-self:stretch;background:rgba(255,255,255,.22)} .rkst{border:1px solid var(--line,#D9DEE7);background:#fff;padding:14px 16px 8px}.rkst h3{margin:0 0 4px;font-size:18px}.rkr{padding:12px 0 10px;border-top:1px solid #EEF1F5}
 .awx,.herostats .hhon span.awx{display:contents}.herostats .hhon span.awx[hidden]{display:none}.awx[hidden]{display:none}.awmore{cursor:pointer;background:transparent;color:#C9D2E3;border:1px dashed rgba(255,255,255,.35);font:700 13px var(--body)}
 .rkst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.rkst .rkr{background:var(--paper,#fff);border:1px solid var(--rule);border-radius:8px;padding:12px 14px 10px!important;margin:0!important}
 .rkst .rkt{height:14px;margin:10px 4px 0;border-radius:7px}.rkst .rkt .dt{width:6px;height:6px;margin:-3px 0 0 -3px}.rkst .rkt .dt.me{width:14px;height:14px;margin:-7px 0 0 -7px;border-width:2px;box-shadow:0 0 0 3px rgba(226,174,42,.3)}
 .rkst .mev{display:none}.rkst .rkr.rka{border-top:1px solid var(--rule)}.rkst .rkh{flex-direction:column;align-items:flex-start;gap:4px;margin:0}.rkst .rkn{font-size:13px;color:var(--mute)}.rkst .rke{margin:6px 4px 0}
 @media (max-width:640px){.rkst{grid-template-columns:1fr}}.rkr:first-of-type{border-top:0}.rkr.rka{border-top:2px solid #0B1A3A;margin-top:8px;padding-top:16px}.rkh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:8px}.rkn{font-weight:700}.rkh b{font:900 24px/1 var(--disp)}.rkh a{color:inherit;text-decoration:none}.rkh small{color:#7A8599}.rkt{position:relative;height:30px;margin:22px 8px 0;border-radius:15px;background:rgba(11,26,58,.05)}.rkt .iqr{position:absolute;top:4px;bottom:4px;background:rgba(11,26,58,.1);border-radius:0 11px 11px 0}.rkt .med{position:absolute;top:3px;bottom:3px;width:2px;margin-left:-1px;background:#0B1A3A;opacity:.55}.rkt .dt{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#7F8CA3;opacity:.55;transition:transform .12s}.rkt .dt:hover,.rkt .dt:focus{opacity:1;transform:scale(1.7);z-index:2;outline:none}.rkt .dt.me{width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--flag,#E2AE2A);opacity:1;border:3px solid #0B1A3A;box-shadow:0 0 0 4px rgba(226,174,42,.3);z-index:3}.mev{position:absolute;top:-21px;white-space:nowrap;font:800 13px/1 var(--disp);color:#0B1A3A;background:var(--flag,#E2AE2A);padding:3px 6px;border-radius:4px}.rke{display:flex;justify-content:space-between;align-items:baseline;margin:6px 8px 0;font-size:12px;color:#7A8599}.rke .rkm{font:800 15px/1 var(--disp);color:#0B1A3A}.rkst .note{white-space:normal;margin:10px 0 4px}.hrtd{margin:8px 0 0;border-left:3px solid #C9CFD9}.hrtd.rg{border-left-color:#3F7D5A}.hrtd.rb{border-left-color:#A84B3C}.hrtd>summary{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;list-style:none;font-size:14px;font-weight:800;background:rgba(11,26,58,.035)}.hrtd>summary::-webkit-details-marker{display:none}.hrtd.rg>summary{background:rgba(63,125,90,.08);color:#2F6448}.hrtd.rb>summary{background:rgba(168,75,60,.08);color:#8E3B2E}.hrtd.rc{border-left-color:#4F6A9A}.hrtd.rc>summary{background:rgba(79,106,154,.09);color:#34507F}.hrtd>summary span{flex:1}.hrtd>summary b{color:#7A8599;font-weight:700}.hrtd>.hrr,.hrtd>.hrgp{margin-left:10px}.crw{list-style:none}.crw .cr{position:relative;padding-right:78px}.crp{position:absolute;top:0;right:0;bottom:0;width:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:1px solid #DDE2EA;font:800 16px/1.1 var(--disp);color:#0B1A3A}.crp small{font:600 10px/1.2 var(--body);color:var(--mute);margin-top:2px}.hrtone{display:flex;gap:18px;margin:10px 0 4px;font-size:14px;color:#5E6A80}.hrtone b{color:#0B1A3A;font-weight:800}.hrtone span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}.hrtone .tg:before{background:#3F7D5A}.hrtone .tb:before{background:#A84B3C}.hrtone .tc:before{background:#4F6A9A}.hrtn{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 0;padding:6px 0 4px;border-bottom:2px solid #C9CFD9;font-size:13px;font-weight:800;color:#0B1A3A}.hrtn:first-child{margin-top:2px}.hrtn b{font-weight:700;color:#7A8599}.hrtn.rg{border-bottom-color:#3F7D5A}.hrtn.rb{border-bottom-color:#A84B3C}.hrtn.rg span{color:#2F6448}.hrtn.rb span{color:#8E3B2E}.rktip.pinned{pointer-events:auto}.rktip a{color:#fff}.rktip .rkgo{display:block;margin-top:6px;color:#F2CF5B;font-weight:700;text-decoration:none}.rktip .rkgo:hover{text-decoration:underline}.rktip{position:absolute;z-index:999;display:none;background:#0B1A3A;color:#fff;padding:7px 10px;border-radius:8px;font-size:13px;line-height:1.35;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}.rktip b{display:block}.rktip span{display:block;color:#C9D2E3} @keyframes rflash{0%,35%{background:rgba(226,174,42,.28)}100%{background:transparent}}
-@media (prefers-reduced-motion:reduce){.rrow.flash,.lsr.flash{animation:none;background:rgba(226,174,42,.2)}} .rrow:hover .rval{color:#fff}
-.rlab{font:600 14px var(--body);color:#B8C2D6}.rhold small.rwho{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:3px}.rhold small.rwho span{white-space:nowrap}.rhold small.rwho b{color:#EEF2F8;font:700 12.5px var(--body);margin-left:2px}.rlab .rhelp{display:block;margin-top:4px;font:500 12px/1.35 var(--body);color:#8C99B3;max-width:220px}
-.rcols{display:grid;grid-template-columns:200px 52px minmax(0,1fr) 150px 150px;gap:16px;padding:12px 4px 6px;font:600 12px var(--body);color:#8792A8;border-bottom:1px solid var(--yard)}
-.rcols span:nth-child(2){grid-column:2/4} .rcols span:nth-child(3){grid-column:4}
-.rrow.rties{grid-template-columns:200px minmax(0,1fr) 150px 150px}
-.rholds{display:flex;flex-direction:column;gap:10px;min-width:0} .rtie{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center}
-.ryears{display:flex;flex-direction:column;gap:10px} .ryears .ryear{min-height:52px;display:flex;flex-direction:column;justify-content:center}
-.ryears .ryear{align-items:flex-start} .rtie .rlg,.rtie .rhold{grid-area:auto!important}
-.tiepill{align-self:flex-start;margin-left:68px;font:700 11px/1 var(--body);color:var(--flag);border:1px solid var(--flag);border-radius:999px;padding:4px 9px}
+@media (prefers-reduced-motion:reduce){.lsr.flash{animation:none;background:rgba(226,174,42,.2)}} 
 .rlg{width:52px;height:52px;box-shadow:0 0 0 2px var(--flag)}
 .nfl.rlg{border-radius:50%;background-color:#fff;background-size:72%;box-shadow:0 0 0 1px var(--line,#d5d9e0)}
-.rhold{min-width:0} .rhold b{display:block;font:800 24px/1.05 var(--disp);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .rhold small{display:block;color:#B8C2D6;font-size:13px;margin-top:3px}
-.rrow.rties .rholds{grid-column:2/4;grid-row:1} .rrow.rties .rval{grid-column:4;grid-row:1} .rrow.rties .rtie{grid-template-columns:52px minmax(0,1fr) 150px} .ryear{display:inline-flex!important;flex-direction:column;align-items:center!important;justify-self:start;justify-content:center} .ryear small{display:block;color:#fff;font:600 12px var(--body);margin-top:5px;text-align:center}
-@media (max-width:760px){.rrow.rties .rholds{grid-column:auto;grid-row:auto} .rrow.rties .rval{grid-column:auto;grid-row:auto} .rrow.rties .rtie{grid-template-columns:36px minmax(0,1fr)} .rrow.rties .rtie .ryear{grid-column:2}}
 .rlg2{position:relative;width:52px;height:52px;display:block} .rlg2 .im{position:absolute;width:34px;height:34px;box-shadow:0 0 0 2px var(--turf)} .rlg2 .im:first-child{left:0;top:0} .rlg2 .im:nth-child(2){right:0;bottom:0}
-.ryear b{display:inline-block;font:900 20px/1 var(--disp);color:var(--flag);border:2px solid var(--flag);border-radius:4px;padding:4px 8px} .ryear small{display:block;color:#B8C2D6;font-size:12px;margin-top:5px;line-height:1.3}
-.rval{font:900 clamp(36px,4.6vw,52px)/1 var(--disp);color:var(--flag);text-align:right;white-space:nowrap}.rval .runit{display:block;font:600 12px var(--body);color:var(--mute);margin-top:4px;letter-spacing:0}
 @media (max-width:760px){
-  .rcols{display:none} .rrow.rties{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab lab" "hold val" "yrs val"} .rrow.rties .rholds{grid-area:hold} .rrow.rties .ryears{grid-area:yrs;flex-direction:row;flex-wrap:wrap;gap:6px}
-  .rrow.rties .ryears .ryear{min-height:0} .rtie{grid-template-columns:36px minmax(0,1fr);gap:10px} .rtie .rlg{width:36px;height:36px} .tiepill{margin-left:46px}
-  .rrow{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"lab lab lab" "lg hold val" "lg yr val";gap:4px 12px;padding:14px 2px}
-  .rlab{grid-area:lab;margin-bottom:4px} .rlg{grid-area:lg;width:44px;height:44px;align-self:start} .rhold{grid-area:hold} .ryear{grid-area:yr;display:flex;align-items:center;gap:8px;flex-wrap:wrap} .ryear small{margin:0}
-  .ryear b{font-size:15px;padding:2px 6px} .rval{grid-area:val;font-size:36px} .rhold b{font-size:20px} .rbooks button,.rper button{font-size:16px;padding:8px 13px}
+ .rlg{grid-area:lg;width:44px;height:44px;align-self:start} 
 }
 .rmod .in{background:var(--turf);color:var(--chalk);border-top:4px solid var(--flag);width:min(640px,100%);max-height:88vh;overflow:auto}
-.rmh b{display:block;font:900 34px/1.05 var(--disp);color:var(--flag);margin-top:2px} .rmod .x{color:var(--flag)}
-.rtop{list-style:none;margin:10px 0 0;padding:0} .rtop li{display:flex;align-items:center;gap:10px} .rtop .rk{font:800 18px var(--disp);color:#B8C2D6;width:34px;flex:none}
-.rtop .rrow{grid-template-columns:40px minmax(0,1fr) auto auto;grid-template-areas:"lg hold yr val";gap:12px;padding:12px 2px;flex:1}
-.rtop .rlab{display:none} .rtop .rlg{grid-area:lg;width:40px;height:40px} .rtop .rhold{grid-area:hold} .rtop .rhold b{font-size:19px} .rtop .ryear{grid-area:yr;width:170px;text-align:right} .rtop .rval{grid-area:val;font-size:30px}
-.rtop li.r1 .rval{color:#fff}
-.rrow.rna{cursor:default}.rrow.rna .rval{color:#5E6B85}.rrow.rna .rlg{visibility:hidden}.rrow.rna .rhold small{color:#8C99B3}
-.rtop .rlg2{grid-area:lg;align-self:center;width:40px;height:40px}.rtop .rlg2 .im{width:27px;height:27px}.rtop .rval{min-width:96px;text-align:right}.rtop .ryear{width:110px!important}
-@media (max-width:760px){.rtop .rlg2{width:36px;height:36px;align-self:start}.rtop .rlg2 .im{width:24px;height:24px}.rtop .rval{min-width:0;font-size:24px}.rtop .ryear{width:auto!important}.rtop .rk{width:22px;font-size:15px}.rtop li{gap:6px}}
-@media (max-width:760px){.rtop .ryear{width:auto;text-align:left} .rtop .rrow{grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"lg hold val" "lg yr val"} .rtop .ryear{display:flex;gap:6px;align-items:center;flex-wrap:wrap}}
+ .rmod .x{color:var(--flag)}
 /* Record Book, white: same look as the records sections on game, week, team and player pages */
-main.book{background:var(--chalk);color:var(--ink)}.rbar{background:#fff;border-top:0;border-bottom:1px solid #E6E0CF;box-shadow:0 1px 0 rgba(0,0,0,.02)}.rbooks,.rper{background:#F1F3F7}.rbooks button,.rper button{color:var(--mute)}.rbooks button[aria-pressed=true],.rper button[aria-pressed=true]{background:var(--turf);color:#fff}.rscope{color:var(--ink);background-color:#F1F3F7;border-color:#D5DBE5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23A9851A' stroke-width='2' fill='none'/%3E%3C/svg%3E")}.book .rposc{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:24px 0 0}.rposs{appearance:none;-webkit-appearance:none;font:700 15px/1 var(--body);color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A9851A' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid #D5DBE5;border-radius:8px;padding:10px 36px 10px 12px;cursor:pointer}.rrook{display:inline-flex;align-items:center;gap:9px;border:0;background:none;font:600 15px var(--body);color:var(--ink);cursor:pointer;padding:6px 2px}.rrook .sw{position:relative;width:38px;height:22px;border-radius:999px;background:#CDD3DD;transition:background .15s}.rrook .sw i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}.rrook[aria-checked=true] .sw{background:#C9A227}.rrook[aria-checked=true] .sw i{left:19px}.rrook:focus-visible{outline:2px solid var(--turf);outline-offset:3px;border-radius:6px}.rsec{padding-top:40px}.rsec h2{color:var(--turf);background:var(--chalk);border-bottom:0;border-top:1px solid #C9A227;padding:18px 0 6px;position:sticky}.rsec h2::before{content:'';position:absolute;left:0;right:0;top:3px;border-top:1px solid #C9A227}.rcols{color:var(--mute);border-bottom:1px solid #E6E0CF}.rrow{border-bottom:1px solid #C9CFDA}.rrow:hover{background:linear-gradient(90deg,rgba(201,162,39,.07),transparent 70%)}.rrow:hover .rval{color:var(--turf)}.rlab{color:var(--ink);font-weight:700}.rlab .rhelp{color:var(--mute)}.rlg{box-shadow:0 0 0 2px #C9A227}.rlg2 .im{box-shadow:0 0 0 2px #fff}.rhold b{color:var(--ink)}.rhold small{color:var(--mute)}.rhold small.rwho b{color:var(--ink)}.ryear b{color:#8A6D12;border:1px solid rgba(201,162,39,.6);background:#FBF7EA;font-size:16px;padding:3px 7px}.ryear small{color:var(--mute)}.rval{color:var(--turf)}.tiepill{color:#8A6D12;border-color:rgba(201,162,39,.6);background:#FBF7EA}.rrow.rna .rval{color:#AEB6C4}.rrow.rna .rhold small{color:var(--mute)}.rmod .in{background:#fff;color:var(--ink);border-top:0;box-shadow:0 20px 50px rgba(11,31,68,.25)}.rmh{border-top:1px solid #C9A227;padding-top:14px;position:relative}.rmh::before{content:'';position:absolute;left:0;right:0;top:3px;border-top:1px solid #C9A227}.rmh .rlab{color:var(--mute);font-weight:600}.rmh b{color:var(--turf)}.rmod .x{color:var(--turf)}.rtop li.rmore{padding:14px 2px;color:var(--mute);font-size:14px}.rtop li.rmore b{color:var(--turf);font:800 17px var(--disp)}.rnone{margin:34px 0 0;color:var(--mute);font-size:16px}.dlg{font-weight:800;margin-left:3px;opacity:.9}.dlgr{display:inline-block;margin-left:6px;font:800 12px var(--body);color:var(--mute)}.rtop .rk{color:var(--mute)}.rtop li.r1 .rk{color:#8A6D12}.rtop li.r1 .rval{color:var(--turf)}.rtop li+li .rrow{border-top:0}.rtop .rrow{border-bottom:1px solid #C9CFDA}
-.book .rposc{position:sticky;top:var(--rbh,70px);z-index:5;background:var(--chalk);margin:0!important;padding:16px 0 10px;border-bottom:1px solid #E6E0CF}.book .rsec h2{top:calc(var(--rbh,70px) + var(--rph,0px))}
+main.book{background:var(--chalk);color:var(--ink)}.rlg{box-shadow:0 0 0 2px #C9A227}.rlg2 .im{box-shadow:0 0 0 2px #fff}.rmod .in{background:#fff;color:var(--ink);border-top:0;box-shadow:0 20px 50px rgba(11,31,68,.25)}.rmod .x{color:var(--turf)}.dlg{font-weight:800;margin-left:3px;opacity:.9}.dlgr{display:inline-block;margin-left:6px;font:800 12px var(--body);color:var(--mute)}
+/* the record book: topics on the left, one topic's records on the right */
+.rhero.field{padding:0}.rhero .wrap{padding-top:22px;padding-bottom:22px}.rhero .rbig{width:72px;height:72px}.rhero h1{font-size:clamp(38px,6vw,68px)!important;line-height:1;margin:0;white-space:nowrap}.rhero .lede{margin:4px 0 0}.rbctl{display:flex;flex-direction:column;gap:12px;padding:22px 0 20px}.rbs{display:flex;flex-direction:column;gap:10px}.rbqw{position:relative}.rbq{width:100%;box-sizing:border-box;font:500 16px var(--body);color:var(--ink);background:#fff;border:1px solid #D5DBE5;border-radius:10px;padding:12px 44px 12px 14px;-webkit-appearance:none;appearance:none}.rbq::-webkit-search-cancel-button,.rbmf::-webkit-search-cancel-button{display:none}.rbqx{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;font:400 24px/1 var(--body);color:var(--mute);cursor:pointer}
+.rbch{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rbch:empty{display:none}.rbchip{display:inline-flex;align-items:center;gap:7px;min-height:32px;border:1px solid #D5DBE5;background:#fff;border-radius:999px;padding:4px 8px 4px 13px;font:600 14px var(--body);color:var(--ink);cursor:pointer}.rbchip i{font:400 19px/1 var(--body);color:var(--mute)}
+.rbc1{display:flex;flex-direction:column;gap:12px}.rbc1:empty{display:none}.rbseg{display:flex;background:#E4E8EF;border-radius:10px;padding:3px;gap:2px}.rbseg button{flex:1 1 auto;min-width:0;min-height:40px;border:0;background:none;border-radius:8px;padding:6px 14px;font:800 18px/1 var(--disp);color:var(--mute);cursor:pointer;white-space:nowrap}.rbseg button i{font:600 12px var(--body);margin-left:6px;opacity:.75}.rbseg button[aria-pressed=true]{background:var(--turf);color:#fff}.rbseg button:disabled{opacity:.4;cursor:default}
+.rbf1{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.rbg button{font:700 14px var(--body);min-height:36px}.rbsel{appearance:none;-webkit-appearance:none;min-height:42px;max-width:100%;font:600 15px var(--body);color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A9851A' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid #D5DBE5;border-radius:10px;padding:8px 34px 8px 12px;cursor:pointer}.rbrk,.rbvw{display:inline-flex;align-items:center;gap:9px;min-height:40px;border:0;background:none;font:600 15px var(--body);color:var(--ink);cursor:pointer;padding:0 2px}.rbrk .sw,.rbvw .sw{position:relative;width:38px;height:22px;border-radius:999px;background:#CDD3DD;transition:background .15s}.rbrk .sw i,.rbvw .sw i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}.rbrk[aria-checked=true] .sw,.rbvw[aria-checked=true] .sw{background:var(--turf)}.rbrk[aria-checked=true] .sw i,.rbvw[aria-checked=true] .sw i{transform:translateX(16px)}
+.rbfb{min-height:42px;border:1px solid #D5DBE5;background:#fff;border-radius:10px;padding:8px 14px;font:600 15px var(--body);color:var(--ink);cursor:pointer}.rbfb i{display:inline-block;min-width:18px;margin-left:7px;border-radius:9px;background:var(--flag);color:var(--turf);font:800 12px/18px var(--body);text-align:center}.rbfb[aria-expanded=true]{border-color:var(--turf);box-shadow:inset 0 0 0 1px var(--turf)}.rbf2{display:flex;flex-wrap:wrap;gap:12px}.rbf2[hidden]{display:none}.rbfl{display:flex;flex-direction:column;gap:5px;font:600 13px var(--body);color:var(--mute);min-width:0;flex:0 1 260px}
+.rbx{display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;align-items:start}.rbtn{display:flex;flex-direction:column;gap:2px}.rbtn button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:42px;border:0;border-left:3px solid transparent;background:none;padding:8px 12px;font:600 15px/1.25 var(--body);color:var(--ink);text-align:left;cursor:pointer}.rbtn button i{font:600 13px var(--body);color:var(--mute)}.rbtn button:hover{background:#F1F3F7}.rbtn button[aria-current]{border-left-color:var(--flag);background:#F1F3F7;font-weight:800}
+.rbm h2{font-size:28px;margin:0;padding:0 0 10px;border-bottom:2px solid var(--ink);outline:0}.rbm h2 small{margin-left:12px;font:600 13px var(--body);color:var(--mute)}.rbtp{display:none}.rbsm{margin:0;padding:12px 2px;border-bottom:1px solid var(--rule);font-size:14px;color:var(--mute)}.rbsm b{color:var(--ink);margin-right:10px}
+.rbr{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;align-items:center;gap:6px 18px;width:100%;border:0;border-bottom:1px solid var(--rule);background:none;padding:11px 2px;font:inherit;color:inherit;text-align:left;cursor:pointer}.rbr:hover{background:#F6F8FB}.rbn{font:600 14px/1.3 var(--body);color:var(--mute)}.rbn small{display:block;margin-top:3px;font-size:12px}.rbres .rbn{color:var(--ink)}.rbres .rbn small{color:var(--mute);font-weight:500}.rbw{display:flex;flex-direction:column;gap:8px;min-width:0}.rbc,.rbml a{align-items:center;gap:12px;min-width:0}.rbc{display:flex}.rbw .rlg,.rbw .rlg2,.rbml .rlg,.rbml .rlg2{flex:none;width:36px;height:36px;box-shadow:none}.rbw .rlg2 .im,.rbml .rlg2 .im{width:24px;height:24px;box-shadow:0 0 0 2px #fff}.rbh{min-width:0;flex:1}.rbh b{font:800 20px/1.1 var(--disp);overflow-wrap:anywhere}.rbh .rnfl{margin-left:7px;font-size:12px;color:var(--mute);white-space:nowrap}.rbh .rnfl .nfl{width:17px;height:17px;vertical-align:-4px}.rbh small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--mute)}.rbv{font:900 26px/1 var(--disp);text-align:right;white-space:nowrap}.rbv small{display:block;margin-top:4px;font:600 12px var(--body);color:var(--mute)}
+.rbt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rbt small{font-size:13px;color:var(--mute)}.rbti{display:inline-block;border:1px solid var(--ink);border-radius:999px;padding:5px 11px;font:700 13px/1 var(--body)}.rbpv{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:#FCF3D9;color:#7A5A0C;font-weight:700;font-size:11.5px}.rbp{border-bottom:1px solid var(--rule)}.rbp .rbr{border-bottom:0;padding-bottom:5px}.rbp .rbr+.rbr{padding-top:5px}.rbpl{display:block;padding:2px 2px 12px 210px;font-size:13px;color:var(--mute)}
+.rbpn{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 0}.rbpn button{min-height:44px;border:1px solid #D5DBE5;background:#fff;border-radius:10px;padding:8px 14px;font:700 15px/1.25 var(--body);color:var(--ink);cursor:pointer;text-align:left}.rbpn .nx{text-align:right}.rbpn button small{display:block;font:600 12px var(--body);color:var(--mute)}.rbpn button:disabled{opacity:.4;cursor:default}.rbno{padding:30px 0}.rbno p{margin:0 0 14px;font-size:17px}.rbbt{min-height:44px;border:0;border-radius:10px;background:var(--turf);color:#fff;padding:10px 18px;font:700 15px var(--body);cursor:pointer;margin-right:10px}
+.rmod .in{background:#fff;color:var(--ink);border-top:4px solid var(--flag);width:min(680px,100%);max-height:88vh;overflow:auto;box-sizing:border-box}.rbmh span{font-size:13px;color:var(--mute)}.rbmh>b{display:block;font:900 30px/1.05 var(--disp);margin-top:3px}.rbmh p{margin:8px 0 0;font-size:14px;color:var(--mute)}.rbmf{width:100%;box-sizing:border-box;margin-top:12px;font:500 16px var(--body);border:1px solid #D5DBE5;border-radius:10px;padding:10px 12px;-webkit-appearance:none}.rbml{list-style:none;margin:10px 0 0;padding:0}.rbml .rlg,.rbml .rlg2,.rbw .rlg,.rbw .rlg2{grid-area:auto!important;align-self:center!important}.rbml a{display:grid;grid-template-columns:30px 36px minmax(0,1fr) auto;padding:10px 0;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none}.rbml a:hover{background:#F6F8FB}.rbml .rk{font:800 16px var(--disp);color:var(--mute)}.rbml .rbv{font-size:22px}
+.rbr.flash{animation:rflash 2.2s ease-out}.rbctl :focus-visible,.rgroups :focus-visible{outline:2px solid var(--flag);outline-offset:2px}
+@media(min-width:761px){.rbc1{flex-flow:row wrap}.rbc1>.rbseg{flex:1 1 340px}.rbf1,.rbf2{flex:1 1 100%}}@media(max-width:760px){.rhero .wrap{gap:12px;padding-top:12px;padding-bottom:12px}.rhero .rbig{width:48px;height:48px}.rhero .lede{font-size:14px}.rbctl{gap:10px;padding:14px 0}.rbc1{gap:10px}.rbseg button{padding:6px 8px;font-size:17px}.rbg{flex:1 1 180px}.rbf1{gap:8px 10px}.rbpos{flex:1 1 130px}.rbx{display:block}.rbtn{display:none}select.rbtp{display:block;width:100%;min-height:46px;font-weight:800;font-size:16px;margin-bottom:0}.rbx .rbm h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.rbr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n n" "w v";gap:5px 12px;padding:10px 0}.rbn{grid-area:n;font-size:13px}.rbn small{display:inline;margin-left:8px}.rbw{grid-area:w}.rbr .rbv{grid-area:v}.rbw .rlg,.rbw .rlg2{width:34px;height:34px}.rbh b{font-size:19px}.rbc{gap:10px}.rbv{font-size:25px}.rbv small{white-space:normal;max-width:84px;margin-left:auto}.rbpl{padding-left:0}.rbfl{flex:1 1 100%}.rbml a{grid-template-columns:24px 32px minmax(0,1fr) auto;gap:9px}.rbml .rlg,.rbml .rlg2{width:32px;height:32px}.rbpn button{flex:1 1 0;min-width:0}.rbpn>span:empty{display:none}}
 b.ldr{font-weight:800;color:var(--ink);box-shadow:inset 0 -3px 0 var(--flag)} i.ldp{font-style:italic;font-weight:700}
 .ovw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
 .rost .prk{display:inline-block;margin-left:6px;padding:0 5px;border:1px solid var(--rule);border-radius:3px;font:700 11px/16px var(--body);color:var(--mute);vertical-align:1px}
@@ -1207,7 +1184,7 @@ def nxt_upd(sched=None):
 def data_version(s):
     """Which copy of the site this is: the data's own time and the code it was built with. Two builds of one commit get the same answer."""
     import hashlib; here = os.path.dirname(os.path.abspath(__file__)); h = hashlib.sha1()
-    for f in ("site_builder.py", "superleague.py", "pbp.py", "legacy.py", "tendencies.py", "live.js", "ta.js", "statlab.js", "statlab_core.js"):
+    for f in ("site_builder.py", "superleague.py", "pbp.py", "legacy.py", "tendencies.py", "live.js", "ta.js", "statlab.js", "statlab_core.js", "recbook.js"):
         if os.path.exists(f"{here}/{f}"): h.update(open(f"{here}/{f}", "rb").read())
     try: h2 = hashlib.sha1(b"".join(open(f"{s.ddir}/{f}", "rb").read() for f in ("live.txt", "story.txt", "transactions.txt") if os.path.exists(f"{s.ddir}/{f}"))).hexdigest()[:8]
     except Exception: h2 = "0"
@@ -6159,16 +6136,10 @@ class Site:
                                   '<main class="wrap"><div id="ta"></div></main>' + s_.footer(pre), pre, "analyzer")
         import json as _j
         RD = s_.rd()
-        opts = '<option value="L">Whole league</option>' + "".join(f'<option value="{r}">{E(s_.M[r])}</option>' for r in sorted(s.R, key=lambda r: s_.M[r].lower()))
-        ctrl = (f'<div class="rbar"><div class="wrap"><nav class="rbooks" aria-label="Record book">'
-                f'<button type="button" data-b="team" aria-pressed="true">Team</button><button type="button" data-b="player" aria-pressed="false">Players</button><button type="button" data-b="mgr" aria-pressed="false">Managers</button></nav>'
-                f'<div class="rfilt"><label><span class="sr">Whose records</span><select autocomplete="off" class="rscope">{opts}</select></label>'
-                f'<div class="rper" role="group" aria-label="Period"><button type="button" data-v="all" aria-pressed="true">All-time</button><button type="button" data-v="{yr}" aria-pressed="false">{yr}</button></div>'
-                f'<div class="rper rtyp" role="group" aria-label="Games"><button type="button" data-t="" aria-pressed="true">All games</button><button type="button" data-t="po" aria-pressed="false">Playoffs</button></div></div></div></div>')
         hero = (f'<section class="field rhero"><div class="wrap"><i class="brandlogo rbig" aria-hidden="true"></i><div><h1>Record Book</h1>'
                 f'<p class="lede">Super League, since {yr}</p></div></div></section>')
-        P["records.html"] = page(f"Record Book, Super League", hero + ctrl +
-                                 f'<main class="book"><div class="wrap"><div class="rgroups"></div></div></main>'
+        P["records.html"] = page(f"Record Book, Super League", hero +
+                                 f'<main class="book"><div class="wrap"><div class="rbctl"></div><div class="rgroups"{f' data-live="{yr}-{s.nxt}"' if s_.wk_live(s.nxt) else ""}></div></div></main>'
                                  f'<script>var RMIN={_j.dumps(getattr(s_, "_rmin", {}), separators=(",", ":"))};</script>'
                                  f'<script type="application/json" class="rdata">{_j.dumps(RD, separators=(",", ":")).replace("</", "<\\/")}</script>{s_.footer(pre)}', pre, "records")
         dir_rows = "".join(f'<a href="{s_.turl(r, pre, True)}">{s_.logo(r, pre, "")}<b>{E(s_.M[r])}</b><small>{E(s_.TN(r))}</small></a>'
@@ -9807,22 +9778,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       var fb_=hit.querySelector('.lsf button[data-p="'+p[1]+'"]'); if(fb_&&fb_.getAttribute('aria-pressed')!=='true') fb_.click();
       var row=p[2]&&hit.querySelector('a.lsr[data-id="'+p[2]+'"]'), mo_=hit.querySelector('.lsmore'); if(row&&row.hidden&&mo_) mo_.click();
       if(row){ row.scrollIntoView({block:'center',behavior:'instant'}); row.classList.add('flash'); setTimeout(function(){row.classList.remove('flash');},2200); return; } }
-    if(hit.querySelector('.rdata')){
-      if(p[1]) p[1]={players:'player',managers:'mgr'}[p[1]]||p[1];          // /records/players, /records/managers
-      if(p[1]&&BOOK[p[1]]&&!p[2]&&location.search){ RBOOK=p[1]; [].forEach.call(hit.querySelectorAll('.rbooks button'),function(x){x.setAttribute('aria-pressed',x.getAttribute('data-b')===RBOOK?'true':'false');}); recFromUrl(hit); hit._done=1; renderRec(hit); window.scrollTo({top:0,left:0,behavior:'instant'}); return; }
-      if(!p[1]&&location.search){ recFromUrl(hit); hit._done=1; renderRec(hit); window.scrollTo({top:0,left:0,behavior:'instant'}); return; }
-      if(p[1]&&BOOK[p[1]]){ RBOOK=p[1]; var key=p[2]||'', m=/_(ALL|QB|RB|WR|TE|K|DEF|ROOK(?:QB|RB|WR|TE|K|DEF)?)$/.exec(key); if(m) RPOS=m[1];
-        [].forEach.call(hit.querySelectorAll('.rbooks button'),function(x){x.setAttribute('aria-pressed',x.getAttribute('data-b')===RBOOK?'true':'false');});
-        hit.querySelector('.rscope').value='L';
-        [].forEach.call(hit.querySelectorAll('.rper:not(.rtyp) button'),function(x){x.setAttribute('aria-pressed',x.getAttribute('data-v')==='all'?'true':'false');});
-        hit.querySelectorAll('.rper:not(.rtyp) button')[0].textContent='All-time';
-        [].forEach.call(hit.querySelectorAll('.rtyp button'),function(x){ x.setAttribute('aria-pressed',(x.getAttribute('data-t')==='po')===(p[3]==='po')?'true':'false'); });      // #/records/<book>/<key>/po: the playoff book
-        hit._done=1; renderRec(hit);
-        var row=key&&hit.querySelector('button.rrow[data-k="'+key+'"]');
-        if(row){ row.scrollIntoView({block:'center',behavior:'instant'}); row.classList.add('flash'); setTimeout(function(){row.classList.remove('flash');},2200); return; }
-        window.scrollTo({top:0,left:0,behavior:'instant'}); return; }
-      if(!hit._done){ hit._done=1; renderRec(hit); }
-    }
+    if(hit.querySelector('.rdata')){ if(p[1]) p[1]={players:'player',managers:'mgr'}[p[1]]||p[1]; document.title=hit.getAttribute('data-t'); recRoute(hit,p); return; }          // /records/players, /records/managers
     document.title=hit.getAttribute('data-t');
     var sel=hit.querySelector('.wsel');
     if(sel){var m=sub&&/^wk(\\d+)$/.exec(sub); setWeek(hit, m?m[1]:sel.getAttribute('data-default')); window.scrollTo({top:0,left:0,behavior:'instant'}); return;}
@@ -11014,7 +10970,6 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     if((m=/^team\\/([^.#]+)\\.html(?:#(.+))?$/.exec(u))) return '#/team/'+m[1]+(m[2]?'/'+m[2].split('#')[0]:'');
     return '#/'+u.replace(/\\.html$/,''); }
   function recData(pg){ if(!pg._rd){ pg._rd=JSON.parse(pg.querySelector('.rdata').textContent); if(window.SLP&&SLP.rd) pg._rd=SLP.ap(pg._rd,SLP.rd); } return pg._rd; }
-  window.recDraw=function(pg){ if(pg._done) renderRec(pg); };
   var SYM={g_comb:1,g_comblo:1,g_close:1,g_flips:1}, RPER='all', RSC='L'; function tv(e){ return e.length>8?e[8]:e[0]; }
   // two different values that show the same number get just enough extra decimals to tell them apart, judged on the list as shown
   // (a team or season view has different neighbours than the league list). Only those entries change; real ties stay ties.
@@ -11028,7 +10983,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
         var V=L.slice(i,j+1).map(function(x){ return Math.abs(x[8]*q); }), dist={}; V.forEach(function(v){ dist[v.toFixed(8)]=1; });
         if(Object.keys(dist).length>1){
           for(var d=d0+1; d<=d0+4; d++){ var S={}, ok=true; V.forEach(function(v){ var k=v.toFixed(d); if(S[k]!==undefined&&Math.abs(S[k]-v)>1e-9) ok=false; S[k]=v; });
-            if(ok||d===d0+4){ for(var k=i;k<=j;k++){ var y=L[k][8]*q; R[k][0]=(m[1]?(y>0?'+':m[1]==='+'?'-':m[1]):(y<0?'-':''))+Math.abs(y).toFixed(d)+m[4]; } break; } } } }
+            if(ok||d===d0+4){ for(var k=i;k<=j;k++){ var y=L[k][8]*q; R[k][0]=m[1]+Math.abs(y).toFixed(d)+m[4]; } break; } } } }
       i=j+1; }
     return R.concat(L.slice(12)); }
   // a season chip only where the record belongs to one season (a game, a season, a trade, a draft); never on all-time totals, and not inside a one-season view
@@ -11063,95 +11018,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var lc=function(r){ return !w_&&/^(c_|f_|pc_)/.test(k)?'L'+r:tmAt(r,w_,y_)[1]; };          // the logo it had that week (a season: how it finished it; a career: today's)
      if(String(e[1])==='0') return e[9]&&BY[String(e[9]).split(',')[0]]!==undefined?'<i class="nfl rlg N'+String(e[9]).split(',')[0]+'" aria-hidden="true"></i>':'<i class="im rlg"></i>'; if(h.one) return e[4]&&e[3]?'<i class="im rlg '+lc(String(e[1])===String(RSC)?e[3]:e[1])+'"></i>':'<i class="im rlg '+lc(e[1])+'"></i>'; if(h.rsl) return '<span class="rlg2">'+h.rsl.slice(0,2).map(function(x){return '<i class="im '+lc(x)+'"></i>';}).join('')+(h.rsl.length>2?'<b class="rlgn" title="'+h.rsl.length+' teams">+'+(h.rsl.length-2)+'</b>':'')+'</span>';
     return h.pair?'<span class="rlg2"><i class="im '+lc(e[1])+'"></i><i class="im '+lc(e[3])+'"></i></span>':'<i class="im rlg '+lc(e[1])+'"></i>'; }
-  function rsm(h){ var dd=(h.det||'').split('\\n');
-    return (h.sub?'<small>'+esc(h.sub)+'</small>':'')+(dd[0]?'<small>'+esc(dd[0])+'</small>':'')+(dd[1]?'<small class="rwho">'+dd[1].split(', ').map(function(x){ var m=/^(.*) (-?[\\d.]+)$/.exec(x); return m?'<span>'+esc(m[1])+' <b>'+esc(m[2])+'</b></span>':''; }).filter(Boolean).join('<i class="rplus">+</i>')+'</small>':''); }
-  function rrow(k,t,e,tag){ var h=hold(k,e,tag==='a');
-    return '<'+tag+' class="rrow"'+(tag==='button'?' type="button" data-k="'+k+'" data-t="'+esc(t)+'"':' href="'+toHash(e[6])+'"')+'><span class="rlab">'+esc(t)+(RHELP[rbase(k)]?'<small class="rhelp">'+esc(RHELP[rbase(k)])+'</small>':'')+'</span>'+rlogo(k,e,h)
-      +'<span class="rhold"><b>'+hname(h)+'</b>'+nflc(h)+rsm(h)+'</span><span class="ryear">'+ychip(k,e,h)+'</span><span class="rval">'+esc(e[0])+(RUNIT[rbase(k)]?'<small class="runit">'+RUNIT[rbase(k)]+'</small>':'')+'</span></'+tag+'>'; }
-  var RUNIT={g_excite:'excitement score',g_dull:'excitement score',g_flips:'lead changes',p_wpa:'win chance',p_cpa:'title odds',t_wpa:'win chance',t_cpa:'title odds',py_wpa:'win chance',pc_wpa:'win chance',py_cpa:'title odds',py_poa:'playoff odds',pc_cpa:'title odds',pc_poa:'playoff odds',p_gwpa:'win chance',p_gcpa:'title odds',p_gpoa:'playoff odds'};
-  var RHELP={};
-  function rbase(k){ return k.replace(/_(ALL|QB|RB|WR|TE|K|DEF)$/,''); }
-  function trow(k,t,L){ var T=L.filter(function(e){return tv(e)===tv(L[0]);}), nT=T.length, more=''; T=T.slice(0,4);
-    if(nT<2) return rrow(k,t,L[0],'button');
-    var hs='', ys='';
-    T.forEach(function(e){ var h=hold(k,e); hs+='<span class="rtie">'+rlogo(k,e,h)+'<span class="rhold"><b>'+hname(h)+'</b>'+nflc(h)+rsm(h)+'</span><span class="ryear">'+ychip(k,e,h)+'</span></span>'; });
-    return '<button type="button" class="rrow rties" data-k="'+k+'" data-t="'+esc(t)+'"><span class="rlab">'+esc(t)+'</span><span class="rholds">'+hs+'<span class="tiepill">'+nT+more+'-way tie'+(nT>4?', tap for all':'')+'</span></span><span class="rval">'+esc(L[0][0])+'</span></button>'; }
-  function recUrl(pg){          // the view lives in the address: book in the path; whose, season, playoffs, position and rookies as ?options. Replaced, not pushed
-    if(!pg||pg.getAttribute('data-p')!=='records') return;
-    var q=[], sc=pg.querySelector('.rscope'), pv=pg.querySelector('.rper:not(.rtyp) [aria-pressed="true"]'), ty=pg.querySelector('.rtyp [aria-pressed="true"]');
-    if(sc&&sc.value!=='L'&&TM[sc.value]) q.push('team='+encodeURIComponent(TM[sc.value][1].toLowerCase()));
-    if(pv&&pv.getAttribute('data-v')!=='all') q.push('season='+pv.getAttribute('data-v'));
-    if(ty&&ty.getAttribute('data-t')==='po') q.push('games=playoffs');
-    if(RBOOK==='player'){ var bp=RPOS.indexOf('ROOK')===0?(RPOS.slice(4)||'ALL'):RPOS; if(bp!=='ALL') q.push('pos='+bp.toLowerCase()); if(RPOS.indexOf('ROOK')===0) q.push('rookies=1'); }
-    var u='/records'+({team:'',player:'/players',mgr:'/managers'}[RBOOK]||'')+(q.length?'?'+q.join('&'):'');
-    if(u!==location.pathname+location.search) history.replaceState(null,'',u); }
-  function recFromUrl(pg){ var Q=new URLSearchParams(location.search), sc=pg.querySelector('.rscope');
-    var t=(Q.get('team')||'').toLowerCase(), r=t&&Object.keys(TM).filter(function(k){return TM[k][1].toLowerCase()===t;})[0];
-    if(sc){ sc.value=r&&[].some.call(sc.options,function(o){return o.value===r;})?r:'L'; }
-    var sv=Q.get('season')||'all', pb=pg.querySelectorAll('.rper:not(.rtyp) button');
-    if(pb.length) pb[0].textContent='All-time';
-    [].forEach.call(pb,function(x){ x.setAttribute('aria-pressed',x.getAttribute('data-v')===sv?'true':'false'); });
-    if(![].some.call(pb,function(x){return x.getAttribute('aria-pressed')==='true';})&&pb[0]) pb[0].setAttribute('aria-pressed','true');
-    var po=Q.get('games')==='playoffs'; [].forEach.call(pg.querySelectorAll('.rtyp button'),function(x){ x.setAttribute('aria-pressed',(x.getAttribute('data-t')==='po')===po?'true':'false'); });
-    var ps=(Q.get('pos')||'ALL').toUpperCase(); if(['ALL','QB','RB','WR','TE','K','DEF'].indexOf(ps)<0) ps='ALL';
-    RPOS=Q.get('rookies')==='1'?'ROOK'+(ps==='ALL'||ps==='DEF'?'':ps):ps; }
-  function renderRec(pg){
-    var pb=pg.querySelector('.pobook'), rg=pg.querySelector('.rgroups'), rf=pg.querySelector('.rfilt');
-    if(RBOOK==='po') RBOOK='team';
-    var sel_=pg.querySelector('.rscope'); if(sel_.selectedIndex<0||!sel_.value) sel_.value='L';      // a browser restoring an old form state can leave it blank: back to the whole league
-        var tb_=pg.querySelector('.rtyp [aria-pressed="true"]'), ty_=tb_?tb_.getAttribute('data-t'):'', pv_=pg.querySelector('.rper:not(.rtyp) [aria-pressed="true"]').getAttribute('data-v');
-    var D=recData(pg), sc=sel_.value, per=ty_==='po'?'po'+(pv_==='all'?'':pv_):pv_, isPo=ty_==='po'; RPER=per; RSC=sc;
-    if(!D[sc]){ sc='L'; sel_.value='L'; RSC='L'; }
-    var X=D[sc][per]; if(X==='=') X=D[sc][Object.keys(D[sc]).filter(function(k){return /^\\d+$/.test(k);})[0]];
-    if(RPOS==='ROOKDEF') RPOS='ROOK';       // there are no rookie defenses
-    var rk_=RPOS.indexOf('ROOK')===0, bp_=rk_?(RPOS.slice(4)||'ALL'):RPOS, nreal=0;        // the rookie filter sits on top of the position one
-    var PN_={ALL:'All positions',QB:'Quarterbacks',RB:'Running backs',WR:'Wide receivers',TE:'Tight ends',K:'Kickers',DEF:'Defenses'};
-    var h=RBOOK==='player'?'<div class="rposc"><label class="rposl"><span class="sr">Position</span><select autocomplete="off" class="rposs">'+['ALL','QB','RB','WR','TE','K','DEF'].filter(function(p){ return !(rk_&&p==='DEF'); }).map(function(p){return '<option value="'+p+'"'+(p===bp_?' selected':'')+'>'+PN_[p]+'</option>';}).join('')+'</select></label>'
-      +'<button type="button" class="rrook" role="switch" aria-checked="'+(rk_?'true':'false')+'"><span class="sw" aria-hidden="true"><i></i></span>Rookies only</button></div>':'';
-    BOOK[RBOOK].forEach(function(g){ var rows='';
-      if(!isPo&&g[4]==='po') return;      // the playoff career group lives in the Playoffs view only
-      if(g[3]&&per!=='all'&&per!=='po') return;
-      if(rk_&&g[0]==='Career') return;        // a rookie has one season: rookie seasons, never rookie careers
-      g[1].forEach(function(c){ if(isPo&&/^s_(clinch|byecl|topcl|elim|pfmiss|pfmake|pctmiss|pctmake|pomiss|pomake|byemiss|byemake)$/.test(c[0])) return;          // about getting there, not what happened there
-        if(isPo&&RBOOK==='mgr'&&!/^(m_(st|si)(best|worst)|g_(ss|sslo|bench|efflo)|(c_)?(l_(eff|bench|over)|m_(ss|sslo|noshow)))$/.test(c[0])) return;          // lineup calls only: trades, moves and drafts are judged over whole seasons
-        if(isPo&&/_g?poa$/.test(c[0])) return;          // playoff odds aren't at stake in the playoffs: always 0 there      // most starts in one postseason is just who made the deepest run: playoff careers only
-        var k=c[0]+(RBOOK==='player'?'_'+RPOS:''), L=sharp(X[k]);
-        if(!L||!L.length){ if(sc!=='L'&&!/(^|_)m_(eff|treff|wveff)$/.test(c[0])) rows+='<div class="rrow rna"><span class="rlab">'+esc(c[1])+'</span><i class="rlg"></i><span class="rhold"><small>Not yet</small></span><span class="ryear"></span><span class="rval">N/A</span></div>'; return; }
-        // one team picked: every category shows, even with one season (best and worst record are the same season for now)
-        nreal++; rows+=trow(k,RBOOK==='player'&&RPOS!=='ALL'?c[1].replace('the #1 at his position','the #1 '+(RPOS==='ROOK'?'rookie':RPOS.replace('ROOK','rookie '))):c[1],L); });
-      var anyYr=g[1].some(function(c){ return yrOf(c[0]+(RBOOK==='player'?'_'+RPOS:'')); });
-      if(rows) h+='<section class="rsec"><h2>'+(isPo?(g[0]==='Season'?'Single playoffs':g[0]==='All-time'||g[0]==='Career'?'Playoff career':g[0]):(g[0]==='Season'?'Single season':g[0]==='All-time'?'Career':g[0]))+'</h2><div class="rcols"><span>Record</span><span>'+(sc!=='L'&&/^Single (game|play|week)/.test(g[0])?'Game':'Holder')+'</span><span>'+(anyYr?'Season':'')+'</span><span></span></div><div class="rlist">'+rows+'</div></section>'; });
-    if(RBOOK==='player'&&rk_&&!nreal){ var SG_={ALL:'rookie',QB:'rookie quarterback',RB:'rookie running back',WR:'rookie receiver',TE:'rookie tight end',K:'rookie kicker'};
-      h+='<p class="rnone"><i>No '+SG_[bp_]+' has started for anyone yet.</i></p>'; }
-    if(isPo&&!nreal) h=(RBOOK==='player'?h:'')+'<p class="rnone"><i>'+(RBOOK==='player'?'Nothing final yet. A player&#39;s playoff game counts the moment his NFL game ends, and plays count as they happen.':'No playoff matchup decided yet. These fill in the moment one is.')+'</i></p>';
-    pg.querySelector('.rgroups').innerHTML=h||'<p class="muted">No records yet.</p>'; pg._x=X;
-    var rb_=pg.querySelector('.rbar'); if(rb_) pg.style.setProperty('--rbh',(rb_.getBoundingClientRect().height-1)+'px');   // section titles stick just under the controls bar
-    var rp_=pg.querySelector('.rposc'); pg.style.setProperty('--rph',(rp_?rp_.getBoundingClientRect().height-1:0)+'px');     // and under the position / rookie filters, which stick too
-  }
-  var rm=document.createElement('div'); rm.className='pcard rmod'; rm.hidden=true; rm.innerHTML='<div class="in" role="dialog" aria-modal="true"></div>'; document.body.appendChild(rm);
-  function openRec(pg,b){ var k=b.getAttribute('data-k'), L=sharp(pg._x[k]), sc=pg.querySelector('.rscope'), per=pg.querySelector('.rper [aria-pressed="true"]').textContent;
-    var gh_=b.closest('.rsec'), grp=gh_&&gh_.querySelector('h2')?gh_.querySelector('h2').childNodes[0].textContent.trim():'';      // the heading alone, not its note      // which kind of record: the same name lives in several groups
-    var km_=/^(py|pc)_(ppg|ppglo|ptslo|wpct|wpctlo)_(.+)$/.exec(k), mn_=km_&&window.RMIN&&RMIN.a?(km_[3].indexOf('ROOK')===0?RMIN.r:RMIN.a)[km_[1]]:0;      // a rate record's bar: the starts it takes to qualify
-    var h='<div class="rmh"><span class="rlab">'+(grp?esc(grp)+', ':'')+esc(sc.options[sc.selectedIndex].text)+', '+esc(per)+(mn_>1&&!pg.querySelector('.rtyp button[data-t="po"][aria-pressed="true"]')?', min. '+mn_+' starts':'')+'</span><b>'+esc(b.getAttribute('data-t'))+'</b></div><ol class="rtop">';
-    L.forEach(function(e,i){ var first=L.findIndex(function(x){return tv(x)===tv(e);}), n=L.filter(function(x){return tv(x)===tv(e);}).length;
-      h+='<li'+(first===0?' class="r1"':'')+'><span class="rk">'+(n>1?'T':'')+(first+1)+'</span>'+rrow(k,'',e,'a')+'</li>'; });
-    rm.firstChild.innerHTML=h+'</ol><button type="button" class="x">Close</button>'; rm.hidden=false; rm.querySelector('.x').focus({preventScroll:true}); rm.firstChild.scrollTop=0; }
-  document.addEventListener('change',function(e){ var ps=e.target.closest&&e.target.closest('.rposs'); if(!ps) return; var np=ps.value;      // the rookie switch stays as it was
-    RPOS=RPOS.indexOf('ROOK')===0?'ROOK'+(np==='ALL'?'':np):np; var pg_=ps.closest('.pg'); renderRec(pg_); recUrl(pg_); });
-  document.addEventListener('click',function(e){
-    if(!rm.hidden&&(e.target===rm||(e.target.closest&&e.target.closest('.rmod .x')))){rm.hidden=true;return;}
-    var c=e.target.closest&&e.target.closest('button.rrow'); if(c){ openRec(c.closest('.pg'),c); return; }
-    var p=e.target.closest&&e.target.closest('.rpos'); if(p){ e.preventDefault(); var np=p.getAttribute('data-p'); RPOS=RPOS.indexOf('ROOK')===0?'ROOK'+(np==='ALL'?'':np):np; var pg_=p.closest('.pg'); renderRec(pg_); recUrl(pg_); return; }
-    var rr=e.target.closest&&e.target.closest('.rrook'); if(rr){ e.preventDefault(); RPOS=RPOS.indexOf('ROOK')===0?(RPOS.slice(4)||'ALL'):'ROOK'+(RPOS==='ALL'?'':RPOS); var pg_=rr.closest('.pg'); renderRec(pg_); recUrl(pg_); return; }
-    var bk=e.target.closest&&e.target.closest('.rbooks button'); if(bk){ RBOOK=bk.getAttribute('data-b'); [].forEach.call(bk.parentNode.children,function(x){x.setAttribute('aria-pressed',x===bk?'true':'false');});
-      var pg=bk.closest('.pg'), bs=pg.querySelectorAll('.rper:not(.rtyp) button'); bs[0].textContent='All-time';
-      renderRec(pg); recUrl(pg); return; }
-    var t=e.target.closest&&e.target.closest('.rper button'); if(t){ [].forEach.call(t.parentNode.children,function(x){x.setAttribute('aria-pressed',x===t?'true':'false');}); var pg_=t.closest('.pg'); renderRec(pg_); recUrl(pg_); }
-  });
-  document.addEventListener('change',function(e){ if(e.target.classList&&e.target.classList.contains('rscope')){ var pg_=e.target.closest('.pg'); renderRec(pg_); recUrl(pg_); } });
-  window.addEventListener('resize',function(){ var pg=document.querySelector('.pg[data-p="records"]'), rb_=pg&&pg.querySelector('.rbar'); if(rb_) pg.style.setProperty('--rbh',(rb_.getBoundingClientRect().height-1)+'px'); var rp_=pg&&pg.querySelector('.rposc'); if(pg) pg.style.setProperty('--rph',(rp_?rp_.getBoundingClientRect().height-1:0)+'px'); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') rm.hidden=true; });
-  window.addEventListener('hashchange',function(){ rm.hidden=true; var pg=document.querySelector('.pg[data-p="records"]'); if(pg&&!pg.hidden&&!pg._done){pg._done=1; renderRec(pg);} });
+/*@@RECBOOK@@*/
   (function(){
     var PO=['QB','RB','WR','TE','K','DEF'];
     function draw(tb){
@@ -11387,7 +11254,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       gs.innerHTML=GR.map(function(g){ return '<div class="nvg"><h3>'+g[0]+'</h3>'+g[1].map(function(x){ return '<a href="#/'+x[0]+'"'+(x[0]===cur?' aria-current="page"':'')+'>'+x[1]+'</a>'; }).join('')+'</div>'; }).join(''); }
     var IDX=null;
     // each entry: [title, line under it, link, icon, other words, group, exact names it also answers to]
-    var NICK={'Christian McCaffrey':'cmc run cmc','Jaxon Smith-Njigba':'jsn','Amon-Ra St. Brown':'arsb sun god','Derrick Henry':'king henry','Marvin Harrison':'mhj','Brian Thomas':'btj','Kenneth Walker':'kw3 k9','Tetairoa McMillan':'tmac tet','DK Metcalf':'dk','CeeDee Lamb':'cd lamb','Tyreek Hill':'cheetah','Travis Kelce':'killa trav','Rhamondre Stevenson':'mondre','Kyren Williams':'kyren','Josh Allen':'ja17','Patrick Mahomes':'pat mahomes','Puka Nacua':'puka','Saquon Barkley':'saquon','Michael Penix':'mpj','George Kittle':'kittle'};
+    var NICK=window.RNICK={'Christian McCaffrey':'cmc run cmc','Jaxon Smith-Njigba':'jsn','Amon-Ra St. Brown':'arsb sun god','Derrick Henry':'king henry','Marvin Harrison':'mhj','Brian Thomas':'btj','Kenneth Walker':'kw3 k9','Tetairoa McMillan':'tmac tet','DK Metcalf':'dk','CeeDee Lamb':'cd lamb','Tyreek Hill':'cheetah','Travis Kelce':'killa trav','Rhamondre Stevenson':'mondre','Kyren Williams':'kyren','Josh Allen':'ja17','Patrick Mahomes':'pat mahomes','Puka Nacua':'puka','Saquon Barkley':'saquon','Michael Penix':'mpj','George Kittle':'kittle'};
     function add(g,ti,sub,href,ic,kw,al){ IDX.push([ti,sub,href,ic||'',kw||'',g,al||'']); }
     function inits(n){ return n.replace(/ (Jr\\.?|Sr\\.?|II|III|IV)( |$)/,' ').replace(/\\(R\\)/,'').replace(/([a-z])([A-Z])/g,'$1 $2').split(/[^A-Za-z']+/).filter(Boolean).map(function(w){ return w.charAt(0); }).join('').toLowerCase(); }
     function build(){ IDX=[];
@@ -11406,7 +11273,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       (window.GLO||[]).forEach(function(g){ add('Stats and definitions',g[1],g[2],'#/glossary/'+g[3],'',g[0]+' definition meaning stat '+g[2],g[4]||''); });
       (window.RUL||[]).forEach(function(x){ add('Rules',x[0],x[1],'#/about','',x[2]+' rule rules scoring league settings'); });
       (window.STZ||[]).forEach(function(s){ add('Stories',s[0],s[2]+', '+s[3],'#/','',s[4]+' story article news'); });
-      var seen_={}; if(typeof BOOK!=='undefined') Object.keys(BOOK).forEach(function(b){ BOOK[b].forEach(function(g){ g[1].forEach(function(x){ var k_=x[1]+'|'+b; if(seen_[k_]) return; seen_[k_]=1; add('Records',x[1],({team:'Team',player:'Player',mgr:'Manager'}[b]||'')+' record','#/records/'+b,'','record records most best worst'); }); }); });      // one line per record, not one per period
+      var seen_={}; if(typeof BOOK!=='undefined') Object.keys(BOOK).forEach(function(b){ BOOK[b].forEach(function(g){ g[1].forEach(function(x){ var k_=x[1]+'|'+b; if(seen_[k_]) return; seen_[k_]=1; add('Records',x[1],({team:'Team',player:'Player',mgr:'Manager'}[b]||'')+' record','#/records/'+b+'/'+x[0]+(b==='player'?'_ALL':''),'','record records most best worst'); }); }); });      // one line per record, not one per period
       (@@AWL@@).forEach(function(a){ add('Awards',a[0],a[2]==='award group'?'Award list':a[2]+' award','#/award/'+a[1],'','award awards winner winners',inits(a[0].replace(/ of the | of /g,' o t ').replace(/ o t /,' o t '))+'|'+({'Most Valuable Player':'mvp','Rookie of the Year':'roy|roty','Manager of the Year':'moy|moty','GM of the Year':'goy'}[a[0]]||'')); });
       IDX.forEach(function(e){ e.a=words(e[0]); e.j=norm(e[0]).replace(/ /g,''); e.x=e[6]?String(e[6]).split('|').map(function(x){ return norm(x); }).filter(Boolean):[]; e.h=e.a.concat(words(e[4]),words(e[1]),words(e[6])); e.all=' '+norm(e[0]+' '+e[4]+' '+e[1]+' '+e[6])+' '+words(e[0]+' '+e[4]+' '+e[6]).join(' ')+' '; });
     }
@@ -11448,7 +11315,6 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     });
   })();
   window.addEventListener('hashchange',go); go();
-  (function(){ var pg=document.querySelector('.pg[data-p="records"]'); if(pg&&!pg.hidden){pg._done=1; renderRec(pg);} })();
   document.addEventListener('click',function(e){
     var mb=e.target.closest&&e.target.closest('.mtog button');
     if(mb){var mg=mb.closest('main'); ['mw','mp','mr'].forEach(function(k){mg.classList.toggle('show-'+k,k===mb.getAttribute('data-m'));});
@@ -11547,6 +11413,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
             "Biggest deficit overcome": "The most points the winner trailed by at any point in the game (play by play), and still won.",
             "Pick grade": "His WAR minus the bar for his draft spot: the average WAR of the players ranked around that spot in a redraft."}
     TIPS.update({"WAR here": TIPS["WAR"], "Total WAR": TIPS["WAR"]})
+    js = js.replace("/*@@RECBOOK@@*/", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "recbook.js")).read())
     js = js.replace("@@AWL@@", __import__("json").dumps([[AWD(a_), Site.aw_slug(a_), g_] for g_, L_ in Site.AW_GROUPS for a_ in L_] + [["List of award winners", "list-of-award-winners", "award group"]] + [["List of " + {"Draft": "draft awards", "Moves": "move awards", "Games": "game awards", "Luck": "luck awards"}.get(g_, g_.lower()), "list-of-" + Site.aw_slug(g_), "award group"] for g_, _ in Site.AW_GROUPS]))
     out = head + f"<style>{ff}{lg}.pg[hidden]{{display:none}}</style></head><body>\n" + "\n".join(pages) + pdata + js + "\n</body></html>"
     for k, v in TIPS.items():
