@@ -4936,9 +4936,9 @@ class Site:
                 if any(s.pos(i) == "K" and v > 0 for i, v in who) and "extra point is GOOD" in raw_ and "field goal" not in raw_: tx_ += " + XP"
                 if any(v > 0 for _, v in who): tx_ += "\n" + ", ".join(f"{s.nm(i)} {fp(v)}" for i, v in who if v > 0)   # always say whose play it was and what each scored
                 tp_ = sum(v for _, v in who)                            # the team's single-play marks: everything the play scored for it
-                if tp_ > 0: add("t_ppts", tp_, fp(tp_), r, [r], o=o, w=w, u=G_(w, a_, b_), x=tx_)
-                if wpa > 0: add("t_wpa", wpa, f"{wpa * 100:+.1f}%", r, [r], o=o, w=w, u=G_(w, a_, b_), x=tx_)
-                if cpa > 0: add("t_cpa", cpa, f"{cpa * 100:+.2f}%", r, [r], o=o, w=w, u=G_(w, a_, b_), x=tx_)
+                add("t_ppts", tp_, fp(tp_), r, [r], o=o, w=w, u=G_(w, a_, b_), x=tx_)
+                add("t_wpa", wpa, f"{wpa * 100:+.1f}%", r, [r], o=o, w=w, u=G_(w, a_, b_), x=tx_)
+                add("t_cpa", cpa, f"{cpa * 100:+.2f}%", r, [r], o=o, w=w, u=G_(w, a_, b_), x=tx_)
                 for pid_, v_ in who:
                     if v_ > 0:
                         for P in PX_(pid_): add(f"p_ppts_{P}", v_, fp(v_), r, [r], p=pid_, o=o, w=w, u=G_(w, a_, b_), x=tx_)
@@ -4947,8 +4947,8 @@ class Site:
                     sh_ = abs(v_) / tw_ if any(v for _, v in who) else 1.0          # the same split as the per-game numbers), not just the first one named
                     wp_, cp_ = wpa * sh_, cpa * sh_
                     for P in PX_(pid_):
-                        if wp_ > 0: add(f"p_wpa_{P}", wp_, f"{wp_ * 100:+.1f}%", r, [r], p=pid_, o=o, w=w, u=G_(w, a_, b_), x=tx_)
-                        if cp_ > 0: add(f"p_cpa_{P}", cp_, f"{cp_ * 100:+.2f}%", r, [r], p=pid_, o=o, w=w, u=G_(w, a_, b_), x=tx_)
+                        add(f"p_wpa_{P}", wp_, f"{wp_ * 100:+.1f}%", r, [r], p=pid_, o=o, w=w, u=G_(w, a_, b_), x=tx_)
+                        add(f"p_cpa_{P}", cp_, f"{cp_ * 100:+.2f}%", r, [r], p=pid_, o=o, w=w, u=G_(w, a_, b_), x=tx_)
         def hap_(X, r, **ev):          # which teams each thing happened with: a Game MVP, a touchdown, a win. A record lists only those teams
             for k_, v_ in ev.items():
                 if v_: X.setdefault("hap", {}).setdefault(k_, Counter())[r] += 1
@@ -5006,10 +5006,10 @@ class Site:
                     if i == "0": continue
                     if i in irs_ and s_.dnp(w, i): continue          # on IR and didn't play: not a bench week at all
                     ss_add(w, r, i, o, a, b, "si")
-                    if p > 0:
+                    if not s_.noshow(w, i):
                         for P in PX_(i): add(f"p_bench_{P}", p, fp(p), r, [r], p=i, o=o, w=w, u=G_(w, a, b))
                     for X in (agg_t[(i, r)], agg_p[i]):
-                        X["ben"] += p; hap_(X, r, ben=p != 0); X["bn"] = X.get("bn", 0) + (0 if s_.team_at(w, i) in s.byes.get(w, []) else 1); X["by"][r] += 0; X.setdefault("bby", {})[r] = 1     # the teams that benched him
+                        X["ben"] += p; hap_(X, r, ben=p != 0); X["bn"] = X.get("bn", 0) + (0 if s_.team_at(w, i) in s.byes.get(w, []) else 1); X["bp"] = X.get("bp", 0) + (0 if s_.noshow(w, i) else 1); X["by"][r] += 0; X.setdefault("bby", {})[r] = 1     # the teams that benched him
                         if s_.team_at(w, i) not in s.byes.get(w, []): X.setdefault("bseq", []).append(s_.team_at(w, i))      # bye weeks don't count as bench weeks
         if not _po or _po == "all" or s.nxt in s_._poT:
             # ---- the week in progress: anything that only needs a player's own finished game counts now (a playoff game in the playoff book too)
@@ -5128,12 +5128,12 @@ class Site:
                             A("wpa", X.get("wpa", 0.0), f"{X.get('wpa', 0.0) * 100:+.1f}%", f"{g_} start{'' if g_ == 1 else 's'}", tb=-g_)      # win probability: a percent, like everywhere else
                             A("cpa", X.get("cpa", 0.0), f"{X.get('cpa', 0.0) * 100:+.2f}%", f"{g_} start{'' if g_ == 1 else 's'}", tb=-g_)
                             A("poa", X.get("poa", 0.0), f"{X.get('poa', 0.0) * 100:+.1f}%", f"{g_} start{'' if g_ == 1 else 's'}", tb=-g_)
-                    bn_ = X.get("bn", 0)
-                    if X["ben"] > 0: A("ben", X["ben"], fp(X["ben"]), f"{bn_} week{'' if bn_ == 1 else 's'} on the bench", sq="bseq", tb=-bn_, rs=hp_("ben"))
+                    bn_ = X.get("bn", 0); bp_ = X.get("bp", 0)          # weeks benched, and the ones he actually played in: a game he missed (hurt, inactive, IR, bye) left no points on the bench
+                    if bp_: A("ben", X["ben"], fp(X["ben"]), f"{bp_} game{'' if bp_ == 1 else 's'} on the bench", sq="bseq", tb=-bp_, rs=hp_("ben"))
                     if X.get("stn") or X.get("sin"):          # across games, starts and sits are one total
                         v_ = X.get("st", 0.0) + X.get("si", 0.0); n_ss = X.get("stn", 0) + X.get("sin", 0); d_ = f"{n_ss} call{'' if n_ss == 1 else 's'}"
                         A("ss", v_, f"{v_:+.1f}", d_, sq="bseq", rs=hp_("ss")); A("sslo", -v_, f"{v_:+.1f}", d_, sq="bseq", rs=hp_("ss"))
-                    if bn_ >= 1: A("benppg", X["ben"] / bn_ + bn_ * 1e-8, fp(X["ben"] / bn_), f"{bn_} week{'' if bn_ == 1 else 's'} on the bench", sq="bseq")
+                    if bp_: A("benppg", X["ben"] / bp_ + bp_ * 1e-8, fp(X["ben"] / bp_), f"{bp_} game{'' if bp_ == 1 else 's'} on the bench", sq="bseq")
         for i, X in agg_p.items():
             tot(i, X["by"].most_common(1)[0][0], [r for r in X["by"]], X, sum(top[i].values()), "L")
         for (i, r), X in agg_t.items():
@@ -5146,21 +5146,21 @@ class Site:
         if True:     # one week as a free agent
             for w_ in s.weeks:
                 for i, p_ in getattr(s, "NP", {}).get(w_, {}).items():
-                    if i in ROW_[w_] or not p_ or p_ < 3 or not s.pos(i): continue
+                    if i in ROW_[w_] or p_ is None or s.pos(i) not in ("QB", "RB", "WR", "TE", "K", "DEF"): continue
                     v_ = (p_ - R.at(w_, s.pos(i))) * wpp
                     for P in PX_(i):
                         add(f"p_fa_{P}", p_, fp(p_), 0, [], p=i, w=w_, u=f"player/{i}.html", only="L")
-                        if v_ > 0: add(f"p_fawar_{P}", round(v_, 2), f"{v_:+.2f}", 0, [], p=i, w=w_, u=f"player/{i}.html", x=f"{fp(p_)} pts", only="L")
+                        add(f"p_fawar_{P}", round(v_, 2), f"{v_:+.2f}", 0, [], p=i, w=w_, u=f"player/{i}.html", x=f"{fp(p_)} pts", only="L")
         if True:     # points as a free agent: every NFL player who scored, rostered ever or not. Nobody's team: holder 0, his NFL team instead
             for i in sorted({i for w in s.weeks for i in getattr(s, "NP", {}).get(w, {})}):
                 fv_, fn_ = fa_pts(i)
-                if fv_ <= 0 or not s.pos(i): continue
+                if not fn_ or s.pos(i) not in ("QB", "RB", "WR", "TE", "K", "DEF"): continue          # eligible is all it takes: he played a week nobody had him. No points or WAR floor
                 for P in PX_(i):
                     for pre_ in ("py", "pc"):
                         if pre_ == "pc" and P.startswith("ROOK"): continue
                         add(f"{pre_}_fa_{P}", round(fv_, 2), fp(fv_), 0, [], p=i, u=f"player/{i}.html", x=f"{fn_} week{'' if fn_ == 1 else 's'} unrostered", only="L", tb=-fn_)
                         fw_ = fa_war(i)
-                        if fw_ > 0: add(f"{pre_}_fawar_{P}", round(fw_, 2), f"{fw_:+.2f}", 0, [], p=i, u=f"player/{i}.html", x=f"{fn_} week{'' if fn_ == 1 else 's'} unrostered", only="L", tb=-fn_)
+                        add(f"{pre_}_fawar_{P}", round(fw_, 2), f"{fw_:+.2f}", 0, [], p=i, u=f"player/{i}.html", x=f"{fn_} week{'' if fn_ == 1 else 's'} unrostered", only="L", tb=-fn_)
         if not _po:
             # ---- managers
             for r in s.R:
@@ -5212,7 +5212,7 @@ class Site:
             for c in SS_["calls"]:            # starts and sits are separate lists, so a one-for-one swap counts once in each
                 a_, b_ = s_.game_of.get((c["w"], c["r"]), (c["r"], c["r"])); o_ = b_ if c["r"] == a_ else a_; ug_ = s_.gurl(c["w"], a_, b_, "")
                 k_ = "st" if c["kind"] == "start" else "si"
-                if c["v"] > 0: add(f"m_{k_}best", c["v"], f'{c["v"]:+.1f}', c["r"], [c["r"]], p=c["a"] if c["kind"] == "start" else c["b"], o=o_, w=c["w"], u=ug_, x=s_.ss_line(c, 2))
+                add(f"m_{k_}best", c["v"], f'{c["v"]:+.1f}', c["r"], [c["r"]], p=c["a"] if c["kind"] == "start" else c["b"], o=o_, w=c["w"], u=ug_, x=s_.ss_line(c, 2))
                 if c["v"] < 0: add(f"m_{k_}worst", -c["v"], f'{c["v"]:+.1f}', c["r"], [c["r"]], p=c["a"] if c["kind"] == "start" else c["b"], o=o_, w=c["w"], u=ug_, x=s_.ss_line(c, 2))
             for (w, r), v in SS_["adj"].items():
                 a_, b_ = s_.game_of.get((w, r), (r, r)); o_ = b_ if r == a_ else a_
@@ -5441,10 +5441,11 @@ class Site:
             def zero_(e):
                 m_ = re.fullmatch(r"[+-]?([\d,]*\.?\d+)%?", str(e[0]).replace("\u2212", "-"))
                 return bool(m_) and float(m_[1].replace(",", "")) == 0 and (len(e) < 9 or not isinstance(e[8], (int, float)) or abs(e[8]) < 1e-5)          # win % and per-game marks carry a tiny tiebreaker
+            VAL_ = re.compile(r"^(p_|py_|pc_)(start|bench|fa|fawar|pm|war1?|tmwar|pts|ppg|wpa|cpa|gwpa|gcpa|gpoa|poa|ben|benppg|ss)(_|$)|^t_(ppts|wpa|cpa)|best$")
             for sc_ in out:
                 for per_, X_ in list(out[sc_].items()):
                     if not isinstance(X_, dict): continue
-                    Z_ = {k: (L if LOW_.search(k) else [e for e in L if not zero_(e)]) for k, L in X_.items() if not (per_.startswith("po") and NPO_.search(k))}
+                    Z_ = {k: (L if LOW_.search(k) or VAL_.search(k) else [e for e in L if not zero_(e)]) for k, L in X_.items() if not (per_.startswith("po") and NPO_.search(k))}
                     out[sc_][per_] = {k: L for k, L in Z_.items() if L}
         return out
 
@@ -10840,8 +10841,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       ['All-time',[['c_s_pct','Best win %'],['c_s_pctlo','Worst win %'],['c_s_wins','Most wins'],['c_s_wstreak','Longest win streak'],['c_s_lstreak','Longest losing streak'],['c_s_unbeat','Longest perfect start'],['c_s_winless','Longest winless start'],['c_s_pf','Most points'],['c_s_ppg','Most points per game'],['c_s_pflow','Fewest points'],['c_s_pa','Most points against'],['c_s_xw','Most xWins'],['c_s_lucky','Luckiest'],['c_s_unlucky','Unluckiest'],['c_s_bentot','Most bench points']],1,1]],
     player:[['Single game',[['p_start','Most points'],['p_startlo','Fewest points'],['p_pm','Best PAA'],['p_pmlo','Worst PAA'],['p_war1','Most WAR'],['p_war1lo','Fewest WAR'],['p_gwpa','Most win probability added'],['p_gcpa','Most championship probability added'],['p_gpoa','Most playoff probability added'],['p_bench','Most points on the bench'],['p_fa','Most points as a free agent'],['p_fawar','Most WAR as a free agent']]],
       ['Single play',[['p_ppts','Most points'],['p_wpa','Most win probability added'],['p_cpa','Most championship probability added']]],
-      ['Season',[['py_pts','Most points'],['py_ptslo','Fewest points'],['py_ppg','Most points per game'],['py_ppglo','Fewest points per game'],['py_ptd','Most passing touchdowns'],['py_std','Most scrimmage touchdowns'],['py_pm','Best PAA'],['py_pmlo','Worst PAA'],['py_war','Most WAR'],['py_tmwar','Most WAR for one team'],['py_warlo','Fewest WAR'],['py_wpa','Most win probability added'],['py_cpa','Most championship probability added'],['py_poa','Most playoff probability added'],['py_gmvp','Most game MVPs'],['py_top','Most weeks as the #1 at his position'],['py_wins','Most wins'],['py_loss','Most losses'],['py_wpct','Best win %'],['py_wpctlo','Worst win %'],['py_wstreak','Longest win streak'],['py_lstreak','Longest losing streak'],['py_unbeat','Longest perfect start'],['py_winless','Longest winless start'],['py_gs','Most starts'],['py_noshow','Most no-show starts'],['py_ss','Best start/sit calls on a player'],['py_sslo','Worst start/sit calls on a player'],['py_ben','Most points on the bench'],['py_fa','Most points as a free agent'],['py_fawar','Most WAR as a free agent'],['py_benppg','Most points per week on the bench']]],
-      ['Career',[['pc_pts','Most points'],['pc_ptslo','Fewest points'],['pc_ppg','Most points per game'],['pc_ppglo','Fewest points per game'],['pc_ptd','Most passing touchdowns'],['pc_std','Most scrimmage touchdowns'],['pc_pm','Best PAA'],['pc_pmlo','Worst PAA'],['pc_war','Most WAR'],['pc_tmwar','Most WAR for one team'],['pc_warlo','Fewest WAR'],['pc_wpa','Most win probability added'],['pc_cpa','Most championship probability added'],['pc_poa','Most playoff probability added'],['pc_gmvp','Most game MVPs'],['pc_top','Most weeks as the #1 at his position'],['pc_wins','Most wins'],['pc_loss','Most losses'],['pc_wpct','Best win %'],['pc_wpctlo','Worst win %'],['pc_wstreak','Longest win streak'],['pc_lstreak','Longest losing streak'],['pc_unbeat','Longest perfect start'],['pc_winless','Longest winless start'],['pc_gs','Most starts'],['pc_noshow','Most no-show starts'],['pc_ss','Best start/sit calls on a player'],['pc_sslo','Worst start/sit calls on a player'],['pc_ben','Most points on the bench'],['pc_fa','Most points as a free agent'],['pc_fawar','Most WAR as a free agent'],['pc_benppg','Most points per week on the bench']],0,1]],
+      ['Season',[['py_pts','Most points'],['py_ptslo','Fewest points'],['py_ppg','Most points per game'],['py_ppglo','Fewest points per game'],['py_ptd','Most passing touchdowns'],['py_std','Most scrimmage touchdowns'],['py_pm','Best PAA'],['py_pmlo','Worst PAA'],['py_war','Most WAR'],['py_tmwar','Most WAR for one team'],['py_warlo','Fewest WAR'],['py_wpa','Most win probability added'],['py_cpa','Most championship probability added'],['py_poa','Most playoff probability added'],['py_gmvp','Most game MVPs'],['py_top','Most weeks as the #1 at his position'],['py_wins','Most wins'],['py_loss','Most losses'],['py_wpct','Best win %'],['py_wpctlo','Worst win %'],['py_wstreak','Longest win streak'],['py_lstreak','Longest losing streak'],['py_unbeat','Longest perfect start'],['py_winless','Longest winless start'],['py_gs','Most starts'],['py_noshow','Most no-show starts'],['py_ss','Best start/sit calls on a player'],['py_sslo','Worst start/sit calls on a player'],['py_ben','Most points on the bench'],['py_fa','Most points as a free agent'],['py_fawar','Most WAR as a free agent'],['py_benppg','Most points per game on the bench']]],
+      ['Career',[['pc_pts','Most points'],['pc_ptslo','Fewest points'],['pc_ppg','Most points per game'],['pc_ppglo','Fewest points per game'],['pc_ptd','Most passing touchdowns'],['pc_std','Most scrimmage touchdowns'],['pc_pm','Best PAA'],['pc_pmlo','Worst PAA'],['pc_war','Most WAR'],['pc_tmwar','Most WAR for one team'],['pc_warlo','Fewest WAR'],['pc_wpa','Most win probability added'],['pc_cpa','Most championship probability added'],['pc_poa','Most playoff probability added'],['pc_gmvp','Most game MVPs'],['pc_top','Most weeks as the #1 at his position'],['pc_wins','Most wins'],['pc_loss','Most losses'],['pc_wpct','Best win %'],['pc_wpctlo','Worst win %'],['pc_wstreak','Longest win streak'],['pc_lstreak','Longest losing streak'],['pc_unbeat','Longest perfect start'],['pc_winless','Longest winless start'],['pc_gs','Most starts'],['pc_noshow','Most no-show starts'],['pc_ss','Best start/sit calls on a player'],['pc_sslo','Worst start/sit calls on a player'],['pc_ben','Most points on the bench'],['pc_fa','Most points as a free agent'],['pc_fawar','Most WAR as a free agent'],['pc_benppg','Most points per game on the bench']],0,1]],
     mgr:[['Single move',[['m_pick','Best pickup'],['m_drop','Worst drop'],['m_besttrade','Most wins gained in a trade'],['m_heist','Most lopsided trade']]],['Single week',[['m_stbest','Best start'],['m_stworst','Worst start'],['m_sibest','Best sit'],['m_siworst','Worst sit'],['g_ss','Best start/sit week'],['g_sslo','Worst start/sit week'],['g_bench','Most points short of the best lineup']]],
       ['Season',[['m_total','Most total wins added'],['m_gm','Best GM'],['m_eff','Most efficient GM'],['m_trader','Best trader'],['m_treff','Most efficient trader'],['m_trades','Most trades'],['m_starters','Most different starters'],['m_starterslo','Fewest different starters'],['m_waiver','Best waiver work'],['m_wveff','Most efficient waiver work'],['m_dropcost','Costliest drops'],['m_moves','Most waiver and free-agent moves'],['m_allmv','Most total moves'],['m_draft','Best draft'],['l_eff','Best lineup efficiency'],['l_bench','Most points short of the best lineup'],['m_ss','Best start/sit decisions'],['m_sslo','Worst start/sit decisions'],['l_over','Most points over projection'],['m_noshow','Most no-shows started'],['w_high','Most weekly high scores'],['w_low','Most weekly low scores'],['w_mvp','Most weekly MVPs']],1],
       ['All-time',[['c_titles','Most championships'],['c_poapp','Most playoff appearances'],['f_pct','Best win %'],['c_m_total','Most total wins added'],['c_m_gm','Best GM'],['c_m_eff','Most efficient GM'],['c_m_trader','Best trader'],['c_m_treff','Most efficient trader'],['c_m_starters','Most different starters'],['c_m_starterslo','Fewest different starters'],['c_m_trades','Most trades'],['c_m_waiver','Best waiver work'],['c_m_wveff','Most efficient waiver work'],['c_m_dropcost','Costliest drops'],['c_m_moves','Most waiver and free-agent moves'],['c_m_allmv','Most total moves'],['c_m_draft','Best drafter'],['c_l_eff','Best lineup efficiency'],['c_l_bench','Most points short of the best lineup'],['c_m_ss','Best start/sit decisions'],['c_m_sslo','Worst start/sit decisions'],['c_l_over','Most points over projection'],['c_m_noshow','Most no-shows started'],['c_w_high','Most weekly high scores'],['c_w_low','Most weekly low scores'],['c_w_mvp','Most weekly MVPs']],1,1]]};
@@ -11324,7 +11325,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
             "Lowest playoff odds to make the playoffs": "The worst playoff chance a team had from Week 9 on, for teams that made it. Only the second half counts, so every season is measured the same way.",
             "Highest bye odds to miss a bye": "The best chance at a bye a team had from Week 9 on, for teams that didn't get one. Only the second half counts.",
             "Lowest bye odds to get a bye": "The worst chance at a bye a team had from Week 9 on, for teams that got one. Only the second half counts.",
-            "Most points per week on the bench": "Points scored while on a Super League bench, divided by weeks on a bench.",
+            "Most points per game on the bench": "Points scored while on a Super League bench, divided by weeks on a bench.",
             "Most improbable win": "The winner's lowest chance to win at any point in the game, rebuilt play by play from every NFL game that week.",
             "Lowest win chance overcome": "The winner's lowest chance to win at any point in the game, rebuilt play by play from every NFL game that week.",
             "Biggest deficit overcome": "The most points the winner trailed by at any point in the game (play by play), and still won.",
