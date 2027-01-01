@@ -1042,7 +1042,7 @@
 8289|Aidan Hutchinson|DL|DET|IR|4|
 8290|Sauce Gardner|DB|IND|IR|4|
 8293|Coby Bryant|DB|CHI|IR|4|
-8294|Bryan Cook|DB|CIN||4|
+8294|Bryan Cook|DB|CIN|Questionable|4|
 8295|Zach Carter|DL|ARI||4|
 8296|Kaiir Elam|DB|LAC||4|
 8297|Jeremiah Moon|LB|BAL||4|
@@ -1387,7 +1387,7 @@
 10970|Henry To'oTo'o|LB|HOU|Questionable|3|
 10972|Terell Smith|DB|ATL||3|
 10973|Nick Hampton|LB|CAR||3|
-10974|Antonio Johnson|DB|JAX|Questionable|3|
+10974|Antonio Johnson|DB|JAX||3|
 10975|Daniel Scott|DB|IND||3|
 10976|Kyu Blu Kelly|CB|LAC||3|
 10977|Jordan McFadden|OL|CHI||3|
