@@ -10148,9 +10148,9 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var cs=function(x){ var t=0; Object.keys(x.sea).forEach(function(y){ t+=x.sea[y].s[7]||0; }); return t; }, me=cs(d), rp=1, ro=1;
     Object.keys(PD).forEach(function(k){ if(k===id) return; var v=cs(PD[k]); if(v>me){ ro++; if(PD[k].p===d.p) rp++; } });
     return [d.p+rp, ro]; }
-  function lgranks(id,Y){          // where his points, points per game (against players with the record book's minimum starts; one short of it himself is placed where his average would be), WAR and PAA rank among everyone who has started in the league, on the numbers as shown (equal is a tie)
-    var mn=(window.RMIN&&RMIN.a&&RMIN.a[Y?'py':'pc'])||1, of=function(d,all){ var g=0,f=0,p=0,w=0,e=0; Object.keys(d.sea).forEach(function(y){ if(Y&&y!==Y) return; var s=d.sea[y].s; g+=s[0]||0; f+=(d.sea[y].fs!=null?d.sea[y].fs:s[0])||0; p+=s[1]||0; w+=s[3]||0; e+=s[4]||0; });
-      var r=function(v,n){ return Math.round(v*n+1e-7); }; return [g?r(p,100):null,g&&(all||g>=mn)?r(p/g,100):null,f?r(w,100):null,f?r(e,10):null]; }, me=of(PD[id],1), up=[0,0,0,0], eq=[0,0,0,0];
+  function lgranks(id,Y){          // where his points, points per game, WAR and PAA rank among everyone who has started in the league, on the numbers as shown (equal is a tie)
+    var of=function(d){ var g=0,f=0,p=0,w=0,e=0; Object.keys(d.sea).forEach(function(y){ if(Y&&y!==Y) return; var s=d.sea[y].s; g+=s[0]||0; f+=(d.sea[y].fs!=null?d.sea[y].fs:s[0])||0; p+=s[1]||0; w+=s[3]||0; e+=s[4]||0; });
+      var r=function(v,n){ return Math.round(v*n+1e-7); }; return [g?r(p,100):null,g?r(p/g,100):null,f?r(w,100):null,f?r(e,10):null]; }, me=of(PD[id]), up=[0,0,0,0], eq=[0,0,0,0];
     Object.keys(PD).forEach(function(k){ if(k===id) return; of(PD[k]).forEach(function(v,i){ if(v===null||me[i]===null) return; if(v>me[i]) up[i]++; else if(v===me[i]) eq[i]++; }); });
     return me.map(function(v,i){ return v===null?'':(eq[i]?'T-':'')+ord_(up[i]+1); }); }
   function rankStrips(id,d,Y,yrs){      // where he sits among every player at his position: WAR and points in his starts, then total points
