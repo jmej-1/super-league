@@ -4506,14 +4506,35 @@ class Site:
             SPR[pos_] = (float(o.x[0]), float(o.x[1]))
         spread = lambda i, m: (lambda ab: ab[0] + ab[1] * m)(SPR.get(s.pos(i), (2.0, .6)))
         k = SPR
+        OUT_ = {"Out", "IR", "PUP", "Sus", "NA", "DNR", "COV"}
+        def tag_at(w, i, t):          # his injury tag at time t (the last export before it, within 6 days); None = no export that far back
+            L_ = [d for ts, d in s_.inj_snaps() if ts < t and (t - ts).days < 6]; return L_[-1].get(i, "") if L_ else None
+        def gone(w, a, b):
+            """Was it known that a wouldn't play when the choice between a and b locked (the earlier of their kickoffs)? Inactives come out 90 minutes before a game."""
+            ka, kb = ko(w, a), ko(w, b)
+            if not ka or not kb or kb >= ka - datetime.timedelta(minutes=90): return True
+            return tag_at(w, a, kb) in OUT_
+        def orig(w, i):          # a late scratch loses his projection: the last one logged that week, else the average of his last three
+            H_ = getattr(s_, "_phist", None)
+            if H_ is None:
+                H_ = s_._phist = {}; f_ = os.path.join(D, "data", "proj_hist.txt")
+                for l in (open(f_) if os.path.exists(f_) else []):
+                    if l[0] != "#" and l.count("|") == 3:
+                        _, w_, i_, v_ = l.strip().split("|")
+                        if float(v_ or 0) > 0: H_[(int(w_), i_)] = float(v_)
+            if (w, i) in H_: return H_[(w, i)]
+            L_ = [pj(x, i) for x in range(w - 1, 0, -1) if pj(x, i) > 0][:3]; return sum(L_) / len(L_) if L_ else 0.0
         calls = []; AW_ = list(s.weeks) + [w for w in getattr(s, "pweeks", []) or [] if w in s.G and w in s.W and s_.wk_final(w)]          # every game counts: playoffs and consolation too
         for w in AW_:
             for r, d in s.W[w].items():
                 act = {i: p for i, p in d["S"] + d["B"] if i != "0"}; st = [i for i, _ in d["S"] if i != "0"]; bn = [i for i, _ in d["B"] if i != "0"]
-                pool = [i for i in act if pj(w, i) > 0]
+                # a starter scratched after a bench option's game had locked: that choice is judged on the projection he had then, like any other start that scored 0
+                late_ = {a: orig(w, a) for a in st if pj(w, a) <= 0 and not played(w, a) and s_.team_at(w, a) not in s.byes.get(w, []) and any(pj(w, b) > 0 and not gone(w, a, b) for b in bn)}
+                late_ = {a: v for a, v in late_.items() if v > 0}; pjx = lambda i: late_.get(i) or pj(w, i)
+                pool = [i for i in act if pjx(i) > 0]
                 if not pool: continue
                 # each player's score is a bell curve around his projection, width from the measured spreads above
-                mu = {i: pj(w, i) for i in pool}; sg = {i: max(spread(i, mu[i]), .5) for i in pool}
+                mu = {i: pjx(i) for i in pool}; sg = {i: max(spread(i, mu[i]), .5) for i in pool}
                 lo_ = min(mu[i] - 6 * sg[i] for i in pool); hi_ = max(mu[i] + 6 * sg[i] for i in pool); X = np.linspace(lo_, hi_, 3001)
                 f = {i: norm.pdf(X, mu[i], sg[i]) for i in pool}; F = {i: norm.cdf(X, mu[i], sg[i]) for i in pool}
                 def legal(ids):         # can these players all hold their own lineup slot (FLEX takes RB/WR/TE)?
@@ -4543,11 +4564,8 @@ class Site:
                     return all(put(i, set()) for i in [i for i in S_ if i != "0" and i != a and not lk(i)] + [b])
                 def G(b):               # starters b could have replaced and still left a legal lineup
                     return [a for a in stp if legal([x for x in st if x != a] + [b]) and not fluke(a, b) and late_ok(a, b)]
-                def fluke(a, b):      # a starter who didn't play: no fault if the news came after B's game had already locked
-                    if played(w, a): return False
-                    ka, kb = ko(w, a), ko(w, b)
-                    return bool(ka and kb and kb < ka - datetime.timedelta(minutes=90))
-                bnp = [b for b in bn if b in pool and played(w, b)]     # bench: bye, out or didn't play is no decision
+                def fluke(a, b): return a in late_ and gone(w, a, b)          # already ruled out when b could still go in: that's a full miss (below), not a judgment call
+                bnp = [b for b in bn if b in pool and (played(w, b) or not ko(w, b) or tag_at(w, b, ko(w, b)) not in OUT_)]     # bench: a bye or a player already out is no decision; a surprise scratch is, at the projection he had
                 GG = {b: G(b) for b in bnp}
                 # a spot left empty that a bench player could simply have filled: he'd have replaced nobody, so it's that spot he's measured against (0 points)
                 open_ = [b for b in bnp if len(st) < len(s.slots) and legal(st + [b]) and late_ok("0", b)]
@@ -4582,8 +4600,8 @@ class Site:
                         parts.append(dict(a=a, b=b, p=pb, ap=act[a], bp=act[b], v=pb * (act[a] - act[b]), wt=pb))
                     calls.append(dict(kind="start", w=w, r=r, a=a, ap=act[a], v=sum(x["v"] for x in parts), parts=sorted(parts, key=lambda x: -x["wt"]), out=False))
                 for a in st:                                                 # started a man with no game or projection over a real option
-                    if a in pool: continue
-                    alts = [b for b in bnp if legal([x for x in st if x != a] + [b]) and late_ok(a, b)]
+                    if a in pool and a not in late_: continue
+                    alts = [b for b in bnp if legal([x for x in st if x != a] + [b]) and late_ok(a, b) and gone(w, a, b) and act[b] > 0]
                     if alts:
                         b = max(alts, key=lambda b: act[b])
                         calls.append(dict(kind="start", w=w, r=r, a=a, ap=act[a], b=b, bp=act[b], v=act[a] - act[b], parts=[dict(a=a, b=b, p=1.0, ap=act[a], bp=act[b], v=act[a] - act[b], wt=1.0)], out=True))
@@ -4678,11 +4696,12 @@ class Site:
         if c["out"]:
             if c["a"] == "0": return f'Left a spot empty with {s_.pn(c["b"])} ({fp(c["bp"])}) on the bench'
             return f'Started {s_.pn(c["a"])} ({s_.why_out(c["w"], c["a"])}) instead of {s_.pn(c["b"])} ({fp(c["bp"])})'
+        pt_ = lambda i, v: "did not play" if s_.dnp(c["w"], i) else fp(v)
         # his own chance of belonging in the lineup, going by the projections: what every swap for him adds up to (a start: what they leave him)
         st_ = c["kind"] == "start"; P_ = c["parts"]; sw_ = sum(x["wt"] for x in P_); me_ = 1 - sw_ if st_ else sw_
         rest_ = f' and {len(P_) - n} more ({sum(x["wt"] for x in P_[n:]) * 100:.0f}%)' if len(P_) > n else ""
-        if st_: return f'Started {s_.pn(c["a"])} ({fp(c["ap"])}, {me_ * 100:.0f}%) instead of ' + ", ".join(f'{s.nm(x["b"])} ({fp(x["bp"])}, {x["wt"] * 100:.0f}%)' for x in P_[:n]) + rest_
-        return f'Benched {s_.pn(c["b"])} ({fp(c["bp"])}, {me_ * 100:.0f}%) for ' + ", ".join(f'{s.nm(x["a"])} ({fp(x["ap"])}, {(1 - x["wt"] if len(P_) == 1 else x["wt"]) * 100:.0f}%)' for x in P_[:n]) + rest_          # one against one: the two add up to 100
+        if st_: return f'Started {s_.pn(c["a"])} ({pt_(c["a"], c["ap"])}, {me_ * 100:.0f}%) instead of ' + ", ".join(f'{s.nm(x["b"])} ({pt_(x["b"], x["bp"])}, {x["wt"] * 100:.0f}%)' for x in P_[:n]) + rest_
+        return f'Benched {s_.pn(c["b"])} ({pt_(c["b"], c["bp"])}, {me_ * 100:.0f}%) for ' + ", ".join(f'{s.nm(x["a"])} ({pt_(x["a"], x["ap"])}, {(1 - x["wt"] if len(P_) == 1 else x["wt"]) * 100:.0f}%)' for x in P_[:n]) + rest_          # one against one: the two add up to 100
     def lineup_added(s_):
         """Per team: actual points minus what the projections' best lineup (same players, same week) actually scored. Regular season."""
         if hasattr(s_, "_la"): return s_._la
