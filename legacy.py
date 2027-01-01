@@ -23,7 +23,7 @@ FPOS = {"K": .5, "DEF": .5}          # kickers and defenses: half for anything m
 PTS = {"QB": .033, "RB": .039, "WR": .038, "TE": .046, "K": .045, "DEF": .043}; WARV = 12          # what a point is worth, by position (points come easier to a quarterback), then 1 WAR. PAA is left out: WAR and points already tell you 96% or more of it
 PLAYOFF = {1: 1.5, 2: 2.5, 3: 4.0}          # a playoff start's production by round. Counted here once, never in Production too; and its CPA is left out, since CPA already grows with the stakes
 DECAY = [1, .95, .9, .8, .7, .6, .5]          # production by season, best first; .4 from the eighth on
-SKIP = re.compile(r"^(p_bench|p_fa|p_fawar|p[yc]_(ben|benppg|fa|fawar|luck|unluck|ss|sslo))$")          # not his doing: bench and free-agent points, his supporting cast, his manager's calls
+SKIP = re.compile(r"^(p_bench|p_fa|p_fawar|p[yc]_(ben|benppg|fa|fawar|luck|unluck|ss|sslo|abvstreak))$")          # not his doing: bench and free-agent points, his supporting cast, his manager's calls
 BAD = re.compile(r"(lo|_loss|_lstreak|_winless|_noshow)$")
 # Records, weighed like Bill James's Black Ink test: the numbers that matter most are worth the most, and leading a small group is worth less than leading a big one.
 # Each record counts once, at the biggest level he holds it. A career record takes two seasons: until then it's the same numbers as his season record.
@@ -307,12 +307,12 @@ CSS = """
 .lsleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 6px;font-size:12.5px;color:var(--mute)}.lsleg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .lsl{background:#fff;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
 .lsr{display:grid;grid-template-columns:34px minmax(0,220px) minmax(0,1fr) 58px;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid #EEF1F5;text-decoration:none;color:var(--ink)}.lsr:hover{background:#F6F8FC}
-.lsr .rk.pr,.lshd{display:none}.lsl.bypos .lsr:not([hidden]){grid-template-columns:34px 34px minmax(0,220px) minmax(0,1fr) 58px}.lsl.bypos .rk.pr{display:block}.lsl.bypos .rk.pr+.rk{font-size:14px;opacity:.65}.lsl.bypos .lshd{display:grid;padding:7px 16px;background:#F6F8FC}.lsl.bypos .lshd .rk{font:700 12px var(--body)!important;opacity:1!important}.lsr .rk{font:800 17px var(--disp);color:var(--mute);text-align:center}.lsr .nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lsr .nm small{color:var(--mute);font-size:12px}.lsr .sc{font:900 24px/1 var(--disp);text-align:right}
+.two{min-height:100vh}.two .lsr:not([hidden]){grid-template-columns:34px 46px minmax(0,220px) minmax(0,1fr) 58px}.two .lsr>*{order:3}.two .ov{order:1}.two .pr{order:2}.two.bypos .pr{order:1}.two.bypos .ov{order:2}.two.bypos .pr i{display:none}.two .lshd{padding:7px 16px;background:#F6F8FC}.lsr .rk{font:800 17px var(--disp);color:var(--mute);text-align:center}.lsr .nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lsr .nm small{color:var(--mute);font-size:12px}.two .pr i{font-style:normal}.two:not(.bypos) .pr,.two.bypos .ov{font-size:14px;font-weight:700;opacity:.75}.two .lshd .rk{font:700 12px var(--body);opacity:1}.lsr .sc{font:900 24px/1 var(--disp);text-align:right}
 .lsb{display:flex;height:14px;border-radius:4px;overflow:hidden;gap:1px}.lsb i{display:block;height:100%}.lsr[hidden]{display:none}
 .lsmore{display:block;width:100%;padding:13px;border:0;background:#fff;font:700 14px var(--body);color:var(--ink);cursor:pointer}
 @media(max-width:760px){.lsx{padding:18px 16px;grid-template-columns:1fr;gap:16px;justify-items:center;text-align:center}.lsrk{justify-content:center}.lspt{width:100%;gap:12px 18px;text-align:left}.lsno{font-size:104px;padding:0}
 .lspod{grid-template-columns:1fr 1fr}.lspc.k1{grid-column:1/-1}.lspc{min-height:138px;padding:14px}.lspc strong{font-size:21px}.lspc .sc{font-size:42px}
-.lsr{grid-template-columns:26px minmax(0,1fr) 52px;gap:4px 10px;padding:10px 12px}.lsr .lsb{grid-column:2/-1;grid-row:2;height:9px}.lsr .sc{font-size:22px}.lsl.bypos .lsr:not([hidden]){grid-template-columns:24px 26px minmax(0,1fr) 52px;gap:4px 8px}.lsl.bypos .lsr .lsb{grid-column:3/-1}.lsl.bypos .lshd{padding:6px 12px}}
+.lsr{grid-template-columns:26px minmax(0,1fr) 52px;gap:4px 10px;padding:10px 12px}.lsr .lsb{grid-column:2/-1;grid-row:2;height:9px}.lsr .sc{font-size:22px}.two .lsr:not([hidden]){grid-template-columns:24px 40px minmax(0,1fr) 52px;gap:4px 8px}.two .lsr .lsb{grid-column:3/-1}.two .lshd{padding:6px 12px}}
 """
 
 
@@ -321,15 +321,15 @@ def ord_(n): return f"{n}{'th' if 10 < n % 100 < 14 else {1: 'st', 2: 'nd', 3: '
 
 def page(S, L, pre, E):
     top = max(e["v"] for e in L); own = lambda e: S.s.M.get((S._lgPD.get(e["id"]) or {}).get("o") or 0) or "Free agent"          # who has him now, nobody else
-    pod = "".join(f'<a class="lspc k{k}" href="#/player/{e["id"]}/legacy"><span class="no">{k}</span><span class="sc">{e["v"]:.0f}</span><strong>{E(e["n"])}</strong><small>{E(own(e))}</small></a>' for k, e in enumerate(L[:3], 1))
+    pod = "".join(f'<a class="lspc k{k}" href="#/player/{e["id"]}/legacy"><span class="no">{k}</span><span class="sc">{e["v"]:.0f}</span><strong>{E(e["n"])}</strong><small>{E(e["p"])}, {E(own(e))}</small></a>' for k, e in enumerate(L[:3], 1))
     rows = ""
     for e in L:
         ex = " data-x hidden" if e["k"] > 50 else ""
         bar = "".join(f'<i style="width:{100 * e["c"][k] / top:.2f}%;background:{c}" title="{n} {e["c"][k]:.1f}"></i>' for k, n, c in PARTS if e["c"][k] > 0.05)
-        rows += f'<a class="lsr" data-id="{e["id"]}" data-p="{e["p"]}" href="#/player/{e["id"]}/legacy"{ex}><span class="rk pr">{e["pk"]}</span><span class="rk">{e["k"]}</span><span class="nm"><b>{E(e["n"])}</b><small>{E(own(e))}</small></span><span class="lsb">{bar}</span><span class="sc">{e["v"]:.0f}</span></a>'
-    hd = '<div class="lsr lshd"><span class="rk pr"></span><span class="rk">All</span></div>'          # a position open: its own rank first, the overall one beside it
+        rows += f'<a class="lsr" data-id="{e["id"]}" data-p="{e["p"]}" href="#/player/{e["id"]}/legacy"{ex}><span class="rk ov">{e["k"]}</span><span class="rk pr"><i>{E(e["p"])}</i>{e["pk"]}</span><span class="nm"><b>{E(e["n"])}</b><small>{E(own(e))}</small></span><span class="lsb">{bar}</span><span class="sc">{e["v"]:.0f}</span></a>'
+    hd = '<div class="lsr lshd"><span class="rk ov">All</span><span class="rk pr">Pos</span></div>'          # always there, always two ranks: overall then position, or with a position open its own rank first. Nothing moves when the filter changes
     js = ("var b=event.target.closest(`button`);if(!b)return;var m=this.closest(`main`),p=b.dataset.p;[].forEach.call(this.children,function(x){x.setAttribute(`aria-pressed`,x===b)});"
-          "m.querySelector(`.lsl`).classList.toggle(`bypos`,p!==`All`);m.querySelector(`.lshd .pr`).textContent=p;"
+          "m.querySelector(`.lsl`).classList.toggle(`bypos`,p!==`All`);m.querySelector(`.lshd .pr`).textContent=p===`All`?`Pos`:p;"
           "var n=0;[].forEach.call(m.querySelectorAll(`a.lsr`),function(r){var ok=p===`All`||r.dataset.p===p;if(ok)n++;r.hidden=!ok||n>50;r.toggleAttribute(`data-x`,ok&&n>50)});"
           "m.querySelector(`.lsmore`).hidden=n<=50")
     more = "var m=this.closest(`main`),pb=m.querySelector(`.lsf [aria-pressed=true]`),p=pb?pb.dataset.p:`All`;[].forEach.call(m.querySelectorAll(`.lsr[data-x]`),function(x){if(p===`All`||x.dataset.p===p)x.hidden=false});this.hidden=true"
@@ -338,7 +338,7 @@ def page(S, L, pre, E):
     how = ('<details class="wdd"><summary>How it adds up</summary><div class="wddb"><div class="wtw"><table class="wtab"><thead><tr><th>Part</th><th>What counts</th></tr></thead><tbody>'
            + "".join(f"<tr><td><b>{a}</b></td><td style=\"white-space:normal\">{items(b)}</td></tr>" for a, b in WHAT) + '</tbody></table></div>'
            + "</div></details>")
-    return (f'<main class="wrap">{tabs(pre, 0)}<div class="lspod">{pod}</div><section>{filt}{leg}<div class="lsl">{hd}{rows}<button type="button" class="lsmore" onclick="{more}">Show everyone</button></div></section><section class="wsecs">{how}</section></main>')
+    return (f'<main class="wrap">{tabs(pre, 0)}<div class="lspod">{pod}</div><section>{filt}{leg}<div class="lsl two">{hd}{rows}<button type="button" class="lsmore" onclick="{more}">Show everyone</button></div></section><section class="wsecs">{how}</section></main>')
 
 
 def split(vals, total):
@@ -390,7 +390,7 @@ MWHAT = [("Winning", "Win 4, tie 2, loss \u22121"),
          ("Longevity", "Season 5, game 0.25"),
          ("Lows", "Worst Drop \u22125, Bust of the Draft \u22125, bad record \u22120.5")]
 MBAD = re.compile(r"^(Worst|Fewest|Lowest score|Longest losing|Longest winless|Most losses|Most no-show|Most points against|Most points short|Most weekly low|Unluckiest|Biggest lead blown|Highest win chance lost|Earliest elimination|Costliest|Most points to miss|Best record to miss|Highest playoff odds to miss|Highest bye odds to miss|Most bench points)")
-MSKIP = re.compile(r"^(c_s_ppg|g_comb|g_comblo|g_close|g_dull|g_excite|g_flips|(c_)?m_(trades|moves|allmv|starters|starterslo)|(c_)?s_(bentot|lucky|unlucky|pa)|f_luck|c_poapp|c_titles)$")          # shared by both sides, plain activity, or already counted
+MSKIP = re.compile(r"^(c_s_ppg|s_ppglo|c_s_palo|g_missw|g_comb|g_comblo|g_close|g_dull|g_excite|g_flips|(c_)?m_(trades|moves|allmv|starters|starterslo)|(c_)?s_(bentot|lucky|unlucky|pa)|f_luck|c_poapp|c_titles)$")          # shared by both sides, plain activity, or already counted
 
 
 def managers(S):
