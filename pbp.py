@@ -583,7 +583,7 @@ def wp_timeline(sides, paths, kick, cv, corr, pos_of):
                 for k, tm in enumerate(paths[t][0]): tl.append((tm, t, k))
     tl.sort()
     st = {}                                       # team -> index of last play seen
-    def side_state(X):
+    def side_state(X, back=None):          # back: the moment just before this play, the clock where it is now but the points and the score as they were
         mu = var = lk = 0.0
         for pid, t, pj, act in X:
             k = st.get(t)
@@ -591,16 +591,18 @@ def wp_timeline(sides, paths, kick, cv, corr, pos_of):
                 mu += pj; var += (cv.get(pos_of(pid), 0.6) * pj) ** 2
                 continue
             times, fracs, pp, fin = paths[t]
-            cur = pp.get(pid, [0.0] * len(times))[k]
             f = fracs[k]
             if fin and k == len(times) - 1: f = 1.0
+            zero = bool(back) and t in back and back[t] is None          # his game's first play: nobody has anything yet
+            if back and t in back: k = back[t] or 0
+            cur = 0.0 if zero else pp.get(pid, [0.0] * len(times))[k]
             left = max(0.0, 1.0 - f)
             if not pid.isdigit() and ("pa", pid) in pp:     # a defense: its points-allowed bonus is the expected one at the final, from the real score and time left
-                pn = pp[("pad", pid)][k]
-                o = pp.get(("opp", t)); mg = (pp[("pa", o)][k] - pp[("pa", t)][k]) if o else 0
+                pn = 0 if zero else pp[("pad", pid)][k]
+                o = pp.get(("opp", t)); mg = (pp[("pa", o)][k] - pp[("pa", t)][k]) if o and not zero else 0
                 mu += cur + tier(pn) + def_left(pn, f, pj, pp.get(("dp", pid)), cur, mg); var += (cv.get(pos_of(pid), 0.6) * pj) ** 2 * left; lk += cur + tier(pn)
             else:
-                o = pp.get(("opp", t)); mg = (pp[("pa", o)][k] - pp[("pa", t)][k]) if o else 0
+                o = pp.get(("opp", t)); mg = (pp[("pa", o)][k] - pp[("pa", t)][k]) if o and not zero else 0
                 m = script_mult(pos_of(pid), mg, f)
                 mu += cur + pj * left * m; var += (cv.get(pos_of(pid), 0.6) * pj * m) ** 2 * left; lk += cur
         return mu, math.sqrt(var) * corr * (WP_SD_SCALE if st else 1.0), lk     # wider spread only once the week's games are under way
@@ -611,9 +613,12 @@ def wp_timeline(sides, paths, kick, cv, corr, pos_of):
         if not pid.isdigit() and ("pa", pid) in pp: v += tier(pp[("pad", pid)][k])
         return v
     gid = lambda t: (paths[t][2].get(("game",)) or id(paths[t][2])) if t in paths else t     # the NFL game a team is in
-    out = []; prev = None; ev = []; seen_k = {}
+    out = []; prev = None; ev = []; seen_k = {}; back = {}
+    def chance(x, y):
+        (ma, sa, la), (mb, sb, lb) = x, y
+        return (1.0 if ma > mb else 0.0 if mb > ma else 0.5) if sa + sb == 0 else min(max(float(ncdf((ma - mb) / math.hypot(sa, sb))), 1e-6), 1 - 1e-6)   # points still to play: never 0 or 100
     for j, (tm, t, k) in enumerate(tl):
-        before = st.get(t); st[t] = k
+        before = st.get(t); st[t] = k; back.setdefault(t, before)
         # what this play did for anyone in the matchup
         pp = paths[t][2]; inf = (pp.get(("info",)) or [None] * (k + 1))
         pk = (gid(t),) + tuple(inf[k][:3]) if k < len(inf) and inf[k] else (gid(t), k)
@@ -635,10 +640,12 @@ def wp_timeline(sides, paths, kick, cv, corr, pos_of):
                     if who: ev.append(dict(t=t, q=q, c=clk, txt=txt, aw=aw, hm=hm, asc=asc, hsc=hsc, who=who))
         if j + 1 < len(tl) and tl[j + 1][0] == tm and gid(tl[j + 1][1]) == gid(t): continue   # the same play (same game, same second): one point
         (ma, sa, la), (mb, sb, lb) = side_state(sides[0]), side_state(sides[1])
-        p = (1.0 if ma > mb else 0.0 if mb > ma else 0.5) if sa + sb == 0 else min(max(float(ncdf((ma - mb) / math.hypot(sa, sb))), 1e-6), 1 - 1e-6)   # points still to play: never 0 or 100
-        row = (tm, p, la, lb, ma, mb, ev)         # time, A's win chance, points so far, projected finals, what happened
+        p = chance((ma, sa, la), (mb, sb, lb))
+        # his chance just before the play, with the same clock: p minus this is the play alone, this minus the row before is time running off
+        pre = (chance(side_state(sides[0], back), side_state(sides[1], back)) if sa + sb > 0 else (prev[1] if prev else 0.5)) if ev else p
+        row = (tm, p, la, lb, ma, mb, ev, pre)         # time, A's win chance, points so far, projected finals, what happened, A's chance just before it
         if prev is None or abs(p - prev[1]) > 1e-4 or abs(la - prev[2]) > 1e-6 or abs(lb - prev[3]) > 1e-6 or ev: out.append(row); prev = row
-        ev = []
+        ev = []; back = {}
     return out
 
 def thin(rows, n=160):

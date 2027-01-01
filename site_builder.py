@@ -7,7 +7,7 @@ Output (all relative links, so it works on Netlify, a Claude artifact, or a loca
   logos/{Manager}.png              copied by superleague.py
 """
 from itertools import combinations
-import html, datetime, os, math, re, sys, contextlib, functools
+import html, datetime, json, os, math, re, sys, contextlib, functools
 
 def msn_(n):
     """A count the way a stars page says it: exact up to five or on a milestone, otherwise the milestone it has passed ("more than 10")."""
@@ -1190,6 +1190,7 @@ def stamp():
 
 
 from pbp import WP_SD_SCALE as _WPSD
+FIXWP = os.environ.get("SL_FIXWP", "1") == "1"          # one projection per starter, the one he took into his own kickoff, for the whole line
 
 def _lst(v):
     """A league setting that may be a list already or a comma-separated string."""
@@ -2767,13 +2768,26 @@ class Site:
     def xrec(s_, r): return f"{s_.xw[r]:.1f}-{s_.n - s_.xw[r]:.1f}"
 
     # ---- projections
+    def wp_par(s_, w):
+        """The player spreads week w's win chances use: saved when the week finishes, so a later week never changes a finished one."""
+        s = s_.s; fn = os.path.join(getattr(s, "ddir", "data"), "wp_model.json"); F = s_.__dict__.get("_wpm")
+        if F is None:
+            try: F = json.load(open(fn))
+            except Exception: F = {}
+            new = [x for x in s_.wk_done() if str(x) not in F]
+            for x in new: F[str(x)] = dict(cv={k: float(v) for k, v in s_.T["cv"].items()}, corr=float(s_.T["corr"]), scale=float(_WPSD))
+            if new and FIXWP:
+                with open(fn, "w") as f: json.dump(F, f, indent=0, sort_keys=True)
+            s_._wpm = F
+        x = F.get(str(w)) if FIXWP else None
+        return (x["cv"], x["corr"]) if x else (s_.T["cv"], s_.T["corr"])
     def pregame(s_, w, r):
         """Completed week: what the starters were projected (Sleeper, league scoring) before kickoff."""
         s = s_.s; T = s_.T
         if w not in s.SP: return None
         st = [i for i, _ in s.W[w][r]["S"] if i != "0"]
         mus = [s.SP[w].get(i, 0.0) for i in st]
-        sd = math.sqrt(sum((T["cv"].get(s.pos(i), 0.6) * m) ** 2 for i, m in zip(st, mus))) * T["corr"]
+        cv, corr = s_.wp_par(w); sd = math.sqrt(sum((cv.get(s.pos(i), 0.6) * m) ** 2 for i, m in zip(st, mus))) * corr
         return sum(mus), sd
     class _MS(tuple):          # (mean, spread) that remembers whose and which week, so a head-to-head can add what the two lineups share
         pass
@@ -6891,13 +6905,13 @@ class Site:
         if ck in s_._pbpR: return s_._pbpR[ck]
         team = lambda i: (lambda t: "" if t == "FA" else t)(s_.team_at(w, i))
         side = lambda X: [(i, team(i), pj, act) for i, act, pj in X]
-        sd_ = (side(A), side(B)); mk_ = lambda: _pb.wp_timeline(sd_, P, None, s_.T["cv"], s_.T["corr"], s.pos)
+        sd_ = (side(A), side(B)); mk_ = lambda: _pb.wp_timeline(sd_, P, None, *s_.wp_par(w), s.pos)
         if w not in s.G: rows = mk_()
         else:
             if (w, "h") not in s_._pbp_end:
                 import hashlib, pickle
                 s_._pbp_end[(w, "h")] = hashlib.sha1(pickle.dumps(sorted((t_, v_[0], v_[1], sorted((str(k), x) for k, x in v_[2].items()), v_[3]) for t_, v_ in P.items()), 4)).hexdigest() if os.environ.get("SLCACHE") else ""
-            rows = _pb.disk("line", [s_._pbp_end[(w, "h")], sd_, [s.pos(x[0]) for X in sd_ for x in X], sorted(s_.T["cv"].items()), s_.T["corr"]], mk_)
+            rows = _pb.disk("line", [s_._pbp_end[(w, "h")], sd_, [s.pos(x[0]) for X in sd_ for x in X], sorted(s_.wp_par(w)[0].items()), s_.wp_par(w)[1]], mk_)
         if not hasattr(s_, "_pbpF"): s_._pbpF = {}
         s_._pbpF[ck] = rows
         s_._pbpR[ck] = _pb.thin(rows, 60) if rows else None
@@ -7100,7 +7114,7 @@ class Site:
         if not hasattr(s_, "_ab"): s_._ab = {}
         s_._ab[(w, a, b)] = (A, B)
         team = lambda i: (lambda t: "" if t == "FA" else t)(s_.team_at(w, i))
-        cv, corr = s_.T["cv"], s_.T["corr"]
+        cv, corr = s_.wp_par(w)
         def locked_pts(X, g):
             return sum((act if t in kick else 0.0) for i, act, pj in X for t in [team(i)] if (t not in kick) or (g is not None and kick[t] <= g))
         def state(X, g):
@@ -7124,7 +7138,7 @@ class Site:
                 ro_t |= {team(i) for i in s.rost.get(r, []) if i not in irr}
         # every kickoff window stays, even ones nobody in this game plays in: same timeline for every game that week
         sc = lambda g: (0.0, 0.0) if g is None else (locked_pts(A, g), locked_pts(B, g))
-        pts = [("Pregame", p_of(None), None, sc(None), f"Before kickoff, {groups[0].strftime('%a %b %-d')}" if groups else "Before kickoff")]
+        pts = [("Pregame", p_of(None), None, sc(None), "Pregame, from each starter's projection at kickoff" if FIXWP else f"Before kickoff, {groups[0].strftime('%a %b %-d')}" if groups else "Before kickoff")]
         for g in groups:
             if not done and not all(fin[t] for t, k in kick.items() if k <= g):
                 # the rest of the week, if everyone scores exactly their projection: a dotted guide, not a forecast of the line
@@ -7173,7 +7187,7 @@ class Site:
                     span = (E_[k] - E_[k - 1]).total_seconds() or 1
                     for r_ in rows:
                         if E_[k - 1] < r_[0] <= E_[k]:          # a slot's last play shares its second with the slot's end: keep it
-                            newp.append(("·", r_[1], r_[0], (r_[2], r_[3]), f"{r_[0].strftime('%a %-I:%M %p')}", r_[6] if len(r_) > 6 else None)); pos.append(k - 1 + (r_[0] - E_[k - 1]).total_seconds() / span)
+                            newp.append(("·", r_[1], r_[0], (r_[2], r_[3]), f"{r_[0].strftime('%a %-I:%M %p')}", r_[6] if len(r_) > 6 else None, r_[7] if len(r_) > 7 else None)); pos.append(k - 1 + (r_[0] - E_[k - 1]).total_seconds() / span)
                 if k > 0 and E_[k] is not None and (done or all(fin[t] for t, kk in kick.items() if kk == x[2])):
                     r_ = at(E_[k])
                     if r_: x = (x[0], r_[1], x[2], (r_[2], r_[3]), x[4])
@@ -7185,7 +7199,7 @@ class Site:
                 if tail:
                     nxt_k = next((k for k in range(k0 + 1, len(pts))), None)
                     for j, r_ in enumerate(tail):
-                        newp.insert(len([q for q in pos if q <= k0]) + j, ("·", r_[1], r_[0], (r_[2], r_[3]), f"Live, {r_[0].strftime('%a %-I:%M %p')}", r_[6] if len(r_) > 6 else None))
+                        newp.insert(len([q for q in pos if q <= k0]) + j, ("·", r_[1], r_[0], (r_[2], r_[3]), f"Live, {r_[0].strftime('%a %-I:%M %p')}", r_[6] if len(r_) > 6 else None, r_[7] if len(r_) > 7 else None))
                         pos.insert(len([q for q in pos if q <= k0]) + j, k0 + 0.9 * (j + 1) / (len(tail) + 1))
             n_in = sum(1 for r_ in rows if len(r_) > 6 and r_[6]); n_out = sum(1 for x in newp if len(x) > 5 and x[5])
             if n_in != n_out:                                # check: every play that scored for someone here is on the chart
@@ -7230,7 +7244,8 @@ class Site:
         fin_ = done or bool(DLs)                             # a live-week game where every starter is final is over too
         if fin_ and pb_ and len(pts) > 2:
             decobj_ = pts[dec] if dec is not None else None
-            pts = s_.wp_anchor(w, a, b, pts, kick, pts[0][1], pts[-1][1], True)
+            if FIXWP: s_.__dict__.setdefault("_wpos", {})[(w, a, b)] = list(range(len(pts)))          # nothing logged earlier in the week touches it
+            else: pts = s_.wp_anchor(w, a, b, pts, kick, pts[0][1], pts[-1][1], True)
             if decobj_ is not None:
                 dec = next((k for k, x in enumerate(pts) if x[0] == decobj_[0] and x[2] == decobj_[2] and x[0] != "·"), dec)
         if fin_:
@@ -7245,11 +7260,15 @@ class Site:
             fut = []
         else:
             o0, oN = pts[0][1], pts[-1][1]
-            PL_ = getattr(s, "projlog", {}).get(w)          # the projection logged before the week started
+            if FIXWP:          # still being played: one projection per spot for the whole line (his own once he's locked), ending on the live number shown everywhere
+                now_ = s_.win_p(s_.upcoming(w, a), s_.upcoming(w, b)); lg_ = lambda v: math.log(max(1e-6, min(1 - 1e-6, v)) / (1 - max(1e-6, min(1 - 1e-6, v)))); d_ = lg_(now_) - lg_(oN); mv_ = lambda v: v if v is None or v <= 0 or v >= 1 else 1 / (1 + math.exp(-(lg_(v) + d_)))
+                pts = [(x[0], mv_(x[1])) + tuple(x[2:6]) + ((mv_(x[6]),) + tuple(x[7:]) if len(x) > 6 else ()) for x in pts]; pts[-1] = (pts[-1][0], now_) + tuple(pts[-1][2:])
+                if pb_ and len(pts) > 2: s_.__dict__.setdefault("_wpos", {})[(w, a, b)] = list(range(len(pts)))
+            PL_ = None if FIXWP else getattr(s, "projlog", {}).get(w)          # the projection logged before the week started
             if PL_ and a in PL_ and b in PL_:
                 pts[0] = ("Pregame", s_.win_p((PL_[a][0] * s_.f, PL_[a][1] * s_.f), (PL_[b][0] * s_.f, PL_[b][1] * s_.f))) + pts[0][2:]
-            if len(pts) > 1: pts[-1] = (pts[-1][0], s_.win_p(s_.upcoming(w, a), s_.upcoming(w, b))) + pts[-1][2:]   # latest point = the live number shown everywhere
-            if pb_ and len(pts) > 2:
+            if len(pts) > 1 and not FIXWP: pts[-1] = (pts[-1][0], s_.win_p(s_.upcoming(w, a), s_.upcoming(w, b))) + pts[-1][2:]   # latest point = the live number shown everywhere
+            if pb_ and len(pts) > 2 and not FIXWP:
                 pts = s_.wp_anchor(w, a, b, pts, kick, o0, oN, done)
         pts, dec = s_.wp_clean(w, a, b, pts, dec)
         if os.environ.get("WPDBG") == f"{w}-{a}-{b}" and not getattr(s_, "_dbgd", 0):
@@ -7696,7 +7715,7 @@ class Site:
             sg = (r_[2] > r_[3]) - (r_[2] < r_[3])
             if sg and sg0 and sg != sg0: lc += 1
             if sg: sg0 = sg
-        return dict(early=sum(mv[:-n4]), swing=sum(mv), low=min(q[:-1]), flips=fl, leads=lc,
+        return dict(early=sum(mv[:-n4]), swing=sum(mv), low=min(q[1:-1] if FIXWP and len(q) > 2 else q[:-1]), flips=fl, leads=lc,
                     late=sum(mv[-n4:]), close=-abs(sa - sb), pts=sa + sb, pdef=max(0.0, pdef))
     EXW = (("Comeback", .25), ("Finish", .20), ("Close", .20), ("Drama", .15), ("Lead changes", .10), ("Scoring", .10))
     def exc_terms(s_, p):
@@ -7885,7 +7904,8 @@ class Site:
                 if not (x[0] == "·" and len(x) > 5): continue
                 y, prow = prow, x
                 if not x[5]: continue
-                dp = x[1] - y[1] if y is not None else 0.0            # the week's very first row: its points count, its swing can't be measured
+                pv_ = x[6] if FIXWP and len(x) > 6 and x[6] is not None else y[1] if y is not None else x[1]          # the same clock, just before the play
+                dp = x[1] - pv_
                 for sd, (r, o) in enumerate(((a, b), (b, a))):
                     who = {}
                     for e in x[5]:
@@ -7911,7 +7931,7 @@ class Site:
                     ptx = s_.play_text(e0["txt"])
                     if s.pos(max(who, key=lambda z: who[z])) != "K":           # the kick after a touchdown isn't part of the play unless it's his
                         ptx = re.sub(r"\s*TWO-POINT CONVERSION ATTEMPT\..*$", "", re.sub(r"\s*[A-Z][\w'.\-]* extra point is (GOOD|No Good|BLOCKED)\.?", "", ptx)).strip()
-                    pb_, pa_ = (y[1], x[1]) if sd == 0 else (1 - y[1], 1 - x[1])
+                    pb_, pa_ = (pv_, x[1]) if sd == 0 else (1 - pv_, 1 - x[1])
                     sc_ = (e0.get("aw"), e0.get("asc"), e0.get("hm"), e0.get("hsc"))
                     out.append((w, r, o, f"game/w{w}-{min(a, b)}-{max(a, b)}.html", x[4], clk, ptx,
                                 sorted(who.items(), key=lambda z: -z[1]), g, g * lev, pb_, pa_, sc_, x[3] if sd == 0 else (x[3][1], x[3][0]), e0["txt"]))
@@ -8043,7 +8063,8 @@ class Site:
                 pts = s_.wp_series(w, a, b)
                 if not pts: continue
                 wi = a if sc0[a] > sc0[b] else b; lo = b if wi == a else a
-                xs = [(p if wi == a else 1 - p, lab if lab != "·" else "@" + when_) for lab, p, _g, _x, when_, *_e in pts[:-1]]
+                body_ = [x for x in pts[:-1] if x[0] == "·" and len(x) > 5] if FIXWP else pts[:-1]          # the opening chance is Biggest upset's, not this
+                xs = [(x[1] if wi == a else 1 - x[1], x[0] if x[0] != "·" else "@" + x[4]) for x in (body_ or pts[:-1])]
                 low, lab = min(xs)
                 df = max(((xb_ - xa_) if wi == a else (xa_ - xb_)) for _, _, _, (xa_, xb_), *_e in pts)     # most points the winner trailed by at any point
                 out.append(dict(w=w, wi=wi, lo=lo, low=low, at=lab, down=max(df, 0.0), sc=sc0))
@@ -8391,7 +8412,8 @@ class Site:
                     d = pts[j][1] - pts[j - 1][1]
                     if isrow(pts[j - 1]): ck += d
                     else: pj += d                                            # first play-by-play row after a logged update: today's projections take over
-                MX_.append((ck, pj, pts[k][1] - pts[k - 1][1]))
+                pv_ = pts[k][6] if FIXWP and len(pts[k]) > 6 and pts[k][6] is not None and pts[k][5] else pts[k - 1][1]; ck += pv_ - pts[k - 1][1]
+                MX_.append((ck, pj, pts[k][1] - pv_))
         if not pts or len(pts) < 2: return ""
         fut = [f for f in getattr(s_, "_fut", {}).get((w, a, b), []) if not on_ or f[2] in on_]
         Wd, Hd, L, R, T_, B_ = 680, 268, 118, 44, 18, 58
