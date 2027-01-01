@@ -1042,7 +1042,7 @@
 8289|Aidan Hutchinson|DL|DET|IR|4|
 8290|Sauce Gardner|DB|IND|IR|4|
 8293|Coby Bryant|DB|CHI|IR|4|
-8294|Bryan Cook|DB|CIN|Questionable|4|
+8294|Bryan Cook|DB|CIN|Out|4|
 8295|Zach Carter|DL|ARI||4|
 8296|Kaiir Elam|DB|LAC||4|
 8297|Jeremiah Moon|LB|BAL||4|
