@@ -1215,7 +1215,7 @@ def nxt_upd(sched=None):
            "var b=+x.getAttribute('data-b'),nw=+x.getAttribute('data-n')||0;"          # offer a refresh as soon as a newer build is really up, even a little early
            "if(nw>b){x.classList.add('due');x.innerHTML='<b>Refresh</b> for the latest';x.onclick=function(){location.reload();};return;}"
            "x.classList.remove('due');x.innerHTML=r>0?'Next update <b>'+Math.floor(r/3600)+':'+z(Math.floor(r%3600/60))+':'+z(r%60)+'</b>':'Updating now';"
-           "if(r<240){var q=Date.now();if(q-(+x.getAttribute('data-q')||0)>20000){x.setAttribute('data-q',q);"
+           "if(r<240&&!document.documentElement.classList.contains('lvok')){var q=Date.now();if(q-(+x.getAttribute('data-q')||0)>20000){x.setAttribute('data-q',q);"
            "fetch('/og/build.txt?'+q,{cache:'no-store'}).then(function(z){return z.text();}).then(function(v){if(/^\\d+$/.test(v.trim()))x.setAttribute('data-n',v.trim());}).catch(function(){});}}});}"
            "t();setInterval(t,1000);})();</script>")
     return f'<span class="lch nxtu" data-b="{BUILD_T}" data-e="{every}">Next update <b>{every // 3600}:{every % 3600 // 60:02d}:00</b></span>' + js_
@@ -6385,13 +6385,13 @@ class Site:
                    f'<p class="note">Starts and WAR are for this team. Grade = WAR above (+) or below (-) what that pick usually produces. Redraft = where he\'d go if every drafted player were re-ranked by production. Bold = still on the team (or, once a season is over, finished it here). Gray = no longer here. <a class="go" href="../draft.html">Full draft board</a></p>')
         # ---- moves (waivers, free agents, commissioner)
         mrows = []
-        for t in sorted(s.tx, key=lambda t: t["w"]):
+        for _, t in sorted(enumerate(s.tx), key=lambda kv: (kv[1]["w"], kv[1].get("when") or "", -kv[0])):          # Sleeper lists each week newest first; this is oldest first, then flipped
             if t["type"] in ("trade", "veto") or r not in t["rosters"] or t["status"] != "complete": continue
             ad = [nm(i) for i, x in t["adds"] if x == r]; dr = [nm(i) for i, x in t["drops"] if x == r]
             if not ad and not dr: continue
             kind = {"waiver": "Waiver claim", "free_agent": "Free agent", "commissioner": "Commissioner move"}.get(t["type"], t["type"])
             mrows.append(f'<tr><td class="c">{t["w"]}</td><td class="pos">{E(", ".join(ad)) or "<span class=muted>none</span>"}</td><td class="neg">{E(", ".join(dr)) or "<span class=muted>none</span>"}</td><td class="muted">{kind}</td></tr>')
-        moves_t = (f'<div class="scroll"><table><thead><tr><th class="c">Wk</th><th>Added</th><th>Dropped</th><th>How</th></tr></thead><tbody>{"".join(reversed(mrows))}</tbody></table></div>'
+        moves_t = (f'<div class="scroll"><table class="mvlog"><thead><tr><th class="c">Wk</th><th>Added</th><th>Dropped</th><th>How</th></tr></thead><tbody>{"".join(reversed(mrows))}</tbody></table></div>'
                    f'<p class="note">{len(mrows)} moves, newest first. Trades are listed above.</p>') if mrows else '<p class="muted">No waiver or free-agent moves yet.</p>'
         # ---- team records
         aw_ = list(s.weeks) + [g["w"] for g in s_.pxg[r] if g["w"] in s.W and r in s.W[g["w"]]]          # the season's records count every game it played
@@ -9298,7 +9298,13 @@ class Site:
         from zoneinfo import ZoneInfo
         import pbp as PB_
         s = s_.s; T = s_.T; w = s.nxt; LV = getattr(s, "LIVE", None) or {}; prs = [p for p in s.fut.get(w, [])] if w not in s.G else []
-        o = dict(w=w, y=int(s_.yr), b=BUILD_T, lg="1395560684279836672", pairs=[list(p) for p in prs])
+        o = dict(w=w, y=int(s_.yr), b=BUILD_T, lg="1395560684279836672", pairs=[list(p) for p in prs], last=w - 1, inj=INJ_SHORT, nick=NFL_NICK, tx=[])
+        try:          # this week's and last week's moves as already on the site, so the browser adds only newer ones
+            with open(os.path.join(os.path.dirname(s_.logo_dir), "transactions.txt")) as f_:
+                for l in f_:
+                    x = l.rstrip("\n").split("|")
+                    if len(x) > 6 and x[0].isdigit() and int(x[0]) >= w - 1: o["tx"].append("|".join([x[0], x[1], x[2], ";".join(sorted(x[4].split(";"))), ";".join(sorted(x[5].split(";"))), x[6]]))
+        except OSError: pass
         if not prs or LV.get("week") != w: return dict(o, pairs=[], K={}, g0={}, P={}, ir={})
         G = (getattr(s, "sched", {}) or {}).get(w, []); ET = ZoneInfo("America/New_York"); K = {}; when = {}; g0 = {}
         for g in G:
@@ -9314,26 +9320,12 @@ class Site:
         for p_ in POS_ORDER_LV:
             fa += [i for _, i in sorted(((s_.proj(i, w)[0], i) for i in set(s.SP.get(w, {})) - ros if s.pos(i) == p_ and (i.isdigit() or i in NFL_NICK)), reverse=True)[:30] if s_.proj(i, w)[0] > 0]
         def trim(c): return [c[0], c[1], c[3] if len(c) > 3 else c[2] if c[2].lower() != c[1].lower() else "#000000" if c[1].lower() == "#ffffff" else "rgba(0,0,0,.55)"]
-        def where(a, b):
-            rd_ = s_.plab(w, a, b) if getattr(s_, "plab", None) and w > s.L["regular_season_weeks"] else ""
-            return (f'the {rd_}' if rd_ in ("Wild Card", "Championship") else "the semifinals" if rd_ == "Semifinal" else f'the {rd_} game' if rd_ else E(s_.wlab(w))) + (f' (Week {w})' if rd_ and rd_ not in ("Wild Card", "Semifinal", "Championship") else "")
         X = getattr(s, "live_T", {}); PS_ = ("QB", "RB", "WR", "TE", "K", "DEF")
         o.update(K=K, when=when, g0=g0, P={i: row(i) for i in sorted(ros | set(fa))}, fa=fa, ir={r: sorted(s_.ir_set(r)) for r in s.R}, f=s_.f, corr=T["corr"], cv=T["cv"], rho={"|".join(k): v for k, v in (T.get("rho") or {}).items()},
                  res={r: v for r, v in (X.get("resid") or {}).items() if v}, skw=X.get("skew") or {}, wsd=PB_.WP_SD_SCALE, s0=PB_.SCRIPT_START, ss=PB_.SCRIPT_SCALE, z=[round(float(z), 6) for z in PB_._Z], paavg=PB_.PA_AVG, pasd=PB_.PA_SD,
-                 dprior=PB_.DEF_PRIOR, dtrail=PB_.DEF_TRAIL, dp=PB_.def_proj(w), slotn=list(s.L["lineup"]), slots=[sorted(x) for x in s.slots], inj=INJ_SHORT, nick=NFL_NICK, C={k: trim(c) for k, c in JCOL_.items()}, **{"def": {k: f"{NFL_CITY.get(k, '')} {v}".strip() for k, v in NFL_NICK.items()}},
-                 M={r: s.M[r] for r in s.R}, T={r: s_.TN(r) for r in s.R}, where={f"{a}-{b}": where(a, b) for p in prs for a, b in (p, p[::-1])})
+                 dprior=PB_.DEF_PRIOR, dtrail=PB_.DEF_TRAIL, dp=PB_.def_proj(w), slotn=list(s.L["lineup"]), slots=[sorted(x) for x in s.slots], C={k: trim(c) for k, c in JCOL_.items()}, **{"def": {k: f"{NFL_CITY.get(k, '')} {v}".strip() for k, v in NFL_NICK.items()}},
+                 M={r: s.M[r] for r in s.R}, T={r: s_.TN(r) for r in s.R})
         return o
-
-    def next_lede(s_, w, a, b, pa, live):
-        """A game not yet final, in a sentence or two: who meets whom and in what round, who's favored (and by how much)."""
-        if live: return ""                # a game under way has the live scoreboard: no sentence needed
-        s = s_.s; wl_ = s_.wlab(w); rd_ = s_.plab(w, a, b) if getattr(s_, "plab", None) and w > s.L["regular_season_weeks"] else ""
-        where_ = (f'the {rd_}' if rd_ in ("Wild Card", "Championship") else "the semifinals" if rd_ == "Semifinal" else f'the {rd_} game' if rd_ else E(wl_))
-        fav_, p_ = (a, pa) if pa >= 0.5 else (b, 1 - pa)
-        t_ = [f'{E(s_.TN(a, w))} and {E(s_.TN(b, w))} {"are playing" if live else "meet"} in {where_}' + (f' (Week {w})' if rd_ and rd_ not in ("Wild Card", "Semifinal", "Championship") else "") + "."]
-        if p_ < 0.55: t_.append(f'It is close to a coin flip: {E(s_.TN(fav_, w))} {"has" if live else "is favored with"} a {pct(p_)} chance to win{" right now" if live else ""}.')
-        else: t_.append(f'{E(s_.TN(fav_, w))} {"leads the way" if live else "is favored"}, with a {pct(p_)} chance to win{" right now" if live else ""}.')
-        return f'<p class="wlede">{" ".join(t_)}</p>'
 
     def dist_html(s_, w, a, b):
         """Range of outcomes: the chance of each winning margin, one side per team, adding up to the win chance; what the team behind needs once only a few
@@ -9476,7 +9468,6 @@ class Site:
 {V["hero"]}</div></section>
 {s_.game_nav(w, a, b, pre)}
 <main class="wrap">
-{s_.next_lede(w, a, b, pa, is_live)}
 {s_.pbanner(w, a, b)}{V["lu"]}
 {wpc_}
 {stk}
@@ -9618,6 +9609,8 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   // a card's HTML: inline, or '#n' into the list a lazily loaded game page carries
   function cardOf(el){ var v=el.getAttribute('data-card')||''; if(v.charAt(0)!=='#') return v; var b=el.closest('.gpb'); return (b&&b._cards&&b._cards[+v.slice(1)])||''; }
   function gpFill(box,t){ box.innerHTML=t; var cj=box.querySelector('script.gpcards'); if(cj){ try{ box._cards=JSON.parse(cj.textContent); }catch(e){ box._cards=[]; } cj.remove(); } fixLinks(box); }
+  function curT(d){ return d.o? '<div class="sub curl">'+(d.ir?'Current team (IR): ':'Current team: ')+'<a href="#/team/'+TM[d.o][1]+'/'+YR+'" style="color:#fff;font-weight:700" class="curt"><i class="im lgc L'+d.o+'"></i>'+esc(TM[d.o][0])+'</a> ('+esc(TM[d.o][1])+')</div>' : '<div class="sub curl">Current team: Free agent'+((d.sea&&Object.keys(d.sea).some(function(y){ return (d.sea[y].w||[]).some(function(x){ return x[1]; }); }))?'':', never rostered')+'</div>'; }
+  window.curT=curT;
   window.gpFill=gpFill; window.fixLinks=fixLinks; window.PSR_=PSR;          // for live.js
   function gpLoad(pg,cb){ var src=pg.getAttribute('data-src'); if(!src){ if(cb) cb(); return; }
     if(pg._ld){ if(cb) pg._ld.push(cb); return; } pg._ld=cb?[cb]:[];
@@ -10433,7 +10426,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var d=PD[id], el=document.getElementById('pv'); if(!d){ el.innerHTML='<section class="field pagehead"><div class="wrap"><h1>Not found</h1></div></section>'; return; }
     var LEG=yr==='legacy'; if(LEG) yr=null;
     var yrs=Object.keys(d.sea).sort().reverse(); if(yr&&!d.sea[yr]) yr=null;
-    var cur=d.o? '<div class="sub">'+(d.ir?'Current team (IR): ':'Current team: ')+'<a href="#/team/'+TM[d.o][1]+'/'+YR+'" style="color:#fff;font-weight:700" class="curt"><i class="im lgc L'+d.o+'"></i>'+esc(TM[d.o][0])+'</a> ('+esc(TM[d.o][1])+')</div>' : '<div class="sub">Current team: Free agent'+((d.sea&&Object.keys(d.sea).some(function(y){ return (d.sea[y].w||[]).some(function(x){ return x[1]; }); }))?'':', never rostered')+'</div>';
+    var cur=curT(d);
     var by_=yr&&d.sea[yr]&&d.sea[yr].bd?d.sea[yr].bd:[d.t,d.no], bt=by_[0], bno=by_[1];       // a season page shows the badge as it was that season
     var JC=((JCOLY[yr||YR]||JCOL)[bt])||JCOL[bt]||['#2B3A55','#FFFFFF','#E2AE2A'], isd=d.p==='DEF'&&BY[bt]!==undefined;
     var jo=JC[3]?JC[3]:JC[2].toLowerCase()===JC[1].toLowerCase()?(JC[1].toLowerCase()==='#ffffff'?'#000000':'rgba(0,0,0,.55)'):JC[2];
@@ -10798,6 +10791,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     var adv=main.querySelector('section.sladv');
     if(adv){ var dt=document.createElement('details'); dt.className='wdd'; dt.innerHTML='<summary>Advanced stats</summary><div class="wddb"></div>'; adv.parentNode.insertBefore(dt,adv); dt.lastChild.appendChild(adv); }
   }
+  window.pfilter=function(s){ pfilter(s); };
   function pfilter(sec){
     var q=(sec.querySelector('.psearch').value||'').toLowerCase().trim(), pf=sec.querySelector('.pf.nx'), pos=pf?pf.getAttribute('data-pos'):'All', ow_=sec.querySelector('.pown'), own=ow_?ow_.value:'all';
     [].forEach.call(sec.querySelectorAll('.ptable tbody tr'),function(r){
@@ -11034,13 +11028,13 @@ def bundle(files, s, logo_dir, font_dir, site=None):
       [].forEach.call(tb.querySelectorAll('th.srt'),function(h){ h.setAttribute('aria-sort', h.getAttribute('data-k')===k ? (d<0?'descending':'ascending') : 'none'); });
     }
     function init(){ [].forEach.call(document.querySelectorAll('table.rost:not([data-i])'),function(tb){ tb.setAttribute('data-i','1'); draw(tb);
-      var tog=tb.closest('.scroll').previousElementSibling;
-      if(tog&&tog.classList.contains('rtog')) [].forEach.call(tog.querySelectorAll('button'),function(b){ b.addEventListener('click',function(){
+      var bar=tb.closest('.scroll').previousElementSibling, tog=bar&&(bar.classList.contains('rtog')?bar:bar.querySelector('.rtog'));
+      if(tog) [].forEach.call(tog.querySelectorAll('button'),function(b){ b.addEventListener('click',function(){
         tb.setAttribute('data-m',b.getAttribute('data-m')); [].forEach.call(tog.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');}); draw(tb); }); });
       [].forEach.call(tb.querySelectorAll('th.srt'),function(h){ var go=function(){ var k=h.getAttribute('data-k');
         if(tb.getAttribute('data-k')===k) tb.setAttribute('data-d', -(+tb.getAttribute('data-d'))); else { tb.setAttribute('data-k',k); tb.setAttribute('data-d', (k==='n'||k==='stint'||k==='pos')?1:-1); }
         draw(tb); }; h.addEventListener('click',go); h.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); }); }); }
-    init();
+    init(); window.rostDraw=draw;
   })();
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.wptog button'); if(!b) return; var sec=b.closest('section');
     [].forEach.call(sec.querySelectorAll('.wptog button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});

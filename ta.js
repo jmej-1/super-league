@@ -138,7 +138,7 @@
     [].forEach.call(b.parentNode.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');}); apply(); });
   document.addEventListener('input',function(e){ if(e.target.matches&&e.target.matches('.txq')){ st.q=norm(e.target.value).trim().replace(/\s+/g,' '); st.n=6; var lc=document.querySelector('.txlost'); st.lost=!!st.q||!!(lc&&lc.checked); apply(); } });      // search also looks through lost claims
   document.addEventListener('change',function(e){ if(e.target.matches&&e.target.matches('.txteam')){ st.r=e.target.value; st.n=6; apply(); } else if(e.target.matches&&e.target.matches('.txlost')){ st.lost=e.target.checked; apply(); } });
-  apply();
+  apply(); window.txApply=apply;
 })();
 </script>
 <script>
