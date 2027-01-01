@@ -308,6 +308,8 @@
 16|free_agent|complete|9|6083:9|7839:9|2026-12-24T18:39Z
 16|free_agent|complete|5|12520:5|11729:5|2026-12-23T15:18Z
 16|free_agent|complete|9|3163:9|421:9|2026-12-23T08:25Z
+17|free_agent|complete|7|5995:7|7543:7|2026-12-31T23:28Z
+17|free_agent|complete|7|13414:7|2216:7|2026-12-31T23:26Z
 17|free_agent|complete|7|12517:7|10236:7|2026-12-30T17:43Z
 17|free_agent|complete|7|7839:7|2747:7|2026-12-30T17:43Z
 17|free_agent|complete|7|JAX:7|LAC:7|2026-12-30T17:40Z
