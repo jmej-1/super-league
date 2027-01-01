@@ -26,6 +26,8 @@
   // everyone a top entry belongs to: its team, both sides of a shared one, every team a player's total came with. Never the opponent
   function rown(k,e){ var o=[String(e[1])]; if(SYM[k]&&e[3]) o.push(String(e[3])); if(e[2]&&e[10]) o=o.concat(e[10].map(String)); return o; }
   function rlist(k,S,D){ if(!rfits(k,S)) return null; var L=rset(D,S.sc,rper(S))[rfull(k,S)]; if(!L||!L.length) return null; if(rdup(k,L,S,D)) return null; if(S.held&&S.sc==='L'&&!rties(L).some(function(e){ return rown(k,e).indexOf(String(S.held))>=0; })) return null; return L; }
+  // how many records League records held lists for a manager, all three books together
+  window.recHeld=function(r,y){ var rp=document.querySelector('.pg[data-p="records"]'); if(!rp) return null; var D=recData(rp), n=0; ['team','player','mgr'].forEach(function(b){ var S=JSON.parse(JSON.stringify(RB0)); S.b=b; S.held=String(r); if(y) S.yr=String(y); ['g','s','c'].forEach(function(s){ n+=rcount(rtopics(S,D,s)); }); }); return n; };
   function rtopics(S,D,s){ return RT[S.b][s].map(function(t){ return {id:t.id,t:t.t,k:t.k.filter(function(k){ return rlist(k,S,D); })}; }).filter(function(t){ return t.k.length; }); }
   var rcount=function(T){ return T.reduce(function(a,t){ return a+t.k.length; },0); };
   var rspan=function(S,s){ return s==='g'?(S.b==='mgr'?(S.po?'Weekly decisions':'Moves & weeks'):'Game'):s==='s'?(S.po?'Playoff run':'Season'):S.po?'Playoff career':'Career'; };
