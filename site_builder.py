@@ -5267,7 +5267,7 @@ class Site:
             grd = getattr(s, "grades", {}); gw = getattr(s, "grade_weeks", [])
             SS_ = s_.startsit()             # start/sit calls: single calls, weeks, seasons, and players
             for c in SS_["calls"]:            # starts and sits are separate lists, so a one-for-one swap counts once in each
-                if c["out"]: continue          # he didn't play: that costs the week's and the season's total, but it's no start to judge
+                if c.get("a") == "0": continue          # an empty spot has no player to list: it costs the week's and the season's total
                 a_, b_ = s_.game_of.get((c["w"], c["r"]), (c["r"], c["r"])); o_ = b_ if c["r"] == a_ else a_; ug_ = s_.gurl(c["w"], a_, b_, "")
                 k_ = "st" if c["kind"] == "start" else "si"
                 add(f"m_{k_}best", c["v"], f'{c["v"]:+.1f}', c["r"], [c["r"]], p=c["a"] if c["kind"] == "start" else c["b"], o=o_, w=c["w"], u=ug_, x=s_.ss_line(c, 2))
@@ -5411,7 +5411,7 @@ class Site:
             SSp_ = s_.startsit(); pn_ = Counter(); ps_ = defaultdict(float)
             for c in SSp_["calls"]:
                 w, r = c["w"], c["r"]; o = POK_.get((w, r))
-                if o is None or c["out"]: continue
+                if o is None or c.get("a") == "0": continue
                 k_ = "st" if c["kind"] == "start" else "si"; who = c["a"] if c["kind"] == "start" else c["b"]; u = G_(w, *s_.game_of.get((w, r), (r, o))); pn_[r] += not c["dup"]
                 addp(f"m_{k_}best", c["v"], f'{c["v"]:+.1f}', r, [r], p=who, o=o, w=w, u=u, x=s_.ss_line(c, 2))
                 if c["v"] < 0: addp(f"m_{k_}worst", -c["v"], f'{c["v"]:+.1f}', r, [r], p=who, o=o, w=w, u=u, x=s_.ss_line(c, 2))
