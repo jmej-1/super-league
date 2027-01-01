@@ -1,19 +1,19 @@
-title|Jesse and Harrison will play for the first Super League title
-dek|Both of them trailed in the fourth quarter Monday night. Seven minutes later, both were ahead for good.
-date|2026-12-29
-teams|2,7,5,10
-players|8131,8148,12518,4034,13269,12527,11604,4984
-games|17:2:7
-published|2026-12-29T05:37Z
+title|A kicker opens the Super League championship tonight
+dek|Evan McPherson is the first player up in the title game. He's playing for Harrison, and he used to play for Jesse.
+date|2026-12-31
+teams|7,2,10,5
+players|7839,12517,7564,4034,9487,13269,12527,11604,12501,8167
+games|17:2:7,17:5:10
+published|2027-01-01T00:47Z
 ---
-Two semifinals came down to one game in Detroit, and with 15 minutes left the lower seed was winning both. [t:5] led [t:2] 85.14 to 84.24. [t:10] led [t:7] 113.9 to 113.5. Then the Giants stripped Jahmyr Gibbs, and on the first play of the fourth quarter J.J. McCarthy found [p:8131] for a 40-yard touchdown.
+The first Super League championship starts at 8:15 tonight in Cincinnati, and the only starter from either side will be a kicker. Harrison has [p:7839] in his lineup. Nobody else in the title game plays until Saturday, so [t:2] will spend New Year's Eve with nine players to go, rooting for missed field goals.
 
-That was 10.5 points on one throw, and it took Jesse from close to a coin flip to 94%. He won 99.64 to 85.14. Likely finished with 19.1, which is a strange way for his season to turn: he went 119th in the draft, and he spent enough good weeks on Jesse's bench to win Benchwarmer of the Year. This time he was in the flex.
+McPherson knows both sides. Sammy drafted him in the 13th round, then Jesse and Hamish each picked him up and let him go, which makes [t:7] his fourth team. Jesse started him once, in Week 7, and got 2.5 points. He isn't the only one with a grudge, either. Harrison also signed [p:12517] on Wednesday, five days after Jesse cut him on Christmas without ever starting him.
 
-Seven minutes later it was Harrison's turn. [p:8148] had been creeping up on Thomas all night, 1.4 points here, 2 more there, and an 11-yard catch finally put HC13 in front. Detroit won 17-10, Williams ended with 13, and Harrison won 117.6 to 113.9. He had been down 68 points on Sunday afternoon. Nobody in the Super League has come back from that far.
+Cincinnati has plenty to play for. At 10-5, the Bengals win the AFC North for the first time since 2022 if they beat the 5-9-1 Ravens, and Baltimore is missing Kyle Hamilton, Marlon Humphrey and Chidobe Awuzie from its secondary. Harrison would be happiest if all those open receivers kept getting tackled around the 30.
 
-His Christmas shopping helped. On Friday he dropped Dalton Kincaid for [p:12518], who gave him 17.8 on Saturday. Kincaid scored 14.6, so that swap was the difference between winning by 3.7 and winning by half a point. The rookie quarterback he claimed two days earlier, [p:13269], added 11.24 in his first Super League start.
+Thomas wants them in the end zone. [p:7564] is the biggest name playing tonight, and he's in the 3rd place game. Harrison drafted Chase third overall, sent him to Sammy in the September deal for [p:4034], and watched Thomas trade for him in November. He has averaged 15.9 points in his 15 starts. Ben has nobody going until Saturday, and [t:10] is {{wp:17:10:5~72.6}} to win.
 
-Now both teams are 10-5 and somebody gets the first title. Jesse scored the most points in the regular season and has [p:4984], who averages 22.9. Harrison has [p:4034], who averages 18.9 and was good for only 7.2 last week, so he got here without much from his best player. He also has the only meeting between them, 106.2 to 95.8 in Week 6. Jesse is {{wp:17:2:7~66.5}} to win.
+Back in the title game, Jesse is {{wp:17:2:7~64.6}} to win, and that can move a lot before Sunday because neither lineup is final. Harrison won their only meeting, 106.2 to 95.8 in Week 6. Jesse's [p:9487] goes first on Saturday at 4:30 against the Commanders, and Harrison has the Jaguars defense in the same game. On Sunday at 4:05 it's Raiders at Cardinals, with [p:13269] and [p:12527] for Harrison and [p:11604] for Jesse.
 
-One game to circle is Raiders at Cardinals on Sunday at 4:05. Harrison has Mendoza and [p:12527] in it, and Jesse has [p:11604], so every Mendoza pass to Bowers pays both sides. The Lions play in Chicago for the NFC North 20 minutes later. And if it's still close on Monday night, Packers and Texans has players from both lineups in it, as they're set now. After the week these two just had, plan on staying up.
+Then there's Monday. Packers and Texans is the last game of the Super League season, and as the lineups stand, Jesse has [p:12501] and Harrison has [p:8167]. They're both Green Bay receivers. If the title is still open by then, it could come down to which one Jordan Love looks at first.
