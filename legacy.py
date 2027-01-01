@@ -23,11 +23,11 @@ FPOS = {"K": .5, "DEF": .5}          # kickers and defenses: half for anything m
 PTS = {"QB": .033, "RB": .039, "WR": .038, "TE": .046, "K": .045, "DEF": .043}; WARV = 12          # what a point is worth, by position (points come easier to a quarterback), then 1 WAR. PAA is left out: WAR and points already tell you 96% or more of it
 PLAYOFF = {1: 1.5, 2: 2.5, 3: 4.0}          # a playoff start's production by round. Counted here once, never in Production too; and its CPA is left out, since CPA already grows with the stakes
 DECAY = [1, .95, .9, .8, .7, .6, .5]          # production by season, best first; .4 from the eighth on
-SKIP = re.compile(r"^(p_bench|p_fa|p_fawar|p[yc]_(ben|benppg|fa|fawar|luck|unluck|ss|sslo|abvstreak))$")          # not his doing: bench and free-agent points, his supporting cast, his manager's calls
+SKIP = re.compile(r"^(p_bench|p_fa|p_fawar|p[yc]_(ben|benppg|fa|fawar|luck|unluck|ss|sslo))$")          # not his doing: bench and free-agent points, his supporting cast, his manager's calls
 BAD = re.compile(r"(lo|_loss|_lstreak|_winless|_noshow)$")
 # Records, weighed like Bill James's Black Ink test: the numbers that matter most are worth the most, and leading a small group is worth less than leading a big one.
 # Each record counts once, at the biggest level he holds it. A career record takes two seasons: until then it's the same numbers as his season record.
-STATW = {"p_start": 4, "py_pts": 4, "pc_pts": 4, "py_war": 4, "pc_war": 4, "py_ppg": 3, "pc_ppg": 3, "py_gmvp": 3, "pc_gmvp": 3, "py_wpa": 3, "pc_wpa": 3, "py_cpa": 3, "pc_cpa": 3,
+STATW = {"p_start": 4, "py_pts": 4, "pc_pts": 4, "py_war": 4, "pc_war": 4, "py_ppg": 3, "pc_ppg": 3, "py_gmvp": 3, "pc_gmvp": 3, "py_wpa": 3, "pc_wpa": 3, "py_cpa": 3, "pc_cpa": 3, "py_abvstreak": 2, "pc_abvstreak": 2,
          "p_gwpa": 2, "p_gcpa": 2, "p_ppts": 2, "p_wpa": 2, "p_cpa": 2, "py_top": 2, "pc_top": 2, "py_pm": 2, "pc_pm": 2, "py_std": 2, "pc_std": 2, "py_ptd": 2, "pc_ptd": 2,
          "p_startlo": 2, "py_ptslo": 2, "pc_ptslo": 2, "py_warlo": 2, "pc_warlo": 2, "py_ppglo": 2, "pc_ppglo": 2}          # everything else 1
 BOOKW = {"ALL": 1.0, "POS": .5, "ROOK": .4, "RPOS": .2}; POBOOK = .25; MINP, MINQ = 10, 5; HELD = lambda n: min(.75, .1 * min(n, 5) + .05 * max(0, n - 5))          # and a tenth of it more, for good, for every season he ends holding it
@@ -389,8 +389,8 @@ MWHAT = [("Winning", "Win 4, tie 2, loss \u22121"),
          ("His players", "MVP 8, other player award 3, All-Super League 2, 2nd team 1, Weekly MVP 2"),
          ("Longevity", "Season 5, game 0.25"),
          ("Lows", "Worst Drop \u22125, Bust of the Draft \u22125, bad record \u22120.5")]
-MBAD = re.compile(r"^(Worst|Fewest|Lowest score|Longest losing|Longest winless|Most losses|Most no-show|Most points against|Most points short|Most weekly low|Unluckiest|Biggest lead blown|Highest win chance lost|Earliest elimination|Costliest|Most points to miss|Best record to miss|Highest playoff odds to miss|Highest bye odds to miss|Most bench points)")
-MSKIP = re.compile(r"^(c_s_ppg|s_ppglo|c_s_palo|g_missw|g_comb|g_comblo|g_close|g_dull|g_excite|g_flips|(c_)?m_(trades|moves|allmv|starters|starterslo)|(c_)?s_(bentot|lucky|unlucky|pa)|f_luck|c_poapp|c_titles)$")          # shared by both sides, plain activity, or already counted
+MBAD = re.compile(r"^(Worst|Fewest(?! points against)|Largest missed|Lowest score|Longest losing|Longest winless|Most losses|Most no-show|Most points against|Most points short|Most weekly low|Unluckiest|Biggest lead blown|Highest win chance lost|Earliest elimination|Costliest|Most points to miss|Best record to miss|Highest playoff odds to miss|Highest bye odds to miss|Most bench points)")
+MSKIP = re.compile(r"^(g_comb|g_comblo|g_close|g_dull|g_excite|g_flips|(c_)?m_(trades|moves|allmv|starters|starterslo)|(c_)?s_(bentot|lucky|unlucky|pa)|f_luck|c_poapp|c_titles)$")          # shared by both sides, plain activity, or already counted
 
 
 def managers(S):

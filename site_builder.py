@@ -5345,6 +5345,7 @@ class Site:
                 u = s_.turl(r, ""); ng = len(rs_); nw = sum(1 for _, _, x_ in rs_ if x_); rec_ = f"{nw}-{ng - nw}"
                 if ng:
                     E_["c_s_ppg"].append(dict(v=s_.PFa[r] / s_.NGa[r], e=[fp(s_.PFa[r] / s_.NGa[r]), r, "", 0, 0, yr, u, f"{s_.NGa[r]} games", round(s_.PFa[r] / s_.NGa[r], 9)], rs={r}, y="all", only=None))
+                    E_["c_s_ppglo"].append(dict(v=-s_.PFa[r] / s_.NGa[r], e=[fp(s_.PFa[r] / s_.NGa[r]), r, "", 0, 0, yr, u, f"{s_.NGa[r]} games", round(-s_.PFa[r] / s_.NGa[r], 9)], rs={r}, y="all", only=None))
                     E_["c_s_pct"].append(dict(v=nw / ng + ng * 1e-6, e=[pct(nw / ng), r, "", 0, 0, yr, u, rec_, round(nw / ng, 9)], rs={r}, y="all", only=None))
                     E_["c_s_pctlo"].append(dict(v=-nw / ng + ng * 1e-6, e=[pct(nw / ng), r, "", 0, 0, yr, u, rec_, round(-nw / ng, 9)], rs={r}, y="all", only=None))
                 lab = lambda a, b: (f"Week {a[1]}" if a == b else f"Week {a[1]}, {a[0]} to Week {b[1]}, {b[0]}" if a[0] != b[0] else f"Weeks {a[1]}-{b[1]}") + ("" if a[0] != b[0] or a[0] == yr else f", {a[0]}")
@@ -5421,7 +5422,7 @@ class Site:
                     T_("wins", PW_[r], str(PW_[r]), rec_); T_("pf", PF_[r], fp(PF_[r])); T_("pflow", -PF_[r], fp(PF_[r])); T_("pa", pa_, fp(pa_)); T_("palo", -pa_, fp(pa_)); T_("bentot", bs_, fp(bs_))
                     T_("xw", xw_, f"{xw_:.1f}", rec_); T_("lucky", lk_, f"{lk_:+.1f}", f"{rec_}, {xw_:.1f} xWins"); T_("unlucky", -lk_, f"{lk_:+.1f}", f"{rec_}, {xw_:.1f} xWins")
                     T_("ppg", PF_[r] / ng, fp(PF_[r] / ng), f"{ng} game{'' if ng == 1 else 's'}")
-                    if pre_ == "s_": T_("ppglo", -PF_[r] / ng, fp(PF_[r] / ng), f"{ng} game{'' if ng == 1 else 's'}")
+                    T_("ppglo", -PF_[r] / ng, fp(PF_[r] / ng), f"{ng} game{'' if ng == 1 else 's'}")
                     for k_, want in (("wstreak", True), ("lstreak", False)):
                         best = c = end = 0
                         for j_, v_ in enumerate(res_):
@@ -5485,32 +5486,17 @@ class Site:
             s_._poT = {w: t for w, t in s_._poT.items() if t and (w in PWK_ or (w == s.nxt and s_.wk_live(w)))}
             if not s_.wk_live(s.nxt): s_._poT.pop(s.nxt, None)
             if s_._poT:
-                sv_ = (s.weeks, s.W); ti_out = None
+                sv_ = (s.weeks, s.W)
                 try:
                     s_._fullW = sv_[1]; med_ = {w: s.pos_median(w) for w in PWK_}; s.pos_median = lambda w, _o=s.pos_median: med_[w] if w in med_ else _o(w)      # one PAA per game: the week's medians come from every team that played, not just the bracket
                     inw_ = {w: s_._poT[w] for w in PWK_ if w in s_._poT}      # teams with a playoff game that week, live ones counted as they go
                     s.weeks = [w for w in PWK_ if w in inw_]; s.W = dict(sv_[1]); s.W.update({w: {r: d for r, d in sv_[1][w].items() if r in inw_[w]} for w in s.weeks})
                     for k_ in ("_mvpc",): s_.__dict__.pop(k_, None)
                     po_out = s_.records_data(_po=True)
-                    ti_ = s_.title_game()
-                    if ti_:          # the final on its own: games and plays only
-                        pT_ = s_._poT; s_._poT = {ti_[0]: {ti_[1], ti_[2]}}; s.weeks = [ti_[0]]; s.W = dict(sv_[1]); s.W[ti_[0]] = {r: d for r, d in sv_[1][ti_[0]].items() if r in (ti_[1], ti_[2])}
-                        s_.__dict__.pop("_mvpc", None)
-                        try: ti_out = s_.records_data(_po=True)
-                        finally: s_._poT = pT_
                 except Exception as ex_:
                     import traceback; traceback.print_exc(); print("playoff records skipped:", ex_); po_out = None
                 finally:
                     s.weeks, s.W = sv_; s_._fullW = None; s_.__dict__.pop("_mvpc", None); s.__dict__.pop("pos_median", None)
-                if ti_out:
-                    GK_ = re.compile(r"^(g_|t_|p_|m_(st|si)(best|worst)$)")
-                    for sc_ in out:
-                        A_ = ti_out.get(sc_) or {}; Y_ = {k: L for k, L in (A_.get(str(yr)) or {}).items() if GK_.search(k)}
-                        for k, L_ in EP_.items():
-                            if not GK_.search(k): continue
-                            xs = [e for e in L_ if e["e"][4] == ti_[0] and e["e"][1] in ti_[1:] and (sc_ == "L" or int(sc_) in e["rs"])]
-                            if xs: Y_[k] = [e["e"] for e in sorted(xs, key=lambda e: -e["v"])[:10]]
-                        if Y_: out[sc_]["ti"] = Y_; out[sc_]["ti" + str(yr)] = Y_
                 for sc_ in out:
                     ext_ = out[sc_].get("po") or {}
                     if po_out and sc_ in po_out:          # a playoff game is still a game: its single-game and single-play marks go in the main book too
@@ -10386,7 +10372,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   window.addEventListener('hashchange',function(){ setTimeout(addGameRecords,30); }); setTimeout(addGameRecords,80);
   // good, bad or neither, for the person holding it: a green or red edge on every held record, so a page full of records reads at a glance
   var RNEU=/^$/,
-      RBAD=/^(Worst|Fewest|Lowest score|Longest losing|Longest winless|Most losses|Most no-show|Most points against|Most points left|Most weekly low|Unluckiest|Biggest lead blown|Highest win chance lost|Earliest elimination|Costliest|Most points to miss|Best record to miss|Highest playoff odds to miss|Highest bye odds to miss|Least exciting)/;
+      RBAD=/^(Worst|Fewest(?! points against)|Largest missed|Lowest score|Longest losing|Longest winless|Most losses|Most no-show|Most points against|Most points left|Most weekly low|Unluckiest|Biggest lead blown|Highest win chance lost|Earliest elimination|Costliest|Most points to miss|Best record to miss|Highest playoff odds to miss|Highest bye odds to miss|Least exciting)/;
   function rtone(t,pl){ t=String(t||'');      // best is a high and worst is a low, for everyone
     if(/^(Best|Worst) (call to|start\/sit calls on)/.test(t)) return 'rc';      // a lineup call on a player is the manager's decision, not his play: its own group
     return RNEU.test(t)?'rn':RBAD.test(t)?'rb':'rg'; }
@@ -10972,7 +10958,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   var BOOK={team:[['Single game',[['g_high','Highest score'],['g_low','Lowest score'],['g_hiloss','Highest score in a loss'],['g_lowin','Lowest score in a win'],['g_comb','Most combined points'],['g_comblo','Fewest combined points'],['g_bentot','Most bench points'],['g_blow','Biggest blowout'],['g_close','Closest game'],['g_upset','Biggest upset'],['g_down','Biggest deficit overcome'],['g_blown','Biggest lead blown'],['g_improb','Lowest win chance overcome'],['g_choke','Highest win chance lost'],['g_excite','Most exciting game'],['g_dull','Least exciting game'],['g_flips','Most lead changes']]],
       ['Single play',[['t_ppts','Most points'],['t_wpa','Most win probability added'],['t_cpa','Most championship probability added']]],
       ['Season',[['s_pct','Best record'],['s_pctlo','Worst record'],['s_wins','Most wins'],['s_wstreak','Longest win streak'],['s_lstreak','Longest losing streak'],['s_unbeat','Longest perfect start'],['s_winless','Longest winless start'],['s_pf','Most points'],['s_pflow','Fewest points'],['s_pa','Most points against'],['s_palo','Fewest points against'],['s_ppg','Most points per game'],['s_ppglo','Fewest points per game'],['s_xw','Most xWins'],['s_clinch','Earliest playoff clinch'],['s_byecl','Earliest bye clinch'],['s_topcl','Earliest No. 1 seed clinch'],['s_elim','Earliest elimination'],['s_pfmiss','Most points to miss the playoffs'],['s_pfmake','Fewest points to make the playoffs'],['s_pctmiss','Best record to miss the playoffs'],['s_pctmake','Worst record to make the playoffs'],['s_pomiss','Highest playoff odds to miss the playoffs'],['s_pomake','Lowest playoff odds to make the playoffs'],['s_byemiss','Highest bye odds to miss a bye'],['s_byemake','Lowest bye odds to get a bye'],['s_lucky','Luckiest'],['s_unlucky','Unluckiest'],['s_bentot','Most bench points']],1],
-      ['All-time',[['c_s_pct','Best win %'],['c_s_pctlo','Worst win %'],['c_s_wins','Most wins'],['c_s_wstreak','Longest win streak'],['c_s_lstreak','Longest losing streak'],['c_s_unbeat','Longest perfect start'],['c_s_winless','Longest winless start'],['c_s_pf','Most points'],['c_s_ppg','Most points per game'],['c_s_pflow','Fewest points'],['c_s_pa','Most points against'],['c_s_palo','Fewest points against'],['c_s_xw','Most xWins'],['c_s_lucky','Luckiest'],['c_s_unlucky','Unluckiest'],['c_s_bentot','Most bench points']],1,1]],
+      ['All-time',[['c_s_pct','Best win %'],['c_s_pctlo','Worst win %'],['c_s_wins','Most wins'],['c_s_wstreak','Longest win streak'],['c_s_lstreak','Longest losing streak'],['c_s_unbeat','Longest perfect start'],['c_s_winless','Longest winless start'],['c_s_pf','Most points'],['c_s_ppg','Most points per game'],['c_s_ppglo','Fewest points per game'],['c_s_pflow','Fewest points'],['c_s_pa','Most points against'],['c_s_palo','Fewest points against'],['c_s_xw','Most xWins'],['c_s_lucky','Luckiest'],['c_s_unlucky','Unluckiest'],['c_s_bentot','Most bench points']],1,1]],
     player:[['Single game',[['p_start','Most points'],['p_startlo','Fewest points'],['p_pm','Best PAA'],['p_pmlo','Worst PAA'],['p_war1','Most WAR'],['p_war1lo','Fewest WAR'],['p_gwpa','Most win probability added'],['p_gcpa','Most championship probability added'],['p_gpoa','Most playoff probability added'],['p_bench','Most points on the bench'],['p_fa','Most points as a free agent'],['p_fawar','Most WAR as a free agent']]],
       ['Single play',[['p_ppts','Most points'],['p_wpa','Most win probability added'],['p_cpa','Most championship probability added']]],
       ['Season',[['py_pts','Most points'],['py_ptslo','Fewest points'],['py_ppg','Most points per game'],['py_ppglo','Fewest points per game'],['py_ptd','Most passing touchdowns'],['py_std','Most scrimmage touchdowns'],['py_pm','Best PAA'],['py_pmlo','Worst PAA'],['py_war','Most WAR'],['py_tmwar','Most WAR for one team'],['py_warlo','Fewest WAR'],['py_wpa','Most win probability added'],['py_cpa','Most championship probability added'],['py_poa','Most playoff probability added'],['py_gmvp','Most game MVPs'],['py_top','Most weeks as the #1 at his position'],['py_wins','Most wins'],['py_loss','Most losses'],['py_wpct','Best win %'],['py_wpctlo','Worst win %'],['py_wstreak','Longest win streak'],['py_lstreak','Longest losing streak'],['py_unbeat','Longest perfect start'],['py_winless','Longest winless start'],['py_abvstreak','Longest streak of above-average starts'],['py_gs','Most starts'],['py_ss','Best start/sit calls on a player'],['py_sslo','Worst start/sit calls on a player'],['py_ben','Most points on the bench'],['py_fa','Most points as a free agent'],['py_fawar','Most WAR as a free agent'],['py_benppg','Most points per game on the bench']]],
