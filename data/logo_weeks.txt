@@ -1,0 +1,171 @@
+# season|week|roster|logo file in data/logo_book|team name (what each team had at the week's first kickoff; written once, never changed)
+2026|1|1|Sammy_ff963819.png|Katz & Kriminal
+2026|1|2|Jesse_1c225bdc.png|JesseMej
+2026|1|3|Zack_5c7a7440.png|Wooh sheisty
+2026|1|4|Nick_30f581ec.png|Lamar-a-Lago Files
+2026|1|5|Ben_e0196a41.png|benbalshi
+2026|1|6|Jason_840e2ccc.png|Baby Back Gibbs
+2026|1|7|Harrison_1b3d5990.png|HC13
+2026|1|8|Beck_9f084730.png|Brew & Bussy
+2026|1|9|Hamish_91e4837e.png|Winners of Oz
+2026|1|10|Thomas_872549a8.png|Njigba's in Paris
+2026|2|1|Sammy_ff963819.png|Katz & Kriminal
+2026|2|2|Jesse_1c225bdc.png|JesseMej
+2026|2|3|Zack_5c7a7440.png|Wooh sheisty
+2026|2|4|Nick_30f581ec.png|Lamar-a-Lago Files
+2026|2|5|Ben_e0196a41.png|benbalshi
+2026|2|6|Jason_840e2ccc.png|Baby Back Gibbs
+2026|2|7|Harrison_1b3d5990.png|HC13
+2026|2|8|Beck_9f084730.png|Brew & Bussy
+2026|2|9|Hamish_91e4837e.png|Winners of Oz
+2026|2|10|Thomas_872549a8.png|Njigba's in Paris
+2026|3|1|Sammy_ff963819.png|Katz & Kriminal
+2026|3|2|Jesse_1c225bdc.png|JesseMej
+2026|3|3|Zack_5c7a7440.png|Wooh sheisty
+2026|3|4|Nick_30f581ec.png|Lamar-a-Lago Files
+2026|3|5|Ben_e0196a41.png|benbalshi
+2026|3|6|Jason_840e2ccc.png|Baby Back Gibbs
+2026|3|7|Harrison_1b3d5990.png|HC13
+2026|3|8|Beck_9f084730.png|Brew & Bussy
+2026|3|9|Hamish_91e4837e.png|Winners of Oz
+2026|3|10|Thomas_872549a8.png|Njigba's in Paris
+2026|4|1|Sammy_ff963819.png|Katz & Kriminal
+2026|4|2|Jesse_1c225bdc.png|JesseMej
+2026|4|3|Zack_5c7a7440.png|Wooh sheisty
+2026|4|4|Nick_30f581ec.png|Lamar-a-Lago Files
+2026|4|5|Ben_e0196a41.png|benbalshi
+2026|4|6|Jason_840e2ccc.png|Baby Back Gibbs
+2026|4|7|Harrison_1b3d5990.png|HC13
+2026|4|8|Beck_9f084730.png|Brew & Bussy
+2026|4|9|Hamish_91e4837e.png|Winners of Oz
+2026|4|10|Thomas_872549a8.png|Njigba's in Paris
+2026|5|1|Sammy_ff963819.png|Katz & Kriminal
+2026|5|2|Jesse_1c225bdc.png|JesseMej
+2026|5|3|Zack_5c7a7440.png|Wooh sheisty
+2026|5|4|Nick_30f581ec.png|Lamar-a-Lago Files
+2026|5|5|Ben_e0196a41.png|benbalshi
+2026|5|6|Jason_840e2ccc.png|Baby Back Gibbs
+2026|5|7|Harrison_1b3d5990.png|HC13
+2026|5|8|Beck_9f084730.png|Brew & Bussy
+2026|5|9|Hamish_91e4837e.png|Winners of Oz
+2026|5|10|Thomas_872549a8.png|Njigba's in Paris
+2026|6|1|Sammy_ff963819.png|Katz & Kriminal
+2026|6|2|Jesse_1c225bdc.png|JesseMej
+2026|6|3|Zack_5c7a7440.png|Wooh sheisty
+2026|6|4|Nick_30f581ec.png|Lamar-a-Lago Files
+2026|6|5|Ben_e0196a41.png|benbalshi
+2026|6|6|Jason_840e2ccc.png|Baby Back Gibbs
+2026|6|7|Harrison_1b3d5990.png|HC13
+2026|6|8|Beck_9f084730.png|Brew & Bussy
+2026|6|9|Hamish_91e4837e.png|Winners of Oz
+2026|6|10|Thomas_872549a8.png|Njigba's in Paris
+2026|7|1|Sammy_ff963819.png|Katz & Kriminal
+2026|7|2|Jesse_1c225bdc.png|JesseMej
+2026|7|3|Zack_5c7a7440.png|Wooh sheisty
+2026|7|4|Nick_30f581ec.png|Lamar-a-Lago Files
+2026|7|5|Ben_e0196a41.png|benbalshi
+2026|7|6|Jason_840e2ccc.png|Baby Back Gibbs
+2026|7|7|Harrison_1b3d5990.png|HC13
+2026|7|8|Beck_9f084730.png|Brew & Bussy
+2026|7|9|Hamish_91e4837e.png|Winners of Oz
+2026|7|10|Thomas_872549a8.png|Njigba's in Paris
+2026|8|1|Sammy_ff963819.png|Katz & Kriminal
+2026|8|2|Jesse_1c225bdc.png|JesseMej
+2026|8|3|Zack_5c7a7440.png|Wooh sheisty
+2026|8|4|Nick_30f581ec.png|Lamar-a-Lago Files
+2026|8|5|Ben_e0196a41.png|benbalshi
+2026|8|6|Jason_840e2ccc.png|Baby Back Gibbs
+2026|8|7|Harrison_1b3d5990.png|HC13
+2026|8|8|Beck_9f084730.png|Brew & Bussy
+2026|8|9|Hamish_91e4837e.png|Winners of Oz
+2026|8|10|Thomas_872549a8.png|Njigba's in Paris
+2026|9|1|Sammy_ff963819.png|Katz & Kriminal
+2026|9|2|Jesse_1c225bdc.png|JesseMej
+2026|9|3|Zack_5c7a7440.png|Wooh sheisty
+2026|9|4|Nick_30f581ec.png|Lamar-a-Lago Files
+2026|9|5|Ben_e0196a41.png|benbalshi
+2026|9|6|Jason_840e2ccc.png|Baby Back Gibbs
+2026|9|7|Harrison_1b3d5990.png|HC13
+2026|9|8|Beck_9f084730.png|Brew & Bussy
+2026|9|9|Hamish_91e4837e.png|Winners of Oz
+2026|9|10|Thomas_872549a8.png|Njigba's in Paris
+2026|10|1|Sammy_ff963819.png|Katz & Kriminal
+2026|10|2|Jesse_1c225bdc.png|JesseMej
+2026|10|3|Zack_5c7a7440.png|Wooh sheisty
+2026|10|4|Nick_30f581ec.png|Lamar-a-Lago Files
+2026|10|5|Ben_e0196a41.png|benbalshi
+2026|10|6|Jason_840e2ccc.png|Baby Back Gibbs
+2026|10|7|Harrison_1b3d5990.png|HC13
+2026|10|8|Beck_9f084730.png|Brew & Bussy
+2026|10|9|Hamish_91e4837e.png|Winners of Oz
+2026|10|10|Thomas_872549a8.png|Njigba's in Paris
+2026|11|1|Sammy_ff963819.png|Katz & Kriminal
+2026|11|2|Jesse_1c225bdc.png|JesseMej
+2026|11|3|Zack_5c7a7440.png|Wooh sheisty
+2026|11|4|Nick_30f581ec.png|Lamar-a-Lago Files
+2026|11|5|Ben_e0196a41.png|benbalshi
+2026|11|6|Jason_840e2ccc.png|Baby Back Gibbs
+2026|11|7|Harrison_1b3d5990.png|HC13
+2026|11|8|Beck_9f084730.png|Brew & Bussy
+2026|11|9|Hamish_91e4837e.png|Winners of Oz
+2026|11|10|Thomas_1c4dada9.png|Chase That Bag
+2026|12|1|Sammy_ff963819.png|Katz & Kriminal
+2026|12|2|Jesse_1c225bdc.png|JesseMej
+2026|12|3|Zack_5c7a7440.png|Wooh sheisty
+2026|12|4|Nick_30f581ec.png|Lamar-a-Lago Files
+2026|12|5|Ben_e0196a41.png|benbalshi
+2026|12|6|Jason_840e2ccc.png|Baby Back Gibbs
+2026|12|7|Harrison_1b3d5990.png|HC13
+2026|12|8|Beck_9f084730.png|Brew & Bussy
+2026|12|9|Hamish_cc6092e9.png|Winners of Oz
+2026|12|10|Thomas_1c4dada9.png|Chase That Bag
+2026|13|1|Sammy_ff963819.png|Katz & Kriminal
+2026|13|2|Jesse_1c225bdc.png|JesseMej
+2026|13|3|Zack_5c7a7440.png|Wooh sheisty
+2026|13|4|Nick_30f581ec.png|Lamar-a-Lago Files
+2026|13|5|Ben_e0196a41.png|benbalshi
+2026|13|6|Jason_840e2ccc.png|Baby Back Gibbs
+2026|13|7|Harrison_1b3d5990.png|HC13
+2026|13|8|Beck_9f084730.png|Brew & Bussy
+2026|13|9|Hamish_cc6092e9.png|Winners of Oz
+2026|13|10|Thomas_1c4dada9.png|Chase That Bag
+2026|14|1|Sammy_ff963819.png|Katz & Kriminal
+2026|14|2|Jesse_1c225bdc.png|JesseMej
+2026|14|3|Zack_5c7a7440.png|Wooh sheisty
+2026|14|4|Nick_30f581ec.png|Lamar-a-Lago Files
+2026|14|5|Ben_e0196a41.png|benbalshi
+2026|14|6|Jason_840e2ccc.png|Baby Back Gibbs
+2026|14|7|Harrison_1b3d5990.png|HC13
+2026|14|8|Beck_9f084730.png|Brew & Bussy
+2026|14|9|Hamish_cc6092e9.png|Winners of Oz
+2026|14|10|Thomas_1c4dada9.png|Chase That Bag
+2026|15|1|Sammy_ff963819.png|Katz & Kriminal
+2026|15|2|Jesse_1c225bdc.png|JesseMej
+2026|15|3|Zack_5c7a7440.png|Wooh sheisty
+2026|15|4|Nick_30f581ec.png|Lamar-a-Lago Files
+2026|15|5|Ben_e0196a41.png|benbalshi
+2026|15|6|Jason_840e2ccc.png|Baby Back Gibbs
+2026|15|7|Harrison_1b3d5990.png|HC13
+2026|15|8|Beck_9f084730.png|Brew & Bussy
+2026|15|9|Hamish_cc6092e9.png|Winners of Oz
+2026|15|10|Thomas_1c4dada9.png|Chase That Bag
+2026|16|1|Sammy_ff963819.png|Katz & Kriminal
+2026|16|2|Jesse_1c225bdc.png|JesseMej
+2026|16|3|Zack_5c7a7440.png|Wooh sheisty
+2026|16|4|Nick_30f581ec.png|Lamar-a-Lago Files
+2026|16|5|Ben_e0196a41.png|benbalshi
+2026|16|6|Jason_840e2ccc.png|Baby Back Gibbs
+2026|16|7|Harrison_1b3d5990.png|HC13
+2026|16|8|Beck_9f084730.png|Brew & Bussy
+2026|16|9|Hamish_cc6092e9.png|Winners of Oz
+2026|16|10|Thomas_1c4dada9.png|Chase That Bag
+2026|17|1|Sammy_ff963819.png|Katz & Kriminal
+2026|17|2|Jesse_1c225bdc.png|JesseMej
+2026|17|3|Zack_5c7a7440.png|Wooh sheisty
+2026|17|4|Nick_30f581ec.png|Lamar-a-Lago Files
+2026|17|5|Ben_e0196a41.png|benbalshi
+2026|17|6|Jason_840e2ccc.png|Baby Back Gibbs
+2026|17|7|Harrison_1b3d5990.png|HC13
+2026|17|8|Beck_9f084730.png|Brew & Bussy
+2026|17|9|Hamish_cc6092e9.png|Winners of Oz
+2026|17|10|Thomas_1c4dada9.png|Chase That Bag

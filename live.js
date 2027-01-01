@@ -157,7 +157,7 @@
         q=q.replace(w.toLowerCase(),n.toLowerCase()); if(was&&q.indexOf(was[1].toLowerCase()+' ')===0) q=q.slice(was[1].length+1); r.setAttribute('data-q',(now?now[1].toLowerCase()+' ':'')+q); }); });
     if(ch.length){ var s=document.querySelector('.pg[data-p="players"] .psearch'); if(s&&window.pfilter) pfilter(s.closest('section')); var m=/^#?\/player\/([^\/]+)/.exec(location.hash), id=m?m[1]:(window.PSR_||{})[location.pathname.split('/')[1]], el=document.querySelector('#pv .sub.curl'); if(el&&id&&PD[id]&&ch.some(function(x){ return x[0]===id; })&&window.curT) el.outerHTML=curT(PD[id]); } }
   // a team page's roster table: who joined, who left
-  function rosterT(pg,r){ var tb=pg.querySelector('.tview[data-cur] table.rost'); if(window.SOVR||!tb||tb._rv===rv||!RO||!RO.pl[r]) return; tb._rv=rv; var cur={}, seen={}, ch=false, nx=D.last+1; RO.pl[r].forEach(function(i){ cur[i]=1; });
+  function rosterT(pg,r){ var tb=pg.querySelector('.tview[data-cur] table.rost'); if(window.SOVR||(window.ENDW||{})[r]||!tb||tb._rv===rv||!RO||!RO.pl[r]) return; tb._rv=rv; var cur={}, seen={}, ch=false, nx=D.last+1; RO.pl[r].forEach(function(i){ cur[i]=1; });
     [].slice.call(tb.tBodies[0].rows).forEach(function(tr){ var a=tr.querySelector('td.pl a.pn'), m=a&&/\/player\/([^\/]+)|^\/([\w.-]+)$/.exec(a.getAttribute('href')||''), i=m&&(m[1]||(window.PSR_||{})[m[2]]); if(!i) return; seen[i]=1; var gone=tr.classList.contains('gone'), st=tr.querySelector('.stn'); if(!!cur[i]===!gone) return; ch=true;
       if(gone){ tr.classList.remove('gone'); a.outerHTML='<b>'+a.outerHTML+'</b>'; if(st) st.insertAdjacentHTML('beforeend','<span><i>Wk </i>'+nx+'-now</span>'); }
       else if(tr.getAttribute('data-stint')==='99') tr.remove();

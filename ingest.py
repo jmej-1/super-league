@@ -527,5 +527,8 @@ if os.path.exists(os.path.join(avd, "urls.txt")) and os.path.exists(f"{D}/league
         im.save(cur); known[user] = url; changed.append(m_)
     open(f"{D}/logo_urls.txt", "w").write("".join(f"{k}|{v}\n" for k, v in sorted(known.items())))
     if changed: print("new logos:", changed)
+try:          # every week that has started keeps its logo and team name for good
+    import logos; logos.lock(D)
+except Exception as ex_: print("logo book skipped:", ex_)
 
 print("ingested:", {"stats": wk(r"stats_(\d+)\.json"), "proj": wk(r"proj_(\d+)\.json"), "matchups": mw, "tx": tw, "rosters": "rosters.json" in files, "players": "players.json" in files, "kicker_distance": kbonus})

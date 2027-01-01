@@ -59,13 +59,16 @@ class Cards:
                 ts, r, fn = l.rstrip("\n").split("|")[:3]
                 s.hist.append((datetime.datetime.strptime(ts, "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc), int(r), fn))
         s.hist.sort()
+        import logos; s.book = logos.book(data_dir)
         s._lc = {}
         s.n = 0
 
     # ---------- pieces
     def logo(s, r, w=None, size=200):
         f = os.path.join(s.D, "logos", f"{s.S.s.M[r]}.png")
-        if w is not None:
+        b = s.book.get((int(s.S.yr), int(w), r)) if w is not None else None
+        if b: f = os.path.join(s.D, "logo_book", b[0])          # the week's own logo, for good
+        elif w is not None:
             at = s.S.wk_start(w)
             if at is not None:
                 if at.tzinfo is None: at = at.replace(tzinfo=datetime.timezone.utc)
