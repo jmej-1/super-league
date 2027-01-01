@@ -294,7 +294,7 @@ a.gm:hover{background:var(--paper)}
 .gm.fut .row .s{font-weight:600;color:var(--mute)}
 .wkbar{display:flex;align-items:center;gap:10px;margin-bottom:22px}
 .wstep{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);font:800 26px/1 var(--disp);color:var(--ink);cursor:pointer}
-.wstep:hover{border-color:var(--ink)} .wstep:disabled{opacity:.35;cursor:default}
+.wstep:hover{border-color:var(--ink)} .stctl{display:flex;align-items:center;gap:8px;margin:0 0 16px}.stctl .stsel{appearance:none;-webkit-appearance:none;font:700 15px/1 var(--body);color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235D6576' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 13px center;border:1px solid var(--rule);border-radius:999px;padding:12px 34px 12px 16px;min-width:0;text-overflow:ellipsis}.stctl .wstep{width:38px;height:38px;font-size:22px}@media(max-width:560px){.sstab td,.sstab th{padding-left:4px!important;padding-right:4px!important}}.wnc svg{display:block;width:100%;height:auto}.wnc .wl{cursor:pointer}.sthist .lastcut td{border-bottom:2px solid var(--turf)}@media(max-width:560px){.sthist .hm_{display:none}.stand .sthist td{padding-right:5px}} .wstep:disabled{opacity:.35;cursor:default}
 .wstep{flex:0 0 auto}
 @media (max-width:600px){.wkbar{gap:6px}.wkbar .wsel{flex:1;min-width:0;font-size:20px;padding:9px 36px 9px 14px}.wstep{width:38px;height:38px}}
 .wsel{appearance:none;-webkit-appearance:none;font:800 26px/1 var(--disp);color:var(--ink);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23141A17' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--rule);border-radius:999px;padding:9px 44px 9px 18px;cursor:pointer}
@@ -1479,6 +1479,35 @@ class Site:
                     s_._lh.append((datetime.datetime.strptime(ts, "%Y-%m-%dT%H:%MZ"), int(rr), s_.logo_pic(int(rr), os.path.join(os.path.dirname(s_.logo_dir), "logos_old", fn))))
             s_._lh.sort()
         return s_._lh
+    def season_book(s_):
+        """Every finished game of every season, the odds after each week, and how each season ended: what the standings of any past week are built from.
+        data/season_book.txt keeps it for good: this season's lines are rewritten on every update, earlier seasons are never touched."""
+        if hasattr(s_, "_sbk"): return s_._sbk
+        s = s_.s; yr = int(s_.yr); RS = s.L.get("regular_season_weeks", 14); f = os.path.join(os.path.dirname(s_.logo_dir), "season_book.txt"); old = []
+        if os.path.exists(f): old = [l.rstrip("\n").split("|") for l in open(f) if l.strip() and l[0] != "#"]
+        old = [x for x in old if int(x[1]) != yr]; new = [["S", str(yr), str(RS)]]
+        for w in s_.wk_done():
+            for a, b in s.G[w]["pairs"]:
+                if a is None or b is None: continue
+                k = "r" if w <= RS else "p" if {a, b} <= s_.po_teams(w) else "c"
+                new.append(["G", str(yr), str(w), str(a), str(b), f'{s.G[w]["scores"][a]:.2f}', f'{s.G[w]["scores"][b]:.2f}', k])
+        O_ = {}
+        for lab, _ts, d in getattr(s, "ohist", None) or []:
+            if re.fullmatch(r"W\d+", lab) and int(lab[1:]) in s_.wk_done(): O_[int(lab[1:])] = d
+        for w, d in sorted(O_.items()): new += [["O", str(yr), str(w), str(r)] + [f"{d[r][k]:.4f}" for k in range(3)] for r in sorted(d)]
+        if s.last >= RS:
+            for r in s.R: pp = s_.post_path(r) or {}; new.append(["F", str(yr), str(r), str(s_.stand.index(r) + 1), str(pp.get("finish") or 0)])
+        try:
+            with open(f, "w") as o: o.write("# S|season|regular season weeks; G|season|week|team a|team b|points a|points b|r, p (playoffs) or c (consolation); O|season|week|team|playoff, bye and title odds after that week; F|season|team|seed|final place (0: not decided)\n" + "".join("|".join(x) + "\n" for x in sorted(old, key=lambda x: int(x[1])) + new))
+        except OSError: pass
+        B = {}
+        for x in old + new:
+            Y = B.setdefault(x[1], dict(rs=14, g=[], o={}, f={}))
+            if x[0] == "S": Y["rs"] = int(x[2])
+            elif x[0] == "G": Y["g"].append([int(x[2]), int(x[3]), int(x[4]), float(x[5]), float(x[6]), x[7]])
+            elif x[0] == "O": Y["o"].setdefault(x[2], {})[x[3]] = [float(v) for v in x[4:7]]
+            elif x[0] == "F": Y["f"][x[2]] = [int(x[3]), int(x[4])]
+        s_._sbk = B; return B
     def end_wk(s_, r):
         """The week of team r's last game, once it has been played and no other is coming: its season is over and its roster is final. None while it still has a game to play."""
         s = s_.s; BR = getattr(s, "bracket", {}) or {}; sd = getattr(s, "sched", None) or {}
@@ -5535,7 +5564,7 @@ class Site:
         if not _po:          # the last word on what a record is, for every page that shows one
             # playoff odds and clinching are settled before the playoffs start, so there's no playoff record for them
             NPO_ = re.compile(r"^p[yc]?_g?poa(_|$)|^(c_)?s_(clinch|byecl|topcl|elim|pfmiss|pfmake|pctmiss|pctmake|pomiss|pomake|byemiss|byemake)$")
-            # and nobody holds a "most" or a "best" with zero of it. A low, a closest or a least can be zero
+            # a list that fits everyone shows everyone, zeros included; a longer one stops where the zeros start, and nobody leads a "most" with none of it
             LOW_ = re.compile(r"lo(_|$)|^g_(low|lowin|close|dull|improb)$|pflow$|^(c_)?s_(pa|pomake|byemake|pctmake)$")
             def zero_(e):
                 m_ = re.fullmatch(r"[+-]?([\d,]*\.?\d+)%?", str(e[0]).replace("\u2212", "-"))
@@ -5544,7 +5573,7 @@ class Site:
             for sc_ in out:
                 for per_, X_ in list(out[sc_].items()):
                     if not isinstance(X_, dict): continue
-                    Z_ = {k: (L if LOW_.search(k) or VAL_.search(k) else [e for e in L if not zero_(e)]) for k, L in X_.items() if not (per_.startswith("po") and NPO_.search(k))}
+                    Z_ = {k: (L if LOW_.search(k) or VAL_.search(k) or (len(L) <= 10 and not zero_(L[0])) else [e for e in L if not zero_(e)]) for k, L in X_.items() if not (per_.startswith("po") and NPO_.search(k))}
                     out[sc_][per_] = {k: L for k, L in Z_.items() if L}
         return out
 
@@ -5586,7 +5615,7 @@ class Site:
         F["standings"] = ((f'<p class="zcap">{"Final standings" if s_.over else "Regular season, final"}. Overall counts every game.</p>' if PST_ else "") + f'<div class="zkey">{"" if s_.over else '<span class="zk zb">Bye</span><span class="zk zp">Playoffs</span>'}<span class="clkey"><span><span class="clz cly">y</span>{"had the bye" if PST_ else "clinched a bye"}</span><span><span class="clz clx">x</span>{"made the playoffs" if PST_ else "clinched the playoffs"}</span><span><span class="clz cle">e</span>{"missed the playoffs" if PST_ else "eliminated"}</span></span></div>' + ('' if s_.over else '<div class="rtog chips stog" role="group" aria-label="Standings view"><button type="button" data-v="odds" aria-pressed="true">Odds</button><button type="button" data-v="points" aria-pressed="false">Points</button></div>') + f''
                           f'<div class="scroll"><table class="stand" data-v="{"points" if s_.over else "odds"}"><thead><tr><th></th><th>Team</th><th class="c">{'<span class="lgl">Regular season</span><span class="sml">Reg</span>' if PST_ else "Record"}</th>{'<th class="c">Overall</th>' if PST_ else ""}<th class="r cp">PF</th><th class="r cp">PA</th>' + ('' if s_.over else '<th class="r cp">xWins</th><th class="r cp">Luck</th>') +
                           f'' + ('' if s_.over else f'<th class="co{cs_}">Playoffs</th><th class="co{cs_}">Bye</th><th class="co">Title</th>') + f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
-                          '')
+                          '') + '<p class="more"><a class="go" href="past-standings.html">Past and all-time standings</a></p>'
         # luck over every game, with the parts: the standings above stay regular season, this is the whole record
         lka_ = {r: s_.Wa[r] - s_.xwa[r] for r in s.R}; post_ = any(s_.pxg[r] for r in s.R)
         lrows_ = "".join(f'<tr><td class="rk">{k}</td><td>{s_.tl(r, pre)}</td><td class="c">{s_.rec_all(r)[0]}</td><td class="r">{s_.xwa[r]:.1f}</td>'
@@ -6007,6 +6036,9 @@ class Site:
                                    + s_.clinch_html(pre) + s_.stakes_html(pre) + seedsec + tracker +
                                    f'<section id="power"><h2>Power rankings</h2><p class="intro">Who\'s best right now, regardless of record: points a week compared with an average team, weighted toward how each roster projects from here.</p>{F["power"]}</section>'
                                    f'</main>{s_.footer(pre)}', pre, "standings")
+        # the standings after any week of any season, and all-time, with everyone's wins over time
+        P["past-standings.html"] = page("Past standings, Super League", s_.head("Past standings", "Any week, any season, all-time") + '<main class="wrap"><section><div class="stctl"></div><div class="sthist"></div></section>'
+                                        '<section id="wins"><h2>Wins over time <small>every game</small></h2><div class="wnc"></div></section>' + f'</main>{s_.footer(pre)}', pre, "standings")
         # playoffs: only the postseason. The bracket (projected until the field is set) and each team's chances round by round
         P["playoffs.html"] = page(f"Playoffs, Super League {yr}", s_.head("Playoffs", f"Weeks {pw0}-{pw0 + 2}") +
             (f'<main class="wrap"><section><h2>Bracket</h2>{s_.bracket_full(pre)}</section>' if set_ else f'<main class="wrap"><section><h2>Projected bracket</h2><div class="zkey"><span>Each seed goes to the team most likely to finish there. Top {B_} get a bye, top {P_} make it</span></div>{bracket}</section>') +
@@ -9832,7 +9864,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
   function wkUrl(pg,w){ if(pg&&/^schedule/.test(pg.getAttribute('data-p')||'')) history.replaceState(null,'','/week'+w); }
   document.addEventListener('change',function(e){ if(e.target.classList&&e.target.classList.contains('wsel')){ var pg=e.target.closest('.pg'); setWeek(pg,e.target.value); wkUrl(pg,e.target.value); } });
   document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('.wstep'); if(!b) return;
+    var b=e.target.closest&&e.target.closest('.wstep:not(.stp)'); if(!b) return;
     var pg=b.closest('.pg'), sel=pg.querySelector('.wsel'), i=sel.selectedIndex+parseInt(b.getAttribute('data-d'),10);
     if(i>=0&&i<sel.options.length){ setWeek(pg, sel.options[i].value); wkUrl(pg, sel.options[i].value); }
   });
@@ -10714,7 +10746,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     sec.appendChild(det); sec.classList.add('wsec1');
   }
   function wikiPage(pg){          // standings and team pages in the encyclopedia layout: a fact box up top, every section a drop-down
-    var OPEN=/^(Every manager|Seasons|By season|Odds tracker|Playoffs|Weekly scores|Schedule|20\d\d roster|20\d\d draft|Head to head|Records held|Trades|Awards)/;
+    var OPEN=/^(Every manager|Seasons|By season|Odds tracker|Wins over time|Playoffs|Weekly scores|Schedule|20\d\d roster|20\d\d draft|Head to head|Records held|Trades|Awards)/;
     if(pg.getAttribute('data-p')==='standings'||pg.getAttribute('data-p')==='teams'){
       var m=pg.querySelector('main'); [].forEach.call(m.children,function(sec){ if(sec.tagName==='SECTION') wddOf(sec,OPEN.test((sec.firstElementChild||{}).textContent||'')); });
       return; }
@@ -11288,9 +11320,62 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     window.ohInit=function(r){ if(st.k===2) [].forEach.call(r.querySelectorAll('.ohk'),function(g_){ var t2=g_.querySelector('button[data-k="2"]'); if(t2) g_.insertBefore(t2,g_.firstChild); [].forEach.call(g_.querySelectorAll('button'),function(x){ var k=x.getAttribute('data-k'); x.setAttribute('aria-pressed',(st.po?k==='po':k===String(st.k))?'true':'false'); }); }); [].forEach.call(r.querySelectorAll('.ohc'),function(c){ draw(c.closest('section')); }); };
   })();
 
+  (function(){   // the standings as they stood after any week of any season, or all-time; and everyone's wins over time
+    var CL=['#0B1F44','#C9A227','#1E7B4A','#B03A2E','#3A6EA5','#8E44AD','#E67E22','#16A085','#7F8C8D','#D35480'], S0={y:'',w:''}, W0={y:'',iso:{}};
+    var yrs=function(){ return Object.keys(SDH).sort(); }, wks=function(y){ var o={}; SDH[y].g.forEach(function(g){ o[g[0]]=1; }); return Object.keys(o).map(Number).sort(function(a,b){ return a-b; }); };
+    var wn=function(y,w){ var k=w-SDH[y].rs; return k>0?['','Wild Card','Semifinals','Championship'][k]||'Week '+w:'Week '+w; };
+    // everyone's totals: season y through week w, or every season through that point
+    function tot(y,w,all){ var T={}; Object.keys(TM).forEach(function(r){ T[r]={r:+r,w:0,l:0,t:0,W:0,L:0,D:0,pf:0,pa:0,PF:0,PA:0}; });
+      yrs().forEach(function(q){ if(all?+q>+y:q!==y) return; SDH[q].g.forEach(function(g){ if(q===y&&g[0]>w) return; [[g[1],g[3],g[4]],[g[2],g[4],g[3]]].forEach(function(x){ var o=T[x[0]]; if(!o) return; var k=x[1]>x[2]?'w':x[1]<x[2]?'l':'t';
+        o[{w:'W',l:'L',t:'D'}[k]]++; o.PF+=x[1]; o.PA+=x[2]; if(g[5]==='r'){ o[k]++; o.pf+=x[1]; o.pa+=x[2]; } }); }); }); return T; }
+    var pc=function(w,l,t){ var n=w+l+t; return n?(w+t/2)/n:0; }, rec=function(w,l,t){ return w+'-'+l+(t?'-'+t:''); };
+    function order(y,w,all){ var T=tot(y,w,all), R=Object.keys(T).map(function(r){ return T[r]; }), F=SDH[y].f||{}, L=wks(y);
+      if(all) return R.filter(function(o){ return o.W+o.L+o.D; }).sort(function(a,b){ return pc(b.W,b.L,b.D)-pc(a.W,a.L,a.D)||b.PF-a.PF; });
+      if(w>SDH[y].rs&&Object.keys(F).length){ var fin=w===L[L.length-1]&&Object.keys(F).every(function(r){ return F[r][1]; })?1:0; return R.filter(function(o){ return F[o.r]; }).sort(function(a,b){ return F[a.r][fin]-F[b.r][fin]; }); }
+      return R.filter(function(o){ return o.W+o.L+o.D; }).sort(function(a,b){ return pc(b.w,b.l,b.t)-pc(a.w,a.l,a.t)||b.pf-a.pf; }); }
+    function table(y,w,all){ var R=order(y,w,all), L=wks(y), k=L.indexOf(w), post=w>SDH[y].rs, pv={}, O=(SDH[y].o||{})[w], od=!all&&O&&(!post||!Object.keys(SDH[y].f||{}).every(function(r){ return SDH[y].f[r][1]; }));
+      if(k>0&&!(post&&!all)) order(y,L[k-1],all).forEach(function(o,j){ pv[o.r]=j+1; });
+      var p=function(v){ return v>=.9995?'100%':v<=0?'0%':v<.01?'<1%':Math.round(v*100)+'%'; }, h=function(t,c){ return '<th class="'+(c||'r')+'">'+t+'</th>'; };
+      return '<div class="scroll"><table class="stand"><thead><tr><th></th><th>Team</th>'+(all?h('Record','c')+h('Win %')+h('PF')+h('PA','r hm_'):(post?h('Reg','c')+h('Overall','c'):h('Record','c'))+h('PF')+h('PA',od?'r hm_':'r')+(od?(post?'':h('Playoffs'))+h('Title'):''))+'</tr></thead><tbody>'
+        +R.map(function(o,j){ var n=tmAt(o.r,w,y), d=pv[o.r]?pv[o.r]-(j+1):0, q=od&&O[o.r]||null;
+          return '<tr'+(!all&&j===5?' class="lastcut"':'')+'><td class="rk">'+(j+1)+'<span class="mv">'+(d>0?'<span class="mvu">&#9650;'+d+'</span>':d<0?'<span class="mvd">&#9660;'+(-d)+'</span>':'')+'</span></td><td><a class="tl" href="#/team/'+TM[o.r][1]+'/'+y+'"><i class="im lg '+n[1]+'"></i><span><b>'+esc(all?TM[o.r][0]:n[0])+'</b><small>'+esc(TM[o.r][1])+'</small></span></a></td>'
+            +(all?'<td class="c big">'+rec(o.W,o.L,o.D)+'</td><td class="r">'+(pc(o.W,o.L,o.D)*100).toFixed(1)+'%</td><td class="r">'+o.PF.toFixed(1)+'</td><td class="r hm_">'+o.PA.toFixed(1)+'</td>'
+              :(post?'<td class="c">'+rec(o.w,o.l,o.t)+'</td><td class="c big">'+rec(o.W,o.L,o.D)+'</td>':'<td class="c big">'+rec(o.w,o.l,o.t)+'</td>')+'<td class="r">'+o.pf.toFixed(1)+'</td><td class="'+(od?'r hm_':'r')+'">'+o.pa.toFixed(1)+'</td>'+(od?(post?'':'<td class="r">'+(q?p(q[0]):'-')+'</td>')+'<td class="r">'+(q?p(q[2]):'-')+'</td>':''))+'</tr>'; }).join('')+'</tbody></table></div>'; }
+    function draw(pg,push){ var c=pg.querySelector('.stctl'), H=pg.querySelector('.sthist'); if(!c||!H) return; var Y=yrs(), cy=String(YR), all=S0.y==='all', opt=[];
+      if(!Y.length){ c.hidden=true; return; } if(!S0.y) S0.y=cy;
+      (all?Y.slice().reverse():[S0.y]).forEach(function(y){ if(!SDH[y]) return; wks(y).reverse().forEach(function(w){ opt.push([y+'-'+w,(all&&Y.length>1?y+', ':'')+(w>SDH[y].rs?wn(y,w):'Week '+w)]); }); });
+      if(!opt.some(function(o){ return o[0]===S0.w; })) S0.w=opt.length?opt[0][0]:'';
+      var ix=opt.map(function(o){ return o[0]; }).indexOf(S0.w);
+      c.innerHTML='<select class="stsel sts" aria-label="Season">'+Y.slice().reverse().map(function(y){ return '<option value="'+y+'"'+(S0.y===y?' selected':'')+'>'+y+'</option>'; }).join('')+'<option value="all"'+(all?' selected':'')+'>All-time</option></select><button type="button" class="wstep stp" data-d="1" aria-label="Earlier"'+(ix>=opt.length-1?' disabled':'')+'>&lsaquo;</button><select class="stsel stw" aria-label="Week">'+opt.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===S0.w?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select><button type="button" class="wstep stp" data-d="-1" aria-label="Later"'+(ix<=0?' disabled':'')+'>&rsaquo;</button>';
+      if(S0.w){ var z=S0.w.split('-'); H.innerHTML='<p class="zcap">'+(all?'All-time, every game, through ':'After ')+(+z[1]>SDH[z[0]].rs?'the '+wn(z[0],+z[1]).replace('Semi','semi').replace('Champ','champ'):wn(z[0],+z[1]))+', '+z[0]+'</p>'+table(z[0],+z[1],all); if(window.fixLinks) fixLinks(H); }
+      if(push&&/^\/past-standings/.test(location.pathname)){ var q=(S0.y!==cy?'season='+S0.y:'')+(S0.w?(S0.y!==cy?'&':'')+'week='+(all?S0.w:S0.w.split('-')[1]):''); history.replaceState(null,'','/past-standings'+(q?'?'+q:'')); } }
+    function wins(pg){ var box=pg.querySelector('.wnc'); if(!box||typeof SDH==='undefined') return; var Y=yrs(); if(!Y.length){ box.closest('section').hidden=true; return; } if(!W0.y) W0.y=String(YR); if(W0.y!=='all'&&!SDH[W0.y]) W0.y=Y[Y.length-1];
+      var all=W0.y==='all', P=[]; (all?Y:[W0.y]).forEach(function(y){ wks(y).forEach(function(w){ P.push([y,w]); }); });
+      var R=Object.keys(TM), V={}, c={}; R.forEach(function(r){ V[r]=[0]; c[r]=0; });
+      P.forEach(function(p){ SDH[p[0]].g.forEach(function(g){ if(g[0]!==p[1]) return; var a=g[3]>g[4]?1:g[3]<g[4]?0:.5; c[g[1]]+=a; c[g[2]]+=1-a; }); R.forEach(function(r){ V[r].push(c[r]); }); });
+      var n=P.length, sm=window.innerWidth<600, Wd=sm?400:760, Hd=sm?400:380, L=24, Rm=sm?104:130, T=14, B=26, mx=Math.max.apply(null,R.map(function(r){ return c[r]; }).concat([1])), X=function(k){ return L+k/Math.max(1,n)*(Wd-L-Rm); }, Yp=function(v){ return Hd-B-v/mx*(Hd-T-B); };
+      var iso=Object.keys(W0.iso).length, h='', st=mx>12?Math.ceil(mx/6):2, v, k;
+      for(v=0;v<=mx;v+=st) h+='<line x1="'+L+'" x2="'+(Wd-Rm)+'" y1="'+Yp(v).toFixed(1)+'" y2="'+Yp(v).toFixed(1)+'" stroke="#E3E7EE"/><text x="'+(L-7)+'" y="'+(Yp(v)+4).toFixed(1)+'" text-anchor="end" font-size="12" fill="var(--mute)">'+v+'</text>';
+      var ev=Math.max(1,Math.ceil(n/(sm?6:10))); for(k=0;k<n;k++){ var ny=all&&Y.length>1&&(k===0||P[k][0]!==P[k-1][0]); if(all&&Y.length>1?ny:(k+1)%ev===0) h+='<text x="'+X(k+1).toFixed(1)+'" y="'+(Hd-7)+'" text-anchor="middle" font-size="12" fill="var(--mute)">'+(all&&Y.length>1?P[k][0]:'W'+P[k][1])+'</text>'; }
+      var off=function(r,k){ if(!k) return 0; var G=R.filter(function(q){ return V[q][k]===V[r][k]; }); return (G.indexOf(r)-(G.length-1)/2)*2.6; };       // teams level on wins run side by side
+      var ord=R.slice().sort(function(a,b){ return c[b]-c[a]||a-b; }); ord.slice().sort(function(a,b){ return (W0.iso[a]?1:0)-(W0.iso[b]?1:0); }).forEach(function(r){ var on=!iso||W0.iso[r], d=V[r].map(function(v,k){ return (k?'L':'M')+X(k).toFixed(1)+','+(Yp(v)+off(r,k)).toFixed(1); }).join('');
+        h+='<g class="wl" data-r="'+r+'" opacity="'+(on?1:.13)+'"><path d="'+d+'" fill="none" stroke="transparent" stroke-width="13"/><path d="'+d+'" fill="none" stroke="'+CL[(r-1)%10]+'" stroke-width="'+(iso&&on?3.4:2.2)+'" stroke-linejoin="round"/></g>'; });
+      var lh=sm?30:27, ys=ord.map(function(r){ return Yp(c[r]); }); for(k=1;k<ys.length;k++) ys[k]=Math.max(ys[k],ys[k-1]+lh); var ov=ys[ys.length-1]-(Hd-B-4); if(ov>0){ ys[ys.length-1]-=ov; for(k=ys.length-2;k>=0;k--) ys[k]=Math.min(ys[k],ys[k+1]-lh); }
+      ord.forEach(function(r,j){ var x=Wd-Rm+12, y=ys[j], on=!iso||W0.iso[r]; h+='<g class="wl" data-r="'+r+'" role="button" tabindex="0" opacity="'+(on?1:.3)+'"><line x1="'+(X(n)+1)+'" x2="'+(x-2)+'" y1="'+(Yp(c[r])+off(r,n)).toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="'+CL[(r-1)%10]+'" stroke-width="1" opacity=".5"/><rect x="'+x+'" y="'+(y-lh/2)+'" width="'+(Rm-12)+'" height="'+lh+'" fill="transparent"/><rect x="'+x+'" y="'+(y-8)+'" width="4" height="16" rx="2" fill="'+CL[(r-1)%10]+'"/><text x="'+(x+10)+'" y="'+(y+4.5)+'" font-size="'+(sm?14:13)+'" font-weight="700" fill="var(--ink)">'+esc(TM[r][1])+'</text><text x="'+(Wd-2)+'" y="'+(y+4.5)+'" text-anchor="end" font-size="'+(sm?14:13)+'" font-weight="800" fill="var(--ink)">'+c[r]+'</text></g>'; });
+      box.innerHTML='<div class="rtog chips" role="group" aria-label="Season">'+Y.slice().reverse().concat(['all']).map(function(y){ return '<button type="button" class="wny" data-y="'+y+'" aria-pressed="'+(W0.y===y)+'">'+(y==='all'?'All-time':y)+'</button>'; }).join('')+'</div><div class="panel"><svg viewBox="0 0 '+Wd+' '+Hd+'" role="img" aria-label="Wins over time">'+h+'</svg></div>'; }
+    function here(e){ return e.target.closest('.pg'); }
+    document.addEventListener('change',function(e){ var s=e.target.closest&&e.target.closest('.stsel'); if(!s) return; if(s.classList.contains('sts')){ var k=S0.w.split('-')[1]||''; S0.y=s.value; if(S0.y!=='all'&&k) S0.w=S0.y+'-'+k; } else S0.w=s.value; draw(here(e),1); });
+    document.addEventListener('click',function(e){ if(!e.target.closest) return; var b=e.target.closest('.stp'); if(b){ var s=b.parentNode.querySelector('.stw'), o=s.options[s.selectedIndex+(+b.getAttribute('data-d'))]; if(o){ S0.w=o.value; draw(here(e),1); } return; }
+      var y=e.target.closest('.wny'); if(y){ W0.y=y.getAttribute('data-y'); wins(here(e)); return; } var l=e.target.closest('.wnc .wl'); if(l){ var r=l.getAttribute('data-r'); if(W0.iso[r]) delete W0.iso[r]; else W0.iso[r]=1; wins(here(e)); } });
+    window.stInit=function(pg){ if(pg.getAttribute('data-p')!=='past-standings') return; draw(pg); wins(pg); };
+    var pg=document.querySelector('.pg[data-p="past-standings"]'), Q=new URLSearchParams(location.search); if(/^\/past-standings/.test(location.pathname)){ var ys_=Q.get('season')||String(YR), wk_=Q.get('week')||''; if(ys_==='all'||SDH[ys_]) S0.y=ys_; if(wk_) S0.w=/-/.test(wk_)?wk_:(S0.y+'-'+wk_); }
+    var toW=function(){ if(pg&&/past-standings\/wins/.test(location.pathname+location.hash)) setTimeout(function(){ pg.querySelector('#wins').scrollIntoView({block:'start'}); },250); };
+    if(pg) stInit(pg); toW(); window.addEventListener('hashchange',toW);
+  })();
+
   (function(){   // menu and search: every page in one panel, plus teams, players, NFL teams, stories and records
     var GR=[['This week',[['','Home'],['schedule','Schedule'],['playoffs','Playoffs']]],
-            ['Standings and honors',[['standings','Standings'],['races','Awards'],['mvp','Weekly and Game MVPs'],['records','Records'],['excitement','Excitement'],['legacy','All-time legacy']]],
+            ['Standings and honors',[['standings','Standings'],['past-standings','Past standings'],['races','Awards'],['mvp','Weekly and Game MVPs'],['records','Records'],['excitement','Excitement'],['legacy','All-time legacy']]],
             ['Teams and players',[['teams','Teams'],['players','Players'],['players/all-time','Players, all time'],['statlab','Stat Lab'],['nfl','NFL teams'],['h2h','Head to head']]],
             ['Front office',[['transactions','Transactions'],['trades','Trades'],['analyzer','Trade analyzer'],['draft','Draft']]],
             ['League and history',[['super-league','The Super League']].concat((window.SEAS||[]).slice().reverse().slice(0,3).reduce(function(a,y){ return a.concat([['season/'+y,y+' season'],['season/'+y+'-draft',y+' draft']]); },[])).concat([['award/list-of-award-winners','Every award winner'],['about','League info and rules'],['glossary','What the stats mean'],['money','Money']])]];
@@ -11308,7 +11393,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
     function build(){ IDX=[];
       GR.forEach(function(g){ g[1].forEach(function(x){ add('Pages',x[1],g[0],'#/'+x[0],'',{players:'player list quarterback qb running back rb wide receiver wr tight end te kicker k defense dst position rookies free agents',h2h:'rivalry rivalries series matchup vs',analyzer:'trade calculator machine',money:'ledger winnings prize payout buy in cash pot',excitement:'best games exciting game of the year',playoffs:'postseason bracket title odds championship',races:'honors trophies winners',mvp:'player of the week potw',schedule:'matchups scores weeks results',standings:'seeds records odds luck power rankings playoff race',statlab:'charts graphs compare scatter',about:'rules scoring settings lineup ppr',glossary:'definitions meaning stats terms',transactions:'waivers pickups drops adds moves',draft:'picks steals busts grades redraft',legacy:'all time greatest goat',nfl:'pro teams'}[x[0]]); }); });
       add('Pages','Manager legacy','Standings and honors','#/legacy-managers','','all time greatest managers');
-      add('Pages','Odds tracker','Standings','#/standings/tracker','','title playoff bye odds chart history'); add('Pages','Power rankings','Standings','#/standings/power','','best team'); add('Pages','Luck','Standings','#/standings/luck','','lucky unlucky xwins expected');
+      add('Pages','Wins over time','Standings','#/past-standings/wins','','total wins chart all-time season graph'); add('Pages','All-time standings','Every season added up','#/past-standings','','historical history past week record win percentage'); add('Pages','Odds tracker','Standings','#/standings/tracker','','title playoff bye odds chart history'); add('Pages','Power rankings','Standings','#/standings/power','','best team'); add('Pages','Luck','Standings','#/standings/luck','','lucky unlucky xwins expected');
       (window.SEAS||[]).forEach(function(y){ add('Pages',y+' playoffs','Season','#/season/'+y+'-playoffs','','postseason bracket'); add('Pages',y+' championship','Season','#/season/'+y+'-championship','','final title game'); });
       Object.keys(TM).forEach(function(r){ var fn=(window.TMH||{})[r]||[]; add('Teams and managers',TM[r][1],TM[r][0]+(fn.length?', formerly '+fn.join(', '):''),'#/team/'+TM[r][1],'<i class="im lgs L'+r+'"></i>','manager team '+fn.join(' '),[TM[r][0]].concat(fn).join('|')); });
       (window.RIV||[]).forEach(function(x){ add('Rivalries',x[0]+' vs. '+x[1],'Head to head, every game','#/rivalry/'+x[2],'','rivalry series matchup head to head'); });
@@ -11398,7 +11483,7 @@ def bundle(files, s, logo_dir, font_dir, site=None):
             if not l_.startswith("#") and len(f_) >= 4 and f_[2] not in TMH_.setdefault(f_[1], []): TMH_[f_[1]].append(f_[2])
         STZ_ = [[m_["title"], m_["slug"], site.story_kind(m_)[0], datetime.date.fromisoformat(m_["date"]).strftime("%B %-d, %Y"), " ".join([m_.get("dek", "")] + [site.M[r_] for r_ in m_["teams"] if r_ in site.M] + [s.nm(i_) for i_ in m_["players"]])] for m_ in ([site.story()] if site.story() else [])]
         srch = "<script>var NFLA=" + _json.dumps({"SF": "niners|49ers", "PHI": "philly|iggles", "TB": "bucs", "DAL": "boys", "KC": "chiefs kingdom", "NE": "pats|foxboro", "JAX": "jags|jac", "MIN": "vikes", "WAS": "commies|wsh", "ARI": "cards", "NYG": "big blue|g men", "NYJ": "gang green", "LAR": "la rams", "LAC": "la chargers|bolts", "MIA": "fins", "GB": "pack|gnb", "LV": "vegas", "PIT": "stillers", "CAR": "cats", "NO": "nola", "BAL": "bmore", "CIN": "cincy", "IND": "indy", "SEA": "hawks", "DEN": "broncs", "ATL": "dirty birds"}) + ";var GLO=" + _json.dumps(GLO_) + ";var RUL=" + _json.dumps(RUL_) + ";var TMH=" + _json.dumps(TMH_) + ";var STZ=" + _json.dumps(STZ_) + ";</script>"
-        pdata = (srch + f"<script>var SOVR={int(site.over)},ENDW={_json.dumps({r: site.end_wk(r) for r in s.R if site.end_wk(r)})},KOS={_json.dumps([] if site.over else kicks(s))},BT={BUILD_T},DV=\"{data_version(s)}\";" + "var SEAS=" + _json.dumps(SEAS_) + ";var RIV=" + _json.dumps(RIV_) + ";var STY=" + _json.dumps(STY_) + ";</script><script>var TA=" + _json.dumps(site.ta_data(), separators=(",", ":")) + ";</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ta.js")).read() + "<script>document.addEventListener('DOMContentLoaded',function(){" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "live.js")).read() + "});</script>" + "<script>var SLV='" + datetime.datetime.utcnow().strftime("%Y%m%d%H%M") + "';" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab_core.js")).read().replace("export const SLC", "window.SLC") + "</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab.js")).read() + "<script>var WKD=" + _json.dumps(site.week_data(), separators=(",", ":")) + ";var PD=" + _json.dumps({**site.players_data(), **getattr(site, "_pnr", {})}, separators=(",", ":")) + ";var AGV=" + _json.dumps(getattr(site, "_agv", {}), separators=(",", ":")) + ";var AGN=" + _json.dumps(getattr(site, "_agn", {}), separators=(",", ":")) + ";var PAW=" + _json.dumps(getattr(site, "_paw", {}), separators=(",", ":")) + ";var PRU=" + _json.dumps(getattr(site, "_pru", {}), separators=(",", ":")) + ";var PDB=" + _json.dumps(getattr(site, "_pdb", {}), separators=(",", ":")) + ";var PLG=" + _json.dumps(site.legacy_plays(), separators=(",", ":")) + (";var OHRS=" + str(site.s.L.get("regular_season_weeks", 14)) if site.s.last >= site.s.L.get("regular_season_weeks", 14) else "") + ";var PSL=" + _json.dumps(site.player_slugs(), separators=(",", ":")) + ";var PSA=" + _json.dumps(getattr(site, "_psa", {}), separators=(",", ":")) + ";var TM=" + _json.dumps(teams, separators=(",", ":")) + ";var POR=" + _json.dumps({w: sorted(site.po_teams(w)) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var WKN=" + _json.dumps({w: site.wlab(w) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var TMW=" + _json.dumps(site.names_js(), separators=(",", ":")) +
+        pdata = (srch + f"<script>var SOVR={int(site.over)},ENDW={_json.dumps({r: site.end_wk(r) for r in s.R if site.end_wk(r)})},KOS={_json.dumps([] if site.over else kicks(s))},BT={BUILD_T},DV=\"{data_version(s)}\";" + "var SEAS=" + _json.dumps(SEAS_) + ";var RIV=" + _json.dumps(RIV_) + ";var STY=" + _json.dumps(STY_) + ";</script><script>var TA=" + _json.dumps(site.ta_data(), separators=(",", ":")) + ";</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ta.js")).read() + "<script>document.addEventListener('DOMContentLoaded',function(){" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "live.js")).read() + "});</script>" + "<script>var SLV='" + datetime.datetime.utcnow().strftime("%Y%m%d%H%M") + "';" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab_core.js")).read().replace("export const SLC", "window.SLC") + "</script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "statlab.js")).read() + "<script>var WKD=" + _json.dumps(site.week_data(), separators=(",", ":")) + ";var PD=" + _json.dumps({**site.players_data(), **getattr(site, "_pnr", {})}, separators=(",", ":")) + ";var AGV=" + _json.dumps(getattr(site, "_agv", {}), separators=(",", ":")) + ";var AGN=" + _json.dumps(getattr(site, "_agn", {}), separators=(",", ":")) + ";var PAW=" + _json.dumps(getattr(site, "_paw", {}), separators=(",", ":")) + ";var PRU=" + _json.dumps(getattr(site, "_pru", {}), separators=(",", ":")) + ";var PDB=" + _json.dumps(getattr(site, "_pdb", {}), separators=(",", ":")) + ";var PLG=" + _json.dumps(site.legacy_plays(), separators=(",", ":")) + (";var OHRS=" + str(site.s.L.get("regular_season_weeks", 14)) if site.s.last >= site.s.L.get("regular_season_weeks", 14) else "") + ";var PSL=" + _json.dumps(site.player_slugs(), separators=(",", ":")) + ";var PSA=" + _json.dumps(getattr(site, "_psa", {}), separators=(",", ":")) + ";var TM=" + _json.dumps(teams, separators=(",", ":")) + ";var POR=" + _json.dumps({w: sorted(site.po_teams(w)) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var WKN=" + _json.dumps({w: site.wlab(w) for w in range(site.s.L.get("playoff_week_start", 15), site.s.L.get("playoff_week_start", 15) + 3)}, separators=(",", ":")) + ";var SDH=" + _json.dumps(site.season_book(), separators=(",", ":")) + ";var TMW=" + _json.dumps(site.names_js(), separators=(",", ":")) +
                  ";var NG=" + _json.dumps({n["slug"]: "game/w%s-%s-%s" % ((lambda w, a, b: (w, min(a, b), max(a, b)))(*(int(x) for x in n["game"].split("-")))) for n in site.news_list() if n.get("kind") not in ("feature", "cover") and n.get("game")}, separators=(",", ":")) + ";var SU=" + _json.dumps({**{n["url_old"]: n["slug"] for n in site.news_list() if n.get("url_old")}, **{n["url"]: n["slug"] for n in site.news_list() if n.get("url")}}, separators=(",", ":")) + ";var PRND=" + _json.dumps({str(w): {str(x): site.plab(w, a, b) for a, b in L_ for x in (a, b)} for w, L_ in (getattr(site.s, "bracket", {}) or {}).items()} if getattr(site, "plab", None) else {}, separators=(",", ":")) + ";var NFLN=" + _json.dumps({k: f"{NFL_CITY[k]} {NFL_NICK[k]}" for k in NFL_NICK if k in NFL_CITY}, separators=(",", ":")) + ";var NFLK=" + _json.dumps(NFL_NICK, separators=(",", ":")) + ";var OH=" + _json.dumps([[lab, ts, {str(r): [round(v[0], 4), round(v[1], 4), round(v[2], 4)] + ([round(v[3], 3)] if len(v) > 3 and v[3] is not None else []) for r, v in d.items()}] for lab, ts, d in site.oh_ext()], separators=(",", ":")) + ";var OHE=" + _json.dumps({str(r): v for r, v in site.elim_weeks().items()}, separators=(",", ":")) + ";var NWS=" + _json.dumps([[n["title"], n["slug"], n.get("week")] for n in site.news_list()], separators=(",", ":")) + ";var GOF=" + _json.dumps({str(w): {str(r): (g[1] if g[0] == r else g[0]) for (w_, r), g in site.game_of.items() if w_ == w} for w in sorted({k[0] for k in site.game_of})}, separators=(",", ":")) + ";var NSCH=" + _json.dumps(nfl_sched(s), separators=(",", ":")) + ";var YR=" + _json.dumps(str(site.yr)) + ";var BY=" + _json.dumps({t: 0 for t in NFL_NICK} | {t: w for w, ts in s.byes.items() for t in ts}) + ";</script>")
         if getattr(site, "_legacy", None):
             import legacy as LG_
