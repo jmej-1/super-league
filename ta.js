@@ -130,7 +130,7 @@
       var ok=(st.f==='all'||el.getAttribute('data-k')===st.f)&&(!st.r||(','+el.getAttribute('data-r')+',').indexOf(','+st.r+',')>=0)&&(st.lost||el.getAttribute('data-lost')!=='1')&&(!st.q||st.q.split(' ').every(function(w){ if(!el._t) el._t=norm(el.textContent); return el._t.indexOf(w)>=0; }));
       if(ok){ shown++; if(shown>st.n) ok=false; } el.hidden=!ok; if(ok) any=true; });
     if(lastH) lastH.hidden=!any; var nn=document.querySelector('.txnone'); if(nn) nn.hidden=shown>0;
-    var mb=document.querySelector('.txmore'); if(!mb){ mb=document.createElement('div'); mb.className='txmore'; list.parentNode.insertBefore(mb,list.nextSibling); }
+    var mb=list.parentNode.querySelector('.txmore'); if(!mb){ mb=document.createElement('div'); mb.className='txmore'; list.parentNode.insertBefore(mb,list.nextSibling); }
     mb.innerHTML=shown>st.n?'<span>Showing '+st.n+' of '+shown+'</span><button type="button" class="txmb">Show 10 more</button><button type="button" class="txma">Show all</button>':(shown>6?'<span>All '+shown+' shown</span><button type="button" class="txmc">Show fewer</button>':''); }
   document.addEventListener('click',function(e){ var x=e.target.closest&&e.target.closest('.txmb,.txma,.txmc'); if(!x) return;
     if(x.classList.contains('txmb')) st.n+=10; else if(x.classList.contains('txma')) st.n=1e9; else { st.n=6; var l=document.querySelector('.txbar'); if(l) l.scrollIntoView({block:'start'}); } apply(); });

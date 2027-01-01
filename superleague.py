@@ -265,6 +265,10 @@ class Ctx:
         return f"{w_}-{l}-{t}" if t else f"{w_}-{l}"
 
     def pos_median(s, w):
+        M = s.__dict__.setdefault("_pmed", {}); k = (w, id(s.W[w]))
+        if k not in M: M[k] = s._pos_median(w)
+        return dict(M[k])
+    def _pos_median(s, w):
         bp = defaultdict(list)
         for r, d in s.W[w].items():
             for i, p in d["S"]:
@@ -1923,11 +1927,18 @@ def main():
     except Exception as ex: print("stat_corrections", ex); s.corrections = []
     apply_live(s, T, TEAM, proj)
     s.XC = cross_cov(s, T, TEAM)
-    s.live_fin = []          # this week's starts whose NFL game is final: they count now
-    if (getattr(s, "LIVE", None) or {}).get("done"):
+    # A start counts from kickoff. Points and the start itself go in right away; PAA, WAR and the single-game marks go in the moment he's
+    # past an average starter, and stay live until the final. Below average, a mark would only be a low that isn't real yet, so those wait for
+    # the final, and so do defenses (they start with a full score and lose it), wins and losses. lv["open"] is who still waits.
+    pmv_ = prov_median(s)
+    for r in s.R:
+        lv = (TEAM.get((s.nxt, r)) or {}).get("live")
+        if lv: lv["open"] = {i for i in lv.get("inprog", ()) if not i.isdigit() or s.pos(i) not in pmv_ or lv["played"].get(i, 0.0) <= pmv_[s.pos(i)]}
+    s.live_fin = []          # this week's starts that count now
+    if (getattr(s, "LIVE", None) or {}).get("done") or (getattr(s, "LIVE", None) or {}).get("prog"):
         for r in s.R:
             lv = (TEAM.get((s.nxt, r)) or {}).get("live")
-            if lv: s.live_fin += [(r, i, p) for i, p in lv["played"].items() if i in lv["starters"] and i not in lv.get("inprog", ())]
+            if lv: s.live_fin += [(r, i, p) for i, p in lv["played"].items() if i in lv["starters"] and i not in lv.get("open", ())]
     SIM = simulate(s, TEAM, weeks_left)
     # stakes, frozen: each team's odds with a win or a loss, as they stood with the final lineups. Kept up to date until the main
     # Sunday slate kicks off (lineups are set by then), then left alone for the rest of the week.
@@ -1982,7 +1993,7 @@ def main():
         for fn, page in site_builder.build_site(s, T, TEAM, SIM, L, weeks_left, starts_pm, season_pm, f"{D}/logos", proj, f"{D}/fonts").items():
             open(f"{O}/site/{fn}", "w").write(page)
         os.makedirs(f"{O}/site/og", exist_ok=True); open(f"{O}/site/og/build.txt", "w").write(str(site_builder.BUILD_T))          # lets an open page see that a newer build is up
-        import og; og.make(site_builder.LAST_SITE, f"{O}/site", D)
+        if not os.environ.get("SLFAST"): import og; og.make(site_builder.LAST_SITE, f"{O}/site", D)
         import shutil; shutil.copytree(f"{D}/logos", f"{O}/site/logos", dirs_exist_ok=True) if os.path.isdir(f"{D}/logos") else None
         shutil.copytree(f"{D}/fonts", f"{O}/site/fonts", dirs_exist_ok=True) if os.path.isdir(f"{D}/fonts") else None
     except ImportError:

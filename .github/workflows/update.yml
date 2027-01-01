@@ -1,7 +1,7 @@
 name: Update Super League
 
-# Every 15 minutes; ci_gate.py lets a run through when an NFL game is on (or about to be), and otherwise only after 90 quiet minutes.
-# Only the data is committed. Vercel builds the site from it on every push.
+# ci_gate.py lets a run through when an NFL game is on (or about to be), and otherwise only after 90 quiet minutes. On a game day the run stays on and
+# rebuilds nonstop (gameday.sh), posting what changed for open pages to pick up; otherwise it's one update. Vercel builds the site from the committed data.
 on:
   schedule:
     - cron: "4-59/15 * * * *"
@@ -10,6 +10,9 @@ on:
       force:
         description: "Run even if no game is on"
         default: "1"
+      passes:
+        description: "Try the game-day loop: this many passes in a row"
+        default: "0"
 
 permissions:
   contents: write
@@ -36,24 +39,20 @@ jobs:
           cache: pip
       - if: steps.gate.outputs.run == '1'
         run: pip install -r requirements.txt
-      - name: Pull Sleeper + ESPN, rebuild, commit (and keep going about every 15 minutes while a game is on)
+      - name: Update the site (nonstop while a game is on)
         if: steps.gate.outputs.run == '1'
         env:
           CI: "1"
-        # GitHub only fires the 15-minute schedule every hour or two, so one run stays alive through the games itself.
+          GH_TOKEN: ${{ github.token }}
+          PASSES: ${{ github.event.inputs.passes }}
         run: |
           git config user.name "super-league-bot"
           git config user.email "bot@users.noreply.github.com"
-          stop=$(( $(date +%s) + 5*3600 + 30*60 ))
-          while :; do
-            bash update.sh || true
-            git add data
-            if ! git diff --cached --quiet; then
-              git commit -q -m "Auto update $(date -u +%Y-%m-%dT%H:%MZ)"
-              for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin main && git push -q && break; sleep 5; done
-            fi
-            g=$(python3 ci_gate.py); live=$(echo "$g" | sed -n 's/.*live=\([01]\).*/\1/p'); soon=$(echo "$g" | sed -n 's/.*soon=\([01]\).*/\1/p')
-            { [ "$live" = "1" ] || [ "$soon" = "1" ]; } && [ $(date +%s) -lt $stop ] || break          # stay on through games, and wait for one starting soon
-            sleep 240; for i in $(seq 10); do python3 ci_final.py && { sleep 45; break; }; sleep 60; done          # about 15 minutes, or sooner when a game ends
-            git pull -q --rebase --autostash -X theirs origin main || true
-          done
+          g=$(python3 ci_gate.py)
+          if [ "${PASSES:-0}" -gt 0 ] || echo "$g" | grep -q "live=1\|soon=1"; then exec bash gameday.sh; fi
+          bash update.sh || true
+          git add data
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Auto update $(date -u +%Y-%m-%dT%H:%MZ)"
+            for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin main && git push -q && break; sleep 5; done
+          fi

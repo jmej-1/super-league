@@ -8,6 +8,29 @@ import os, re, json, glob, math, datetime as dt
 from collections import defaultdict
 from scipy.stats import norm
 
+def ncdf(x): return 0.5 * math.erfc(-x / 1.4142135623730951)          # the normal curve: same numbers as scipy's, a hundred times faster
+
+def disk(name, key, make):
+    """A finished week's slow pieces never change, so an update loop that runs all day works them out once: kept in $SLCACHE (off when it isn't set).
+    key: everything the answer depends on. This file's own code is part of it."""
+    d = os.environ.get("SLCACHE")
+    if not d: return make()
+    import hashlib, pickle
+    global _SRC
+    try: _SRC
+    except NameError: _SRC = open(__file__, "rb").read()
+    fn = os.path.join(d, name + "_" + hashlib.sha1(_SRC + pickle.dumps(key, 4)).hexdigest() + ".pkl")
+    try:
+        with open(fn, "rb") as f: return pickle.load(f)
+    except Exception: pass
+    v = make()
+    try:
+        os.makedirs(d, exist_ok=True)
+        with open(fn + ".tmp", "wb") as f: pickle.dump(v, f, 4)
+        os.replace(fn + ".tmp", fn)
+    except Exception as ex: print("cache", ex)
+    return v
+
 ESPN = {"WSH": "WAS"}
 XTD_ = {"Interception Return Touchdown", "Fumble Return Touchdown"}        # defensive touchdowns: not charged to the defense that gave them up (return TDs on kicks are)
 TCODE = {"LA": "LAR", "HST": "HOU", "BLT": "BAL", "CLV": "CLE", "ARZ": "ARI", "WSH": "WAS", "JAC": "JAX", "SD": "LAC", "OAK": "LV"}   # team codes inside ESPN's play text
@@ -612,7 +635,7 @@ def wp_timeline(sides, paths, kick, cv, corr, pos_of):
                     if who: ev.append(dict(t=t, q=q, c=clk, txt=txt, aw=aw, hm=hm, asc=asc, hsc=hsc, who=who))
         if j + 1 < len(tl) and tl[j + 1][0] == tm and gid(tl[j + 1][1]) == gid(t): continue   # the same play (same game, same second): one point
         (ma, sa, la), (mb, sb, lb) = side_state(sides[0]), side_state(sides[1])
-        p = (1.0 if ma > mb else 0.0 if mb > ma else 0.5) if sa + sb == 0 else min(max(float(norm.cdf((ma - mb) / math.hypot(sa, sb))), 1e-6), 1 - 1e-6)   # points still to play: never 0 or 100
+        p = (1.0 if ma > mb else 0.0 if mb > ma else 0.5) if sa + sb == 0 else min(max(float(ncdf((ma - mb) / math.hypot(sa, sb))), 1e-6), 1 - 1e-6)   # points still to play: never 0 or 100
         row = (tm, p, la, lb, ma, mb, ev)         # time, A's win chance, points so far, projected finals, what happened
         if prev is None or abs(p - prev[1]) > 1e-4 or abs(la - prev[2]) > 1e-6 or abs(lb - prev[3]) > 1e-6 or ev: out.append(row); prev = row
         ev = []
