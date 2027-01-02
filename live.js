@@ -51,7 +51,7 @@
   var stg=function(k,t){ return '<span class="stg '+k+'">'+esc(t)+'</span>'; }, injT=function(x){ return x?stg('inj',D.inj[x]||x):''; };
   var pn=function(i){ return '<a class="pn" href="#/player/'+i+'">'+esc(pl(i)[0])+'</a>'; };
   var nl=function(t,right){ if(!D.C[t]) return esc(t||'FA'); return '<a class="pn nfll" href="#/nfl/'+t+'">'+(right?t+'<i class="nfl nflr N'+t+'" aria-hidden="true"></i>':'<i class="nfl N'+t+'" aria-hidden="true"></i>'+t)+'</a>'; };
-  function set(el,h){ if(!el||el._lh===h) return false; setTimeout(function(){ if(window.fixLinks) fixLinks(el); },0); var q='details', o=[].map.call(el.querySelectorAll(q),function(d){ return d.open; }), had=el._lh!==undefined||el.childNodes.length; el._lh=h; el.innerHTML=h; if(had) [].forEach.call(el.querySelectorAll(q),function(d,k){ if(k<o.length) d.open=o[k]; }); return true; }
+  function set(el,h){ if(!el||el._lh===h) return false; setTimeout(function(){ if(window.fixLinks) fixLinks(el); },0); var q='details', o=[].map.call(el.querySelectorAll(q),function(d){ return d.open; }), had=el._lh!==undefined||el.childNodes.length; el._lh=h; if(had&&window.vmorph) vmorph(el,h); else el.innerHTML=h; if(had) [].forEach.call(el.querySelectorAll(q),function(d,k){ if(k<o.length) d.open=o[k]; }); return true; }
 
   // ---- the scoreboard cards on the front page
   function face(c,a,b){ var A=side(a), B=side(b); if(!A||!B) return; var p=win(A,B), lv=isLive(), sa=lv?A.locked:A.mu, sb=lv?B.locked:B.mu, d=rnd(sa-sb,2), T=[toPlay(A),toPlay(B)], over=lv&&!T[0].length&&!T[1].length, num=lv?fp:f1, cl=function(x){ return x>0?'up':x<0?'dn':''; };
